@@ -1,0 +1,141 @@
+keyword: '*PART_MODES'
+category: PART
+pages:
+- 2998
+- 3002
+purpose: Treat a part defined with *MAT_RIGID as a linearized flexible body (LFB) whereby deformations are calculated from
+  mode shapes. Unlike superelements (*ELEMENT_DIRECT_MATRIX_INPUT), linearized flexible bodies are accurate for systems undergoing
+  large displacements and large rotations.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    desc: Part identification. This part must be a rigid body. See Remark 4.
+  - name: NMFB
+    type: I
+    width: 10
+    desc: Number of kept modes in linearized flexible body. The number of modes in the file, FILENAME, must equal or exceed
+      NMFB. If KMFLAG = 0, the first NMFB modes in the file are used.
+  - name: FORM
+    type: I
+    width: 10
+    desc: 'Linearized flexible body formulation. See Remark 6 below. EQ.0: Exact EQ.1: Fast EQ.2: General formulation (default)
+      EQ.3: General formulation without rigid body mode orthogonalization'
+  - name: ANSID
+    type: I
+    width: 10
+    desc: Attachment node set ID (optional).
+  - name: FORMAT
+    type: I
+    width: 10
+    desc: 'Input format of modal information:'
+  - name: KMFLAG
+    type: I
+    width: 10
+    desc: 'Kept mode flag. Selects method for identifying modes to keep. This flag is not supported for FORMAT = 4 (d3mode).
+      EQ.0: The first NMFB modes in the file, FILENAME, are used. EQ.1: Define NMFB kept modes with additional input.'
+  - name: NUPDF
+    type: I
+    width: 10
+    desc: 'Nodal update flag. If active, an attachment node set, ANSID, must be defined. EQ.0: All nodes of the rigid part
+      are updated each cycle. EQ.1: Only attachment nodes are fully updated. All nodes in the body are output based on the
+      rigid body motion without the addition of the modal displacements. For maximum benefit an attachment node set can also
+      be defined with the PART_ATTACHMENT_NODES option. The same attachment node set ID should be used here.'
+  - name: SIGREC
+    type: I
+    width: 10
+    desc: 'Stress recovery flag: EQ.0: Do not recover stress. EQ.1: Recover stress. EQ.2: Recover stress and then set the
+      recovery stress as initial stress when switching to a deformable body using *DEFORMABLE_TO_RIGID_AUTOMATIC. (shell formulations
+      16, 18, 20, and 21 and solid formulation 2). EQ.3: Recover stress based on shell formulation 21, and then set the recovery
+      stress as initial stress for shell formula-'
+- card: '2'
+  fields:
+  - name: FILENAME
+    type: C
+    width: 10
+    default: none
+    desc: The path and name of a file which contains the modes for this rigid body. MODEn Keep normal mode, MODEn.
+- card: '3'
+  fields:
+  - name: MODE1
+    type: I
+    width: 10
+    default: none
+  - name: MODE2
+    type: I
+    width: 10
+    default: none
+  - name: MODE3
+    type: I
+    width: 10
+    default: none
+  - name: MODE4
+    type: I
+    width: 10
+    default: none
+  - name: MODE5
+    type: I
+    width: 10
+    default: none
+  - name: MODE6
+    type: I
+    width: 10
+    default: none
+  - name: MODE7
+    type: I
+    width: 10
+    default: none
+  - name: MODE8
+    type: I
+    width: 10
+    default: none
+- card: '4'
+  fields:
+  - name: MSTART
+    type: I
+    width: 10
+    default: none
+    desc: First mode for damping, (1 ≤MSTART ≤NMFB).
+  - name: MSTOP
+    type: I
+    width: 10
+    default: none
+    desc: Last mode for damping, MSTOP, (1 ≤MSTOP ≤NMFB). All modes between MSTART and MSTOP inclusive are subject to the
+      same modal damping coefficient, DAMPF.
+  - name: DAMPF
+    type: F
+    width: 10
+    default: none
+    desc: Modal damping coefficient, ζ. See Remark 5.
+remarks: 1. Shared Nodes and Interconnections. Currently, linearized flexible bodies cannot share nodes with other linearized
+  flexible bodies or rigid bodies; however, interconnections to other linearized flexible bodies or to rigid bodies can use
+  the penalty joint option. The linearized flexible bodies are not implemented with the Lagrange multiplier joint option (see
+  LMF in *CONTROL_RIGID). 2. Normal Modes File Format. The format of the file which contains the normal modes follows the
+  file formats of NASTRAN output for modal information. 3. Mode Set. The mode set typically combines both normal modes and
+  attachment modes. The eigenvalues for the attachment modes are computed from the stiffness and mass matrices. 4. PID. The
+  part ID specified must be either a single rigid body or a master rigid body (see *CONSTRAINED_RIGID_BODIES) which can be
+  made up of many rigid parts. 5. Modal Damping. The modal damping is defined by the modal damping coefficient ζ, where a
+  value of 1.0 equals critical damping. For a one degree of freedom model system, the relationship between the damping and
+  the damping coefficient is c= 2ζωnm, where c is the damping, m is the mass, and ωn is the natural frequency, √k/m. 6. Linearized
+  Flexible Body Formulations. There are four linearized flexible body formulations. The first is a formulation that contains
+  all the terms of the linearized flexible body equations, and its cost grows approximately as the square of the number of
+  modes. The second formulation ignores most of the second order terms appearing in the exact equations and its cost grows
+  linearly with the number of modes. If the angular velocities are small and if the deflections are small with respect to
+  the geometry of the system, the cost savings of the second formulation may make it more attractive than the first method.
+  Please note that the first two formulations are only applicable when the modes are eigenmodes computed for the free-free
+  problem, that is, the 6 rigid body modes are included. The third formulation, the default, is a more general formulation
+  which allows more general mode shapes. The fourth formulation does not orthogonalize the modes with respect to the rigid
+  body modes and may allow boundary conditions to be imposed more simply in some cases than the third formulation. This last
+  formulation is selected regardless of user input if attachment modes are used.
+related:
+- '*CONSTRAINED_RIGID_BODIES'
+- '*CONTROL_IMPLICIT_EIGENVALUE'
+- '*CONTROL_IMPLICIT_MODE'
+- '*CONTROL_RIGID'
+- '*DEFORMABLE_TO_RIGID_AUTOMATIC'
+- '*ELEMENT_DIRECT_MATRIX_INPUT'
+- '*MAT_RIGID'
+- '*PART'
+notes: ''

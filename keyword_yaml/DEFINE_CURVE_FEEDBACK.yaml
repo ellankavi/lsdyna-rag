@@ -1,0 +1,69 @@
+keyword: '*DEFINE_CURVE_FEEDBACK'
+category: DEFINE
+pages:
+- 1946
+- 1948
+purpose: Define information that is used as the solution evolves to scale the ordinate values of the specified load curve
+  ID. This keyword is usually used in connection with sheet metal forming calculations.
+cards:
+- card: '1'
+  fields:
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: ID number for load curve to be scaled.
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Active part ID for load curve control
+  - name: BOXID
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Box ID. Elements of specified part ID contained in box are checked. EQ.0: all elements of the active part are checked.'
+  - name: FLDID
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID which defines the flow limit diagram as shown in Figure 16-17.
+- card: '2'
+  fields:
+  - name: FSL
+    type: F
+    width: 10
+    default: none
+    desc: If the ratio, r= εmajorworkpiece εmajorfld ⁄ , exceeds FSL, then the scale factor for flow, SFF, is active.
+  - name: TSL
+    type: F
+    width: 10
+    default: none
+    desc: Thickness strain limit. If the thickness strain limit is exceeded, then the scale factor for thickening, SFT, is
+      active.
+  - name: SFF
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Scale factor for the flow limit diagram.
+  - name: SFT
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Scale factor for thickening.
+  - name: BIAS
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Bias for combined flow and thickening. Bias must be between -1 and 1.
+remarks: This feature scales the ordinate values of a load curve according to a computed scale factor, Sf, that depends on
+  both the major strain, r, and the through thickness, t. At each time step the load curve is scaled by Sf according to, Sscaled
+  load curve n+1 = Sf(r, t) × Sload curve n , where the superscript denotes the time step. The scale factor depends on r,
+  which is a strain measure defined as, % MINOR STRAIN % MAJOR STRAIN PLANE STRAIN εmjr εmnr = 0 -50 -40 -30 -20 -10 0 +10
+  +20 +30 +40 +50 10 20 30 40 50 60 70 80 DRAW STRETCH εmjr εmjr εmnr εmnr Figure 16-17. Flow limit diagram. r= εmajorworkpiece
+  εmajorfld . The scale factor, then, is given by, Sf= ⎩{{{⎨ {{{⎧1 r< FSL, t< TSL SFF r> FSL, t< TSL SFT r< FSL, t> TSL 1
+  2 (1 −BIAS)×SFF + 1 2 (1 + BIAS) × SFT r> FSL, t> TSL Usually SFF is slightly less than unity and SFT is slightly greater
+  than unity so that Sload curve changes insignificantly from time step to time step.
+related:
+- '*DEFINE'
+notes: ''

@@ -1,0 +1,235 @@
+keyword: '*MAT_120_RCDC'
+category: MAT
+pages:
+- 818
+- 823
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified.
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density E Young's modulus
+  - name: E
+    type: F
+    width: 10
+    default: none
+  - name: PR
+    type: F
+    width: 10
+    default: none
+    desc: Poisson's ratio
+  - name: SIGY
+    type: F
+    width: 10
+    default: none
+    desc: Yield stress N Exponent for Power law. This field is only used if ATYP = 1 and LCSS = 0. See Cards 2 and 6.
+  - name: N
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Q1
+    type: F
+    width: 10
+    default: none
+    desc: Gurson flow function parameter q2
+  - name: Q2
+    type: F
+    width: 10
+    default: none
+- card: '2'
+  fields:
+  - name: FC
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Critical void volume fraction, fc
+  - name: F0
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Initial void volume fraction, f0
+  - name: EN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Mean nucleation strain, εN
+  - name: SN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Standard deviation, SN, of the normal distribution of εN
+  - name: FN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Void volume fraction of nucleating particles
+  - name: ETAN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Hardening modulus. This field is only used if ATYP = 2 and LCSS = 0. See Card 6.
+  - name: ATYP
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Type of hardening: EQ.0.0: Ideal plastic, σY= SIGY EQ.1.0: Power law, σY= SIGY × (εp+ SIGY/E SIGY/E ) 1/N'
+  - name: FF0
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Failure void volume fraction, fF. This field is used if no curve is given by the points (L1, FF1) – (L4, FF4) and
+      LCFF = 0. See Cards 5 and 6.
+- card: '3'
+  fields:
+  - name: EPS1
+    type: F
+    width: 10
+  - name: EPS2
+    type: F
+    width: 10
+  - name: EPS3
+    type: F
+    width: 10
+  - name: EPS4
+    type: F
+    width: 10
+  - name: EPS5
+    type: F
+    width: 10
+  - name: EPS6
+    type: F
+    width: 10
+  - name: EPS7
+    type: F
+    width: 10
+  - name: EPS8
+    type: F
+    width: 10
+- card: '4'
+  fields:
+  - name: ES1
+    type: F
+    width: 10
+  - name: ES2
+    type: F
+    width: 10
+  - name: ES3
+    type: F
+    width: 10
+  - name: ES4
+    type: F
+    width: 10
+  - name: ES5
+    type: F
+    width: 10
+  - name: ES6
+    type: F
+    width: 10
+  - name: ES7
+    type: F
+    width: 10
+  - name: ES8
+    type: F
+    width: 10
+- card: '5'
+  fields:
+  - name: L1
+    type: F
+    width: 10
+  - name: L2
+    type: F
+    width: 10
+  - name: L3
+    type: F
+    width: 10
+  - name: L4
+    type: F
+    width: 10
+  - name: FF1
+    type: F
+    width: 10
+  - name: FF2
+    type: F
+    width: 10
+  - name: FF3
+    type: F
+    width: 10
+  - name: FF4
+    type: F
+    width: 10
+- card: '6'
+  fields:
+  - name: LCSS
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID defining effective stress as a function of effective plastic strain. ATYP is ignored with this option.
+  - name: LCFF
+    type: I
+    width: 10
+    default: '0'
+  - name: NUMINT
+    type: I
+    width: 10
+    default: '1'
+    desc: Number of through thickness integration points which must fail before the element is deleted
+- card: '7'
+  fields:
+  - name: ALPHA
+    type: F
+    width: 10
+    default: '0'
+    desc: Parameter α for the Rc-Dc model
+  - name: BETA
+    type: F
+    width: 10
+    default: '0'
+    desc: Parameter β for the Rc-Dc model
+  - name: GAMMA
+    type: F
+    width: 10
+    default: '0'
+    desc: Parameter γ for the Rc-Dc model
+  - name: D0
+    type: F
+    width: 10
+    default: '0'
+    desc: Parameter D0 for the Rc-Dc model B Parameter b for the Rc-Dc model
+  - name: B
+    type: F
+    width: 10
+    default: '0'
+  - name: LAMBDA
+    type: F
+    width: 10
+    default: '0'
+    desc: Parameter λ for the Rc-Dc model
+  - name: DS
+    type: F
+    width: 10
+    default: '0'
+    desc: Parameter Ds for the Rc-Dc model L Characteristic element length for this material
+  - name: L
+    type: F
+    width: 10
+    default: '0'
+remarks: 'The Gurson flow function is defined as: Φ = σM 2 σY 2 + 2q1f∗cosh (3q2σH 2σY ) −1 −(q1f∗)2 = 0 , where σM is the
+  equivalent von Mises stress, σY is the Yield stress, and σH is the mean hydrostatic stress. The effective void volume fraction
+  is defined as f∗(f) = ⎩{⎨ {⎧f f≤fc fc+ 1/q1 −fc fF−fc (f−fc) f> fc The growth of the void volume fraction is defined as
+  ḟ= ḟG+ ḟN , where the growth of existing voids is given as: ḟG= (1 −f)ε̇kk p, and nucleation of new voids as: ḟN= Aε̇p in
+  which A is defined as A= fN SN√2π exp (−1 2 ( εp−εN SN ) 2 ) . The Rc-Dc model is described in the following. The damage
+  D is given by D= ∫ω1ω2dεp , where εp is the equivalent plastic strain, ω1 = ( 1 1 −γσm ) α is a triaxial stress weighting
+  term, and ω2 = (2 −AD)β is a asymmetric strain weighting term. In the above σm is the mean stress and AD= max (S2 S3 , S2
+  S1 ) Fracture is initiated when the accumulation of damage is D Dc > 1 , where Dc is the a critical damage given by Dc=
+  D0(1 + b|∇D|λ) . A fracture fraction F= D−Dc Ds defines the degradations of the material by the Rc-Dc model. The characteristic
+  element length is used in the calculation of ∇D. Calculation of this factor is only done for elements with a smaller element
+  length than this value.'
+notes: ''

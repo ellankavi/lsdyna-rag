@@ -1,0 +1,204 @@
+keyword: '*MAT_VEGTER_2017'
+category: MAT
+pages:
+- 949
+- 954
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Material density E Elastic Young's modulus
+  - name: E
+    type: F
+    width: 10
+  - name: PR
+    type: F
+    width: 10
+    desc: Poisson's ratio
+  - name: FBI
+    type: F
+    width: 10
+    desc: Normalized yield stress σbi for equi-biaxial test. If this value is not defined in the input, it will be approximated
+      based on the uniaxial test result.
+  - name: RBI0
+    type: F
+    width: 10
+    desc: Strain ratio σbi(0°) = ε̇2(0°)/ε̇1(0°) for equi-biaxial test in the rolling direction. If this value is not defined
+      in the input, it will be approximated based on the uniaxial test result.
+  - name: LCID
+    type: F
+    width: 10
+    desc: Load curve ID or Table ID. If defined, SYS, SIP, SHS, SHL, ESH, E0, DYS, RATEN, SRN0, and EXSR are ignored. Load
+      Curve. When LCSS is a load curve ID, it is taken as defining effective stress as a function of effective plastic strain.
+      Tabular Data. The table ID defines for each strain rate value a load curve ID giving the stress as a function effective
+      plastic strain for that strain rate. Linear interpolation between the discrete strain rates is used by default. Logarithmically
+      Defined Tables. A way to invoke logarithmic interpolation between discrete strain rates is described as follows. If
+      the first value in the table is negative, LS-DYNA assumes that all the table values represent the natural logarithm
+      of a strain rate. There is some additional computational cost associated with invoking logarithmic interpolation.
+- card: '2'
+  fields:
+  - name: SYS
+    type: F
+    width: 10
+    desc: Static yield stress, σ0
+  - name: SIP
+    type: F
+    width: 10
+    desc: Stress increment parameter, Δσm
+  - name: SHS
+    type: F
+    width: 10
+    desc: Strain hardening parameter for small strain, β
+  - name: SHL
+    type: F
+    width: 10
+    desc: Strain hardening parameter for larger strain, Ω
+  - name: ESH
+    type: F
+    width: 10
+    desc: Exponent for strain hardening, n
+  - name: E0
+    type: F
+    width: 10
+    desc: Initial plastic strain, ε0
+  - name: ALPHA
+    type: F
+    width: 10
+    desc: Distribution of hardening used in the curve-fitting, α. α= 0 is pure kinematic hardening while α= 1 provides pure
+      isotropic hardening.
+  - name: LCID2
+    type: F
+    width: 10
+    desc: Curve ID. The curve defines Young's modulus scaling factor with respect to the plastic strain. By default, the Young's
+      modulus is assumed to remain constant. Effective value is between 0 and 1.
+- card: '3'
+  fields:
+  - name: AOPT
+    type: F
+    width: 10
+    desc: 'Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description): EQ.0.0: Locally orthotropic
+      with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES and then rotated about
+      the shell element normal by the angle BETA'
+  - name: DYS
+    type: F
+    width: 10
+    desc: Limit dynamic flow stress, σ0 ∗
+  - name: RATEN
+    type: F
+    width: 10
+    desc: 'Ratio, renth, of the Boltzmann constant, k, (8.617E-5 eV/K) and maximum activation enthalpy, ΔG0, (in eV): renth
+      = k ΔG0'
+  - name: SRN0
+    type: F
+    width: 10
+    desc: Limit strain rate, ε0̇
+  - name: EXSR
+    type: F
+    width: 10
+    desc: Exponent, m, for strain rate behavior
+- card: '4'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+  - name: YP
+    type: F
+    width: 10
+  - name: ZP
+    type: F
+    width: 10
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+- card: '5'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+  - name: V2
+    type: F
+    width: 10
+  - name: V3
+    type: F
+    width: 10
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+  - name: BETA
+    type: F
+    width: 10
+    desc: Material angle in degrees for AOPT = 0 and 3. BETA may be overwritten on the element card; see *ELEMENT_SHELL_BETA.
+- card: '6'
+  fields:
+  - name: RM-0
+    type: F
+    width: 10
+  - name: RM-45
+    type: F
+    width: 10
+  - name: RM-90
+    type: F
+    width: 10
+  - name: AG-0
+    type: F
+    width: 10
+  - name: AG-45
+    type: F
+    width: 10
+  - name: AG90
+    type: F
+    width: 10
+- card: '7'
+  fields:
+  - name: R00
+    type: F
+    width: 10
+    desc: Lankford parameter R00
+  - name: R45
+    type: F
+    width: 10
+    desc: Lankford parameter R45
+  - name: R90
+    type: F
+    width: 10
+    desc: Lankford parameter R90
+remarks: '1. Yield Locus. The yield locus description of this material is the same as for *MAT_VEGTER. The materials share
+  the same Bézier interpolation for the section-wise definition of the yield locus. The four characteristics stress states
+  are predicted based on standard parameters from uniaxial tensile tests. This approach has been presented by Abspoel et al.
+  (2017). Test data for 0°, 45°, and 90° to rolling direction must be given to account for anisotropic behavior of the material.
+  The resulting formulation is then equivalent with *MAT_VEGTER_STANDARD and N = 2. 2. Strain Hardening. The Vegter yield
+  function with isotropic hardening (ALPHA = 1) is given as: φ= σeq(σ1, σ2, θ) −σy(ε̅p, ε̅̇p, ε̇) with the equivalent stress
+  σeq obtained from the appropriate Bézier function related to the current stress state. The uniaxial yield stress σy can
+  be defined as yield stress curve σy(ε̅p) with LCID or as σy(ε̅p, ε̇) with table LCID. In contrast to *MAT_VEGTER, this material
+  also provides the Bergström-Van Liempt equation as third alternative: σy(ε̅p, ε̅̇p) = σ0 + Δσm[β(ε̅p+ ε0) + (1 −e−Ω(ε̅p+ε0))
+  n] +σ0 ∗[1 + renth ln (ε̅̇p ε0̇ ) ] m In case of kinematic hardening (ALPHA < 1), the standard stress tensor is replaced
+  by a relative stress tensor, defined as the difference between the stress tensor and a back stress tensor.'
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_SHELL_BETA'
+- '*MAT_VECTER_2017'
+- '*MAT_VEGTER_STANDARD'
+- '*PART'
+notes: ''

@@ -1,0 +1,48 @@
+keyword: '*DEFINE_LANCE_SEED_POINT_COORDINATES'
+category: DEFINE
+pages:
+- 2097
+- 2097
+purpose: Define seed points that determine the portion of a part(s) that is not removed (not scraps) during the trimming portion
+  of lancing. This keyword is to be used in conjunction with *ELEMENT_LANCING. See *ELEMENT_LANCING.
+cards:
+- card: '1'
+  fields:
+  - name: NSEED
+    type: I
+    width: 10
+    default: none
+    desc: 'Number of seed points. Maximum value of "2" is allowed. X1, Y1, Z1 Location coordinates of seed point #1. X2, Y2,
+      Z2 Location coordinates of seed point #2.'
+  - name: X1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Y1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Z1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: X2
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Y2
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Z2
+    type: F
+    width: 10
+    default: '0.0'
+remarks: '1. Trimming Restrictions. This keyword will remove all scraps during or after lancing, depending on how the parameter
+  AT is defined in *ELEMENT_- LANCING. Lancing curves must form a closed loop, meaning the first and last point coordinates
+  must be coincident. Scraps are the portions that are exclusive of the portions whose seed points are defined by this keyword.
+  2. Example. The following input defines two sets of seed point coordinates, where a double-attached part may be lanced and
+  trimmed:'
+related:
+- '*ELEMENT_LANCING'
+notes: ''

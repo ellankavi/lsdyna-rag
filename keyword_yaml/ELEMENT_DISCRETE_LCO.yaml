@@ -1,0 +1,83 @@
+keyword: '*ELEMENT_DISCRETE_LCO'
+category: ELEMENT
+pages:
+- 2260
+- 2262
+purpose: 'Define a discrete (spring or damper) element between two nodes or a node and ground. An option, LCO, is available
+  for using a load curve(s) to initialize the offset to avoid the excitation of numerical noise that can sometimes result
+  with an instantaneous imposition of the offset. This can be done using a single curve at the start of the calculation or
+  two curves where the second is used during dynamic relaxation prior to beginning the transient part. In the latter case,
+  the first curve would simply specify the offset as constant during time. If the LCO option is active, a second card is read.
+  Beam type 6, see *ELEMENT_BEAM and SECTION_BEAM, may be used as an alternative to *ELEMENT_DISCRETE and *SECTION_DISCRETE,
+  and is recommended if the discrete element''s line of action is not node N1 to N2, i.e., if VID ≠ 0. NOTE: The discrete
+  elements enter into the time step calculations. Care must be taken to ensure that the nodal masses connected by the springs
+  and dampers are defined and unrealistically high stiffness and damping values must be avoided. All rotations are in radians.'
+cards:
+- card: '1'
+  fields:
+  - name: EID
+    type: I
+    width: 8
+    default: none
+    desc: Element ID. A unique number is required. Since null beams are created for visualization, this element ID should
+      not be identical to element ID's defined for *ELEMENT_BEAM and *ELEMENT_- SEATBELT.
+  - name: PID
+    type: I
+    width: 8
+    default: none
+    desc: Part ID, see *PART.
+  - name: N1
+    type: I
+    width: 8
+    default: none
+    desc: Nodal point 1.
+  - name: N2
+    type: I
+    width: 8
+    default: none
+    desc: Nodal point 2. If zero, the spring/damper connects node N1 to ground.
+  - name: VID
+    type: I
+    width: 8
+    default: '0'
+    desc: 'Orientation option. The orientation option should be used cautiously since forces, which are generated as the nodal
+      points displace, are not orthogonal to rigid body rotation unless the nodes are coincident. The type 6, 3D beam element,
+      is recommended when orientation is required with the absolute value of the parameter SCOOR set to 2 or 3, since this
+      option avoids rotational constraints. EQ.0: the spring/damper acts along the axis from node N1 to N2, NE.0: the spring/damper
+      acts along the axis defined by the orientation vector, VID defined in the *DEFINE_SD_ORI- ENTATION section. S Scale
+      factor on forces.'
+  - name: S
+    type: F
+    width: 16
+    default: '1.0'
+  - name: PF
+    type: I
+    width: 8
+    default: '0'
+    desc: 'Print flag: EQ.0: forces are printed in DEFORC file, EQ.1: forces are not printed DEFORC file.'
+  - name: OFFSET
+    type: F
+    width: 8
+    default: '0.0'
+    desc: Initial offset. The initial offset is a displacement or rotation at time zero. For example, a positive offset on
+      a translational spring will lead to a tensile force being developed at time zero. Ignore this input if LCID is defined
+      below.
+- card: '2'
+  fields:
+  - name: LCID
+    type: I
+    width: 8
+    default: none
+    desc: Load curve ID defining the initial OFFSET as a function of time. Positive offsets correspond to tensile forces,
+      and, likewise negative offsets result in compressive forces.
+  - name: LCIDDR
+    type: I
+    width: 8
+    default: none
+    desc: Load curve ID defining OFFSET as a function of time during the dynamic relaxation phase.
+related:
+- '*DEFINE_SD_ORI'
+- '*ELEMENT_BEAM'
+- '*PART'
+- '*SECTION_DISCRETE'
+notes: ''

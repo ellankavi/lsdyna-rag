@@ -1,0 +1,25 @@
+keyword: '*TERMINATION_DELETED_SHELLS'
+category: TERMINATION
+pages:
+- 3249
+- 3249
+purpose: Terminate the calculation when the number of deleted shells for a specified part ID exceeds the value defined here.
+  This input has no effect for a part ID that is left undefined. Generally, this option should be used with the NFAIL1 and
+  NFAIL4 parameters that are defined in the *CONTROL_SHELL control information. When using the SET option, termination will
+  occur when NDS elements are deleted in any one of the parts in the part set PSID.
+cards:
+- card: '1'
+  fields:
+  - name: PID/PSID
+    type: I
+    width: 10
+    default: none
+  - name: NDS
+    type: I
+    width: 10
+    default: none
+    desc: Number of elements that must be deleted for the specified part ID's, before an error termination occurs.
+related:
+- '*CONTROL_SHELL'
+- '*TERMINATION'
+notes: ''

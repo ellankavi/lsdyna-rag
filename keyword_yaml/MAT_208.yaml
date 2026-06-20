@@ -1,0 +1,140 @@
+keyword: '*MAT_208'
+category: MAT
+pages:
+- 1323
+- 1326
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density
+  - name: KAX
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Axial elastic stiffness (Force/Length units)
+  - name: KSHR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Shear elastic stiffness (Force/Length units)
+  - name: blank
+    type: null
+    width: 10
+  - name: blank
+    type: null
+    width: 10
+  - name: FPRE
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Preload force
+  - name: TRAMP
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Time duration during which preload is ramped up
+- card: '2'
+  fields:
+  - name: LCAX
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve giving axial load as a function of plastic displacement (x-axis = displacement (length units), y-axis
+      = force). See Remark 2.
+  - name: LCSHR
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID or table ID giving lateral load as a function of plastic displacement (x-axis - displacement (length
+      units), y-axis - force). In the table case, each curve in the table represents lateral load as a function of displacement
+      at a given (current) axial load, meaning the values in the table are axial forces. See Remark 2.
+  - name: FRIC
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Friction coefficient resisting sliding of bolt head/nut (nondimensional)
+  - name: CLEAR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Radial clearance (gap between bolt shank and the inner diameter of the hole) (length units). See Remark 3.
+  - name: DAFAIL
+    type: F
+    width: 10
+    default: '1020'
+    desc: Axial tensile displacement at which failure is initiated (length units)
+  - name: DRFAIL
+    type: F
+    width: 10
+    default: '1020'
+    desc: Radial displacement at which failure is initiated (excludes clearance)
+  - name: DAMAG
+    type: F
+    width: 10
+    default: '0.1'
+    desc: Failure is completed at (DAFAIL or DRFAIL or DACFAIL) × (1 + DAMAG)
+  - name: T0PRE
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Time at which preload application begins
+- card: '3'
+  fields:
+  - name: DACFAIL
+    type: F
+    width: 10
+    default: '1020'
+    desc: Axial compressive displacement at which failure is initiated (positive value, length units)
+  - name: AXSHFL
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag to determine effect on axial response of increase of length of element due to shear displacement. In this
+      context, shear displacement excludes sliding within the clearance gap. See Remark 4. EQ.0: Shear-induced length increase
+      treated as axial load. EQ.1: Shear-induced length increase is ignored.'
+remarks: '1. Bolted Joint Geometry. The element represents a bolted joint. The nodes of the beam should be thought of as representing
+  the points at the centers of the holes in the plates that are joined by the bolt. We recommend using SCOOR = -13 or +13
+  on *SECTION_BEAM. The axial direction is initially the line connecting node 1 to node 2. The axial response is tensile only.
+  Instead of generating a compressive axial load, a gap is assumed to develop between the bolt head (or nut) and the surface
+  of the plate. Contact between the bolted surfaces must be modelled separately using *CONTACT. 2. Yield Force Curves. Curves
+  LCAX and LCSHR give yield force as a function of plastic displacement for the axial and shear directions, respectively.
+  The force increments are calculated from the elastic stiffnesses, subject to the yield force limits given by the curves.
+  3. Sliding Shear Displacement. CLEAR allows the bolt to slide in shear, resisted by friction between bolt head/nut and the
+  surfaces of the plates, from the initial position at the center of the hole. CLEAR is the total sliding shear displacement
+  before contact occurs between the bolt shank and the inside surface of the hole. Sliding shear displacement is not included
+  in the displacement used for LCSHR; LCSHR is intended to represent the behavior after the bolt shank contacts the edge of
+  the hole. 4. Shear Deformation and Axial Tension. If KSHR and LCSHR represent deformation and rotation of the bolt itself,
+  the default setting AXSHFL = 0 is recommended. On the other hand, if KSHR and LCSHR represent deformation of the bearing
+  surfaces, AXSHFL = 1 is recommended. The explanation is as follows. Consider the case where a shear displacement is applied
+  to the bolted joint, while the plates are constrained to remain the same distance apart. Mechanisms by which a bolted joint
+  can displace in the shear direction include: a) the bolt sliding within a clearance gap; b) rotation, bending and shearing
+  of the bolt itself; and c) deformation of the bearing surfaces while the bolt itself remains almost rigid and perpendicular
+  to the plates. The tension in the bolt might be expected to increase when mechanism (b) occurs, because the length of the
+  bolt itself has to increase (in this example, the plates are held the same distance apart); but tension would not increase
+  in mechanisms (a) or (c). In the LS-DYNA model, applying shear while holding the plates the same distance apart will cause
+  the element to lengthen. When calculating the axial force in the bolt, *MAT_BOLT_BEAM always ignores any lengthening due
+  to mechanism (a) but is unable to distinguish between (b) and (c) – KSHR and LCSHR could represent either or both types
+  of mechanism. AXSHFL is used to tell *MAT_BOLT_BEAM whether to treat these shear deformations as contributing to changes
+  of length of the bolt itself, and hence whether axial tension will be generated. 5. Output. Beam "axial" or "X" force is
+  the axial force in the beam. "shear-Y" and "shear-Z" are the shear forces. Other output is written to the d3plot and d3thdt
+  files in the places where post-processors expect to find the stress and strain at the first two integration points for integrated
+  beams. Integration Point Post-Processing Data Component Actual Meaning 1 Axial Stress Change of length 1 XY Shear stress
+  Sliding shear displacement in local Y 1 ZX Shear stress Sliding shear displacement in local Z 1 Plastic strain Resultant
+  shear sliding displacement 1 Axial strain Axial plastic displacement 2 Axial Stress Shear plastic displacement excluding
+  sliding 2 XY Shear stress Not used 2 ZX Shear stress Not used 2 Plastic strain Not used 2 Axial strain Not used'
+related:
+- '*CONTACT'
+- '*MAT_BOLT_BEAM'
+- '*PART'
+- '*SECTION_BEAM'
+notes: ''

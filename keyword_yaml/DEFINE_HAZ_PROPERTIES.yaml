@@ -1,0 +1,101 @@
+keyword: '*DEFINE_HAZ_PROPERTIES'
+category: DEFINE
+pages:
+- 2091
+- 2093
+purpose: To model the heat affected zone in a welded structure, the yield stress and failure strain are scaled in shell models
+  as a function of their distance from spot welds and the nodes specified in *DEFINE_HAZ_TAILOR_WELDED_BLANK.
+cards:
+- card: '1'
+  fields:
+  - name: ID_HAZ
+    type: I
+    width: 10
+    default: '0'
+    desc: Property set ID. A unique ID number must be used.
+  - name: IOP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Activate scaling flag: EQ.0: Scaling not activated. EQ.1: Scaling activated.'
+  - name: PID
+    type: I
+    width: 10
+    default: '0'
+    desc: Part or part set ID
+  - name: PID_TYP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'PID type: EQ.0: Part ID EQ.1: Part set ID'
+- card: '2'
+  fields:
+  - name: ISS
+    type: I
+    width: 10
+    default: '0'
+    desc: Curve ID for scaling the yield stress based on the distance to the closest solid element spot weld. Use a negative
+      ID for curves normalized by the spot weld diameter as described in Remark 2.
+  - name: IFS
+    type: I
+    width: 10
+    default: '0'
+    desc: Curve ID for scaling the failure strain based on the distance to the closest solid element spot weld. Use a negative
+      ID for curves normalized by the spot weld diameter as described in Remark 2.
+  - name: ISB
+    type: I
+    width: 10
+    default: '0'
+    desc: Curve ID for scaling the yield stress based on the distance to the closest beam element spot weld. Use a negative
+      ID for curves normalized by the spot weld diameter as described in Remark 2.
+  - name: IFB
+    type: I
+    width: 10
+    default: '0'
+    desc: Curve ID for scaling the failure strain based on the distance to the closest beam element spot weld. Use a negative
+      ID for curves normalized by the spot weld diameter as described in Remark 2.
+  - name: ISC
+    type: I
+    width: 10
+    default: '0'
+    desc: Curve ID for scaling the yield stress based on the distance to the closest constrained spot weld. Use a negative
+      ID for curves normalized by the spot weld diameter as described in Remark 2.
+  - name: IFC
+    type: I
+    width: 10
+    default: '0'
+    desc: Curve ID for scaling the failure strain based on the distance to the closest constrained spot weld. Use a negative
+      ID for curves normalized by the spot weld diameter as described in Remark 2.
+  - name: ISW
+    type: I
+    width: 10
+    default: '0'
+    desc: Curve ID for scaling the yield stress based on the distance to the closest tailor welded blank node. Use a negative
+      ID for curves normalized by the spot weld diameter as described in in Remark 2.
+  - name: IFW
+    type: I
+    width: 10
+    default: '0'
+    desc: Curve ID for scaling the failure strain based on the distance to the tailor welded blank node. Use a negative ID
+      for curves normalized by the spot weld diameter as described in Remark 2.
+remarks: '1. Scaling. The yield stress and failure strain are assumed to vary radially as a function of the distance of a
+  point to its neighboring spot welds. Since larger spot welds may have a larger radius of influence, the smallest scale factor
+  for the yield stress from all the neighboring spot welds is chosen to scale the yield stress at a particular point. The
+  failure strain uses the scaling curve for the same weld. 2. Weld Diameter Normalization. Curve IDs may be input as negative
+  values to indicate that they are normalized by the diameter of the spot weld to compensate for the effects of the spot weld
+  size. When this option is used, the scale factor is calculated based on the distance divided by the spot weld diameter for
+  the spot weld that is closest to the element. 3. Distance Measurement. The distance from a spot weld (or node for the blank)
+  is measured along the surface of the parts in the part set. This prevents the heat softening effects of a weld from jumping
+  across empty space. 4. Material Restrictions. The HAZ capability only works with parts with materials using the STOCHASTIC
+  option. It may optionally be simultaneously used with *DEFINE_STOCHASTIC_VARIATION to also account for the spatial variations
+  in the material properties. See *DEFINE_STOCHASTIC_VARI- ATION for more details. 5. Extra History Variables. The scale factors
+  on yield stress and failure strain may be stored as extra history variables as follows: Material Model History Variable
+  # for Scaling Factor on Yield Stress History Variable # for Scaling Factor on Failure Strain 10 5 6 15 7 8 24 6 7 81 6 7
+  98 7 8 123 (shells only) 6 7 When the HAZ capability is used in combination with *DEFINE_STOCHAS- TIC_VARIATION, the history
+  variables shown in the table above represent the net scale factors due to HAZ and stochastic variation.'
+related:
+- '*DEFINE_HAZ_TAILOR_WELDED_BLANK'
+- '*DEFINE_STOCHAS'
+- '*DEFINE_STOCHASTIC_VARI'
+- '*DEFINE_STOCHASTIC_VARIATION'
+notes: ''

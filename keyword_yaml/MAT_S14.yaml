@@ -1,0 +1,51 @@
+keyword: '*MAT_S14'
+category: MAT
+pages:
+- 1836
+- 1836
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A8
+    width: 10
+    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+  - name: A14
+    type: F
+    width: 10
+    desc: Material coefficient A
+  - name: B14
+    type: F
+    width: 10
+    desc: Material coefficient B
+  - name: C14
+    type: F
+    width: 10
+    desc: Material coefficient C
+  - name: D14
+    type: F
+    width: 10
+    desc: Material coefficient D
+  - name: E14
+    type: F
+    width: 10
+    desc: Material coefficient E
+  - name: LCID
+    type: I
+    width: 10
+    desc: Load curve ID referencing the maximum strength envelope curve
+  - name: FSD
+    type: F
+    width: 10
+    desc: Sustained strength reduction factor
+remarks: Material coefficients A, B, C and D are empirically defined constants used to define the shape of the polynomial
+  curves which govern the cyclic behavior of the discrete element. A different polynomial relationship is used to define the
+  loading and unloading paths allowing energy absorption through hysteresis. Coefficient E is used in the definition of the
+  path used to "jump" from the loading path to the unloading path (or vice versa) when a full hysteresis loop is not completed.
+  The load curve referenced is used to define the force displacement characteristics of the shear wall under monotonic loading.
+  The polynomials defining the cyclic behavior refer to this curve. On the second and subsequent loading / unloading cycles,
+  the shear wall will have reduced strength. The variable FSD is the sustained strength reduction factor.
+related:
+- '*ELEMENT_DISCRETE'
+notes: ''

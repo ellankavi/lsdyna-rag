@@ -1,0 +1,49 @@
+keyword: '*CONSTRAINED_RIGID_BODIES'
+category: CONSTRAINED
+pages:
+- 949
+- 950
+purpose: Merge two rigid bodies. One rigid body, called the slave rigid body, is merged to another one, called the master
+  rigid body. This command applies to parts comprised of *MAT_RIGID but not to nodal rigid bodies (*CONSTRAINED_NODAL_- RIGID_BODY).
+cards:
+- card: '1'
+  fields:
+  - name: PIDM
+    type: I
+    width: 10
+    default: none
+    desc: Master rigid body part ID; see *PART.
+  - name: PIDS
+    type: I
+    width: 10
+    default: none
+    desc: Slave rigid body part ID; see *PART.
+  - name: IFLAG
+    type: I
+    width: 10
+    default: '0'
+    desc: 'This flag is meaningful if and only if the inertia properties of the master part, PIDM, are defined in PART_INERTIA.
+      See Remark 1. EQ.1: Update the center-of-gravity, the translational mass, and the inertia matrix of PIDM to reflect
+      its merging with the slave rigid body (PIDS). EQ.0: The merged PIDS will not affect the properties defined in PART_INERTIA
+      for PIDM since it is assumed the properties already account for merged parts. The inertia properties of PIDS will be
+      computed from its nodal masses if the properties are not defined in a PART_IN- ERTIA definition.'
+remarks: '1. Inertial Properties. The slave rigid body is merged to the master rigid body. The inertial properties computed
+  by LS-DYNA are based on the combination of the master rigid body plus all the rigid bodies which are slaved to it unless
+  the inertial properties of the master rigid body are defined via the *PART_IN- ERTIA keyword in which case those properties
+  are used for the combination of the master and slave rigid bodies. Note that a master rigid body may have many slaves. 2.
+  Common Nodes. Independent rigid bodies must not share common nodes since each rigid body updates the motion of its nodes
+  independently of the other rigid bodies. If common nodes exist between rigid bodies, the rigid bodies sharing the nodes
+  must be merged. 3. Completely Separated Rigid Bodies. Completely separated rigid bodies that do not share any common nodal
+  points or boundaries may also be merged. All actions valid for the master rigid body, such as constraints and given velocity,
+  are now also valid for the newly-created rigid body. Example: $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $$$$ *CONSTRAINED_RIGID_BODIES $ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ $ $
+  Rigidly connect parts 35, 70, 71, and 72 to part 12. $ All parts must be defined as rigid. $ $ This example is used to make
+  a single rigid body out of the five parts $ that compose the back end of a vehicle. This was done to save cpu time $ and
+  was determined to be valid because the application was a frontal $ impact with insignificant rear end deformations. (The
+  cpu time saved $ was from making the parts rigid, not from merging them - merging was $ more of a convenience in this case
+  for post processing, for checking $ inertial properties, and for joining the parts.) $'
+related:
+- '*CONSTRAINED_NODAL'
+- '*MAT_RIGID'
+- '*PART_IN'
+notes: ''

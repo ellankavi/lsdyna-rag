@@ -1,0 +1,61 @@
+keyword: '*NODE_MERGE'
+category: NODE
+pages:
+- 2946
+- 2947
+purpose: Define a node and its coordinates in the global coordinate system. Also, the boundary conditions in global directions
+  can be specified. Generally, nodes are assigned to elements; however, exceptions are possible (see Remark 2 below). The
+  nodal point ID must be unique relative to other nodes defined in the *NODE section. The MERGE option is usually applied
+  to boundary nodes on disjoint parts and only applies to nodes defined when the merge option is invoked. With this option,
+  nodes with identical coordinates are replaced during the input phase by the first node encountered that shares the coordinate.
+  During the merging process a tolerance is used to determine whether a node should be merged. This tolerance can be defined
+  using the keyword *NODE_MERGE_TOLERANCE keyword, which is recommended over the default value. See the *NODE_MERGE_TOLERANCE
+  input description in the next section.
+cards:
+- card: '1'
+  fields:
+  - name: NID
+    type: I
+    width: 8
+    default: none
+    desc: Node number X x coordinate Y y coordinate Z z coordinate
+  - name: X
+    type: F
+    width: 16
+    default: '0.'
+  - name: Y
+    type: F
+    width: 16
+    default: '0.'
+  - name: Z
+    type: F
+    width: 16
+    default: '0.'
+  - name: TC
+    type: I
+    width: 8
+    default: '0'
+    desc: 'Translational Constraint: EQ.0: no constraints, EQ.1: constrained x displacement, EQ.2: constrained y displacement,
+      EQ.3: constrained z displacement, EQ.4: constrained x and y displacements, EQ.5: constrained y and z displacements,
+      EQ.6: constrained z and x displacements, EQ.7: constrained x, y, and z displacements.'
+  - name: RC
+    type: I
+    width: 8
+    default: '0'
+    desc: 'Rotational constraint: EQ.0: no constraints, EQ.1: constrained x rotation, EQ.2: constrained y rotation, EQ.3:
+      constrained z rotation, EQ.4: constrained x and y rotations, EQ.5: constrained y and z rotations, EQ.6: constrained
+      z and x rotations, EQ.7: constrained x, y, and z rotations.'
+remarks: 1. Boundary Conditions. Boundary conditions can also be defined on nodal points in a local (or global) system by
+  using the keyword *BOUNDARY_SPC. For other possibilities also see the *CONSTRAINED keyword section of the manual. No attempt
+  should be made to apply boundary conditions to nodes belonging to rigid bodies (see *MAT_RIGID for application of rigid
+  body constraints). 2. Massless Nodes. A node without an element or a mass attached to it will be assigned a very small amount
+  of mass and rotary inertia. Generally, massless nodes should not cause any problems but in rare cases may create stability
+  problems if these massless nodes interact with the structure. Warning messages are printed when massless nodes are found.
+  Also, massless nodes are used with rigid bodies to place joints, see *CONSTRAINED_EXTRA_- NODES_OPTION and *CONSTRAINED_NODAL_RIGID_BODY.
+related:
+- '*BOUNDARY_SPC'
+- '*CONSTRAINED_EXTRA'
+- '*CONSTRAINED_NODAL_RIGID_BODY'
+- '*MAT_RIGID'
+- '*NODE_MERGE_TOLERANCE'
+notes: ''

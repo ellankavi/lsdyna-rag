@@ -1,0 +1,58 @@
+keyword: '*EM_CONTACT'
+category: EM
+pages:
+- 213
+- 214
+purpose: Optional card used for defining and specifying options on electromagnetic contacts between two sets of parts. Generally
+  used with the *EM_CONTACT_RESIS- TANCE card. Fields left empty on this card default to the value of the equivalent field
+  for the *EM_CONTROL_CONTACT keyword.
+cards:
+- card: '1'
+  fields:
+  - name: CONTID
+    type: I
+    width: 10
+    default: none
+    desc: Electromagnetic contact ID
+  - name: DTYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Detection type (See Remark 2) EQ.0: Contact type 0 (Default). EQ.1: Contact type 1.'
+  - name: PSIDM
+    type: I
+    width: 10
+    default: none
+    desc: Master part set ID
+  - name: PSIDS
+    type: I
+    width: 10
+    default: none
+    desc: Slave part set ID EPSi Contact Coefficients for contact detection conditions. See discussion below.
+  - name: EPS1
+    type: F
+    width: 10
+    default: '0.3'
+  - name: EPS2
+    type: F
+    width: 10
+    default: '0.3'
+  - name: EPS3
+    type: F
+    width: 10
+    default: '0.3'
+  - name: D0
+    type: F
+    width: 10
+    default: None
+    desc: Contact condition 3 when COTYPE = 1.
+remarks: 'Contact is detected when all of the following three condition are satisfied: 1. Contact condition 1: n1. n2 ≤−1
+  + ε1 2. Contact condition 2: −ε2 ≤α1 ≤1 + ε2 −ε2 ≤α2 ≤1 + ε2 −ε2 ≤α3 ≤1 + ε2 With n1 and n2 the normal vectors of faces
+  f1 and f2 respectfully and P the projection of point a2 on face f1 with (α1, α2, α3) its local coordinates (See Figure 0-1).
+  3. Contact condition 3 depends on the contact type. a) For contact type 0: d≤ε3S1 where d is the distance between P and
+  a2 and where S1 the minimum side length: S1 = min[d(a1, b1), d(b1, c1), d(c1, a1)] b) For contact type 1 : d≤D0 Figure 0-1.
+  Contact detection conditions between two faces.'
+related:
+- '*EM_CONTACT_RESIS'
+- '*EM_CONTROL_CONTACT'
+notes: ''

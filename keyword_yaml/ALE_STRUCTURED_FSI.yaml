@@ -1,0 +1,81 @@
+keyword: '*ALE_STRUCTURED_FSI'
+category: ALE
+pages:
+- 589
+- 592
+purpose: Perform Fluid-Structure Interaction (FSI) between Lagrangian structures modeled by shell/solids and ALE multi-material
+  fluids using a structured ALE mesh (*ALE_STRUCTURED_MESH).
+cards:
+- card: '1'
+  fields:
+  - name: SLAVE
+    type: I
+    width: 10
+    default: none
+    desc: Set ID defining a part, part set, or segment set ID of the Lagrangian structure (see *PART, *SET_PART or *SET_SEG-
+      MENT).
+  - name: MASTER
+    type: I
+    width: 10
+    default: none
+    desc: Master set ID defining a part or part set ID of the Structured ALE mesh (see *PART).
+  - name: SSTYP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Set type of SLAVE: EQ.0: part set ID (PSID) EQ.1: part ID (PID) EQ.2: segment set ID (SGSID)'
+  - name: MSTYP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Set type of MASTER: EQ.0: part set ID (PSID) EQ.1: part ID (PID)'
+  - name: MCOUP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Multi-material(s) to be coupled (see Remark 1): EQ.0: couple with all multi-material groups. EQ.-N: -N is the ID
+      of *SET_MULTI-MATERIAL_GROUP.'
+- card: '2'
+  fields:
+  - name: START
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Start time for coupling
+  - name: END
+    type: F
+    width: 10
+    default: '1010'
+    desc: End time for coupling
+  - name: PFAC
+    type: F
+    width: 10
+    default: '0.1'
+    desc: 'Penalty factor. PFAC is a scale factor for scaling the estimated stiffness of the interacting (coupling) system.
+      It is used to compute the coupling forces to be distributed on the slave and master parts. GT.0: fraction of estimated
+      critical stiffness LT.0: PFAC must be an integer, and -PFAC is a load curve ID. The curve defines the coupling pressure
+      on the y-axis as a function of the penetration along the x-axis.'
+  - name: FLIP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'A Lagrangian segment will couple to fluid on only one side of the segment. The segment normal are assumed to point
+      toward the fluids to which it is coupled. If that is not the case, set "flip'' to 1. EQ.0: no action EQ.1: flip the
+      segment normal so it points toward fluids to be coupled.'
+remarks: 1. Multi-Material Coupling Option. MCOUP is used to specify which ALE multi-materials are to be coupled. In a typical
+  simulation we want to prevent some fluid(s) on one side of structure from penetrating through to the other side. In this
+  case, we would pick the AMMGs on one side and list them under * SET_MULTI-MATERIAL_GROUP card. Coupling to all materials
+  as activated by MCOUP = 0 is generally not recommended. LS-DYNA calculates the fluid coupling interface as the surface where
+  the sum of coupled ALE materials occupies a volume fraction equal to 50%. Since MCOUP = 0 couples to all materials, the
+  sum of all coupled ALE materials is, in this case, trivially 100%. Consequently, when MCOUP = 0, there will not be a fluid
+  interface with which to track leakage.
+related:
+- '*ALE_STRUC'
+- '*ALE_STRUCTURED_MESH'
+- '*CONSTRAINED_LA'
+- '*CONSTRAINED_LAGRANGE_IN_SOLID'
+- '*PART'
+- '*SET_MULTI'
+- '*SET_PART'
+- '*SET_SEG'
+notes: ''

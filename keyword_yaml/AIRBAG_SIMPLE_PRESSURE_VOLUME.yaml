@@ -1,0 +1,41 @@
+keyword: '*AIRBAG_SIMPLE_PRESSURE_VOLUME'
+category: AIRBAG
+pages:
+- 399
+- 401
+purpose: ''
+cards:
+- card: '3'
+  fields:
+  - name: CN
+    type: F
+    width: 10
+    default: none
+    desc: 'Coefficient. Define if the load curve ID, LCID, is unspecified. LT.0.0: |CN| is the load curve ID, which defines
+      the coefficient as a function of time.'
+  - name: BETA
+    type: F
+    width: 10
+    default: none
+    desc: Scale factor, β. Define if a load curve ID is not specified.
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: Optional load curve ID defining pressure as a function of relative volume.
+  - name: LCIDDR
+    type: I
+    width: 10
+    default: '0'
+    desc: Optional load curve ID defining the coefficient, CN, as a function of time during the dynamic relaxation phase.
+remarks: 'Pressure is calculated using the following: Pressure = β× CN Relative Volume Relative Volume = Current Volume Initial
+  Volume The pressure, therefore, is a function of the ratio of current volume to the initial volume. The constant, CN, is
+  used to establish a relationship known from the literature. The scale factor β is simply used to scale the given values.
+  This simple model can be used when an initial pressure is given and no leakage, no temperature, and no input mass flow is
+  assumed. A typical application is the modeling of air in automobile tires. The load curve, LCIDDR, can be used to ramp up
+  the pressure during the dynamic relaxation phase to avoid oscillations after the desired gas pressure is reached. In the
+  DEFINE_CURVE section this load curve must be flagged for dynamic relaxation. After initialization either the constant or
+  load curve ID, |CN|, is used to determine the pressure.'
+related:
+- '*AIRBAG_INTERACTION'
+notes: ''

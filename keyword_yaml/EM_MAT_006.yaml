@@ -1,0 +1,55 @@
+keyword: '*EM_MAT_006'
+category: EM
+pages:
+- 289
+- 290
+purpose: Define two conductivities per EM node for special applications (Randles Batmac).
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    default: none
+    desc: 'Material ID: refers to MID in the *PART card.'
+  - name: MTYPE
+    type: I
+    width: 10
+    default: none
+    desc: 'Defines the electromagnetism type of the material: EQ.0: Air or vacuum EQ.1: Insulator material: these materials
+      have the same electromagnetism behavior as EQ.0 EQ.5: Material associated to *EM_RANDLES_BATMAC SIGP/SIGN Conductivities
+      of the Positive/Negative current collector materials. EOSP/EOSN Optional ID of the EOS to be used for the two conductivities.'
+  - name: SIGP
+    type: F
+    width: 10
+    default: none
+  - name: EOSP
+    type: I
+    width: 10
+    default: none
+  - name: SIGN
+    type: F
+    width: 10
+    default: none
+  - name: EOSN
+    type: I
+    width: 10
+    default: none
+  - name: DEATHT
+    type: F
+    width: 10
+    default: 1.e28
+    desc: 'Death time for the material. After DEATHT, the material will no longer be considered a conductor and removed from
+      the EM solve. If a negative value is entered, a *DEFINE_FUNCTION will be expected. The following parameters are allowed:
+      (vx, vy, vz, temp, vol, mass, Ex, Ey, Ez, Bx, By, Bz, Fx, Fy, Fz, JHrate, time) . Fx, Fy, Fz refers to the Lorentz force
+      vector. A negative value returned by the *DEFINE_FUNCTION corresponds to a ''dead'' or inactive element. Once an element
+      has been removed from the EM solve, it cannot return. 3.92 (EM) LS-DYNA Version 980'
+remarks: '1. When this material is used in conjunction with the battery BatMac model, then the conductivities must be adjusted
+  by the current collector thickness ratio over the total thickness of the cell. For example, if np is the number of positive
+  current collectors, tp the thickness of each individual positive current collector and Th the total thickness of the cell,
+  then the conductivity for the positive current collector must be scaled by : np × tp Th ⁄ .'
+related:
+- '*DEFINE_FUNCTION'
+- '*EM_RANDLES_BATMAC'
+- '*PART'
+notes: ''

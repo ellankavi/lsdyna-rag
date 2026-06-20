@@ -1,0 +1,79 @@
+keyword: '*ALE_UP_SWITCH'
+category: ALE
+pages:
+- 625
+- 628
+purpose: For the simulation of airbag inflation process, this card allows the switching from an ALE computation to a control
+  volume (CV) or uniform pressure (UP) method at a user-defined switch time.
+cards:
+- card: '1'
+  fields:
+  - name: UPID
+    type: I
+    width: 10
+    default: '0'
+    desc: An ID defines a corresponding *AIRBAG_HYBRID_ID card for use in an ALE-method-switching-to-CV-method simulation.
+      The simulation starts with ALE computational method, then switches to a CV (or UP) method at some given time.
+  - name: SWTIME
+    type: F
+    width: 10
+    default: '1016'
+    desc: The time at which the computation does a switch from an ALE- method-to-CV-method. FSI_ID1, ...,
+- card: '2'
+  fields:
+  - name: FSI_ID1
+    type: I
+    width: 10
+    default: '0'
+  - name: FSI_ID2
+    type: I
+    width: 10
+    default: '0'
+  - name: FSI_ID3
+    type: I
+    width: 10
+    default: '0'
+  - name: FSI_ID4
+    type: I
+    width: 10
+    default: '0'
+  - name: FSI_ID5
+    type: I
+    width: 10
+    default: '0'
+  - name: FSI_ID6
+    type: I
+    width: 10
+    default: '0'
+  - name: FSI_ID7
+    type: I
+    width: 10
+    default: '0'
+  - name: FSI_ID8
+    type: I
+    width: 10
+    default: '0'
+    desc: Coupling IDs for one or more ALE fluid-structure-interaction (FSI)
+- card: '3'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    default: '0'
+  - name: SIDTYPE
+    type: I
+    width: 10
+    default: '0'
+  - name: MMGAIR MMGGAS
+    type: I
+    width: 10
+    default: '0'
+  - name: null
+    type: I
+    width: 10
+    default: '0'
+related:
+- '*AIRBAG_HY'
+- '*AIRBAG_HYBRID_ID'
+- '*CONSTRAINED_LAGRANGE_IN_SOLID_ID'
+notes: ''

@@ -1,0 +1,151 @@
+keyword: '*MAT_UNIFIED_CREEP_ORTHO'
+category: MAT
+pages:
+- 775
+- 778
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density Ei Young's moduli PRij Elastic Poisson's ratios Gij Elastic shear moduli A Stress coefficient N Stress
+      exponent M Time exponent
+  - name: E1
+    type: F
+    width: 10
+    default: none
+  - name: E2
+    type: F
+    width: 10
+    default: none
+  - name: E3
+    type: F
+    width: 10
+    default: none
+  - name: PR21
+    type: F
+    width: 10
+    default: none
+  - name: PR31
+    type: F
+    width: 10
+    default: none
+  - name: PR32
+    type: F
+    width: 10
+    default: none
+- card: '2'
+  fields:
+  - name: G12
+    type: F
+    width: 10
+    default: none
+  - name: G23
+    type: F
+    width: 10
+    default: none
+  - name: G13
+    type: F
+    width: 10
+    default: none
+  - name: A
+    type: F
+    width: 10
+    default: none
+  - name: N
+    type: F
+    width: 10
+    default: none
+  - name: M
+    type: F
+    width: 10
+    default: none
+- card: '3'
+  fields:
+  - name: AOPT
+    type: F
+    width: 10
+    default: none
+    desc: 'Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description): EQ.0.0: Locally orthotropic
+      with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI-'
+  - name: MACF
+    type: F
+    width: 10
+    default: none
+    desc: 'Material axes change flag for brick elements: EQ.1: No change, default EQ.2: Switch material axes a and b EQ.3:
+      Switch material axes a and c EQ.4: Switch material axes b and c XP, YP, ZP Define coordinates of point p for AOPT =
+      1 and 4 A1, A2, A3 Define components of vector a for AOPT = 2 V1, V2, V3 Define components of vector v for AOPT = 3
+      and 4 D1, D2, D3 Define components of vector d for AOPT = 2'
+  - name: XP
+    type: F
+    width: 10
+    default: none
+  - name: YP
+    type: F
+    width: 10
+    default: none
+  - name: ZP
+    type: F
+    width: 10
+    default: none
+  - name: A1
+    type: F
+    width: 10
+    default: none
+  - name: A2
+    type: F
+    width: 10
+    default: none
+  - name: A3
+    type: F
+    width: 10
+    default: none
+- card: '4'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+    default: none
+  - name: V2
+    type: F
+    width: 10
+    default: none
+  - name: V3
+    type: F
+    width: 10
+    default: none
+  - name: D1
+    type: F
+    width: 10
+    default: none
+  - name: D2
+    type: F
+    width: 10
+    default: none
+  - name: D3
+    type: F
+    width: 10
+    default: none
+remarks: 'The stress-strain relationship is based on an additive split of the strain, ε̇ = ε̇e+ ε̇c . Here, the multiaxial
+  creep strain is given by ε̇c= ε̅ċ 2s 3σ̅̅̅̅ , and ε̅c is the effective creep strain, s the deviatoric stress s= σ−1 3 tr(σ)I
+  . and σ̅̅̅̅ the effective stress σ̅̅̅̅ = √3 2 s: s . The effective creep strain is given by ε̅ċ = Aσ̅̅̅̅NtM, where A, N,
+  and M are constants. The stress increment is given by ∆σ= C∆εe= C(∆ε−∆εc), where the constitutive matrix C is taken as orthotropic
+  and can be represented in Voigt notation by its inverse as C−1 = ⎣ ⎢⎢⎢⎢⎢⎢⎢⎢⎢⎢⎢⎢⎢⎢⎢⎢⎡ 1 E1 −υ21 E2 −υ31 E3 −υ12 E1 1 E2 −υ32
+  E3 −υ13 E1 −υ23 E2 1 E3 1 G12 1 G23 1 G13⎦ ⎥⎥⎥⎥⎥⎥⎥⎥⎥⎥⎥⎥⎥⎥⎥⎥⎤ .'
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_SHELL_BETA'
+- '*MAT_UNIFIED_CREEP_ORTHO'
+- '*PART'
+notes: ''

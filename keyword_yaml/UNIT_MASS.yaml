@@ -1,0 +1,43 @@
+keyword: '*UNIT_MASS'
+category: UNIT
+pages:
+- 3268
+- 3269
+purpose: Specify a new user mass unit to make it available for use in the current keyword input deck.
+cards:
+- card: '1'
+  fields:
+  - name: MASS_UNIT
+    type: A
+    width: 10
+    default: none
+    desc: Name of new mass unit
+  - name: MASS_SCALE
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Scale factor to convert from this new mass unit to kilograms
+- card: '1'
+  fields:
+  - name: TEMP_UNIT
+    type: A
+    width: 10
+    default: none
+  - name: TEMP_SCALE
+    type: F
+    width: 10
+    default: '1.0'
+  - name: TEMP_SHIFT
+    type: F
+    width: 10
+    default: '0.0'
+remarks: '1. Conversion Factor. The scale factor should be such that: [kg] = MASS_SCALE × [MASS_UNIT] . Purpose: Specify a
+  new user temperature unit to make it available for use in the current keyword input deck. Card 1 1 2 3 4 5 6 7 8 Variable
+  TEMP_UNIT TEMP_SCALE TEMP_SHIFT Type A F F Default none 1.0 0.0 VARIABLE DESCRIPTION TEMP_UNIT Name of new temperature unit
+  TEMP_SCALE Scale factor to convert from this new temperature unit to degrees Kelvin TEMP_SHIFT Shift to apply to a temperature
+  in this new temperature unit before applying the TEMP_SCALE scaling to obtain degrees Kelvin Remarks: 1. Unit Conversion.
+  As the only unit specification that can include a shift, the new temperature unit must satisfy this relation, where [K]
+  represents degrees Kelvin: [K] = TEMP_SCALE × ( [TEMP_UNIT] + TEMP_SHIFT)'
+related:
+- '*UNIT'
+notes: ''

@@ -1,0 +1,88 @@
+keyword: '*MAT_SIMPLIFIED_JOHNSON_COOK'
+category: MAT
+pages:
+- 671
+- 673
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density E Young's modulus
+  - name: E
+    type: F
+    width: 10
+    default: none
+  - name: PR
+    type: F
+    width: 10
+    default: none
+    desc: Poisson's ratio
+  - name: VP
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Formulation for rate effects: EQ.0.0: scale yield stress (default) EQ.1.0: viscoplastic formulation This option
+      applies only to the 4-node shell and 8-node thick shell if and only if through thickness integration is used. A See
+      Remark 1. B See Remark 1. N See Remark 1. C See Remark 1.'
+- card: '2'
+  fields:
+  - name: A
+    type: F
+    width: 10
+    default: none
+  - name: B
+    type: F
+    width: 10
+    default: '0.0'
+  - name: N
+    type: F
+    width: 10
+    default: '0.0'
+  - name: C
+    type: F
+    width: 10
+    default: '0.0'
+  - name: PSFAIL
+    type: F
+    width: 10
+    default: '1017'
+    desc: Effective plastic strain at failure. If zero, failure is not considered.
+  - name: SIGMAX
+    type: F
+    width: 10
+    default: SIGSAT
+    desc: Maximum stress obtainable from work hardening before rate effects are added (optional). This option is ignored if
+      VP = 1.0
+  - name: SIGSAT
+    type: F
+    width: 10
+    default: '1028'
+    desc: Saturation stress which limits the maximum value of effective stress which can develop after rate effects are added
+      (optional).
+  - name: EPSO
+    type: F
+    width: 10
+    default: '1.0'
+remarks: '1. Flow Stress. Johnson and Cook express the flow stress as σy= (A+ Bε̅ pn ) (1 + Cln ε∗̇ ) where A, B, and C are
+  input constants and ε̅p is the effective plastic strain. ε∗̇ is the normalized effective strain rate: ε∗̇ = ε̅̇ EPS0 . The
+  maximum stress is limited by SIGMAX and SIGSAT by: σy= min {min [A+ Bε̅ pn , SIGMAX] (1 + cln ε∗̇ ), SIGSAT} . Failure occurs
+  when the effective plastic strain exceeds PSFAIL. 2. Viscoplastic. If the viscoplastic option is active (VP = 1.0), the
+  parameters SIGMAX and SIGSAT are ignored since these parameters make convergence of the plastic strain iteration loop difficult
+  to achieve. The viscoplastic option replaces the effective strain rate in the forgoing equations by the effective plastic
+  strain rate. Numerical noise is substantially reduced by the viscoplastic formulation. 3. STOCHASTIC. The STOCHASTIC option
+  allows spatially varying yield and failure behavior. See *DEFINE_STOCHASTIC_VARIATION for additional information.'
+related:
+- '*DEFINE_STOCHASTIC_VARIATION'
+- '*MAT_SIMPLIFIED_JOHNSON_COOK'
+- '*PART'
+- '*SECTION_SHELL'
+notes: ''

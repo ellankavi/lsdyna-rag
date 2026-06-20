@@ -1,0 +1,35 @@
+keyword: '*DEFINE_SPH_ACTIVE_REGION'
+category: DEFINE
+pages:
+- 2148
+- 2152
+purpose: The purpose of this keyword is to increase the efficiency of the SPH method's neighborhood search algorithm by specifying
+  an active region. All SPH elements located outside of the active region are deactivated. This card supports active regions
+  consisting of the volume bounded by two closed surfaces (boxes, centered cylinders, and centered spheres are currently supported).
+  Once the SPH particle is deactivated, it will stay inactive.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    default: none
+    desc: Part Set ID/Part ID
+  - name: TYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'EQ.0: Part set EQ.1: Part'
+  - name: STYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Type of the region. EQ.0: Rectangular box EQ.1: Cylinder EQ.2: Sphere'
+  - name: CYCLE
+    type: I
+    width: 10
+    default: '1'
+    desc: Number of cycles between each check
+related:
+- '*DEFINE'
+notes: ''

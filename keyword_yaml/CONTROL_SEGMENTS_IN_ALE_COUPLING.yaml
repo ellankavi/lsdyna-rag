@@ -1,0 +1,74 @@
+keyword: '*CONTROL_SEGMENTS_IN_ALE_COUPLING'
+category: CONTROL
+pages:
+- 1623
+- 1625
+purpose: Deactivate segments in the ALE penalty coupling (see CTYPE = 4, 5 and 6 in *CONSTRAINED_LAGRANGE_IN_SOLID) if the
+  segments are face to face with other segments. By default, all the segments (element faces with 4 or 3 nodes in 3D or element
+  sides with 2 nodes in 2D) search for the ALE material interface involved in the coupling. If the interface is close to a
+  segment, penalty coupling forces are applied on both to keep them together. Some segments might not need to be involved
+  in the coupling if they face another segment. For example, let 2 side-by-side cubic structures have element faces in contact.
+  As long as these segments face each other, they do not need to apply coupling forces on the material interface. In this
+  particular example, if inside segments near the corners were to drag the material interfaces to them, leakages could occur;
+  see Figure 12-85.
+cards:
+- card: '1'
+  optional: true
+  fields:
+  - name: RANKEY
+    type: I
+    width: 10
+    default: '0'
+    desc: Instantiation of *CONSTRAINED_LAGRANGE_IN_SOLID in the input deck controlled by this keyword (see Remarks 1 and
+      2). For example, if RANKEY = 2, then the second *CONSTRAINED_LA- GRANG_IN_SOLID definition is controlled by this keyword.
+  - name: SEGSET
+    type: I
+    width: 10
+    default: '0'
+    desc: Set ID of *SET_SEGMENT (see Remark 2)
+  - name: NCYCHK
+    type: I
+    width: 10
+    default: '10'
+    desc: Number of cycles between checks to activate/deactivate coupling segments (see Remark 3)
+  - name: SYM
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag to deactivate coupling segments with normal boundary constraints. EQ.0: Off EQ.1: On'
+- card: '2'
+  fields:
+  - name: NINTHK
+    type: I
+    width: 10
+    default: '0'
+    desc: Minimum number of coupling points in contact to deactivate the segment (see Remark 4).
+  - name: CONTHK
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Contact thickness (see Remark 5)
+remarks: 1. Keyword without Data Cards. If *CONTROL_SEGMENTS_IN_ALE_COU- PLING is included without any data cards, namely,
+  Cards 1 and 2, all the Figure 12-85. An example of when penalty coupling should be deactivated for certain segments. *CONSTRAINED_LAGRANGE_IN_SOLID
+  keywords are controlled by *CONTROL_SEGMENTS_IN_ALE_COUPLING. 2. Segment Sets. The RANKEYth *CONSTRAINED_LAGRANGE_IN_SOLID
+  keyword definition in the keyword deck determines the segment set controlled by *CONTROL_SEGMENTS_IN_ALE_COUPLING. The parameter
+  SLAVE with SSTYP = 2 in *CONSTRAINED_LAGRANGE_IN_SOLID is a segment set. If SSTYP < 2, SLAVE is a part or part set. However,
+  the segments of these parts are still generated during the initialization. If RANKEY and SEGSET are both nonzero, the segments
+  common to RANKEY and SEGSET will be controlled. If RANKEY and SEGSET do not have segments in common, their segment lists
+  will both be controlled. 3. Check Frequency. The parameter NBKT in *CONTROL_ALE controls how often the bucket sorting to
+  search segments in contact is updated. 4. Coupling Points. NQUAD in *CONSTRAINED_LAGRANGE_IN_SOLID defines the number of
+  coupling points by segment (NQUAD × NQUAD in 3D and NQUAD in 2D). If NINTHK = 0, all the coupling points of a segment should
+  be in contact to deactivate it. 5. Contact Thickness. For this keyword, a segment, SG1, is in contact with another segment,
+  SG2, if at least one coupling point of SG1 is inside a cylinder formed by SG2's area as its base and SG2's normal as its
+  generatrix (see *SET_- SEGMENT for the normal definition). The cylinder height is CONTHK. If CONTHK = 0 and the segment
+  is attached to a shell (or beam in 2D), CONTHK by default is half the element thickness. If CONTHK = 0 and the segment is
+  attached to a solid (or shell in 2D), CONTHK by default is a thousandth of the largest segment diagonal.
+related:
+- '*ALE_MULTI'
+- '*CONSTRAINED_LA'
+- '*CONSTRAINED_LAGRANGE_IN_SOLID'
+- '*CONTROL_ALE'
+- '*CONTROL_SEGMENTS_IN_ALE_COU'
+- '*SET_SEG'
+- '*SET_SEGMENT'
+notes: ''

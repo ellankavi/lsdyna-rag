@@ -1,0 +1,225 @@
+keyword: '*MAT_JOHNSON_COOK_STOCHASTIC'
+category: MAT
+pages:
+- 245
+- 252
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label not must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density G Shear modulus. G and an equation-of-state are required for element types that use a 3D stress update,
+      such as solids, 2D shell forms 13-15, and tshell forms 3, 5, and 7. For other element types, G is ignored, and E and
+      PR must be provided. E Young's Modulus (see note above pertaining to G)
+  - name: G
+    type: F
+    width: 10
+    default: none
+  - name: E
+    type: F
+    width: 10
+    default: none
+  - name: PR
+    type: F
+    width: 10
+    default: none
+    desc: Poisson's ratio (see note above pertaining to G)
+  - name: DTF
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Minimum time step size for automatic element deletion (shell elements). The element will be deleted when the solution
+      time step size drops below DTF × TSSFAC where TSSFAC is the time step scale factor defined by *CONTROL_TIMESTEP.
+  - name: VP
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Formulation for rate effects: EQ.0.0: scale yield stress (default) EQ.1.0: viscoplastic formulation'
+  - name: RATEOP
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Form of strain-rate term. RATEOP is ignored if VP = 0. EQ.0.0: log-linear Johnson-Cook (default) EQ.1.0: log-quadratic
+      Huh-Kang (2 parameters) EQ.2.0: exponential Allen-Rule-Jones EQ.3.0: exponential Cowper-Symonds (2 parameters) EQ.4.0:
+      nonlinear rate coefficient (2 parameters)'
+- card: '2'
+  fields:
+  - name: A
+    type: F
+    width: 10
+    default: none
+  - name: B
+    type: F
+    width: 10
+    default: '0.0'
+  - name: N
+    type: F
+    width: 10
+    default: '0.0'
+  - name: C
+    type: F
+    width: 10
+    default: '0.0'
+  - name: M
+    type: F
+    width: 10
+    default: none
+  - name: TM
+    type: F
+    width: 10
+    default: none
+    desc: Melt temperature
+  - name: TR
+    type: F
+    width: 10
+    default: none
+    desc: Room temperature
+  - name: EPS0
+    type: F
+    width: 10
+    default: none
+    desc: Quasi-static threshold strain rate. Ideally, this value represents the highest strain rate for which no rate adjustment
+      to the flow stress is needed and is input in units of [time]−1. For example, if strain rate effects on the flow stress
+      first become apparent at strain rates greater than 10−2 s−1, and the system of units for the model input is {kg, mm,
+      ms}, then EPSO should be set to 10-5.
+- card: '3'
+  fields:
+  - name: CP
+    type: F
+    width: 10
+    default: none
+    desc: Specific heat (superseded by heat capacity in *MAT_THER- MAL_OPTION if a coupled thermal/structural analysis)
+  - name: PC
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Tensile failure stress or tensile pressure cutoff (PC < 0.0)
+  - name: SPALL
+    type: F
+    width: 10
+    default: '2.0'
+    desc: 'Spall type: EQ.0.0: Set to "2.0" (default). EQ.1.0: Tensile pressure is limited by PC, that is, p is always ≥ PC.
+      Shell Element Specific Behavior: EQ.2.0: Shell elements are deleted when σmax ≥−PC. EQ.3.0: Shell elements are deleted
+      when p< PC. Solid Element Specific Behavior EQ.2.0: For solid elements σmax ≥−PC resets tensile stresses to zero. Compressive
+      stress are still allowed. EQ.3.0: For solid elements p< PC resets the pressure to zero thereby disallowing tensile pressure.'
+  - name: IT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Plastic strain iteration option. This input applies to solid elements only since it is always necessary to iterate
+      for the shell element plane stress condition. EQ.0.0: no iterations (default) EQ.1.0: accurate iterative solution for
+      plastic strain. Much more expensive than default. D1 - D5 Failure parameters; see equations below. A negative input
+      of D3 will be converted to its absolute value. C2/P/XNP Optional strain-rate parameter. Field Var Model'
+  - name: D1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: D2
+    type: F
+    width: 10
+    default: '0.0'
+  - name: D3
+    type: F
+    width: 10
+    default: '0.0'
+  - name: D4
+    type: F
+    width: 10
+    default: '0.0'
+- card: '4'
+  fields:
+  - name: D5
+    type: F
+    width: 10
+    default: '0.0'
+  - name: C2/P/XNP
+    type: F
+    width: 10
+    default: '0.0'
+  - name: EROD
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Erosion flag: EQ.0.0: element erosion allowed (default). NE.0.0: element does not erode; deviatoric stresses set
+      to zero when element fails.'
+  - name: EFMIN
+    type: F
+    width: 10
+    default: 10-6
+    desc: The lower bound for calculated strain at fracture (see equation)
+  - name: NUMINT
+    type: F
+    width: 10
+    default: '0.'
+    desc: Number of through thickness integration points which must fail before the shell element is deleted. (If zero, all
+      points must fail.) Since nodal fiber rotations limit strains at active integration points, the default, which is to
+      require that all integration points fail, is not recommended, because elements undergoing large strain are often not
+      deleted using this criterion. Better results may be obtained when NUMINT is set to 1 or a number less than one half
+      of the number of through thickness points. For example, if four through thickness points are used, NUMINT should not
+      exceed 2, even for fully integrated shells which have 16 integration points.
+remarks: '1. Flow Stress. Johnson and Cook express the flow stress as σy= (A+ Bε̅pn)(1 + cln ε̇∗)(1 −T∗m) , where A, B, c,
+  n, and m= input constants ε̅p= effective plastic strain ε̇∗ = ⎩{{⎨ {{⎧ ε̅̇ EPS0 for VP = 0 (normalized effective total strain-rate)
+  ε̅̇p EPS0 for VP = 1 (normalized effective plastic strain rate) T∗= homologous temperature = T−Troom Tmelt −Troom The quantity
+  T−Troom is stored as extra history variable 5. In the case of a mechanical-only analysis, this is the adiabatic temperature
+  increase calculated as T−Troom = internal energy (Cp × ρ × Vo) , where Cp and ρ= input constants Vo= initial volume In a
+  coupled thermal/mechanical analysis, T − Troom includes heating/cooling from all sources, not just adiabatic heating from
+  the internal energy. Constants for a variety of materials are provided in Johnson and Cook [1983]. A fully viscoplastic
+  formulation is optional (VP) which incorporates the rate equations within the yield surface. An additional cost is incurred,
+  but the improvement in the results can be dramatic. Due to nonlinearity in the dependence of flow stress on plastic strain,
+  an accurate value of the flow stress requires iteration for the increment in plastic strain. However, by using a Taylor
+  series expansion with linearization about the current time, we can solve for σy with sufficient accuracy to avoid iteration.
+  2. Strain at Fracture. The strain at fracture is given by εf= max([D1 + D2expD3σ∗][1 + D4lnε̇∗][1 + D5T∗], EFMIN) , where
+  σ∗ is the ratio of pressure divided by effective stress σ∗= p σeff . Fracture occurs when the damage parameter, D= ∑Δεp
+  εf , reaches the value of 1. D is stored as extra history variable 4 in shell elements and extra history variable 6 in solid
+  elements. 3. Spall Models. A choice of three spall models is offered to represent material splitting, cracking, and failure
+  under tensile loads: a) Pressure Limit Model. The pressure limit model limits the minimum hydrostatic pressure to the specified
+  value, p≥pmin. If the calculated pressure is more tensile than this limit, the pressure is reset to pmin. This option is
+  not strictly a spall model since the deviatoric stresses are unaffected by the pressure reaching the tensile cutoff and
+  the pressure cutoff value pmin remains unchanged throughout the analysis. b) Maximum Principal Stress Model. The maximum
+  principal stress spall model detects spall if the maximum principal stress, σmax, exceeds the limiting value σp. Once spall
+  in solids is detected with this model, the deviatoric stresses are reset to zero, and no hydrostatic tension is permitted.
+  If tensile pressures are calculated, they are reset to 0 in the spalled material. Thus, the spalled material behaves as
+  rubble. c) Hydrostatic Tension Model. The hydrostatic tension spall model detects spall if the pressure becomes more tensile
+  than the specified limit, pmin. Once spall in solids is detected with this model, the deviatoric stresses are set to zero,
+  and the pressure is required to be compressive. If hydrostatic tension is calculated, then the pressure is reset to 0 for
+  that element. 4. Shell Element Deletion. In addition to the above failure criterion, this material model also supports a
+  shell element deletion criterion based on the maximum stable time step size for the element, Δtmax. Generally, Δtmax goes
+  down as the element becomes more distorted. To assure stability of time integration, the global LS-DYNA time step is the
+  minimum of the Δtmax values calculated for all elements in the model. Using this option allows the selective deletion of
+  elements whose time step, Δtmax, has fallen below the specified minimum time step, Δtcrit. Elements which are severely distorted
+  often indicate that material has failed and supports little load, but these same elements may have very small time steps
+  and, therefore, control the cost of the analysis. This option allows these highly distorted elements to be deleted from
+  the calculation, and, therefore, the analysis can proceed at a larger time step, and, thus, at a reduced cost. Deleted elements
+  do not carry any load and are deleted from all applica- ble slide surface definitions. Clearly, this option must be judiciously
+  used to obtain accurate results at a minimum cost. 5. Validity. Material type 15 is applicable to the high rate deformation
+  of many materials including most metals. Unlike the Steinberg-Guinan model, the Johnson-Cook model remains valid down to
+  lower strain rates and even into the quasistatic regime. Typical applications include explosive metal forming, ballistic
+  penetration, and impact. 6. Optional Strain Rate Forms. The standard Johnson-Cook strain rate term is linear in the logarithm
+  of the strain rate: 1 + Cln ε̇∗ Some additional data fitting capability can be obtained by using the quadratic form proposed
+  by Huh & Kang [2002]: 1 + Cln ε̇∗+ C2(ln ε̇∗)2 Three additional exponential forms are available, one due to Allen, Rule
+  & Jones [1997]: (ε̇∗)c , the Cowper-Symonds-like [1958] form: 1 + ( ε̇eff p C) 1 P , and the nonlinear rate coefficient,
+  1 + C(εeff p) n′ ln ε̇∗. The four additional rate forms (RATEOP = 1, 2, 3 or 4) are currently available for solid and shell
+  elements but only when the viscoplastic rate option is active (VP = 1). If VP is set to zero, RATEOP is ignored. See Huh
+  and Kang [2002], Allen, Rule, and Jones [1997], and Cowper and Symonds [1958]. 7. STOCHASTIC Option. The STOCHASTIC option
+  allows spatially varying yield and failure behavior. See *DEFINE_STOCHASTIC_VARIATION for additional information. 8. History
+  Variables. The following extra history variables may be output to the d3plot file (see *DATABASE_EXTENT_BINARY). History
+  Variable # Description for Shell Elements Description for Solid Elements 1 Failure value History Variable # Description
+  for Shell Elements Description for Solid Elements 3 Current pressure cutoff 4 Damage parameter, D 5 Temperature change,
+  T−Troom Temperature change, T−Troom 6 Failure strain Damage parameter, D'
+related:
+- '*CONTROL_TIMESTEP'
+- '*DATABASE_EXTENT_BINARY'
+- '*DEFINE_STOCHASTIC_VARIATION'
+- '*MAT_JOHNSON_COOK'
+- '*MAT_SIMPLIFIED_JOHNSON'
+- '*MAT_THER'
+- '*PART'
+notes: ''

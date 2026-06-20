@@ -1,0 +1,163 @@
+keyword: '*MAT_HEART_TISSUE'
+category: MAT
+pages:
+- 879
+- 883
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density C Diastolic material coefficient
+  - name: C
+    type: F
+    width: 10
+  - name: B1
+    type: F
+    width: 10
+    desc: b1, diastolic material coefficient
+  - name: B2
+    type: F
+    width: 10
+    desc: b2, diastolic material coefficient
+  - name: B3
+    type: F
+    width: 10
+    desc: b3, diastolic material coefficient P Pressure in the muscle tissue B Systolic material coefficient. Omit for the
+      earlier model.
+  - name: P
+    type: F
+    width: 10
+  - name: B
+    type: F
+    width: 10
+- card: '2'
+  fields:
+  - name: L0
+    type: F
+    width: 10
+    desc: l0, sarcomere length at which no active tension develops. Omit for the earlier model.
+  - name: CA0MAX
+    type: I
+    width: 10
+    desc: (Ca0)max, maximum peak intracellular calcium concentrate. Omit for the earlier model.
+  - name: LR
+    type: null
+    width: 10
+    desc: lR, Stress-free sarcomere length. Omit for the earlier model. M Systolic material coefficient. Omit for the earlier
+      model.
+  - name: M
+    type: null
+    width: 10
+  - name: BB
+    type: null
+    width: 10
+    desc: Systolic material coefficient. Omit for the earlier model.
+  - name: CA0
+    type: null
+    width: 10
+    desc: Ca0, peak intracellular calcium concentration. Omit for the earlier model.
+  - name: TMAX
+    type: null
+    width: 10
+    desc: Tmax, maximum isometric tension achieved at the longest sarcomere length. Omit for the earlier model.
+  - name: TACT
+    type: null
+    width: 10
+    desc: tact, time at which active contraction initiates. Omit for the earlier model
+- card: '3'
+  fields:
+  - name: AOPT
+    type: F
+    width: 10
+    desc: 'Material axes option (see MAT_OPTION TROPIC_ELASTIC for a more complete description): EQ.0.0: locally orthotropic
+      with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES. EQ.1.0: locally orthotropic
+      with material axes determined by a point in space and the global location of the element center; this is the a-direction.
+      EQ.2.0: globally orthotropic with material axes determined by vectors defined below, as with *DEFINE_COORDI- NATE_VECTOR.
+      EQ.3.0: locally orthotropic material axes determined by rotating the material axes about the element normal by an angle,
+      BETA, from a line in the plane of the element defined by the cross product of the vector, v, with the element normal.
+      EQ.4.0: locally orthotropic in cylindrical coordinate system with the material axes determined by a vector, v, and an
+      originating point, p, which define the centerline axis. LT.0.0: the absolute value of AOPT is a coordinate system ID
+      number (CID on *DEFINE_COORDINATE_NODES, *DEFINE_COORDINATE_SYSTEM or *DEFINE_CO- ORDINATE_VECTOR). Available in R3
+      version of 971 and later.'
+  - name: MACF
+    type: I
+    width: 10
+    desc: 'Material axes change flag for brick elements: EQ.1: No change, default, EQ.2: switch material axes a and b, EQ.3:
+      switch material axes a and c, EQ.4: switch material axes b and c. XP, YP, ZP Coordinates of point p for AOPT = 1 and
+      4 A1, A2, A3 Components of vector a for AOPT = 2 D1, D2, D3 Components of vector d for AOPT = 2 V1, V2, V3 Components
+      of vector v for AOPT = 3 and 4'
+- card: '4'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+  - name: YP
+    type: F
+    width: 10
+  - name: ZP
+    type: F
+    width: 10
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+- card: '5'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+  - name: V2
+    type: F
+    width: 10
+  - name: V3
+    type: F
+    width: 10
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+  - name: BETA
+    type: F
+    width: 10
+    desc: Material angle in degrees for AOPT = 3. BETA may be overridden on the element card; see *ELEMENT_SOLID_ORTHO.
+remarks: 1. Tissue Model. The tissue model is described in terms of the energy functional that is transversely isotropic with
+  respect to the local fiber direction, W= C 2 (eQ−1) Q= bfE11 2 + bt(E22 2 + E33 2 + E23 2 + E32 2 ) + bfs(E12 2 + E21 2
+  + E13 2 + E31 2 ) Here C, bf, bt, and bfs are material parameters and E is the Lagrange-Green strain. The systolic contraction
+  is modeled as the sum of the passive stress derived from the strain energy function and an active fiber directional component,
+  T0, which is a function of time, t, S= ∂W ∂E−pJC−1 + T0{t, Ca0, l} σ= 1 JFSFT with S, the second Piola-Kirchoff stress tensor;
+  C, the right Cauchy-Green deformation tensor; J, the Jacobian of the deformation gradient tensor F; and σ, the Cauchy stress
+  tensor. The active fiber directional stress component is defined by a time-varying elastance model, which at end-systole,
+  is reduced to T0 = Tmax Ca0 2 Ca0 2 + ECa50 2 Ct Here, Tmax is the maximum isometric tension achieved at the longest sarcomere
+  length and maximum peak intracellular calcium concentration. The length-dependent calcium sensitivity and internal variable
+  is given by, ECa50 = (Ca0)max √exp[B(l−l0] −1 Ct= 1/2(1 −cos w) l= lR√2E11 + 1 w= π0.25 + tr tr tr= ml+ bb A cross-fiber,
+  in-plane stress equivalent to 40% of that along the myocardial fiber direction is added. 2. Older Tissue Model. The earlier
+  tissue model is described in terms of the energy functional in terms of the Green strain components, Eij, W(E) = C 2 (eQ−1)
+  + 1 2 P(I3 −1) Q= b1E11 2 + b2(E22 2 + E33 2 + E23 2 + E32 2 ) + b3(E12 2 + E21 2 + E13 2 + E31 2 ) The Green components
+  are modified to eliminate any effects of volumetric work following the procedures of Ogden. See the paper by Guccione et
+  al [1991] for more detail.
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_SOLID_ORTHO'
+- '*MAT_HEART_TISSUE'
+- '*PART'
+notes: ''

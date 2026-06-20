@@ -1,0 +1,55 @@
+keyword: '*ICFD_DATABASE_DRAG_{OPTION}'
+category: ICFD
+pages:
+- 412
+- 413
+purpose: This keyword enables the computation of drag forces over given surface parts of the model. If multiple keywords are
+  given, the forces over the PID surfaces are given in separate files and are also added and output in a separate file.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part ID of the surface where the drag force will be computed.
+  - name: CPID
+    type: I
+    width: 10
+    default: none
+    desc: Center point ID used for the calculation of the force's moment. By default the reference frame center is used is
+      0= (0, 0, 0).
+  - name: DTOUT
+    type: F
+    width: 10
+    default: '0.'
+    desc: Time interval to print the output. If DTOUT is equal to 0.0, then the ICFD timestep will be used.
+  - name: PEROUT
+    type: I
+    width: 10
+    default: '0'
+    desc: Outputs the contribution of the different elements on the total drag in fractions of the total drag in the d3plots.
+  - name: DIVI
+    type: I
+    width: 10
+    default: '10'
+    desc: Number of drag divisions for PEROUT. Default is 10 which means the contributions will be grouped in 10 deciles.
+  - name: ELOUT
+    type: I
+    width: 10
+    default: '0'
+    desc: Outputs the drag value of each element in the d3plots.
+  - name: SSOUT
+    type: I
+    width: 10
+    default: '0'
+    desc: Outputs the pressure loads caused by the fluid on each solid segment set in keyword format. FSI needs to be activated.
+remarks: '1. The file name for this database is icfdragi for instantaneous drag and icfdraga for the drag computed using average
+  values of pressure and velocities. 2. The output contains: a) "Fpx" , "Fpy", and "Fpz" refer to the three components of
+  the pressure drag force Fp= ∫PdA, where P is the pressure and A the surface area. b) "Fvx", "Fxy", and "Fvz" refer to the
+  three components of the viscous drag force Fv= ∫μ∂u ∂y dA. where ∂u ∂y is the shear velocity at the wall, μ is the viscosity
+  and A is the surface area. c) "Mpx", "Mpy", "Mpz", "Mvx", "Mvy", and "Mvz" refer to the three components of the pressure
+  and viscous force moments respectively.'
+related:
+- '*ICFD_DATABASE_DRAG'
+notes: ''

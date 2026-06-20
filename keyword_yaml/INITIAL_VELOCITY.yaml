@@ -1,0 +1,102 @@
+keyword: '*INITIAL_VELOCITY'
+category: INITIAL
+pages:
+- 2639
+- 2641
+purpose: Define initial nodal point velocities using nodal set ID's. This may also be used for sets in which some nodes have
+  other velocities. See NSIDEX below.
+cards:
+- card: '1'
+  fields:
+  - name: NSID
+    type: I
+    width: 10
+    default: see_below
+    desc: Nodal set ID, see *SET_NODES, containing nodes for initial velocity. If NSID = 0, the initial velocity is applied
+      to all nodes.
+  - name: NSIDEX
+    type: I
+    width: 10
+    default: '{∅}'
+    desc: Nodal set ID, see *SET_NODES, containing nodes that are exempted from the imposed velocities and may have other
+      initial velocities.
+  - name: BOXID
+    type: I
+    width: 10
+    default: '0'
+    desc: All nodes in box which belong to NSID are initialized. Nodes outside the box are not initialized. Exempted nodes
+      are initialized to velocities defined by VXE, VYE, and VZE below, regardless of their location relative to the box.
+  - name: IRIGID
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Option to overwrite rigid body velocities defined on *PART_IN- ERTIA or *CONSTRAINED_NODAL_RIGID_BODY_INERTIA cards.
+      GE.1: part set ID, containing ID of parts to overwrite. Center of gravity of part must lie within box BOXID. If BOXID
+      is not defined, then all parts defined in the set are overwritten. EQ.-1: Overwrite velocities for all rigid bodies
+      defined with'
+  - name: ICID
+    type: I
+    width: 10
+    default: '0'
+- card: '2'
+  fields:
+  - name: VX
+    type: F
+    width: 10
+    default: '0.'
+  - name: VY
+    type: F
+    width: 10
+    default: '0.'
+  - name: VZ
+    type: F
+    width: 10
+    default: '0.'
+  - name: VXR
+    type: F
+    width: 10
+    default: '0.'
+  - name: VYR
+    type: F
+    width: 10
+    default: '0.'
+  - name: VZR
+    type: F
+    width: 10
+    default: '0.'
+- card: '3'
+  fields:
+  - name: VXE
+    type: F
+    width: 10
+    default: '0.'
+  - name: VYE
+    type: F
+    width: 10
+    default: '0.'
+  - name: VZE
+    type: F
+    width: 10
+    default: '0.'
+  - name: VXRE
+    type: F
+    width: 10
+    default: '0.'
+  - name: VYRE
+    type: F
+    width: 10
+    default: '0.'
+  - name: VZRE
+    type: F
+    width: 10
+    default: '0.'
+related:
+- '*CONSTRAINED_NODAL_RIGID_BODY_INERTIA'
+- '*ELEMENT_SOLID_TET4'
+- '*INCLUDE_TRANSFORM'
+- '*INITIAL_VELOCITY_GENERATION'
+- '*INITIAL_VELOCITY_RIGID_BODY'
+- '*PART_IN'
+- '*PART_INERTIA'
+- '*SET_NODES'
+notes: ''

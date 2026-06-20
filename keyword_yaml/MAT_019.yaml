@@ -1,0 +1,101 @@
+keyword: '*MAT_019'
+category: MAT
+pages:
+- 266
+- 268
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density E Young's modulus
+  - name: E
+    type: F
+    width: 10
+    default: none
+  - name: PR
+    type: F
+    width: 10
+    default: none
+    desc: Poisson's ratio
+  - name: VP
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Formulation for rate effects: EQ.0.0: scale yield stress (default) EQ.1.0: viscoplastic formulation'
+- card: '2'
+  fields:
+  - name: LC1
+    type: F
+    width: 10
+    default: none
+    desc: Load curve ID defining the yield strength σ0 as a function of the effective strain rate.
+  - name: ETAN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Tangent modulus, Et
+  - name: LC2
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional load curve ID defining Young's modulus as a function of the effective strain rate (available only when
+      VP = 0; not recommended).
+  - name: LC3
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Load curve ID defining tangent modulus as a function of the effective strain rate (optional)
+  - name: LC4
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Load curve ID defining von Mises stress at failure as a function of the effective strain rate (optional)
+  - name: TDEL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Minimum time step size for automatic element deletion. Use for shells only.
+  - name: RDEF
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Redefinition of failure curve: EQ.1.0: effective plastic strain EQ.2.0: maximum principal stress and absolute value
+      of minimum principal stress EQ.3.0: maximum principal stress (R5 of version 971)'
+remarks: 1. Yield Stress. In this model, a load curve is used to describe the yield strength σ0 as a function of effective
+  strain rate ε̅̇ where ε̅̇ = (2 3 ε̇ij ′ ε̇ij ′ ) 1 2 ⁄ and the prime denotes the deviatoric component. The strain rate is
+  available for post-processing as the first stored history variable. If the viscoplastic option is active, the plastic strain
+  rate is output; otherwise, the effective strain rate defined above is output. The yield stress is defined as σy= σ0(ε̅̇)
+  + Epε̅p , where ε̅p is the effective plastic strain and Ep is given in terms of Young's modulus and the tangent modulus
+  by Ep= EEt E−Et . Both the Young's modulus and the tangent modulus may optionally be made functions of strain rate by specifying
+  a load curve ID giving their values as a function of strain rate. If these load curve IDs are input as 0, then the constant
+  values specified in the input are used. 2. Load Curves. Note that all load curves used to define quantities as a function
+  of strain rate must have the same number of points at the same strain rate values. This requirement is used to allow vectorized
+  interpolation to enhance the execution speed of this constitutive model. 3. Material Failure. This model also contains a
+  simple mechanism for modeling material failure. This option is activated by specifying a load curve ID defining the effective
+  stress at failure as a function of strain rate. For solid elements, once the effective stress exceeds the failure stress
+  the element is deemed to have failed and is removed from the solution. For shell elements the entire shell element is deemed
+  to have failed if all integration points through the thickness have an effective stress that exceeds the failure stress.
+  After failure the shell element is removed from the solution. In addition to the above failure criterion, this material
+  model also supports a shell element deletion criterion based on the maximum stable time step size for the element, Δtmax.
+  Generally, Δtmax goes down as the element becomes more distorted. To assure stability of time integration, the global LS-DYNA
+  time step is the minimum of the Δtmax values calculated for all elements in the model. Using this option allows the selective
+  deletion of elements whose time step Δtmax has fallen below the specified minimum time step, Δtcrit. Elements which are
+  severely distorted often indicate that material has failed and supports little load, but these same elements may have very
+  small time steps and therefore control the cost of the analysis. This option allows these highly distorted elements to be
+  deleted from the calculation, and, therefore, the analysis can proceed at a larger time step, and, thus, at a reduced cost.
+  Deleted elements do not carry any load and are deleted from all applicable slide surface definitions. Clearly, this option
+  must be judiciously used to obtain accurate results at a minimum cost. 4. Viscoplastic Formulation. A fully viscoplastic
+  formulation is optional which incorporates the rate formulation within the yield surface. An additional cost is incurred
+  but the improvement is results can be dramatic.
+related:
+- '*PART'
+notes: ''

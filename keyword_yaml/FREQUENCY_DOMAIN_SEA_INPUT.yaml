@@ -1,0 +1,50 @@
+keyword: '*FREQUENCY_DOMAIN_SEA_INPUT'
+category: FREQUENCY_DOMAIN
+pages:
+- 2455
+- 2456
+purpose: Define input power for a subsystem in SEA model.
+cards:
+- card: '1'
+  fields:
+  - name: SUBID
+    type: I
+    width: 10
+    default: none
+    desc: ID of subsystem
+  - name: SUBTYP
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Type of subsystem: EQ.1: plate EQ.2: cavity EQ.3: beam'
+  - name: LOADTYP
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Input power type: EQ.1: power EQ.2: force EQ.3: velocity EQ.4: bending wave power for plate EQ.5: shear wave power
+      for plate.'
+- card: '2'
+  fields:
+  - name: BWAVE
+    type: F
+    width: 10
+    default: none
+    desc: Bending wave
+  - name: LWAVE
+    type: F
+    width: 10
+    default: none
+    desc: Longitudinal wave
+  - name: SWAVE
+    type: F
+    width: 10
+    default: none
+    desc: Shear wave
+  - name: TWAVE
+    type: F
+    width: 10
+    default: none
+    desc: Torsional wave (required only for beams, SUBTYP = 3)
+remarks: 1. Input power in torsional wave. TWAVE (input power in torsional wave) is not required for plate and cavity subsystems
+  (SUBTYP = 1 or 2).
+notes: ''

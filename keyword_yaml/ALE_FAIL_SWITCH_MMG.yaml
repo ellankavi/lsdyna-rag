@@ -1,0 +1,30 @@
+keyword: '*ALE_FAIL_SWITCH_MMG'
+category: ALE
+pages:
+- 524
+- 525
+purpose: This card is used to allow the switching of an ALE multi-material-group ID (AMMGID) if a failure criteria is reached.
+  If this card is not used and *MAT_VACUUM has a multi-material group in the input deck, failed ALE groups are replaced by
+  the group for *MAT_VACUUM.
+cards:
+- card: '1'
+  fields:
+  - name: FR_MMG TO_MMG
+    type: I
+    width: 10
+    default: none
+  - name: null
+    type: I
+    width: 10
+    default: none
+remarks: '1. AMMG Switch. There is a correspondence between the FR_MMG and TO_- MMG. Consider an example where: a) The FR_MMG
+  SID points to a SID = 12 (the SID of its SMMGL card is 12, and this SID contains AMMG 1 and AMMG 2) b) The TO_MMG points
+  to a SID = 34 (the SID of the SMMGL card is 34, and this SID contains AMMG 3 and AMMG 4) Then, AMMG 1, if switched, will
+  become AMMG 3, and AMMG 2, if switched, will become AMMG 4. 2. History Variables. In the switch example above, if AMMG 1
+  in FR_MMG has n1 history variables and its corresponding ALE group AMMG 3 in TO_MMG has n3 history variables, the number
+  of history variables copied from AMMG 1 to AMMG 3 is min(n1, n3).'
+related:
+- '*ALE'
+- '*MAT_VACUUM'
+- '*SET_MULTI'
+notes: ''

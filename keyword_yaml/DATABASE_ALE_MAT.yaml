@@ -1,0 +1,33 @@
+keyword: '*DATABASE_ALE_MAT'
+category: DATABASE
+pages:
+- 1744
+- 1744
+purpose: 'For each ALE group (or material), this card activates extra output for: 1. material volume: alematvol.xy, 2. material
+  mass: alematmas.xy, 3. internal energy: alematEint.xy, 4. kinetic energy: alematEkin.xy, 5. and kinetic energy loss during
+  the advection: alematEkinlos.xy. These files are written in the ".xy" format, which LS-PrePost can plot with its "XYPlot"
+  button.'
+cards:
+- card: '1'
+  fields:
+  - name: DTOUT
+    type: F
+    width: 10
+    default: none
+    desc: Time interval between the outputs BOXLOW, BOXUP Range of *DEFINE_BOX ids. BOXLOW is the lower bound for the range
+      while BOXUP is the upper bound. The series of volumes covered by the specified range of *DEFINE_BOX determines the mesh
+      regions for which ALE material data are to be output.
+  - name: BOXLOW
+    type: I
+    width: 10
+    default: '0'
+  - name: BOXUP
+    type: I
+    width: 10
+    default: '0'
+remarks: 'The ".xy" files are created at termination or if one of the following switches (Ctrl-C) is encountered: sw2, sw1,
+  stop, quit.'
+related:
+- '*DATABASE'
+- '*DEFINE_BOX'
+notes: ''

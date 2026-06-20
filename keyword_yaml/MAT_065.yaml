@@ -1,0 +1,114 @@
+keyword: '*MAT_065'
+category: MAT
+pages:
+- 514
+- 516
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density G Shear modulus
+  - name: G
+    type: F
+    width: 10
+  - name: E0
+    type: F
+    width: 10
+    desc: ε̇0, factor to normalize strain rate N n, exponent for bcc metal
+  - name: N
+    type: F
+    width: 10
+  - name: TROOM
+    type: F
+    width: 10
+    desc: Tr, room temperature
+  - name: PC
+    type: F
+    width: 10
+    desc: p0, Pressure cutoff
+  - name: SPALL
+    type: F
+    width: 10
+    desc: 'Spall Type: EQ.1.0: minimum pressure limit EQ.2.0: maximum principal stress EQ.3.0: minimum pressure cutoff Ci
+      Ci, coefficients for flow stress; see Remark 1 below.'
+- card: '2'
+  fields:
+  - name: C1
+    type: F
+    width: 10
+  - name: C2
+    type: F
+    width: 10
+  - name: C3
+    type: F
+    width: 10
+  - name: C4
+    type: F
+    width: 10
+  - name: C5
+    type: F
+    width: 10
+  - name: C6
+    type: F
+    width: 10
+  - name: EFAIL
+    type: F
+    width: 10
+    desc: Failure strain for erosion
+  - name: VP
+    type: F
+    width: 10
+    desc: 'Formulation for rate effects: EQ.0.0: scale yield stress (default) EQ.1.0: viscoplastic formulation Bi Bi, coefficients
+      for polynomial to represent temperature dependency of flow stress yield Gi Gi, coefficients for defining heat capacity
+      and temperature dependency of heat capacity'
+- card: '3'
+  optional: true
+  fields:
+  - name: B1
+    type: F
+    width: 10
+  - name: B2
+    type: F
+    width: 10
+  - name: B3
+    type: F
+    width: 10
+  - name: G1
+    type: F
+    width: 10
+  - name: G2
+    type: F
+    width: 10
+  - name: G3
+    type: F
+    width: 10
+  - name: G4
+    type: F
+    width: 10
+  - name: BULK
+    type: F
+    width: 10
+    desc: Bulk modulus defined for shell elements only. Do not input for solid elements. M m, exponent for FCC metal (default
+      = 0.5). This field is only used when N = 0.0 on Card 1.
+- card: '4'
+  fields:
+  - name: M
+    type: F
+    width: 10
+remarks: '1. Flow Stress. The Zerilli-Armstrong Material Model expresses the flow stress as follows. a) For FCC metals (n
+  = 0), σ= C1 + {C2(εp)m[e[−C3+C4ln(ε̇∗)]T] + C5} [ μ(T) μ(293)] , where εp is the effective plastic strain and ε̇∗ is the
+  effective plastic strain rate defined as ε̇∗= ε̇ ε̇0 . ε̇0 = 1, 10-3, 10-6 for time units of seconds, milliseconds, and
+  microseconds, respectively. b) For BCC metals (n > 0), σ= C1 + C2e[−C3+C4ln(ε̇∗)]T+ [C5(εp)n+ C6] [ μ(T) μ(293)] , where
+  μ(T) μ(293) = B1 + B2T+ B3T2 . 2. Heat Capacity. The relationship between heat capacity (specific heat) and temperature
+  may be characterized by a cubic polynomial equation as follows: Cp= G1 + G2T+ G3T2 + G4T3 3. Viscoplastic Formulation. A
+  fully viscoplastic formulation is optional. An additional cost is incurred but the improvement is results can be dramatic.'
+related:
+- '*PART'
+notes: ''

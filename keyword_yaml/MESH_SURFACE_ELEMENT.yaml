@@ -1,0 +1,48 @@
+keyword: '*MESH_SURFACE_ELEMENT'
+category: MESH
+pages:
+- 483
+- 483
+purpose: Specify a set of surface elements (quadrilateral or triangular in 3-d and linear segments in 2-d) that will be used
+  by the mesher to construct a volume mesh. These surface elements may be used to define the enclosed volume to be meshed,
+  or alternatively they could be used to apply different mesh sizes inside the volume (see card *MESH_SIZE).
+cards:
+- card: '1'
+  fields:
+  - name: EID
+    type: I
+    width: 10
+    default: none
+    desc: Element ID. A unique number with respect to all *MESH_SUR- FACE_ELEMENTS cards.
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Mesh surface part ID. A unique identifier for the surface to which this mesh surface element belongs.
+  - name: N1
+    type: I
+    width: 10
+    default: none
+    desc: Nodal point 1.
+  - name: N2
+    type: I
+    width: 10
+    default: none
+    desc: Nodal point 2.
+  - name: N3
+    type: I
+    width: 10
+    default: none
+    desc: Nodal point 3.
+  - name: N4
+    type: I
+    width: 10
+    default: none
+    desc: Nodal point 4.
+remarks: 1. The convention is the same used by the keyword *ELEMENT_SHELL. In the case of a triangular face N3 = N4. In 2-d
+  N2 = N3 = N4. Note that the accepted card format is 6i8 (not 6i10)
+related:
+- '*ELEMENT_SHELL'
+- '*MESH_SIZE'
+- '*MESH_SUR'
+notes: ''

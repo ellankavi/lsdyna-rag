@@ -1,0 +1,156 @@
+keyword: '*MAT_251'
+category: MAT
+pages:
+- 1565
+- 1568
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density E Young's modulus
+  - name: E
+    type: F
+    width: 10
+    default: none
+  - name: PR
+    type: F
+    width: 10
+    default: none
+    desc: Poisson's ratio
+  - name: FAIL
+    type: F
+    width: 10
+    default: '1020'
+    desc: 'Failure flag: LT.0.0: User defined failure subroutine, matusr_24 in dyn21.F, is called to determine failure EQ.0.0:
+      Failure is not considered. This option is recommended if failure is not of interest since many calculations will be
+      saved. GT.0.0: Effective plastic strain to failure. When the plastic strain reaches this value, the element is deleted
+      from the calculation.'
+  - name: TDEL
+    type: F
+    width: 10
+    default: '0'
+    desc: Minimum time step size for automatic element deletion
+- card: '2'
+  fields:
+  - name: LCSS
+    type: F
+    width: 10
+    default: '0'
+    desc: Load curve ID or Table ID Load Curve. When LCSS is a load curve ID, it is taken as defining stress as a function
+      of effective plastic strain. If defined, EPS1 - EPS8 and ES1 - ES8 are ignored. Tabular Data. The table ID defines for
+      each strain rate value a load curve ID giving the stress as a function effective plastic strain for that rate; see Figure
+      M24-1. When the strain rate falls below the minimum value, the stress as a function of effective plastic strain curve
+      for the lowest value of strain rate is used. Likewise, when the strain rate exceeds the maximum value the stress as
+      a function of effective plastic strain curve for the highest value of
+  - name: VP
+    type: F
+    width: 10
+    default: '0'
+    desc: 'Formulation for rate effects: EQ.0.0: Scale yield stress (default) EQ.1.0: Viscoplastic formulation'
+  - name: HISVN
+    type: I
+    width: 10
+    default: '0'
+    desc: Location of the history variable in the history array of *INITIAL_- STRESS_SHELL/SOLID that is used to evaluate
+      the 3D table LCSS. If a 4D table is used, then HISVN is the location of the history variable for the *TABLE_3D value,
+      and HISVN + 1 is the location of the history variable for the *TABLE_4D values.
+  - name: PHASE
+    type: F
+    width: 10
+    default: '0'
+    desc: Constant value to evaluate the 3D table LCSS. PHASE is only used if HISVN = 0. EPS1 - EPS8 Effective plastic strain
+      values (optional). At least 2 points should be defined. The first point must be zero corresponding to the initial yield
+      stress. ES1 - ES8 Corresponding yield stress values to EPS1 - EPS8
+- card: '3'
+  fields:
+  - name: EPS1
+    type: F
+    width: 10
+    default: '0'
+  - name: EPS2
+    type: F
+    width: 10
+    default: '0'
+  - name: EPS3
+    type: F
+    width: 10
+    default: '0'
+  - name: EPS4
+    type: F
+    width: 10
+    default: '0'
+  - name: EPS5
+    type: F
+    width: 10
+    default: '0'
+  - name: EPS6
+    type: F
+    width: 10
+    default: '0'
+  - name: EPS7
+    type: F
+    width: 10
+    default: '0'
+  - name: EPS8
+    type: F
+    width: 10
+    default: '0'
+- card: '4'
+  fields:
+  - name: ES1
+    type: F
+    width: 10
+    default: '0'
+  - name: ES2
+    type: F
+    width: 10
+    default: '0'
+  - name: ES3
+    type: F
+    width: 10
+    default: '0'
+  - name: ES4
+    type: F
+    width: 10
+    default: '0'
+  - name: ES5
+    type: F
+    width: 10
+    default: '0'
+  - name: ES6
+    type: F
+    width: 10
+    default: '0'
+  - name: ES7
+    type: F
+    width: 10
+    default: '0'
+  - name: ES8
+    type: F
+    width: 10
+    default: '0'
+remarks: If the 3D or 4D table is used for LCSS, interpolation is used to find the corresponding stress value for the current
+  plastic strain, strain rate, and history variable(s). In addition, extrapolation is used for the history variable evaluation,
+  which means that some upper and lower "limit curves" have to be used, if extrapolation is not desired. If material history
+  is written to the dynain file using *INTERFACE_SPRINGBACK_LS- DYNA, the history variables of *MAT_251 (for example, hardness
+  and temperature) are written to positions HISV6 and HISV7 of *INITIAL_STRESS_SHELL/SOLID. It is recommended to set HISVN
+  = 6 and to put the history variables on position HISV6 (and HISV7 if TABLE_4D is used) if *MAT_251 is used in combination
+  with *MAT_- ADD_...
+related:
+- '*INITIAL_STRESS_SHELL'
+- '*INTERFACE_SPRINGBACK_LS'
+- '*MAT_024'
+- '*MAT_TAILORED_PROPERTIES'
+- '*PART'
+- '*TABLE_3D'
+- '*TABLE_4D'
+notes: ''

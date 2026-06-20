@@ -1,0 +1,96 @@
+keyword: '*MAT_T08'
+category: MAT_THERMAL
+pages:
+- 1874
+- 1875
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: TMID
+    type: A
+    width: 10
+    desc: Thermal material identification. A unique number or label must be specified (see *PART).
+  - name: TRO
+    type: F
+    width: 10
+    desc: 'Thermal density. EQ.0.0: Default to structural density'
+  - name: TGRLC
+    type: F
+    width: 10
+    desc: 'Thermal generation rate curve ID (see *DEFINE_CURVE): GT.0: Function of time EQ.0: Use constant multiplier value,
+      TGMULT. LT.0: Function of temperature'
+  - name: TGMULT
+    type: F
+    width: 10
+    desc: 'Thermal generation rate multiplier. EQ.0.0: No heat generation'
+  - name: AOPT
+    type: F
+    width: 10
+    desc: 'Material axes definition (see *MAT_OPTIONTROPIC_ELASTIC for a more complete description): EQ.0.0: Locally orthotropic
+      with material axes by element nodes N1, N2 and N4 EQ.1.0: Locally orthotropic with material axes determined by a point
+      in space and global location of element center EQ.2.0: Globally orthotropic with material axes determined by vectors'
+  - name: TLAT
+    type: F
+    width: 10
+    desc: Phase change temperature
+  - name: HLAT
+    type: F
+    width: 10
+    desc: Latent heat
+- card: '2'
+  fields:
+  - name: LCC
+    type: I
+    width: 10
+    desc: Load curve ID defining specific heat as a function of temperature
+  - name: LCK1
+    type: I
+    width: 10
+    desc: Load curve ID defining thermal conductivity, K1, in the local xdirection as a function of temperature
+  - name: LCK2
+    type: I
+    width: 10
+    desc: Load curve ID defining thermal conductivity, K2, in the local ydirection as a function of temperature
+  - name: LCK3
+    type: I
+    width: 10
+    desc: Load curve ID defining thermal conductivity, K3, in the local zdirection as a function of temperature XP, YP, ZP
+      Coordinates of point p for AOPT = 1 A1, A2, A3 Components of vector a for AOPT = 2 D1, D2, D3 Components of vector d
+      for AOPT = 2
+- card: '3'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+  - name: YP
+    type: F
+    width: 10
+  - name: ZP
+    type: F
+    width: 10
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+- card: '4'
+  fields:
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+related:
+- '*DEFINE_CURVE'
+- '*MAT_OPTIONTROPIC_ELASTIC'
+- '*PART'
+notes: ''

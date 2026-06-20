@@ -1,0 +1,63 @@
+keyword: '*AIRBAG_LINEAR_FLUID'
+category: AIRBAG
+pages:
+- 430
+- 433
+purpose: ''
+cards:
+- card: '3'
+  fields:
+  - name: BULK
+    type: F
+    width: 10
+    default: none
+    desc: K, bulk modulus of the fluid in the control volume. Constant as a function of time. Define if LCBULK = 0.
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: ρ, density of the fluid
+  - name: LCINT
+    type: I
+    width: 10
+    default: none
+    desc: F(t), input flow curve defining mass per unit time as a function of time; see *DEFINE_CURVE.
+  - name: LCOUTT
+    type: I
+    width: 10
+    default: optional optional optional optional
+    desc: G(t), output flow curve defining mass per unit time as a function of time. This load curve is optional.
+  - name: LCOUTP
+    type: I
+    width: 10
+    default: none
+    desc: H(p), output flow curve defining mass per unit time as a function of pressure. This load curve is optional.
+  - name: LCFIT
+    type: I
+    width: 10
+  - name: LCBULK
+    type: I
+    width: 10
+    desc: Curve defining the bulk modulus as a function of time. This load curve is optional, but if defined, the constant,
+      BULK, is not used.
+  - name: LCID
+    type: I
+    width: 10
+    desc: Load curve ID defining pressure as a function of time; see *DEFINE_CURVE.
+- card: '4'
+  fields:
+  - name: P_LIMIT
+    type: F
+    width: 10
+    default: optional optional optional
+  - name: P_LIMLC
+    type: I
+    width: 10
+  - name: NONULL
+    type: I
+    width: 10
+related:
+- '*AIRBAG_INTERACTION'
+- '*DEFINE_CURVE'
+- '*MAT_NULL'
+notes: ''

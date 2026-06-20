@@ -1,0 +1,65 @@
+keyword: '*EM_ISOPOTENTIAL_CONNECT'
+category: EM
+pages:
+- 274
+- 275
+purpose: Define a connection between two isopotentials or between an isopotential and the ground.
+cards:
+- card: '1'
+  fields:
+  - name: CONID
+    type: I
+    width: 10
+    default: none
+    desc: Connection ID
+  - name: CONTYPE
+    type: I
+    width: 10
+    default: none
+    desc: 'Connection type : EQ.1: Short Circuit. EQ.2: Resistance. EQ.3: Voltage Source. EQ.4: Current Source. EQ.5: Meshless
+      Randles circuit (used to represent a cell by one lumped Randles circuit) EQ.6: R, L, C circuit'
+  - name: ISOID1
+    type: I
+    width: 10
+    default: none
+    desc: ID of the first isopotential to be connected
+  - name: ISOID2
+    type: I
+    width: 10
+    default: none
+    desc: Optional ID of the second isopotential to be connected
+  - name: VAL
+    type: F
+    width: 10
+    default: none
+    desc: Value of the resistance, voltage or current depending on CONTYPE Ignored if LCID defined.
+  - name: LCID/RDLID
+    type: I
+    width: 10
+    default: none
+  - name: PSID
+    type: I
+    width: 10
+    default: none
+    desc: 'Used for the application: meshless Randles circuit (CONTYPE = 5) if the variable R0TOTH of *EM_RANDLES_MESH- LESS
+      is equal to 1. Part Set ID where the joule heating corresponding to the resistance r0 in *EM_RANDLES_MESHLESS is added,
+      averaged over the part set. L/C/V0 Circuit inductance, capacity and initial voltage. Resistance is given by VAL.'
+- card: '2'
+  fields:
+  - name: L
+    type: F
+    width: 10
+    default: none
+  - name: C
+    type: F
+    width: 10
+    default: none
+  - name: V0
+    type: F
+    width: 10
+    default: none
+related:
+- '*DEFINE_FUNCTION'
+- '*EM_RANDLES_MESH'
+- '*EM_RANDLES_MESHLESS'
+notes: ''

@@ -1,0 +1,346 @@
+keyword: '*MAT_267'
+category: MAT
+pages:
+- 1681
+- 1691
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    default: none
+    desc: Material identification. A unique number must be specified.
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density K Bulk modulus. To get almost incompressible behavior set K one or two orders of magnitude higher than
+      MU. Note that the poisons ratio should be kept at a realistic value. υ= 3K−2MU 2(3K+ MU).
+  - name: K
+    type: F
+    width: 10
+    default: '0.0'
+  - name: MU
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Shear modulus. MU is the product of the number of molecular chains per unit volume (n), Boltzmann's constant (k)
+      and the absolute temperature (T). Thus MU = nkT. N Number of rigid links between crosslinks of the soft domain region.
+      See Remark 0.
+  - name: N
+    type: I
+    width: 10
+    default: '0'
+  - name: MULL
+    type: I
+    width: 10
+    default: none
+    desc: 'Parameter describing which softening algorithm that shall be used (see Remarks 0 and 0). EQ.1: strain based Mullins
+      effect from Qi and Boyce EQ.2: energy based Mullins, a modified version of Roxburgh and Ogden model. M1, M2, and M3
+      must be set.'
+  - name: VISPL
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Parameter describing which viscoplastic formulation that should be used; see the theory section for details (see
+      Remark 3). EQ.0: no viscoplasticity EQ.1: 2 parameter standard model; K1 and S1 must be set. EQ.2: 6 parameter G''Sells
+      model; K1, K2, K3, S1, S2 and S3 must be set.'
+  - name: VISEL
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Option for viscoelastic behavior; see the theory section for details. EQ.0: no viscoelasticity EQ.1: free energy
+      formulation based on Holzapfel and Ogden EQ.2: formulation based on stiffness ratios from Simo et al.'
+- card: '2'
+  fields:
+  - name: YLD0
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Initial yield stress (see Remark 3). EQ.0.0: no plasticity GT.0.0: initial yield stress; hardening is defined separately.
+      LT.0.0: -YLD0 is taken as the load curve ID for the yield stress as a function of effective plastic strain. FP-NP Parameters
+      for Hill''s general yield surface. For Von Mises yield criteria set FP = GP = HP = 0.5 and LP = MP = NP = 1.5. See Remark
+      3.'
+  - name: FP
+    type: F
+    width: 10
+    default: '0.0'
+  - name: GP
+    type: F
+    width: 10
+    default: '0.0'
+  - name: HP
+    type: F
+    width: 10
+    default: '0.0'
+  - name: LP
+    type: F
+    width: 10
+    default: '0.0'
+  - name: MP
+    type: F
+    width: 10
+    default: '0.0'
+  - name: NP
+    type: F
+    width: 10
+    default: '0.0'
+  - name: PMU
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Kinematic hardening parameter. It usually equals MU. See Remark 4.
+- card: '3'
+  fields:
+  - name: M1
+    type: F
+    width: 10
+    default: none
+    desc: 'Mullins constant (see Remarks 0 and 0): MULL.EQ.1: constant A. For the case of a dilute solution the Mullins parameter
+      A should be equal to 3.5. See Qi and Boyce [2004]. MULL.EQ.2: constant M1 in the Mullins equations. M1 > 0.0 must be
+      set.'
+  - name: M2
+    type: F
+    width: 10
+    default: none
+    desc: 'Mullins constant (see Remarks 0 and 0): MULL.EQ.1: constant B. For a system with well dispersed particles B should
+      somewhere around 18. See Qi and Boyce [2004]. MULL.EQ.2: constant M2 in the Mullins equations. M2 > 0.0 must be set.'
+  - name: M3
+    type: F
+    width: 10
+    default: none
+    desc: 'Mullins constant (see Remarks 0 and ): MULL.EQ.1: constant Z. Qi recommends 0.7. MULL.EQ.2: constant M3 in the
+      Mullins equations. M3 > 0.0 must be set.'
+  - name: M4
+    type: F
+    width: 10
+    default: none
+    desc: 'Mullins parameter (see Remarks 0 and 0): MULL.EQ.1: initial value of vs. vs must be between 0 and 1 and must be
+      less than vss (see M5). MULL.EQ.2: not used'
+  - name: M5
+    type: F
+    width: 10
+    default: none
+    desc: 'Mullins parameter (see Remarks 0 and 0): MULL.EQ.1: vss, saturation value of vs. vss must be between 0 and 1 and
+      must be greater than vs (see M4). MULL.EQ.2: not used'
+  - name: TIME
+    type: F
+    width: 10
+    default: '0.0'
+    desc: A time filter is used to smooth out the time derivative of the strain invariant over a TIME interval. Default is
+      no smoothening but a value 100 × TIMESTEP is recommended.
+  - name: VCON
+    type: F
+    width: 10
+    default: '9.0'
+    desc: A material constant for the volumetric part of the strain energy. The default is 9.0 but any value can be used to
+      tailor the volumetric response.
+- card: '4'
+  fields:
+  - name: Q1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: B1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Q2
+    type: F
+    width: 10
+    default: '0.0'
+  - name: B2
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Q3
+    type: F
+    width: 10
+    default: '0.0'
+  - name: B3
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Q4
+    type: F
+    width: 10
+    default: '0.0'
+  - name: B4
+    type: F
+    width: 10
+    default: '0.0'
+- card: '5'
+  fields:
+  - name: K1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: S1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: K2
+    type: F
+    width: 10
+    default: '0.0'
+  - name: S2
+    type: F
+    width: 10
+    default: '0.0'
+  - name: K3
+    type: F
+    width: 10
+    default: '0.0'
+  - name: S3
+    type: F
+    width: 10
+    default: '0.0'
+- card: '6'
+  fields:
+  - name: AOPT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Material axes option (see *MAT_OPTIONTROPIC_ELASTIC, *MAT_002 for a more complete description): EQ.0.0: locally
+      orthotropic with material axes defined by element nodes 1, 2 and 4 EQ.1.0: locally orthotropic with material axes determined
+      by a point in space and the global location of the element center; this is the a-direction. EQ.2.0: globally orthotropic
+      with material axes determined by vectors defined below. EQ.3.0: locally orthotropic material axes determined by rotating
+      the material axes about the element normal by angle THETA. The angle is defined from the line in the plane that is the
+      cross product of the vector v with the element normal. The plane of a solid is defined as the midsurface between the
+      inner surface and the outer surface defined by the first 4 nodes and last 4 nodes. EQ.4.0: locally orthotropic in cylindrical
+      coordinate system with the material axes determined by a vector v and an originating point p.'
+  - name: MACF
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Material axes change flag: EQ.1.0: no change (default) EQ.2.0: switch axes a and b EQ.3.0: switch axes a and c
+      EQ.4.0: switch axes b and c XP, YP, ZP Coordinates for point p for AOPT = 1 and 4 A1, A2, A3 Components of vector a
+      for AOPT = 2'
+  - name: XP
+    type: F
+    width: 10
+    default: '0.0'
+  - name: YP
+    type: F
+    width: 10
+    default: '0.0'
+  - name: ZP
+    type: F
+    width: 10
+    default: '0.0'
+  - name: A1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: A2
+    type: F
+    width: 10
+    default: '0.0'
+  - name: A3
+    type: F
+    width: 10
+    default: '0.0'
+- card: '7'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: V2
+    type: F
+    width: 10
+    default: '0.0'
+  - name: V3
+    type: F
+    width: 10
+    default: '0.0'
+  - name: D1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: D2
+    type: F
+    width: 10
+    default: '0.0'
+  - name: D3
+    type: F
+    width: 10
+    default: '0.0'
+  - name: THETA
+    type: F
+    width: 10
+    default: '0.0'
+- card: 8a
+  fields:
+  - name: TAUi
+    type: F
+    width: 10
+    default: '0.0'
+  - name: BETAi
+    type: F
+    width: 10
+    default: '0.0'
+- card: 8b
+  fields:
+  - name: TAUi
+    type: F
+    width: 10
+    default: '0.0'
+  - name: GAMMAi
+    type: F
+    width: 10
+    default: '0.0'
+remarks: 'Basic Theory. This model is based on the work done by Arruda and Boyce [1993], in particular Arruda''s thesis [1992].
+  The eight chain rubber model is based on hyper-elasticity, and it is formulated by using elastic strain invariants. Strain
+  softening is accounted for by the parameter from vs following the work done by Qi and Boyce [2004]. The strain energy is
+  defined in terms of the elastic deformation gradient Fe through the right Cauchy-Green tensor Ce= Fe TFe and its determinant
+  Je= detFe as Ψ= Ψ1 + Ψ2 where Ψ1 = vsμ[√NΛcβ+ Nln ( β sinhβ)] is the deviatoric contribution and Ψ2 = κ νcon 2 (νconlnJe+
+  1 Je νcon −1) is the volumetric contribution. Here β= L−1 ⎝ ⎜⎛Λc √N⎠ ⎟⎞ with L−1 denoting the inverse of the Langevin function
+  L(x) = cothx−1/x and the amplified chain stretch is given by Λc= √X(vs)(λ̅̅̅2 −1) + 1, where λ̅̅̅2 = Tr(C̅e) 3 ⁄ and C̅e=
+  Je −2/3Ce. Among the constant parameters we have μ is the initial modulus of the soft domain, κ the bulk modulus, νcon a
+  pressure influential exponent and N is the number of rigid links between crosslinks of the soft domain region. X is a general
+  polynomial describing the interaction between the soft and hard phases (Qi and Boyce [2004] and Tobin and Mullins [1957]).
+  It is given by X(vs) = 1 + A(1 −vs) + B(1 −vs)2 where A and B are constants, and an evolution of vs is given below. The
+  Cauchy stress is then computed as σ= 2 Je Fe ∂Ψ ∂Ce Fe T= vsμX(vs) 3Je 5/3 √N Λc β(Be−Tr(Be) 3 I) + κ νconJe (1 − 1 Je νcon)
+  I, where Be= FeFe T is the left elastic Cauchy-Green tensor. Without any Mullins effects, νs= 1. 1. Mullins Effect. Two
+  models for the Mullins effect are implemented. a) MULL = 1. The strain softening is developed by the evolution law taken
+  from Boyce 2004: v̇s= Z(vss−vs) √N−1 (√N−Λcmax) 2 Λ̇ c max , where Z is a parameter that characterizes the evolution in
+  vs with increasing Λ̇ c max. The parameter vss is the saturation value of vs. Note that Λ̇ c max is the maximum of Λc from
+  the past: Λ̇ c max = {0 Λc< Λc max Λ̇ c Λc> Λc max. The structure now evolves with the deformation. The dissipation inequality
+  requires that the evolution of the structure is irreversible v̇s≥0. See Qi and Boyce [2004]. b) MULL = 2. The energy driven
+  model is based on Ogden and Roxburgh. When activated the strain energy is automatically transformed to a standard eight
+  chain model, meaning the variables Z, vs and X are automatically set to 0, 1, and 1, respectively. The stress is multiplicative
+  split of the true stress and the softening factor η. σ̅̅̅̅ = ησ, η= 1 −1 M1 erf ( Ψ1 max −Ψ1 M3 −M2Ψ1 max) . 2. Viscoelasticity.
+  Two models for viscoelasticity are implemented. a) VISEL = 1. The viscoelasticity is based on work done by Holzapfel (2004)
+  Q̇ α+ Qα τα = 2βα d dt ∂Ψ1 ∂Ce = βαṠ1 where α is the number of viscoelastic terms (1, ..., 6). b) VISEL = 2. With this option
+  the evolution is based on work done by Simo and Hughes (2000). Q̇ α+ Qα τα = 2 γa τa d dt ∂Ψ1 ∂Ce = γa τa S1 The number
+  of Prony terms is restricted to a maximum of 6. Also τα and γα must be greater than 0. The Cauchy stress is obtained by
+  a push forward operation on the total second Piola-Kirchhoff stress. σ = 1 JFeSFe T. 3. Viscoplasticity. Plasticity is based
+  on the general Hills'' yield surface σeff 2 = F(σ22 −σ33)2 + G(σ33 −σ11)2 + H(σ11 −σ22)2 + 2Lσ12 2 + 2Mσ23 2 + 2Nσ13 2 and
+  the hardening is either based on a load curve ID (-YLD0) or an extended Voce hardening σyld = σyld0 + Q1(1 −eB1ε̅) + Q2(1
+  −eB2ε̅) + Q3(1 −eB3ε̅) + Q4(1 −eB4ε̅) . The evolution of the elastic deformation gradient Fe is written as Ḟe= (L−Lp)Fe
+  where L is the spatial velocity gradient and Lp is the spatial (Eulerian) plastic velocity gradient which is given by the
+  associative flow rule Lp= ε̅̇ ∂f ∂σ with f being the rate independent yield surface f= σeff −σyld. For rate independent
+  plasticity (VISPL = 0) the evolution of plastic strain ε̅ follows from the consistency conditions f≤0, ε̅̇ ≥0 and fε̅̇ =
+  0. For viscoplasticity these conditions are abandoned, but we instead invoke a constitutive equation for the effective plastic
+  strain rate. This is the Perzyna (1966) overstress model, and three different formulations are available. a) VISPL = 1.
+  The evolution equation is ε̅̇ = (max (f, 0) K1 ) S1 , where K1 and S1 are viscoplastic material parameters. b) VISPL = 2.
+  The evolution equation is ε̅̇ = ⎣ ⎢⎡ max (f, 0) K1(1 −e−S1(ε̅+K2))eS2ε̅K3⎦ ⎥⎤ S3 , where K1, K2, K3, S1, S2, and S3 are
+  viscoplastic parameters. c) VISPL = 3. The evolution equation is ε̅̇ = (max (f, 0) K1 ) S1 (ε̅+ K2)S2 where K1, K2, S1,
+  and S2 are viscoplastic parameters. 4. Kinematic Hardening. The back stress is calculated similar to the Cauchy stress above
+  but without the softening factors: β = μp 3J √N Λc L−1 ⎝ ⎜⎛Λc √N⎠ ⎟⎞(I−1 3 IpCp −1) . μp is a hardening material parameter
+  (PMU). The total Piola-Kirchhoff stress is now given by S∗= S−β and the total stress is given by a standard push forward
+  operation with the elastic deformation gradient. References: Qi HJ., Boyce MC., Constitutive model for stretch-induced softening
+  of stress-stretch behavior of elastomeric materials, Journal of the Mechanics and Physics of Solids, 52, 2187-2205, 2004.
+  Arrude EM., Characterization of the strain hardening response of amorphous polymers, PhD Thesis, MIT, 1992. Mullins L.,
+  Tobin NR., Theoretical model for the elastic behavior of filler reinforced vulcanized rubber, Rubber Chem. Technol., 30,
+  555-571, 1957. Ogden RW. Roxburgh DG., A pseudo-elastic model for the Mullins effect in Filled rubber., Proc. R. Soc. Lond.
+  A., 455, 2861-2877, 1999. Simo JC., Hughes TJR., Computational Inelasticity, Springer, New York, 2000. Holzapfel GA., Nonlinear
+  Solid Mechanics, Wiley, New-York, 2000.'
+related:
+- '*MAT_002'
+- '*MAT_EIGHT_CHAIN_RUBBER'
+- '*MAT_OPTIONTROPIC_ELASTIC'
+notes: ''

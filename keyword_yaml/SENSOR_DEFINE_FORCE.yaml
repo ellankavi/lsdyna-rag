@@ -1,0 +1,45 @@
+keyword: '*SENSOR_DEFINE_FORCE'
+category: SENSOR
+pages:
+- 3165
+- 3166
+purpose: Define a force transducer type sensor.
+cards:
+- card: '1'
+  fields:
+  - name: SENSID
+    type: I
+    width: 10
+    desc: Sensor ID.
+  - name: FTYPE
+    type: A
+    width: 10
+    desc: Force type. See Table 38-3.
+  - name: TYPEID
+    type: I
+    width: 10
+    desc: (Enter ID defined in following KEYWORD commands)
+  - name: VID
+    type: A/I
+    width: 10
+    desc: 'Vector along which the forces is measured. EQ.X: x-direction in coordinate system CRD EQ.Y: y-direction in coordinate
+      system CRD EQ.Z: z-direction in coordinate system CRD EQ.M: force magnitude EQ.XMOMENT: x-direction moment for JOINT,
+      JOINTSTIF, PRESC-MOT or SPC EQ.YMOMENT: y-direction moment for JOINT, JOINTSTIF, PRESC-MOT or SPC EQ.ZMOMENT: z-direction
+      moment for JOINT, JOINTSTIF, PRESC-MOT or SPC EQ.MMOMENT: moment magnitude for JOINT, JOINTSTIF, PRESC-MOT or SPC VID∈{INT}:
+      vector ID n in coordinate system CRD'
+  - name: CRD
+    type: I
+    width: 10
+    desc: Optional coordinate system, defined by *DEFINE_COORDI- NATE_NODES, to which vector VID is attached. If blank, the
+      global coordinate system is assumed.
+related:
+- '*AIRBAG_PARTICLE'
+- '*BOUNDARY_PRESCRIBED_MOTION'
+- '*BOUNDARY_SPC'
+- '*CONSTRAINED_JOINT_STIFFNESS'
+- '*CONSTRAINED_POINTS'
+- '*CONTACT_2D'
+- '*DATABASE_CROSS_SECTION'
+- '*DEFINE_COORDI'
+- '*RIGIDWALL'
+notes: ''

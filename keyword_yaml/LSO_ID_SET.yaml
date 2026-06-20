@@ -1,0 +1,65 @@
+keyword: '*LSO_ID_SET'
+category: LSO
+pages:
+- 505
+- 506
+purpose: Provides a way to create a set of existing sets (segment sets), or to define a set that is not available with other
+  set-related keyword cards. These are then used in other *LSO cards to specify LSO output. This card is not available in
+  the single precision version of LS-DYNA.
+cards:
+- card: '1'
+  fields:
+  - name: SETID
+    type: I
+    width: 10
+    default: none
+    desc: Identifier for this ID set.
+  - name: TYPE
+    type: A
+    width: 10
+    default: none
+    desc: 'The kind of IDs in this set: EQ.''SEG_SETS'': Each ID is a segment set connected with SOLVER. EQ.''CIRCUIT'': Each
+      ID is a circuit ID (from *EM cards) EQ.''SURF_PARTS'': Each ID is a surface part number (See *MESH_SURFACE_ELEMENT)
+      EQ.''VOL_PARTS'': Each ID is a volume part number (See *MESH_VOLUME) EQ.''SURF_ELES'': Each ID is a surface element
+      number (See *MESH_SURFACE_ELEMENT)'
+  - name: SOLVER
+    type: A
+    width: 10
+    default: MECH
+    desc: Name of the solver (MECH, ICFD, CESE, EM, ...) ID1, ... IDs of the TYPE kind.
+- card: '1'
+  fields:
+  - name: ID1
+    type: I
+    width: 10
+    default: none
+  - name: ID2
+    type: I
+    width: 10
+    default: none
+  - name: ID3
+    type: I
+    width: 10
+    default: none
+  - name: ID4
+    type: I
+    width: 10
+    default: none
+  - name: ID5
+    type: I
+    width: 10
+    default: none
+  - name: ID6
+    type: I
+    width: 10
+    default: none
+  - name: ID7
+    type: I
+    width: 10
+    default: none
+related:
+- '*EM'
+- '*LSO'
+- '*MESH_SURFACE_ELEMENT'
+- '*MESH_VOLUME'
+notes: ''

@@ -1,0 +1,69 @@
+keyword: '*MAT_127'
+category: MAT
+pages:
+- 876
+- 878
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density K Bulk modulus G Shear modulus N Number of statistical links
+  - name: K
+    type: F
+    width: 10
+  - name: G
+    type: F
+    width: 10
+  - name: N
+    type: F
+    width: 10
+- card: '2'
+  fields:
+  - name: LCID
+    type: F
+    width: 10
+    desc: Optional load curve ID of relaxation curve if constants Gi and βi
+  - name: TRAMP
+    type: F
+    width: 10
+    desc: Optional ramp time for loading
+  - name: NT
+    type: F
+    width: 10
+    desc: Number of Prony series terms in optional fit. If zero, the default is 6. Currently, the maximum number is 6. Values
+      less than 6, possibly 3-5 are recommended, since each term used adds significantly to the cost. Caution should be exercised
+      when taking the results from the fit. Always check the results of the fit in the output file. Preferably, all generated
+      coefficients should be positive. Negative values may lead to unstable results. Once a satisfactory fit has been achieved,
+      it is recommended that the coefficients which are written into the output file be input in future runs. Gi Optional
+      shear relaxation modulus for the ith term. BETAi Optional decay constant if ith term.
+- card: '3'
+  fields:
+  - name: Gi
+    type: F
+    width: 10
+  - name: BETAi
+    type: F
+    width: 10
+remarks: 'Rubber is generally considered to be fully incompressible since the bulk modulus greatly exceeds the shear modulus
+  in magnitude. To model the rubber as an unconstrained material a hydrostatic work term, WH(J), is included in the strain
+  energy functional which is function of the relative volume, J, [Ogden 1984]: W(J1, J2, J) = nkθ[1 2 (J1 −3) + 1 20N(J1 2
+  −9) + 11 1050N2 (J1 3 −27)] + nkθ[ 19 7000N3 (J1 4 −81) + 519 673750N4 (J1 5 −243)] + WH(J) , where the hydrostatic work
+  term is in terms of the bulk modulus, K, and the third invariant, J, as: WH(J) = K 2 (J−1)2 Rate effects are taken into
+  account through linear viscoelasticity by a convolution integral of the form: σij= ∫gijkl(t−τ) ∂εkl ∂τ t 0 dτ , or in terms
+  of the second Piola-Kirchhoff stress, Sij, and Green''s strain tensor, Eij, Sij= ∫Gijkl t 0 (t−τ) ∂Ekl ∂τdτ , where gijkl(t−τ)
+  and Gijkl(t−τ) are the relaxation functions for the different stress measures. This stress is added to the stress tensor
+  determined from the strain energy functional. If we wish to include only simple rate effects, the relaxation function is
+  represented by up to six terms from the Prony series: g(t) = α0 + ∑αme−βmt N m=1 given by, g(t) = ∑Gie−βit n i=1 . This
+  model is effectively a Maxwell fluid which consists of a dampers and springs in series. We characterize this in the input
+  by shear moduli, Gi, and decay constants, βi. The viscoelastic behavior is optional and an arbitrary number of terms may
+  be used.'
+related:
+- '*PART'
+notes: ''

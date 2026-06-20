@@ -1,0 +1,168 @@
+keyword: '*MAT_088'
+category: MAT
+pages:
+- 640
+- 644
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: SIGA
+    type: F
+    width: 10
+    desc: σ̂a, dislocation interactions with long-range barriers (force/area)
+  - name: SIGI
+    type: F
+    width: 10
+    desc: σ̂i, dislocation interactions with interstitial atoms (force/area)
+  - name: SIGS
+    type: F
+    width: 10
+    desc: σ̂s, dislocation interactions with solute atoms (force/area)
+  - name: SIG0
+    type: F
+    width: 10
+    desc: σ̂0, initial value of σ̂ at zero plastic strain (force/area) NOT USED.
+  - name: BULK
+    type: F
+    width: 10
+    desc: Bulk modulus defined for shell elements only. Do not input for solid elements.
+- card: '2'
+  fields:
+  - name: HF0
+    type: F
+    width: 10
+    desc: a0, dislocation generation material constant (force/area)
+  - name: HF1
+    type: F
+    width: 10
+    desc: a1, dislocation generation material constant (force/area)
+  - name: HF2
+    type: F
+    width: 10
+    desc: a2, dislocation generation material constant (force/area)
+  - name: SIGS0
+    type: F
+    width: 10
+    desc: σ̂εso, saturation threshold stress at 0o K (force/area)
+  - name: EDOTS0
+    type: F
+    width: 10
+    desc: ε̇εso, reference strain-rate (time-1).
+  - name: BURG
+    type: F
+    width: 10
+    desc: Magnitude of Burgers vector (interatomic slip distance)
+  - name: CAPA
+    type: F
+    width: 10
+    desc: Material constant, A
+  - name: BOLTZ
+    type: F
+    width: 10
+    desc: Boltzmann's constant, k (energy/degree).
+- card: '3'
+  fields:
+  - name: SM0
+    type: F
+    width: 10
+    desc: G0, shear modulus at zero degrees Kelvin (force/area)
+  - name: SM1
+    type: F
+    width: 10
+    desc: b1, shear modulus constant (force/area)
+  - name: SM2
+    type: F
+    width: 10
+    desc: b2, shear modulus constant (degree)
+  - name: EDOT0
+    type: F
+    width: 10
+    desc: ε̇o, reference strain-rate (time-1)
+  - name: GO
+    type: F
+    width: 10
+  - name: PINV
+    type: F
+    width: 10
+    desc: 1 p ⁄ , material constant
+  - name: QINV
+    type: F
+    width: 10
+    desc: 1 q ⁄ , material constant
+  - name: EDOTI
+    type: F
+    width: 10
+    desc: ε̇o,i, reference strain-rate (time-1)
+- card: '4'
+  fields:
+  - name: G0I
+    type: F
+    width: 10
+    desc: g0,i, normalized activation energy for a dislocation/interstitial interaction
+  - name: PINVI
+    type: F
+    width: 10
+    desc: 1 pi ⁄ , material constant
+  - name: QINVI
+    type: F
+    width: 10
+    desc: 1 qi ⁄ , material constant
+  - name: EDOTS
+    type: F
+    width: 10
+    desc: ε̇o,s, reference strain-rate (time-1)
+  - name: G0S
+    type: F
+    width: 10
+    desc: g0,s, normalized activation energy for a dislocation/solute interaction
+  - name: PINVS
+    type: F
+    width: 10
+    desc: 1 ps ⁄ , material constant
+  - name: QINVS
+    type: F
+    width: 10
+    desc: 1 qs ⁄ , material constant
+- card: '5'
+  fields:
+  - name: RHOCPR
+    type: F
+    width: 10
+    desc: ρcp, product of density and specific heat
+  - name: TEMPRF
+    type: F
+    width: 10
+    desc: Tref, initial element temperature in degrees K
+  - name: ALPHA
+    type: F
+    width: 10
+    desc: α, material constant (typical value is between 0 and 2)
+  - name: EPS0
+    type: F
+    width: 10
+    desc: εo, factor to normalize strain rate in the calculation of Θo (time-1)
+remarks: 'The flow stress σ is given by: σ= σ̂a+ G G0 [sthσ̂ + sth,iσ̂i+ sth,sσ̂s] . The first product in the equation for
+  σ contains a micro-structure evolution variable, σ̂. which is multiplied by a constant-structure deformation variable sth:
+  sth. σ̂ is the Mechanical Threshold Stress (MTS) and is a function of absolute temperature, T, and the plastic strain-rates,
+  ε̇p. The evolution equation for σ̂ is a differential hardening law representing dislocation-dislocation interactions: ∂
+  ∂εp≡Θo ⎣ ⎢⎢⎢⎡ 1 − tanh (ασ̂ σ̂εs ) tanh(α) ⎦ ⎥⎥⎥⎤ . The term ∂σ̂ ∂εp represents the hardening due to dislocation generation
+  while the stress ratio, σ̂ σ̂εs, represents softening due to dislocation recovery. The threshold stress at zero strain-hardening,
+  σ̂εs, is called the saturation threshold stress. Θo is given as: Θo= ao+ a1ln (ε̇p ε0 ) + a2√ε̇p ε0 which contains the material
+  constants, ao, a1, and a2. The constant, σ̂εs, is given as: σ̂εs = σ̂εso ( ε̇p ε̇εso ) kT/Gb3A which contains the input
+  constants: σ̂εso, ε̇εso, b, A, and k. The shear modulus, G, appearing in these equations is assumed to be a function of
+  temperature and is given by the correlation. G= G0 −b1 (eb2 T ⁄ −1) ⁄ which contains the constants: G0, b1, and b2. For
+  thermal-activation controlled deformation sth is evaluated using an Arrhenius rate equation of the form: sth = ⎩{{{⎨ {{{⎧
+  1 − ⎣ ⎢⎢⎢⎡kTln (ε̇0 ε̇p) Gb3g0 ⎦ ⎥⎥⎥⎤ 1 q ⎭}}}⎬ }}}⎫ 1 p . The absolute temperature is given as: T= Tref + E ρcp , where
+  E is the internal energy density per unit initial volume.'
+related:
+- '*PART'
+notes: ''

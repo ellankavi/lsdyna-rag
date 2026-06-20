@@ -1,0 +1,40 @@
+keyword: '*DEFINE_SET_ADAPTIVE'
+category: DEFINE
+pages:
+- 2147
+- 2147
+purpose: To control the adaptive refinement level by element or part set.
+cards:
+- card: '1'
+  fields:
+  - name: SETID
+    type: I
+    width: 10
+    default: none
+    desc: Element set ID or part set ID
+  - name: STYPE
+    type: I
+    width: 10
+    default: none
+    desc: 'Set type for SETID: EQ.1: element set EQ.2: part set'
+  - name: ADPLVL
+    type: I
+    width: 10
+    default: none
+    desc: Adaptive refinement level for all elements in SETID set.
+  - name: ADPSIZE
+    type: F
+    width: 10
+    default: none
+remarks: '1. Element Restrictions. This option is for 3D-shell h-adaptivity only at the present time. 2. Keyword Priority.
+  Three keywords control refinement level: *CONTROL_- ADAPTIVE, *DEFINE_BOX_ADAPTIVE, and *DEFINE_SET_ADAPTIVE. *CONTROL_ADAPTIVE
+  must be included in the keyword deck for any adaptivity to be done. If all three keywords are defined in a keyword deck,
+  *DEFINE_BOX_ADAPTIVE defines the refinement within the box; it unlike the other two keywords does not control the minimum
+  element size to be adapted. *DEFINE_SET_ADAPTIVE has the next highest priority for defining refinement level while *CONTROL_ADAPTIVE
+  has the least priority. This keyword is useful for defining different refinement levels for different parts. 3. Multiple
+  Refinement Definitions. If there are multiple definitions of refinement level or element size for any elements, the latter
+  one will be used.'
+related:
+- '*CONTROL_ADAPTIVE'
+- '*DEFINE_BOX_ADAPTIVE'
+notes: ''

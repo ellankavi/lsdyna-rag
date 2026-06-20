@@ -1,0 +1,55 @@
+keyword: '*DEFINE_COORDINATE_VECTOR'
+category: DEFINE
+pages:
+- 1910
+- 1911
+purpose: Define a local coordinate system with two vectors, see Figure 16-10. The vector cross product, z= x× vxy where vxy
+  is a vector in the xy-plane, determines the zaxis. The y-axis is then given by y= z× x. If this coordinate system is assigned
+  to a nodal point, then at each time step during the calculation, the coordinate system is incrementally rotated using the
+  angular velocity of the nodal point to which it is assigned.
+cards:
+- card: '1'
+  fields:
+  - name: CID
+    type: I
+    width: 10
+    default: '0'
+    desc: Coordinate system ID. A unique number has to be defined.
+  - name: XX
+    type: F
+    width: 10
+    default: '0.0'
+    desc: X-coordinate on local x-axis. Origin lies at (0,0,0).
+  - name: YX
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Y-coordinate on local x-axis
+  - name: ZX
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Z-coordinate on local x-axis
+  - name: XV
+    type: F
+    width: 10
+    default: '0.0'
+    desc: X-coordinate of local xy-vector
+  - name: YV
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Y-coordinate of local xy-vector
+  - name: ZV
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Z-coordinate of local xy-vector
+remarks: 1. Numerical Inaccuracies. These vectors should be separated by a reasonable included angle to avoid numerical inaccuracies.
+  2. Rotation. Ideally, this nodal point should be attached to a rigid body or a structural part where the nodal point angular
+  velocities are meaningful. It should be noted that angular velocities of nodes may not be meaningful if the nodal point
+  is attached only to solid elements and even to shell elements where the drilling degree of freedom may be singular, which
+  is likely in flat geometries. vxy y z x Origin (0,0,0) Figure 16-10. Definition of the coordinate system with two vectors.
+related:
+- '*DEFINE'
+notes: ''

@@ -1,0 +1,294 @@
+keyword: '*MAT_GENERALIZED_PHASE_CHANGE'
+category: MAT
+pages:
+- 1576
+- 1593
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: 'Mass density, ρ N Number of phases E Young''s modulus: GT.0.0: Constant value is used. LT.0.0: Temperature dependent
+      Young''s modulus given by load curve or table ID = -E. Tables are used to describe a temperature dependent modulus for
+      each phase individually.'
+  - name: N
+    type: I
+    width: 10
+  - name: E
+    type: F
+    width: 10
+  - name: PR
+    type: F
+    width: 10
+    desc: 'Poisson''s ratio: GT.0.0: Constant value is used. LT.0.0: Temperature dependent Poisson''s ratio given by load
+      curve or table ID = -E. Tables are used to describe a temperature dependent Poisson''s ratio for each phase individually.'
+  - name: MIX
+    type: I
+    width: 10
+    desc: Load curve ID with initial phase concentrations
+  - name: MIXR
+    type: I
+    width: 10
+    desc: Load curve or table ID for mixture rule. Tables are used to define temperature dependency.
+- card: '2'
+  fields:
+  - name: TASTART
+    type: F
+    width: 10
+    desc: 'Temperature start for simple linear annealing (see Remark 5). If TASTART > 0 and TAEND = 0, an enhanced annealing
+      algorithm is used (see Remark 6). In that case, TASTART is interpreted as an anneal option, and Card 2.1 is required.
+      Possible values for the extended anneal option are: EQ.1: Linear annealing EQ.2: JMAK'
+  - name: TAEND
+    type: F
+    width: 10
+    desc: Temperature end for simple linear annealing. See Remark 5. If TASTART > 0 and TAEND = 0, an enhanced annealing algorithm
+      is used. See Remark 6.
+  - name: CTE
+    type: I
+    width: 10
+    desc: 'Coefficient of thermal expansion: GT.0.0: Constant value is used. LT.0.0: Temperature dependent CTE given by load
+      curve or table ID = -CTE. Tables give CTE as a function of temperature for each phase individually.'
+  - name: EPSINI
+    type: F
+    width: 10
+    desc: Initial plastic strains, uniformly distributed within the part
+  - name: DTEMP
+    type: F
+    width: 10
+    desc: Maximum temperature variation within a time step. If exceeded during the analysis, a local sub-cycling is used for
+      the calculation of the phase transformations.
+- card: '3'
+  fields:
+  - name: PTLAW
+    type: I
+    width: 10
+    desc: 'Table ID to define the phase transformation model as a function of source phase and target phase. The values in
+      *DEFINE_TABLE are the phase numbers before transformation. The curves referenced by the table specify transformation
+      model (ordinate) as a function of phase number after transformation. LT.0: Transformation model is used in heating.
+      EQ.0: No transformation GT.0: Transformation model is used in cooling. A variety of transformation models can be specified
+      as ordinate values of the curves: EQ.1: Koinstinen-Marburger EQ.2: Johnson-Mehl-Avrami-Kolmogorov (JMAK)'
+  - name: PTSTR
+    type: I
+    width: 10
+    desc: Table ID to define start temperatures for the transformations as a function of source phase and target phase. The
+      values in *DEFINE_TABLE are the phase numbers before transformation. The curves referenced by the table specify start
+      temperature (ordinate) as a function of phase number after transformation (abscissa).
+  - name: PTEND
+    type: I
+    width: 10
+    desc: Table ID to define end temperatures for the transformations as a function of source phase and target phase. The
+      values in *DEFINE_TABLE are the phase numbers before transformation. The curves referenced by the table specify end
+      temperature (ordinate) as a function of phase number after transformation (abscissa). PTXi Table ID defining the ith
+      scalar-valued phase transformation parameter as function of source phase and target phase (see Remark 2 and Table M254-1
+      to determine which parameters apply). The values in *DEFINE_TABLE are the phase numbers before transformation. The curves
+      referenced by the table specify scalar parameter (ordinate) as a function of phase number after transformation (abscissa).
+  - name: PTX1
+    type: I
+    width: 10
+  - name: PTX2
+    type: I
+    width: 10
+  - name: PTX3
+    type: I
+    width: 10
+  - name: PTX4
+    type: I
+    width: 10
+  - name: PTX5
+    type: I
+    width: 10
+- card: '4'
+  fields:
+  - name: PTTAB1
+    type: I
+    width: 10
+  - name: PTTAB2
+    type: I
+    width: 10
+  - name: PTTAB3
+    type: I
+    width: 10
+  - name: PTTAB4
+    type: I
+    width: 10
+  - name: PTTAB5
+    type: I
+    width: 10
+  - name: PTTAB6
+    type: I
+    width: 10
+  - name: PTTAB7
+    type: I
+    width: 10
+- card: '5'
+  fields:
+  - name: PTEPS
+    type: I
+    width: 10
+    desc: Table ID defining transformation induced strains. If ID of 2D table The values in *DEFINE_TABLE are the phase numbers
+      before transformation. The curves referenced by the table specify strains (ordinate) as a function of phase number after
+      transformation (abscissa). If ID of 3D table The values in *DEFINE_TABLE_3D are the phase numbers before transformation.
+      The values in the 2D tables referenced by *DEFINE_TABLE_3D are the phase number after transformation. The curves referenced
+      by the 2D tables specify induced strains as a function of temperature.
+  - name: PTRIP
+    type: F
+    width: 10
+    desc: Flag for transformation induced plasticity (TRIP). Algorithm active for positive values of PTRIP.
+  - name: PTLAT
+    type: I
+    width: 10
+    desc: Table ID defining transformation induced heat generation (latent heat). If ID of 2D table The values in *DEFINE_TABLE
+      are the phase numbers before transformation. The curves referenced by the table specify heat values (ordinate) versus
+      phase number
+  - name: POSTV
+    type: I
+    width: 10
+    desc: Define additional pre-defined history variables that might be useful for post-processing. See Remark 4.
+  - name: NUSHIS
+    type: I
+    width: 10
+  - name: GRAIN
+    type: F
+    width: 10
+    desc: Initial grain size
+  - name: T1PHAS
+    type: F
+    width: 10
+    desc: Lower temperature limit for cooling rate evaluation. Cooling rate can be used as input for user defined variables.
+  - name: T2PHAS
+    type: F
+    width: 10
+    desc: Upper temperature limit for cooling rate evaluation. Cooling rate can be used as input for user defined variables.
+- card: '6'
+  fields:
+  - name: SIGY1
+    type: I
+    width: 10
+  - name: SIGY2
+    type: I
+    width: 10
+  - name: SIGY3
+    type: I
+    width: 10
+  - name: SIGY4
+    type: I
+    width: 10
+  - name: SIGY5
+    type: I
+    width: 10
+  - name: SIGY6
+    type: I
+    width: 10
+  - name: SIGY7
+    type: I
+    width: 10
+  - name: SIGY8
+    type: I
+    width: 10
+remarks: '1. Phase Transformation Matrix. All data defining the microstructure evolution is expected to be given in a tabular
+  form. The input is structured as a twodimensional matrix containing one row for any starting phase and one row for any target
+  phase. The basic structure is depicted in the following table: Target Phase 1 2 3 ... N Starting Phase 1 2 3 ... N For the
+  input in Card 3, the entry at position ij of this matrix is interpreted as scalar data used for the transformation from
+  phase i to phase j. This could for example be the transformation law or the start time. In LS-DYNA, such a matrix is defined
+  by the keyword *DEFINE_TABLE(_2D). The abscissa values are the starting phase IDs. Each load curve (*DEFINE_CURVE) that
+  is referenced consequently defines one row of the matrix. Some of the implemented transformation models require input data
+  that is a function of temperature, temperature rate, equivalent plastic strain or other values. The input of this data has
+  the same basic input structure as the scalar values, but the matrix entries are now load curve IDs. Therefore, the input
+  is a three-dimensional table (*DEFINE_TABLE_3D) and each row of the matrix is represented by a two-dimensional table itself
+  defined by *DEFINE_TA- BLE(_2D). 2. Phase Transformation Models. This material features temperature and phase composition
+  dependent elastic plastic behavior. The phase composition is determined using a list of generic phase transformation mechanisms
+  you can choose from for each of the possible phase transformations. So far, eight different transformation models have been
+  implemented to describe the transition from source phase concentration, xa, to target phase concentration, xb. Table M254-1
+  at the end of this remark summarizes the input parameters necessary for the individual models. a) Koistinen-Marburger (KM),
+  law 1. The KM formulation is tailored for non-diffusive transformations. In the most basic and commonly used version, the
+  temperature dependent amount of the target phase is computed as xb= (xa+ xb)(1.0 −e−αKM(Tstart−T)) . PTXI defines the so-called
+  Koistinen-Marburger factor, αKM. b) Generalized Johnson-Mehl-Avrami-Kolmogorov (JMAK), law 2. This is a widely used model
+  for diffusive phase transformation. In literature, often the incremental form of the JMAK equation is given for an isothermal,
+  incomplete transformation: xb= xeq(T)(xa+ xb) ⎝ ⎜⎛1 −e −( t τ(T)) n(T) ⎠ ⎟⎞ . In the previous equation, exponent, n; equilibrium
+  concentration, xeq; and relaxation time, τ, are functions of the temperature. In this material model, the differential form
+  of the JMAK equation is employed which makes the model readily applicable for non-isothermal processes: dxb dt= n(T)(kabxa−kab
+  ′ xb) ⎝ ⎜⎛ln ( kab(xa+ xb) kabxa−kab ′ xb ) ⎠ ⎟⎞ n(T)−1.0 n(T) , In this evolution equation, the following factors are defined:
+  kab= xeq(T) τ(T) × α(εp) f(Ṫ) kab ′ = 1.0 −xeq(T) τ(T) × α(εp) f′(Ṫ) As user input, load curve data for the exponent, n(T),
+  is defined in PTTAB1, the equilibrium concentration, xeq(T), in PTTAB2, and the relaxation time, τ(T), in PTTAB3. This model
+  is a generalized JMAK approach that features additional parameters, such as the temperature rate correction factors, f(Ṫ)
+  and f′(Ṫ), given in PTTAB4 and PTTAB5, respectively. As an optional parameter an accelerator α(εp) for the transformation
+  can be defined as function of equivalent plastic strain in PTTAB6. If not defined, a constant value of 1.0 is assumed. Like
+  the Koistinen-Marburger case, a temperature dependent equilibrium concentration, xeq,a, of the source phase can optionally
+  be defined. If de- fined in PTTAB7, the transformation is only active if the source phase fraction exceeds the equilibrium,
+  meaning xa> xeq,a. Note that the JMAK evolution can not only be activated by a choice of -2 (heating) and 2 (cooling), but
+  also by choosing the law to be 12. In that case, the sign of the temperature rate is not checked, and the model is always
+  active if the temperature is in the temperature window defined by the start and end temperature of the transformation. c)
+  Kirkaldy, law 3. Similar to the implementation of *MAT_244, the transformation for cooling phases can be computed by the
+  evolution equation: dXb dt= 20.5(G−1)f(C)(Tstart −T)nTD(T) Xb n1(1.0−Xb)(1.0 −Xb)n2Xb Y(Xb) , formulated in the normalized
+  phase concentration Xb= xb xeq(T) . In contrast to *MAT_244, the parameters for the evolution equation are not determined
+  from the chemical composition of the material but defined directly as user input. The scalar data in PTX1 to PTX4 are interpreted
+  as f(C), nT, n1, and n2. Tabulated data for D(T), Y(Xb), and xeq(T) are given in PTTAB1 to PTTAB3. d) Oddy, law 4. For phase
+  transformation in heating, the equation of Oddy can be used, which can be interpreted as a simplified JMAK relation and
+  reads as dxb dt= n xa c1(T−Tstart)−c2 ⎝ ⎜⎛ln ((xa+ xb) xa ) ⎠ ⎟⎞ n−1.0 n . Its application requires the input of three scalar
+  parameters, n, c1, and c2, that are read from the respective positions in the tables in PTX1 to PTX3. e) Phase recovery
+  I, law 5. This phase transformation law is motivated by the recovery of the β-phase and α-phase from martensitic α-phase
+  in titanium alloys and is a generalization of the algorithms described in the literature for this process. The transformation
+  takes place if and only if the amount of the target phase is below a user-defined, temperature dependent threshold, xb tre.
+  This threshold can be defined in PTTAB3. For xb< xb tre, the transformation scheme comprises three steps. First, a temperature
+  dependent equilibrium fraction for the starting phase is calculated based on an incomplete KM equation: xeq,a= (xa+ xb−xinc)(1.0
+  −e−αKM(TKM,s−T)) . The KM-parameter αKM and the start temperature TKM,s must be given in PTX1 and PTX2, respectively. The
+  incompleteness parameter xinc is a function of temperature defined in PTTAB4. Second, if the current fraction of the starting
+  phase xa exceeds the calculated equilibrium concentration xeq,a, a diffusional process follows. It is described by a JMAK
+  approach. Its incremental form for an isothermal process is given by xa= xeq,a+ (xa+ xb−xeq,a)e −( t τ(T)) n(T) . Naturally,
+  a differential form of this equation is used in the model in order to be applicable to non-isothermal situations. The final
+  calculated change Δxa in identified with the formation of a recovery phase xa r= −Δxa. The parameters for the JMAK equation
+  are given in PTTAB1 (n) and PTTAB2 (τ). Third, some of the recovery phase is partially transformed into the target phase:
+  Δxb= γ(T)xa r . The quotient γ(T) can be defined in PTTAB5. f) Phase recovery II, law 6. This is the second part of the
+  recovery and can only be defined if the previous transformation law (law 5) has also been defined with the same starting
+  phase. This second step aims to transform the remaining fraction of the virtual, recovery phase xa r into the physical phases
+  defined in the material. In order to allow for the definition of more than two target phases for one recovery process, an
+  optional parameter η(T) can be defined as the only input of this transformation in PTTAB1. It is used to control the transformation
+  by Δxb= η(T)xa r . Note that xa r here refers to the complete fraction of the recovery phase as calculated by the JMAK approach.
+  If the parameter is not defined, then the remainder of the virtual phase fraction is completely transformed. g) Parabolic
+  growth I, law 7. The transformation laws 7 and 8 model the subsequent dissolution of a group of phases into one common target
+  phase. The remaining fraction of the group after dissolution within a time step is denoted by xdiss. The groups are identified
+  by a group ID that is here defined in PTX1. You can define a dissolution function, fdiss, and a critical time, tcrit. These
+  values are expected to be functions of temperature and are defined in PTTAB3 and PTTAB4, respectively. Based on those and
+  the temperature dependent equilibrium concentration xeq,b (PTTAB2), a characteristic dissolution time, tdiss, can be calculated
+  as tdiss = ⎝ ⎜⎛xb(T) xb eq(T)⎠ ⎟⎞ 2 tcrit(T) . Depending on the relative size of the step increment, Δt, with respect to
+  the critical and characteristic dissolution time, the remaining group fraction xdiss is calculated as xdiss = {1 −xb eq(T)f(T)√Δt+
+  tdiss(T), for Δt+ tdiss < tcrit 1 −xb eq(T), otherwise Now, the fraction xa (the transformation of which is defined by law
+  7) is always assumed to be the first member of the group to by dissolved. It is algorithmically assured that there cannot
+  be an increase in fraction xa. h) Parabolic growth II, law 8. This law cannot be defined separately, but simulates the dissolution
+  of the further members of the group already defined for a transformation with law 7. Naturally, the group ID must also be
+  referenced here, and it is again given in PTX1. Furthermore, in the case of three or more members within a group the order
+  in which the fractions are to be dissolved must be defined. For that purpose, the position in the group is defined in PTX2.
+  i) Extenden Koistinen-Marburger, law 9. This extension to the standard Koistinen-Marburger (law 1) is motivated by the application
+  of the material formulation to titanium and is only available in cooling. An equilibrium concentration xeq,a of the source
+  phase can be defined as function of the current temperature in parameter PTTAB1. The transformation is only active if the
+  source phase fraction exceeds the equilibrium, meaning xa> xeq,a. Furthermore, an incomplete transformation is possible
+  in case of relatively slow cooling rates. For this purpose, you can define two rate limits Ṫlim,1 and Ṫlim,2 in PTX2 and
+  PTX3, respectively, and an incompleteness parameter xinc(T) as a function of temperature in PTTAB2. The corresponding equation
+  for the transformation then is given by: xb= { (xa+ xb)(1.0 −e−αKM(Tstart−T)) , for Ṫ < Ṫlim,1 (xa+ xb−xinc)(1.0 −e−αKM(Tstart−T))
+  , for Ṫlim,1 < Ṫ < Ṫlim,2 A summary of input parameters for the different material laws is given in the following table.
+  If not stated otherwise, the parameters in the tabular data PTTABi are expected to be functions of the current temperature,
+  T. PTLAW # 1 2/12 3 4 5 6 7 8 9 PTX1 αKM f(C) n αKM GID GID αKM PTX2 nT c1 TKM,s POS Ṫlim,1 PTX3 n1 c2 Ṫlim,2 PTX4 n2 PTTAB1
+  n D n η xb tre xeq,a PTTAB2 xeq Y(Xb) τ xeq,b xinc PTTAB3 τ τ xb tre fdiss PTTAB4 f(Ṫ) xinc tcrit PTTAB5 f′(Ṫ) γ PTTAB6
+  α(εpl) PTTAB7 xeq,a Table M254-1. Summary of input parameters for the various laws 3. User-Defined History Data. You can
+  define up to eight additional history variables that are added to the list of history variables starting at position 31
+  (see Remark 4). These values can for example be used to evaluate the hardness of the material based on different formulas
+  given in the literature. The additional variables are to be given by respective *DEFINE_FUNCTION keywords in the input as
+  functions of the current time, the user defined histories themselves, the current phase concentrations, the current temperature,
+  the peak temperature, the average temperature rate between T2PHASE and T1PHASE, the current yield stress, the stress tensor,
+  and the current values for the equivalent plastic strain of the individual phases. For example, if all 24 phases are used
+  (N = 24) and eight additional history variables (NUSHIS = 8) are defined, a function declaration could look as follows:'
+related:
+- '*DATABASE_EXTENT'
+- '*DEFINE_CURVE'
+- '*DEFINE_FUNCTION'
+- '*DEFINE_TA'
+- '*DEFINE_TABLE_3D'
+- '*MAT_244'
+- '*PART'
+notes: ''

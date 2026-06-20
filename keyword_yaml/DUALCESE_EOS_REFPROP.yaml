@@ -1,0 +1,116 @@
+keyword: '*DUALCESE_EOS_REFPROP'
+category: DUALCESE
+pages:
+- 176
+- 179
+purpose: Define an equation of state (EOS) to be evaluated using the REFPROP EOS library
+cards:
+- card: '1'
+  fields:
+  - name: EOSID
+    type: I
+    width: 10
+    default: none
+    desc: Identifier for this EOS.
+  - name: NCOMP
+    type: I
+    width: 10
+    default: none
+    desc: Number of components in the fluid composition
+  - name: TYPE
+    type: A
+    width: 10
+    default: none
+    desc: 'The fluid type. EQ.PURE: A single component fluid (default) EQ.PSEUDOPURE: A predefined fluid mixture EQ.MIXTURE:
+      A fluid mixture made up of NCOMP components.'
+  - name: PHASE
+    type: A
+    width: 10
+    default: GAS
+    desc: 'Phase of the fluid. EQ.GAS: gas phase EQ.LIQUID: liquid phase.'
+  - name: TABULAR
+    type: A
+    width: 10
+    default: none
+    desc: 'Type of lookup tables to build for this EOS. EQ.BLANK: Default (no table lookup) EQ.P_EIN: Build tables of pressure
+      and internal energy, both as a function of density and temperature. MOL_FRi Mole fraction i.'
+- card: '2'
+  fields:
+  - name: MOL_FR1 MOL_FR2 MOL_FR3 MOL_FR4 MOL_FR5 MOL_FR6 MOL_FR7 MOL_FR8
+    type: F
+    width: 10
+    default: none
+  - name: null
+    type: F
+    width: 10
+    default: none
+  - name: null
+    type: F
+    width: 10
+    default: none
+  - name: null
+    type: F
+    width: 10
+    default: none
+  - name: null
+    type: F
+    width: 10
+    default: none
+  - name: null
+    type: F
+    width: 10
+    default: none
+  - name: null
+    type: F
+    width: 10
+    default: none
+  - name: null
+    type: F
+    width: 10
+    default: none
+- card: '3'
+  fields:
+  - name: N_T
+    type: I
+    width: 10
+    default: none
+    desc: Number of temperature values in the tables
+  - name: N_DEN
+    type: I
+    width: 10
+    default: none
+    desc: Number of density values (on a log scale) in the table
+  - name: DEN_LOW DEN_HIGH
+    type: F
+    width: 10
+    default: none
+  - name: T_LOW
+    type: F
+    width: 10
+    default: none
+    desc: Minimum temperature available in the tables (in model units)
+  - name: T_HIGH
+    type: F
+    width: 10
+    default: none
+    desc: Maximum temperature available in the tables (in model units) FLUID-
+  - name: null
+    type: F
+    width: 10
+    default: none
+- card: '4'
+  fields:
+  - name: FLUIDNAME
+    type: A
+    width: 10
+remarks: 1. The number of values of density and temperature axes of the tables should not be too few to give good resolution
+  of the EOS. Note that the cost of building the EOS from these tables rises with these numbers, as well as the computer memory
+  required. Nevertheless, if these numbers are too small (< 20), then the accuracy may suffer, while larger numbers of density
+  and temperature points improves the accuracy. 2. For many EOSes in the REFPROP library, there is a range of valid densities
+  and temperatures. So the low and high limits for the table densities and temperatures should not lie outside these ranges.
+  Please refer to the :REFPROP documentation for that information.
+related:
+- '*DUALCESE_EOS_REFPROP_PATH'
+- '*DUALCESE_MODEL'
+- '*MODULE_LOAD'
+notes: ''

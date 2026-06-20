@@ -1,0 +1,153 @@
+keyword: '*MAT_ADD_PZELECTRIC'
+category: MAT
+pages:
+- 179
+- 182
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material ID for which the piezoelectric properties apply
+  - name: DTYPE
+    type: A
+    width: 10
+    default: S
+    desc: 'Type of piezoelectric property definition (see remarks below) EQ.S: Stress based definition EQ.E: Strain based
+      definition'
+  - name: GPT
+    type: F
+    width: 10
+    default: '8'
+    desc: 'Number of Gauss points used for integration: EQ.0: Default value 8 EQ.1: One point quadrature'
+  - name: AOPT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Material axes option (see MAT_OPTION TROPIC_ELASTIC for a more complete description): EQ.0.0: Locally orthotropic
+      with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES. EQ.1.0: Locally orthotropic
+      with material axes determined by a point in space and the global location of the element center; this is the a-direction.
+      This option is for solid elements only. EQ.2.0: Globally orthotropic with material axes determined by vectors defined
+      below, as with *DEFINE_COORDI- NATE_VECTOR.'
+- card: '2'
+  fields:
+  - name: DXX
+    type: F
+    width: 10
+  - name: DYY
+    type: F
+    width: 10
+  - name: DZZ
+    type: F
+    width: 10
+  - name: DXY
+    type: F
+    width: 10
+  - name: DXZ
+    type: F
+    width: 10
+  - name: DYZ
+    type: F
+    width: 10
+- card: '3'
+  fields:
+  - name: PX11
+    type: F
+    width: 10
+  - name: PX22
+    type: F
+    width: 10
+  - name: PX33
+    type: F
+    width: 10
+  - name: PX12
+    type: F
+    width: 10
+  - name: PX13
+    type: F
+    width: 10
+  - name: PX23
+    type: F
+    width: 10
+  - name: PY11
+    type: F
+    width: 10
+  - name: PY22
+    type: F
+    width: 10
+- card: '4'
+  fields:
+  - name: PY33
+    type: F
+    width: 10
+  - name: PY12
+    type: F
+    width: 10
+  - name: PY13
+    type: F
+    width: 10
+  - name: PY23
+    type: F
+    width: 10
+  - name: PZ11
+    type: F
+    width: 10
+  - name: PZ22
+    type: F
+    width: 10
+  - name: PZ33
+    type: F
+    width: 10
+  - name: PZ12
+    type: F
+    width: 10
+- card: '5'
+  fields:
+  - name: PZ13
+    type: F
+    width: 10
+  - name: PZ23
+    type: F
+    width: 10
+- card: '6'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+  - name: YP
+    type: F
+    width: 10
+  - name: ZP
+    type: F
+    width: 10
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+- card: '7'
+  fields:
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+remarks: 'The stress-based definition for piezoelectric effects is: σij= kijklεkl−pαijEα Δα= pαklεkl+ dαβEβ Here σij are the
+  mechanical stresses, kijkl are the material stiffness constants, εkl are the material strains, pαij are the stress-based
+  piezoelectric coefficients, Δα are the electric displacements, Eα are the electronic fields, and dαβ are the dielectric
+  permittivity constants. The strain-based definition for piezoelectric effects is: εij= fijklσkl+ PαijEα Δα= Pαklσkl+ dαβEβ
+  Here fijkl are the material flexibility parameters and Pαij are the strain-based piezoelectric coefficients.'
+related:
+- '*DEFINE_COORDI'
+notes: ''

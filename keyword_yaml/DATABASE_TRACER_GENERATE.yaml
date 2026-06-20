@@ -1,0 +1,85 @@
+keyword: '*DATABASE_TRACER_GENERATE'
+category: DATABASE
+pages:
+- 1842
+- 1846
+purpose: Generate tracer particles along an isosurface for a variable defined in the VALTYPE list. The tracer particles follow
+  the motion of this surface and save data histories into a binary file called trcrgen_binout (see Remarks 4 and 5). These
+  histories are identical to the ones output by *DATABASE_TRACER into the trhist file; they include positions, velocities,
+  and stress components. Except for the positions and element ID specifying where the tracer is, the output can be controlled
+  with the VARLOC and VALTYPE2 fields. This option applies to ALE problems.
+cards:
+- card: '1'
+  fields:
+  - name: DT
+    type: F
+    width: 10
+    default: none
+    desc: Interval time between each tracer generation and position update (See Remark 1). VALOW, VALUP Range of values between
+      which the isosurface is defined. VALOW is the lower bound while VALUP is the upper bound. See Remark 2. The value at
+      the isosurface is 0.5(VALOW + VALUP). The variable with this value is defined by VALTYPE.
+  - name: VALOW
+    type: F
+    width: 10
+    default: '0.0'
+  - name: VALUP
+    type: F
+    width: 10
+    default: '0.0'
+  - name: VALTYPE1
+    type: I
+    width: 10
+    default: none
+    desc: The variable that will be used to generate the isosurfaces. See
+  - name: SET
+    type: I
+    width: 10
+    default: '0'
+    desc: Set ID (See Remark 2)
+  - name: SETYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Type of set (See Remark 2): EQ.0: solid set EQ.1: segment set EQ.2: node set'
+  - name: MMGSET
+    type: I
+    width: 10
+    default: none
+    desc: Multi-material group set (See Remark 3).
+  - name: UPDT
+    type: F
+    width: 10
+    default: DT
+    desc: Time interval between tracer position update (See Remark 1).
+- card: '2'
+  fields:
+  - name: VARLOC VALTYPE2 MMGSET
+    type: I
+    width: 10
+    default: '0'
+  - name: null
+    type: I
+    width: 10
+    default: '0'
+  - name: null
+    type: I
+    width: 10
+    default: '0'
+remarks: '1. DT. The frequency to create tracers is defined by DT. The default value of UPDT, which is the time interval between
+  updates to the tracer position, is also set to DT. The default behavior, then, is to update tracer positions when a new
+  tracer is created; however, by setting UPDT to a value less than DT tracer positions can be updated more frequently without
+  creating new tracers. 2. Tracing Algorithm. When LS-DYNA adds new tracer particles (see DT), tracers are created at element
+  centers, segment centers, or nodes depending on the set type (SETYPE). A new tracer particle is created when the value at
+  the element center, segment center, or node center is in the bounding interval [VALOW, VALUP], provided that there is not
+  already a nearby tracer particle. The tracer particles follow the isosurface defined by the midpoint of the bounding interval
+  (VALOW + VALUP)/2. 3. Multi-Material Groups. ALE elements can contain several materials. Each material is referred to as
+  an ALE multi-material group. The volume fractions define how much of the element volume is occupied by the groups. Each
+  group has their own variables for 0 < VALTYPE < 26. If VALTYPE < 21 or VALTYPE = 23, the variable is volume averaged over
+  the groups defined by MMGSET. 4. Post-Procesing. The output of *DATABASE_TRACER_GENERATE is written to a file named trcrgen_binout.
+  To access the output in LS-PrePost: TAB 2 → LOAD → trcrgen_binout → trhist → "Trhist Data" window contains a list of variables
+  output for each tracer. 5. Binary to ASCII File Conversion. The variables in trhist and trcrgen_binout are arranged in an
+  identical order. Therefore, the trhist can be obtained from the trcgen_binout file by using the l2a program located at http://ftp.lstc.com/-
+  user/lsda. .'
+related:
+- '*DATABASE_TRACER'
+notes: ''

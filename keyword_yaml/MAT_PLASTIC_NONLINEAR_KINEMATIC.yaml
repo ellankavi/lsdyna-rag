@@ -1,0 +1,61 @@
+keyword: '*MAT_PLASTIC_NONLINEAR_KINEMATIC'
+category: MAT
+pages:
+- 1103
+- 1104
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density E Young's modulus
+  - name: E
+    type: F
+    width: 10
+    default: none
+  - name: PR
+    type: F
+    width: 10
+    default: none
+    desc: Poisson's ratio
+  - name: SIGY
+    type: F
+    width: 10
+    default: none
+    desc: Initial yield stress, σy0 H Isotropic plastic hardening modulus C Kinematic hardening modulus
+  - name: H
+    type: F
+    width: 10
+    default: '0.0'
+  - name: C
+    type: F
+    width: 10
+    default: '0.0'
+  - name: GAMMA
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Kinematic hardening parameter, γ
+- card: '2'
+  fields:
+  - name: FS
+    type: F
+    width: 10
+    default: '1016'
+    desc: Failure strain for eroding elements
+remarks: 'If the isotropic hardening modulus, H, is nonzero, the size of the surface increases as a function of the equivalent
+  plastic strain, εp: σy= σy0 + Hεp . The rate of evolution of the kinematic component is a function of the plastic strain
+  rate: α̇ = [Cn−γα]ε̇p , where n is the flow direction. The term, γαε̇p, introduces the nonlinearity into the evolution law,
+  which becomes linear if the parameter, γ, is set to zero.'
+related:
+- '*MAT_PLASTIC_NONLINEAR_KINEMATIC'
+- '*PART'
+notes: ''

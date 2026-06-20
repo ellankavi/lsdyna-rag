@@ -1,0 +1,77 @@
+keyword: '*ELEMENT_GENERALIZED_SOLID'
+category: ELEMENT
+pages:
+- 2267
+- 2268
+purpose: Define a general 3D solid element with an arbitrary number of nodes. The formulation of this element is specified
+  in *DEFINE_ELEMENT_GENERALIZED_SOL- ID, which is referenced through the part ID (see *PART) and the section ID (see *SECTION_SOLID).
+  For an illustration of this referencing, see Figure 18-4. This generalized solid implementation allows for rapid prototyping
+  of new solid element formulations without further coding. The element formulation used in *SECTION_SOLID needs to be greater
+  or equal than 1000.
+cards:
+- card: '1'
+  repeat: true
+  fields:
+  - name: EID
+    type: I
+    width: 10
+    default: none
+    desc: Element ID. Chose a unique number with respect to other elements.
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part ID, see *PART.
+  - name: NMNP
+    type: I
+    width: 10
+    default: none
+    desc: Number of nodes to define this element. Ni Nodal point i (defined via *NODE) to define connectivity of this element.
+- card: '2'
+  fields:
+  - name: N1
+    type: I
+    width: 10
+    default: none
+  - name: N2
+    type: I
+    width: 10
+    default: none
+  - name: N3
+    type: I
+    width: 10
+    default: none
+  - name: N4
+    type: I
+    width: 10
+    default: none
+  - name: N5
+    type: I
+    width: 10
+    default: none
+  - name: N6
+    type: I
+    width: 10
+    default: none
+  - name: N7
+    type: I
+    width: 10
+    default: none
+  - name: N8
+    type: I
+    width: 10
+    default: none
+remarks: 1. Post-Processing. For post-processing the use of interpolation solid elements (see *ELEMENT_INTERPOLATION_SOLID
+  and *CONSTRAINED_NODE_- INTERPOLATION) is necessary. 2. Connectivity. The definition of the connectivity of the element
+  is basically arbitrary, but it must be in correlation with the definition of the element formulation in *DEFINE_ELEMENT_GENERALIZED_SOLID.
+  26 24 6 5 4 14 56 55 46 44 54 36 35 34 15 16 45 25 Generalized-Solid Element Connectivity of Generalized-Solid Element
+related:
+- '*CONSTRAINED_NODE'
+- '*DEFINE_ELEMENT_GENERALIZED_SOL'
+- '*DEFINE_ELEMENT_GENERALIZED_SOLID'
+- '*ELEMENT_GENERAL'
+- '*ELEMENT_INTERPOLATION_SOLID'
+- '*NODE'
+- '*PART'
+- '*SECTION_SOLID'
+notes: ''

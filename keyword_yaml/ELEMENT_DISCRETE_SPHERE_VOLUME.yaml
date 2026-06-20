@@ -1,0 +1,71 @@
+keyword: '*ELEMENT_DISCRETE_SPHERE_VOLUME'
+category: ELEMENT
+pages:
+- 2263
+- 2264
+purpose: Define a discrete spherical element for discrete element method (DEM) calculations. Currently, LS-DYNA's implementation
+  of the DEM supports only spherical particles, as discrete element spheres (DES). Each DES consists of a single node with
+  its mass, mass moment of inertia, and radius defined by the input below. Initial coordinates and velocities are specified
+  using the nodal data. The element ID corresponds to the ID of the node. The discrete spherical elements are visualized in
+  LSPrePost using the same options as the SPH elements.
+cards:
+- card: 1a
+  fields:
+  - name: NID
+    type: I
+    width: 8
+    default: none
+    desc: DES Node ID.
+  - name: PID
+    type: I
+    width: 8
+    default: none
+    desc: DES Part ID, see *PART.
+  - name: MASS
+    type: F
+    width: 8
+    default: none
+    desc: mass
+  - name: INERTIA
+    type: F
+    width: 8
+    default: none
+    desc: Inertia per unit density. The actual inertia is calculated from material density, I= INERTIA × ρmat .
+  - name: RADIUS
+    type: F
+    width: 8
+    default: none
+    desc: Particle radius. The particle radius is used for defining contact between particles.
+- card: 1b
+  fields:
+  - name: NID
+    type: I
+    width: 8
+    default: none
+    desc: DES Node ID.
+  - name: PID
+    type: I
+    width: 8
+    default: none
+    desc: DES Part ID, see *PART.
+  - name: VOLUME
+    type: F
+    width: 8
+    default: none
+    desc: Volume. The mass is calculated from material density, M= VOLUME × ρmat .
+  - name: INERTIA
+    type: F
+    width: 8
+    default: none
+    desc: Inertia per unit density. The actual inertia is calculated from material density, I= INERTIA × ρmat .
+  - name: RADIUS
+    type: F
+    width: 8
+    default: none
+    desc: Particle radius. The particle radius is used for defining contact between particles.
+related:
+- '*ELEMENT'
+- '*MAT_RIGID'
+- '*PART'
+- '*SECTION'
+notes: ''

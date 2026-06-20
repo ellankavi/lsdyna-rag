@@ -1,0 +1,183 @@
+keyword: '*USER_NONLOCAL_SEARCH'
+category: USER
+pages:
+- 3281
+- 3291
+purpose: Provides an interface for gathering the history data of specified elements that surround a "master" element to average
+  (or smooth) the history data of the master element. The surrounding elements are determined using a user defined strategy.
+  The type of averaging is also user specified. Currently this keyword only works for solid elements.
+cards:
+- card: '1'
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    default: none
+    desc: Slave set ID (note that the slave can include master elements)
+  - name: MSID
+    type: I
+    width: 10
+    default: none
+    desc: Master set ID
+  - name: STYPE
+    type: I
+    width: 10
+    default: none
+    desc: 'ID type of SSID: EQ.0: part set ID, EQ.1: part ID.'
+  - name: MTYPE
+    type: I
+    width: 10
+    default: none
+    desc: 'ID type of MSID: EQ.0: part set ID, EQ.1: part ID, EQ.2: solid set ID, EQ.3: solid ID. R Search distance from the
+      center of the master solid element SFi Scale factor for each search (a, b, c) direction (Default = 1.0).'
+  - name: R
+    type: F
+    width: 10
+    default: none
+  - name: SF1
+    type: F
+    width: 10
+    default: '1.0'
+  - name: SF2
+    type: F
+    width: 10
+    default: '1.0'
+  - name: SF3
+    type: F
+    width: 10
+    default: '1.0'
+- card: '2'
+  fields:
+  - name: NFREQ
+    type: I
+    width: 10
+    default: '1'
+    desc: Number of cycle for collecting the history data (Default = 1).
+  - name: VOLTYPE
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Search geometry: EQ.1: Global axes (Default), EQ.2: Material axes (*ELEMENT_SOLID_ORTHO only)'
+  - name: UTYPE
+    type: I
+    width: 10
+    default: none
+    desc: User specified function type
+  - name: NUCONST NUELHSV
+    type: I
+    width: 10
+    default: none
+  - name: null
+    type: I
+    width: 10
+    default: none
+- card: '3'
+  fields:
+  - name: H1
+    type: I
+    width: 10
+  - name: H2
+    type: I
+    width: 10
+  - name: H3
+    type: I
+    width: 10
+  - name: H4
+    type: I
+    width: 10
+  - name: H5
+    type: I
+    width: 10
+  - name: H6
+    type: I
+    width: 10
+  - name: H7
+    type: I
+    width: 10
+  - name: H8
+    type: I
+    width: 10
+remarks: '*USER_NONLOCAL_SEARCH activates the user subroutines USER_NUNONL and USER_NUNONL_SMOOTH which are a part of dyn21.F.
+  This keyword can be defined more than once. Each definition is assigned a unique ID which enables multiple instances of
+  nonlocal data to be taken care of by a single user interface (see below). Each instance can use different history variables
+  and have different averaging functions. The subroutine below indicates how this keyword interacts with the user subroutines.
+  subroutine user_nunonl(nnon,ictl,rctl,auxvec,lochvh, . ixh,nwcon,x,iuhhv,uehh) c nnon : number of user defined *user_nonlocal_search
+  cards c c Element information (I indicates integers and H memory pointers): c ictl(1) : I, set ID c ictl(2) : I, number
+  of master solid elements c ictl(3) : H, 1:nelems , solid internal sorted ID c nelems+1:nelems+1+(nelems+1), range of neighorbing
+  elements c ictl(14) : H, neighboring element list in the local list c ictl(15) : H, number of slave solid elements under
+  this card and its c solid internal ID c ictl(20) : I, location of last local solid element c ictl(25) : H, user ID of the
+  slave element (>0 exist on current processor) c (<0 on remote processor) c ictl(27) : I, nip c ictl(28) : H, element fail
+  flag (0 = deleted) c ictl(29) : H, remote element connectivity ixhrmt(8,*) c ictl(32) : H, remote node UID c ictl(33) :
+  H, remote xyz c Subroutine parameters: c ictl(8) : I, user defined function flag c ictl(9) : H, user defined constants (max
+  48), -1 means none c Material history variables: c ictl(4) : I, number of requested material history variables, nhisv c
+  ictl(5) : H, location list of requested material history variables c ictl(26) : I, total no. of user material history variables
+  available c ictl(16) : H, array of requested material history variables for slave elements c ictl(17) : H, temporary working
+  array (length nip*nhisv) c c User element history variables: c ictl(34) : I, number of requested user element history variables,
+  nhisvue c ictl(35) : H, location list of requested user element history variables c ictl(36) : I, total no. of user element
+  history variables available c ictl(37) : H, array of requested user element history variables for slave elements c ictl(38)
+  : H, temporary working array (length nhisvue) do ii=1,nnon nfreq = ictl(6,ii) iufnc = ictl(8,ii) if(mod(ncycle,nfreq).ne.0)
+  cycle c Retrieve user defined constants if(ictl(9,ii).ge.0) then ncnst = memh_length(ictl(9,ii)) pcnst = memh_ptr(ictl(9,ii))
+  endif ids=ictl(1,ii) nelems = ictl(2,ii) peid = memh_ptr(ictl(3,ii)) ped1 = peid + nelems nhisv = ictl(4,ii) nhisvue = ictl(34,ii)
+  plst = memh_ptr(ictl(5,ii)) plstue = memh_ptr(ictl(35,ii)) pelst = memh_ptr(ictl(14,ii)) peslt = memh_ptr(ictl(15,ii)) nsld
+  = memh_length(ictl(15,ii)) phst = memh_ptr(ictl(16,ii)) phstue = memh_ptr(ictl(37,ii)) ptmp = memh_ptr(ictl(17,ii)) ptmpue
+  = memh_ptr(ictl(38,ii)) pseid = memh_ptr(ictl(25,ii)) pfail = memh_ptr(ictl(28,ii)) max_lo = ictl(20,ii) pixh = memh_ptr(ictl(29,ii))
+  pnid = memh_ptr(ictl(32,ii)) pxrmt = memh_ptr(ictl(33,ii)) nmtcon = ictl(26,ii) nmtconue = ictl(36,ii) nip = ictl(27,ii)
+  c Collect all the history values into local sorted storage call user_nunonl_smooth(nelems,i_mem(peid),i_mem(ped1), nhisv,
+  $ nhisvue,i_mem(pelst),i_mem(peslt),i_mem(phst),i_mem(phstue) $ ,i_mem(plst),i_mem(plstue), i_mem(ptmp),i_mem(ptmpue) $
+  ,i_mem(pseid) ,auxvec,lochvh,nmtcon ,nmtconue ,nip, $ i_mem(pfail),ixh ,nwcon,x,max_lo ,i_mem(pixh) ,i_mem(pnid), $ i_mem(pxrmt),iuhhv,uehh)
+  enddo return end subroutine user_nunonl_smooth(nelems,neid,nrang, nhisv,nhisvue $ ,nlist,nsrt,histv,histvue,list,listue,htmp,htmpue,uid,auxvec
+  $ ,lochvh ,nmtcon,nmtconue ,nip, ifail,ixh,nwcon,x,lstsld,ixhr $ ,nid,xrmt ,iuhhv ,uehh) c Element data: c nelems: number
+  of master solid elements c neid : the isolid internal sorted ID c (lqfinvf(ie,2) to get solid user ID) c nrang : nrang(ii):nrang(ii+1)-1
+  range of neighboring element for ii_th element c nlist : slave element in packed sorted list for this group c nsrt : slave
+  element array to convert "nlist" to internal sorted element ID c Material history variables for slave elements: c list :
+  list of requested material history variables c histv : array of requested material history vars. of all slave elements c
+  htmp : working array for material history c c User element history variables for slave elements: c listue : list of user
+  requested user element history variables c histvue : array of requested user element history vars. of all slave elements
+  c htmpue : working array for user element history c c Material history variables for master elements: c auxvec: ls-dyna
+  history variables storage c 1-7: sxx, syy, szz, sxy, syz, sxz, plastic strain c lochvh: starting point of the history variable
+  for ie_th element c c User element history variables for master elements: c iuhhv: starting point of the history variable
+  for ie_th element c uehh: ls-dyna ueser element history variables storage c c Conversion from internal to User number: c
+  lqfinvf : convert internal sorted element ID to user ID c lqfmiv : convert internal part ID to user ID c c Element connectivity
+  and nodal coordinates: c local element uid(je)>0: ixh (2:9,jje), x (1:3,ixh(2:9,jje)); jje=nsrt(je) c remote element uid(je)<0:
+  ixhr(1:8,lje), xrmt(1:3,ixhr(1:8,lje)); lje=je-lstsld DO II=1,NELEMS c Master eid ie = neid(ii) if(ixh(1,ie).eq.0) cycle
+  c Reset working arrays do ip=1,nip do k=1,nhisv htmp(k,ip) = 0. enddo enddo do k=1,nhisvue htmpue(k) = 0. enddo c ------------------------------------
+  c Begin operations of neighboring data c Range of elements nstr = nrang(ii) nend = nrang(ii+1)-1 do j=nstr,nend c Element
+  internal sorted for this group: c je sorted ID for this group c jje internal sorted ID for this element je=nlist(j) if(ifail(je).eq.0)
+  cycle jje=nsrt(je) do ip=1,nip c Get material history values do k=1,nhisv c Example: sum for average htmp(k,ip) = htmp(k,ip)
+  + histv(k,ip,je) enddo enddo c Get user element history values do k=1,nhisvue c Example: sum for average htmpue(k) = htmpue(k)+histvue(k,je)
+  enddo enddo c End operations of neighboring data c ------------------------------------ c ------------------------------------
+  c Begin operations on target element c Set material history values lav=lochvh(ie)-1 do ip=1,nip do k=1,nhisv ipos = list(k)+7+(ip-1)*nmtcon
+  c Example: average over both master and slaves auxvec(lav+ipos) = (auxvec(lav+ipos) + htmp(k,ip))/(nend $ -nstr+2) enddo
+  enddo c Set user element history values lav = iuhhv(ie)-1 do k=1,nhisvue ipos = listue(k) c Example: average over both master
+  and slaves uehh(lav+ipos) = (uehh(lav+ipos) + htmpue(k))/(nend $ -nstr+2) enddo c End operations on target element c ------------------------------------
+  ENDDO return end RESTART INPUT DATA Restart Input Data In general, three categories of restart actions are possible with
+  LS-DYNA and are outlined in the following discussion: 1. A simple restart occurs when LS-DYNA was interactively stopped
+  before reaching the termination time. Then, by specifying the R=rtf command line option on the execution line, LS-DYNA restarts
+  the calculation from the termination point. The calculation will pick up at the specified termination time. See Execution
+  Syntax in the Getting Started section. No additional input deck is required. 2. For small modifications of the input deck
+  during the restart run, LS-DYNA offers a "small restart" capability which can a) reset termination time, b) reset output
+  printing interval, c) reset output plotting interval, d) delete contact surfaces, e) delete elements and parts, f) switch
+  deformable bodies to rigid, g) switch rigid bodies to deformable, h) change damping options. All modifications to the problem
+  made with the restart input deck will be reflected in subsequent restart dumps. All the members of the file families are
+  consecutively numbered beginning from the last member prior to termination. For a small restart run a small input deck replaces
+  the standard input deck on the execution line which must have at least the following command line arguments: LS-DYNA I=restartinput
+  R=D3DUMPnn where D3DUMPnn (or whatever name is chosen for the family member) is the nth restart file from the last run where
+  the data is taken. LS-DYNA automatically detects that a small input deck is used since the I=restartinput file may contain
+  only the restart keywords (excluding *STRESS_INITIALIZATION):'
+related:
+- '*CHANGE_OPTION'
+- '*CHANGE_VELOCITY'
+- '*CONTACT_AUTO'
+- '*CONTROL_TERMINATION'
+- '*DATABASE_OPTION'
+- '*DELETE'
+- '*ELEMENT_SOLID_ORTHO'
+- '*INITIAL_VE'
+- '*INTERFACE_SPRINGBACK_LSDYNA'
+- '*KEYWORD'
+- '*PARAMETER'
+- '*RIGID_DEFORMABLE_OPTION'
+- '*SET_OPTION'
+- '*STRESS_INI'
+- '*STRESS_INITIALIZATION'
+notes: ''

@@ -1,0 +1,65 @@
+keyword: '*CHEMISTRY_CONTROL_INFLATOR'
+category: CHEMISTRY
+pages:
+- 118
+- 120
+purpose: Provide the required properties of an inflator model for airbag inflation.
+cards:
+- card: '1'
+  fields:
+  - name: MODEL OUT_TYPE TRUNTIM
+    type: I
+    width: 10
+  - name: DELT
+    type: I
+    width: 10
+    desc: Delta(t) to use in the model calculation.
+  - name: PTIME
+    type: F
+    width: 10
+    desc: Time interval for output of time history data to FILE.
+  - name: null
+    type: F
+    width: 10
+  - name: null
+    type: F
+    width: 10
+- card: '2'
+  repeat: true
+  fields:
+  - name: FILE
+    type: A
+    width: 10
+    desc: Name of the ASCII file in which to write the time history data and other data output by the inflator simulation.
+  - name: null
+    type: Densities for Condensed Species. Include as many cards as needed.  This input ends
+    width: 10
+  - name: null
+    type: at the next keyword ("*") card.
+    width: 10
+- card: '3'
+  fields:
+  - name: DENSITY
+    type: F
+    width: 10
+    default: none
+    desc: Density of a condensed-phase species present in the inflator. Species Name Chemkin-compatible name of a condensed-phase
+      species.
+  - name: Species Name
+    type: A
+    width: 10
+    default: none
+remarks: 1. If MODEL = 3, the solution of an elementary reaction system is required for the finite-rate chemistry in the gas
+  chamber. For MODEL = 4 and 5, the condensed phase is computed only in the combustion chamber. 2. Output file includes all
+  of the necessary thermodynamics variables and load curves for the species mass flow rate, temperature, and density curve.
+  This will make it possible to generate the velocity curve which is required by each solver that carries out an airbag simulation.
+  3. At least one of these cards will be input if condensed-phase species are present during the propellant combustion. In
+  this case, the user must specify each condensed-phase density. This density is then used to compute the volume fractions
+  in both the combustion and gas chamber, where the energy equations are needed. 4. If OUT_TYPE = 0, the propellant information
+  will be displayed on the screen, including total mass, remaining mass percentage, and mass burning rate versus time, and
+  the calibration data will be saved in the output file, including the time versus pressure, temperature, total mass flow
+  rate, and individual species mass fractions for all chambers. With this option, the user can quickly see the effect of changing
+  the parameters on the first three *CHEMISTRY_INFLA- TOR_PROPERTIES cards.
+related:
+- '*CHEMISTRY_INFLA'
+notes: ''

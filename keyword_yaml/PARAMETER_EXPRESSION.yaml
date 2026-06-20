@@ -1,0 +1,27 @@
+keyword: '*PARAMETER_EXPRESSION'
+category: PARAMETER
+pages:
+- 2962
+- 2964
+purpose: Define the numerical values of parameter names referenced throughout the input file. Like the *PARAMETER keyword,
+  but allows for general algebraic expressions, not simply fixed values. The LOCAL option allows for include files to contain
+  their own unique expressions without clobbering the expressions in the rest of the input. See the *PARAMETER keyword.
+cards:
+- card: '1'
+  fields:
+  - name: PRMR1
+    type: A
+    width: 10
+    default: none
+  - name: EXPRESSION1
+    type: A
+    width: 10
+    default: none
+remarks: 1. Referencing Parameters. Parameters can be referenced anywhere in the input by placing an "&" immediately preceding
+  the parameter name. Expressions can be included in the input when placed between brackets "<>" as long as the total line
+  length does not exceed 80 columns and fields are commadelimited. For example, this... *parameter rterm, 0.2, istates, 80
+  *parameter_expression rplot,term/(states-30)
+related:
+- '*DATABASE_BINARY_D3PLOT'
+- '*PARAMETER_DUPLICATION'
+notes: ''

@@ -1,0 +1,64 @@
+keyword: '*MAT_ADD_THERMAL_EXPANSION'
+category: MAT
+pages:
+- 184
+- 185
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part ID for which the thermal expansion property applies
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: For isotropic material models, LCID is the load curve ID defining the thermal expansion coefficient as a function
+      of temperature. In this case, LCIDY, MULTY, LCIDZ, and MULTZ are ignored. For anisotropic material models, LCID and
+      MULT define the thermal expansion coefficient in the local material a-direction. In either case, if LCID is zero, the
+      thermal expansion coefficient is constant and equal to MULT.
+  - name: MULT
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Scale factor scaling load curve given by LCID
+  - name: LCIDY
+    type: I
+    width: 10
+    default: LCID
+    desc: Load curve ID defining the thermal expansion coefficient in the local material b-direction as a function of temperature.
+      If zero, the thermal expansion coefficient in the local material b-direction is constant and equal to MULTY. If MULTY
+      = 0 as well, LCID and MULT define the thermal expansion coefficient in the local material b-direction.
+  - name: MULTY
+    type: F
+    width: 10
+    default: MULT
+    desc: Scale factor scaling load curve given by LCIDY
+  - name: LCIDZ
+    type: I
+    width: 10
+    default: LCID
+    desc: Load curve ID defining the thermal expansion coefficient in the local material c-direction as a function of temperature.
+      If zero, the thermal expansion coefficient in the local material c-direction is constant and equal to MULTZ. If MULTZ
+      = 0 as well, LCID and
+  - name: MULTZ
+    type: F
+    width: 10
+    default: MULT
+    desc: Scale factor scaling load curve given by LCIDZ
+remarks: 'When invoking the isotropic thermal expansion property (no local y and z parameters) for a material, the stress
+  update is based on the elastic strain rates given by ε̇ij e= ε̇ij−α(T)Ṫδij rather than on the total strain rates ε̇ij. For
+  a material with the stress based on the deformation gradient, Fij, the elastic part of the deformation gradient is used
+  for the stress computations: Fij e= JT −1/3Fij , where JT is the thermal Jacobian. The thermal Jacobian is updated using
+  the rate given by J̇T= 3α(T)ṪJT . For orthotropic properties, which apply only to materials with anisotropy, these equations
+  are generalized to ε̇ij e= ε̇ij−αk(T)Ṫqikqjk and Fij e= Fikβl −1QklQjl , where the βi are updated as β̇i= αi(T)Ṫβi . Here
+  qij represents the matrix with material directions with respect to the current configuration whereas Qij are the corresponding
+  directions with respect to the initial configuration. For (shell) materials with multiple layers of different anisotropy
+  directions, the mid surface layer determines the orthotropy for the thermal expansion.'
+related:
+- '*MAT_RESULTANT_PLASTICITY'
+- '*MAT_SPE'
+notes: ''

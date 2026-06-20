@@ -1,0 +1,108 @@
+keyword: '*ALE_SWITCH_MMG'
+category: ALE
+pages:
+- 614
+- 620
+purpose: This card changes a fraction of an ALE multi-material-group (AMMGID) into another group. The fraction is to be specified
+  by a *DEFINE_FUNCTION function. The function take as many arguments as there are fields specified on the cards in format
+  2.
+cards:
+- card: '1'
+  repeat: true
+  fields:
+  - name: FR_MMG TO_MMG
+    type: I
+    width: 10
+    default: none
+  - name: IDFUNC
+    type: I
+    width: 10
+    default: none
+    desc: ID of a *DEFINE_FUNCTION function. This function determines the material fraction to be switched. See Example 1.
+  - name: IDSEGSET IDSLDSET NCYCSEG NCYCSLD
+    type: I
+    width: 10
+    default: none
+  - name: null
+    type: I
+    width: 10
+    default: '0'
+  - name: null
+    type: I
+    width: 10
+    default: '0'
+  - name: null
+    type: I
+    width: 10
+    default: '50'
+  - name: null
+    type: I
+    width: 10
+    default: '50'
+- card: '2'
+  fields:
+  - name: VAR1
+    type: I
+    width: 10
+    default: '0'
+  - name: VAR2
+    type: I
+    width: 10
+    default: '0'
+  - name: VAR3
+    type: I
+    width: 10
+    default: '0'
+  - name: VAR4
+    type: I
+    width: 10
+    default: '0'
+  - name: VAR5
+    type: I
+    width: 10
+    default: '0'
+  - name: VAR6
+    type: I
+    width: 10
+    default: '0'
+  - name: VAR7
+    type: I
+    width: 10
+    default: '0'
+  - name: VAR8
+    type: I
+    width: 10
+    default: '0'
+remarks: '1. Mapping. The multi-material group sets that are specified by the fields FR_- MMG and TO_MMG must be of the same
+  length. Multi-material groups are switched so that, for instance, the fourth multi-material group in the set FR_- MMG is
+  mapped to the fourth multi-material group in the set TO_MMG. (see Example 1). 2. Variable Specification. The variables are
+  presented to the function IDFUNC as floating point data. The order of the arguments appearing in the *DEFINE_- FUNCTION
+  should match the order of the variables, VARi, specified on Card 2 (for this keyword). For example, when there is one card
+  in format 2 containing "47, 48, 41, 42", then the time (47), the cycle (48), and the masses (41 & 42) should be the first,
+  second, third, and fourth arguments to the function defined on the *DEFINE_FUNCTION keyword. If there is a blank column
+  between 2 variables, the list between these 2 ranks is specified. For example, if the card contains "1, ,6", then the 6
+  stresses (1 through 6) are selected as arguments (see Example 2). In the case that there are several groups in the sets,
+  if a variable is repeated, the corresponding variable will be defined in the function for the same number of groups as variable
+  instances. For instance, if the sets have 3 groups and the volume fractions of the 2 first groups in the set TO_MMG are
+  required as arguments of the function, a card in format 2 should have "44,44". 3. Variable Update for Several Groups. If
+  there is more than one group in the set, the function is called for each group. For a given group that has an index in the
+  set > 1 (VARi = 179), some variables, including the volume fraction, mass, and internal energy, may have been updated during
+  the previous switches. If their original values are required, they can be obtained by setting the first field (VAR1) to
+  0. 4. Variable Update by the User. The variables can be updated by the user. If VARi < 0 for some variables, the function
+  is called again (after the switch) for each of these variables. VARi = 178 gives the position of the variable for which
+  the function is called. The function''s return value is taken as the new value for this variable (instead of the fraction
+  of material to switch). If the position given by VARi = 178 is zero, it means that the function is called for the switch.
+  Only the 46 first variables 1 < VARi < 46, 58 < VARi < 165 and VARi = 180 can be modified. Example 1: The first example
+  switches the material if the pressure is lower than a given value. *comment units: mks Switch from the 3rd group to the
+  5th one if the pressure of the 3rd group is lower than pc : pres < pc Do the same for the switch from 4th to 7th If the
+  switch occurs, the function frac returns 1.0. So the whole material is permuted. xxsig : xx-stress of the groups in the
+  1st *set_multi-material_group_list yysig : yy-stress of the groups in the 1st *set_multi-material_group_list zzsig : zz-stress
+  of the groups in the 1st *set_multi-material_group_list pres : pressure pc : pressure cutoff'
+related:
+- '*ALE'
+- '*CONTROL_ALE'
+- '*DEFINE_FUNCTION'
+- '*SEGMENT_SET'
+- '*SET_MULTI'
+- '*SOLID_SET'
+notes: ''

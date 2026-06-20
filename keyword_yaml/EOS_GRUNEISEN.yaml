@@ -1,0 +1,63 @@
+keyword: '*EOS_GRUNEISEN'
+category: EOS
+pages:
+- 27
+- 28
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: EOSID
+    type: A
+    width: 10
+    desc: Equation of state ID. A unique number or label must be specified (see *PART). C, Si,
+  - name: C
+    type: F
+    width: 10
+  - name: S1
+    type: F
+    width: 10
+  - name: S2
+    type: F
+    width: 10
+  - name: S3
+    type: F
+    width: 10
+  - name: GAMMAO
+    type: F
+    width: 10
+  - name: A
+    type: F
+    width: 10
+  - name: E0
+    type: F
+    width: 10
+    desc: Initial internal energy
+- card: '2'
+  fields:
+  - name: V0
+    type: F
+    width: 10
+    desc: Initial relative volume
+  - name: (not used)
+    type: null
+    width: 10
+  - name: LCID
+    type: I
+    width: 10
+    desc: Load curve ID, which can be the ID of a *DEFINE_CURVE, *DEFINE_CURVE_FUNCTION, or *DEFINE_FUNCTION, defining the
+      energy deposition rate as a function of time. If an energy leak rate is intended, do not specify a negative ordinate
+      in LCID, rather, use the constant(s) in the equation of state, that is, set GAMMA0 and/or A to a negative value. If
+      *DEFINE_- FUNCTION is used, the input of the defined function is time.
+remarks: The Gruneisen equation of state with cubic shock-velocity as a function of particlevelocity vs(vp) defines pressure
+  for compressed materials as p= ρ0C2μ[1 + (1 −γ0 2 )μ−a 2 μ2] [1 −(S1 −1)μ−S2 μ2 μ+ 1 −S3 μ3 (μ+ 1)2] 2 + (γ0 + aμ)E and
+  for expanded materials as p= ρ0C2μ+ (γ0 + aμ)E . Here C is the intercept of the vs(vp) curve (in velocity units); S1, S2,
+  and S3 are the unitless coefficients of the slope of the vs(vp) curve; γ0 is the unitless Gruneisen gamma; a is the unitless,
+  first order volume correction to γ0; and μ= ρ ρ0 −1 . E denotes the internal energy, which is increased according to an
+  energy deposition rate as a function of time curve (LCID).
+related:
+- '*DEFINE_CURVE_FUNCTION'
+- '*DEFINE_FUNCTION'
+- '*EOS_GRUNEISEN'
+- '*PART'
+notes: ''

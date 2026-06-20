@@ -1,0 +1,71 @@
+keyword: '*MAT_RATE_SENSITIVE_POWERLAW_PLASTICITY'
+category: MAT
+pages:
+- 512
+- 513
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density E Young's modulus of elasticity
+  - name: E
+    type: F
+    width: 10
+    default: none
+  - name: PR
+    type: F
+    width: 10
+    default: none
+    desc: Poisson's ratio K Material constant, k. If K < 0, the absolute value of K is taken as the load curve number that
+      defines k as a function of effective plastic strain. M Strain hardening coefficient, m. If M < 0, the absolute value
+      of M is taken as the load curve number that defines m as a function of effective plastic strain.
+  - name: K
+    type: F
+    width: 10
+    default: none
+  - name: M
+    type: F
+    width: 10
+    default: '0.0001'
+  - name: N
+    type: F
+    width: 10
+    default: none
+  - name: E0
+    type: F
+    width: 10
+    default: '0.0002'
+    desc: Initial strain rate (default = 0.0002)
+- card: '2'
+  fields:
+  - name: VP
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Formulation for rate effects: EQ.0.0: Scale yield stress (default) EQ.1.0: Viscoplastic formulation'
+  - name: EPS0
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Quasi-static threshold strain rate. See description under *MAT_- 015.
+remarks: 'This material model follows a constitutive relationship of the form: σ= kεmε̇n , where σ is the yield stress, ε
+  is the effective plastic strain, and ε̇ is the effective total strain rate (VP = 0), or the effective plastic strain rate
+  (VP = 1). The constants k, m, and n can be expressed as functions of effective plastic strain or can be constant with respect
+  to the plastic strain. The case of no strain hardening can be obtained by setting the exponent of the plastic strain equal
+  to a very small positive value, such as 0.0001. This model can be combined with the superplastic forming input to control
+  the magnitude of the pressure in the pressure boundary conditions in order to limit the effective plastic strain rate so
+  that it does not exceed a maximum value at any integration point within the model. A fully viscoplastic formulation is optional.
+  An additional cost is incurred but the improvement is results can be dramatic.'
+related:
+- '*MAT'
+- '*PART'
+notes: ''

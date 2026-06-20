@@ -1,0 +1,61 @@
+keyword: '*CONSTRAINED_SHELL_IN_SOLID'
+category: CONSTRAINED
+pages:
+- 958
+- 960
+purpose: 'Provide either constraint-based or penalty-based coupling between shells and the solids/thick shells in which the
+  shells are embedded. To use the constraint-based coupling, this keyword takes the form of *CONSTRAINED_SHELL_IN_SOLID. It
+  constrains shell structures to move with Lagrangian solids/thick shells, which serve as the master component. This keyword
+  constrains both acceleration and velocity. This keyword, together with *CONSTRAINED_BEAM_- IN_SOLID, intend to sidestep
+  certain limitations of the CTYPE = 2 implementation in *CONSTRAINED_LAGRANGE_IN_SOLID. Notable features of this keyword
+  include: 1. Tetrahedral and pentahedral solid elements are supported. They are treated as degenerated hexahedra in the CTYPE
+  = 2 implementation. 2. Velocity/Fixed boundary condition. The CTYPE = 2 implementation failed to constrain shell nodes that
+  were buried inside elements whose nodes had velocity/fixed boundary conditions prescribed. 3. Optimized Sorting. Sorting
+  subroutine is optimized for larger problems to achieve better performance and less memory usage.'
+cards:
+- card: '1'
+  fields:
+  - name: SLAVE
+    type: I
+    width: 10
+    default: none
+    desc: Slave set ID defining a part or part set ID of the Lagrangian shell structure (see *PART, *SET_PART).
+  - name: MASTER
+    type: I
+    width: 10
+    default: none
+    desc: Master set ID defining a part or part set ID of the Lagrangian solid elements or thick shell elements (see *PART
+      or *SET_PART).
+  - name: SSTYP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Slave set type of "SLAVE": EQ.0: part set ID (PSID). EQ.1: part ID (PID).'
+  - name: MSTYP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Master set type of "MASTER": EQ.0: part set ID (PSID). EQ.1: part ID (PID).'
+- card: '2'
+  fields:
+  - name: START
+    type: F
+    width: 10
+    default: '0.'
+    desc: Start time for coupling.
+  - name: END
+    type: F
+    width: 10
+    default: '1010'
+    desc: End time for coupling.
+  - name: PSSF
+    type: F
+    width: 10
+    default: '0.1'
+    desc: Penalty spring stiffness scale factor. Only available in penalty form.
+related:
+- '*CONSTRAINED_BEAM'
+- '*CONSTRAINED_LAGRANGE_IN_SOLID'
+- '*PART'
+- '*SET_PART'
+notes: ''

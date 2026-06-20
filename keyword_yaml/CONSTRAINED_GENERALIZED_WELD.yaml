@@ -1,0 +1,200 @@
+keyword: '*CONSTRAINED_GENERALIZED_WELD'
+category: CONSTRAINED
+pages:
+- 815
+- 830
+purpose: Define spot, fillet, butt, and other types of welds. Coincident nodes are permitted if the local coordinate ID is
+  defined. For the spot weld a local coordinate ID is not required if the nodes are offset. Failures can include both the
+  plastic and brittle failures. These can be used either independently or together. Failure occurs when either criteria is
+  met. The welds may undergo large rotations since the equations of rigid body mechanics are used to update their motion.
+  Weld constraints between solid element nodes are not supported.
+cards:
+- card: '1'
+  fields:
+  - name: NSID
+    type: I
+    width: 10
+    default: none
+    desc: Nodal set ID, see *SET_NODE
+  - name: CID
+    type: I
+    width: 10
+    default: '0'
+    desc: Coordinate system ID for output of spot weld data to SWFORC in local system; see *DEFINE_COORDINATE_OPTION. CID
+      is not required for spot welds if the nodes are not coincident.
+  - name: FILTER
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Number of force vectors saved for filtering. This option can eliminate spurious failures due to numerical force
+      spikes; however, memory requirements are significant since 6 force components are stored with each vector. LE.1: No
+      filtering GE.2: Simple average of force components divided by FILTER or the maximum number of force vectors that are
+      stored for the time window option below.'
+  - name: WINDOW
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Time window for filtering. This option requires the specification of the maximum number of steps (defined by FILTER)
+      which can occur within the filtering time window. A time weighted average is used. If the time step decreases too far,
+      then the filtering time window will be ignored and the simple average is used. EQ.0: Time window is not used.'
+  - name: NPR
+    type: I
+    width: 10
+    default: see_below
+    desc: Number of individual nodal pairs in the cross fillet or combined general weld.
+  - name: NPRT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Print option in file rbdout. EQ.0: Default from the control card, *CONTROL_OUTPUT, is used; see variable name IPRTF.
+      EQ.1: Data is printed. EQ.2: Data is not printed. Spot Weld Card. Additional Card required for the SPOT keyword option.'
+- card: 2a
+  fields:
+  - name: TFAIL
+    type: F
+    width: 10
+    default: '1016'
+    desc: Failure time for constraint set, tf
+  - name: EPSF
+    type: F
+    width: 10
+    default: '1016'
+    desc: Effective plastic strain at failure, εfail p, defines ductile failure.
+  - name: SN
+    type: F
+    width: 10
+    default: '1016'
+    desc: Sn, normal force at failure; only for the brittle failure of spot welds
+  - name: SS
+    type: F
+    width: 10
+    default: '1016'
+    desc: Ss, shear force at failure; only for the brittle failure of spot welds N n, exponent for normal force; only for
+      the brittle failure of spot welds M m, exponent for shear force; only for the brittle failure of spot welds
+  - name: N
+    type: F
+    width: 10
+    default: '2.0'
+  - name: M
+    type: F
+    width: 10
+    default: '2.0'
+- card: 2b
+  fields:
+  - name: TFAIL
+    type: F
+    width: 10
+    default: '1016'
+    desc: Failure time for constraint set, tf
+  - name: EPSF
+    type: F
+    width: 10
+    default: '1016'
+    desc: Effective plastic strain at failure, εfail p, defines ductile failure.
+  - name: SIGF
+    type: F
+    width: 10
+    default: '1016'
+  - name: BETA
+    type: F
+    width: 10
+    default: '1.0'
+  - name: L
+    type: F
+    width: 10
+    default: none
+  - name: W
+    type: F
+    width: 10
+    default: none
+  - name: A
+    type: F
+    width: 10
+    default: none
+  - name: ALPHA
+    type: F
+    width: 10
+    default: none
+- card: 2c
+  fields:
+  - name: TFAIL
+    type: F
+    width: 10
+    default: '1016'
+    desc: Failure time for constraint set, tf
+  - name: EPSF
+    type: F
+    width: 10
+    default: '1016'
+    desc: Effective plastic strain at failure, εfail p, defines ductile failure.
+  - name: SIGY
+    type: F
+    width: 10
+    default: '1016'
+  - name: BETA
+    type: F
+    width: 10
+    default: '1.0'
+  - name: L
+    type: F
+    width: 10
+    default: none
+  - name: D
+    type: F
+    width: 10
+    default: none
+remarks: 'Spot weld failure due to plastic straining occurs when the effective nodal plastic strain exceeds the input value,
+  εfail p. This option can model the tearing out of a spot weld from the sheet metal since the plasticity is in the material
+  that surrounds the spot weld, not the spot weld itself. A least squares algorithm is used to generate the nodal values of
+  plastic strains at the nodes from the element integration point values. The plastic strain is integrated through the element
+  and the average value is projected to the nodes using a least square fit. This option should only be used for the material
+  models related to metallic plasticity and can result in slightly increased run times. Brittle failure of the spot welds
+  occurs when: [max(fn, 0) Sn ] n + [∣fs∣ Ss ] m ≥1 , where fn and fs are the normal and shear interface force. Component
+  fn contributes for tensile values only. When the failure time, tf, is reached the nodal rigid body becomes inactive, and
+  the constrained nodes may move freely. In Figure 10-5 the ordering of the nodes is shown for the 2 node and 3 node spot
+  welds. This order is with respect to the local coordinate system where the local z-axis determines the tensile direction.
+  The nodes in the spot weld may coincide. The failure of the 3 node spot weld may occur gradually with first one node failing
+  and later the second node may fail. For n noded spot welds the failure is progressive starting with the outer nodes (1 and
+  n) and then moving inward to nodes 2 and n−1. Progressive failure is necessary to preclude failures that would create new
+  rigid bodies. N NODE SPOTWELD x y z node 1 node 2 node 3 x z y 2 NODE SPOTWELD node 1 node 2 x x y z node 1 node 2 node
+  N - 1 node N Figure 10-5. Nodal ordering and orientation of the local coordinate system is important for determining spotweld
+  failure. Fillet Weld Card. Additional Card required for the FILLET keyword option. Card 2b 1 2 3 4 5 6 7 8 Variable TFAIL
+  EPSF SIGF BETA L W A ALPHA Type F F F F F F F F Default 1016 1016 1016 1.0 none none none none VARIABLE DESCRIPTION TFAIL
+  Failure time for constraint set, tf EPSF Effective plastic strain at failure, εfail p, defines ductile failure. SIGF σf,
+  stress at failure for brittle failure BETA β, failure parameter for brittle failure L L, length of fillet weld (see Figure
+  10-6) W w, separation of parallel fillet welds (see Figure 10-6) A a, fillet weld throat dimension (see Figure 10-6) ALPHA
+  α, weld angle (see Figure 10-6) in degrees Remarks: Ductile fillet weld failure, due to plastic straining, is treated identically
+  to spot weld failure. Brittle failure occurs when the following weld stress condition is met on the narrowest fillet weld
+  cross section (across the throat): β√σn2 + 3(τn2 + τt 2) ≥σf , where σn= normal stress τn= shear stress in local zx-plane
+  τt= shear stress in local-y direction σf= failure stress β= failure parameter The component σn is nonzero for tensile values
+  only. When the failure time, tf , is reached the nodal rigid body becomes inactive and the constrained nodes may move freely.
+  Figure 10-6 shows the ordering of the nodes for the 2 node and 3 node fillet welds. This order is with respect to the local
+  coordinate system where the local z-axis determines the tensile direction. The initial orientation of the local coordinate
+  system is defined by CID. If CID = 0, then the global coordinate system is used. The local coordinate system is updated
+  according to the rotation of the rigid body representing the weld. The failure of the 3 node fillet weld may occur gradually
+  with first one node failing and later the second node may fail. a α w x z z y L local coordinate system 1 2 1 x z 1 2 3
+  3 Node Fillet Weld 2 Node Fillet Weld Figure 10-6. Nodal ordering and orientation of the local coordinate system is shown
+  for fillet weld failure. The angle is defined in degrees. Butt Weld Card. Additional Card required for the BUTT keyword
+  option. Card 2c 1 2 3 4 5 6 7 8 Variable TFAIL EPSF SIGY BETA L D Type F F F F F F Default 1016 1016 1016 1.0 none none
+  VARIABLE DESCRIPTION TFAIL Failure time for constraint set, tf EPSF Effective plastic strain at failure, εfail p, defines
+  ductile failure. SIGY σf, stress at failure for brittle failure BETA β, failure parameter for brittle failure L L, length
+  of butt weld (see Figure 10-7) D d, thickness of butt weld (see Figure 10-7) Remarks: Ductile butt weld failure, due to
+  plastic straining, is treated identically to spot weld failure. Brittle failure of the butt welds occurs when: 2 1 2 2 tied
+  nodes that can be coincident 2 1 2 1 2 1 2 1 2 1 2 1 L x y z d x z Figure 10-7. Orientation of the local coordinate system
+  and nodal ordering is shown for butt weld failure. β√σn2 + 3(τn2 + τt 2) ≥σf , where σn= normal stress τn= shear stress
+  in direction of weld (local y) τt= shear stress normal to weld (local z) σf= failure stress β= failure parameter The component
+  σn is nonzero for tensile values only. When the failure time, tf, is reached the nodal rigid body becomes inactive and the
+  constrained nodes may move freely. The nodes in the butt weld may coincide. Example: $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $$$$ *CONSTRAINED_GENERALIZED_WELD_BUTT $ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $ Weld two plates that butt up against each other at three nodal pair $ locations. The nodal pairs are 32-33, 34-35 and
+  36-37. $ $ This requires 3 separate *CONSTRAINED_GENERALIZED_WELD_BUTT definitions, $ one for each nodal pair. Each weld
+  is to have a length (L) = 10, $ thickness (D) = 2, and a transverse length (Lt) = 1. $ $ Failure is defined two ways: $
+  Ductile failure if effective plastic strain exceeds 0.3 $ Brittle failure if the stress failure criteria exceeds 0.25 $
+  - scale the brittle failure criteria by beta = 0.9. $ Note: beta > 1 weakens weld beta < 1 strengthens weld $'
+related:
+- '*CONSTRAINED_GENERALIZED_WELD_BUTT'
+- '*CONSTRAINED_GENERALIZED_WELD_WELDTYPE'
+- '*CONTROL_OUTPUT'
+- '*DEFINE_COORDINATE_OPTION'
+- '*SET_NODE_LIST'
+notes: ''

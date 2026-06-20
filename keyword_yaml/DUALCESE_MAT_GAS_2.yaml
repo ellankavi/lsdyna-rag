@@ -1,0 +1,46 @@
+keyword: '*DUALCESE_MAT_GAS_2'
+category: DUALCESE
+pages:
+- 189
+- 190
+purpose: Define the fluid (gas) properties in a viscous flow for the dual CESE solver.
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    default: none
+    desc: 'Material identifier MU0 / SMU Two coefficients appearing in the equation derived by combining Sutherland''s formula
+      with the Power law for dilute gases: μ μ0 = ( T'
+  - name: MU0
+    type: F
+    width: 10
+    default: '1.716E-5'
+  - name: SMU
+    type: F
+    width: 10
+    default: '111.'
+  - name: K0
+    type: F
+    width: 10
+    default: '0.0241'
+  - name: SK
+    type: F
+    width: 10
+    default: '194.0'
+  - name: T0
+    type: F
+    width: 10
+    default: '273.0'
+    desc: Reference temperature. The default value (273.0) is for air, in degrees K.
+remarks: 1. Fields that Depend on Problem Physics. The viscosity is only used viscous flows, so for inviscid flows, it is
+  not necessary to define it. The thermal conductivity is only used to calculate the heat transfer between the structure and
+  the thermal solver when coupling is activated. 2. Unit Consistency. As with other solvers in LS-DYNA, the user is responsible
+  for unit consistency. For example, if dimensionless variables are used, MU should be replaced by the corresponding dimensionless
+  one. If the dual CESE model has specified a system of units either directly in the *DUALCESE_MOD- EL card, or inherited
+  a choice of units from the overall problem input, then these values need to be given in that unit system.. Also, note that
+  the formulas here require the temperature be given in either Kelvin or Rankine units.
+related:
+- '*DUALCESE_MOD'
+notes: ''

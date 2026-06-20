@@ -1,0 +1,169 @@
+keyword: '*LOAD_NURBS_SHELL'
+category: LOAD
+pages:
+- 2848
+- 2855
+purpose: Apply a load over a NURBS shell patch.
+cards:
+- card: '1'
+  fields:
+  - name: PTID
+    type: I
+    width: 10
+    default: none
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID
+  - name: SF
+    type: F
+    width: 10
+    default: '1.'
+    desc: Load curve scale factor
+  - name: AT
+    type: F
+    width: 10
+    default: '0.'
+    desc: Arrival/birth time for load.
+  - name: DT
+    type: F
+    width: 10
+    default: '1016'
+    desc: Death time for load.
+  - name: LTYPE
+    type: A10
+    width: 10
+    default: PRESS
+    desc: 'Load type. Default = "PRESS". EQ.CRV: Loading is applied on a curve on a NURBS patch, along (V1,V2,V3) of CID coordinate
+      system. The loading dimension is force per unit length along the curve. EQ.CRVS: Loading, force per unit length, is
+      applied on a curve on the surface of a NURBS patch, along the local shear direction, CS direction, in Figure 29-10.
+      EQ.CRVT: Loading, force per unit length, is applied on a curve on the surface of a NURBS patch, along the local transverse
+      direction, CT direction, in Figure 29-10. EQ.CRVN: Loading, force per unit length, is applied on a curve on the surface
+      of a NURBS patch, along the local normal direction, CN direction, in Figure 29-10. EQ.PRESS: Surface traction is applied
+      on a region on a NURBS patch, along the opposite direction to the NURBS patch surface normal. The loading unit is force
+      per unit area of the region. EQ.TRACT: Surface traction, force per unit area, is applied on a region on a NURBS patch,
+      along (V1,V2,V3) of the coordinate system CID.'
+  - name: REGDEF
+    type: A10
+    width: 10
+    default: RS
+    desc: 'The method of defining the region of a NURBS shell patch on which the loading is applied. Default = "RS". When
+      LTYPE = "PRESS" or "TRACT": EQ.RS: The extreme values of the univariate knot vector in local r and s-directions are
+      used to define the traction application region; see RKi and SKi of *ELEMENT_SHELL_NURBS_PATCH.'
+- card: 2a
+  fields:
+  - name: RMIN
+    type: F
+    width: 10
+    default: none
+  - name: SMIN
+    type: F
+    width: 10
+    default: none
+  - name: RMAX
+    type: F
+    width: 10
+    default: none
+  - name: SMAX
+    type: F
+    width: 10
+    default: none
+- card: 2b
+  fields:
+  - name: NE1
+    type: I
+    width: 10
+    default: none
+  - name: NE2
+    type: I
+    width: 10
+    default: none
+  - name: NE3
+    type: I
+    width: 10
+    default: none
+  - name: NE4
+    type: I
+    width: 10
+    default: none
+  - name: NE5
+    type: I
+    width: 10
+    default: none
+  - name: NE6
+    type: I
+    width: 10
+    default: none
+  - name: NE7
+    type: I
+    width: 10
+    default: none
+  - name: NE8
+    type: I
+    width: 10
+    default: none
+- card: 2c
+  fields:
+  - name: NT1
+    type: I
+    width: 10
+    default: none
+  - name: NT2
+    type: I
+    width: 10
+    default: none
+  - name: NT3
+    type: I
+    width: 10
+    default: none
+  - name: NT4
+    type: I
+    width: 10
+    default: none
+  - name: NTE
+    type: I
+    width: 10
+    default: see below
+    desc: Optional node used to identify the NURBS element on which the load application area defined by the NTi's is located.
+      NTE is only needed when all NTi's are shared with other NURBS elements. If not defined, node NT1 has to be owned exclusively
+      by the NURBS element containing the load application region.
+- card: 2d
+  fields:
+  - name: R1
+    type: F
+    width: 10
+    default: none
+  - name: S1
+    type: F
+    width: 10
+    default: none
+  - name: R2
+    type: F
+    width: 10
+    default: none
+  - name: S2
+    type: F
+    width: 10
+    default: none
+- card: 2e
+  fields:
+  - name: NC1
+    type: I
+    width: 10
+    default: none
+  - name: NC2
+    type: I
+    width: 10
+    default: none
+  - name: NCE
+    type: I
+    width: 10
+    default: see below
+    desc: Optional node used to identify the NURBS element on which the load application curve defined by the NTi's is located.
+      NCE is only needed when both NCi's are shared with other NURBS elements. If not defined, node NC1 has to be owned exclusively
+      by the NURBS element containing the load application curve. NURBS element NURBS element NURBS element NURBS element
+related:
+- '*ELEMENT_SHELL_NURBS_PATCH'
+- '*LOAD'
+notes: ''

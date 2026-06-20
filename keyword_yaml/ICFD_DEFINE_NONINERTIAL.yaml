@@ -1,0 +1,54 @@
+keyword: '*ICFD_DEFINE_NONINERTIAL'
+category: ICFD
+pages:
+- 432
+- 433
+purpose: This keyword defines a non-inertial reference frame in order to avoid heavy mesh distortions and attendant remeshing
+  associated with large-scale rotations. This is used to model, for example, spinning cylinders, wind turbines, and turbo
+  machinery.
+cards:
+- card: '1'
+  fields:
+  - name: W1
+    type: F
+    width: 10
+    default: none
+  - name: W2
+    type: F
+    width: 10
+    default: none
+  - name: W3
+    type: F
+    width: 10
+    default: none
+  - name: R
+    type: F
+    width: 10
+    default: none
+  - name: PTID
+    type: I
+    width: 10
+    default: none
+    desc: Starting point ID for the reference frame (See *ICFD_DEFINE_- POINT) L Length of the rotating reference frame
+  - name: L
+    type: F
+    width: 10
+    default: none
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: 'Load curve for scaling factor of w. If a negative value is entered, then the absolute value will refer to a *DEFINE_FUNCTION
+      ID. If a DEFINE_FUNCTION is used, the following parameters are allowed: f(x, y, z, vx, vy, vz, temp, pres, time).'
+  - name: RELV
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Velocities computed and displayed: EQ.0: Relative velocity, only the non-rotating components of the velocity are
+      used and displayed. EQ.1: Absolute velocity . All the components of the velocity are used. Useful in cases where several
+      or at least one non-inertial reference frame is combined with an inertial "classical" reference frame. → ω L R +'
+related:
+- '*DEFINE_FUNC'
+- '*DEFINE_FUNCTION'
+- '*ICFD_DEFINE'
+notes: ''

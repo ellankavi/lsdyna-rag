@@ -1,0 +1,73 @@
+keyword: '*USER_LOADING_SET'
+category: USER
+pages:
+- 3278
+- 3280
+purpose: Provides a means to apply user-defined loading to a set of nodes or segments. Loading could be nodal force, body
+  force, temperature distribution, and pressure on segment or beam.
+cards:
+- card: '1'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    default: none
+    desc: ID of the set to which user-defined loading will be applied. Set type depends on the type of loading, see LTYPE.
+  - name: LTYPE
+    type: A
+    width: 10
+    default: none
+    desc: 'Loading type: EQ."FORCEN": Force a will be applied to node set SID. The load is to be given in units of force.
+      EQ."BODYFN": Body force density will be applied to node set SID. The load is to be given in units of force per volume.
+      EQ."TEMPTN": Temperature will be assigned to node set SID. This option cannot be coexist with *LOAD_- THERMAL_VARIABLE.
+      In other word, users can only use either this option or *LOAD_- THERMAL_VARIABLE to specify temperature distribution,
+      not both of them, EQ."PRESSS": Pressure will be applied to segment set SID. The load is to be given in units of force
+      per area. EQ."PRESSB": Pressure in units of force per length will be applied to beam set SID.'
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: Load curve, a function of time. Its current value, crv, is passed to user subroutine LOADSETUD.
+  - name: CID
+    type: I
+    width: 10
+    default: global
+    desc: 'Optional coordinate system along which scale factors SFi is defined. Global system is the default system. SF[i]
+      Scale factor of loading magnitude, when LTYPE LTYPE.EQ."FORCEN": SFi is the factor along ith direction of CID. For example,
+      set SF1 = 1. and the others to zero if the load is to be applied in the positive x-direction. This applies whether the
+      global or a local coordinate system is used. LTYPE.EQ."BODYFN": See "EQ.FORCEN" LTYPE.EQ."PRESSS": SF1 is used as the
+      scale factor, SF2 and SF3 are ignored, LTYPE.EQ."PRESSB": Scale factor along r, s, t axis of beam.'
+  - name: SF1
+    type: F
+    width: 10
+    default: none
+  - name: SF2
+    type: F
+    width: 10
+    default: none
+  - name: SF3
+    type: F
+    width: 10
+    default: none
+  - name: IDULS
+    type: I
+    width: 10
+    default: 'Seq.  #'
+    desc: Each USER_LOADING_SET can be assigned a unique ID, which is passed to user subroutine LOADSETUD and allows multiple
+      loading definitions by using a single user subroutine, LOADSE- TUD. If no value is input, LS-DYNA will assign a sequence
+      number to each USER_LOADING_SET based on its definition sequence.
+remarks: '*USER_LOADING_SET activates the loading defined in user subroutine LOADSETUD, part of dyn21.F. When both *USER_LOADING_SET
+  and *USER_LOADING are defined, *USER_LOADING is only used to define user-defined parameters, PARMn; not to activate user
+  subroutine LOADUD. Therefore only loading defined in LOADSETUD will be applied. More than one loading definitions can be
+  defined and assigned a unique ID, that enables multiple loading to be taken care of by a single subroutine, LOADSETUD, as
+  shown below: subroutine loadsetud(time,lft,llt,crv,iduls,parm) c c Input (not modifiable) c x : coordinate of node or element
+  center c d : displacement of node or element center c v : velocity of node or element center c temp: temperature of node
+  or element center c crv : value of LCID at current time c isuls : id of user_loading_set c parm: parameters defined in *USER_LOADING
+  c Output (defined by user) c udl : user-defined load value include ''nlqparm'' C_TASKCOMMON (aux8loc) common/aux8loc/ &
+  x1(nlq),x2(nlq),x3(nlq),v1(nlq),v2(nlq),v3(nlq), & d1(nlq),d2(nlq),d3(nlq),temp(nlq),udl(nlq),tmp(nlq,12) c c sample code
+  c if (iduls.eq.100) then c do i=lft,llt c your code here c udl(i)=.......... c enddo c elseif (iduls.eq.200) then c do i=lft,llt
+  c udl(i)=.......... c enddo c endif return end'
+related:
+- '*LOAD'
+- '*USER_LOADING'
+notes: ''

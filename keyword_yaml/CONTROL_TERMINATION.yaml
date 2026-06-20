@@ -1,0 +1,58 @@
+keyword: '*CONTROL_TERMINATION'
+category: CONTROL
+pages:
+- 1668
+- 1669
+purpose: Stop the job.
+cards:
+- card: '1'
+  fields:
+  - name: ENDTIM
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Termination time. Mandatory.
+  - name: ENDCYC
+    type: I
+    width: 10
+    default: '0'
+    desc: Termination cycle. The termination cycle is optional and will be used if the specified cycle is reached before the
+      termination time. Cycle number is identical with the time step number.
+  - name: DTMIN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Reduction (or scale) factor to determine minimum time step, tsmin, where tsmin = dtstart × DTMIN and dtstart is
+      the initial step size determined by LS-DYNA. When the time step drops to tsmin, LS-DYNA terminates with a restart dump.
+      See the exception described in Remark 2. Also note that dtstart is the initial step size regardless of whether the first
+      step is explicit or implicit; this can have implications if an analysis starts as implicit and later switches to explicit,
+      resulting in a large drop in step size.
+  - name: ENDENG
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Percent change in energy ratio for termination of calculation. If undefined, this option is inactive.
+  - name: ENDMAS
+    type: F
+    width: 10
+    default: '1.0E+08'
+    desc: Percent change in the total mass for termination of calculation. This option is relevant if and only if mass scaling
+      is used to limit the minimum time step size; see *CONTROL_TIMESTEP field DT2MS.
+  - name: NOSOL
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for a non-solution run, that is, normal termination directly after initialization. EQ.0: off (default), EQ.1:
+      on.'
+remarks: 1. Displacement Termination. Termination by displacement may be defined in the *TERMINATION section. 2. Erosion.
+  If the erosion flag on *CONTROL_TIMESTEP is set (ERODE = 1), then solid elements and thick shell elements whose time step
+  falls below tsmin will be eroded and the analysis will continue. This time-step-based failure option is not recommended
+  when solid formulations 11 or 12 are included in the model. Furthermore, when PSFAIL in *CONTROL_SOLID is nonzero, regardless
+  of the value of ERODE, then all solid elements excepting those with formulation 11 or 12, whose time step falls below tsmin
+  will be eroded and the analysis will continue. This time-step-based erosion of solids due to a nonzero PSFAIL is not limited
+  to solids in part set PSFAIL. Only the negative-volumebased erosion criterion is limited to solids in part PSFAIL.
+related:
+- '*CONTROL_SOLID'
+- '*CONTROL_TIMESTEP'
+- '*TERMINATION'
+notes: ''

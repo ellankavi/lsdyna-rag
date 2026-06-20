@@ -1,0 +1,67 @@
+keyword: '*MAT_084_REINF'
+category: MAT
+pages:
+- 629
+- 631
+purpose: ''
+cards:
+- card: 1a
+  fields:
+  - name: EID1
+    type: I
+    width: 10
+    desc: First element ID in group
+  - name: EID2
+    type: I
+    width: 10
+    desc: Last element ID in group
+  - name: INC
+    type: I
+    width: 10
+    desc: Element increment for generation
+  - name: XR
+    type: F
+    width: 10
+    desc: x-reinforcement quantity (for bars running parallel to global xaxis)
+  - name: YR
+    type: F
+    width: 10
+    desc: y-reinforcement quantity (for bars running parallel to global yaxis)
+  - name: ZR
+    type: F
+    width: 10
+    desc: z-reinforcement quantity (for bars running parallel to global zaxis)
+- card: 1b
+  fields:
+  - name: PID
+    type: blank
+    width: 10
+    desc: Part ID of reinforced elements. If PID = 0, the reinforcement is applied to all parts which use the Winfrith concrete
+      model.
+  - name: AXIS
+    type: I
+    width: 10
+    desc: 'Axis normal to layer: EQ.1: A and B are parallel to global y and z, respectively. EQ.2: A and B are parallel to
+      global x and z, respectively. EQ.3: A and B are parallel to global x and y, respectively.'
+  - name: COOR
+    type: I
+    width: 10
+    desc: 'Coordinate location of layer: AXIS.EQ.1: x-coordinate AXIS.EQ.2: y-coordinate AXIS.EQ.3: z-coordinate'
+  - name: RQA
+    type: F
+    width: 10
+    desc: Reinforcement quantity (A).
+  - name: RQB
+    type: F
+    width: 10
+    desc: Reinforcement quantity (B).
+  - name: null
+    type: F
+    width: 10
+remarks: 1. Reinforcement Quantity. Reinforcement quantity is the ratio of area of reinforcement in an element to the element's
+  total cross-sectional area in a given direction. This definition is true for both Options 1 and 2. Where the options differ
+  is in the manner in which it is decided which elements are reinforced. In Option 1, the reinforced element IDs are spelled
+  out. In Option 2, elements of part ID PID which are cut by a plane (layer) defined by AXIS and COOR are reinforced.
+related:
+- '*MAT_WINFRITH_CONCRETE_REINFORCEMENT'
+notes: ''

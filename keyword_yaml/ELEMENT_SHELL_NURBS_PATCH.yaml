@@ -1,0 +1,120 @@
+keyword: '*ELEMENT_SHELL_NURBS_PATCH'
+category: ELEMENT
+pages:
+- 2332
+- 2341
+purpose: Define a NURBS surface patch using two univariate knot vectors, a rectangular grid of control points, and optionally
+  a set of control weights. The two knot vectors define the necessary shape functions and parameterize the surface by virtue
+  of the tensor product scheme.
+cards:
+- card: '1'
+  fields:
+  - name: NPID
+    type: I
+    width: 8
+    default: none
+    desc: NURBS surface element / patch ID. A unique number must be chosen.
+  - name: PID
+    type: I
+    width: 8
+    default: none
+    desc: PART ID. See *PART.
+  - name: NPR
+    type: I
+    width: 8
+    default: None
+    desc: Number of control points in the local r-direction.
+  - name: PR
+    type: I
+    width: 8
+    default: none
+    desc: Polynomial degree of the basis function in the local r-direction.
+  - name: NPS
+    type: I
+    width: 8
+    default: none
+    desc: Number of control points in the local s-direction.
+  - name: PS
+    type: I
+    width: 8
+    default: none
+    desc: Polynomial degree of the basis function in the local s-direction.
+- card: '2'
+  fields:
+  - name: WFL
+    type: I
+    width: 8
+    default: '0'
+    desc: 'Flag for user defined control weights: EQ.0: Control weights are assumed to be uniform and positive; that is, the
+      surface is a B-spline surface. No optional Cards D is allowed. EQ.1: Control weights are defined using optional Cards
+      D.'
+  - name: FORM
+    type: I
+    width: 8
+    default: '0'
+    desc: 'Shell formulation to be used (see Remark 3): EQ.0: Reissner-Mindlin with fibers at the control points EQ.1: Kirchhoff-Love
+      with fibers at the control points (not recommended) EQ.2: Kirchhoff-Love with fibers at the integration points EQ.3:
+      Reissner-Mindlin with fibers at the integration points EQ.-4/4: Combination of FORM = 0 and FORM = 1. See Remark 4.'
+  - name: INT
+    type: I
+    width: 8
+    default: '0'
+    desc: 'In-plane numerical integration rule: EQ.0: Uniformly reduced Gauss integration. NIP = PR × PS. EQ.1: Full Gauss
+      integration. NIP = (PR + 1) × (PS + 1). EQ.2: Reduced, patch-wise integration rule for C1-continuous quadratic NURBS
+      surfaces.'
+  - name: NISR
+    type: F
+    width: 8
+    default: PR
+    desc: 'Number or average edge length of automatically created interpolation shell elements per each knot span in the r-direction.
+      See Remark 5 and Figure 18-29. GT.0: NINT(NISR) is the number of interpolation elements in the r-direction LT.0: |NISR|
+      is the average edge length of the interpolation elements in the r-direction.'
+  - name: NISS
+    type: F
+    width: 8
+    default: PS
+    desc: 'Number or average edge length of automatically created interpolation shell elements per each knot span in the s-direction.
+      See Remark 5 and Figure 18-29. GT.0: NINT(NISS) is the number of interpolation elements in the s-direction LT.0: |NISS|
+      is the average edge length of the interpolation elements in the s-direction'
+  - name: IMASS
+    type: I
+    width: 8
+    default: '0'
+    desc: 'Mass matrix lumping scheme: EQ.0: Row sum. EQ.1: Diagonal weighting.'
+  - name: IDFNE
+    type: I
+    width: 8
+    default: '0'
+    desc: Element ID of first NURBS-Element within this NURBS-Patch definition.
+remarks: '1. Shell Thickness. The thickness of the shell is defined in *SECTION_SHELL and referenced via *PART. 2. Element
+  Formulation. ELFORM=201 has to be used in *SECTION_SHELL. 3. Thin Shell Formulation. For thin IGA shells we do not recommend
+  using FORM = 1. Instead we recommend using FORM = 2. 4. Rotational Degrees of Freedom. FORM=4 allows the mixture of control
+  points with and without rotational DOFs. This might be useful at the boundaries of NURBS patches where the continuity usually
+  drops to C0 and rotational DOFs are necessary. To indicate control points with rotational DOFs (6 DOFs/control point), the
+  node number of the corresponding control point has to be set as the negative node ID in the connectivity Cards C. Positive
+  node IDs indicate control points without rotational DOFs (3 DOFs/control point). If FORM = -4 is used, the control points
+  at the patch boundary are automatically treated with rotational DOFs without the need to specify them explicitly in the
+  connectivity cards (Cards C). This might be sufficient in many cases. 5. Interpolation Elements. The post-processing and
+  the treatment of contact boundary conditions are presently dealt with interpolation elements, defined via interpolation
+  nodes. These nodes and elements are automatically created, see Figure 18-29, where NISR and NISS indicate the number or
+  average length of interpolation elements to be created per NURBS-element in the r- and sdirections, respectively. 6. Trimming
+  Loops. Trimmed NURBS surface elements / patches can be analyzed by defining trimming loops. A trimming loop is formed by
+  a set of NURBS curves defined in the surface parametric coordinate system. Each trimming curve is defined using the *DEFINE_NURBS_CURVE
+  keyword. Trimming loops may be given a distinct title on Cards E and the connectivity of trimming curves defining a loop
+  is stored on Cards F. The end and starting points of two consecutive curves must coincide. If the loop is defined by a single
+  curve, the starting and end points of the curve must match. Furthermore, the orientation of the trimming loop is essential
+  to define the trimmed surface. Travelling along the trimming loop, the surface on the right-hand side of the loop will be
+  trimmed. There is no limitation on either the number of trimming curves forming a loop or the number of loops used to trim
+  a NURBS surface element/patch. Nurbs-Element (automatic) Interpolation Node (automatic) Interpolation Element (automatic)
+  Control Points (*NODE) Control Net (*ELEMENT_SHELL_NURBS_PATCH) Connectivity of Nurbs-Element (automatic) Nurbs-Surface
+  (physical space) 39 37 38 16 15 14 13 12 11 17 18 19 36 35 34 33 32 31 26 25 24 23 22 21 27 28 29 6 5 3 1 7 8 9 4 2 r s
+  Interpolation Elements (postprocessing/contact/BC) NISR=2 / NISS=2 Nurbs-Surface (parameter space) r B-spline basis functions
+  (r-direction) B-spline basis functions (s-direction) r-knot: [0,0,0,1,2,3,4,5,6,7,7,7] s-knot: [0,0,0,1,2,2,2] s Figure
+  18-28. An example biquadratic NURBS surface patch and its interpolation mesh.'
+related:
+- '*DEFINE_NURBS_CURVE'
+- '*ELEMENT'
+- '*NODE'
+- '*PART'
+- '*SECTION_SHELL'
+notes: ''

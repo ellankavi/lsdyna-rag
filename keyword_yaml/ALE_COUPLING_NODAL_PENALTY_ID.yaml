@@ -1,0 +1,81 @@
+keyword: '*ALE_COUPLING_NODAL_PENALTY_ID'
+category: ALE
+pages:
+- 517
+- 519
+purpose: This command provides a penalty coupling mechanism between ALE materials (master) and non-ALE nodes (slave). The
+  slave nodes may belong to Lagrangian solid, shell, beam, thick shell, or discrete (*ELEMENT_DISCRETE_SPHERE) elements. In
+  contrast to *ALE_COUPLING_NODAL_CONSTRAINT, EFG, SPG, and SPH nodes are supported. This keyword is incompatible with parts
+  that use *SECTION_ALE2D or *SECTION_ALE1D, meaning it requires a 3D ALE formulation.
+cards:
+- card: '1'
+  fields:
+  - name: SLAVE
+    type: I
+    width: 10
+    default: none
+    desc: Slave set ID defining a part, part set or segment set ID of the Lagrangian or slave structure (see *PART, *SET_PART
+      or *SET_- SEGMENT)
+  - name: MASTER
+    type: I
+    width: 10
+    default: none
+    desc: Master set ID defining a part or part set ID of the ALE or master solid elements (see *PART or *SET_PART)
+  - name: SSTYP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Slave set type for SLAVE: EQ.0: part set ID (PSID) EQ.1: part ID (PID) EQ.2: segment set ID (SGSID) EQ.3: node
+      set ID (NSID)'
+  - name: MSTYP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Master set type of MASTER: EQ.0: part set ID (PSID) EQ.1: part ID (PID)'
+  - name: MCOUP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Multi-material option (see Remark): EQ.0: couple with all multi-material groups LT.0: MCOUP must be an integer.
+      –MCOUP refers to a set ID of an ALE multi-material groups defined in *SET_MUL- TI-MATERIAL_GROUP.'
+- card: '2'
+  fields:
+  - name: START
+    type: F
+    width: 10
+    default: '0'
+    desc: Start time for coupling
+  - name: END
+    type: F
+    width: 10
+    default: '1010'
+    desc: End time for coupling
+  - name: PFORM
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Penalty stiffness formulations: EQ.0: mass based penalty stiffness EQ.1: bulk modulus based penalty stiffness EQ.2:
+      penalty stiffness is determined by the user-provided load curve between penetration and penalty pressure.'
+  - name: PFAC
+    type: F
+    width: 10
+    default: '0.1'
+    desc: Penalty stiffness factor (PFORM = 0 or 1) for scaling the estimated stiffness of the interacting (coupling) system
+      or load curve ID (PFORM = 2).
+  - name: FRCMIN
+    type: F
+    width: 10
+    default: '0.5'
+    desc: Only to be used with nonzero MCOUP. Minimum volume fraction of the fluid materials included in the list of AMMGs
+      to activate coupling. Default value is 0.5.
+remarks: When MCOUP is a negative integer, say for example MCOUP = -123, then an ALE multi-material set-ID (AMMSID) of 123
+  must exist. This is an ID defined by a *SET_- MULTI-MATERIAL_GROUP_LIST card.
+related:
+- '*ALE_COUPLING_NODAL_CONSTRAINT'
+- '*ELEMENT_DISCRETE_SPHERE'
+- '*PART'
+- '*SECTION_ALE1D'
+- '*SECTION_ALE2D'
+- '*SET_MUL'
+- '*SET_PART'
+notes: ''

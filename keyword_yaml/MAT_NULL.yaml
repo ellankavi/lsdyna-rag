@@ -1,0 +1,58 @@
+keyword: '*MAT_NULL'
+category: MAT
+pages:
+- 224
+- 225
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: PC
+    type: F
+    width: 10
+    desc: Pressure cutoff (≤ 0.0). See Remark 4.
+  - name: MU
+    type: F
+    width: 10
+    desc: Dynamic viscosity, μ (optional). See Remark 1.
+  - name: TEROD
+    type: F
+    width: 10
+    desc: Relative volume. VV0 ⁄ , for erosion in tension. Typically, use values greater than unity. If zero, erosion in tension
+      is inactive.
+  - name: CEROD
+    type: F
+    width: 10
+    desc: Relative volume, VV0 ⁄ , for erosion in compression. Typically, use values less than unity. If zero, erosion in
+      compression is inactive.
+  - name: YM
+    type: F
+    width: 10
+    desc: Young's modulus (used for null beams and shells only)
+  - name: PR
+    type: F
+    width: 10
+    desc: Poisson's ratio (used for null beams and shells only)
+remarks: These remarks apply to solids and thick shells only. 1. Material Model. When used with solids or thick shells, this
+  material must be used with an equation-of-state. Pressure cutoff is negative in tension. A (deviatoric) viscous stress of
+  the form, σ′ ij= 2με′̇ ij , is computed for nonzero μ, where ε′̇ ij is the deviatoric strain rate and μ is the dynamic viscosity.
+  Analyzing the dimensions of the above equation gives units of the components in SI of [ N m2] ~ [ N m2 s] [1 s] . Therefore,
+  μ may have units of [Pa × s]. 2. Hourglass Control. Null materials have no shear stiffness (except from viscosity) and hourglass
+  control must be used with great care. In some applications, the default hourglass coefficient may lead to significant energy
+  losses. In general, for fluids the hourglass coefficient QM should be small (in the range 10-6 to 10-4), and the hourglass
+  type IHQ should be set to 1 (default). 3. Yield Strength. The Null material has no yield strength and behaves in a fluid-like
+  manner. 4. Cut-off Pressure. The cut-off pressure, PC, must be defined to allow for a material to "numerically" cavitate.
+  In other words, when a material undergoes dilatation above certain magnitude, it should no longer be able to resist this
+  dilatation. Since dilatation stress or pressure is negative, setting the PC limit to a very small negative number would
+  allow for the material to cavitate once the pressure in the material goes below this negative value.
+related:
+- '*PART'
+notes: ''

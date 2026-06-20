@@ -1,0 +1,35 @@
+keyword: '*FATIGUE_MEAN_STRESS_CORRECTION'
+category: FATIGUE
+pages:
+- 2377
+- 2378
+purpose: Define mean stress correction method for fatigue analysis.
+cards:
+- card: '1'
+  fields:
+  - name: METHOD
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Mean stress correction method: EQ.0: Goodman equation EQ.1: Soderberg equation EQ.2: Gerber equation EQ.3: Goodman
+      tension only EQ.4: Gerber tension only EQ.5: Morrow equation (for correction on SN curve) EQ.11: Morrow equation (for
+      correction on EN curve) EQ.12: Smith-Watson-Topper equation'
+- card: '2'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    default: none
+    desc: Material ID for which the current mean stress correction method is applied.
+  - name: SIGMA
+    type: F
+    width: 10
+    default: none
+    desc: Ultimate tensile strength, σu, to be used in the Goodman equation (METHOD = 0, 3) or the Gerber equation (METHOD
+      = 2, 4), yield strength, σy, to be used in the Soderberg equation (METHOD = 1), or true fracture strength, σf, to be
+      used in the Morrow equation (METHOD = 5)
+remarks: 1. Fatigue Analysis Types. This keyword can be applied in both time domain and frequency domain fatigue analysis.
+  The method options 0, 1, 2, 3, and 4 are used for stress-based fatigue analysis; the method options 11 and 12 are used for
+  strain-based fatigue analysis. 2. Multiple Material Models. Card 2 can be repeated if there are multiple material models
+  in the input deck and they have different SIGMA values.
+notes: ''

@@ -1,0 +1,70 @@
+keyword: '*MAT_ADD_PORE_AIR'
+category: MAT
+pages:
+- 175
+- 176
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification which must be same as the structural material
+  - name: PA_RHO
+    type: I
+    width: 10
+    default: AIR_RO AIR_RO
+    desc: Initial density of pore air. The default is the atmospheric air density, AIR_RO, defined in *CONTROL_PORE_AIR
+  - name: PA_PRE
+    type: F
+    width: 10
+    default: '1.'
+    desc: Initial pressure of pore air. The default is the atmospheric air pressure, AIR_P, defined in *CONTROL_PORE_AIR
+  - name: PORE
+    type: F
+    width: 10
+    desc: Porosity, meaning the ratio of pores to total volume (default = 1) PERMi Permeability of pore air along x, y, and
+      z-directions. If less than 0, PERMi is taken to be the curve ID defining the permeability coefficient as a function
+      of volume ratio of current volume to
+- card: '2'
+  fields:
+  - name: PERM1
+    type: F
+    width: 10
+    default: '0.'
+  - name: PERM2
+    type: F
+    width: 10
+    default: PERM1 PERM1
+  - name: PERM3
+    type: F
+    width: 10
+    default: '1.'
+  - name: CDARCY
+    type: F
+    width: 10
+    default: '0.'
+    desc: Coefficient of Darcy's law
+  - name: CDF
+    type: F
+    width: 10
+    default: none
+    desc: Coefficient of Dupuit-Forchheimer law LCPGDi Curves defining non-linear Darcy's laws along x, y and zdirections
+  - name: LCPGD1
+    type: I
+    width: 10
+    default: LCPGD1 LCPGD1
+  - name: LCPGD2
+    type: I
+    width: 10
+  - name: LCPGD3
+    type: I
+    width: 10
+remarks: '1.'
+related:
+- '*CONTROL_PORE_AIR'
+- '*MAT_002'
+- '*MAT_142'
+notes: ''

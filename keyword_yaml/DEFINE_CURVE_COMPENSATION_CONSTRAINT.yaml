@@ -1,0 +1,68 @@
+keyword: '*DEFINE_CURVE_COMPENSATION_CONSTRAINT'
+category: DEFINE
+pages:
+- 1934
+- 1939
+purpose: 'This keyword with the two options allows for the definition of a localized die face region for springback compensation
+  of stamping tools. Options available include: BEGIN END NOTE: *DEFINE_CURVE_COMPENSATION_CONSTRAINT_BEGIN and *DEFINE_CURVE_COMPENSATION_CONSTRAINT_END
+  are not valid in the context of a general keyword input deck. Instead, they may only be used inside of an *INCLUDE_COMPEN-
+  SATION_CURVE include file.'
+cards:
+- card: '1'
+  repeat: true
+  fields:
+  - name: CRVID
+    type: I
+    width: 10
+    default: none
+    desc: 'Curve ID; must be unique. The curve must be closed: its first and last point must coincide.'
+  - name: INOUT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag to indicate local area to be compensated: EQ.0: For this option, the compensated region of the die consists
+      of all points for which the projection onto the xyplane is exterior to the projection of the BEGIN curve. The projection
+      of the END curve is assumed exterior to the BEGIN curve. The transition region, then, consists of all die points for
+      which the projection is between the BEGIN and END curves. All other points on the die are uncompensated. EQ.1: For this
+      option, the compensated region of the die consists of all points for which the projection onto the xyplane is interior
+      to the projection of the BEGIN curve. The projection of the END curve is assumed exterior to the BEGIN curve. The transition
+      region, then, consists of all die points for which the projection is between the BEGIN and END curves. All other points
+      on the die are uncompensated. See Figure 16-14.'
+  - name: TYPE
+    type: I
+    width: 10
+    default: none
+    desc: Type code - must be "0". X x-coordinate of a point on the curve. Y y-coordinate of a point on the curve. Begin curve
+      End curve Transition area Section A-A A perfect sphere surface An area of impection (to be compensated)
+- card: '2'
+  fields:
+  - name: X
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Y
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Z
+    type: F
+    width: 10
+    default: '0.0'
+related:
+- '*COMPENSATION_CONSTRAINT_BEGIN'
+- '*COMPENSATION_CONSTRAINT_END'
+- '*DEFINE_CURVE_COMPENSATION_CONSTRAINT_BEGIN'
+- '*DEFINE_CURVE_COMPENSATION_CONSTRAINT_END'
+- '*END'
+- '*INCLUDE_COMPEN'
+- '*INCLUDE_COMPENSATION_BLANK_AFTER_SPRINGBACK'
+- '*INCLUDE_COMPENSATION_BLANK_BEFORE_SPRINGBACK'
+- '*INCLUDE_COMPENSATION_COMPENSATED_SHAPE'
+- '*INCLUDE_COMPENSATION_CURRENT_TOOLS'
+- '*INCLUDE_COMPENSATION_CURVE'
+- '*INCLUDE_COMPENSATION_DESIRED_BLANK_SHAPE'
+- '*INTERFACE_COMPENSATION_NEW'
+- '*KEYWORD'
+- '*SET_PART_LIST'
+- '*TITLE'
+notes: ''

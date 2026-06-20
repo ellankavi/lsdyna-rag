@@ -1,0 +1,53 @@
+keyword: '*MAT_184'
+category: MAT
+pages:
+- 1209
+- 1209
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A8
+    width: 10
+    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: ROFLG
+    type: F
+    width: 10
+    desc: 'Flag for whether density is specified per unit area or volume: EQ.0: specifies the density is per unit volume (default)
+      EQ.1: specifies the density is per unit area for controlling the mass of cohesive elements with an initial volume of
+      zero'
+  - name: INTFAIL
+    type: F
+    width: 10
+    desc: The number of integration points required for the cohesive element to be deleted. If it is zero, the element won't
+      be deleted even if it satisfies the failure criterion. The value of INTFAIL may range from 1 to 4, with 1 the recommended
+      value.
+  - name: ET
+    type: F
+    width: 10
+    desc: Stiffness in the plane of the cohesive element
+  - name: EN
+    type: F
+    width: 10
+    desc: Stiffness normal to the plane of the cohesive element
+  - name: FN_FAIL
+    type: F
+    width: 10
+    desc: Traction in the normal direction for tensile failure
+  - name: FT_FAIL
+    type: F
+    width: 10
+    desc: Traction in the tangential direction for shear failure
+remarks: This material cohesive model outputs three tractions having units of force per unit area into the d3plot database
+  rather than the usual six stress components. The in-plane shear traction along the 1-2 edge replaces the x-stress, the orthogonal
+  in plane shear traction replaces the y-stress, and the traction in the normal direction replaces the z-stress.
+related:
+- '*MAT_COHESIVE_ELASTIC'
+- '*SECTION_SHELL'
+- '*SECTION_SOLID'
+notes: ''

@@ -1,0 +1,37 @@
+keyword: '*CONTROL_FREQUENCY_DOMAIN'
+category: CONTROL
+pages:
+- 1416
+- 1417
+purpose: Set global control flags and parameters for frequency domain analysis.
+cards:
+- card: '1'
+  fields:
+  - name: REFGEO
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for reference geometry in acoustic eigenvalue analysis: EQ.0: use original geometry (t = 0), EQ.1: use deformed
+      geometry at the end of transient analysis.'
+  - name: MPN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Large mass added per node to be used in large mass method for enforced motion.
+remarks: '1. Deformed Geometry Eigenvalue Analysis. For acoustic eigenvalue analysis (see keyword *FREQUENCY_DOMAIN_ACOUSTIC_
+  FEM_EIGENVALUE), sometimes it is desired to extract the eigenvalues at the end of transient analysis, based on the deformed
+  geometry. This is useful to study the effect of loading history on acoustic eigenvalues. In this case, one can set REFGEO
+  = 1 to use the deformed geometry at the end of transient analysis. 2. Large Mass Method. For enforced motion excitation
+  (e.g. nodal acceleration, velocity, or displacement) in FRF, SSD, or random vibration analysis, one can use the large mass
+  method to compute the response. With the large mass method, the user attaches a large mass to the nodes under excitation.
+  LS-DYNA converts the enforced motion excitation to nodal force on the same nodes in the same direction to produce the desired
+  enforced motion. MPN is the large mass attached to each node under excitation (usually it is in the range of 105-107 times
+  of the original mass of the entire structure). The large mass still needs to be applied to the nodes using the keyword *ELEMENT_-
+  MASS_{OPTION}. The large nodal force p is computed as shown in the following table: Nodal Motion Nodal Force Acceleration
+  p= mLü Velocity p= iωmLu̇ Displacement p= −ω2mLu where ω is the round frequency, mL is the large mass attached to each node
+  (MPN), and ü, u̇ and u are the enforced acceleration, velocity and displacement, respectively.'
+related:
+- '*CONTROL'
+- '*ELEMENT'
+- '*FREQUENCY_DOMAIN_ACOUSTIC'
+notes: ''

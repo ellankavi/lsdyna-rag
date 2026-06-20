@@ -1,0 +1,37 @@
+keyword: '*CONSTRAINED_TIE-BREAK'
+category: CONSTRAINED
+pages:
+- 981
+- 982
+purpose: Define a tied shell edge to shell edge interface that can release locally as a function of plastic strain of the
+  shells surrounding the interface nodes. A rather ductile failure is achieved.
+cards:
+- card: '1'
+  fields:
+  - name: SNSID
+    type: I
+    width: 10
+    default: none
+    desc: Slave node set ID; see *SET_NODE_OPTION.
+  - name: MNSID
+    type: I
+    width: 10
+    default: none
+    desc: Master node set ID; see *SET_NODE_OPTION.
+  - name: EPPF
+    type: F
+    width: 10
+    default: '0.'
+    desc: Plastic strain at failure
+remarks: 1. Node Ordering. Nodes in the master node set must be given in the order they appear as one moves along the edge
+  of the surface. 2. Restrictions. Tie-breaks may not cross. 3. Failure Criterion. Tie-breaks may be used to tie shell edges
+  together with a failure criterion on the joint. If the average volume-weighted effective plastic strain in the shell elements
+  adjacent to a node exceeds the specified plastic strain at failure, the node is released. The default plastic strain at
+  failure is defined for the entire tie-break but can be overridden in the slave node set to define a unique failure plastic
+  strain for each node. 4. Model Applications. Tie-breaks may be used to simulate the effect of failure along a predetermined
+  line, such as a seam or structural joint. When the failure criterion is reached in the adjoining elements, nodes along the
+  slideline will
+related:
+- '*CONSTRAINED_TIE'
+- '*SET_NODE_OPTION'
+notes: ''

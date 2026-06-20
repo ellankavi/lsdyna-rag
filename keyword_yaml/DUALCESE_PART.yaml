@@ -1,0 +1,40 @@
+keyword: '*DUALCESE_PART'
+category: DUALCESE
+pages:
+- 195
+- 195
+purpose: Define dual CESE solver parts, i.e., connect dual CESE material and EOS information. It also provides a means to
+  restrict the type of solver used on a region of a dual CESE mesh. That is, an immersed boundary FSI solver, a moving mesh
+  FSI solver, or a non-FSI Eulerian solver can be specified for just this part.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part identifier (must be different from any PID on a *PART card)
+  - name: MID
+    type: I
+    width: 10
+    default: none
+    desc: Material identifier defined by a *DUALCESE_MAT_... card
+  - name: EOSID
+    type: I
+    width: 10
+    default: none
+    desc: Equation of state identifier defined by a *DUALCESE_EOS_... card
+  - name: FSITYPE MOVMESH_ID
+    type: A
+    width: 10
+    default: none
+  - name: null
+    type: I
+    width: 10
+    default: none
+remarks: 1. Since material coefficients are only used in viscous flows, the MID can be left blank for inviscid flows.
+related:
+- '*DUALCESE_EOS'
+- '*DUALCESE_MAT'
+- '*PART'
+notes: ''

@@ -1,0 +1,203 @@
+keyword: '*BOUNDARY_PRESCRIBED_MOTION_ID'
+category: BOUNDARY
+pages:
+- 684
+- 694
+purpose: Define an imposed nodal motion (velocity, acceleration, or displacement) on a node or a set of nodes. Velocities
+  and displacements can also be imposed on rigid bodies. If the local option is active, the motion is prescribed with respect
+  to the local coordinate system for the rigid body; see field LCO of keyword *MAT_RIGID. Translational nodal velocity and
+  acceleration specifications for rigid body nodes are allowed and are applied as described at the end of this section. For
+  nodes on rigid bodies use the NODE option. Do not use the NODE option in r-adaptive problems since the node IDs may change
+  during the adaptive step. The SET_LINE option allows a node set to be generated including existing nodes and new nodes created
+  from h-adaptive mesh refinement along the straight line connecting two specified nodes to be included in prescribed boundary
+  conditions.
+cards:
+- card: '1'
+  fields:
+  - name: TYPEID
+    type: I
+    width: 10
+    default: none
+    desc: Node ID (NID in *NODE), nodal set ID (SID in *SET_NODE), segment set ID (SID in *SET_SEGMENT, see DOF = 12) or part
+      ID (PID in *PART) for a rigid body.
+  - name: DOF
+    type: I
+    width: 10
+    default: none
+    desc: 'Applicable degrees-of-freedom: EQ.1: x-translational degree-of-freedom, EQ.2: y-translational degree-of-freedom,
+      EQ.3: z-translational degree-of-freedom, EQ.4: Translational motion in direction given by the VID. Movement on plane
+      normal to the vector is permitted. EQ.-4: Translational motion in direction given by the VID. Movement on plane normal
+      to the vector is not permitted. This option does not apply to rigid bodies. EQ.5: x-rotational degree-of-freedom, EQ.6:
+      y-rotational degree-of-freedom, EQ.7: z-rotational degree-of-freedom, EQ.8: Rotational motion about an axis which is
+      passing through the center-of-gravity of the node, node set, or rigid body and is parallel to vector VID. Rotation about
+      the normal axes, namely, axes in a plane normal to VID, is permitted. EQ.-8: Rotational motion about an axis which is
+      passing'
+  - name: VAD
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Velocity/Acceleration/Displacement flag: EQ.0: Velocity (rigid bodies and nodes) EQ.1: Acceleration (rigid bodies
+      and nodes) EQ.2: Displacement (rigid bodies and nodes; see Remark 2) EQ.3: Velocity as a function of displacement (rigid
+      bodies only; see Remark 3)'
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: 'Curve ID or function ID to describe motion value as a function of time; see *DEFINE_CURVE, *DEFINE_CURVE_FUNCTION,
+      or *DEFINE_FUNCTION. If LCID refers to *DEFINE_FUNCTION, the function has four arguments: time and x, y and z coordinates
+      of the node or rigid body, such as f(t, x, y, z) = 10.0 × t+ max (x− 100,0. ). See BIRTH below.'
+  - name: SF
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Load curve scale factor. Default set to 1.0.
+  - name: VID
+    type: I
+    width: 10
+    default: '0'
+    desc: Vector ID for DOF values of 4 or 8; see *DEFINE_VECTOR. The direction of this vector is not updated with time.
+  - name: DEATH
+    type: F
+    width: 10
+    default: '1028'
+    desc: 'Time imposed motion/constraint is removed. For alternatives to DEATH and BIRTH for specifying transitory application
+      of prescribed motion, see the SET_BOX option, or *DEFINE_- DEATH_TIMES, or *SENSOR_CONTROL. EQ.0.0: default set to 1028'
+  - name: BIRTH
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Time that the imposed motion/constraint is activated. The prescribed motion begins acting at time = BIRTH but from
+      the zero abscissa value of the curve or function (*DEFINE_FUNC- TION). In other words, the abscissae are shifted by
+      an amount BIRTH, such that it has the same effect as setting OFFA = BIRTH in *DEFINE_CURVE. Warning: BIRTH is ignored
+      if the LCID is defined as a function, as in *DEFINE_CURVE_FUNCTION.'
+- card: '2'
+  fields:
+  - name: BOXID
+    type: I
+    width: 10
+    default: none
+    desc: A box ID defining a box region in space in which the constraint is activated. The prescribed motion will only be
+      applied to the
+  - name: TOFFSET
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Time offset flag for the SET_BOX option: EQ.0: No time offset is applied to LCID. EQ.1: The time value of the load
+      curve, LCID, will be offset by the time when the node enters the box.'
+  - name: LCBCHK
+    type: I
+    width: 10
+    default: '0'
+    desc: Optional load curve allowing more flexible and efficient use of SET_BOX option. Instead of performing box-check
+      at every time step, discrete box-check times could be given as x-values of LCBCHK. LCBCHK's y-values specify corresponding
+      death times. For example, a curve with points (20, 30) and (50, 70) will result in two box checks. The first will occur
+      at 20, and the prescribed motion will be active from 20 to 30. The second will occur at 50, and the prescribed motion
+      will be active from 50 to 70. A y-value of "0" means the prescribed motion will stay active until next box-check. For
+      example, an additional 3rd point of (90, 0) will lead to another box-check at 90, and the prescribed motion will be
+      active from 90 until the end of the simulation.
+- card: '3'
+  fields:
+  - name: OFFSET1 OFFSET2
+    type: F
+    width: 10
+    default: '0.'
+  - name: MRB
+    type: F
+    width: 10
+    default: '0.'
+    desc: Master rigid body for measuring the relative displacement (for VAD = 4).
+  - name: NODE1
+    type: I
+    width: 10
+    default: '0'
+    desc: Optional orientation node, n1, for relative displacement (for VAD = 4).
+  - name: NODE2
+    type: I
+    width: 10
+    default: '0'
+    desc: Optional orientation node, n2, for relative displacement (for VAD = 4).
+  - name: null
+    type: I
+    width: 10
+    default: '0'
+- card: '4'
+  fields:
+  - name: NBEG
+    type: I
+    width: 10
+    default: none
+    desc: Node ID of a starting node
+  - name: NEND
+    type: I
+    width: 10
+    default: none
+    desc: Node ID of an ending node. All existing nodes and new nodes generated by h-adaptive mesh refinement along the straight
+      line connecting NBEG and NEND will be included in the prescribed boundary motions.
+- card: '5'
+  fields:
+  - name: PRMR
+    type: A
+    width: 10
+    default: none
+    desc: String representing the name of the parameter to be output to the dynain file. Its value will be the reaction force
+      from the constraint at the end of the simulation. PRMR is only an A9 string because when the dynain file is read the
+      rules for parameters apply (see *PARAMETER for details). Thus, make sure to not use the first character position.
+remarks: '1. Rotational Degrees of Freedom. When DOF = 5, 6, 7, or 8, nodal rotational degrees-of-freedom are prescribed in
+  the case of deformable nodes (OPTION1 = NODE or SET) whereas body rotations are prescribed in the case of a rigid body (OPTION1
+  = RIGID). In the case of a rigid body, the axis of prescribed rotation always passes through the body''s center of mass.
+  For |DOF| = 8, the axis of the prescribed rotation is parallel to vector VID. To prescribe a body rotation of a set of deformable
+  nodes, with the axis of rotation parallel to global axes x, y, or z, use OPTION1 = SET with |DOF| = 9, 10, or 11, respectively.
+  The load curve scale factor can be used for simple modifications or unit adjustments. 2. Limitation for Prescribed Displacement.
+  VAD = 2 cannot be used if LCID references a *DEFINE_CURVE_FUNCTION which involves anything other than arithmetic functions
+  or the variable "time". This limitation is because velocities must be computed from the displacement curve using an interpolation
+  scheme which requires data for a future time step; those future data are unknown if the curve function involves simulation
+  response. 3. Velocity as a Function of Displacement. For VAD = 3, the LCID gives velocity as a function of displacement
+  for the rigid body in the direction specified by DOF. 4. Relative Displacement. The relative displacement prescribed motion
+  (VAD = 4) can be measured in either of two ways: a) Along a straight line between the mass centers of the rigid bodies.
+  b) Along a vector beginning at node n1 and terminating at node n2. With the first option, a positive displacement will move
+  the rigid bodies further apart, and, likewise, a negative motion will move the rigid bodies closer together. The mass centers
+  of the rigid bodies must not be coincident when this option is used. With the second option, the relative displacement is
+  measured along the vector, and the rigid bodies may be coincident. Note that the motion of the master rigid body is not
+  directly affected by VAD = 4, that is, no forces are generated on the master rigid body. 5. Activation Time. The activation
+  time, BIRTH, is the time during the solution that the constraint begins to act. Until this time, the prescribed motion card
+  is ignored. The function value of the load curves will be evaluated at the offset time given by the difference of the solution
+  time and BIRTH (solution time - BIRTH). Relative displacements that occur prior to reaching BIRTH are ignored. Only relative
+  displacements that occur after BIRTH are prescribed. 6. Rigid Body Constrained Node. When the constrained node is on a rigid
+  body, the translational motion is imposed without altering the angular velocity of the rigid body by calculating the appropriate
+  translational velocity for the center of mass of the rigid body using the equation: vcm = vnode −ω× (xcm −xnode) , where
+  vcm is the velocity of the center of mass, vnode is the specified nodal velocity, ω is the angular velocity of the rigid
+  body, xcm is the current coordinate of the mass center, and xnode is the current coordinate of the nodal point. Extreme
+  care must be used when prescribing motion of a rigid body node. Typically, for nodes on a given rigid body, the motion of
+  no more than one node should be prescribed or unexpected results may be obtained. 7. Rigid Body Rotations. When the RIGID
+  option is used to prescribe rotation of a rigid body, the axis of rotation will always be shifted such that it passes through
+  the center-of-mass of the rigid body. By using *PART_INERTIA or *CONSTRAINED_NODAL_RIGID_BODY_INERTIA, one can override
+  the internally-calculated location of the center-of-mass. When the RIGID_LOCAL option is invoked, the orientation of the
+  local coordinate system rotates with time in accordance with rotation of the rigid body. The local coordinate system is
+  specified with LCO in *MAT_020. If LCO = 0, the local coordinate system defaults to the principal inertia directions of
+  the rigid body (refer to "principal directions" in the mass summary section of the d3hsp file). Angular displacements are
+  applied in an incremental fashion; hence, a successive set of rotations about multiple axes cannot be correctly prescribed.
+  In light of this, the command *BOUNDARY_PRESCRIBED_ORIENTATION_RIGID should be used for the purpose of prescribing the general
+  orientation of a rigid body. Examples: $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $$$$ *BOUNDARY_PRESCRIBED_MOTION_SET $ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $ A set of nodes is given a prescribed translational velocity in the $ x-direction according to a specified vel-time curve
+  (which is scaled). $'
+related:
+- '*BOUNDARY_PRESCRIBED_MOTION_RIGID'
+- '*BOUNDARY_PRESCRIBED_MOTION_SET_LINE'
+- '*BOUNDARY_PRESCRIBED_ORIENTATION_RIGID'
+- '*CONSTRAINED_NODAL_RIGID_BODY_INERTIA'
+- '*CONTROL_IMPLICIT_GENERAL'
+- '*DEFINE_CURVE_FUNCTION'
+- '*DEFINE_FUNC'
+- '*DEFINE_FUNCTION'
+- '*DEFINE_VECTOR'
+- '*INTERFACE_SPRINGBACK_LSDYNA'
+- '*MAT_020'
+- '*MAT_RIGID'
+- '*NODE'
+- '*PARAMETER'
+- '*PART_INERTIA'
+- '*SENSOR_CONTROL'
+- '*SET_NODE'
+- '*SET_SEGMENT'
+notes: ''

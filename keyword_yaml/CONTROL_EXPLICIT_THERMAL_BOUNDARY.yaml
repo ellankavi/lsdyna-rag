@@ -1,0 +1,26 @@
+keyword: '*CONTROL_EXPLICIT_THERMAL_BOUNDARY'
+category: CONTROL
+pages:
+- 1259
+- 1259
+purpose: Set temperature boundaries with segment sets for an explicit finite volume thermal analysis.
+cards:
+- card: '1'
+  fields:
+  - name: SEGSET
+    type: I
+    width: 10
+    default: none
+    desc: Segment set ID (See *SET_SEGMENT)
+  - name: LCID
+    type: F
+    width: 10
+    default: none
+    desc: '*DEFINE_CURVE ID defining the temperature as a function of time'
+remarks: 1. Boundary Elements. The boundary temperatures are set at segment centers. If shells or beams have all their nodes
+  in the segment set, these elements will be considered boundary elements; the temperatures at their centers will be controlled
+  by the curve LCID.
+related:
+- '*DEFINE_CURVE'
+- '*SET_SEGMENT'
+notes: ''

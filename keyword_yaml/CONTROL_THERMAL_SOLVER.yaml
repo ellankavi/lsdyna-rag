@@ -1,0 +1,172 @@
+keyword: '*CONTROL_THERMAL_SOLVER'
+category: CONTROL
+pages:
+- 1683
+- 1688
+purpose: Set options for the thermal solution in a thermal only or coupled structuralthermal analysis. The control card, *CONTROL_SOLUTION,
+  is also required.
+cards:
+- card: '1'
+  fields:
+  - name: ATYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Thermal analysis type: EQ.0: Steady state analysis (see Remark 4) EQ.1: Transient analysis (see Remark 3)'
+  - name: PTYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Thermal problem type: (see *CONTROL_THERMAL_NONLIN- EAR if nonzero) EQ.0: Linear problem, EQ.1: Nonlinear problem
+      with material properties evaluated at gauss point temperature. EQ.2: Nonlinear problem with material properties evaluated
+      at element average temperature.'
+  - name: SOLVER
+    type: I
+    width: 10
+    default: see_below
+    desc: 'Thermal analysis solver type (see Remarks 1 and 2): EQ.11: Direct solver EQ.12: Diagonal scaling (default for MPP)
+      conjugate gradient iterative EQ.13: Symmetric Gauss-Seidel conjugate gradient iterative EQ.14: SSOR conjugate gradient
+      iterative EQ.15: ILDLT0 (incomplete factorization) conjugate gradient iterative EQ.16: Modified ILDLT0 (incomplete factorization)
+      conjugate gradient iterative EQ.17: GMRES solver for conjugate heat transfer problems EQ.18: ILDLT(T) (incomplete factorization
+      with threshold pivoting) EQ.19: Preconditioned conjugate gradient with MUMPS (see Remark 2 in *CONTROL_IMPlICIT_SOLVER)
+      EQ.30: Direct nonsymmetric factorization'
+  - name: GPT
+    type: I
+    width: 10
+    default: '8'
+    desc: 'Number of Gauss points to be used in the solid elements: EQ.0: Use default value 8, EQ.1: One point quadrature
+      is used.'
+  - name: EQHEAT
+    type: F
+    width: 10
+    default: '1.'
+    desc: 'Mechanical equivalent of heat (see Remark 10). EQ.0.0: Default value 1.0, LT.0.0: Designates a load curve number
+      for EQHEAT as a function of time.'
+  - name: FWORK
+    type: F
+    width: 10
+    default: '1.'
+    desc: 'Fraction of mechanical work converted into heat. EQ.0.0: Use default value 1.0.'
+  - name: SBC
+    type: F
+    width: 10
+    default: '0.'
+    desc: 'Stefan Boltzmann constant. Value is used with enclosure radiation surfaces; see *BOUNDARY_RADIATION_... LT.0.0:
+      Use a smoothing algorithm when calculating view factors to force the row sum = 1.'
+- card: 2a
+  fields:
+  - name: MSGLVL
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Output message level (For SOLVER > 10) EQ.0: No output (default), EQ.1: Summary information, EQ.2: Detailed information,
+      use only for debugging.'
+  - name: MAXITR
+    type: I
+    width: 10
+    default: '500'
+    desc: 'Maximum number of iterations. For SOLVER > 11. EQ.0: Use default value 500,'
+  - name: ABSTOL
+    type: F
+    width: 10
+    default: 10-10
+    desc: 'Absolute convergence tolerance. For SOLVER > 11. EQ.0.0: Use default value 10-10'
+  - name: RELTOL
+    type: F
+    width: 10
+    default: 10-6
+    desc: 'Relative convergence tolerance. For SOLVER > 11. EQ.0.0: Use default value 10-6'
+  - name: OMEGA
+    type: F
+    width: 10
+    default: 1.0 or 0.
+    desc: 'Relaxation parameter omega for SOLVER 14 and 16. EQ.0.0: Use default value 1.0 for Solver 14, use default value
+      0.0 for Solver 16.'
+  - name: TSF
+    type: F
+    width: 10
+    default: '1.'
+    desc: Thermal Speedup Factor. This factor multiplies all thermal parameters with units of time in the denominator (e.g.,
+      thermal conductivity, convection heat transfer coefficients). It is used to artificially time scale the problem. Its
+      main use is in metal stamping. If the velocity of the stamping punch is artificially increased by 1000, then set TSF
+      = 1000 to scale the thermal parameters.
+- card: 2b
+  fields:
+  - name: MSGLVL
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Output message level (For SOLVER > 10) EQ.0: No output (default), EQ.1: Summary information, EQ.2: Detailed information,
+      use only for debugging.'
+  - name: NINNER
+    type: I
+    width: 10
+    default: '100'
+    desc: Number of inner iterations for GMRES solve
+  - name: ABSTOL
+    type: F
+    width: 10
+    default: 10-10
+    desc: 'Absolute convergence tolerance. For SOLVER > 11. EQ.0.0: Use default value 10-10'
+  - name: RELTOL
+    type: F
+    width: 10
+    default: 10-6
+    desc: 'Relative convergence tolerance. For SOLVER > 11. EQ.0.0: Use default value 10-6'
+  - name: NOUTER
+    type: I
+    width: 10
+    default: '100'
+    desc: Number of outer iterations for GMRES solve
+- card: '3'
+  fields:
+  - name: MXDMP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Matrix Dumping for SOLVER > 11 EQ.0: No Dumping GT.0: Dump using ASCII format every MXDMP time steps. LT.0: Dump
+      using binary format every |MXDMP| time steps.'
+  - name: DTVF
+    type: F
+    width: 10
+    default: '0.'
+    desc: Time interval between view factor updates.
+  - name: VARDEN
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Variable thermal density. This parameter is only applicable for solid elements in a coupled thermal-stress problem.
+      Setting this parameter will adjust the material thermal density in the thermal solver to account for very large volume
+      changes when using an EOS or large coefficient of thermal expansion. For most applications, the default value, VARDEN
+      = 0, should be used. EQ.0: Use constant density (default) EQ.1: Modify thermal density to account for volume change
+      when using an EOS. EQ.2: Modify thermal density to account for volume change when using a large coefficient of expansion.'
+remarks: '1. Recommended Direct Solver. Solver 11 is the preferred direct solver. Solver type 30 is a nonsymmetric direct
+  solver. 2. Direct versus Iterative Solver. Even though using a direct solver is usually less efficient than using an iterative
+  solver (SOLVER = 12, 13, 14, 15, 16, 18 and 19), we recommend it for thermal coupling analysis. If you are running a thermal
+  only analysis, then consider using an iterative solver to decrease execution time (particularly for large models); otherwise
+  we recommend a direct solver. 3. Transient Problems. For transient problems, diagonal scaling conjugate gradient (SOLVER
+  = 12) should be adequate. 4. Steady State Problems. For steady state problems, convergence may be slow or unacceptable,
+  so consider using direct solver (SOLVER = 11) or a more powerful preconditioner (SOLVER = 13, 14, 15, 16, 18 and 19). 5.
+  Solvers 13 & 14. Solver 13 (symmetric Gauss-Seidel) and solver 14 (SSOR) are related. When OMEGA = 1.0, solver 14 is equivalent
+  to solver 13. The optimal omega value for SSOR is problem dependent but lies between 1.0 and 2.0. 6. Solvers 15 & 16. Solver
+  15 (incomplete LDLT0) and solver 16 (modified incomplete LDLT0) are related. Both are no-fill factorizations that require
+  one extra n-vector of storage. The sparsity pattern of the preconditioner is exactly the same as that of the thermal stiffness
+  matrix. Solver 16 uses the relaxation parameter OMEGA. The optimal OMEGA value is problem dependent, but lies between 0.0
+  and 1.0. 7. Solver 17. The GMRES solver has been developed as an alternative to the direct solvers in cases where the structural
+  thermal problem is coupled with the fluid thermal problem in a monolithic approach using the ICFD solver. A significant
+  gain of calculation time can be observed when the problem reaches 1M elements. 8. Completion Conditions for Solvers 12 –
+  15. Solvers 12, 13, 14, 15 and 16 terminate the iterative solution process when (1) the number of iterations exceeds MAXITR
+  or (2) the 2-norm of the residual drops below: ABSTOL + RELTOL × 2-norm of the initial residual. 9. Debug Data. Solvers
+  11 and up can dump the thermal conductance matrix and right-hand-side using the same formats as documented under *CONTROL_IMPLICIT_SOLVER.
+  If this option is used, files beginning with T_will be generated. 10. Unit Conversion Factor. EQHEAT is a unit conversion
+  factor. EQHEAT converts the mechanical unit for work into the thermal unit for energy according to, EQHEAT × [work] = [thermal
+  energy] However, it is recommended that a consistent set of units be used with EQHEAT set to 1.0. For example, when using
+  SI, [work] = 1Nm = [thermal energy] = 1J ⇒EQHEAT = 1. 11. Obsolete Variable CGTOL. Starting with LS-DYNA R12, the variable
+  CGTOL is obsolete; use RELTOL for non-default values of the relative convergence tolerance.'
+related:
+- '*BOUNDARY_RADIATION'
+- '*CONTROL_IMP'
+- '*CONTROL_IMPLICIT_SOLVER'
+- '*CONTROL_SOLUTION'
+- '*CONTROL_THERMAL_NONLIN'
+notes: ''

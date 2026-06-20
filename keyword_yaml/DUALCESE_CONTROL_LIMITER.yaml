@@ -1,0 +1,36 @@
+keyword: '*DUALCESE_CONTROL_LIMITER'
+category: DUALCESE
+pages:
+- 154
+- 154
+purpose: Sets some stability parameters used in the dual CESE compressible flow solver on the current dual CESE model.
+cards:
+- card: '1'
+  fields:
+  - name: IDLMT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Set the stability limiter option (See dual CESE theory manual): EQ.0: limiter format 1 (Re-weighting). EQ.1: limiter
+      format 2 (Relaxing).'
+  - name: ALFA
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Re-weighting coefficient (See dual CESE theory manual)
+  - name: BETA
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Numerical viscosity control coefficient (See dual CESE theory manual)
+  - name: EPSR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Stability control coefficient (See dual CESE theory manual)
+remarks: 1. α≥0; larger values give more stability, but less accuracy. Usually α = 2.0 or 4.0 will be enough for normal shock
+  problems. 2. 0 ≤β≤1; larger values give more stability. For problems with shock waves, β = 1.0 is recommended. 3. ε≥0; larger
+  values give more stability, but less accuracy.
+related:
+- '*DUALCESE'
+notes: ''

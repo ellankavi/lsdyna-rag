@@ -1,0 +1,249 @@
+keyword: '*CONSTRAINED_NODAL_RIGID_BODY_TITLE'
+category: CONSTRAINED
+pages:
+- 931
+- 940
+purpose: Define a nodal rigid body which is a rigid body that consists of defined nodes. If the INERTIA option is not used,
+  then the inertia tensor is computed from the nodal masses. Mass properties are determined from the nodal masses and coordinates.
+  Arbitrary motion of this rigid body is allowed. If the INERTIA option is used, constant translational and rotational velocities
+  can be defined in a global or local coordinate system.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part ID of the nodal rigid body.
+  - name: CID
+    type: I
+    width: 10
+    default: '0'
+    desc: Optional coordinate system ID for the rigid body local system; see *DEFINE_COORDINATE_OPTION. The rigid body data
+      and the degree-of- freedom releases are output in this local system. This
+  - name: NSID
+    type: I
+    width: 10
+    default: PID
+    desc: 'Nodal set ID, see *SET_NODE_OPTION. This nodal set defines the rigid body. EQ.0: NSID = PID, that is, the node
+      set ID and the part ID are assumed to be identical.'
+  - name: PNODE
+    type: I
+    width: 10
+    default: '0'
+    desc: An optional node (a massless node is allowed) used for post processing rigid body data. If the PNODE is not located
+      at the rigid body's center of mass, then the initial coordinates of PNODE will be reset to the center of mass. If CID
+      is defined, the velocities and accelerations of PNODE will be output in the local system to the d3plot and d3thdt files
+      unless PNODE is specified as a negative number, in which case the global system is used.
+  - name: IPRT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Print flag. For nodal rigid bodies the following values apply: EQ.1: write data into rbdout EQ.2: do not write
+      data into rbdout Printing is suppressed for two noded rigid bodies unless IPRT is set to unity. This is to avoid excessively
+      large rbdout files when many, two-noded welds are used.'
+  - name: DRFLAG
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Displacement release flag for all nodes except the first node in the definition. EQ.-7: release x, y, and z displacement
+      in global system EQ.-6: release z and x displacement in global system EQ.-5: release y and z displacement in global
+      system EQ.-4: release x and y displacement in global system EQ.-3: release z displacement in global system EQ.-2: release
+      y displacement in global system EQ.-1: release x displacement in global system EQ.0: off for rigid body behavior EQ.1:
+      release x displacement in rigid body local system EQ.2: release y displacement in rigid body local system EQ.3: release
+      z displacement in rigid body local system EQ.4: release x and y displacement in rigid body local system'
+  - name: RRFLAG
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Rotation release flag for all nodes except the first node in the definition. EQ.-7: release x, y, and z rotations
+      in global system EQ.-6: release z and x rotations in global system EQ.-5: release y and z rotations in global system
+      EQ.-4: release x and y rotations in global system EQ.-3: release z rotation in global system EQ.-2: release y rotation
+      in global system EQ.-1: release x rotation in global system EQ.0: off for rigid body behavior EQ.1: release x rotation
+      in rigid body local system EQ.2: release y rotation in rigid body local system EQ.3: release z rotation in rigid body
+      local system EQ.4: release x and y rotations in rigid body local system EQ.5: release y and z rotations in rigid body
+      local system EQ.6: release z and x rotations in rigid body local system EQ.7: release x, y, and z rotations in rigid
+      body local system'
+- card: '2'
+  fields:
+  - name: CMO
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Center of mass constraint option, CMO: EQ.+1.0: constraints applied in global directions, EQ.0.0: no constraints,
+      EQ.-1.0: constraints applied in local directions (SPC constraint).'
+  - name: CON1
+    type: I
+    width: 10
+    default: '0'
+    desc: 'First constraint parameter. If CMO = +1.0, then specify global translational constraint: EQ.0: no constraints,
+      EQ.1: constrained x displacement, EQ.2: constrained y displacement, EQ.3: constrained z displacement, EQ.4: constrained
+      x and y displacements, EQ.5: constrained y and z displacements, EQ.6: constrained z and x displacements, EQ.7: constrained
+      x, y, and z displacements. If CMO = -1.0, then specify local coordinate system ID. See *DEFINE_COORDINATE_OPTION. This
+      coordinate system is fixed in time'
+  - name: CON2
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Second constraint parameter: If CMO = +1.0, then specify global rotational constraint: EQ.0: no constraints, EQ.1:
+      constrained x rotation, EQ.2: constrained y rotation, EQ.3: constrained z rotation, EQ.4: constrained x and y rotations,
+      EQ.5: constrained y and z rotations, EQ.6: constrained z and x rotations, EQ.7: constrained x, y, and z rotations.'
+- card: '3'
+  fields:
+  - name: XC
+    type: F
+    width: 10
+    default: '0.'
+    desc: x-coordinate of center of mass. If nodal point, NODEID, is defined, XC, YC, and ZC are ignored and the coordinates
+      of the nodal point, NODEID, are taken as the center of mass.
+  - name: YC
+    type: F
+    width: 10
+    default: '0.'
+    desc: y-coordinate of center of mass
+  - name: ZC
+    type: F
+    width: 10
+    default: '0.'
+    desc: z-coordinate of center of mass
+  - name: TM
+    type: F
+    width: 10
+    default: '0.'
+    desc: Translational mass
+  - name: IRCS
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for inertia tensor reference coordinate system: EQ.0: global inertia tensor, EQ.1: local inertia tensor is
+      given in a system defined by the orientation vectors given in Card 6.'
+  - name: NODEID
+    type: I
+    width: 10
+    default: '0'
+    desc: Optional nodal point defining the CG of the rigid body. If this node is not a member of the set NSID above, its
+      motion will not be updated to correspond with the nodal rigid body after the
+- card: '4'
+  fields:
+  - name: IXX
+    type: F
+    width: 10
+    default: none
+    desc: Ixx, xx component of inertia tensor
+  - name: IXY
+    type: F
+    width: 10
+    default: '0'
+    desc: Ixy, xy component of inertia tensor
+  - name: IXZ
+    type: F
+    width: 10
+    default: '0'
+    desc: Ixz, xz component of inertia tensor
+  - name: IYY
+    type: F
+    width: 10
+    default: none
+    desc: Iyy, yy component of inertia tensor
+  - name: IYZ
+    type: F
+    width: 10
+    default: '0'
+    desc: Iyz, yz component of inertia tensor
+  - name: IZZ
+    type: F
+    width: 10
+    default: '0'
+    desc: Izz, zz component of inertia tensor
+- card: '5'
+  fields:
+  - name: VTX
+    type: F
+    width: 10
+    default: '0'
+    desc: x-rigid body initial translational velocity in global coordinate system.
+  - name: VTY
+    type: F
+    width: 10
+    default: '0'
+    desc: y-rigid body initial translational velocity in global coordinate system.
+  - name: VTZ
+    type: F
+    width: 10
+    default: '0'
+    desc: z-rigid body initial translational velocity in global coordinate system.
+  - name: VRX
+    type: F
+    width: 10
+    default: '0'
+    desc: x-rigid body initial rotational velocity in global coordinate system.
+  - name: VRY
+    type: F
+    width: 10
+    default: '0'
+    desc: y-rigid body initial rotational velocity in global coordinate system.
+  - name: VRZ
+    type: F
+    width: 10
+    default: '0'
+    desc: z-rigid body initial rotational velocity in global coordinate system.
+- card: '6'
+  fields:
+  - name: XL
+    type: F
+    width: 10
+    default: CID2
+    desc: x-coordinate of local x-axis. Origin lies at (0,0,0).
+  - name: YL
+    type: F
+    width: 10
+    default: CID2
+    desc: y-coordinate of local x-axis
+  - name: ZL
+    type: F
+    width: 10
+    default: CID2
+    desc: z-coordinate of local x-axis
+  - name: XLIP
+    type: F
+    width: 10
+    default: CID2
+    desc: x-coordinate of local in-plane vector
+  - name: YLIP
+    type: F
+    width: 10
+    default: CID2
+    desc: y-coordinate of local in-plane vector
+  - name: ZLIP
+    type: F
+    width: 10
+    default: CID2
+    desc: z-coordinate of local in-plane vector
+  - name: CID2
+    type: I
+    width: 10
+    default: '0'
+    desc: Local coordinate system ID, see *DEFINE_COORDINATE_.... With this option leave fields 1-6 blank.
+remarks: '1. Local Coordinate System. The local coordinate system is set up in the following way. After the local x-axis is
+  defined, the local z-axis is computed from the cross-product of the local x-axis vector with the given in-plane vector.
+  Finally, the local y-axis is determined from the cross-product of the local z-axis with the local x-axis. The local coordinate
+  system defined by CID has the advantage that the local system can be defined by nodes in the rigid body which makes repositioning
+  of the rigid body in a preprocessor much easier since the local system moves with the nodal points. 2. Nodal Rigid Body
+  Visualization. Use PLOTEL (*CONTROL_RIGID) to visualize the nodal rigid bodies. 3. Release Conditions. The first node in
+  the nodal rigid body definition is treated as the master for the case where DRFLAG and RRFLAG are nonzero. The first node
+  always has six degrees-of-freedom. The release conditions applied in the global system are sometimes convenient in small
+  displacement linear analysis, but, otherwise, are not recommended. It is strongly recommended, especially for implicit calculations,
+  that release conditions are only used for a two noded nodal rigid body. Example: $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $$$$ *CONSTRAINED_NODAL_RIGID_BODY $ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $ Define a rigid body consisting of the nodes in nodal set 61. $ $ This particular example was used to connect three separate
+  deformable $ parts. Physically, these parts were welded together. Modeling wise, $ however, this joint is quit messy and
+  is most conveniently modeled $ by making a rigid body using several of the nodes in the area. Physically, $ this joint was
+  so strong that weld failure was never of concern. $'
+related:
+- '*CONSTRAINED_NODE_SET'
+- '*CONTROL_RIGID'
+- '*DEFINE_COORDINATE_OPTION'
+- '*INITIAL_VELOCITY'
+- '*SET_NODE_LIST'
+- '*SET_NODE_OPTION'
+notes: ''

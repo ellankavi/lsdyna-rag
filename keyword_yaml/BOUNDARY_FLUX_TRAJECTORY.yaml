@@ -1,0 +1,192 @@
+keyword: '*BOUNDARY_FLUX_TRAJECTORY'
+category: BOUNDARY
+pages:
+- 661
+- 668
+purpose: Define a moving surface heat source to model for example laser heated surfaces of solid or shell structures. Motion
+  of the source is described by a nodal path and a prescribed velocity on this path. This keyword is applicable in coupled
+  thermalstructural and thermal-only simulations.
+cards:
+- card: '1'
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    default: none
+    desc: Segment set ID containing segments that are potentially heated by surface heat source (flux).
+  - name: PSEROD
+    type: I
+    width: 10
+    default: none
+    desc: Part set ID for updating boundary segments exposed to the environment as solid elements erode; see Remark 5.
+  - name: NSID1
+    type: I
+    width: 10
+    default: none
+    desc: Node set defining the path of the weld source. The source travels along the path at speed SPD1. The nodes are traversed
+      according to their ordering in the node set. See Remark 1.
+  - name: SPD1
+    type: F
+    width: 10
+    default: '0.'
+    desc: 'Speed of the heat source on the weld trajectory GT.0.0: constant speed LT.0.0: |SPD1| is a load curve ID defining
+      weld speed as a function of time.'
+  - name: NSID2
+    type: I
+    width: 10
+    default: none
+    desc: 'Node or segment set containing information for the weld source aiming direction: GT.0: NSID2 together with SPD2
+      define a curve in the same way that NSID1 and SPD1 define a curve. Aiming direction is taken to be the vector pointing
+      from the current position along NSID2 (for example your hand holding the torch) to the current position on NSID1 (the
+      weld source). EQ.0: beam aiming direction is (TX, TY, TZ) input on Card 5.'
+  - name: SPD2
+    type: F
+    width: 10
+    default: '0.'
+    desc: 'Speed of reference point in NSID2 (ignored unless NSID2 > 0) GT.0: constant speed LT.0: |SPD2| is a load curve
+      ID defining weld speed as a function of time.'
+  - name: RELVEL
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Defines if SPD1 and SPD2 are relative or absolute speeds in coupled simulations EQ.0: absolute speeds EQ.1: relative
+      speeds with respect to underlying structure'
+- card: '2'
+  fields:
+  - name: EROD
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for updating boundary segments exposed to the environment as solid elements (defined in PSEROD) erode; see
+      Remark 5. EQ.0: no propagation onto new segments EQ.1: propagation onto new segments'
+  - name: LOC
+    type: I
+    width: 10
+    default: none
+    desc: 'For a thick thermal shell, the flux will be applied to the surface identified by LOC. See field THSHEL on the *CONTROL_SHELL
+      keyword. EQ.-1: lower surface of thermal shell element EQ.0: middle surface of thermal shell element EQ.1: upper surface
+      of thermal shell element'
+  - name: LCROT
+    type: I
+    width: 10
+    default: none
+    desc: Load curve defining the rotation (angle in degrees) of weld source around the trajectory as function of time. See
+      Remark 2.
+  - name: LCLAT
+    type: I
+    width: 10
+    default: none
+    desc: Load curve for lateral offset of weld source as function of time. See Remark 2.
+- card: '3'
+  fields:
+  - name: IFORM
+    type: I
+    width: 10
+    default: none
+    desc: 'Geometry description for energy rate density distribution (see Remark 3): EQ.1: double elliptic with constant density
+      EQ.2: double elliptic with Gaussian distribution EQ.3: user defined distribution'
+  - name: LCTIM
+    type: I
+    width: 10
+    default: none
+    desc: 'Load curve ID for flux energy input rate multiplier q1(t) as a function of time, see Remark 4. EQ.0: use constant
+      multiplier value q1(t) = 1.0. Q Base energy input rate Qb [energy/time], serves as base multiplier for the energy rate
+      distributions defined by IFORM. See Remark 4 for details.'
+  - name: Q
+    type: F
+    width: 10
+    default: '0.'
+  - name: LCINC
+    type: I
+    width: 10
+    default: none
+    desc: 'Load curve ID for flux energy input rate multiplier q2(α) as a function of inclination angle α (in degree), see
+      Remark 4. EQ.0: use constant multiplier value q2(α) = 1.0.'
+  - name: ENFOR
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for heat input enforcement option (see Remark 4) EQ.0: no additional scaling of heat source EQ.1: account
+      for inclination angle, α, of heat source by energy input rate multiplier q3(α) = cos(α) EQ.2: scale the nodal fluxes
+      by a multiplier q4(t) such that the resulting heat input equals the user input Q(t) = Qb× q1(t) EQ.3: apply option 1
+      and 2'
+- card: '4'
+  fields:
+  - name: P1
+    type: F
+    width: 10
+    default: '0.'
+  - name: P2
+    type: F
+    width: 10
+    default: '0.'
+  - name: P3
+    type: F
+    width: 10
+    default: '0.'
+  - name: P4
+    type: F
+    width: 10
+    default: '0.'
+  - name: P5
+    type: F
+    width: 10
+    default: '0.'
+  - name: P6
+    type: F
+    width: 10
+    default: '0.'
+  - name: P7
+    type: F
+    width: 10
+    default: '0.'
+  - name: P8
+    type: F
+    width: 10
+    default: '0.'
+- card: '5'
+  fields:
+  - name: TX
+    type: F
+    width: 10
+    default: '0.'
+  - name: TY
+    type: F
+    width: 10
+    default: '0.'
+  - name: TZ
+    type: F
+    width: 10
+    default: '0.'
+remarks: '1. Heat Source Motion. This card can be applied to coupled thermal-structure and thermal-only simulations. The source
+  motion can be defined independently form the motion of nodes. This keyword applies to both solid and thermal thick shells.
+  If NSID1 consists of work piece nodes, then the heat source will follow the motion of the work piece. By setting field RELVEL
+  to 1 the velocity of the heat source can be defined relative to the motion of the nodes in NSID1 (the work piece). 2. Heat
+  Source Direction (Tilting the Torch). There is a natural local coordinate system (r, s, t) associated with the motion of
+  the heat source. The relative velocity vector on the trajectory of the heat source defines the "forward" direction r, so
+  that material points that are approaching the heat source are in "front" of the beam. The weld source aiming direction,
+  denoted by t, determines the direction of the weld pool depth. The coordinate direction s is normal to the plane containing
+  both the relative velocity and the aiming direction; note that s= t× r to have a right handed coordinate system. It determines
+  the direction of the weld pool width. The position and aiming direction of the heat source (for example tilting the torch)
+  can be adjusted by rotating and translating the local coordinate system. To do this, the system is first rotated around
+  the vector r by a value given by the load curve LCROT, resulting in a new local coordinate system (r, s′, t′). Then, the
+  system is translated in direction s′ using LCLAT, respectively. 3. Energy Rate Surface Distributions. Several different
+  heat source geometries, described below, can be defined with this keyword. The local coordinate system needed for the description
+  of the geometry is discussed in Remark 2. For IFORM = 1 heat is generated in an elliptical region centered at the heat source
+  with a constant energy rate surface density. The half-width a of the ellipse in the s′-direction is given by input parameter
+  P1. The half-widths of the ellipse in r-direction are different in front and behind the beam. The halfwidth in front of
+  the beam is denoted by bf (input parameter P2) and behind the beam is referred to as br (input parameter P3). Consequently,
+  the flux value at a point p in the ellipse is given as q= F πab , where: F= {Ff if point p is in front of beam Fr if point
+  p is behind beam b= {bf if point p is in front of beam br if point p is behind beam It is expected that the sum of the weighting
+  factors, Ff and Fr (defined as input parameters P4 and P5), equals 2. The normalized surface density q for IFORM = 2 is
+  assumed to be controlled by an exponential decay from the center of the ellipse to the boundary. The geometry of the source
+  and its input correspond to IFORM = 1, but the energy rate surface density is here given as q= nF πabexp (−nx2 a2 ) exp
+  (−ny2 b2 ) with the same assumptions for F and b as above and with (x, y) being the first two coordinates of point p with
+  respect to the new local coordinate system (r, s′, t′). The additional parameter n is defined by input parameter P6. In
+  contrast to the above, IFORM = 3 refers to a user defined function that determines the surface density q as function of
+  the local coordinates (x, y), the current time t, and the temperature T. Consequently, the definition of an arbitrarily
+  shape equivalent heat source may read as follows:'
+related:
+- '*CONTROL_SHELL'
+- '*DEFINE_FUNCTION'
+notes: ''

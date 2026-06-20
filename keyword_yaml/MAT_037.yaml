@@ -1,0 +1,141 @@
+keyword: '*MAT_037'
+category: MAT
+pages:
+- 418
+- 424
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density E Young's modulus
+  - name: E
+    type: F
+    width: 10
+  - name: PR
+    type: F
+    width: 10
+    desc: Poisson's ratio
+  - name: SIGY
+    type: F
+    width: 10
+    desc: Yield stress
+  - name: ETAN
+    type: F
+    width: 10
+    desc: 'Plastic hardening modulus. When this value is negative, normal stresses (either from contact or applied pressure)
+      are considered and *LOAD_SURFACE_STRESS must be used to capture the stresses. This feature is applicable to both shell
+      element types 2 and 16. It is found in some cases this inclusion can improve accuracy. The negative local z-stresses
+      caused by the contact pressure can be viewed from d3plot files after Revision 97158. Prior to Revision 97158, the negative
+      local z-stresses are stored in history variable #5. R Anisotropic parameter r̅, also commonly called r-bar, in sheet
+      metal forming literature. Its interpretation is given in Remark 1. GT.0: standard formulation LT.0: the anisotropic
+      parameter is set to |R|. When R is set to a negative value the algorithm is modified for better stability in sheet thickness
+      or thinning for sheet metal forming involving high strength steels or in cases when the simulation time is long. This
+      feature is available to both element formulations 2 and 16. See Remark 2 and Figure M37-1.'
+  - name: R
+    type: F
+    width: 10
+  - name: HLCID
+    type: F
+    width: 10
+    desc: Load curve ID expressing effective yield stress as a function of effective plastic strain in uniaxial tension.
+- card: '2'
+  fields:
+  - name: IDSCALE
+    type: I
+    width: 10
+    desc: Load curve ID expressing the scale factor for the Young's modulus as a function of effective plastic strain. If
+      the EA and COE fields are specified, this curve is unnecessary. This field is only used and should only be specified
+      when the option ECHANGE is active. EA, COE Coefficients defining the Young's modulus with respect to the effective plastic
+      strain, EA is EA and COE is ζ. If IDSCALE is defined, these two parameters are not necessary. Input only when the option
+      ECHANGE is used.
+  - name: EA
+    type: F
+    width: 10
+  - name: COE
+    type: F
+    width: 10
+  - name: ICFLD
+    type: F
+    width: 10
+    desc: ID of a load curve of the Forming Limit Diagram (FLD) under linear strain paths (see Remark 6). In the load curve,
+      abscissas represent minor strains while ordinates represent major strains. Define only when the option NLP_FAILURE is
+      active.
+  - name: STRAINLT
+    type: F
+    width: 10
+    desc: Critical strain value at which strain averaging is activated. Input only when the option NLP_FAILURE is active.
+      See Remark 8.
+remarks: '1. Formulation. Consider Cartesian reference axes which are parallel to the three symmetry planes of anisotropic
+  behavior. Then, the yield function suggested by Hill [1948] can be written as: F(σ22 −σ33)2 + G(σ33 −σ11)2 + H(σ11 −σ22)2
+  + 2Lσ23 2 + 2Mσ31 2 + 2Nσ12 2 −1 = 0 where σy1, σy2, and σy3 are the tensile yield stresses and σy12, σy23, and σy31 are
+  the shear yield stresses. The constants F, G, H, L, M, and N are related to the yield stress by: 2F= 1 σy2 2 + 1 σy3 2 −1
+  σy1 2 2G= 1 σy3 2 + 1 σy1 2 −1 σy2 2 2H= 1 σy1 2 + 1 σy2 2 −1 σy3 2 2L= 1 σy23 2 2M= 1 σy31 2 2N= 1 σy12 2 The isotropic
+  case of von Mises plasticity can be recovered by setting: F= G= H= 1 2σy2 and L= M= N= 3 2σy2 For the particular case of
+  transverse anisotropy, where properties do not vary in the x1 −x2 plane, the following relations hold: 2F= 2G= 1 σy3 2 2H=
+  2 σy2 −1 σy3 2 N= 2 σy2 − 1 2σy3 2 where it has been assumed that σy1 = σy2 = σy. Letting K= σyσy3 ⁄ , the yield criteria
+  can be written as: F(σ) = σe= σy , where F(σ) ≡[σ11 2 + σ22 2 + K2σ33 2 −K2σ33(σ11 + σ22) −(2 −K2)σ11σ22 + 2Lσy 2(σ23 2
+  + σ31 2 ) + 2 (2 −1 2 K2) σ12 2 ] 1 2 ⁄ . The rate of plastic strain is assumed to be normal to the yield surface so ε̇ij
+  p is found from: ε̇ij p= λ∂F ∂σij . Now consider the case of plane stress, where σ33 = 0. Also, define the anisotropy input
+  parameter, R, as the ratio of the in-plane plastic strain rate to the out-of-plane plastic strain rate, R= ε̇22 p ε̇33 p
+  . It then follows that R= 2 K2 −1 . Using the plane stress assumption and the definition of R, the yield function may now
+  be written as: F(σ) = [σ11 2 + σ22 2 − 2R R+ 1 σ11σ22 + 2 2R+ 1 R+ 1 σ12 2 ] 1 2 ⁄ . 2. Anisotropic Parameter R. When the
+  R value is set to a negative value, it stabilizes the sheet thickness or thinning in sheet metal forming for some high strength
+  types of steel or in cases where the simulation time is long. In Figure M37-1, a comparison of thinning contours is shown
+  on a U-channel forming (one-half model) using negative and positive R values. Maximum thinning on the draw wall is slight
+  higher in the negative R case than that in the positive R case. 3. Comparison to other Material Models. There are several
+  differences between this model and other plasticity models for shell elements such as the model, MAT_PIECEWISE_LINEAR_PLASTICITY.
+  First, the yield function for plane stress does not include the transverse shear stress components which are updated elastically,
+  and, secondly, this model is always fully iterative. Consequently, in comparing results for the isotropic case where R=
+  1.0 with other Thinning % 20 18 16 14 12 10 8 6 4 2 0 With negative R-value With positive R-value Time=0.010271, #nodes=4594,
+  #elem=4349 Contours of % Thickness Reduction based on current z-strain min=0.0093799, at elem#42249 max=22.1816, at elem#39875
+  Time=0.010271, #nodes=4594, #elem=4349 Contours of % Thickness Reduction based on current z-strain min=0.0597092, at elem#39814
+  max=21.2252, at elem#40457 Figure M37-1. Thinning contour comparison. isotropic model, differences in the results are expected,
+  even though they are usually insignificant. 4. ECHANGE. The Young''s modulus has been assumed to be constant. However, some
+  researchers have found that Young''s modulus decreases with respect to the increase of effective plastic strain. To accommodate
+  this new observation, a new option of ECHANGE is added. There are two methods defining the change of Young''s modulus change:
+  The first method is to use a curve to define the scale factor with respect to the effective plastic strain. The value of
+  this scale factor should decrease from 1.0 to 0.0 with the increase of effective plastic strain. The second method is to
+  use a function as proposed by Yoshida [2003]: E= E0 −(E0 −EA)[1 −exp(−ζε)]. An example of the option ECHANGE is provided
+  in the Remarks section of the *MAT_125 manual pages. 5. Nonlinear Strain Paths. When the keyword option NLP_FAILURE is used,
+  a necking failure criterion independent of strain path changes is activated. In sheet metal forming, as strain path history
+  (plotted on in-plane major and minor strain space) of an element becomes non-linear, the position and shape of a traditional
+  strain-based Forming Limit Diagram (FLD) changes. This option provides a simple formability index (F.I.) which remains invariant
+  regardless of the presence of the non-linear strain paths in the model and can be used to identify if the element has reached
+  its necking limit. Equivalent strain β = dε2 / dε1 F.I. = Y / YL Y YL -0.5 1.0 0 0.1 0 0.4 0.3 0.2 0.1 Figure M37-2. Calculation
+  of F.I. based on critical equivalent strain method. Formability index (F.I) is calculated, as illustrated in Figure M37-2,
+  for every element in the sheet blank throughout the simulation duration. The value of F.I. is 0.0 for virgin material and
+  reaches maximum of 1.0 when the material fails. The theoretical background can be found in two papers: 1) T.B. Stoughton,
+  X. Zhu, "Review of Theoretical Models of the Strain-Based FLD and their Relevance to the Stress-Based FLD, International
+  Journal of Plasticity", V. 20, Issues 8-9, P. 1463-1486, 2003; and 2) Danielle Zeng, Xinhai Zhu, Laurent B. Chappuis, Z.
+  Cedric Xia, "A Path Independent Forming Limited Criterion for Sheet Metal Forming Simulations", 2008 SAE Proceedings, Detroit
+  MI, April, 2008. 6. ICFLD. The load curve input for ICFLD follows keyword format in *DEFINE_- CURVE, with abscissas as minor
+  strains and ordinates as major strains. ICFLD can also be specified using the *DEFINE_CURVE_FLC keyword where the sheet
+  metal thickness and strain hardening value are used. Detailed usage information can be found in the manual entry for *DEFINE_CURVE_FLC.
+  7. Formability Index Output. The formability index is output as a history variable #1 in d3plot files. In addition to the
+  F.I. values, starting in Revision 95599, the strain ratio β and effective plastic strain ε̅ are written to the d3plot database
+  as history variables #2 and #3, respectively provided NEIPS on the second field of the first card of *DATABASE_EXTENT_BINARY
+  is set to at least 3. The contour map of history variables can be plotted in LS-PrePost, accessible in Post/FriComp, under
+  Misc, and by Element, under Post/History. It is suggested that variable MAXINT in *DATABASE_EXTENT_BINARY be set to the
+  same value of as the NIP field for the *SECTION_SHELL keyword. 8. STRAINLT. By setting the STRAINLT field strains (and strain
+  ratios) can be averaged to reduce noise, which, in turn, affect the calculation of the formability index. The strain STRAINLT
+  causes the formability index calculation to use only time averaged strains. Reasonable STRAINLT values range from 5 × 10−3
+  to 10−2.'
+related:
+- '*CONTROL_FORMING_STRAIN_RATIO_SMOOTH'
+- '*DATABASE_EXTENT_BINARY'
+- '*DEFINE_CURVE_FLC'
+- '*LOAD_SURFACE_STRESS'
+- '*MAT_036'
+- '*MAT_125'
+- '*MAT_226'
+- '*MAT_TRANSVERSELY_ANISOTROPIC_ELASTIC_PLASTIC'
+- '*PART'
+- '*SECTION_SHELL'
+notes: ''

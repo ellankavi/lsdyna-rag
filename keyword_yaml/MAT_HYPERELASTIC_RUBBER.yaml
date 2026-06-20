@@ -1,0 +1,124 @@
+keyword: '*MAT_HYPERELASTIC_RUBBER'
+category: MAT
+pages:
+- 575
+- 582
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: PR
+    type: F
+    width: 10
+    desc: 'Poisson''s ratio (> .49 is recommended, smaller values may not work and should not be used). If this is set to
+      a negative number, then the absolute value is used and an extra card is read for the Mullins effect. N Number of hyperelastic
+      constants to solve for from LCID1: EQ.0: set hyperelastic constants directly. EQ.1: solve for C10 and C01. EQ.2: solve
+      for C10, C01, C11, C20, and C02. EQ.3: solve for C10, C01, C11, C20, C02, and C30.'
+  - name: N
+    type: I
+    width: 10
+  - name: NV
+    type: I
+    width: 10
+    desc: Number of Prony series terms used in fitting curve LCID2. If zero, the default is 6. Currently, the maximum number
+      is set to 12. Values less than 12, possibly 3 - 5 are recommended, since each term used adds significantly to the cost.
+      Caution should be exercised when taking the results from the fit. Preferably, all generated coefficients should be positive.
+      Negative values may lead to unstable results. Once a satisfactory fit has been achieved it is recommended that the coefficients
+      which are written into the output file be input in future runs. G Shear modulus for frequency independent damping. Frequency
+      independent damping is based on a spring and slider in series. The critical stress for the slider mechanism is SIGF
+      defined below. For the best results, the value of G should be 250 - 1000 times greater than SIGF.
+  - name: G
+    type: F
+    width: 10
+  - name: SIGF
+    type: F
+    width: 10
+    desc: Limit stress for frequency independent frictional damping
+  - name: REF
+    type: F
+    width: 10
+    desc: 'Use reference geometry to initialize the stress tensor. The reference geometry is defined by the keyword: *INITIAL_-
+      FOAM_REFERENCE_GEOMETRY. EQ.0.0: off EQ.1.0: on Hysteresis Card. Additional card read in when PR < 0 (Mullins Effect).'
+- card: '2'
+  fields:
+  - name: TBHYS
+    type: F
+    width: 10
+    desc: Table ID for hysteresis, could be positive or negative; see Remarks 1 and 2. This only applies to solid elements.
+- card: 3a
+  fields:
+  - name: SGL
+    type: F
+    width: 10
+  - name: SW
+    type: F
+    width: 10
+  - name: ST
+    type: F
+    width: 10
+  - name: LCID1
+    type: F
+    width: 10
+  - name: DATA
+    type: F
+    width: 10
+  - name: LCID2
+    type: F
+    width: 10
+  - name: BSTART
+    type: F
+    width: 10
+  - name: TRAMP
+    type: F
+    width: 10
+- card: 3b
+  fields:
+  - name: C10
+    type: F
+    width: 10
+  - name: C01
+    type: F
+    width: 10
+  - name: C11
+    type: F
+    width: 10
+  - name: C20
+    type: F
+    width: 10
+  - name: C02
+    type: F
+    width: 10
+  - name: C30
+    type: F
+    width: 10
+  - name: THERML
+    type: F
+    width: 10
+- card: '4'
+  fields:
+  - name: Gi
+    type: F
+    width: 10
+  - name: BETAi
+    type: F
+    width: 10
+  - name: Gj
+    type: F
+    width: 10
+  - name: SIGFj
+    type: F
+    width: 10
+related:
+- '*DEFINE_TABLE'
+- '*INITIAL'
+- '*MAT_HYPERELASTIC_RUBBER'
+- '*PART'
+notes: ''

@@ -1,0 +1,99 @@
+keyword: '*MAT_099'
+category: MAT
+pages:
+- 674
+- 675
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density E Young's modulus
+  - name: E
+    type: F
+    width: 10
+    default: none
+  - name: PR
+    type: F
+    width: 10
+    default: none
+    desc: Poisson's ratio
+  - name: VP
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Formulation for rate effects: EQ.0.0: Scale yield stress (default) EQ.1.0: Viscoplastic formulation This option
+      applies only to the 4-node shell and 8-node thick shell'
+  - name: EPPFR
+    type: F
+    width: 10
+    default: '1016'
+    desc: Plastic strain at which material ruptures (logarithmic)
+  - name: LCDM
+    type: I
+    width: 10
+    default: optional
+    desc: Load curve ID defining nonlinear damage curve. See Figure M81-2.
+  - name: NUMINT
+    type: I
+    width: 10
+    default: '{all}'
+    desc: Number of through thickness integration points which must fail before the element is deleted. If zero, all points
+      must fail. The default of all integration points is not recommended since elements undergoing large strain are often
+      not deleted due to nodal fiber rotations which limit 0 strains at active integration points after most points have failed.
+      Better results are obtained if NUMINT is set to 1 or a number less than one half of the number of through thickness
+      points. For example, if four through thickness points are used, NUMINT should not exceed 2, even for fully integrated
+      shells which have 16 integration points. A See Remark 1 in *MAT_098. B See Remark 1 in *MAT_098. N See Remark 1 in *MAT_098.
+      C See Remark 1 in *MAT_098.
+- card: '2'
+  fields:
+  - name: A
+    type: F
+    width: 10
+    default: none
+  - name: B
+    type: F
+    width: 10
+    default: '0.0'
+  - name: N
+    type: F
+    width: 10
+    default: '0.0'
+  - name: C
+    type: F
+    width: 10
+    default: '0.0'
+  - name: PSFAIL
+    type: F
+    width: 10
+    default: '1017'
+    desc: Principal plastic strain at failure. If zero, failure is not considered.
+  - name: SIGMAX
+    type: F
+    width: 10
+    default: SIGSAT
+    desc: Maximum stress obtainable from work hardening before rate effects are added (optional). This option is ignored if
+      VP = 1.0.
+  - name: SIGSAT
+    type: F
+    width: 10
+    default: '1028'
+    desc: Saturation stress which limits the maximum value of effective stress which can develop after rate effects are added
+      (optional).
+  - name: EPSO
+    type: F
+    width: 10
+    default: '1.0'
+remarks: See the description for the SIMPLIFIED_JOHNSON_COOK model above.
+related:
+- '*MAT_098'
+- '*PART'
+notes: ''

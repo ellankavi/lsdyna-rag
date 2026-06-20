@@ -1,0 +1,67 @@
+keyword: '*EM_EP_CELLMODEL_FITZHUGHNAGUMO'
+category: EM
+pages:
+- 251
+- 252
+purpose: Define an Fitzhugh-Nagumo ionic cell model for Electro-Physiology.
+cards:
+- card: '1'
+  fields:
+  - name: MATID
+    type: I
+    width: 10
+    default: none
+    desc: Material ID defined in *MAT_.
+- card: '2'
+  fields:
+  - name: ALPHA
+    type: F
+    width: 10
+    default: none
+    desc: Excitation constant α described in Equation (1).
+  - name: BETA
+    type: F
+    width: 10
+    default: none
+    desc: Excitation constant β described in Equation (2).
+  - name: GAMMA
+    type: F
+    width: 10
+    default: none
+    desc: Excitation constant γ described in Equation (2). C Excitation constant c described in Equation (1). 3.54 (EM) LS-DYNA
+      Version 980
+  - name: C
+    type: F
+    width: 10
+    default: none
+  - name: MU1
+    type: F
+    width: 10
+    default: none
+    desc: Excitation constant μ1 described in Equation (2).
+  - name: MU2
+    type: F
+    width: 10
+    default: none
+    desc: Excitation constant μ2described in Equation (2). V Initial value of V. R Initial value of r.
+- card: '3'
+  fields:
+  - name: V
+    type: F
+    width: 10
+    default: none
+  - name: R
+    type: F
+    width: 10
+    default: none
+remarks: '1. In the Fitzhugh-Nagumo model, the excitation is defined by a cubic polynomial along with one recovery variable,
+  r. The transmembrane current reads : Iion= −Cm ∂V ∂t= −cV (V−α)(V−1) −rV (1) Where V is the transmembrane potential, Cm
+  the specific capacitance of the cell membrane and c and α are excitation constants. The recovery variable r evolves according
+  to : dr dt= (γ+ rμ1 μ2 + V)(−r−cV(V−β−1)) (2) Where β, γ, μ1 and μ2 are excitation constants. 2. References: [1] "A simple
+  Two-variable Model of Cardiac Excitation", R.R. Aliev and A.V. Panfilov, Chaos, Solitons and Fractals, Vol 7 No 3, pp 293-301,
+  1996 [2] "Mathematically modelling the electrical activity of the heart", A.J. Pullan et Al., World Scientific Publishing
+  Co. Pte. Ltd., Singapore, 2005, pp 132-133 [3] "The living heart Project: A robust and integrative simulator for human heart
+  function", B. Baillargeon et Al., European Journal of Mechanics A/solids 48 (2014), pp 38-47'
+related:
+- '*MAT'
+notes: ''

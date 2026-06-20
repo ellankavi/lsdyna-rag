@@ -1,0 +1,86 @@
+keyword: '*DEFINE_PBLAST_GEOMETRY'
+category: DEFINE
+pages:
+- 2122
+- 2123
+purpose: To define a simple geometry for high explosives domain.
+cards:
+- card: '1'
+  fields:
+  - name: GID
+    type: I
+    width: 10
+    default: '0'
+    desc: ID of a GEOMETRY defining high explosive particle domain.
+  - name: GTYPE
+    type: I
+    width: 10
+    default: none
+    desc: 'Geometry type EQ.1: box EQ.2: sphere EQ.3: cylinder EQ.4: ellipsoid EQ.5: hemisphere (see Remark 1) XA, YA, ZA
+      (XA,YA,ZA) defines a vector of the x-axis XB, YB, ZB (XB,YB,ZB) defines a vector of the y-axis'
+- card: '2'
+  fields:
+  - name: XA
+    type: F
+    width: 10
+    default: '0.'
+  - name: YA
+    type: F
+    width: 10
+    default: '0.'
+  - name: ZA
+    type: F
+    width: 10
+    default: '0.'
+  - name: XB
+    type: F
+    width: 10
+    default: '0.'
+  - name: YB
+    type: F
+    width: 10
+    default: '0.'
+  - name: ZB
+    type: F
+    width: 10
+    default: '0.'
+- card: '3'
+  fields:
+  - name: XC
+    type: F
+    width: 10
+    default: '0.'
+    desc: X-coordinate of charge center
+  - name: YC
+    type: F
+    width: 10
+    default: '0.'
+    desc: Y-coordinate of charge center
+  - name: ZC
+    type: F
+    width: 10
+    default: '0.'
+    desc: Z-coordinate of charge center
+- card: '4'
+  fields:
+  - name: G1
+    type: F
+    width: 10
+    default: '0.'
+    desc: 'GTYPE.EQ.1: length of x edge GTYPE.EQ.2: Radius of sphere GTYPE.EQ.3: Radius of cross section GTYPE.EQ.4: length
+      of x-axes GTYPE.EQ.5: Radius of hemisphere'
+  - name: G2
+    type: F
+    width: 10
+    default: '0.'
+    desc: 'GTYPE.EQ.1: length of y edge GTYPE.EQ.3: length of cylinder GTYPE.EQ.4: length of y-axes'
+  - name: G3
+    type: F
+    width: 10
+    default: '0.'
+    desc: 'GTYPE.EQ.1: length of z edge GTYPE.EQ.4: length of z-axes'
+remarks: 1. Hemisphere. If GTYPE is 5, the hemisphere is defined in negative z-direction defined by the cross product of the
+  y- and x-axes.
+related:
+- '*DEFINE'
+notes: ''

@@ -1,0 +1,125 @@
+keyword: '*BOUNDARY_THERMAL_WELD'
+category: BOUNDARY
+pages:
+- 751
+- 754
+purpose: Define a moving heat source to model welding. Only applicable for coupled thermal-structural simulations in which
+  the weld source or work piece is moving.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part ID or Part Set ID to which weld source is applied
+  - name: PTYP
+    type: I
+    width: 10
+    default: '1'
+    desc: 'PID type: EQ.1: PID defines a single part ID EQ.2: PID defines a part set ID'
+  - name: NID
+    type: I
+    width: 10
+    default: see_below
+    desc: 'Node ID giving location of weld source EQ.0: location defined by (X0, Y0, Z0) below'
+  - name: NFLAG
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Flag controlling motion of weld source EQ.1: source moves with node NID EQ.2: source is fixed in space at original
+      position of node NID X0, Y0, Z0 Coordinates of weld source, which remains fixed in space (ignored if NID is nonzero)'
+  - name: X0
+    type: F
+    width: 10
+    default: see_below
+  - name: Y0
+    type: F
+    width: 10
+    default: see_below
+  - name: Z0
+    type: F
+    width: 10
+    default: see_below
+  - name: N2ID
+    type: I
+    width: 10
+    default: none
+    desc: 'Second node ID for weld beam aiming direction GT.0: beam is aimed from N2ID to NID, moves with these nodes EQ.-1:
+      beam aiming direction is (TX, TY, TZ) input on Card 3 a Weld pool radius (i.e., half width) b Weld pool depth (in beam
+      aiming direction) cf Weld pool forward direction cr Weld pool rearward direction'
+- card: '2'
+  fields:
+  - name: a
+    type: F
+    width: 10
+    default: none
+  - name: b
+    type: F
+    width: 10
+    default: none
+  - name: cf
+    type: F
+    width: 10
+    default: none
+  - name: cr
+    type: F
+    width: 10
+    default: none
+  - name: LCID
+    type: I
+    width: 10
+    default: Q
+    desc: 'Load curve ID for weld energy input rate as a function of time EQ.0: use constant multiplier value Q. Q Curve multiplier
+      for weld energy input rate [energy/time, e.g., Watt] LT.0.0: use absolute value and accurate integration of heat Ff
+      Forward distribution function Fr Rear distribution function (Note:Ff + Fr = 2.0) TX, TY, TZ Weld beam direction vector
+      in global coordinates (N2ID = -1 only)'
+  - name: Q
+    type: F
+    width: 10
+    default: none
+  - name: Ff
+    type: F
+    width: 10
+    default: none
+  - name: Fr
+    type: F
+    width: 10
+    default: none
+- card: '3'
+  fields:
+  - name: TX
+    type: F
+    width: 10
+    default: none
+  - name: TY
+    type: F
+    width: 10
+    default: none
+  - name: TZ
+    type: F
+    width: 10
+    default: none
+remarks: '1. Boundary Condition Model. This boundary condition allows simulation of a moving weld heat source, following the
+  work of Goldak, Chakravarti, and Bibby [1984]. Heat is generated in an ellipsoidal region centered at the weld source, and
+  decaying exponentially with distance according to: q= 6√3FQ π√πabc exp (−3x2 a2 ) exp (−3y2 b2 ) exp (−3z2 c2 ) , where
+  q= weld source power density (x, y, z) = coordinates of point p in weld material F= {Ff if point p is in front of beam Fr
+  if point p is behind beam c= {cf if point p is in front of beam cr if point p is behind beam A local coordinate system center
+  at the heat source is constructed as shown in Figure 5-11. The relative velocity vector of the heat source defines the "forward"
+  direction, so material points that are approaching the heat source are in "front" of the beam. The beam aiming direction
+  is used to compute the weld pool depth. The weld pool width is measured normal to the relative velocity - aiming direction
+  plane. If Q is defined as a negative quantity in the input, then the formula above uses the absolute value of Q, and a more
+  accurate integration of the heat source is performed with some additional cost in CPU time. velocity b a (a) (b) x y z cf
+  Welding Torch cr Figure 5-11. Schematic illustration of welding with moving torch. The left figure (a) shows the surface
+  of the material from above, while the right figure (b) shows a slice along the dotted line in the y-z plane. 2. Fixed Welding
+  Torch Simulation. To simulate a welding process during which the welding torch is fixed in space, NID and N2ID must be set
+  to 0 and - 1 respectively. The X0, Y0, and Z0 fields specify the global coordinates of the welding torch, and the TX, TY,
+  and TZ fields specify the direction of the welding beam. The motion of the work piece is prescribed using the *BOUND- ARY_PRESCRIBED_MOTION
+  keyword. 3. Fixed Work Piece Simulation. To simulate a welding process for which the work piece fixed in space, NID and
+  N2ID specify both the beam source location and direction. The X0, Y0, Z0, TX, TY, and TZ fields are ignored. The motion
+  of welding source is prescribed with using the *BOUNDARY_PRESCRIBED_MO- TION keyword applied to the two nodal points specified
+  in the NID and N2ID fields.'
+related:
+- '*BOUND'
+- '*BOUNDARY_PRESCRIBED_MO'
+notes: ''

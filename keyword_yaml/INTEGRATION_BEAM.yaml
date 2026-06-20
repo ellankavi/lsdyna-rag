@@ -1,0 +1,152 @@
+keyword: '*INTEGRATION_BEAM'
+category: INTEGRATION
+pages:
+- 2668
+- 2682
+purpose: To support user defined through the thickness integration rules for the beam element.
+cards:
+- card: '1'
+  fields:
+  - name: IRID
+    type: I
+    width: 10
+    default: none
+    desc: Integration rule ID. IRID refers to IRID on *SECTION_BEAM card.
+  - name: NIP
+    type: I
+    width: 10
+    default: '0'
+    desc: Number of integration points; see also ICST.
+  - name: RA
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Relative area of cross section, that is, the actual cross-sectional area divided by the area defined by the product
+      of the specified thickness in the s-direction and the thickness in the t-direction. See also ICST below and Figure 26-1.
+  - name: ICST
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Standard cross section type. If this type is nonzero, then NIP and the relative area above should be input as zero.
+      See shapes in Figures 26-3 through 26-24. EQ.01: I-Shape EQ.02: Channel EQ.03: L-shape EQ.04: T-shape EQ.05: Tubular
+      box EQ.06: Z-Shape EQ.07: Trapezoidal EQ.08: Circular EQ.12: Cross EQ.13: H-Shape EQ.14: T-Shape 2 EQ.15: I-Shape 3
+      EQ.16: Channel 2 EQ.17: Channel 3 EQ.18: T-Shape 3 EQ.19: Box-Shape 2 Thicknesses defined on beam cross-section cards
+      t tt st s Relative Area = A st × tt A'
+  - name: K
+    type: I
+    width: 10
+    default: '0'
+- card: '2'
+  fields:
+  - name: D1
+    type: F
+    width: 10
+    default: none
+  - name: D2
+    type: F
+    width: 10
+    default: none
+  - name: D3
+    type: F
+    width: 10
+    default: none
+  - name: D4
+    type: F
+    width: 10
+    default: none
+  - name: SREF
+    type: F
+    width: 10
+    default: '0.0'
+    desc: sref, location of reference surface normal to s, for the Hughes-Liu beam only. This option is only useful if the
+      beam is connected to a shell or another beam on its outer surface. Overrides NSLOC in *SECTION_BEAM, even if SREF =
+      0.
+  - name: TREF
+    type: F
+    width: 10
+    default: '0.0'
+    desc: tref, location of reference surface normal to t, for the Hughes-Liu beam only. This option is only useful if the
+      beam is connected to a shell or another beam on its outer surface. Overrides NTLOC in *SECTION_BEAM, even if TREF =
+      0. S Normalized s-coordinate of integration point, −1 ≤s≤1. T Normalized t-coordinate of integration point, −1 ≤t≤1.
+  - name: D5
+    type: F
+    width: 10
+    default: none
+  - name: D6
+    type: F
+    width: 10
+    default: none
+- card: '3'
+  fields:
+  - name: S
+    type: F
+    width: 10
+  - name: T
+    type: F
+    width: 10
+  - name: WF
+    type: F
+    width: 10
+    desc: Weighting factor, Ari, that is the area associated with the integration point divided by actual cross sectional
+      area Ari= AiA ⁄ ; see Figure 26-2.
+  - name: PID
+    type: I
+    width: 10
+    desc: Optional PID, used to identify material properties for this integration point. If zero, the "master" PID (referenced
+      on *ELEMENT) will be used. This feature is available as of release 3 of version 971.
+remarks: 'The input for standard beam section types is defined below. In the following figures the dimensions are shown on
+  the left and the location of the integration points are shown on the right. If a quantity is not defined in the sketch,
+  then it should be set to zero in the input. The input quantities include: D1 - D6 = Dimensions of section k = Integration
+  refinement parameter (an integer ≥ 0) sref = location of reference surface normal to s, Hughes-Liu beam only tref = location
+  of reference surface normal to t, Hughes-Liu beam only A12 A11 A10 A9 A8 A7 A6 A4 A5 A3 A2 A1 t s Figure 26-2. Definition
+  of integration points for user defined integration rule. 1 D1 D2 D4 2k+3 2k+4 4k+6 4k+7 6k+9 15 16 17 18 19 20 21 1 2 3
+  4 5 6 7 8 9 10 11 12 13 14 D3 (a) (b) (c) s t Figure 26-3. Type 1: I-Shape. (a) Cross section geometry. (b) Integration
+  point numbering. (c) Example for k = 2. D2 s t D1 D4 D3 1 k+3 k+4 2k+6 2k+7 3k+9 (a) (b) (b) 1 2 3 4 5 6 7 8 9 10 11 12
+  13 14 15 Figure 26-4. Type 2: Channel. (a) Cross section geometry. (b) Integration point numbering. (c) Example for k =
+  2. D3 D1 D2 D4 1 K+2 K+3 K+4 2K+5 1 2 3 4 5 6 7 8 9 (a) (b) (c) s t Figure 26-5. Type 3: L-shape. (a) Cross section geometry.
+  (b) Integration point numbering. (c) Example for k = 2. D2 D4 D1 D3 1 2k+5 2k+6 4k+9 1 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+  17 (a) (b) (c) s t 2 k+2 k+3 k+4 Figure 26-6. Type 4: T-shape. (a) Cross section geometry. (b) Integration point numbering.
+  (c) Example for k = 2. D1 D4 D3 D2 s t 1 k+3 k+4 2k+6 2k+7 3k+7 3k+8 4k+8 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 (a) (b)
+  (c) Figure 26-7. Type 5: Box-shape. (a) Cross section geometry. (b) Integration point numbering. (c) Example for k = 2.
+  D2 D3 D1 D4 1 k+3 k+4 2k+6 2k+7 3k+9 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 (a) (b) (c) s t Figure 26-8. Type 6: Z-shape. (a)
+  Cross section geometry. (b) Integration point numbering. (c) Example for k = 2. (i,j) [i×(k+3)+j]+1 i j (0,k+3) (k+3,k+3)
+  (0,k+3) (0,0) 20 21 22 23 24 25 19 18 17 16 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 D1 D4 D3 s t (a) (b) (c) Figure 26-9. Type
+  7: Trapezoidal. (a) Cross section geometry. (b) Integration point numbering. (c) Example for k = 2. 1 20 2 21 22 40 60 80
+  100 41 42 61 62 81 82 (i,j) i = 0 i = 4(k+3) j = 0 j = k+3 [j×4(k+3)+i]+1 D1 s t (a) (b) (c) Figure 26-10. Type 8: Circular.
+  (a) Cross section geometry. (b) Integration point numbering. (c) Example for k = 2. 40 21 22 60 80 100 41 42 61 62 81 82
+  1 2 20 (i,j) i = 0 i = 4(k+3) j = 0 j = k+3 [j×4(k+3)+i]+1 D1 s t D2 (a) (b) (c) Figure 26-11. Type 9: Tubular. (a) Cross
+  section geometry. (b) Integration point numbering. (c) Example for k = 2. 8 9 10 11121314 15 16 17 18 19 20 21 1 2 3 4 5
+  6 7 2k+4 4k+6 1 2k+3 4k+7 6k+9 D1 D2 D3 D5 D6 D4 (a) (b) (c) s t Figure 26-12. Type 10: I-Shape 2. (a) Cross section geometry.
+  (b) Integration point numbering. (c) Example for k = 2. (0,0) (0,k+3) (k+3,k+3) (0,k+3) (i,j) [i×(k+3)+j]+1 i j 1 2 3 4
+  5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 D1 s t D2 (a) (b) (c) Figure 26-13. Type 11: Solid Box. (a) Cross
+  section geometry. (b) Integration point numbering. (c) Example for k = 2. 2k+4 4k+8 2k+5 1 4k+9 5k+9 5k+10 6k+10 7k+11 8k+12
+  7k+12 6k+11 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 25 24 23 26 27 28 D3 D2 D1/2 D1/2 D4 (a) (b) (c) t
+  s Figure 26-14. Type 12: Cross. (a) Cross section geometry. (b) Integration point numbering. (c) Example for k = 2. 4k+10
+  4k+11 6k+13 2k+6 1 2k+5 1920 2122232425 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 D1 D3 D4 D2/2 D2/2 s t (a) (b) (c)
+  Figure 26-15. Type 13: H-Shape. (a) Cross section geometry. (b) Integration point numbering. (c) Example for k = 2. 6k+12
+  8k+16 4k+9 6k+13 1 2k+4 2k+5 4k+8 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17181920 21222324 252627282930 3132 D3 D2 D1 D4
+  s t (a) (b) (c) Figure 26-16. Type 14: T-Shape 2. (a) Cross section geometry. (b) Integration point numbering. (c) Example
+  for k = 2. 4k+9 6k+12 6k+11 8k+4 s t (a) (b) (c) 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27
+  28 29 30 1 2k+4 2k+5 4k+8 D2 D1/2 D1/2 D3 D4 Figure 26-17. Type 15: I-Shape 3. (a) Cross section geometry. (b) Integration
+  point numbering. (c) Example for k = 2. (a) (b) (c) 3k+9 4k+12 s 3k+10 2k+7 1 k+3 k+4 2k+6 1 2 3 4 5 6 7 8 9 10 11 12 13
+  14 15 16 17 18 19 20 D2 D1 D3 D3 t Figure 26-18. Type 16: Channel 2. (a) Cross section geometry. (b) Integration point numbering.
+  (c) Example for k = 2. (a) (b) (c) 4k+5 2k+4 1 2k+3 6k+7 4k+6 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 D3 D4 D1 D1
+  D2 s t Figure 26-19. Type 17: Channel 3. (a) Cross section geometry. (b) Integration point numbering. (c) Example for k
+  = 2. D3 D2 D1 D4 6k+10 8k+12 4k+9 6k+11 1 2k+4 2k+5 4k+8 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 s t (a) (b) (c) 17 18 19
+  20 21 22 23 24 25 26 27 28 Figure 26-20. Type 18: T-Shape 3. (a) Cross section geometry. (b) Integration point numbering.
+  (c) Example for k = 2. D1 D2 (a) (b) (c) 1 k+3 k+4 2k+6 2k+7 3k+7 4k+8 3k+8 D4 D3 D6 D5 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+  15 16 t s Figure 26-21. Type 19: Box Shape 2. (a) Cross section geometry. (b) Integration point numbering. (c) Example for
+  k = 2. (i,j) [i×(k+3)+j]+1 i j (0,k+3) (k+3,k+3) (0,k+3) (0,0) 20 21 22 23 24 25 19 18 17 16 1 2 3 4 5 6 7 8 9 10 11 12
+  13 14 15 D2 D1 D3 s t (a) (b) (c) (k+3)2+ [i×(k+3)+j]+1 The bottom half is the reflection of the top-half with ids offset
+  by (k+3)2 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 Figure 26-22. Type 20: Hexagon. (a)
+  Cross section geometry. (b) Integration point numbering. (c) Example for k = 2. D1 D2 D3 D4 D4 2k+5 3k+6 3k+7 4k+8 4k+9
+  6k+11 6k+12 8k+14 1 2k+4 9 10 1112 13 14 15 16 1 2 3 4 5 6 7 8 17 18 19 20 21 22 23 24 25 26 27 28 29 30 (a) (b) (c) t s
+  Figure 26-23. Type 21: Hat-Shape. (a) Cross section geometry. (b) Integration point numbering. (c) Example for k = 2. D2
+  D4 D3 D6 D6 2k+6 3k+7 3k+8 4k+9 4k+10 6k+12 6k+13 8k+15 1 2k+5 D5 D1 8k+16 14k+22 1 2 3 4 5 6 7 8 9 10 111213 14 15 16 17
+  18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 (a) (b) (c) t s Figure
+  26-24. Type 22: Hat-Shape 2. (a) Cross section geometry. (b) Integration point numbering. (c) Example for k = 2.'
+related:
+- '*ELEMENT'
+- '*INTEGRATION'
+- '*SECTION_BEAM'
+notes: ''

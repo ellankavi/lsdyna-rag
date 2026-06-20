@@ -1,0 +1,44 @@
+keyword: '*ICFD_DEFINE_SOURCE'
+category: ICFD
+pages:
+- 427
+- 427
+purpose: Define a volumetric external force for the momentum equation solve.
+cards:
+- card: '1'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    default: none
+    desc: Source ID
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID specifying the evolution of the volumetric force as a function of time
+  - name: SHAPE
+    type: I
+    width: 10
+    default: none
+    desc: 'Shape to which the volumetric force is applied: EQ.1: Box EQ.2: Cylinder EQ.3: Sphere R Radius of the cylinder
+      or sphere if SHAPE = 2 or 3'
+  - name: R
+    type: F
+    width: 10
+    default: none
+  - name: PTID1
+    type: I
+    width: 10
+    default: none
+    desc: 'Point ID (see *ICFD_DEFINE_POINT) whose meaning depends on SHAPE: SHAPE.EQ.1: Minimum coordinates of the box SHAPE.EQ.2:
+      Tail point of the cylinder SHAPE.EQ.3: Origin of the sphere'
+  - name: PTID2
+    type: I
+    width: 10
+    default: none
+    desc: 'Point ID (see *ICFD_DEFINE_POINT) whose meaning depends on SHAPE: SHAPE.EQ.1: Maximum coordinates of the box SHAPE.EQ.2:
+      Head point of the cylinder'
+related:
+- '*ICFD_DEFINE_POINT'
+notes: ''

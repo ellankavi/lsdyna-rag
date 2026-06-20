@@ -1,0 +1,169 @@
+keyword: '*MAT_POWDER'
+category: MAT
+pages:
+- 1701
+- 1708
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A8
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density
+  - name: P11
+    type: F
+    width: 10
+    default: none
+  - name: P22
+    type: F
+    width: 10
+    default: none
+  - name: P33
+    type: F
+    width: 10
+    default: none
+  - name: P12
+    type: F
+    width: 10
+    default: none
+  - name: P23
+    type: F
+    width: 10
+    default: none
+  - name: P13
+    type: F
+    width: 10
+    default: none
+- card: '2'
+  fields:
+  - name: E0
+    type: F
+    width: 10
+    default: none
+    desc: Initial anisotropy variable e (value between 1 and 2)
+  - name: LCK
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID for bulk modulus K as function of relative density d
+  - name: PR
+    type: F
+    width: 10
+    default: none
+    desc: Poisson's ratio, ν
+  - name: LCX
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID for hydrostatic compressive yield X as function of relative density d
+  - name: LCY
+    type: I
+    width: 10
+    default: none
+    desc: Load curve for uniaxial compressive yield Y as function of relative density d
+  - name: LCC
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID for shear yield C0 as function of relative density d L Yield surface parameter L relating hydrostatic
+      compressive yield to point on hydrostatic axis with maximum strength R Yield surface parameter R governing the shape
+      of the yield surface
+  - name: L
+    type: F
+    width: 10
+    default: none
+  - name: R
+    type: F
+    width: 10
+    default: none
+- card: '3'
+  fields:
+  - name: CA
+    type: F
+    width: 10
+    default: none
+    desc: Hardening parameter ca
+  - name: CD
+    type: F
+    width: 10
+    default: none
+    desc: Hardening parameter cd
+  - name: CV
+    type: F
+    width: 10
+    default: none
+    desc: Hardening parameter cv P Hardening exponent p
+  - name: P
+    type: F
+    width: 10
+    default: none
+  - name: LCH
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID giving back stress parameter, H, as function of hardening parameter e
+  - name: LCFI
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID giving plastic strain evolution angle, φ, as function of relative volumetric stress
+  - name: SINT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Activate sintering: EQ.0.0: sintering off EQ.1.0: sintering on'
+  - name: TZRO
+    type: F
+    width: 10
+    default: none
+    desc: Absolute zero temperature, T0
+remarks: 'This model is intended to be used in two stages. During the first step the compaction of a powder specimen is simulated
+  after which the results are dumped to file, and in a subsequent step the model is restarted for simulating sintering of
+  the compacted specimen. In the following, an overview of the two different models is given, for a detailed description we
+  refer to Brandt (1998). The progressive stiffening in the material during compaction makes it more or less necessary to
+  run double precision and with constraint contacts to avoid instabilities, unfortunately this currently limits the use of
+  this material to the smp version of LS-DYNA. The powder compaction model makes use of a multiplicative split of the deformation
+  gradient into a plastic and elastic part according to F= FeFp , where the plastic deformation gradient maps the initial
+  reference configuration to an intermediate relaxed configuration δx̃ = FpδX and subsequently the elastic part maps this
+  onto the current loaded configuration δx= Feδx̃ . The compactness tensor, P, then maps the intermediate configuration onto
+  a virtual fully compacted configuration δx̅ = Pδx̃ and we define the relative density as d= det P= ρ ρ̅ , where ρ and ρ̅
+  denote the current and fully compacted density, respectively. The elastic properties depend highly on the relative density
+  through the bulk modulus K(d), but the Poisson''s ratio is assumed constant. The yield surface is represented by two functions
+  in the Rendulic plane according to σY(d) = ⎩{{{⎨ {{{⎧ 2 C0(d) −C1(d)J1 −C2(d)J1 2 J1 ≥LX(d) √[(L−1)X(d)]2 −[J1 −LX(d)]2
+  R J1 < LX(d) and is in this way capped in both compression and tension. Here J1 = 3σm= Tr(σ) . The polynomial coefficients
+  in the expression above are chosen to give continuity at J1 = LX(d) and to give the uniaxial compressive strength Y(d).
+  Yielding is assumed to occur when the equivalent stress (note the definition) equals the yield stress σeq = σVM √3 = √1
+  2 s: s≤σY(d) , where s= σ −σmI ⏟⏟⏟⏟⏟ σd −κ in which the last term is the back stress to be described below. The yield surface
+  does not depend on the third stress invariant. The plastic flow is non-associated and its direction is given by nε= (cosφ
+  −sinφ sinφ cosφ) n , where n= σY(d) σmax ⎝ ⎜⎜⎛∂σY ∂J1 1 ⎠ ⎟⎟⎞ is the normal to the yield surface as depicted in the Rendulic
+  plane above (note the sign of J1). The angle φ is a function of and defined only for positive values of the relative volumetric
+  stress J1 X(d) ⁄ > 0; for negative values φ is determined internally to achieve nε σY(d) C0(d) -J1 = σVM Y(d) -X(d)L -X(d)
+  -J1 σmax = (L−1)X(d) R ⁄ nε n φ(J1 X(d) ⁄ ) Figure M271-1. Yield Surface smoothness in the plastic flow direction and to
+  avoid numerical problems at the tensile cap point. The above equations are for illustrative purposes, from now on the plastic
+  flow direction is generalized to a second order tensor. The plastic flow rule is then ε̇p= λ̇nε, ε̇p m= 1 3 Tr(ε̇p), ε̇p
+  d= ε̇p−ε̇p mI . The evolution of the compactness tensor is directly related to the evolution of plastic strain as Ṗ = −1
+  2 (ε̇pP+ Pε̇p) , and thus, the relative density is given by ḋ= −3ε̇p md . The back stress is assumed coaxial with the deviatoric
+  part of the compactness tensor and given by κ = J1H(e) (P−Tr(P) 3 I) , where e is a measure of intensity of anisotropy.
+  This takes a value between 1 and 2 and evolves with plastic strain and plastic work according to ė = ca√1 2 ε̇pd: ε̇pd−cvJ1ε̇p
+  mW(d, J1) + cdε̇p d: σW(d, J1) , where W(d, J1) = −[ J1 X(d)] p ∫X(ξ) 3ξ d d0 dξ and d0 is the density in the initial uncompressed
+  configuration. The stress update is completed by the rate equation of stress σ̇ = C(d): (ε̇ −ε̇p) , where C(d) is the elastic
+  constitutive matrix. The sintering model is a thermo and viscoelastic model where the evolution of the mean and deviatoric
+  stress can be written as σ̇ m= 3Ks(ε̇m−ε̇T−ε̇p m) σ̇d= 2Gs(ε̇d−ε̇p d) The thermal strain rate is given by the thermal expansion
+  coefficient as ε̇T= αṪ , and the bulk and shear modulus are the same as for the compaction model with the exception that
+  they are scaled by a temperature curve Ks= fKS(T)K(d) Gs= 3(1 −2ν) 2(1 + ν) Ks The inelastic strain rates are different
+  from the compaction model and is here given by ε̇p= σd 2Gv+ σm−σs 3Kv I which results in a viscoelastic behavior depending
+  on the viscous compliance and sintering stress. The viscous bulk compliance can be written 1 Kv= 3fK(d) {dV1exp [− dV2 Rgas(T−T0)]
+  + ωdS1exp [− dS2 Rgas(T−T0)]} [1 + fS2(T)ξ] from which the viscous shear compliance is modified with aid of the viscous
+  Poisson''s ratio 1 Gv= 2[1 + νv(d)] 3[1 −2νv(d)] 1 Kv . The mobility factor ξ evolves with temperature according to ξ̇ =
+  fS3(T)Ṫ −ξ τ(T) , and the sintering stress is given as σs= fS1(d) γ l0 . All this is accompanied with, again, the evolution
+  of relative density given as ḋ= −3ε̇p md .'
+related:
+- '*MAT_POWDER'
+notes: ''

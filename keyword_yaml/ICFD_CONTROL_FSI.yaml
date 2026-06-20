@@ -1,0 +1,64 @@
+keyword: '*ICFD_CONTROL_FSI'
+category: ICFD
+pages:
+- 374
+- 376
+purpose: This keyword modifies default values for the fluid-structure interaction coupling algorithm.
+cards:
+- card: '1'
+  fields:
+  - name: OWC
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Indicates the coupling direction to the solver. EQ.0: Two-way coupling. Loads and displacements are transferred
+      across the FSI interface and the full nonlinear problem is solved. EQ.1: One-way coupling. The solid mechanics solver
+      transfers displacements to the fluid solver. EQ.2: One-way coupling. The fluid solver transfers stresses to the solid
+      mechanics solver.'
+  - name: BT
+    type: F
+    width: 10
+    default: '0'
+    desc: Birth time for the FSI coupling. Before BT the fluid solver will not pass any loads to the structure, but it will
+      receive displacements from the solid mechanics solver.
+  - name: DT
+    type: F
+    width: 10
+    default: '1028'
+    desc: Death time for the FSI coupling. After DT the fluid solver will not transfer any loads to the solid mechanics solver,
+      but the fluid will continue to deform with the solid.
+  - name: IDC
+    type: F
+    width: 10
+    default: '0.25'
+    desc: Interaction detection coefficient. See Remark 1.
+  - name: LDICSF
+    type: I
+    width: 10
+    default: '0'
+  - name: XPROJ
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Projection of the nodes of the CFD domain that are at the FSI interface onto the structural mesh (see Remark 2):
+      EQ.0: No projection EQ.1: Projection'
+- card: '2'
+  fields:
+  - name: NSUB
+    type: I
+    width: 10
+    default: none
+    desc: Optional limit on the number of FSI fluid subiterations. This avoids the sometimes unneeded excessive number of
+      FSI subiterations when the fluid and very light structures (like parachutes) develop a resonance-like mode inside the
+      FSI subiterations (coupling iterations).
+remarks: '1. Detecting Fluid-Solid Interaction. One of the criteria to automatically detect the fluid and solid surfaces that
+  will interact in FSI problems is the distance d between a fluid (solid) node and a solid (fluid) element, respectively:
+  d≤IDC × min(h, H) , where h is the size of the fluid mesh, H is the size of the solid mechanics mesh, and IDC is a detection
+  coefficient criteria with IDC = 0.25 by default. In the majority of cases, this default value is sufficient to ensure FSI
+  interaction. However, it can happen in special cases that the fluid and solid geometries have curvatures that differ too
+  much (such as pipe flows in conjugate heat d H h Fluid Nodes Solid Nodes Figure 0-1. Geometry of FSI contact. transfer applications).
+  In such cases, a bigger IDC value may be needed. This flag should be handled with care. 2. Rotation and Projection of Nodes.
+  XPROJ = 1 is recommended for cases with rotation.'
+related:
+- '*ICFD'
+notes: ''

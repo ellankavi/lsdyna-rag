@@ -1,0 +1,65 @@
+keyword: '*INTERFACE_DE_HBOND'
+category: INTERFACE
+pages:
+- 2749
+- 2751
+purpose: Define the failure models for bonds linking various discrete element (DE) parts within one heterogeneous bond (*DEFINE_DE_HBOND).
+cards:
+- card: '1'
+  fields:
+  - name: IID
+    type: I
+    width: 10
+    default: none
+    desc: Interface ID. All interfaces should have a unique ID
+- card: '2'
+  fields:
+  - name: PID1
+    type: I
+    width: 10
+    default: none
+    desc: First part ID.
+  - name: PID2
+    type: I
+    width: 10
+    default: none
+    desc: 'Second part ID. PID1 and PID2 define the bonds that this fracture model is applied to. There are three combinations
+      as Case a: PID1.EQ.0 This is the default model for all bonds, overriding the default model defined in Card 1.1 of *DEFINE_DE_HBOND.
+      Case b: PID1.GT.0 and PID2.EQ.0 This model is applied to the bonds within part PID1, instead of the default model. Case
+      c: PID1.GT.0 and PID2.GT.0'
+  - name: PTYPE1
+    type: I
+    width: 10
+    default: none
+    desc: 'First part type: EQ.0: DES part set EQ.1: DES part'
+  - name: PTYPE2
+    type: I
+    width: 10
+    default: none
+    desc: 'Second part type: EQ.0: DES part set EQ.1: DES part'
+  - name: FRMDL
+    type: I
+    width: 10
+    default: '1'
+    desc: Fracture model. (same as FRMDL in Card 1.1 of keyword *DEFINE_DE_HBOND.)
+  - name: FRGK
+    type: F
+    width: 10
+    default: none
+    desc: Fracture energy release rate for volumetric deformation. (same as FRGK in Card 1.1 of keyword *DEFINE_DE_HBOND.)
+  - name: FRGS
+    type: F
+    width: 10
+    default: none
+    desc: Fracture energy release rate for shear deformation. (same as FRGS in Card 1.1 of keyword *DEFINE_DE_HBOND.)
+  - name: DMG
+    type: F
+    width: 10
+    default: '1.0'
+    desc: 'Continuous damage development. (same as DMG in Card 1.1 of keyword *DEFINE_DE_HBOND.) INTERFACE_DE_HBOND EXAMPLE:
+      $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ $ $ *INTERFACE_DE_HBOND $ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+      $ Using DE_HBOND to bond 4 parts with different failure models $'
+related:
+- '*DEFINE_DE_HBOND'
+- '*SET_PART_LIST_TITLE'
+notes: ''

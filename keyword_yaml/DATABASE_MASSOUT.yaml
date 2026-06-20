@@ -1,0 +1,31 @@
+keyword: '*DATABASE_MASSOUT'
+category: DATABASE
+pages:
+- 1817
+- 1817
+purpose: Output nodal masses into ASCII file MASSOUT.
+cards:
+- card: '1'
+  fields:
+  - name: SETID
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Optional set ID. EQ.0: mass output for all nodes, LT.0: no output, GT.0: set ID identifying nodes whose mass will
+      be output.'
+  - name: NDFLG
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Database extent: EQ.1: output translational mass for deformable nodes identified by SETID (default), EQ.2: output
+      translational mass and rotary inertias for the deformable nodes identified by the SETID. EQ.3: output translational
+      mass for deformable and rigid nodes identified by SETID (default), EQ.4: output translational mass and rotary inertias
+      for the deformable and rigid nodes identified by the SETID.'
+  - name: RBFLG
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Rigid body data: EQ.0: no output for rigid bodies, EQ.1: output rigid body mass and inertia.'
+remarks: 1. Massless Nodes and Rigid Bodies. Nodes and rigid bodies with no mass are not output. By inference, when the set
+  ID is zero and no output shows up for a node, then the mass of that node is zero.
+notes: ''

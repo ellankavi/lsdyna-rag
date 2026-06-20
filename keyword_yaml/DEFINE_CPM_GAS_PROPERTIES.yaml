@@ -1,0 +1,82 @@
+keyword: '*DEFINE_CPM_GAS_PROPERTIES'
+category: DEFINE
+pages:
+- 1917
+- 1918
+purpose: To define extended gas thermodynamic properties.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    default: none
+    desc: Unique ID for this card
+  - name: XMM
+    type: F
+    width: 10
+    default: none
+    desc: Molar mass CP0, ..., CP4 Coefficients of temperature dependent specific heat with constant pressure Cp(T) = Cp0
+      + Cp1T+ Cp2T2 + Cp3T3 + Cp4T4 MUT0, ...,
+  - name: CP0
+    type: F
+    width: 10
+    default: '0.'
+  - name: CP1
+    type: F
+    width: 10
+    default: '0.'
+  - name: CP2
+    type: F
+    width: 10
+    default: '0.'
+  - name: CP3
+    type: F
+    width: 10
+    default: '0.'
+  - name: CP4
+    type: F
+    width: 10
+    default: '0.'
+- card: '2'
+  fields:
+  - name: MUT0
+    type: F
+    width: 10
+    default: '0.'
+  - name: MUT1
+    type: F
+    width: 10
+    default: '0.'
+  - name: MUT2
+    type: F
+    width: 10
+    default: '0.'
+  - name: MUT3
+    type: F
+    width: 10
+    default: '0.'
+  - name: MUT4
+    type: F
+    width: 10
+    default: '0.'
+    desc: Coefficients of temperature dependent Joule-Thomson effect μt(T) = μt0 + μt1T+ μt2T2 + μt2T3 + μt2T4
+  - name: CHM_ID
+    type: I
+    width: 10
+    default: '0'
+    desc: Chamber ID (see Remark 1)
+  - name: VINI
+    type: F
+    width: 10
+    default: '0.'
+    desc: 'Initial volume for user defined inflator (see Remark 1): EQ.0.0: user defined inflator disabled GT.0.0: initial
+      volume'
+remarks: '1. User Defined Routines. If CHM_ID and VINI are defined, this gas property will be used in the user_inflator routine
+  which is provided in the dyn21b.f of the general usermat package. The code will give current chamber volume, pressure, temperature
+  and time step and expects a return value of change of chamber, burned gas temperature and mass flow rate to feedback to
+  the code for releasing particles. All state data for this chamber will be output in binout under the abstat_chamber subdirectory.
+  Example:'
+related:
+- '*AIRBAG_PARTICLE'
+notes: ''

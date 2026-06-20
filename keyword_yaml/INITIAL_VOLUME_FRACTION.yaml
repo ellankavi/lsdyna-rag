@@ -1,0 +1,62 @@
+keyword: '*INITIAL_VOLUME_FRACTION'
+category: INITIAL
+pages:
+- 2650
+- 2652
+purpose: Define initial volume fractions of different materials in multi-material ALE elements. Without the NALEGP option,
+  the keyword allows up to 7 ALE multimaterial groups. The NALEGP option adds in an additional card immediately after the
+  keyword to let users input the number of ALE multi-material groups to be read in for each element.
+cards:
+- card: 1a
+  fields:
+  - name: EID
+    type: I
+    width: 10
+    default: none
+    desc: Element ID.
+  - name: VF1
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Volume fraction of multi-material group 1, AMMGID = 1.
+  - name: VF2
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Volume fraction of multi-material group 2. Only needed in simulations with at least 3 material groups. Otherwise
+      VF2 = 1 − VF1.
+  - name: VF3
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Volume fraction of multi-material group 3, AMMGID = 3.
+  - name: VF4
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Volume fraction of multi-material group 4, AMMGID = 4.
+  - name: VF5
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Volume fraction of multi-material group 5, AMMGID = 5.
+  - name: VF6
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Volume fraction of multi-material group 6, AMMGID = 6.
+  - name: VF7
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Volume fraction of multi-material group 7, AMMGID = 7.
+- card: 1b
+  fields:
+  - name: NALEGP
+    type: I
+    width: 10
+    default: none
+    desc: Number of volume fractions.
+related:
+- '*INITIAL'
+notes: ''

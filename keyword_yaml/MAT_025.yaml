@@ -1,0 +1,150 @@
+keyword: '*MAT_025'
+category: MAT
+pages:
+- 305
+- 310
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: BULK
+    type: F
+    width: 10
+    desc: Initial bulk modulus, K G Initial shear modulus
+  - name: G
+    type: F
+    width: 10
+  - name: ALPHA
+    type: F
+    width: 10
+    desc: Failure envelope parameter, α
+  - name: THETA
+    type: F
+    width: 10
+    desc: Failure envelope linear coefficient, θ
+  - name: GAMMA
+    type: F
+    width: 10
+    desc: Failure envelope exponential coefficient, γ
+  - name: BETA
+    type: F
+    width: 10
+    desc: Failure envelope exponent, β R Cap, surface axis ratio D Hardening law exponent W Hardening law coefficient
+- card: '2'
+  fields:
+  - name: R
+    type: F
+    width: 10
+  - name: D
+    type: F
+    width: 10
+  - name: W
+    type: F
+    width: 10
+  - name: X0
+    type: F
+    width: 10
+    desc: Hardening law exponent, X0 C Kinematic hardening coefficient, c̅ N Kinematic hardening parameter
+  - name: C
+    type: F
+    width: 10
+  - name: N
+    type: F
+    width: 10
+- card: '3'
+  fields:
+  - name: PLOT
+    type: F
+    width: 10
+    desc: 'Save the following variable for plotting in LS-PrePost, where it will be labeled as "effective plastic strain:"
+      EQ.1: hardening parameter, κ EQ.2: cap -J1 axis intercept, X(κ) EQ.3: volumetric plastic strain εν p EQ.4: first stress
+      invariant, J1 EQ.5: second stress invariant, √J2 EQ.6: not used EQ.7: not used EQ.8: response mode number EQ.9: number
+      of iterations'
+  - name: FTYPE
+    type: F
+    width: 10
+    desc: 'Formulation flag: EQ.1: soils (cap surface may contract) EQ.2: concrete and rock (cap doesn''t contract)'
+  - name: VEC
+    type: F
+    width: 10
+    desc: 'Vectorization flag: EQ.0: vectorized (fixed number of iterations) EQ.1: fully iterative If the vectorized solution
+      is chosen, the stresses might be slightly off the yield surface; however, on vector computers a much more efficient
+      solution is achieved.'
+  - name: TOFF
+    type: F
+    width: 10
+    desc: Tension Cut Off, TOFF < 0 (positive in compression).
+remarks: 'The implementation of an extended two-invariant cap model, suggested by Stojko [1990], is based on the formulations
+  of Simo, et al. [1988, 1990] and Sandler and Rubin [1979]. In this model, the two-invariant cap theory is extended to include
+  nonlinear kinematic hardening as suggested by Isenberg, Vaughan, and Sandler [1978]. A brief discussion of the extended
+  cap model and its parameters is given below. The cap model is formulated in terms of the invariants of the stress tensor.
+  The square root of the second invariant of the deviatoric stress tensor, √J2D is found from the deviatoric stresses s as
+  √J2D≡√1 2 SijSij and is the objective scalar measure of the distortional or shearing stress. The first invariant of the
+  stress, J1, is the trace of the stress tensor. The cap model consists of three surfaces in √J2D−J1 space, as shown in Figure
+  M25-1 First, there is a failure envelope surface, denoted f1 in the figure. The functional form of f1 is f1 = √J2D−min[Fe(J1),
+  Tmises], where Fe is given by Fe(J1) ≡α−γexp(−βJ1) + θJ1 T O κ f1 f3 J1 f2 X(κ) J2D = Fc J2D = Fe J2D Figure M25-1. The
+  yield surface of the two-invariant cap model in pressure √J2D−J1 space. Surface f1 is the failure envelope, f2 is the cap
+  surface, and f3 is the tension cutoff. and Tmises≡|X(κn) −L(κn)|. This failure envelop surface is fixed in √J2D−J1 space,
+  and therefore, does not harden unless kinematic hardening is present. Next, there is a cap surface, denoted f2 in the figure,
+  with f2 given by f2 = √J2D−Fc(J1, K) where Fc is defined by Fc(J1, κ) ≡1 R√[X(κ) −L(κ)]2 −[J1 −L(κ)]2, X(κ) is the intersection
+  of the cap surface with the J1 axis X(κ) = κ+ RFe(κ), and L(κ) is defined by L(κ) ≡{κ if κ> 0 0 if κ≤0 The hardening parameter
+  κ is related to the plastic volume change εv p through the hardening law εv p= W{1 −exp[−D(X(κ) −X0)]} Geometrically, κ
+  is seen in the figure as the J1 coordinate of the intersection of the cap surface and the failure surface. Finally, there
+  is the tension cutoff surface, denoted f3 in the figure. The function f3 is given by f3 ≡T−J1 where T is the input material
+  parameter which specifies the maximum hydrostatic tension sustainable by the material. The elastic domain in √J2D−J1 space
+  is then bounded by the failure envelope surface above, the tension cutoff surface on the left, and the cap surface on the
+  right. An additive decomposition of the strain into elastic and plastic parts is assumed: ε= εe+ εp , where εe is the elastic
+  strain and εpis the plastic strain. Stress is found from the elastic strain using Hooke''s law, σ= C(ε −εp), where σ is
+  the stress and C is the elastic constitutive tensor. The yield condition may be written f1(s) ≤0 f2(s, κ) ≤0 f3(s) ≤0 and
+  the plastic consistency condition requires that λ̇kfk= 0 k= 1,2,3 λ̇k≥0 where λk is the plastic consistency parameter for
+  surface k. If fk< 0 then, λ̇k= 0 and the response is elastic. If fk> 0 then surface k is active and λ̇k is found from the
+  requirement that ḟk= 0. Associated plastic flow is assumed, so using Koiter''s flow rule, the plastic strain rate is given
+  as the sum of contribution from all of the active surfaces, ε̇p= ∑λ̇k 3 k=1 ∂fk ∂s . One of the major advantages of the
+  cap model over other classical pressure-dependent plasticity models is the ability to control the amount of dilatancy produced
+  under shear loading. Dilatancy is produced under shear loading as a result of the yield surface having a positive slope
+  in √J2D−J space, so the assumption of plastic flow in the direction normal to the yield surface produces a plastic strain
+  rate vector that has a component in the volumetric (hydrostatic) direction (see Figure M25-1). In models such as the Drucker-Prager
+  and Mohr-Coulomb, this dilatancy continues as long as shear loads are applied, and in many cases produces far more dilatancy
+  than is experimentally observed in material tests. In the cap model, when the failure surface is active, dilatancy is produced
+  just as with the Drucker-Prager and Mohr-Coulumb models. However, the hardening law permits the cap surface to contract
+  until the cap intersects the failure envelope at the stress point, and the cap remains at that point. The local normal to
+  the yield surface is now vertical, and therefore the normality rule assures that no further plastic volumetric strain (dilatancy)
+  is created. Adjustment of the parameters that control the rate of cap contractions permits experimentally observed amounts
+  of dilatancy to be incorporated into the cap model, thus producing a constitutive law which better represents the physics
+  to be modeled. Another advantage of the cap model over other models such as the Drucker-Prager and Mohr-Coulomb is the ability
+  to model plastic compaction. In these models all purely volumetric response is elastic. In the cap model, volumetric response
+  is elastic until the stress point hits the cap surface. Therefore, plastic volumetric strain (compaction) is generated at
+  a rate controlled by the hardening law. Thus, in addition to controlling the amount of dilatancy, the introduction of the
+  cap surface adds another experimentally observed response characteristic of geological material into the model. The inclusion
+  of kinematic hardening results in hysteretic energy dissipation under cyclic loading conditions. Following the approach
+  of Isenberg, et al. [1978] a nonlinear kinematic hardening law is used for the failure envelope surface when nonzero values
+  of c̅ and N are specified. In this case, the failure envelope surface is replaced by a family of yield surfaces bounded
+  by an initial yield surface and a limiting failure envelope surface. Thus, the shape of the yield surfaces described above
+  remains unchanged, but they may translate in a plane orthogonal to the J axis, Translation of the yield surfaces is permitted
+  through the introduction of a "back stress" tensor, α. The formulation including kinematic hardening is obtained by replacing
+  the stress σ with the translated stress tensor η≡σ−α in all of the above equations. The history tensor α is assumed deviatoric
+  and therefore has only 5 unique components. The evolution of the back stress tensor is governed by the nonlinear hardening
+  law α= c̅F̅(σ, α)ėp where c̅ is a constant, F̅ is a scalar function of σ and α and ėp is the rate of deviatoric plastic
+  strain. The constant may be estimated from the slope of the shear stress - plastic shear strain curve at low levels of shear
+  stress. The function F̅ is defined as F̅ ≡max [0,1 −(σ−α)α 2NFe(J1)] , where N is a constant defining the size of the yield
+  surface. The value of N may be interpreted as the radial distant between the outside of the initial yield surface and the
+  inside of the limit surface. In order for the limit surface of the kinematic hardening cap model to correspond with the
+  failure envelope surface of the standard cap model, the scalar parameter α must be replaced α−N in the definition Fe. The
+  cap model contains a number of parameters which must be chosen to represent a particular material and are generally based
+  on experimental data. The parameters α, β, θ, and γ are usually evaluated by fitting a curve through failure data taken
+  from a set of triaxial compression tests. The parameters W, D, and X0 define the cap hardening law. The value W represents
+  the void fraction of the uncompressed sample and D governs the slope of the initial loading curve in hydrostatic compression.
+  The value of R is the ratio of major to minor axes of the quarter ellipse defining the cap surface. Additional details and
+  guidelines for fitting the cap model to experimental data are found in Chen and Baladi [1985].'
+related:
+- '*MAT_GEOLOGIC_CAP_MODEL'
+- '*PART'
+notes: ''

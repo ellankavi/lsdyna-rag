@@ -1,0 +1,175 @@
+keyword: '*MAT_BARLAT_YLD2000'
+category: MAT
+pages:
+- 899
+- 913
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: 'Mass density E Young''s modulus LE.0: -E is either a load curve ID for Young''s modulus as a function of plastic
+      strain or a table ID for Young''s modulus as a function of plastic strain and temperature.'
+  - name: E
+    type: F
+    width: 10
+  - name: PR
+    type: F
+    width: 10
+    desc: 'Poisson''s ratio LE.0: -PR is a load curve ID for Poisson''s ratio as a function of temperature.'
+  - name: FIT
+    type: F
+    width: 10
+    desc: 'Material parameter fit flag: EQ.0.0: Material parameters are used directly on Card 3a. EQ.1.0: Material parameters
+      are determined from test data on Cards 3b.1 and 3b.2.'
+  - name: BETA
+    type: F
+    width: 10
+    desc: Hardening parameter. Any value ranging from 0 (isotropic hardening) to 1 (kinematic hardening) may be input. This
+      field is ignored if the flow potential exponent A is input as a negative number.
+  - name: ITER
+    type: F
+    width: 10
+    desc: 'Plastic iteration flag: EQ.0.0: Plane stress algorithm for stress return EQ.1.0: Secant iteration algorithm for
+      stress return ITER provides an option of using three secant iterations for determining the thickness strain increment
+      as experiments have shown that this leads to a more accurate prediction of shell thickness changes for rapid processes.
+      A significant increase in computation time is incurred with this option so it should be used only for applications associated
+      with high rates of loading and/or for implicit analysis.'
+  - name: ISCALE
+    type: F
+    width: 10
+    desc: 'Yield locus scaling flag: EQ.0.0: Scaling on - reference direction is the rolling direction (default) EQ.1.0: Scaling
+      off – reference direction arbitrary'
+- card: '2'
+  fields:
+  - name: K
+    type: F
+    width: 10
+  - name: E0
+    type: F
+    width: 10
+    desc: 'Material parameter: HARD.EQ.1.0: e0, strain at yield for exponential hardening HARD.EQ.2.0: b in Voce hardening
+      law HARD.EQ.4.0: ε0, strain at yield for Gosh hardening HARD.EQ.5.0: b in Hocket-Sherby hardening law N Material parameter:
+      HARD.EQ.1.0: n, exponent for exponential hardening HARD.EQ.2.0: c in Voce hardening law HARD.EQ.4.0: n, exponent for
+      Gosh hardening HARD.EQ.5.0: c in Hocket-Sherby hardening law C Cowper-Symonds strain rate parameter, C; see Remark 1.
+      P Cowper-Symonds strain rate parameter, p; see Remark 1. σy v(εp, ε̇p) = σy(εp) ⎝ ⎜⎛1 + [ ε̇p C] 1/p ⎠ ⎟⎞'
+  - name: N
+    type: F
+    width: 10
+  - name: C
+    type: F
+    width: 10
+  - name: P
+    type: F
+    width: 10
+  - name: HARD
+    type: F
+    width: 10
+    desc: 'Hardening law: EQ.1.0: Exponential hardening: σy= k(ε0 + εp) n'
+  - name: A
+    type: F
+    width: 10
+- card: 3a
+  fields:
+  - name: ALPHA1
+    type: F
+    width: 10
+  - name: ALPHA2
+    type: F
+    width: 10
+  - name: ALPHA3
+    type: F
+    width: 10
+  - name: ALPHA4
+    type: F
+    width: 10
+  - name: ALPHA5
+    type: F
+    width: 10
+  - name: ALPHA6
+    type: F
+    width: 10
+  - name: ALPHA7
+    type: F
+    width: 10
+  - name: ALPHA8
+    type: F
+    width: 10
+- card: '5'
+  fields:
+  - name: AOPT
+    type: F
+    width: 10
+  - name: OFFANG
+    type: F
+    width: 10
+  - name: P4
+    type: F
+    width: 10
+  - name: HTFLAG
+    type: F
+    width: 10
+  - name: HTA
+    type: F
+    width: 10
+  - name: HTB
+    type: F
+    width: 10
+  - name: HTC
+    type: F
+    width: 10
+  - name: HTD
+    type: F
+    width: 10
+- card: '6'
+  fields:
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+- card: '7'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+  - name: V2
+    type: F
+    width: 10
+  - name: V3
+    type: F
+    width: 10
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+  - name: USRFAIL
+    type: F
+    width: 10
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_MATERIAL_HISTORIES'
+- '*INITIAL_STRESS'
+- '*INTERFACE_SPRINGBACK'
+- '*MAT_BARLAT_YLD2000'
+- '*MAT_OPTIONTROPIC_ELASTIC'
+- '*PART'
+notes: ''

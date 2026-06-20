@@ -1,0 +1,46 @@
+keyword: '*CONTROL_EXPLICIT_THERMAL_OUTPUT'
+category: CONTROL
+pages:
+- 1262
+- 1263
+purpose: Output temperatures and enthalpies for an explicit finite volume thermal analysis. See Remark 1.
+cards:
+- card: '1'
+  fields:
+  - name: DTOUT
+    type: F
+    width: 10
+    default: none
+    desc: Time interval between outputs
+  - name: DTOUTYP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Type of DTOUT: EQ.0: DTOUT is a constant EQ.1: DTOUT is the ID of *DEFINE_CURVE defining a table of time as function
+      of DTOUT'
+  - name: SETID
+    type: I
+    width: 10
+    default: '0'
+    desc: Set ID. If SETID = 0, then temperatures and enthalpies are output for the whole model. See Remark 1.
+  - name: SETYP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Type of set: EQ.1: solid set (see *SET_SOLID) EQ.2: shell set (see *SET_SHELL) EQ.3: beam set (see *SET_BEAM) EQ.4:
+      thick shell set (see *SET_TSHELL)'
+remarks: '1. Output Files. The temperatures and enthalpies are calculated at the element center. If SETID is the default 0,
+  then the temperature and enthalpy data is output in d3plot format files with the following basename: xplcth_output. If SETID
+  is not 0, then the temperatures and enthalpies are calculated for a subset of elements defined as specified in the SETYP
+  field. For this case the temperature and enthalpy histories are output by element in a .xy format. The file names are temperature_{beam,shell,solid}ID.xy
+  and enthalpy_{beam,shell,solid}ID.xy. 2. Viewing Results with LS-Prepost. When SETID = 0, the output can be viewed with
+  LS-Prepost using a fringe plot. To view the output for solid and shell elements select FriComp → X-stress and Y-stress (select
+  Mid for the integration points in shells); for beams select FriComp → beam → axial force resultant and s-force resultant.'
+related:
+- '*CONTROL'
+- '*DEFINE_CURVE'
+- '*SET_BEAM'
+- '*SET_SHELL'
+- '*SET_SOLID'
+- '*SET_TSHELL'
+notes: ''

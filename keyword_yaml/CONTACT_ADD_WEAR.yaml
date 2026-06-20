@@ -1,0 +1,110 @@
+keyword: '*CONTACT_ADD_WEAR'
+category: CONTACT
+pages:
+- 1104
+- 1107
+purpose: Associate a wear model to a contact interface. Wear is associated with friction, so the frictional coefficient must
+  be nonzero for the associated contact interface. This feature calculates the wear depth, sliding distance and possibly user
+  defined wear history variables according to the specified model which are then written to the intfor database (see *DATABASE_EXTENT_INTFOR)
+  for postprocessing. Note that this data is not written unless the parameter NWEAR and/or NWUSR are set on the *DATABASE_EXTENT_INTFOR
+  card. H-adaptive remeshing is supported with this feature. Implicit analysis is supported, for which mortar is the preferred
+  contact. For positive CID values, this keyword does not affect the results of a simulation and only provides wear quantities
+  for post-processing. For negative CID values, the contact surface is perturbed internally based on the wear depth so that
+  the contact behavior is affected by the wear on the surface.
+cards:
+- card: '1'
+  fields:
+  - name: CID
+    type: I
+    width: 10
+    default: none
+    desc: 'Contact interface ID, see *CONTACT_... LT.0: perturb contact surface according to wear values (see Remark 5). GT.0:
+      calculate wear properties for post-processing only.'
+  - name: WTYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Wear law: LT.0: user defined wear law; value specifies type used in subroutine. EQ.0: Archard''s wear law'
+  - name: P1
+    type: F
+    width: 10
+    default: none
+    desc: 'First wear parameter: WTYPE.EQ.0: dimensionless scale factor k. If negative, the absolute value specifies a table
+      ID with k= k(p, ḋ) as a function of contact pressure p≥0 and relative sliding velocity ḋ≥0. The table should be defined
+      such that for each specified value of ḋ, there exists a curve such that k (ordinate) is a function of p (abscissa).
+      WTYPE.LT.0: number of user wear parameters for this interface'
+  - name: P2
+    type: F
+    width: 10
+    default: none
+    desc: 'Second wear parameter: WTYPE.EQ.0: slave surface hardness parameter Hs. If negative, the absolute value specifies
+      a curve ID with Hs= Hs(Ts) as function of slave node temperature Ts. WTYPE.LT.0: number of user wear history variables
+      per contact node. These can be output to the intfor file; see NWUSR on *DATABASE_EXTENT_- INTFOR.'
+  - name: P3
+    type: F
+    width: 10
+    default: see_below
+    desc: 'Third wear parameter: WTYPE.EQ.0: master surface hardness parameter Hm. If negative, the absolute value specifies
+      a curve ID with Hm= Hm(Tm) as function of master node temperature Tm. WTYPE.LT.0: not used P4 - P6 Not used Wn nth user
+      defined wear parameter.'
+  - name: P4
+    type: F
+    width: 10
+    default: see_below
+  - name: P5
+    type: F
+    width: 10
+    default: see_below
+  - name: P6
+    type: F
+    width: 10
+    default: see_below
+- card: '2'
+  fields:
+  - name: W1
+    type: F
+    width: 10
+  - name: W2
+    type: F
+    width: 10
+  - name: W3
+    type: F
+    width: 10
+  - name: W4
+    type: F
+    width: 10
+  - name: W5
+    type: F
+    width: 10
+  - name: W6
+    type: F
+    width: 10
+  - name: W7
+    type: F
+    width: 10
+  - name: W8
+    type: F
+    width: 10
+remarks: 1. Archard's Wear Law. Archard's wear law (WTYPE = 0) states that the wear depth w at a contact point evolves with
+  time as ẇ = kpḋ H where k> 0 is a dimensionless scale factor, p≥0 is the contact interface pressure, ḋ≥0 is the relative
+  sliding velocity of the points in contact and H> 0 is the surface hardness (force per area). The wear depth for a node in
+  contact is incremented in accordance with this formula, accounting for different hardness of the slave and master side,
+  Hs and Hm, respectively. By using negative numbers for wear parameters P1, P2 or P3, the corresponding parameter is defined
+  by a table or a curve. For P1, the value of k is taken from a table with contact pressure p and sliding velocity ḋ as arguments,
+  while for P2 or P3, the corresponding hardness H is taken from curves with the associated contact nodal temperature T as
+  argument. That is, the slave side hardness will be a function of the slave side temperature, and vice versa. 2. User Defined
+  Wear Laws. Customized wear laws may be specified as a userdefined subroutine called userwear. This subroutine is called
+  when WTYPE < 0. This subroutine is passed wear parameters (see P1) for this interface as well as number of wear history
+  variables (see P2) per contact node. The wear parameters are defined on additional cards (see WN) and the history variables
+  are updated in the user subroutine. The history variables can be output to the intfor file, see NWUSR on *DATABASE_EXTENT_INTFOR.
+  WTYPE may be used to distinguish between different wear laws, and consequently any number of different laws can be implemented
+  within the same subroutine. For more information, we refer to the source code which contains extensive commentaries and
+  two sample wear laws. 3. Using Wear Laws. Only one wear law per contact interface can be specified. The procedure for activating
+  this feature involves a) Using the present keyword to associate wear to a contact interface b) Setting NWEAR and/or NWUSR
+  on the *DATABASE_EXTENT_INTFOR card. c) Having a contact interface with friction of a type that is supported. If SOFT =
+  2 on optional card A of the contact data, then any valid keyword option is supported. If SOFT = 0 or SOFT = 1, then the
+  following list is supported.
+related:
+- '*CONTACT_FORMING_SURFACE_TO_SURFACE_MORTAR'
+- '*DATABASE_EXTENT_INTFOR'
+notes: ''

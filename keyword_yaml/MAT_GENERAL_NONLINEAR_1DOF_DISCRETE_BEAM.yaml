@@ -1,0 +1,81 @@
+keyword: '*MAT_GENERAL_NONLINEAR_1DOF_DISCRETE_BEAM'
+category: MAT
+pages:
+- 824
+- 826
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density; see also volume in *SECTION_BEAM definition. K Translational stiffness for unloading option 2.0
+  - name: K
+    type: F
+    width: 10
+  - name: IUNLD
+    type: I
+    width: 10
+    desc: 'Unloading option (Also see Figure M119-1): EQ.0.0: Loading and unloading follow loading curve. EQ.1.0: Loading
+      follows loading curve; unloading follows unloading curve. The unloading curve ID if undefined'
+  - name: OFFSET
+    type: F
+    width: 10
+    desc: Offset to determine permanent set upon unloading if the IUNLD = 3.0. The permanent sets in compression and tension
+      are equal to the product of this offset value and the maximum compressive and tensile displacements, respectively.
+  - name: DAMPF
+    type: F
+    width: 10
+    desc: Damping factor for stability. Values in the neighborhood of unity are recommended. This damping factor is properly
+      scaled to eliminate time step size dependency. Also, it is active if and only if the local stiffness is defined.
+- card: '2'
+  fields:
+  - name: LCIDT
+    type: I
+    width: 10
+    desc: Load curve ID defining translational force resultant along the axis as a function of relative translational displacement.
+      If zero, no stiffness related forces are generated for this degree of freedom. The loading curves must be defined from
+      the most negative displacement to the most positive displacement. The force does not need to increase monotonically
+      for the loading curve. The curves are extrapolated when the displacement range falls outside the curve definition.
+  - name: LCIDTU
+    type: I
+    width: 10
+    desc: Load curve ID defining translational force resultant along the axis as a function of relative translational displacement
+      during unloading. The force values defined by this curve must increase monotonically from the most negative displacement
+      to the most positive displacement. For IUNLD = 1.0, the slope of this curve must equal or exceed the loading curve for
+      stability reasons. This is not the case for IUNLD = 2.0. For loading and unloading to follow the same path simply set
+      LCIDTU = LCIDT.
+  - name: LCIDTD
+    type: I
+    width: 10
+    desc: Load curve ID defining translational damping force resultant along the axis as a function of relative translational
+      velocity.
+  - name: LCIDTE
+    type: I
+    width: 10
+    desc: Load curve ID defining translational damping force scale factor as a function of relative displacement along the
+      axis.
+- card: '3'
+  fields:
+  - name: UTFAIL
+    type: F
+    width: 10
+    desc: Optional, translational displacement at failure in tension. If zero, failure in tension is not considered.
+  - name: UCFAIL
+    type: F
+    width: 10
+    desc: Optional, translational displacement at failure in compression. If zero, failure in compression is not considered.
+  - name: IU
+    type: F
+    width: 10
+    desc: Initial translational displacement along axis
+remarks: Rotational displacement is measured in radians.
+related:
+- '*PART'
+- '*SECTION_BEAM'
+notes: ''

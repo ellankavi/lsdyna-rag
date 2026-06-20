@@ -1,0 +1,302 @@
+keyword: '*SECTION_BEAM'
+category: SECTION
+pages:
+- 3064
+- 3084
+purpose: Define cross sectional properties for beam, truss, discrete beam, and cable elements.
+cards:
+- card: '1'
+  fields:
+  - name: SECID
+    type: I/A
+    width: 10
+    default: none
+    desc: Section ID. SECID is referenced on the *PART card. A unique number or label must be specified.
+  - name: ELFORM
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Element formulation options: EQ.1: Hughes-Liu with cross section integration (default) EQ.2: Belytschko-Schwer
+      resultant beam (resultant) EQ.3: Truss (resultant) EQ.4: Belytschko-Schwer full cross-section integration EQ.5: Belytschko-Schwer
+      tubular beam with cross-section integration EQ.6: Discrete beam/cable'
+  - name: SHRF
+    type: F
+    width: 10
+    default: '1.0'
+    desc: 'Shear factor. This factor is not needed for truss, resultant beam, discrete beam, and cable elements. The recommended
+      value for rectangular sections is 5/6, the default is 1.0. QR/IRID Quadrature rule or rule number for user defined rule
+      for integrated beams. See Remark 9 regarding beam formulations 7 and 8. EQ.1.0: One integration point EQ.2.0: 2 × 2
+      Gauss quadrature (default beam) EQ.3.0: 3 × 3 Gauss quadrature EQ.4.0: 3 × 3 Lobatto quadrature EQ.5.0: 4 × 4 Gauss
+      quadrature EQ.-n: |n| is the number of the user defined rule. IRID integration rule n is defined using *INTEGRATION_-
+      BEAM card.'
+  - name: QR/IRID
+    type: F
+    width: 10
+    default: '2.0'
+  - name: CST
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Cross section type, not needed for truss, resultant beam, discrete beam, and cable elements: EQ.0.0: Rectangular,'
+  - name: SCOOR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Affects the discrete beam formulation (see Remark 6) and the update of the local coordinate system of the discrete
+      beam element. This field does not apply to cable elements. The force and moment resultants in the output databases are
+      output in the local coordinate system. See Remark 8 for more on the local coordinate system update. EQ.-13.0: Like -3.0,
+      but with correction for beam rotation EQ.-12.0: Like -2.0, but with correction for beam rotation EQ.-3.0: Beam node
+      1; the angular velocity of node 1 rotates triad. EQ.-2.0: Beam node 1. The angular velocity of node 1 rotates triad,
+      but the r-axis is adjusted to lie along the line between the two beam nodal points. This option is not recommended for
+      zero length discrete beams. EQ.-1.0: Beam node 1; the angular velocity of node 1 rotates triad. EQ.0.0: Centered between
+      beam nodes 1 and 2; the average angular velocity of nodes 1 and 2 is used to rotate the triad. EQ.+1.0: Beam node 2;
+      the angular velocity of node 2 rotates triad. EQ.+2.0: Beam node 2. The angular velocity of node 2 rotates triad, but
+      the r-axis is adjusted to lie along the line between the two beam nodal points. This option is not recommended for zero
+      length discrete beams. EQ.+3.0: Beam node 2; the angular velocity of node 2 rotates triad. EQ.+12.0: Like +2.0, but
+      with correction for beam rotation EQ.+13.0: Like +3.0, but with correction for beam rotation'
+  - name: NSM
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Nonstructural mass per unit length. This option applies to beam types 1-5 and does not apply to discrete, 2D, and
+      spot weld beams.
+  - name: NAUPD
+    type: I
+    width: 10
+    default: '0'
+    desc: Neutral axis update option. See Remark 11.
+- card: 2a
+  fields:
+  - name: TS1
+    type: F
+    width: 10
+    desc: Beam thickness (CST = 0.0, 2.0) or outer diameter (CST = 1.0) in sdirection at node n1. Note that the thickness
+      defined on the *ELEMENT_BEAM_THICKNESS card overrides the definition give here.
+  - name: TS2
+    type: F
+    width: 10
+    desc: Beam thickness (CST = 0.0, 2.0) or outer diameter (CST = 1.0) in sdirection at node n2.
+  - name: TT1
+    type: F
+    width: 10
+    desc: Beam thickness (CST = 0.0, 2.0) or inner diameter (CST = 1.0) in tdirection at node n1.
+  - name: TT2
+    type: F
+    width: 10
+    desc: Beam thickness (CST = 0.0, 2.0) or inner diameter (CST = 1.0) in tdirection at node n2.
+  - name: NSLOC
+    type: F
+    width: 10
+    desc: 'Location of reference surface normal to s-axis for Hughes-Liu beam elements only. See Remark 4. EQ.1.0: Side at
+      s= 1.0 EQ.0.0: Center EQ.-1.0: Side at s= −1.0'
+  - name: NTLOC
+    type: F
+    width: 10
+    desc: 'Location of reference surface normal to t-axis for Hughes-Liu beam elements only. See Remark 4. EQ.1.0: Side at
+      t= 1.0 EQ.0.0: Center'
+- card: 2b
+  fields:
+  - name: STYPE
+    type: A10
+    width: 10
+    desc: 'Section type (A format) of resultant beam (see Figure 37-1): EQ.SECTION_01: I-Shape EQ.SECTION_02: Channel EQ.SECTION_03:
+      L-shape EQ.SECTION_04: T-shape EQ.SECTION_05: Tubular box EQ.SECTION_06: Z-Shape EQ.SECTION_07: Trapezoidal EQ.SECTION_08:
+      Circular EQ.SECTION_09: Tubular EQ.SECTION_10: I-Shape 2 EQ.SECTION_11: Solid Box EQ.SECTION_12: Cross EQ.SECTION_13:
+      H-Shape EQ.SECTION_14: T-Shape 2 EQ.SECTION_15: I-Shape 3 EQ.SECTION_16: Channel 2 EQ.SECTION_17: Channel 3 EQ.SECTION_18:
+      T-Shape 3 EQ.SECTION_19: Box-Shape 2 EQ.SECTION_20: Hexagon EQ.SECTION_21: Hat-Shape EQ.SECTION_22: Hat-Shape 2 D1-D6
+      Input parameters for section option using STYPE above. See Figures 37-1 through 37-22.'
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+  - name: D4
+    type: F
+    width: 10
+  - name: D5
+    type: F
+    width: 10
+  - name: D6
+    type: F
+    width: 10
+- card: 2c
+  fields:
+  - name: A
+    type: F
+    width: 10
+  - name: ISS
+    type: F
+    width: 10
+    desc: Iss, area moment of inertia about local s-axis. The definition on *ELEMENT_BEAM_THICKNESS overrides the value defined
+      here.
+  - name: ITT
+    type: F
+    width: 10
+    desc: Itt, area moment of inertia about local t-axis. The definition on *ELEMENT_BEAM_THICKNESS overrides the value defined
+      here. J J, torsional constant. The definition on *ELEMENT_BEAM_- THICKNESS overrides the value defined here. If J is
+      zero, then J is reset to the sum of ISS + ITT as an approximation for warped beam.
+  - name: J
+    type: F
+    width: 10
+  - name: SA
+    type: F
+    width: 10
+    desc: Shear area. The definition on *ELEMENT_BEAM_THICKNESS overrides the value defined here.
+  - name: IST
+    type: F
+    width: 10
+    desc: Ist, product area moment of inertia with respect to the local s- and t-axes. This is only non-zero for asymmetric
+      cross sections and it can take positive and negative values; for example, it is negative for SECTION_03.
+  - name: ITORM
+    type: F
+    width: 10
+    desc: 'Flag for improved representation of torsional modes which can be activated only if an eigenvalue analysis is performed.
+      Applies only to beam type 13. EQ.0.0: Not active. The torsional inertia from structural analysis is used. This may result
+      in too large eigenvalues related to torsional modes. EQ.1.0: The mass related to the torsional mode is recomputed more
+      accurately.'
+- card: 2d
+  fields:
+  - name: A
+    type: F
+    width: 10
+  - name: RAMPT
+    type: F
+    width: 10
+  - name: STRESS
+    type: F
+    width: 10
+- card: 2e
+  fields:
+  - name: TS1
+    type: F
+    width: 10
+    desc: Beam thickness (CST = 0.0, 2.0) or outer diameter (CST = 1.0) in sdirection at node n1. Note that the thickness
+      defined on the *ELEMENT_BEAM_THICKNESS card overrides the definition give here.
+  - name: TS2
+    type: F
+    width: 10
+    desc: Beam thickness (CST = 0.0, 2.0) or outer diameter (CST = 1.0) in sdirection at node n2.
+  - name: TT1
+    type: F
+    width: 10
+    desc: Beam thickness (CST = 0.0, 2.0) or inner diameter (CST = 1.0) in tdirection at node n1.
+  - name: TT2
+    type: F
+    width: 10
+    desc: Beam thickness (CST = 0.0, 2.0) or inner diameter (CST = 1.0) in tdirection at node n2.
+- card: 2f
+  fields:
+  - name: VOL
+    type: F
+    width: 10
+  - name: INER
+    type: F
+    width: 10
+  - name: CID
+    type: F
+    width: 10
+  - name: CA
+    type: F
+    width: 10
+  - name: OFFSET
+    type: F
+    width: 10
+  - name: RRCON
+    type: F
+    width: 10
+  - name: SRCON
+    type: F
+    width: 10
+  - name: TRCON
+    type: F
+    width: 10
+- card: 2g
+  fields:
+  - name: VOL
+    type: F
+    width: 10
+  - name: INER
+    type: F
+    width: 10
+  - name: CID
+    type: F
+    width: 10
+  - name: DOFN1
+    type: F
+    width: 10
+  - name: DOFN2
+    type: F
+    width: 10
+- card: 2h
+  fields:
+  - name: TS1
+    type: F
+    width: 10
+    desc: Beam thickness (CST = 0.0, 2.0) or outer diameter (CST = 1.0) in sdirection at node n1. Note that the thickness
+      defined on the *ELEMENT_BEAM_THICKNESS card overrides the definition give here.
+  - name: TS2
+    type: F
+    width: 10
+    desc: Beam thickness (CST = 0.0, 2.0) or outer diameter (CST = 1.0) in sdirection at node n2.
+- card: 2i
+  fields:
+  - name: TS1
+    type: F
+    width: 10
+    desc: Beam thickness (CST = 0.0, 2.0) or outer diameter (CST = 1.0) in sdirection at node n1. Note that the thickness
+      defined on the *ELEMENT_BEAM_THICKNESS card overrides the definition give here.
+  - name: TS2
+    type: F
+    width: 10
+    desc: Beam thickness (CST = 0.0, 2.0) or outer diameter (CST = 1.0) in sdirection at node n2.
+  - name: TT1
+    type: F
+    width: 10
+    desc: Beam thickness (CST = 0.0, 2.0) or inner diameter (CST = 1.0) in tdirection at node n1.
+  - name: TT2
+    type: F
+    width: 10
+    desc: Beam thickness (CST = 0.0, 2.0) or inner diameter (CST = 1.0) in tdirection at node n2.
+  - name: PRINT
+    type: F
+    width: 10
+  - name: ITOFF
+    type: F
+    width: 10
+- card: 2j
+  fields:
+  - name: PR
+    type: F
+    width: 10
+  - name: IOVPR
+    type: F
+    width: 10
+  - name: IPRSTR
+    type: F
+    width: 10
+  - name: null
+    type: F
+    width: 10
+related:
+- '*DATABASE_DISBOUT'
+- '*DATABASE_EXTENT_BINA'
+- '*DATABASE_EXTENT_BINARY'
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_OPTION'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_BEAM_OFFSET'
+- '*ELEMENT_BEAM_THICKNESS'
+- '*INTEGRATION_BEAM'
+- '*MAT_119'
+- '*MAT_CABLE_DISCRETE'
+- '*MAT_ELASTIC'
+- '*MAT_SPOTWELD'
+- '*NODE_SCALAR'
+- '*PART'
+- '*SECTION_BEAM_TITLE'
+notes: ''

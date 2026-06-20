@@ -1,0 +1,76 @@
+keyword: '*CONSTRAINED_POINTS'
+category: CONSTRAINED
+pages:
+- 947
+- 948
+purpose: Constrain two points with the specified coordinates connecting two shell elements at locations other than nodal points.
+  In this option, the penalty method is used to constrain the translational and rotational degrees-of-freedom of the points.
+  Force resultants are written into the swforc ASCII file for post-processing.
+cards:
+- card: '1'
+  fields:
+  - name: CID
+    type: I
+    width: 10
+    default: none
+    desc: Constrained points ID. EIDi Shell element ID, i = 1, 2. Xi, Yi, Zi Coordinates of the constrained points, i = 1,
+      2.
+- card: '2'
+  fields:
+  - name: EID1
+    type: I
+    width: 10
+    default: none
+  - name: X1
+    type: F
+    width: 10
+    default: '0.'
+  - name: Y1
+    type: F
+    width: 10
+    default: '0.'
+  - name: Z1
+    type: F
+    width: 10
+    default: '0.'
+- card: '3'
+  fields:
+  - name: EID2
+    type: I
+    width: 10
+    default: none
+  - name: X2
+    type: F
+    width: 10
+    default: '0.'
+  - name: Y2
+    type: F
+    width: 10
+    default: '0.'
+  - name: Z2
+    type: F
+    width: 10
+    default: '0.'
+- card: '4'
+  fields:
+  - name: PSF
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Penalty scale factor (Default = 1.0).
+  - name: FAILA
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Axial force resultant failure value, no failure if zero.
+  - name: FAILS
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Shear force resultant failure value, no failure if zero.
+  - name: FAILM
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Moment resultant failure value, no failure if zero.
+notes: ''

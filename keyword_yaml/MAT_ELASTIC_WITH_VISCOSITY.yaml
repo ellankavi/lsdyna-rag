@@ -1,0 +1,185 @@
+keyword: '*MAT_ELASTIC_WITH_VISCOSITY'
+category: MAT
+pages:
+- 497
+- 499
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: V0
+    type: F
+    width: 10
+    desc: Temperature independent dynamic viscosity coefficient, V0. If defined, the temperature dependent viscosity defined
+      below is skipped; see type i and ii definitions for viscosity below. A Dynamic viscosity coefficient; see type i and
+      ii definitions below. B Dynamic viscosity coefficient; see type i and ii definitions below. C Dynamic viscosity coefficient;
+      see type i and ii definitions below.
+  - name: A
+    type: F
+    width: 10
+  - name: B
+    type: F
+    width: 10
+  - name: C
+    type: F
+    width: 10
+  - name: LCID
+    type: F
+    width: 10
+    desc: Load curve (see *DEFINE_CURVE) defining viscosity as a function of temperature; see type iii. (Optional.) T1, T2,
+      ..., TN Temperatures, Ti, define up to 8 values PR1, PR2, ..., PRN Poisson's ratios for the temperatures Ti V1, V2,
+      ..., VN Corresponding dynamic viscosity coefficients (define only one if not varying with temperature) E1, E2, ...,
+      EN Corresponding Young's moduli coefficients (define only one if not varying with temperature)
+- card: '2'
+  fields:
+  - name: PR1
+    type: F
+    width: 10
+  - name: PR2
+    type: F
+    width: 10
+  - name: PR3
+    type: F
+    width: 10
+  - name: PR4
+    type: F
+    width: 10
+  - name: PR5
+    type: F
+    width: 10
+  - name: PR6
+    type: F
+    width: 10
+  - name: PR7
+    type: F
+    width: 10
+  - name: PR8
+    type: F
+    width: 10
+- card: '3'
+  fields:
+  - name: T1
+    type: F
+    width: 10
+  - name: T2
+    type: F
+    width: 10
+  - name: T3
+    type: F
+    width: 10
+  - name: T4
+    type: F
+    width: 10
+  - name: T5
+    type: F
+    width: 10
+  - name: T6
+    type: F
+    width: 10
+  - name: T7
+    type: F
+    width: 10
+  - name: T8
+    type: F
+    width: 10
+- card: '4'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+  - name: V2
+    type: F
+    width: 10
+  - name: V3
+    type: F
+    width: 10
+  - name: V4
+    type: F
+    width: 10
+  - name: V5
+    type: F
+    width: 10
+  - name: V6
+    type: F
+    width: 10
+  - name: V7
+    type: F
+    width: 10
+  - name: V8
+    type: F
+    width: 10
+- card: '5'
+  fields:
+  - name: E1
+    type: F
+    width: 10
+  - name: E2
+    type: F
+    width: 10
+  - name: E3
+    type: F
+    width: 10
+  - name: E4
+    type: F
+    width: 10
+  - name: E5
+    type: F
+    width: 10
+  - name: E6
+    type: F
+    width: 10
+  - name: E7
+    type: F
+    width: 10
+  - name: E8
+    type: F
+    width: 10
+- card: '6'
+  fields:
+  - name: ALPHA1
+    type: F
+    width: 10
+  - name: ALPHA2
+    type: F
+    width: 10
+  - name: ALPHA3
+    type: F
+    width: 10
+  - name: ALPHA4
+    type: F
+    width: 10
+  - name: ALPHA5
+    type: F
+    width: 10
+  - name: ALPHA6
+    type: F
+    width: 10
+  - name: ALPHA7
+    type: F
+    width: 10
+  - name: ALPHA8
+    type: F
+    width: 10
+remarks: 'Volumetric behavior is treated as linear elastic. The deviatoric strain rate is considered to be the sum of elastic
+  and viscous strain rates: ε̇total ′ = ε̇elastic ′ + ε̇viscous ′ = σ̇′ 2G+ σ′ 2v , where G is the elastic shear modulus,
+  v is the viscosity coefficient, and bold indicates a tensor. The stress increment over one timestep dt is dσ′ = 2Gε̇totaldt−G
+  υdt σ′ . The stress before the update is used for σ′. For shell elements the through-thickness strain rate is calculated
+  as follows: dσ33 = 0 = K(ε̇11 + ε̇22 + ε̇33)dt+ 2Gε′̇ 33dt−G υdtσ′ 33 , where the subscript 33 denotes the through-thickness
+  direction and K is the elastic bulk modulus. This leads to: ε̇33 = −a(ε̇11 + ε̇22) + bp a= (K−2 3 G) (K+ 4 3 G) b= Gdt υ(K+
+  4 3 G) in which p is the pressure defined as the negative of the hydrostatic stress. The variation of viscosity with temperature
+  can be defined in any one of the 3 ways. i) Constant, V= V0. Do not define constants, A, B, and C, or the piecewise curve
+  (leave Card 4 blank). ii) V= V0 × 10( A T−B+C) iii) Piecewise curve: define the variation of viscosity with temperature.
+  NOTE: Viscosity is inactive during dynamic relaxation.'
+related:
+- '*DEFINE_CURVE'
+- '*MAT_ELASTIC_WITH_VISCOSITY'
+- '*PART'
+notes: ''

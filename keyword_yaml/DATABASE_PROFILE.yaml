@@ -1,0 +1,63 @@
+keyword: '*DATABASE_PROFILE'
+category: DATABASE
+pages:
+- 1822
+- 1824
+purpose: Plot the distribution or profile of a data along x, y, or z-direction.
+cards:
+- card: '1'
+  fields:
+  - name: DT
+    type: I
+    width: 10
+    default: none
+    desc: Interval time.
+  - name: ID
+    type: I
+    width: 10
+    default: none
+    desc: Set ID.
+  - name: TYPE
+    type: I
+    width: 10
+    default: none
+    desc: 'Set type: EQ.1: node set EQ.2: solid set EQ.3: shell set EQ.4: segment set EQ.5: beam set EQ.6: tshell set'
+  - name: DATA
+    type: I
+    width: 10
+    default: none
+    desc: 'Data type: EQ.1: x-velocity, EQ.2: y-velocity, EQ.3: z-velocity, EQ.4: velocity magnitude, EQ.5: x-acceleration,
+      EQ.6: y-acceleration, EQ.7: z-acceleration, EQ.8: acceleration magnitude, EQ.9: pressure,'
+  - name: DIR
+    type: I
+    width: 10
+    default: none
+    desc: 'Direction: EQ.1: x-direction EQ.2: y-direction EQ.3: z-direction EQ.4: curvilinear (relative distances between
+      elements of set ID are added up in the order defined by the set)'
+  - name: UPDLOC
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag to update the set location: EQ.0: only the initial position of set ID is considered. EQ.1: the positions of
+      the elements composing the set are updated each DT.'
+  - name: MMG
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Multi-Material ALE group ID. See Remark 2. GT.0: Multi-Material ALE group ID LT.0: |MMG| is the ID of a *SET_MULTI-MATERIAL_-'
+remarks: 1. File Description. At a given time T the profile is written in a file named profile_DATA_DIR_timeT.xy (DATA and
+  DIR are replaced by the data and direction names respectively). The file has a xyplot format that LS-PrePost can read and
+  plot. For example, DATA = 9, DIR = 2, and DT = 0.1 sec will save a pressure profile at t= 0.0 sec in profile_pressure_y_time0.0.xy,
+  at t= 0.1 sec in profile_pressure_y_time0.1.xy, at t= 0.2 sec in profile_pressure_y_time0.2.xy. The stresses are output
+  for each integration point. The shell strains are output for the innermost and outermost integration points if STRFLG =
+  1 in *DATABASE_EXTENT_BINARY. For stresses and shell strains, the integration point rank is appended to the data names in
+  the filename. 2. Multi-Material ALE Model. For the case of a multi-material ALE model (elform = 11 in *SECTION_SOLID or
+  *SECTION_ALE2D or *SECTION_- ALE1D), an element can contain several materials with each material being associated with its
+  own pressures and stresses. By default element data is volume averaged before being written out; however, when the multi-material
+  group field, MMG, is set, then element data are output only for the specified materials.
+related:
+- '*DATABASE_EXTENT_BINARY'
+- '*SECTION_ALE2D'
+- '*SECTION_SOLID'
+- '*SET_MULTI'
+notes: ''

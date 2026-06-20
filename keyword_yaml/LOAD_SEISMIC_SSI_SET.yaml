@@ -1,0 +1,91 @@
+keyword: '*LOAD_SEISMIC_SSI_SET'
+category: LOAD
+pages:
+- 2884
+- 2887
+purpose: Apply earthquake load due to free-field earthquake ground motion at certain locations — defined by either nodes or
+  coordinates — on a soil-structure interface, for use in earthquake soil-structure interaction analysis. The specified motions
+  are used to compute a set of effective forces in the soil elements adjacent to the soil-structure interface, according to
+  the effective seismic input–domain reduction method [Bielak and Christiano (1984)].
+cards:
+- card: 1a
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    default: none
+    desc: Soil-structure interface ID.
+  - name: TYPEID
+    type: I
+    width: 10
+    default: none
+    desc: Node ID (NID in *NODE) or nodal set ID (SID in *SET_NODE).
+  - name: GMX
+    type: I
+    width: 10
+    default: none
+    desc: Acceleration load curve or ground motion ID for motion in the (local) x-direction.
+  - name: GMY
+    type: I
+    width: 10
+    default: none
+    desc: Acceleration load curve or ground motion ID for motion in the (local) y-direction.
+  - name: GMZ
+    type: I
+    width: 10
+    default: none
+    desc: Acceleration load curve or ground motion ID for motion in the (local) z-direction.
+- card: '2'
+  fields:
+  - name: SF
+    type: F
+    width: 10
+    default: '1.'
+    desc: Ground motion scale factor.
+  - name: CID
+    type: I
+    width: 10
+    default: '0'
+    desc: Coordinate system ID; see *DEFINE_COORDINATE_SYSTEM.
+  - name: BIRTH
+    type: F
+    width: 10
+    default: '0.'
+    desc: Time at which specified ground motion is activated.
+  - name: DEATH
+    type: F
+    width: 10
+    default: '1028'
+    desc: 'Time at which specified ground motion is removed: EQ.0.0: default set to 1028'
+  - name: ISG
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Definition of soil-structure interface: EQ.0: SSID is ID for soil-structure interface defined by *INTER- FACE_SSI_ID
+      for non-matching mesh between soil and structure. EQ.1: SSID is the ID of the segment set on the soil side of the soil-structure
+      interface. This segment set should be ori-'
+  - name: IGM
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Specification of ground motions GMX, GMY, GMZ: EQ.0: Ground motions are specified as acceleration load curves.
+      See *DEFINE_CURVE EQ.1: Both ground accelerations and velocities specified using *DEFINE_GROUND_MOTION.'
+remarks: '1. Ground Motion at Soil-Structure Interface. The ground motion at any node on a soil-structure interface is computed
+  as follows: a) If the node coincides with a location where ground motion is specified, that ground motion is used for that
+  node. b) If the node does not coincide with a location where ground motion is specified, the ground motion at that node
+  along a particular degree-offreedom is taken as a weighted average of all the ground motions specified on the interface
+  along that degree-of-freedom, where the weights are inversely proportional to the distance of the node from the ground motion
+  location. 2. Multiple Ground Motions. Multiple ground motions specified at the same location are added together to obtain
+  the resultant ground motion at that location. 3. Spatially-Uniform Ground Motion. Spatially-uniform ground motion may be
+  specified on a soil-structure interface by specifying the ground motion at only one location on that interface. Specifying
+  the ground motion at more than one point on a soil-structure interface results in spatially-varying ground motion on that
+  interface.'
+related:
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_CURVE'
+- '*DEFINE_GROUND_MOTION'
+- '*INTER'
+- '*LOAD'
+- '*NODE'
+- '*SET_NODE'
+notes: ''

@@ -1,0 +1,48 @@
+keyword: '*ICFD_INITIAL'
+category: ICFD
+pages:
+- 436
+- 436
+purpose: Simple initialization of velocity and temperature within a volume.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part ID for the volume elements or the surface elements where the values are initialized (see *ICFD_PART_VOL and
+      *ICFD_- PART). PID = 0 to assign the initial condition to all nodes at once. Vx x coordinate for the velocity. Vy y
+      coordinate for the velocity. Vz z coordinate for the velocity. T Initial temperature. P Initial Pressure.
+  - name: Vx
+    type: F
+    width: 10
+    default: none
+  - name: Vy
+    type: F
+    width: 10
+    default: none
+  - name: Vz
+    type: F
+    width: 10
+    default: none
+  - name: T
+    type: F
+    width: 10
+    default: none
+  - name: P
+    type: F
+    width: 10
+    default: none
+  - name: DFUNC
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Option to define initial conditions using *DEFINE_FUNCTION EQ.0: Turned off. EQ.1: Turned on. All previous flags
+      for initial velocity, pressure and temperature now refer to *DEFINE_FUNC- TION IDs. The following parameters are allowed
+      : f(x, y, z), allowing to define initial profiles function of coordinates.'
+related:
+- '*DEFINE_FUNC'
+- '*DEFINE_FUNCTION'
+- '*ICFD_PART_VOL'
+notes: ''

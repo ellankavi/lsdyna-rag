@@ -1,0 +1,111 @@
+keyword: '*MAT_111'
+category: MAT
+pages:
+- 759
+- 761
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density G Shear modulus A Normalized cohesive strength B Normalized pressure hardening
+  - name: G
+    type: F
+    width: 10
+  - name: A
+    type: F
+    width: 10
+  - name: B
+    type: F
+    width: 10
+  - name: C
+    type: F
+    width: 10
+  - name: N
+    type: F
+    width: 10
+  - name: FC
+    type: F
+    width: 10
+    desc: Quasi-static uniaxial compressive strength T Maximum tensile hydrostatic pressure
+- card: '2'
+  fields:
+  - name: T
+    type: F
+    width: 10
+  - name: EPS0
+    type: F
+    width: 10
+    desc: Quasi-static threshold strain rate. See *MAT_015.
+  - name: EFMIN
+    type: F
+    width: 10
+    desc: Amount of plastic strain before fracture
+  - name: SFMAX
+    type: F
+    width: 10
+    desc: Normalized maximum strength
+  - name: PC
+    type: F
+    width: 10
+    desc: Crushing pressure
+  - name: UC
+    type: F
+    width: 10
+    desc: Crushing volumetric strain
+  - name: PL
+    type: F
+    width: 10
+    desc: Locking pressure
+  - name: UL
+    type: F
+    width: 10
+    desc: Locking volumetric strain
+- card: '3'
+  fields:
+  - name: D1
+    type: F
+    width: 10
+    desc: Damage constant
+  - name: D2
+    type: F
+    width: 10
+    desc: Damage constant
+  - name: K1
+    type: F
+    width: 10
+    desc: Pressure constant
+  - name: K2
+    type: F
+    width: 10
+    desc: Pressure constant
+  - name: K3
+    type: F
+    width: 10
+    desc: Pressure constant
+  - name: FS
+    type: F
+    width: 10
+    desc: 'Failure type: LT.0.0: Fail if damage strength < 0 EQ.0.0: Fail if P∗+ T∗≤0 (tensile failure) GT.0.0: Fail if the
+      effective plastic strain > FS'
+remarks: 'The normalized equivalent stress is defined as σ∗= σ fc′ , where σ is the actual equivalent stress, and fc ′ is
+  the quasi-static uniaxial compressive strength. The expression is defined as: σ∗= [A(1 −D) + BP∗N][1 + Cln(ε̇∗)] . where
+  D is the damage parameter, P∗= Pfc ′ ⁄ is the normalized pressure and ε̇∗= ε̇ ε̇0 ⁄ is the dimensionless strain rate. The
+  model incrementally accumulates damage, D, both from equivalent plastic strain and plastic volumetric strain, and is expressed
+  as D= ∑ Δεp+ Δμp D1(P∗+ T∗)D2 . Here, Δεp and Δμp are the equivalent plastic strain and plastic volumetric strain, D1and
+  D2 are material constants and T∗= Tfc ′ ⁄ is the normalized maximum tensile hydrostatic pressure. The damage strength, DS,
+  is defined in compression when P∗ > 0 as DS = fc ′ min[SFMAX, A(1 −D) + BP∗N] [1 + C∗ln(ε̇∗)] or in tension if P∗ < 0, as
+  DS = fc ′ max [0, A(1 −D) −A(P∗ T)] [1 + C∗ln(ε̇∗)] . The pressure for fully dense material is expressed as P= K1μ̅̅̅ +
+  K2μ̅̅̅2 + K3μ̅̅̅3 , where K1 , K2 and K3 are material constants and the modified volumetric strain is defined as μ̅̅̅ =
+  μ−μlock 1 + μlock , where μlock is the locking volumetric strain.'
+related:
+- '*MAT_015'
+- '*MAT_JOHNSON_HOLMQUIST_CONCRETE'
+- '*PART'
+notes: ''

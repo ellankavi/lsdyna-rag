@@ -1,0 +1,177 @@
+keyword: '*MAT_VEGTER'
+category: MAT
+pages:
+- 935
+- 941
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Material density E Elastic Young's modulus
+  - name: E
+    type: F
+    width: 10
+  - name: PR
+    type: F
+    width: 10
+    desc: 'Poisson''s ratio N |N| is the order of the Fourier series (meaning number of test groups minus one). The minimum
+      number for |N| is 2, and the maximum is 12. GE.0.0: Explicit cutting-plane return mapping algorithm LT.0.0: Fully implicit
+      return mapping algorithm (more robust)'
+  - name: N
+    type: F
+    width: 10
+  - name: FBI
+    type: F
+    width: 10
+    desc: Normalized yield stress σbi for equi-biaxial test
+  - name: RBI0
+    type: F
+    width: 10
+    desc: Strain ratio σbi(0°) = ε̇2(0°)/ε̇1(0°) for equi-biaxial test in the rolling direction
+  - name: LCID
+    type: F
+    width: 10
+    desc: Load curve ID or Table ID. If defined, SYS, SIP, SHS, SHL, ESH, and E0 are ignored. Load Curve. When LCSS is a load
+      curve ID, it is taken as defining effective stress as a function of effective plastic strain. Tabular Data. The table
+      ID defines for each strain rate value a load curve ID giving the stress as a function effective plastic strain for that
+      strain rate. Linear interpolation between the discrete strain rates is used by default. Logarithmically Defined Tables.
+      A way to invoke logarithmic interpolation between discrete strain rates is described as follows. If the first value
+      in the table is negative, LS-DYNA assumes that all the table values represent the natural logarithm of a strain rate.
+- card: '2'
+  fields:
+  - name: SYS
+    type: F
+    width: 10
+    desc: Static yield stress, σ0
+  - name: SIP
+    type: F
+    width: 10
+    desc: Stress increment parameter, Δσm
+  - name: SHS
+    type: F
+    width: 10
+    desc: Strain hardening parameter for small strain, β
+  - name: SHL
+    type: F
+    width: 10
+    desc: Strain hardening parameter for larger strain, Ω
+  - name: ESH
+    type: F
+    width: 10
+    desc: Exponent for strain hardening, n
+  - name: E0
+    type: F
+    width: 10
+    desc: Initial plastic strain, ε0
+  - name: ALPHA
+    type: F
+    width: 10
+    desc: Distribution of hardening used in the curve-fitting, α. α= 0 is pure kinematic hardening while α= 1 provides pure
+      isotropic hardening.
+  - name: LCID2
+    type: F
+    width: 10
+    desc: Curve ID. The curve defines Young's modulus scaling factor with respect to the plastic strain. By default, the Young's
+      modulus is assumed to remain constant. Effective value is between 0 and 1.
+- card: '3'
+  fields:
+  - name: AOPT
+    type: F
+    width: 10
+    desc: 'Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description):'
+- card: '4'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+  - name: YP
+    type: F
+    width: 10
+  - name: ZP
+    type: F
+    width: 10
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+- card: '5'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+  - name: V2
+    type: F
+    width: 10
+  - name: V3
+    type: F
+    width: 10
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+  - name: BETA
+    type: F
+    width: 10
+    desc: Material angle in degrees for AOPT = 0 and 3. BETA may be overwritten on the element card; see *ELEMENT_SHELL_BETA.
+- card: '6'
+  fields:
+  - name: FUN-i
+    type: F
+    width: 10
+  - name: RUN-i
+    type: F
+    width: 10
+  - name: FPS1-i
+    type: F
+    width: 10
+  - name: FPS2-i
+    type: F
+    width: 10
+  - name: FSH-i
+    type: F
+    width: 10
+remarks: 'The Vegter yield locus is section-wise defined by quadratic Bézier interpolation functions. Each individual curve
+  uses 2 reference points and a hinge point in the principal plane stress space; see Figure M136-1. The mathematical description
+  of the Bézier interpolation is given by: (σ1 σ2) = (σ1 σ2) 0 + 2μ[(σ1 σ2) 1 −(σ1 σ2) 0] + μ2 [(σ1 σ2) 2 + (σ1 σ2) 0 −2(σ1
+  σ2) 1] , where (σ1, σ2)0 is the first reference point, (σ1, σ2)1 is the hinge point, and (σ1, σ2)2 is the second reference
+  point. μ is a parameter which determines the location on the curve (0 ≤μ≤1). Figure M136-2. Vegter yield surface. Four characteristic
+  stress states are selected as reference points: the equi-biaxial point (σbi, σbi), the plane strain point (σps1, σps2),
+  the uniaxial point (σun, 0) and the pure shear point (σsh, −σsh); see Figure M136-2. Between the 4 stress points, 3 Bézier
+  curves are used to interpolate the yield locus. Symmetry conditions are used to construct the complete surface. The yield
+  locus in Figure M136-2 shows the reference points of experiments for one specific direction. The reference points can also
+  be determined for other angles to the rolling direction (planar angle θ). For example, if N = 2 is chosen, normalized yield
+  stresses for directions 0°, 45°, and 90° should be defined. A Fourier series is used to interpolate intermediate angles
+  between the measured points. The Vegter yield function with isotropic hardening (ALPHA = 1) is given as: φ= σeq(σ1, σ2,
+  θ) −σy(ε̅p) with the equivalent stress σeq obtained from the appropriate Bézier function related to the current stress state.
+  The uniaxial yield stress σy can be defined as stress-strain curve LCID or alternatively as a functional expression: σy=
+  σ0 + Δσm[β(ε̅p+ ε0) + (1 −e−Ω(ε̅p+ε0)) n] In case of kinematic hardening (ALPHA < 1), the standard stress tensor is replaced
+  by a relative stress tensor, defined as the difference between the stress tensor and a back stress tensor. To determine
+  the yield stress or reference points of the Vegter yield locus, four mechanical tests have to be performed for different
+  directions. A good description about the material characterization procedure can be found in Vegter et al. (2003).'
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_SHELL_BETA'
+- '*MAT_CORUS_VEGTER'
+- '*MAT_VEGTER'
+- '*PART'
+notes: ''

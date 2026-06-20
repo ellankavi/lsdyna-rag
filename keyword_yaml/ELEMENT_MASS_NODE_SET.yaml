@@ -1,0 +1,37 @@
+keyword: '*ELEMENT_MASS_NODE_SET'
+category: ELEMENT
+pages:
+- 2289
+- 2289
+purpose: 'Define a lumped mass element assigned to a nodal point or equally distributed to the nodes of a node set. (Note:
+  NODE_SET option is available starting with the R3 release of Version 971.)'
+cards:
+- card: '1'
+  fields:
+  - name: EID
+    type: I
+    width: 8
+    default: none
+    desc: Element ID. A unique number is recommended. The nodes in a node set share the same element ID.
+  - name: ID
+    type: I
+    width: 8
+    default: none
+    desc: Node ID or node set ID if the NODE_SET option is active. This is the node or node set to which the mass is assigned.
+  - name: MASS
+    type: F
+    width: 16
+    default: '0.'
+    desc: Mass value. When the NODE_SET option is active, the mass is equally distributed to all nodes in a node set.
+  - name: PID
+    type: I
+    width: 8
+    default: '0'
+    desc: Part ID. This input is optional.
+remarks: 1. Kinetic Energy Output. Kinetic energy of lumped mass elements is output as kinetic energy of part 0 in matsum
+  (*DATABASE_MATSUM) if IERODE is set to 1 on *CONTROL_OUTPUT.
+related:
+- '*CONTROL_OUTPUT'
+- '*DATABASE_MATSUM'
+- '*ELEMENT'
+notes: ''

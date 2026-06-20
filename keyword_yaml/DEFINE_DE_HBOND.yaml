@@ -1,0 +1,53 @@
+keyword: '*DEFINE_DE_HBOND'
+category: DEFINE
+pages:
+- 2011
+- 2014
+purpose: To define a heterogeneous bond model for discrete element sphere (DES). (This command, along with *INTERFACE_DE_HBOND,
+  are no longer being developed.)
+cards:
+- card: '1'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    default: none
+    desc: DES nodes
+  - name: STYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Set type for SID: EQ.0: DES node set EQ.1: DES node EQ.2: DES part set EQ.3: DES part'
+  - name: HBDFM
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Bond formulation: EQ.1: (Reserved) EQ.2: Nonlinear heterogeneous bond formulation for fracture analysis based on
+      the general material models defined in the material cards. DES elements with different material models can be defined
+      within one bond.'
+  - name: IDIM
+    type: I
+    width: 10
+    default: '3'
+    desc: 'Space dimension for DES bonds: EQ.2: For 2D plane strain problems EQ.3: For 3D problems'
+- card: '2'
+  fields:
+  - name: PRECRK
+    type: I
+    width: 10
+    default: none
+    desc: Shell set, define 3D surfaces of the pre-crack
+  - name: CKTYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'EQ.0: Part set EQ.1: Part'
+  - name: ITFID
+    type: I
+    width: 10
+    default: '0'
+    desc: ID of the interface *INTERFACE_DE_HBOND, which defines different failure models for the heterogeneous bonds within
+      each part and between two parts respectively.
+related:
+- '*INTERFACE_DE_HBOND'
+notes: ''

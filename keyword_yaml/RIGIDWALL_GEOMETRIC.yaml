@@ -1,0 +1,215 @@
+keyword: '*RIGIDWALL_GEOMETRIC'
+category: RIGIDWALL
+pages:
+- 3036
+- 3045
+purpose: Define a rigid wall with an analytically described form. Four forms are possible. A prescribed motion is optional.
+  For general rigid bodies with arbitrary surfaces and motion, refer to the *CONTACT_ENTITY definition. This option is for
+  treating contact between rigid and deformable surfaces only.
+cards:
+- card: '1'
+  fields:
+  - name: NSID
+    type: I
+    width: 10
+    default: '{all}'
+    desc: 'Nodal set ID containing slave nodes; see *SET_NODE: EQ.0: all nodes are slave to rigid wall.'
+  - name: NSIDEX
+    type: I
+    width: 10
+    default: '{∅}'
+    desc: Nodal set ID containing nodes exempted as slave nodes; see *SET_NODE.
+  - name: BOXID
+    type: I
+    width: 10
+    default: '{∅}'
+    desc: If defined, only nodes in box are included as slave nodes to rigid wall.
+  - name: BIRTH
+    type: F
+    width: 10
+    default: '0.'
+    desc: Birth time of rigid wall. The time values of the load curves that control the motion of the wall are offset by the
+      birth time.
+  - name: DEATH
+    type: F
+    width: 10
+    default: '1020'
+    desc: Death time of rigid wall. At this time the wall is deleted from the calculation. If dynamic relaxation is active
+      at the beginning of the calculation and if BIRTH = 0.0, the death time is ignored during the dynamic relaxation.
+- card: '2'
+  fields:
+  - name: XT
+    type: F
+    width: 10
+    default: '0.'
+    desc: x-coordinate of tail of any outward drawn normal vector, n, originating on wall (tail) and terminating in space
+      (head); see Figure 36-1.
+  - name: YT
+    type: F
+    width: 10
+    default: '0.'
+    desc: y-coordinate of tail of normal vector n
+  - name: ZT
+    type: F
+    width: 10
+    default: '0.'
+    desc: z-coordinate of tail of normal vector n
+  - name: XH
+    type: F
+    width: 10
+    default: '0.'
+    desc: x-coordinate of head of normal vector n
+  - name: YH
+    type: F
+    width: 10
+    default: '0.'
+    desc: y-coordinate of head of normal vector n
+  - name: ZH
+    type: F
+    width: 10
+    default: '0.'
+    desc: z-coordinate of head of normal vector n
+  - name: FRIC
+    type: F
+    width: 10
+    default: '0.'
+    desc: 'Coulomb friction coefficient, except as noted below: EQ.0.0: Frictionless sliding after contact EQ.1.0: Stick condition
+      after contact Flat Rigidwall Card. Card 3 for FLAT keyword option. A plane with a finite size or with an infinite size
+      can be defined; see Figure 36-1. The vector m is computed as the vector cross product n× l. The origin, which is the
+      tail (the start) of the normal vector, is the corner point of the finite size plane.'
+- card: 3a
+  fields:
+  - name: XHEV
+    type: F
+    width: 10
+    default: '0.'
+    desc: x-coordinate of head of edge vector l, see Figure 36-1.
+  - name: YHEV
+    type: F
+    width: 10
+    default: '0.'
+    desc: y-coordinate of head of edge vector l
+  - name: ZHEV
+    type: F
+    width: 10
+    default: '0.'
+    desc: z-coordinate of head of edge vector l
+  - name: LENL
+    type: F
+    width: 10
+    default: infinity
+    desc: Length of l edge. A zero value defines an infinite size plane.
+  - name: LENM
+    type: F
+    width: 10
+    default: infinity
+    desc: Length of m edge. A zero value defines an infinite size plane.
+- card: 3b
+  fields:
+  - name: XHEV
+    type: F
+    width: 10
+    default: none
+    desc: x-coordinate of head of edge vector l, see Figure 36-1.
+  - name: YHEV
+    type: F
+    width: 10
+    default: '0.'
+    desc: y-coordinate of head of edge vector l
+  - name: ZHEV
+    type: F
+    width: 10
+    default: '0.'
+    desc: z-coordinate of head of edge vector l
+  - name: LENL
+    type: F
+    width: 10
+    default: infinity
+    desc: Length of l edge. A zero value defines an infinite size plane.
+  - name: LENM
+    type: F
+    width: 10
+    default: infinity
+    desc: Length of m edge. A zero value defines an infinite size plane.
+  - name: LENP
+    type: F
+    width: 10
+    default: infinity
+    desc: Length of prism in the direction negative to n; see Figure 36-1. Cylindrical Rigidwall Card. Required card for CYLINDER
+      keyword option that is input after Card 2. The tail of n specifies the top plane of the cylinder. The length is defined
+      in the direction negative to n. See Figure 36-1.
+- card: 3c
+  fields:
+  - name: RADCYL
+    type: F
+    width: 10
+    default: none
+    desc: Radius of cylinder
+  - name: LENCYL
+    type: F
+    width: 10
+    default: infinity
+    desc: Length of cylinder; see Figure 36-1. Only if a value larger than zero is specified is a finite length assumed.
+  - name: NSEGS
+    type: I
+    width: 10
+    default: '0'
+    desc: Number of subsections along cylinder to output forces for postprocessing. The force vector for each subsection is
+      output to rwforc. This gives a better idea of the force distribution along the length of the cylinder.
+- card: 3d
+  fields:
+  - name: RADSPH
+    type: F
+    width: 10
+    default: '0.'
+- card: '4'
+  fields:
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+  - name: OPT
+    type: I
+    width: 10
+    default: '0'
+  - name: VX
+    type: F
+    width: 10
+    default: none
+  - name: VY
+    type: F
+    width: 10
+    default: none
+  - name: VZ
+    type: F
+    width: 10
+    default: none
+- card: '5'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: see_below
+  - name: RO
+    type: I
+    width: 10
+    default: 10-9
+  - name: E
+    type: I
+    width: 10
+    default: 10-4
+  - name: PR
+    type: F
+    width: 10
+    default: '0.3'
+related:
+- '*CONTACT_ENTITY'
+- '*DEFINE_BOX'
+- '*DEFINE_CURVE'
+- '*RIGID'
+- '*RIGIDWALL_GEO'
+- '*RIGIDWALL_GEOMETRIC_CYLINDER'
+- '*RIGIDWALL_GEOMETRIC_SHAPE'
+- '*RIGIDWALL_GEOMETRIC_SPHERE_MOTION'
+- '*SET_NODE'
+notes: ''

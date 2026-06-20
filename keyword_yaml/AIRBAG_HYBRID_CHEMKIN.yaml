@@ -1,0 +1,115 @@
+keyword: '*AIRBAG_HYBRID_CHEMKIN'
+category: AIRBAG
+pages:
+- 444
+- 450
+purpose: ''
+cards:
+- card: '3'
+  fields:
+  - name: LCIDM
+    type: I
+    width: 10
+    desc: 'Load curve specifying input mass flow rate as a function of time: GT.0: piece wise linear interpolation LT.0: cubic
+      spline interpolation'
+  - name: LCIDT
+    type: I
+    width: 10
+    desc: 'Load curve specifying input gas temperature as a function of time: GT.0: piece wise linear interpolation LT.0:
+      cubic spline interpolation'
+  - name: NGAS
+    type: I
+    width: 10
+    desc: Number of gas inputs to be defined below (including initial air)
+  - name: DATA
+    type: I
+    width: 10
+    desc: 'Thermodynamic database (see remarks): EQ.1: NIST database (3 additional property cards are required below) EQ.2:
+      CHEMKIN database (no additional property cards are required) EQ.3: Polynomial data (1 additional property card is required
+      below)'
+  - name: ATMT
+    type: F
+    width: 10
+    desc: Atmospheric temperature
+  - name: ATMP
+    type: F
+    width: 10
+    desc: Atmospheric pressure
+  - name: RG
+    type: F
+    width: 10
+    desc: Universal gas constant
+- card: '4'
+  fields:
+  - name: HCONV
+    type: F
+    width: 10
+    default: '0.'
+    desc: Effective heat transfer coefficient between the gas in the air bag and the environment at temperature ATMT. If HCONV
+      < 0, then HCONV defines a load curve of data pairs (time, hconv).
+- card: '5'
+  fields:
+  - name: C23
+    type: F
+    width: 10
+    default: '0.'
+    desc: Vent orifice coefficient
+  - name: A23
+    type: F
+    width: 10
+    default: '0.'
+    desc: Vent orifice area
+- card: '6'
+  fields:
+  - name: CHNAME
+    type: A
+    width: 10
+    default: none
+    desc: Chemical symbol for this gas species (e.g., N2 for nitrogen, AR for argon). Required for DATA = 2 (CHEMKIN), optional
+      for DATA = 1 or DATA = 3.
+  - name: MW
+    type: F
+    width: 10
+    default: none
+    desc: Molecular weight of this gas species.
+  - name: LCIDN
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve specifying the input mole fraction versus time for this gas species. If > 0, FMOLE is not used.
+  - name: FMOLE
+    type: F
+    width: 10
+    default: none
+    desc: Mole fraction of this gas species in the inlet stream.
+  - name: FMOLET
+    type: F
+    width: 10
+    default: '0.'
+    desc: Initial mole fraction of this gas species in the tank. NIST Data Cards. Include this card if DATA = 1. The required
+      data can be found on the NIST web site at http://webbook.nist.gov/chemistry/.
+- card: 7b
+  fields:
+  - name: A
+    type: F
+    width: 10
+    default: none
+  - name: B
+    type: F
+    width: 10
+    default: '0.'
+  - name: C
+    type: F
+    width: 10
+    default: '0.'
+  - name: D
+    type: F
+    width: 10
+    default: '0.'
+  - name: E
+    type: F
+    width: 10
+    default: '0.'
+related:
+- '*AIRBAG_INTERACTION'
+notes: ''

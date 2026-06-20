@@ -1,0 +1,71 @@
+keyword: '*ELEMENT_SEATBELT_PRETENSIONER'
+category: ELEMENT
+pages:
+- 2300
+- 2305
+purpose: Define seat belt pretensioner. A combination with sensors and retractors is also possible.
+cards:
+- card: '1'
+  fields:
+  - name: SBPRID
+    type: I
+    width: 8
+    default: none
+    desc: Pretensioner ID. A unique number has to be used.
+  - name: SBPRTY
+    type: I
+    width: 8
+    default: none
+    desc: 'Pretensioner type (see Activation): EQ.1: pyrotechnic retractor with force limits (see Type 1), EQ.2: pre-loaded
+      spring becomes active (see Types 2 and 3), EQ.3: lock spring removed (see Types 2 and 3), EQ.4: force as a function
+      of time retractor (see Type 4). EQ.5: pyrotechnic retractor (old type in version 950) but with optional force limiter,
+      LMTFRC (see Type 1 and Type 5). EQ.6: combination of types 4 and 5 as described in Type 6 below. EQ.7: independent pretensioner/retractor
+      (see Type 7). EQ.8: energy as a function of time retractor pretensioner with optional force limiter, LMTFRC (see Type
+      8).'
+  - name: SBSID1
+    type: I
+    width: 8
+    default: '0'
+    desc: Sensor 1, see *ELEMENT_SEATBELT_SENSOR. See Activation.
+  - name: SBSID2
+    type: I
+    width: 8
+    default: '0'
+    desc: Sensor 2, see *ELEMENT_SEATBELT_SENSOR.
+  - name: SBSID3
+    type: I
+    width: 8
+    default: '0'
+    desc: Sensor 3, see *ELEMENT_SEATBELT_SENSOR.
+  - name: SBSID4
+    type: I
+    width: 8
+    default: '0'
+    desc: Sensor 4, see *ELEMENT_SEATBELT_SENSOR.
+- card: '2'
+  fields:
+  - name: SBRID
+    type: I
+    width: 8
+    default: '0'
+    desc: Retractor number (SBPRTY = 1, 4, 5, 6, 7 or 8) or spring element number (SBPRTY = 2, 3 or 9).
+  - name: TIME
+    type: F
+    width: 8
+    default: '0.0'
+    desc: Time between sensor triggering and pretensioner acting.
+  - name: PTLCID
+    type: I
+    width: 8
+    default: '0'
+    desc: Load curve for pretensioner (Time after activation, Pull-in) (SBPRTY = 1, 4, 5, 6, 7, 8 or 9).
+  - name: LMTFRC
+    type: F
+    width: 8
+    default: '0'
+    desc: 'Optional limiting force for retractor type 5 or 8. If zero, this option is ignored. Activation: To activate the
+      pretensioner, the following sequence of events must occur: 1. Any one of up to four sensors must be triggered. 2. Then
+      a user-defined time delay occurs. 3. Then the pretensioner acts. At least one sensor should be defined.'
+related:
+- '*ELEMENT_SEATBELT_SENSOR'
+notes: ''

@@ -1,0 +1,52 @@
+keyword: '*CHEMISTRY_MODEL'
+category: CHEMISTRY
+pages:
+- 130
+- 131
+purpose: Identifies the files that define a Chemkin chemistry model.
+cards:
+- card: '1'
+  fields:
+  - name: MODELID
+    type: I
+    width: 10
+    default: none
+    desc: Identifier for this Chemkin-based chemistry model..
+  - name: JACSEL
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Selects the form of the Jacobian matrix for use in the source term. EQ.1: Fully implicit (default) EQ.2: Simplified
+      implicit'
+  - name: ERRLIM
+    type: F
+    width: 10
+    default: '1.0e-3'
+    desc: Allowed error in element balance in a chemical reaction.
+- card: '2'
+  fields:
+  - name: FILE1
+    type: A
+    width: 10
+    desc: Name of the file containing the Chemkin-compatible input.
+  - name: null
+    type: Thermodynamics Database File Card.
+    width: 10
+- card: '3'
+  fields:
+  - name: FILE2
+    type: A
+    width: 10
+    desc: Name of the file containing the chemistry thermodynamics database.
+  - name: null
+    type: Transport Properties Database File Card.
+    width: 10
+- card: '4'
+  fields:
+  - name: FILE3
+    type: A
+    width: 10
+    desc: Name of the file containing the chemistry transport properties database.
+related:
+- '*CHEMISTRY'
+notes: ''

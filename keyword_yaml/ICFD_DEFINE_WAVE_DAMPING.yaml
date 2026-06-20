@@ -1,0 +1,47 @@
+keyword: '*ICFD_DEFINE_WAVE_DAMPING'
+category: ICFD
+pages:
+- 434
+- 435
+purpose: This keyword defines a damping zone for free surface waves.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Point ID defining the start of the damping layer.
+  - name: NID
+    type: I
+    width: 10
+    default: none
+    desc: Normal ID defined using ICFD_DEFINE_POINT and pointing to the outgoing direction of the damping layer. L Length
+      of damping layer. If no is value specified, the damping layer will have a length corresponding to five element lengths.
+      F1/F2 Linear and quadratic damping factor terms. N Damping term factor.
+  - name: L
+    type: F
+    width: 10
+  - name: F1
+    type: F
+    width: 10
+    default: '10'
+  - name: F2
+    type: F
+    width: 10
+    default: '10'
+  - name: N
+    type: I
+    width: 10
+    default: '1'
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID acting as temporal scale factor on damping term.
+remarks: '1. The damping is achieved by adding a source term to the momentum equations : sd= w (f1 + f2|u|) u with w the weight
+  function : w= eγ−1 e−1 and γ the blending function which allows a smooth insertion of the source term in the damping layer
+  : γ= ( x−xsd xed−xsd ) n xsd and xed representing the start and end coordinates of the damping zone.'
+related:
+- '*ICFD'
+notes: ''

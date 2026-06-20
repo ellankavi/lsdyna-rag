@@ -1,0 +1,64 @@
+keyword: '*CONTROL_FORMING_INITIAL_THICKNESS'
+category: CONTROL
+pages:
+- 1300
+- 1302
+purpose: Specify a varying thickness field along a specific direction on a sheet blank (shell elements only) as a result of
+  a metal forming process, such as a tailor-rolling, that will be used for an additional metal forming simulation. A related
+  keyword is *ELEMENT_SHELL_THICKNESS.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part ID of the sheet blank to be defined with varying thickness, as in *PART. Currently only 1 PID is allowed.
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: 'Load curve ID defining thickness (ordinate) as a function of distance (abscissa) starting from position coordinates
+      (X0,Y0,Z0) and in the direction of the vector (VX,VY,VZ). See *DEFINE_- CURVE. X0, Y0, Z0 Starting position coordinates
+      VX, VY, VZ Vector components defining the direction of the distance in the load curve Background: Tailor-rolling is
+      a process used to vary the thickness of the blank. A judiciously designed and manufactured tailor-rolled blank will
+      reduce the number of parts (reinforcements) involved in the stamping process, as well as the number tools needed to
+      make them. By reducing the number of spot welds, tailor-rolled pieces also possess superior structural integrity.'
+  - name: X0
+    type: F
+    width: 10
+    default: none
+  - name: Y0
+    type: F
+    width: 10
+    default: none
+  - name: Z0
+    type: F/I
+    width: 10
+    default: none
+  - name: VX
+    type: F
+    width: 10
+    default: none
+  - name: VY
+    type: F
+    width: 10
+    default: none
+  - name: VZ
+    type: F
+    width: 10
+    default: none
+remarks: '1. Thickness Curve. Beyond the last data point LS-DYNA extrapolates the load curve specified in LCID as being constant.
+  2. Overriding Set Thickness. This card overrides thicknesses set with the *SECTION_SHELL keyword. Application Example: A
+  reduced input deck containing a characteristic example of this keyword''s application is given below. In this example the
+  blank is part ID 1. The axis of the load curve starts at position (−295, −607, −43) and the direction along which the load
+  curve sets the thickness is given by (524, 607, 0). For each of the load curve''s abscissa values, t, the corresponding
+  geometrical coordinate is given by: r= ⎣ ⎢⎡−295 −607 −43 ⎦ ⎥⎤+ ⎣ ⎢⎡524 607 0 ⎦ ⎥⎤t For negative values along the load curve,
+  t< 0, and values of t> 101.0, the thickness is extrapolated as a constant value of 0.8, and 0.9, respectively.'
+related:
+- '*CONTROL'
+- '*DEFINE_CURVE'
+- '*ELEMENT_SHELL_THICKNESS'
+- '*PART'
+- '*SECTION_SHELL'
+notes: ''

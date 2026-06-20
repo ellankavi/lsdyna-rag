@@ -1,0 +1,93 @@
+keyword: '*MAT_THERMAL_ORTHOTROPIC'
+category: MAT_THERMAL
+pages:
+- 1852
+- 1853
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: TMID
+    type: A8
+    width: 10
+    desc: Thermal material identification. A unique number or label not exceeding 8 characters must be specified.
+  - name: TRO
+    type: F
+    width: 10
+    desc: 'Thermal density: EQ.0.0: default to structural density'
+  - name: TGRLC
+    type: F
+    width: 10
+    desc: 'Thermal generation rate curve number (see *DEFINE_CURVE): GT.0: function of time EQ.0: use constant multiplier
+      value, TGMULT. LT.0: function of temperature'
+  - name: TGMULT
+    type: F
+    width: 10
+    desc: 'Thermal generation rate multiplier: EQ.0.0: no heat generation'
+  - name: AOPT
+    type: F
+    width: 10
+    desc: 'Material axes definition: EQ.0.0: locally orthotropic with material axes by element nodes N1, N2 and N4 EQ.1.0:
+      locally orthotropic with material axes determined by a point in space and global location of element center EQ.2.0:
+      globally orthotropic with material axes determined by vectors'
+  - name: TLAT
+    type: F
+    width: 10
+    desc: Phase change temperature
+  - name: HLAT
+    type: F
+    width: 10
+    desc: Latent heat
+- card: '2'
+  fields:
+  - name: HC
+    type: F
+    width: 10
+    desc: Specific heat
+  - name: K1
+    type: F
+    width: 10
+    desc: Thermal conductivity, K1, in local x-direction
+  - name: K2
+    type: F
+    width: 10
+    desc: Thermal conductivity, K2, in local y-direction
+  - name: K3
+    type: F
+    width: 10
+    desc: Thermal conductivity, K3, in local z-direction XP, YP, ZP Coordinates of point p for AOPT = 1 A1, A2, A3 Components
+      of vector a for AOPT = 2 D1, D2, D3 Components of vector v for AOPT = 2
+- card: '3'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+  - name: YP
+    type: F
+    width: 10
+  - name: ZP
+    type: F
+    width: 10
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+- card: '4'
+  fields:
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+related:
+- '*DEFINE_CURVE'
+notes: ''

@@ -1,0 +1,51 @@
+keyword: '*DEFINE_COORDINATE_NODES'
+category: DEFINE
+pages:
+- 1902
+- 1903
+purpose: Define a local coordinate system with three node numbers. The local cartesian coordinate system is defined in the
+  following steps. If the primary direction is along the x-axis, then the z-axis is computed from the cross product of x and
+  y̅, z= x× y̅ (see Figure 16-6); the y-axis is, then, computed as y= z× x. A similar procedure applies if the local axis
+  is along the y or z axes.
+cards:
+- card: '1'
+  fields:
+  - name: CID
+    type: I
+    width: 10
+    default: none
+    desc: Coordinate system ID. A unique number has to be defined.
+  - name: N1
+    type: I
+    width: 10
+    default: none
+    desc: ID of node located at local origin.
+  - name: N2
+    type: I
+    width: 10
+    default: none
+    desc: ID of node located along local x-axis if DIR = X, the y-axis if DIR = Y, and along the z-axis if DIR = Z.
+  - name: N3
+    type: I
+    width: 10
+    default: none
+    desc: ID of node located in local x-y plane if DIR = X, the local y-z plane if DIR = Y, and the local z-x plane if DIR
+      = Z.
+  - name: FLAG
+    type: I
+    width: 10
+    default: '0'
+    desc: Set to unity, 1, if the local system is to be updated each time step. Generally, this option when used with nodal
+      SPC's is not recommended since it can cause excursions in the energy balance because the constraint forces at the node
+      may go through a displacement if the node is partially constrained.
+  - name: DIR
+    type: A
+    width: 10
+    default: X
+    desc: Axis defined by node N2 moving from the origin node N1. The default direction is the x-axis.
+remarks: The nodes N1, N2, and N3 must be separated by a reasonable distance and not collinear to avoid numerical inaccuracies.
+  y N N N 1 2 3 y z x Figure 16-6. Definition of local coordinate system using three nodes when the node N2 lies along the
+  x-axis.
+related:
+- '*DEFINE'
+notes: ''

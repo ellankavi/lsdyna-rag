@@ -1,0 +1,300 @@
+keyword: '*AIRBAG_ALE'
+category: AIRBAG
+pages:
+- 456
+- 471
+purpose: The input in this section provides a simplified approach to defining the deployment of the airbag using the ALE capabilities
+  with an option to switch from the initial ALE method to control volume (CV) method (*AIRBAG_HYBRID) at a chosen time. An
+  enclosed airbag (and possibly the airbag canister/compartment and/or a simple representation of the inflator) shell structure
+  interacts with the inflator gas(es). This definition provides a single fluid to structure coupling for the airbag-gas interaction
+  during deployment in which the CV input data may be used directly.
+cards:
+- card: '1'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    default: none
+    desc: Set ID as defined on *AIRBAG card. This set ID contains the Lagrangian elements (segments) which make up the airbag
+      and possibly the airbag canister/compartment and/or a simple representation of the inflator.
+  - name: SIDTYP
+    type: I
+    width: 10
+    default: none
+    desc: 'Set type: EQ.0: Segment set. EQ.1: Part set.'
+  - name: MWD
+    type: F
+    width: 10
+    default: '0'
+    desc: Mass weighted damping factor, D. This is used during the CV phase for *AIRBAG_HYBRID.
+  - name: SPSF
+    type: F
+    width: 10
+    default: '0'
+    desc: Stagnation pressure scale factor, 0 ≤γ≤1. This is used during the CV phase for *AIRBAG_HYBRID.
+- card: '2'
+  fields:
+  - name: ATMOST
+    type: F
+    width: 10
+    default: '0.'
+    desc: Atmospheric ambient temperature. See Remark 2.
+  - name: ATMOSP
+    type: F
+    width: 10
+    default: '0.'
+    desc: Atmospheric ambient pressure. See Remark 2.
+  - name: GC
+    type: F
+    width: 10
+    default: none
+    desc: Universal molar gas constant.
+  - name: CC
+    type: F
+    width: 10
+    default: '1.0'
+    desc: 'Conversion constant. EQ.0: Set to 1.0.'
+  - name: TNKVOL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Tank volume from the inflator tank test or inflator canister volume. See Remark 9 and Card 6. LCVEL = 0 and TNKFINP
+      is defined: TNKVOL is the defined tank. Inlet gas velocity is estimated by LS-DYNA method (testing). LCVEL = 0 and TNKFINP
+      is not defined: TNKVOL is the estimated inflator canister volume inlet gas velocity is estimated automatically by the
+      Lian-Bhalsod- Olovsson method. LCVEL ≠ 0: This must be left blank.'
+  - name: TNKFINP
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Tank final pressure from the inflator tank test data. Only define this parameter for option 1 of TNKVOL definition
+      above. See Remark 9. Coupling Card. See keyword *CONSTRAINED_LAGRANGE_IN_SOLID.
+- card: '3'
+  fields:
+  - name: NQUAD
+    type: I
+    width: 10
+    default: '4'
+    desc: Number of (quadrature) coupling points for coupling Lagrangian slave parts to ALE master solid parts. If NQUAD =
+      n, then n × n coupling points will be parametrically distributed over the surface of each Lagrangian slave segment.
+      See Remark 12.
+  - name: CTYPE
+    type: I
+    width: 10
+    default: '4'
+    desc: 'Coupling type (see Remark 12): EQ.4: (default) penalty coupling with DIREC = 2 implied. EQ.6: penalty coupling
+      in which DIREC is automatically set to DIREC = 1 for the unfolded region and DIREC = 2 for folded region.'
+  - name: PFAC
+    type: F
+    width: 10
+    default: '0.1'
+    desc: 'Penalty factor. PFAC is a scale factor for scaling the estimated stiffness of the interacting (coupling) system.
+      It is used to compute the coupling forces to be distributed on the slave and master parts. See Remark 13. GT.0: Fraction
+      of estimated critical stiffness. LT.0: -PFAC is a load curve ID. The curve defines the relative coupling pressure (y-axis)
+      as a function of the tolerable fluid penetration distance (x-axis).'
+  - name: FRIC
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Coupling coefficient of friction.
+  - name: FRCMIN NORMTYP
+    type: F
+    width: 10
+    default: '0.3'
+  - name: ILEAK
+    type: I
+    width: 10
+    default: '0'
+    desc: Leakage control flag. Default = 2 (with energy compensation).
+  - name: PLEAK
+    type: I
+    width: 10
+    default: '2'
+    desc: Leakage control penalty factor (default = 0.1)
+  - name: null
+    type: F
+    width: 10
+    default: '0.1'
+- card: '4'
+  fields:
+  - name: IVSETID
+    type: I
+    width: 10
+    default: '0'
+    desc: Set ID defining the venting hole surface(s). See Remark 4.
+  - name: IVTYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Set type of IVSETID: EQ.0: Part Set (default). EQ.1: Part ID. EQ.2: Segment Set.'
+  - name: IBLOCK
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for considering blockage effects for porosity and vents (see Remark 5): EQ.0: no (blockage is NOT considered,
+      default). EQ.1: yes (blockage is considered).'
+  - name: VNTCOF
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Vent Coefficient for scaling the flow. See Remark 6. ALE Mesh from Part ID Card. Parameters for ALE mesh from part
+      IDs and its transformation.
+- card: 5a
+  fields:
+  - name: IDA
+    type: I
+    width: 10
+    default: none
+    desc: IDAIR is the Part ID of the initial air mesh
+  - name: IDG
+    type: I
+    width: 10
+    default: none
+    desc: IDGAS is defined as Part ID of the initial gas mesh.
+  - name: NZ
+    type: I
+    width: 10
+    default: see_below
+    desc: NZ is the number of ALE elements to be generated in the zdirection.
+  - name: MOVERN
+    type: I
+    width: 10
+    default: '0'
+    desc: ALE mesh automatic motion option. Figure 3-7. Illustration of automatic mesh generation for the ALE mesh in a hexahederal
+      region (x3, y3, z3) (x2, y2, z2) (x0, y0, z0) (x1, y1, z1)
+  - name: ZOOM
+    type: I
+    width: 10
+    default: '0'
+    desc: 'ALE mesh automatic expansion option: EQ.0: do not expand ALE mesh EQ.1: Expand/contract ALE mesh by keeping all
+      airbag parts contained within the'
+- card: 5b
+  fields:
+  - name: NX
+    type: I
+    width: 10
+    default: none
+    desc: NX is the number of ALE elements to be generated in the xdirection.
+  - name: NY
+    type: I
+    width: 10
+    default: none
+    desc: NY is the number of ALE elements to be generated in the ydirection.
+  - name: NZ
+    type: I
+    width: 10
+    default: none
+    desc: NZ is the number of ALE elements to be generated in the zdirection.
+  - name: MOVERN
+    type: I
+    width: 10
+    default: '0'
+    desc: ALE mesh automatic motion option. Figure 3-7. Illustration of automatic mesh generation for the ALE mesh in a hexahederal
+      region (x3, y3, z3) (x2, y2, z2) (x0, y0, z0) (x1, y1, z1)
+  - name: ZOOM
+    type: I
+    width: 10
+    default: '0'
+    desc: 'ALE mesh automatic expansion option: EQ.0: do not expand ALE mesh EQ.1: Expand/contract ALE mesh by keeping all
+      airbag parts contained within the'
+- card: '6'
+  fields:
+  - name: SWTIME
+    type: F
+    width: 10
+    default: '1016'
+  - name: HG
+    type: F
+    width: 10
+    default: '0.'
+  - name: NAIR
+    type: I
+    width: 10
+    default: '0'
+  - name: NGAS
+    type: I
+    width: 10
+    default: '0'
+  - name: NORIF
+    type: I
+    width: 10
+    default: '0'
+  - name: LCVEL
+    type: I
+    width: 10
+    default: '0'
+  - name: LCT
+    type: I
+    width: 10
+    default: '0'
+- card: '7'
+  fields:
+  - name: MWAIR
+    type: F
+    width: 10
+    default: '0.'
+  - name: INITM
+    type: F
+    width: 10
+    default: '0.'
+  - name: AIRA
+    type: F
+    width: 10
+    default: '0.'
+  - name: AIRB
+    type: F
+    width: 10
+    default: '0.'
+  - name: AIRC
+    type: F
+    width: 10
+    default: '0.'
+- card: '8'
+  fields:
+  - name: LCMF
+    type: I
+    width: 10
+    default: none
+  - name: MWGAS
+    type: F
+    width: 10
+    default: '0'
+  - name: GASA
+    type: F
+    width: 10
+    default: '0'
+  - name: GASB
+    type: F
+    width: 10
+    default: '0.'
+  - name: GASC
+    type: F
+    width: 10
+    default: '0.'
+- card: '9'
+  fields:
+  - name: NODEID
+    type: I
+    width: 10
+    default: '0'
+  - name: VECID
+    type: I
+    width: 10
+    default: '0'
+  - name: ORIFARE
+    type: I
+    width: 10
+    default: '0'
+related:
+- '*AIRBAG_HYBRID'
+- '*ALE_REFERENCE_SYS'
+- '*ALE_REFERENCE_SYSTEM_GROUP'
+- '*ALE_REFERENCE_SYSTEM_NODE'
+- '*CONSTRAINED_LAGRANGE_IN_SOLID'
+- '*DEFINE_CURVE'
+- '*DEFINE_VECTOR'
+- '*MAT_FABRIC'
+- '*PART'
+- '*SECTION_POINT_SOURCE_MIXTURE'
+- '*SET_PART_LIST'
+- '*SET_SEGMENT_TITLE'
+notes: ''

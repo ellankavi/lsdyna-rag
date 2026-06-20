@@ -1,0 +1,78 @@
+keyword: '*EOS_TABULATED'
+category: EOS
+pages:
+- 42
+- 43
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: EOSID
+    type: A
+    width: 10
+    desc: Equation of state ID. A unique number or label must be specified (see *PART).
+  - name: GAMA
+    type: F
+    width: 10
+    desc: γ, (unitless) see equation in Remarks.
+  - name: E0
+    type: F
+    width: 10
+    desc: Initial internal energy per unit reference volume (force per unit area).
+  - name: V0
+    type: F
+    width: 10
+    desc: Initial relative volume (unitless).
+  - name: LCC
+    type: I
+    width: 10
+    desc: Load curve defining tabulated function C. See equation in Remarks. The abscissa values of LCC and LCT must increase
+      monotonically. The definition can extend into the tensile regime.
+  - name: LCT
+    type: I
+    width: 10
+    desc: Load curve defining tabulated function T. See equation in Remarks. εV1, εV2, ..., εVN Volumetric strain, ln(V),
+      where V is the relative volume. The first abscissa point, EV1, must be 0.0 or positive if the curve extends into the
+      tensile regime with subsequent points decreasing monotonically. C1, C2, ..., CN Tabulated points for function C (force
+      per unit area). T1, T2, ..., TN Tabulated points for function T (unitless).
+- card: '2'
+  fields:
+  - name: '[VAR]1'
+    type: F
+    width: 10
+  - name: '[VAR]2'
+    type: F
+    width: 10
+  - name: '[VAR]3'
+    type: F
+    width: 10
+  - name: '[VAR]4'
+    type: F
+    width: 10
+  - name: '[VAR]5'
+    type: F
+    width: 10
+- card: '3'
+  fields:
+  - name: '[VAR]6'
+    type: F
+    width: 10
+  - name: '[VAR]7'
+    type: F
+    width: 10
+  - name: '[VAR]8'
+    type: F
+    width: 10
+  - name: '[VAR]9'
+    type: F
+    width: 10
+  - name: '[VAR]10'
+    type: F
+    width: 10
+remarks: The tabulated equation of state model is linear in internal energy. Pressure is defined by P= C(εV) + γT(εV)E The
+  volumetric strain, εV is given by the natural logarithm of the relative volume V. Up to 10 points and as few as 2 may be
+  used when defining the tabulated functions. LSDYNA will extrapolate to find the pressure if necessary.
+related:
+- '*EOS'
+- '*PART'
+notes: ''

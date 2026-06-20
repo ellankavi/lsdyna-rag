@@ -1,0 +1,39 @@
+keyword: '*ELEMENT_SPH'
+category: ELEMENT
+pages:
+- 2358
+- 2359
+purpose: Define a lumped mass element assigned to a nodal point.
+cards:
+- card: '1'
+  fields:
+  - name: NID
+    type: I
+    width: 8
+    default: none
+    desc: Node ID and Element ID are the same for the SPH option.
+  - name: PID
+    type: I
+    width: 8
+    default: none
+    desc: Part ID to which this node (element) belongs
+  - name: MASS
+    type: F
+    width: 16
+    default: '0.'
+    desc: 'Mass/volume (see Remark 1): GT.0.0: mass value LT.0.0: volume. The absolute value will be used as volume. The density,
+      ρ, will be retrieved from the material card defined in PID. SPH element mass is calculated by |MASS| × ρ.'
+  - name: NEND
+    type: I
+    width: 16
+    default: '0'
+    desc: 'Optional input: GT.0: *ELEMENT_SPH cards are generated between NID to NEND using current PID and MASS data.'
+remarks: 1. Axisymmetric SPH. Axisymmetric SPH (IDIM = -2 in *CONTROL_SPH) is defined on the global XY-plane with the Y-axis
+  as the axis of rotation. An ax- isymmetric SPH element has a mass of ρA, where ρ is its density and A is the area of the
+  SPH element. A can be approximated by the area of its corresponding axisymmetric shell element (see Figure 18-33). The mass
+  printout in the d3hsp file is the mass per radian, that is, ρAxi. See Figure 18-34. X Y ρA xi Figure 18-33. Schematic of
+  axisymmetric SPH cross section Y xi X Z 1 rad ρA Figure 18-34. Mass printout in d3hsp
+related:
+- '*CONTROL_SPH'
+- '*ELEMENT'
+notes: ''

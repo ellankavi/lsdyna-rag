@@ -1,0 +1,118 @@
+keyword: '*CONTROL_IMPLICIT_ROTATIONAL_DYNAMICS'
+category: CONTROL
+pages:
+- 1492
+- 1496
+purpose: This keyword is used to model rotational dynamics using the implicit time integrator. Applications for this feature
+  include the transient and vibration analysis of rotating parts, such as turbine blades, propellers in aircraft, and rotating
+  disks in hard disk drives. This feature requires the use of a double precision executable. For transient simulations (NOMEG
+  = 0) both SMP and MPP are supported. The MPP implementation of the eigenvalue computations (NOMEG > 0) is not yet available.
+cards:
+- card: '1'
+  repeat: true
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    default: none
+    desc: Set ID of the rotational components.
+  - name: STYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Set type: EQ.0: Part EQ.1: Part set'
+  - name: OMEGA
+    type: F
+    width: 10
+    default: none
+    desc: 'Rotating speed in units of radians/(time unit). GT.0: Rotating speed LT.0: Curve ID = |OMEGA| gives rotating speed
+      as a function of time.'
+  - name: VID
+    type: I
+    width: 10
+    default: none
+    desc: Vector ID to define the rotating axis. It can be defined by *DEFINE_VECTOR and *DEFINE_VECTOR_NODES. The tail of
+      the vector should be set as the rotating center.
+  - name: NOMEG
+    type: I
+    width: 10
+    default: '0'
+    desc: Number of rotating speeds. This feature is intended to automatically perform parameter studies with respect to the
+      rotation speed. The keyword *CONTROL_IMPLICIT_EIGEN- VALUE must be included if NOMEG > 0.
+  - name: IREF
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Reference frame (see Remark 7): EQ.0: Rotating coordinate system. Rotating parts will not rotate in the visualization.
+      Solid element and thick shell element will use IREF = 0. EQ.1: Fixed coordinate system. Using rotational dynamics will
+      add Coriolis and spin softening terms to the matrices but will not rotate the structures. EQ.2: Rotating coordinate
+      system, only rotate rotating parts for visualization purpose.'
+  - name: OMEGADR ISTFNS
+    type: F
+    width: 10
+    default: '0.0'
+  - name: null
+    type: I
+    width: 10
+    default: '3'
+- card: '2'
+  fields:
+  - name: OMEG1
+    type: F
+    width: 10
+  - name: OMEG2
+    type: F
+    width: 10
+  - name: OMEG3
+    type: F
+    width: 10
+  - name: OMEG4
+    type: F
+    width: 10
+  - name: OMEG5
+    type: F
+    width: 10
+  - name: OMEG6
+    type: F
+    width: 10
+  - name: OMEG7
+    type: F
+    width: 10
+  - name: OMEG8
+    type: F
+    width: 10
+remarks: '1. Equilibrium Equation. The equilibrium equations depend on the reference frame. For the rotating coordinate system,
+  the linearized equilibrium equation is given by Mü + (D+ 2ΩC)u̇ + (K−Ω2KG)u= F . Whereas, in a fixed coordinate system,
+  the linearized equilibrium equation is Mü + (D+ ΩC)u̇ + Ku= F with M= lumped mass matrix D= damping matrix K= stiffness
+  matrix C= gyroscopic matrix KG= centrifugal stiffness matrix u= nodal displacement vector u̇ = nodal point velocities at
+  time ü = nodal point acceleration at time Ω = rotating speed The chief difference between the equations for the rotating
+  and fixed frames is the inclusion of the centrifugal stiffness matrices Kg. Additionally, the coefficient on the gyroscopic
+  matrix, C, as well as its content are modified in the rotating-frame case. Specifically, the rotating system includes an
+  additional Coriolis contribution to C. 2. Spin Softening and Gyroscopic Effects. Rotational Dynamics generates additional
+  terms of spin softening and gyroscopic effects. For transient simulations adding both terms makes the stiffness matrix nonsymmetric
+  which doubles the storage and cost for the numerical factorization. For large problems the user might consider using ISTFNS
+  = 2 which adds only the spin softening terms. This feature maintains the symmetry of the stiffness matrix, hence, avoiding
+  the doubling of the cost of the numerical factorization. No matter the value of ISTFNS, all the effects of rotational dynamics
+  are included in the force computation. 3. Eigen-Frequencies. In many applications of rotational dynamics, the critical speed
+  – the theoretical angular velocity that excites the natural frequency of a rotating object – is of particular concern. Therefore,
+  the study of mode frequency response with the change of the rotating speed is very important. The Campbell diagram, which
+  is defined to represent a system''s eigen-frequencies as a function of rotating speeds, is introduced for this purpose.
+  In order to do this, the user needs to define a set of rotating speeds on Card 2, and LS-DYNA will do modal analysis for
+  each of these speeds. NOMEG should be defined as the number of rotating speeds specified in Card 2. A keyword file example
+  in this application can be set as follows:'
+related:
+- '*CONTROL_IMPLICIT_EIGEN'
+- '*CONTROL_IMPLICIT_EIGENVALUE'
+- '*CONTROL_IMPLICIT_GENERAL'
+- '*CONTROL_TERMINATION'
+- '*DATABASE'
+- '*DEFINE_VECTOR_NODES'
+- '*ELEMENT'
+- '*END'
+- '*KEYWORD'
+- '*LOAD_BODY_GENERALIZED'
+- '*MAT'
+- '*NODE'
+- '*PART'
+- '*SECTION'
+notes: ''

@@ -1,0 +1,43 @@
+keyword: '*DEFINE_ELEMENT_GENERALIZED_SHELL'
+category: DEFINE
+pages:
+- 2041
+- 2045
+purpose: Define a general 3D shell formulation to be used in combination with *ELEMENT_GENERALIZED_SHELL. The objective of
+  this feature is to allow the rapid prototyping of new shell element formulations by adding them through the keyword input
+  file. All necessary information, like the values of the shape functions and their derivatives at various locations (at the
+  integration points and at the nodal points), must be defined using this keyword. An example for a 9-noded generalized shell
+  element with 4 integration points in the plane is given in Figure 16-36 to illustrate the procedure. The element formulation
+  ID (called ELFORM) used in this keyword needs to be greater or equal than 1000 and will be referenced through *SECTION_SHELL
+  (see Figure 18-3 in *ELEMENT_GENERALIZED_SHELL).
+cards:
+- card: '1'
+  fields:
+  - name: ELFORM
+    type: I
+    width: 10
+    default: none
+    desc: Element Formulation ID which is referenced by *SECTION_SHELL to connect
+  - name: NIPP
+    type: I
+    width: 10
+    default: none
+  - name: NMNP
+    type: I
+    width: 10
+    default: none
+  - name: IMASS
+    type: I
+    width: 10
+    default: none
+  - name: FORM
+    type: I
+    width: 10
+    default: none
+related:
+- '*CONSTRAINED_NODE_INTERPO'
+- '*DEFINE_ELE'
+- '*ELEMENT_GENERALIZED_SHELL'
+- '*ELEMENT_INTERPOLATION_SHELL'
+- '*SECTION_SHELL'
+notes: ''

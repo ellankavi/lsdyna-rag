@@ -1,0 +1,71 @@
+keyword: '*CONTROL_FORMING_PRE_BENDING'
+category: CONTROL
+pages:
+- 1340
+- 1344
+purpose: Bend an initially flat sheet metal blank with a user-specified radius to control the blank's gravity loaded shape
+  during sheet metal forming.
+cards:
+- card: '1'
+  fields:
+  - name: PSET
+    type: I
+    width: 10
+    default: none
+    desc: Part set ID to be included in the pre-bending
+  - name: RADIUS
+    type: F
+    width: 10
+    default: none
+    desc: 'Radius of the pre-bending: GT.0.0: bending center is on the same side as the element normal. LT.0.0: bending center
+      is on the reverse side of the element normals. See Figure 12-39.'
+  - name: VX
+    type: F
+    width: 10
+    default: none
+  - name: VY
+    type: F
+    width: 10
+    default: none
+  - name: VZ
+    type: F
+    width: 10
+    default: none
+  - name: XC
+    type: F
+    width: 10
+    default: see_below
+  - name: YC
+    type: F
+    width: 10
+    default: see_below
+  - name: ZC
+    type: F
+    width: 10
+    default: see_below
+- card: '2'
+  fields:
+  - name: CID
+    type: I
+    width: 10
+    default: none
+    desc: 'ID for a local coordinate system in which the blank will be bent About Pre-Bending due to Gravity: In some situations,
+      gravity loading upon a flat blank will result in a "concave" shape in a die. This mostly happens in cases where there
+      is little or no punch support in the middle of the die cavity and in large stamping dies. Although the gravity loaded
+      blank shape is correct, the end result is undesirable. For example, buckles may result during the ensuing closing and
+      forming simulations. In practice, a true flat blank rarely exists. Typically, the blank is either manipulated (shaking
+      or bending) by die makers in the tryout stage or by suction cups in a stamping press to get an initial convex shape
+      prior to the binder closing and punch forming. This keyword allows this bending to be performed. Example: A partial
+      keyword example (NUMISHEET2002 fender outer) is provided below, where blank part set ID variable &BLKSID defined previously
+      is to be bent with a radius value of -10000.0 mm with the Z-axis as the bending axis on the reverse side of the blank
+      positive normal (see Figure 12-39). The bending is off the center of gravity at (234.0, 161.0, 81.6) (to the right along
+      positive X-axis). Only a slight pre-bending on the blank is needed to ensure a convex gravity-loaded shape. Note this
+      keyword is input order sensitive and requires all model information to be placed ahead, therefore it is best to place
+      the keyword at the end of an input deck.'
+related:
+- '*CONTROL_FORMING_PRE_BENDING_LOCAL'
+- '*CONTROL_IMPLICIT_FORMING'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*END'
+- '*KEYWORD'
+notes: ''

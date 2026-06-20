@@ -1,0 +1,26 @@
+keyword: '*ICFD_SOLVER_SPLIT'
+category: ICFD
+pages:
+- 460
+- 460
+purpose: This keyword provides an option to trigger an iterative procedure on the fluid system. This procedure aims to bring
+  more precision to the final pressure and velocity values but is often very time consuming. It must therefore be used with
+  caution. It is intended only for special cases. For stability purposes, this method is automatically used for the first
+  ICFD time step.
+cards:
+- card: '1'
+  fields:
+  - name: NIT
+    type: I
+    width: 10
+    default: '1'
+    desc: Maximum Number of iterations of the system for each fluid time step. If TOL criteria is not reached after NIT iterations,
+      the run will proceed.
+  - name: TOL
+    type: F
+    width: 10
+    default: 10-3
+    desc: Tolerance Criteria for the pressure residual during the fluid system solve.
+related:
+- '*ICFD'
+notes: ''

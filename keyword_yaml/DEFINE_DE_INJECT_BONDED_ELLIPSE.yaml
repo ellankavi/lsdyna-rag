@@ -1,0 +1,156 @@
+keyword: '*DEFINE_DE_INJECT_BONDED_ELLIPSE'
+category: DEFINE
+pages:
+- 2015
+- 2018
+purpose: This keyword injects bonded discrete element spheres (DES) from a specified region at a flow rate given by a user
+  defined curve. Like *DEFINE_DE_INJECTION, when the option is blank, the region from which the DES emanate is assumed rectangular;
+  the ELLIPSE option indicates that the region is elliptical. The first two cards are very similar to *DEFINE_DE_INJECTION.
+  In contrast to *DEFINE_DE_INJECTION, this keyword contains additional cards to inject the bonded patterns. The bond properties
+  of Card 3 are the same as the properties of Card 2 in *DEFINE_DE_BOND. In conjunction with the keyword *DEFINE_DE_INJECT_-SHAPE,
+  this keyword randomly selects different shape patterns and injects them at the mass flow rate (RMASS) defined in Card 2.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part ID of new generated DES nodes
+  - name: SID
+    type: I
+    width: 10
+    default: none
+    desc: Node set ID. Nodes and DES properties are generated automatically during input phase based on the user input and
+      assigned to this SID. XC, YC, ZC x, y, z coordinates of the center of injection plane
+  - name: XC
+    type: F
+    width: 10
+    default: '0.0'
+  - name: YC
+    type: F
+    width: 10
+    default: '0.0'
+  - name: ZC
+    type: F
+    width: 10
+    default: '0.0'
+  - name: XL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: For rectangular planes XL specifies the planar length along the xaxis in the coordinate system specified by CID.
+      For elliptical planes XL specifies the length of the major axis.
+  - name: YL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: For rectangular planes YL specifies the planar length along the yaxis in the coordinate system specified by CID.
+      For elliptical planes YL specifies the length of the minor axis.
+  - name: CID
+    type: I
+    width: 10
+    default: '0'
+    desc: Optional local coordinate system ID, see
+- card: '2'
+  fields:
+  - name: RMASS
+    type: F
+    width: 10
+    default: none
+  - name: VX
+    type: F
+    width: 10
+    default: '0.0'
+  - name: VY
+    type: F
+    width: 10
+    default: '0.0'
+  - name: VZ
+    type: F
+    width: 10
+    default: '0.0'
+  - name: TBEG
+    type: F
+    width: 10
+    default: '0.0'
+  - name: TEND
+    type: F
+    width: 10
+    default: '1020'
+- card: '3'
+  fields:
+  - name: PBN
+    type: F
+    width: 10
+    default: none
+  - name: PBS
+    type: F
+    width: 10
+    default: none
+  - name: PBN_S
+    type: F
+    width: 10
+    default: '0.0'
+  - name: PBS_S
+    type: F
+    width: 10
+    default: '0.0'
+  - name: SFA
+    type: F
+    width: 10
+    default: '1.0'
+  - name: ALPHA
+    type: F
+    width: 10
+    default: '0.0'
+  - name: MAXGAP
+    type: F
+    width: 10
+    default: 10-4
+- card: '4'
+  fields:
+  - name: NSHAPE
+    type: I
+    width: 10
+    default: '0'
+- card: '5'
+  fields:
+  - name: ISHAPE
+    type: I
+    width: 10
+    default: none
+  - name: ISHAPE
+    type: I
+    width: 10
+    default: none
+  - name: ISHAPE
+    type: I
+    width: 10
+    default: none
+  - name: ISHAPE
+    type: I
+    width: 10
+    default: none
+  - name: ISHAPE
+    type: I
+    width: 10
+    default: none
+  - name: ISHAPE
+    type: I
+    width: 10
+    default: none
+  - name: ISHAPE
+    type: I
+    width: 10
+    default: none
+  - name: ISHAPE
+    type: I
+    width: 10
+    default: none
+related:
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_DE_BOND'
+- '*DEFINE_DE_INJECTION'
+- '*DEFINE_DE_INJECT_SHAPE'
+notes: ''

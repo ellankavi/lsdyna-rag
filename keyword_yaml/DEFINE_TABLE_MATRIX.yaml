@@ -1,0 +1,71 @@
+keyword: '*DEFINE_TABLE_MATRIX'
+category: DEFINE
+pages:
+- 2201
+- 2204
+purpose: This is an alternative input format for *DEFINE_TABLE that allows for reading data from an unformatted text file
+  containing a matrix with data separated by comma delimiters. The purpose is to use data saved directly from excel sheets
+  without having to convert it to keyword syntax.
+cards:
+- card: '1'
+  fields:
+  - name: TBID
+    type: I
+    width: 10
+    desc: Table ID. Tables and Load curves may not share common ID's. LS-DYNA allows load curve ID's and table ID's to be
+      used interchangeably.
+  - name: FILENAME
+    type: A70
+    width: 10
+    desc: Name of file containing table data (stored as a matrix).
+- card: '2'
+  fields:
+  - name: NROW
+    type: I
+    width: 10
+    default: none
+    desc: switches the interpretation of rows and columns in the read matrix, see Remarks 1 and 2.
+  - name: NCOL
+    type: I
+    width: 10
+    default: none
+    desc: Number of columns in the matrix, same as number of data entries per row in the file FILENAME
+  - name: SROW
+    type: F
+    width: 10
+    default: '1.'
+    desc: Scale factor for row data, see Remark 2.
+  - name: SCOL
+    type: F
+    width: 10
+    default: '1.'
+    desc: Scale factor for column data, see Remark 2.
+  - name: SVAL
+    type: F
+    width: 10
+    default: '1.'
+    desc: Scale factor for matrix values, see Remark 2.
+  - name: OROW
+    type: F
+    width: 10
+    default: '0.'
+    desc: Offset for row data, see Remark 2.
+  - name: OCOL
+    type: F
+    width: 10
+    default: '0.'
+    desc: Offset for column data, see Remark 2.
+  - name: OVAL
+    type: F
+    width: 10
+    default: '0.'
+    desc: Offset for matrix values, see Remark 2.
+remarks: '1. Example. The use of this keyword allows for inputting a table in form of a matrix from a file, exemplified here
+  by a 4 × 5 matrix. C1 C2 C3 C4 R1 V11 V12 V13 V14 R2 V21 V22 V23 V24 R3 V31 V32 V33 V34 ⋮ ⋮ ⋮ ⋮ ⋮ The unformatted file representing
+  this matrix would contain the following data ,C1,C2,C3,C4 R1,V11,V12,V13,V14 R2,V21,V22,V23,V24 R3,V31,V32,V33,V34 Note
+  that the first entry in the matrix is a dummy and delimited by an initial comma in the file. The keyword card for this matrix
+  is: (TBID = 1000 and the filename is file.txt)'
+related:
+- '*DEFINE_CURVE'
+- '*DEFINE_TABLE'
+notes: ''

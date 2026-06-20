@@ -1,0 +1,87 @@
+keyword: '*CONSTRAINED_RIGID_BODY_STOPPERS'
+category: CONSTRAINED
+pages:
+- 953
+- 955
+purpose: Rigid body stoppers provide a convenient way of controlling the motion of rigid tooling in metal forming applications.
+  The motion of a "master" rigid body is limited by load curves. This option will stop the motion based on a time dependent
+  constraint. The stopper overrides prescribed motion boundary conditions (except relative displacement) operating in the
+  same direction for both the master and slaved rigid bodies. See Figure 10-38.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part ID of master rigid body, see *PART.
+  - name: LCMAX
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Load curve ID defining the maximum coordinate or displacement as a function of time. See *DEFINE_CURVE: LT.0: Load
+      curve ID |LCMAX| provides an upper bound for the displacement of the rigid body EQ.0: no limitation of the maximum displacement.
+      GT.0: Load curve ID LCMAX provides an upper bound for the position of the rigid body center of mass'
+  - name: LCMIN
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Load curve ID defining the minimum coordinate or displacement as a function of time. See *DEFINE_CURVE:'
+  - name: PSIDMX
+    type: I
+    width: 10
+    default: '0'
+    desc: Optional part set ID of rigid bodies that are slaved in the maximum coordinate direction to the master rigid body.
+      The part set definition (see *SET_PART_COLUMN) may be used to define the closure distance (D1 and D2 in Figure 10-38)
+      which activates the constraint. The constraint does not begin to act until the master rigid body stops. If the distance
+      between the master rigid body is greater than or equal to the closure distance, the slave rigid body motion away from
+      the master rigid body also stops. However, the slaved rigid body is free to move towards the master. If the closure
+      distance is input as zero (0.0) then the slaved rigid body stops when the master stops.
+  - name: PSIDMN
+    type: I
+    width: 10
+    default: '0'
+    desc: Optional part set ID of rigid bodies that are slaved in the minimum coordinate direction to the master rigid body.
+      The part set definition, (see *SET_PART_COLUMN) may be used to define the closure distance (D1 and D2 in Figure 10-38)
+      which activates the constraint. The constraint does not begin to act until the master rigid body stops. If the distance
+      between the master rigid body is less than or equal to the closure distance, the slave rigid body motion towards the
+      master rigid body also stops. However, the slaved rigid body is free to move away from the master. If the closure distance
+      is input as zero (0.0) then the slaved rigid body stops when the master stops.
+  - name: LCVMNX
+    type: I
+    width: 10
+    default: '0'
+  - name: DIR
+    type: I
+    width: 10
+    default: none
+    desc: 'Direction stopper acts in: EQ.1: x-translation, EQ.2: y-translation, EQ.3: z-translation, EQ.4: arbitrary, defined
+      by vector VID (see below),'
+  - name: VID
+    type: I
+    width: 10
+    default: '0'
+    desc: Vector for arbitrary orientation of stopper, see *DEFINE_VEC- TOR.
+- card: '2'
+  fields:
+  - name: TB
+    type: F
+    width: 10
+    default: '0'
+    desc: Time at which stopper is activated.
+  - name: TD
+    type: F
+    width: 10
+    default: '1021'
+    desc: Time at which stopper is deactivated.
+remarks: The optional definition of part sets in minimum or maximum coordinate direction allows the motion to be controlled
+  in arbitrary direction. Master Slave 1 Slave2 Rigid Body Stopper D2 D1 C.G. C.G. C.G. Figure 10-38. When the master rigid
+  body reaches the rigid body stopper, the velocity component into the stopper is set to zero. Slave rigid bodies 1 and 2
+  also stop if the distance between their mass centers and the master rigid body is less than or equal to the input values
+  D1 and D2, respectively.
+related:
+- '*DEFINE_CURVE'
+- '*DEFINE_VEC'
+- '*PART'
+- '*SET_PART_COLUMN'
+notes: ''

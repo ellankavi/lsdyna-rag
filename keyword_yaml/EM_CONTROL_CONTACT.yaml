@@ -1,0 +1,61 @@
+keyword: '*EM_CONTROL_CONTACT'
+category: EM
+pages:
+- 221
+- 222
+purpose: This keyword activates the electromagnetism contact algorithms, which detects contact between conductors. Electromagnetic
+  fields flow from one conductor to another when detected as in contact.
+cards:
+- card: '1'
+  fields:
+  - name: EMCT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'EM contact activation flag: EQ.0: No contact detection EQ.1: Contact detection'
+  - name: CCONLY
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Determines on which parts of the model the EM contact should be activated. EQ.0: Contact detection between all
+      active parts associated with a conducting material. (Default) EQ.1: Only look for EM contact between parts associated
+      through the EM_CONTACT card. In some cases this option can reduce the calculation time.'
+  - name: CTYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Contact type : EQ.-1: Node to node contact based on constraints on the scalar potential. See Remark 1. EQ.0: Node
+      to node penalty based contact on the scalar potential. EQ.1: Discrete mortar penalty contact on the scalar potential.
+      EQ.2: Continuous mortar penalty contact on the scalar potential and the vector potential (when active).'
+  - name: DTYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Detection type. If *EM_CONTACT is not defined, the solver will look for global contact options in *EM_CONTROL_CONTACT.
+      EQ.0: Contact type 0 (Default). See *EM_CONTACT. EQ.1: Contact type 1. EPSi Global contact coefficients used if the
+      equivalent fields in *EM_- CONTACT are empty.'
+  - name: EPS1
+    type: F
+    width: 10
+    default: '0.3'
+  - name: EPS2
+    type: F
+    width: 10
+    default: '0.3'
+  - name: EPS3
+    type: F
+    width: 10
+    default: '0.3'
+  - name: D0
+    type: F
+    width: 10
+    default: none
+    desc: Global contact condition 3 value when DTYPE = 1
+remarks: 1. In versions prior to R12, CTYPE = 0 was the default EM contact for the resistive heating solver while CTYPE =
+  -1 was the default EM contact for the Eddy current solver. CTYPE = 1 and CYPE = 2 are the recommended contacts for best
+  accuracy. 2. When the Eddy current solver is active, when contact occurs between BEM surfaces, the solver will automatically
+  remove the faces that are on the contact surface and internally stitch the two BEM surfaces together in order to achieve
+  a continuous closed BEM mesh.
+related:
+- '*EM_CONTACT'
+notes: ''

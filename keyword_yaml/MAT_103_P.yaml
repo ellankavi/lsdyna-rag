@@ -1,0 +1,153 @@
+keyword: '*MAT_103_P'
+category: MAT
+pages:
+- 718
+- 721
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density E Young's modulus
+  - name: E
+    type: F
+    width: 10
+  - name: PR
+    type: F
+    width: 10
+    desc: Poisson's ratio
+  - name: SIGY
+    type: F
+    width: 10
+    desc: Initial yield stress
+  - name: LCSS
+    type: F
+    width: 10
+    desc: Load curve ID. The load curve ID defines effective stress as a function of effective plastic strain. Card 2 is ignored
+      with this option.
+- card: '2'
+  fields:
+  - name: QR1
+    type: F
+    width: 10
+    desc: Isotropic hardening parameter Qr1
+  - name: CR1
+    type: F
+    width: 10
+    desc: Isotropic hardening parameter Cr1
+  - name: QR2
+    type: F
+    width: 10
+    desc: Isotropic hardening parameter Qr2
+  - name: CR2
+    type: F
+    width: 10
+    desc: Isotropic hardening parameter Cr2
+- card: '3'
+  fields:
+  - name: R00
+    type: F
+    width: 10
+    desc: R00 for anisotropic hardening
+  - name: R45
+    type: F
+    width: 10
+    desc: R45 for anisotropic hardening
+  - name: R90
+    type: F
+    width: 10
+    desc: R90 for anisotropic hardening
+  - name: S11
+    type: F
+    width: 10
+    desc: Yield stress in local x-direction. This input is ignored if (R00, R45, R90) > 0.
+  - name: S22
+    type: F
+    width: 10
+    desc: Yield stress in local y-direction. This input is ignored if (R00, R45, R90) > 0.
+  - name: S33
+    type: F
+    width: 10
+    desc: Yield stress in local z-direction. This input is ignored if (R00, R45, R90) > 0.
+  - name: S12
+    type: F
+    width: 10
+    desc: Yield stress in local xy-direction. This input is ignored if (R00, R45, R90) > 0.
+- card: '4'
+  fields:
+  - name: AOPT
+    type: F
+    width: 10
+    desc: 'Material axes option (see MAT_OPTION TROPIC_ELASTIC for a more complete description): EQ.0.0: Locally orthotropic
+      with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES, and then rotated about
+      the shell element normal by an angle BETA. EQ.2.0: Globally orthotropic with material axes determined by vectors defined
+      below, as with *DEFINE_COORDI- NATE_VECTOR. EQ.3.0: Locally orthotropic material axes determined by rotating the material
+      axes about the element normal by an angle, BETA, from a line in the plane of the element defined by the cross product
+      of the vector v with the element normal. LT.0.0: The absolute value of AOPT is a coordinate system ID number (CID on
+      *DEFINE_COORDINATE_NODES, *DEFINE_COORDINATE_SYSTEM or *DEFINE_CO- ORDINATE_VECTOR). Available in R3 version of 971
+      and later. XP, YP, ZP xp, yp, zp define coordinates of point p for AOPT = 1 and 4. A1, A2, A3 a1, a2, a3 define components
+      of vector a for AOPT = 2. D1, D2, D3 d1, d2, d3 define components of vector d for AOPT = 2. V1, V2, V3 v1, v2, v3 define
+      components of vector v for AOPT = 3 and 4.'
+- card: '5'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+  - name: YP
+    type: F
+    width: 10
+  - name: ZP
+    type: F
+    width: 10
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+- card: '6'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+  - name: V2
+    type: F
+    width: 10
+  - name: V3
+    type: F
+    width: 10
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+  - name: BETA
+    type: F
+    width: 10
+    desc: Material angle in degrees for AOPT = 0 and 3, may be overridden on the element card, see *ELEMENT_SHELL_BETA.
+remarks: 'If no load curve is defined for the effective stress versus effective plastic strain, the uniaxial stress-strain
+  curve is given on the following form σ(εeff p) = σ0 + Qr1[1 −exp(−Cr1εeff p)] + Qr2[1 −exp(−Cr2εeff p)] where εeff p is
+  the effective plastic strain. For shells the anisotropic behavior is given by R00, R45 and R90, or the yield stress in the
+  different direction. Default values are given by: R00 = R45 = R90 = 1 if the variables R00, R45, R90, S11, S22, S33 and
+  S12 are set to zero.'
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_SHELL_BETA'
+- '*PART'
+notes: ''

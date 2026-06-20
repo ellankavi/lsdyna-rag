@@ -1,0 +1,46 @@
+keyword: '*SENSOR_SWITCH'
+category: SENSOR
+pages:
+- 3173
+- 3173
+purpose: This command compares the value of a sensor, *SENSOR_DEFINE or *SENSOR_DEFINE_CALC-MATH, to a given criterion to
+  check if the switch condition is met. It output a logic value of TRUE or FALSE.
+cards:
+- card: '1'
+  fields:
+  - name: SWITID
+    type: I
+    width: 10
+    desc: Switch ID can be referred directly by *SENSOR_CONTROL to control the status of entities like CONTACT and AIRBAG,
+      or can be referred to by *SENSOR_SWITCH_CALC-LOGIC for logic computation.
+  - name: SENSID
+    type: I
+    width: 10
+    desc: ID of the sensor whose value will be compared to the criterion to determine if a switch condition is met.
+  - name: LOGIC
+    type: A
+    width: 10
+    desc: Logic operator, could be either LT (<) or GT (>).
+  - name: VALUE
+    type: F
+    width: 10
+    desc: Critical value
+  - name: FILTRID
+    type: I
+    width: 10
+  - name: TIMWIN
+    type: F
+    width: 10
+    desc: Trigger a status change when the value given by the sensor is less than or greater than (depending on LOGIC) the
+      VALUE for a duration defined by TIMWIN.
+  - name: TDELAY
+    type: F
+    width: 10
+    desc: Optional time delay. The status change will not happen immediately when both the switch condition and TIMWIN are
+      met. Instead the status change is delayed by TDELAY.
+related:
+- '*DEFINE_FIL'
+- '*SENSOR_CONTROL'
+- '*SENSOR_DEFINE_CALC'
+- '*SENSOR_SWITCH_CALC'
+notes: ''

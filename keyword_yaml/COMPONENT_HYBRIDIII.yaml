@@ -1,0 +1,85 @@
+keyword: '*COMPONENT_HYBRIDIII'
+category: COMPONENT
+pages:
+- 789
+- 791
+purpose: Define a HYBRID III dummy. The motion of the dummy is governed by equations integrated within LS-DYNA separately
+  from the finite element model. The dummy interacts with the finite element structure through contact interfaces. Joint characteristics
+  (stiffnesses, damping, friction, etc.) are set internally and should give reasonable results, however, they may be altered
+  using the *COMPONENT_HYBRIDI- II_JOINT command. Joint force and moments can be written to an ASCII file (see *DATABASE_H3OUT).
+cards:
+- card: '1'
+  fields:
+  - name: DID
+    type: I
+    width: 10
+    default: none
+    desc: Dummy ID. A unique number must be specified.
+  - name: SIZE
+    type: I
+    width: 10
+    default: none
+    desc: 'Size of dummy. EQ.1: 5th percentile adult EQ.2: 50th percentile adult EQ.3: 95th percentile adult NOTE: If negative,
+      then the best of currently available joint properties is applied.'
+  - name: UNITS
+    type: I
+    width: 10
+    default: none
+    desc: 'System of units used in the finite element model. EQ.1: lbf × s2 / in - in - s EQ.2: kg - m - s EQ.3: kgf × s2
+      / mm - mm - s EQ.4: metric ton - mm - s EQ.5: kg - mm – ms'
+  - name: DEFRM
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Deformability type: EQ.1: all dummy segments entirely rigid EQ.2: deformable abdomen (low density foam, mat #57)
+      EQ.3: deformable jacket (low density foam, mat #57) EQ.4: deformable headskin (viscoelastic, mat #6) EQ.5: deformable
+      abdomen/jacket EQ.6: deformable jacket/headskin EQ.7: deformable abdomen/headskin EQ.8: deformable abdomen/jacket/headskin
+      VX, VY, VZ Initial velocity of the dummy in the global x, y and z directions. HX, HY, HZ Initial global x, y, and z
+      coordinate values of the H-point. RX, RY, RZ Initial rotation of dummy about the H-point with respect to the global
+      x, y, and z axes (degrees). Example 1: $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+      $ $$$$ *COMPONENT_HYBRIDIII $ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ $ $ A
+      50th percentile adult rigid HYBRID III dummy with an ID number of 7 is defined $ in the lbf*sec^2-inch-sec system of
+      units. The dummy is assigned an initial $ velocity of 616 in/sec in the negative x direction. The H-point is initially
+      $ situated at (x,y,z)=(38,20,0) and the dummy is rotated 18 degrees about the $ global x-axis. $'
+  - name: VX
+    type: F
+    width: 10
+    default: '0.'
+  - name: VY
+    type: F
+    width: 10
+    default: '0.'
+  - name: VZ
+    type: F
+    width: 10
+    default: '0.'
+- card: '2'
+  fields:
+  - name: HX
+    type: F
+    width: 10
+    default: '0.'
+  - name: HY
+    type: F
+    width: 10
+    default: '0.'
+  - name: HZ
+    type: F
+    width: 10
+    default: '0.'
+  - name: RX
+    type: F
+    width: 10
+    default: '0.'
+  - name: RY
+    type: F
+    width: 10
+    default: '0.'
+  - name: RZ
+    type: F
+    width: 10
+    default: '0.'
+related:
+- '*COMPONENT_HYBRIDI'
+- '*DATABASE_H3OUT'
+notes: ''

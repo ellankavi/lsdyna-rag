@@ -1,0 +1,59 @@
+keyword: '*EM_MAT_002'
+category: EM
+pages:
+- 279
+- 280
+purpose: Define an electromagnetic material type and properties whose permeability is different than the free space permeability.
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    default: none
+    desc: 'Material ID: refers to MID in the *PART card.'
+  - name: MTYPE
+    type: I
+    width: 10
+    default: none
+    desc: 'Defines the electromagnetism type of the material: EQ.0: Air or vacuum EQ.1: Insulator material. These materials
+      have the same electromagnetism behavior as EQ.0 EQ.2: Conductor carrying a source. In these conductors, the eddy current
+      problem is solved, which gives the actual current density. Typically, this would correspond to the coil. EQ.4: Conductor
+      not connected to any current or voltage source, where the Eddy current problem is solved. Typically, this would correspond
+      to the workpiece'
+  - name: SIGMA
+    type: F
+    width: 10
+    default: none
+    desc: Initial electrical conductivity of the material
+  - name: EOSID
+    type: I
+    width: 10
+    default: none
+    desc: ID of the EOS to be used for the electrical conductivity (see *EM_- EOS cards).
+  - name: MUREL
+    type: F
+    width: 10
+    default: none
+    desc: 'Relative permeability: Is the ratio of the permeability of a specific medium to the permeability of free space
+      (μr= μ/μ0)'
+  - name: EOSMU
+    type: I
+    width: 10
+    default: none
+    desc: 'ID of the EOS to be used to define the behavior of μ by an equation of state (Note: if EOSMU is defined, MUREL
+      will be used for the initial value only). 3.82 (EM) LS-DYNA Version 980'
+  - name: DEATHT
+    type: F
+    width: 10
+    default: 1.E28
+    desc: 'Death time for the material. After DEATHT, the material will no longer be considered a conductor and removed from
+      the EM solve. If a negative value is entered, a *DEFINE_FUNCTION will be expected. The following parameters are allowed:
+      (vx, vy, vz, temp, vol, mass, Ex, Ey, Ez, Bx, By, Bz, Fx, Fy, Fz, JHrate, time) . Fx, Fy, Fz refers to the Lorentz force
+      vector. A negative value returned by the *DEFINE_FUNCTION corresponds to a ''dead'' or inactive element. Once an element
+      has been removed from the EM solve, it cannot return.'
+related:
+- '*DEFINE_FUNCTION'
+- '*EM'
+- '*PART'
+notes: ''

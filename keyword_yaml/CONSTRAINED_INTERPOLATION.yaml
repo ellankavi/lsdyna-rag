@@ -1,0 +1,114 @@
+keyword: '*CONSTRAINED_INTERPOLATION'
+category: CONSTRAINED
+pages:
+- 834
+- 838
+purpose: Define an interpolation constraint. With this constraint type, the motion of a single dependent node is interpolated
+  from the motion of a set of independent nodes.
+cards:
+- card: '1'
+  fields:
+  - name: ICID
+    type: I
+    width: 10
+    default: none
+    desc: Interpolation constraint ID.
+  - name: DNID
+    type: I
+    width: 10
+    default: none
+    desc: Dependent node ID. This node should not be a member of a rigid body, or elsewhere constrained in the input.
+  - name: DDOF
+    type: I
+    width: 10
+    default: '123456'
+    desc: 'Dependent degrees-of-freedom. The list of dependent degrees-offreedom consists of a number with up to six digits,
+      with each digit representing a degree of freedom. For example, the value 1356 indicates that degrees of freedom 1, 3,
+      5, and 6 are controlled by the constraint. The default is 123456. DDOF are in the global coordinate system regardless
+      of whether the LOCAL option is used or not. Digit degree of freedom ID''s: EQ.1: x'
+  - name: CIDD
+    type: I
+    width: 10
+    default: global
+    desc: Local coordinate system ID if LOCAL option is active. If blank, the global coordinate system is assumed.
+  - name: ITYP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Specifies the meaning of INID: EQ.0: INID is a node ID. EQ.1: INID is a node set ID.'
+  - name: IDNSW
+    type: I
+    width: 10
+    default: '1'
+  - name: FGM
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for special treatment of this constraint for implicit problems only: EQ.0: Use standard constraint processing
+      for implicit. EQ.1: Use special processing for this constraint for implicit only; see Remarks.'
+- card: '2'
+  fields:
+  - name: INID
+    type: I
+    width: 10
+    default: '0'
+    desc: Independent node ID or node set ID
+  - name: IDOF
+    type: I
+    width: 10
+    default: '123456'
+    desc: Independent degrees-of-freedom using the same form as for the dependent degrees-of-freedom, DDOF, above.
+  - name: TWGHTX
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Weighting factor for node INID with active degrees-of-freedom IDOF. This weight scales the x-translational component.
+      It is normally sufficient to define only TWGHTX even if its degree-offreedom is inactive since the other factors are
+      set equal to this input value as the default. There is no requirement on the values that are chosen as the weighting
+      factors, that is, that they sum to unity. The default value for the weighting factor is unity.
+  - name: TWGHTY
+    type: F
+    width: 10
+    default: TWGHTX
+    desc: Weighting factor for node INID with active degrees-of-freedom IDOF. This weight scales the y-translational component.
+  - name: TWGHTZ
+    type: F
+    width: 10
+    default: TWGHTX
+    desc: Weighting factor for node INID with active degrees-of-freedom IDOF. This weight scales the z-translational component.
+  - name: RWGHTX
+    type: F
+    width: 10
+    default: TWGHTX
+    desc: Weighting factor for node INID with active degrees-of-freedom IDOF. This weight scales the x-rotational component.
+  - name: RWGHTY
+    type: F
+    width: 10
+    default: TWGHTX
+    desc: Weighting factor for node INID with active degrees-of-freedom IDOF. This weight scales the y-rotational component.
+  - name: RWGHTZ
+    type: F
+    width: 10
+    default: TWGHTX
+    desc: Weighting factor for node INID with active degrees-of-freedom IDOF. This weight scales the z-rotational component.
+- card: '3'
+  fields:
+  - name: CIDI
+    type: I
+    width: 10
+    default: global
+    desc: Local coordinate system ID if LOCAL option is active. If blank the global coordinate system is assumed.
+remarks: 'This constraint is sometimes used with a dependent node that is not attached to the finite element model. If point
+  loads or discrete masses are put on this dependent node, then this constraint transfers the point load or the mass to the
+  set of independent nodes. In another case, a dependent node can track a particular point in the geometry through this constraint
+  as the model deforms and rotates, such as a point on the axis of rotation of a turbine. For these cases, where the dependent
+  node is not attached to the finite element model but is an artificial node used to distribute forces and/or masses or to
+  track a geometric position, we recommend setting FGM to 1. Example 1: $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $$$$ *CONSTRAINED_INTERPOLATION (Beam to solid coupling) $ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $ Tie a beam element to a solid element. $ $ The node of the beam to be tied does not share a common node with the solids.
+  $ If the beam node is shared, for example, then set ddof=456. $'
+related:
+- '*CONSTRAINED'
+- '*DEFINE_CURVE'
+- '*LOAD_NODE_POINT'
+notes: ''

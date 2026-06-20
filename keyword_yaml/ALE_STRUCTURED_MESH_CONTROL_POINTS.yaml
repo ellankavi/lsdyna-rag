@@ -1,0 +1,69 @@
+keyword: '*ALE_STRUCTURED_MESH_CONTROL_POINTS'
+category: ALE
+pages:
+- 597
+- 600
+purpose: Provide spacing information used by the *ALE_STRUCTURED_MESH keyword to generate a 3D structured ALE mesh. Each instance
+  of the *ALE_STRUCTURED_MESH_CONTROL_POINTS card defines a one-dimensional mesh using control points. Each control point
+  consists of a node number (see N in Card 2) and a coordinate (see X in Card 2). The first control point must be node 1,
+  and the node number of the last point defines the total number of nodes. Between any two control points the mesh is uniform.
+  The *ALE_STRUC- TURED_MESH card, in turn, defines a simple three-dimensional mesh from the triple product of three *ALE_STRUCTURED_MESH_CONTROL_POINT
+  one-dimensional meshes.
+cards:
+- card: '1'
+  fields:
+  - name: CPID
+    type: I
+    width: 10
+    default: none
+    desc: Control Points ID. A unique number must be specified. This ID is to be referred in the three fields marked up CPIDX,
+      CPIDY, CPIDZ in *ALE_STRUCTURED_MESH.
+  - name: SFO
+    type: F
+    width: 10
+    default: '1.'
+    desc: 'Scale factor for ordinate value. This is useful for simple modifications. EQ.0.0: default set to 1.0.'
+  - name: OFFO
+    type: F
+    width: 10
+    default: '0.'
+    desc: Offset for ordinate values. See Remark 1. N Control point node number X Control point position
+- card: '2'
+  fields:
+  - name: N
+    type: I
+    width: 10
+    default: none
+  - name: X
+    type: F
+    width: 10
+    default: none
+  - name: RATIO
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Ratio for progressive mesh spacing. Progressively larger or smaller mesh will be generated between the control
+      point that has nonzero ratio specified and the control point following it. See Remarks 2 and 3. GT.0.0: mesh size increases
+      dln+1 = dln× (1 + RATIO) LT.0.0: mesh size decreases dln+1 = dln/(1 −RATIO)'
+remarks: '1. Coordinates Scaling. The ordinate values are scaled after the offsets are applied, that is: Ordinate value =
+  SFO × (Defined value + OFFO) . 2. Progressive Mesh Spacing. The formula used to calculate element length is as follows:
+  dlbase = ∣xend −xstart∣× (factor −1)/(factorn−1) in which dlbase is the smallest base length; xstart and xend are the coordinates
+  of the start and end points, respectively; factor = 1 + RATIO if RATIO > 0 or 1 (1 −RATIO) ⁄ if RATIO < 0; and n is number
+  of elements. Please note here element size either increases by RATIO if RATIO > 0 or decreases by −RATIO (1 −RATIO) ⁄ if
+  RATIO < 0 each time. But the overall effect is the same; that is, starting from the smallest element, each time the element
+  size is increased by |RATIO|. 3. Transition Meshes. If the mesh has different mesh sizes and transition zones between them
+  (where the mesh size progressively increases or decreases), then the ratios and number of elements for these zones are reported
+  in the messag file (look for messages KEY+1174). Updated lists of control points are output in the messag file for each
+  *ALE_STRUCTURED_MESH_CONTROL_POINTS with more than 3 control points. Examples: 1. The example below generates a regular
+  box mesh. Its size is 0.2 by 0.2 by 0.2. It is generated in a local coordinate system defined by nodes 2, 3, and 4 that
+  originates from node 1. The local x-axis mesh spacing is defined by control points ID 1001. It has 21 nodes evenly distributed
+  from 0.0 to 0.2. The local y-axis is defined by ID 1002 and has twice the number of elements of 1001. It has 41 nodes evenly
+  distributed from 0.0 to 0.2. The local z-axis is defined by ID 1003. It has 31 nodes and covers from 0.0 to 0.2. The mesh
+  is two times finer in the region between node 6 and node 26.'
+related:
+- '*ALE_STRUC'
+- '*ALE_STRUCTURED_MESH_CONTROL_POINT'
+- '*DEFINE_COORDINATE_NODES'
+- '*END'
+- '*NODE'
+notes: ''

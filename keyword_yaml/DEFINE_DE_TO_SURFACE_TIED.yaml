@@ -1,0 +1,69 @@
+keyword: '*DEFINE_DE_TO_SURFACE_TIED'
+category: DEFINE
+pages:
+- 2030
+- 2031
+purpose: To define a tied-with-failure coupling interface between discrete element spheres (DES) and a surface defined by
+  shell part(s) or solid part(s). This coupling is currently not implemented for tshell part(s).
+cards:
+- card: '1'
+  fields:
+  - name: SLAVE
+    type: I
+    width: 10
+    default: '0'
+    desc: Node set ID, node ID, part set ID or part ID defining DES on slave side. STYPE below indicates the ID type specified
+      by SLAVE.
+  - name: MASTER
+    type: I
+    width: 10
+    default: '0'
+    desc: Part set ID or part ID defining master surface. MTYPE below indicates the ID type specified by MASTER.
+  - name: STYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'EQ.0: Slave node set EQ.1: Slave node EQ.2: Slave part set EQ.3: Slave part'
+  - name: MTYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'EQ.0: Part set EQ.1: Part'
+- card: '2'
+  fields:
+  - name: NFLF
+    type: F
+    width: 10
+    default: none
+    desc: Normal failure force. Only tensile failure, that is, tensile normal forces, will be considered in the failure criterion
+  - name: SFLF
+    type: F
+    width: 10
+    default: none
+    desc: Shear failure force
+  - name: NEN
+    type: F
+    width: 10
+    default: '2.'
+    desc: + ( ∣fs∣ SFLF)
+  - name: MES
+    type: F
+    width: 10
+    default: '2.'
+    desc: ≥1. Failure is assumed if the left side is larger than 1. fn and fs are the normal and shear interface force.
+  - name: LCID
+    type: I
+    width: 10
+    default: '0'
+    desc: Optional curve ID defining a scale factor as a function of time. The scale factor is applied to NFLF and SFLF, making
+      the failure forces time-dependent.
+  - name: NSORT
+    type: I
+    width: 10
+    default: '100'
+    desc: Number of cycles between bucket sorts
+remarks: Both NFLF and SFLF must be defined. If failure in only tension or shear is required, then set the other failure force
+  to a large value (1010).
+related:
+- '*DEFINE'
+notes: ''

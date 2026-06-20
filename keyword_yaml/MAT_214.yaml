@@ -1,0 +1,220 @@
+keyword: '*MAT_214'
+category: MAT
+pages:
+- 1356
+- 1363
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Continuum equivalent mass density
+  - name: EA
+    type: F
+    width: 10
+    desc: Modulus of elasticity in the longitudinal (warp) direction, which corresponds to the slope of segment AB in Figure
+      M214-1
+  - name: EB
+    type: F
+    width: 10
+    desc: Modulus of elasticity in the transverse (fill) direction, which corresponds to the slope of segment of AB in Figure
+      M214-1 GABi / GAMABi Shear stress-strain behavior is modeled as piecewise linear in three segments. See the figure to
+      the right. The shear moduli GABi correspond to the slope of the ith segment. The start and end points for the segments
+      are specified in the GAMAB[1-2] fields.
+  - name: GAB1
+    type: F
+    width: 10
+  - name: GAB2
+    type: F
+    width: 10
+  - name: GAB3
+    type: F
+    width: 10
+- card: '2'
+  fields:
+  - name: GBC
+    type: F
+    width: 10
+    desc: Gbc, shear modulus in bc direction
+  - name: GCA
+    type: F
+    width: 10
+    desc: Gca, shear modulus in ca direction
+  - name: GAMAB1
+    type: F
+    width: 10
+  - name: GAMAB2
+    type: F
+    width: 10
+    desc: Shear Strain Stress
+- card: '3'
+  fields:
+  - name: AOPT
+    type: F
+    width: 10
+    desc: 'Material axes option. See *MAT_OPTIONTROPIC_ELASTIC for a more complete description: EQ.0.0: locally orthotropic
+      with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES, and then rotated about
+      the element normal by an angle BETA EQ.2.0: globally orthotropic with material axes determined by vectors defined below,
+      as with *DEFINE_COORDI-'
+  - name: XP
+    type: F
+    width: 10
+  - name: YP
+    type: F
+    width: 10
+  - name: ZP
+    type: F
+    width: 10
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+    desc: Type F
+- card: '4'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+  - name: V2
+    type: F
+    width: 10
+  - name: V3
+    type: F
+    width: 10
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+  - name: BETA
+    type: F
+    width: 10
+    desc: Material angle in degrees for AOPT = 0 and 3. BETA may be overridden on the element card; see *ELEMENT_SHELL_BETA.
+- card: '5'
+  fields:
+  - name: EACRF
+    type: F
+    width: 10
+  - name: EBCRF
+    type: F
+    width: 10
+  - name: EACRP
+    type: F
+    width: 10
+  - name: EBCRP
+    type: F
+    width: 10
+- card: '6'
+  fields:
+  - name: EASF
+    type: F
+    width: 10
+  - name: EBSF
+    type: F
+    width: 10
+  - name: EUNLF
+    type: F
+    width: 10
+    desc: Strain Stress Strain Stress Post-peak non-linear behavior Post-peak linear behavior Pre-peak linear behavior Unloading
+      & Reloading Failure Crimp Figure M214-1. Stress – Strain curve for *MAT_DRY_FABRIC. This curve models the force-response
+      in the longitudinal and transverse directions.
+  - name: ECOMF
+    type: F
+    width: 10
+  - name: EAMAX
+    type: F
+    width: 10
+  - name: EBMAX
+    type: F
+    width: 10
+  - name: SIGPOST
+    type: F
+    width: 10
+    desc: E[A/B]FAIL
+- card: '7'
+  fields:
+  - name: CCE
+    type: F
+    width: 10
+  - name: PCE
+    type: F
+    width: 10
+  - name: CSE
+    type: F
+    width: 10
+  - name: PSE
+    type: F
+    width: 10
+  - name: DFAC
+    type: F
+    width: 10
+  - name: EMAX
+    type: F
+    width: 10
+  - name: EAFAIL
+    type: F
+    width: 10
+  - name: EBFAIL
+    type: F
+    width: 10
+remarks: '2 2 VARIABLE DESCRIPTION EACRF Factor for crimp region modulus of elasticity in longitudinal direction (see Figure
+  M214-1): Ea,crimp = Ea,crimpfacE, Ea,crimpfac = EACRF VARIABLE DESCRIPTION EBCRF Factor for crimp region modulus of elasticity
+  in transverse direction (see Figure M214-1): Eb,crimp = Eb,crimpfacE, Eb,crimpfac = EBCRF EACRP Crimp strain in longitudinal
+  direction (see Figure M214-1): εa,crimp EBCRP Crimp strain in transverse direction (see Figure M214-1): εb,crimp Card 6
+  1 2 3 4 5 6 7 8 Variable EASF EBSF EUNLF ECOMF EAMAX EBMAX SIGPOST Type F F F F F F F Remarks 2 2 2 2 VARIABLE DESCRIPTION
+  EASF Factor for post-peak region modulus of elasticity in longitudinal direction (see Figure M214-1): Ea,soft = Ea,softfacE,
+  Ea,softfac = EASF EBSF Factor for post-peak region modulus of elasticity in transverse direction (see Figure M214-1): Eb,soft
+  = Eb,softfacE, Eb,softfac = EBSF EUNLF Factor for unloading modulus of elasticity (see Figure M214-1): Eunload = EunloadfacE,
+  Eunloadfac = EUNLF ECOMPF Factor for compression zone modulus of elasticity (see Figure M214-1): Ecomp = EcompfacE, Ecompfac
+  = ECOMPF VARIABLE DESCRIPTION EAMAX Strain at peak stress in longitudinal direction (see Figure M214-1): εa,max EBMAX Strain
+  at peak stress in transverse direction (see Figure M214-1): εb,max SIGPOST Stress value in post-peak region at which nonlinear
+  behavior begins (see Figure M214-1): σpost Card 7 1 2 3 4 5 6 7 8 Variable CCE PCE CSE PSE DFAC EMAX EAFAIL EBFAIL Type
+  F F F F F F F F Remarks 1 1 1 1 2 3 2, 3 2, 3 VARIABLE DESCRIPTION CCE Strain rate parameter C, Cowper-Symonds factor for
+  modulus. If zero, rate effects are not considered. PCE Strain rate parameter P, Cowper-Symonds factor for modulus. If zero,
+  rate effects are not considered. CSE Strain rate parameter C, Cowper-Symonds factor for stress to peak / failure. If zero,
+  rate effects are not considered. PSE Strain rate parameter P, Cowper-Symonds factor for stress to peak / failure. If zero,
+  rate effects are not considered. DFAC Damage factor: dfac EMAX Erosion strain of element: εmax VARIABLE DESCRIPTION EAFAIL
+  Erosion strain in longitudinal direction (see Figure M214-1): εa,fail EBFAIL Erosion strain in transverse direction (see
+  Figure M214-1): εb,fail Remarks: 1. Strain Rate Effects. Strain rate effects are accounted for using a Cowper- Symonds model
+  which scales the stress according to the strain rate: σadj = σ(1 + ε̇ C) 1 P . In the above equation σ is the quasi-static
+  stress, σadj is the adjusted stress accounting for strain rate ε̇, and C (CCE) and P (PCE) are the Cowper-Symonds factors
+  which must be determined experimentally for each material. The model captures the non-linear strain rate effects in many
+  materials. With its less than unity exponent, 1/p, this model captures the rapid increase in material properties at low
+  strain rate, while increasing less rapidly at very high strain rates. Because stress is a function of strain rate the elastic
+  stiffness also is: Eadj = E(1 + ε̇ C) 1 P where Eadj is the adjusted elastic stiffness. Additionally, the strains to peak
+  and strains to failure are assumed to follow a Cowper-Symonds model with, possibly different, constants εadj = ε (1 + ε̇
+  Cs ) 1 Ps , where, εadj is the adjusted effective strain to peak stress or strain to failure, and Cs and Ps are CSE and
+  PSE respectively. 2. Stress-Strain beyond Peak Stress. When strained beyond the peak stress, the stress decreases linearly
+  until it attains a value equal to SIGPOST, at which point the stress-strain relation becomes nonlinear. In the non-linear
+  region the stress is given by σ= σpost ⎣ ⎢⎡1 −( ε−ε[a/b],post ε[a/b],fail −ε[a/b],post ) dfac ⎦ ⎥⎤ , where σpost and εpost
+  are, respectively, the stress and strain demarcating the onset of nonlinear behavior. The value of SIGPOST is the same in
+  both the transverse and longitudinal directions, whereas εa,post and εb,post depend on direction and are derived internally
+  from EASF, EBSF, and SIGPOST. The failure strain, ε[a/b],fail, specifies the onset of failure and differs in the longitudinal
+  and transverse directions. Lastly the exponent, dfac, determines the shape of nonlinear stress-strain curve between εpost
+  and ε[ab ⁄ ],fail. 3. Element Erosion. The element is eroded if either (a) or (b) is satisfied: a) εa> εa,fail and εb> εb,fail
+  b) εa> εmax and εb> εmax.'
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_SHELL_BETA'
+- '*MAT_DRY_FABRIC'
+- '*MAT_OPTIONTROPIC_ELASTIC'
+- '*PART'
+notes: ''

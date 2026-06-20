@@ -1,0 +1,51 @@
+keyword: '*DEFINE_SPH_DE_COUPLING'
+category: DEFINE
+pages:
+- 2153
+- 2154
+purpose: 'Define a penalty based contact. This option is to be used for the node to node contacts to couple the SPH solver
+  and the discrete element sphere (DES) solver. The available options include: <BLANK> ID ID Card. Additional card for ID
+  keyword option. Card ID 1 2 3 4 5 6 7 8 Variable DID HEADING Type I A80 Default none none'
+cards:
+- card: '1'
+  fields:
+  - name: SPHID
+    type: I
+    width: 10
+    default: none
+    desc: SPH part or part set ID.
+  - name: DESID
+    type: I
+    width: 10
+    default: none
+    desc: DES part or part set ID.
+  - name: SPHTYP
+    type: I
+    width: 10
+    default: none
+    desc: 'SPH part type: EQ.0: Part set ID, EQ.1: Part ID.'
+  - name: DESTYP
+    type: I
+    width: 10
+    default: none
+    desc: 'DES part type: EQ.0: Part set ID, EQ.1: Part ID.'
+  - name: PFACT
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Penalty scale factor
+  - name: DFACT
+    type: F
+    width: 10
+    default: '0.'
+    desc: Penalty scale factor for contact damping coefficient
+  - name: SPHBOX
+    type: I
+    width: 10
+    default: none
+    desc: BOX ID for SPH parts, See Remarks.
+remarks: SPHBOX is used to define the box IDs for the SPH parts. Only the particles inside the boxes are defined for the node
+  to node contacts.
+related:
+- '*DEFINE'
+notes: ''

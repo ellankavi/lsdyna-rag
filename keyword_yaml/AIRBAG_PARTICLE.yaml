@@ -1,0 +1,427 @@
+keyword: '*AIRBAG_PARTICLE'
+category: AIRBAG
+pages:
+- 474
+- 493
+purpose: 'To define an airbag using the particle method. This method is also sometimes referred to as CPM (Corpuscular Particle
+  Method) NOTE: This model requires that surface normal vectors be oriented inward, unlike the traditional CV (Control Volume,
+  also known as Uniform Pressure, or UP) method for which they must point outward. To check bag and chamber integrity in the
+  CPM model see the CPMERR option on the *CONTROL_CPM card.'
+cards:
+- card: '1'
+  fields:
+  - name: SID1
+    type: I
+    width: 10
+    default: none
+    desc: Part or part set ID defining the complete airbag.
+  - name: STYPE1
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Set type: EQ.0: Part EQ.1: Part set'
+  - name: SID2
+    type: I
+    width: 10
+    default: '0'
+    desc: Part or part set ID defining the internal parts of the airbag
+  - name: STYPE2
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Set type: EQ.0: Part EQ.1: Part set EQ.2: Number of parts to read (Not recommended for general use)'
+  - name: BLOCK
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Blocking. Block must be set to a two-digit number BLOCK = M × 10 + N, The 10''s digit controls the treatment of
+      particles that escape due to deleted elements (particles are always tracked and marked). M.EQ.0: Active particle method
+      which causes particles to be put back into the bag.'
+  - name: NPDATA
+    type: I
+    width: 10
+    default: '0.0'
+    desc: Number of parts or part sets data
+  - name: FRIC
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 1.0 0. none
+  - name: IRPD
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Dynamic scaling of particle radius flag: EQ.0: Off EQ.1: On'
+- card: '2'
+  fields:
+  - name: NP
+    type: I
+    width: 10
+    default: 200,000
+    desc: Number of particles. (Default = 200,000).
+  - name: UNIT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Unit system: EQ.0: kg-mm-ms-K EQ.1: SI EQ.2: tonne-mm-s-K EQ.3: User defined units (see Remark 11)'
+  - name: VISFLG
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Visible particles. This field affects only the CPM database. See Remark 5. EQ.0: Default to 1 EQ.1: Output particle''s
+      coordinates, velocities, mass, radius, spin energy, translational energy EQ.2: Output reduce data set with coordinates
+      only EQ.3: Suppress CPM database'
+  - name: TATM
+    type: F
+    width: 10
+    default: 293 K
+    desc: Atmospheric temperature. (Default = 293 K).
+  - name: PATM
+    type: F
+    width: 10
+    default: 1 atm
+    desc: Atmospheric pressure. (Default = 1 atm).
+  - name: NVENT
+    type: I
+    width: 10
+    default: '0'
+    desc: Number of vent hole parts or part sets
+  - name: TEND
+    type: F
+    width: 10
+    default: '1010'
+    desc: Time when all (NP) particles have entered bag. (Default = 1010). See Remark 14.
+  - name: TSW
+    type: F
+    width: 10
+    default: '1010'
+    desc: Time at which algorithm switches to control volumes. (Default = 1010).
+- card: '3'
+  fields:
+  - name: TSTOP
+    type: F
+    width: 10
+    default: '1010'
+    desc: Time at which front tracking switches from IAIR = 4 to IAIR = 2. See Card 5.
+  - name: TSMTH
+    type: F
+    width: 10
+    default: 1.0 ms
+    desc: To avoid sudden jumps in the pressure signal during switching, the front tracking is tapered during a transition
+      period. The default time of 1.0 millisecond will be applied if this value is set to zero.
+  - name: OCCUP
+    type: F
+    width: 10
+    default: '0.1'
+    desc: Particles occupy OCCUP percent of the airbag's volume. The default value of OCCUP is 10%. This field can be used
+      to balance computational cost and signal quality. OCCUP ranges from 0.001 to 0.1.
+  - name: REBL
+    type: I
+    width: 10
+    default: '0'
+    desc: 'If the option is ON, all energy stored from damping will be evenly distributed as vibrational energy to all particles.
+      This improves the pressure calculation in certain applications. EQ.0: Off (Default) EQ.1: On'
+  - name: SIDSV
+    type: I
+    width: 10
+    default: none
+    desc: Part set ID for internal shell part. The volume occupied by this part is excluded from the bag volume. These internal
+      parts must be consistently orientated for the excluded volume to be correctly calculated.
+  - name: PSID1
+    type: I
+    width: 10
+    default: none
+    desc: Part set ID for external parts which have normals pointed outward. This option is usually used with an airbag integrity
+      check when there are two CPM bags connected with bag interaction. Therefore, one of the bags can have the correct shell
+      orientation but the shared parts for the second bag will have wrong orientation. This option will automatically flip
+      the parts defined in this set in the second bag during integrity checking.
+  - name: TSPLIT
+    type: F
+    width: 10
+    default: none
+    desc: Start time to activate particle splitting algorithm. See Remark 15.
+  - name: SFFDC
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Scale factor for the force decay constant. SFFDC has a range of [0.01,100.0]. The default value is 1.0. The value
+      given here will replaced the values from *CONTROL_CPM. Optional Control Cards. When Card 3 is included and the card
+      after Card 3 begins with a "+" character, the input reader processes it as this card; otherwise this card is skipped.
+- card: '4'
+  fields:
+  - name: MASS
+    type: F
+    width: 10
+    default: none
+  - name: TIME
+    type: F
+    width: 10
+    default: none
+  - name: LENGTH
+    type: F
+    width: 10
+    default: none
+    desc: Conversion factor from current unit to MKS unit. For example, if the current unit is using kg-mm-ms, the input should
+      be 1.0, 0.001, 0.001
+- card: '5'
+  fields:
+  - name: IAIR
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Initial gas inside bag considered: EQ.0: No EQ.1: Yes, using control volume method. EQ.-1: Yes, using control volume
+      method. In this case ambient air enters the bag when PATM is greater than bag pressure. EQ.2: Yes, using the particle
+      method. EQ.4: Yes, using the particle method. Initial air particles are used for the gas front tracking algorithm, but
+      they do not apply forces when they collide with a segment. Instead, a uniform pressure is applied to the airbag based
+      on the ratio of air and inflator particles. In this case NPRLX must be negative so that forces are not applied by the
+      initial air.'
+  - name: NGAS
+    type: I
+    width: 10
+    default: none
+    desc: Number of gas components
+  - name: NORIF
+    type: I
+    width: 10
+    default: none
+    desc: Number of orifices NID1 - NID3 Three nodes defining a moving coordinate system for the direction of flow through
+      the gas inlet nozzles (Default = fixed system)
+  - name: NID1
+    type: I
+    width: 10
+    default: '0'
+  - name: NID2
+    type: I
+    width: 10
+    default: '0'
+  - name: NID3
+    type: I
+    width: 10
+    default: '0'
+  - name: CHM
+    type: I
+    width: 10
+    default: None
+    desc: Chamber ID used in *DEFINE_CPM_CHAMBER. See Remark 7.
+  - name: CD_EXT
+    type: F
+    width: 10
+    default: '0.'
+    desc: 'Drag coefficient of the external air. If the value is not zero, the inertial effect from external air will be considered
+      and forces will be applied in the normal direction on the exterior airbag surface. GT.0: Drag coefficient LT.0: Curve
+      ID for time dependent drag coefficient'
+- card: '6'
+  fields:
+  - name: SIDUP
+    type: I
+    width: 10
+    default: none
+    desc: Part or part set ID defining the internal parts that pressure will be applied to. This internal structure acts as
+      a valve to control the external vent hole area. Pressure will be applied only after switch to UP (uniform pressure)
+      using TSW.
+  - name: STYUP
+    type: I
+    width: 10
+    default: none
+    desc: 'Set type: EQ.0: Part EQ.1: Part set'
+  - name: PFRAC
+    type: F
+    width: 10
+    default: '0.'
+    desc: Fraction of pressure to be applied to the set (0.0 to 1.0). If PFRAC = 0.0, no pressure is applied to internal parts.
+  - name: LINKING
+    type: I
+    width: 10
+    default: none
+    desc: Part ID of an internal part that is coupled to the external vent definition. The minimum area of this part or the
+      vent hole will be used for actual venting area. Heat Convection Part Set Cards. Additional Cards for NPDATA > 0. Define
+      NPDATA cards, one for each heat convection part or part set.
+- card: '7'
+  fields:
+  - name: SIDH
+    type: I
+    width: 10
+    default: none
+    desc: Part or part set ID defining part data.
+  - name: STYPEH
+    type: I
+    width: 10
+    default: none
+    desc: 'Set type: EQ.0: Part EQ.1: Part set EQ.2: Part. HCONV is the *DEFINE_CPM_NPDATA ID. EQ.3: Part set. HCONV is the
+      *DEFINE_CPM_NPDATA ID.'
+  - name: HCONV
+    type: F
+    width: 10
+    default: none
+    desc: 'Convective heat transfer coefficient used to calculate heat loss from the airbag external surface to ambient. See
+      *AIRBAG_HY- BRID developments (Resp. P.O. Marklund). LT.0: |HCONV| is a load curve ID defines heat convection coefficient
+      as a function of time. When STYPEH is greater than 1, HCONV is a *DEFINE_CPM_- NPDATA ID.'
+  - name: PFRIC
+    type: F
+    width: 10
+    default: FRIC
+    desc: Friction factor Fr if -1.0 < PFRIC ≤ 1.0. Defaults to FRIC from
+  - name: SDFBLK
+    type: F
+    width: 10
+    default: '1.0'
+  - name: KP
+    type: F
+    width: 10
+    default: '0.'
+  - name: INIP
+    type: I
+    width: 10
+    default: '0'
+  - name: CP
+    type: F
+    width: 10
+    default: none
+- card: '8'
+  fields:
+  - name: SID3
+    type: I
+    width: 10
+    default: '0'
+  - name: STYPE3
+    type: I
+    width: 10
+    default: none
+  - name: C23
+    type: F
+    width: 10
+    default: '1.0'
+  - name: LCTC23
+    type: I
+    width: 10
+    default: '0'
+  - name: LCPC23
+    type: I
+    width: 10
+    default: '0'
+  - name: ENH_V
+    type: I
+    width: 10
+    default: '0'
+  - name: PPOP
+    type: F
+    width: 10
+    default: '0.0'
+- card: '9'
+  fields:
+  - name: PAIR
+    type: F
+    width: 10
+    default: PATM
+  - name: TAIR
+    type: F
+    width: 10
+    default: TATM
+  - name: XMAIR
+    type: F
+    width: 10
+    default: none
+  - name: AAIR
+    type: F
+    width: 10
+    default: none
+  - name: BAIR
+    type: F
+    width: 10
+    default: '0.0'
+  - name: CAIR
+    type: F
+    width: 10
+    default: '0.0'
+  - name: NPAIR
+    type: I
+    width: 10
+    default: '0'
+  - name: NPRLX
+    type: I/F
+    width: 10
+    default: '0'
+- card: '10'
+  fields:
+  - name: LCMASS
+    type: I
+    width: 10
+    default: none
+- card: '11'
+  fields:
+  - name: LCMi
+    type: I
+    width: 10
+    default: none
+  - name: LCTi
+    type: I
+    width: 10
+    default: none
+  - name: XMi
+    type: F
+    width: 10
+    default: none
+  - name: Ai
+    type: F
+    width: 10
+    default: none
+  - name: Bi
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Ci
+    type: F
+    width: 10
+    default: '0.0'
+  - name: INFGi
+    type: I
+    width: 10
+    default: '1'
+- card: '12'
+  fields:
+  - name: NIDi
+    type: I
+    width: 10
+    default: none
+  - name: ANi
+    type: F
+    width: 10
+    default: see_below
+  - name: VDi
+    type: I
+    width: 10
+    default: none
+  - name: CAi
+    type: F
+    width: 10
+    default: 30°
+  - name: INFOi
+    type: I
+    width: 10
+    default: '1'
+  - name: IMOM
+    type: I
+    width: 10
+    default: '0'
+  - name: IANG
+    type: I
+    width: 10
+    default: '0'
+  - name: CHM_ID
+    type: I
+    width: 10
+    default: '0'
+related:
+- '*AIRBAG_HY'
+- '*CONTROL_CPM'
+- '*CONTROL_MPP_DECOMPOSI'
+- '*CONTROL_MPP_DECOMPOSITION_ARRANGE_PARTS'
+- '*DATABASE_CPM'
+- '*DEFINE_CPM_CHAMBER'
+- '*DEFINE_CPM_GAS_PROPERTIES'
+- '*DEFINE_CPM_NPDATA'
+- '*DEFINE_CPM_VENT'
+- '*DEFINE_CURVE_FUNCTION'
+- '*DEFINE_FUNCTION'
+- '*INITIAL_AIRBAG_PARTICLE_PO'
+notes: ''

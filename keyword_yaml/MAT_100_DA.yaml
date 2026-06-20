@@ -1,0 +1,90 @@
+keyword: '*MAT_100_DA'
+category: MAT
+pages:
+- 700
+- 703
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density E Young's modulus
+  - name: E
+    type: F
+    width: 10
+  - name: PR
+    type: F
+    width: 10
+    desc: Poisson's ratio
+  - name: DT
+    type: F
+    width: 10
+    desc: Time step size for mass scaling, Δt
+  - name: TFAIL
+    type: F
+    width: 10
+    desc: Failure time if nonzero. If zero, this option is ignored.
+- card: '2'
+  fields:
+  - name: EFAIL
+    type: F
+    width: 10
+    desc: Effective plastic strain in weld material at failure. See Remark 1.
+  - name: NF
+    type: F
+    width: 10
+    desc: Number of failure function evaluations stored for filtering by time averaging. The default value is set to zero
+      which is generally recommended unless oscillatory resultant forces are observed in the time history databases. Even
+      though these welds should not oscillate significantly, this option was added for consistency with the other spot weld
+      options. NF affects the storage since it is necessary to store the failure terms. When NF is nonzero, the resultants
+      in the output databases are filtered. NF cannot exceed 30.
+- card: '3'
+  fields:
+  - name: RS
+    type: F
+    width: 10
+    desc: Rupture strain. See Remark 1.
+  - name: ASFF
+    type: I
+    width: 10
+    desc: 'Weld assembly simultaneous failure flag (see Remark 3): EQ.0: Damaged elements fail individually. EQ.1: Damaged
+      elements fail when first reaches failure criterion.'
+  - name: TRUE_T
+    type: F
+    width: 10
+    desc: True weld thickness for single hexahedron solid weld elements. See Remark 2.
+  - name: CON_ID
+    type: F
+    width: 10
+    desc: Connection ID of *DEFINE_CONNECTION card. A negative CON_ID deactivates failure; see Remark 5.
+  - name: JTOL
+    type: F
+    width: 10
+    desc: 'Tolerance value for relative volume change (default: JTOL = 0.01). Solid element spot welds with a Jacobian less
+      than JTOL will be eroded.'
+remarks: 1. Connection Properties. This weld material is modeled with isotropic hardening plasticity. The yield stress and
+  constant hardening modulus are assumed to be those of the welded shell elements as defined in a *DEFINE_- CONNECTION_PROPERTIES
+  table. *DEFINE_CONNECTION_PROPERTIES data also define a failure function and the damage type. The interpretation of EFAIL
+  and RS is determined by the choice of damage type. This is discussed in Remark 4 on *DEFINE_CONNECTION_PROPERTIES. 2. Solid
+  Weld Element Thickness. Solid weld elements are tied to the mid-plane of shell materials and so typically have a thickness
+  that is half the sum of the thicknesses of the welded shell sections. As a result, a weld under shear loading can be subject
+  to an artificially large moment which will be balanced by normal forces transferred through the tied contact. These normal
+  forces will cause the normal term in the failure calculation to be artificially high. Inputting a TRUE_T that is smaller
+  than the modeled thickness, for example, 10%- 30% of true thickness will scale down the normal force that results from the
+  balancing moment and provide more realistic failure calculations. TRUE_T effects only the failure calculation, not the weld
+  element behavior. If TRUE_- T = 0 or data is omitted, the modeled weld element thickness is used. 3. Weld Assembly Failure.
+  For weld elements in an assembly (see RPBHX on
+related:
+- '*CONTACT_TIED_SURFACE_TO_SURFACE'
+- '*CONTROL_SPOTWELD_BEAM'
+- '*DEFINE_CONNECTION_PROPERTIES'
+- '*DEFINE_HEX_SPOTWELD_ASSEM'
+- '*MAT_SPOTWEL_DAIMLER'
+- '*PART'
+notes: ''

@@ -1,0 +1,22 @@
+keyword: '*INITIAL_STRAIN_TSHELL'
+category: INITIAL
+pages:
+- 2600
+- 2600
+purpose: Initialize the strain tensors for thick shell elements. Strain tensors are defined at the inner and outer integration
+  points and are used for post-processing only. Strain tensors are defined in the global Cartesian coordinate system. The
+  STRFLG flag on *DATABASE_EXTENT_BINARY must be set to unity for this keyword to work. Initialize as many elements as needed.
+  Card Sets. For each element, include a set of Cards 1, 2, and 3, where Card 2 is for the inner layer and Card 3 is for the
+  outer layer. The input is assumed to terminate when a new keyword (*) card is detected.
+cards:
+- card: '1'
+  fields:
+  - name: EID
+    type: I
+    width: 10
+    default: none
+    desc: Element ID. EPSij Define the ijth strain component. The strains are defined in the global cartesian system.
+related:
+- '*DATABASE_EXTENT_BINARY'
+- '*INITIAL'
+notes: ''

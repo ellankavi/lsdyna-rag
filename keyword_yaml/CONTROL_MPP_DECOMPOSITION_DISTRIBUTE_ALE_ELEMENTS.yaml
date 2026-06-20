@@ -1,0 +1,27 @@
+keyword: '*CONTROL_MPP_DECOMPOSITION_DISTRIBUTE_ALE_ELEMENTS'
+category: CONTROL
+pages:
+- 1540
+- 1540
+purpose: Ensures ALE elements are evenly distributed to all processors. There are no input parameters and the card below is
+  optional. ALE elements usually have a larger computational cost than other element types, and it is better to distribute
+  them to all CPUs for better load balance. This keyword causes DYNA/MPP to extract ALE parts from the input and then evenly
+  distribute them to all the processors.
+cards:
+- card: '1'
+  fields:
+  - name: OVERLAP
+    type: I
+    width: 10
+    default: none
+    desc: 'For FSI models where structures are inside ALE meshes (see *CONSTRAINED_LAGRANGE_IN_SOLID), flag to decompose the
+      structure and ALE domains together instead of first the structure and then the ALE (see Remark 2). EQ.0: Off EQ.1: On'
+remarks: '1. Partition File. Command in partition file (pfile): ALEDIST. 2. ALE/FSI Overlap. Most of the processors will have
+  to deal with MPP subdomains from the structure and ALE meshes: a portion of the ALE computational domain and a portion of
+  the structure meshes. The default decomposition (first divide the structures, then ALE) does not always overlap these subdomains.
+  The more they overlap, the less the MPP communications due to the coupling cost. Cutting the ALE and structure meshes together
+  allows their MPP subdomains to be as inclusive as possible.'
+related:
+- '*CONSTRAINED_LAGRANGE_IN_SOLID'
+- '*CONTROL'
+notes: ''

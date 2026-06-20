@@ -1,0 +1,94 @@
+keyword: '*SET_SHELL_LIST_GENERATE'
+category: SET
+pages:
+- 3226
+- 3231
+purpose: Define a set of shell elements with optional identical or unique attributes.
+cards:
+- card: '1'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    default: none
+    desc: Set ID. All shell sets should have a unique set ID.
+  - name: DA1
+    type: F
+    width: 10
+    default: '0.'
+    desc: First attribute default value
+  - name: DA2
+    type: F
+    width: 10
+    default: '0.'
+    desc: Second attribute default value
+  - name: DA3
+    type: F
+    width: 10
+    default: '0.'
+    desc: Third attribute default value
+  - name: DA4
+    type: F
+    width: 10
+    default: '0.'
+    desc: Fourth attribute default value Shell Element ID Cards. This Card 2 format applies to LIST keyword option. Additionally,
+      it applies to the case of an unset (<blank>) keyword option. Set one value per element in the set. Include as many cards
+      as needed. This input ends at the next keyword ("*") card.
+- card: 2c
+  fields:
+  - name: B1BEG
+    type: I
+    width: 10
+  - name: B1END
+    type: I
+    width: 10
+  - name: B2BEG
+    type: I
+    width: 10
+  - name: B2END
+    type: I
+    width: 10
+  - name: B3BEG
+    type: I
+    width: 10
+  - name: B3END
+    type: I
+    width: 10
+  - name: B4BEG
+    type: I
+    width: 10
+  - name: B4END
+    type: I
+    width: 10
+remarks: '2 2 2 2 VARIABLE DESCRIPTION EID Element ID A1 First attribute A2 Second attribute A3 Third attribute A4 Fourth
+  attribute Shell Element ID Range Cards. This Card 2 format applies to the GENERATE keyword option. Set one pair of BNBEG
+  and BNEND values per block of shell element IDs. Include as many cards as needed. This input ends at the next keyword ("*")
+  card. Card 2c 1 2 3 4 5 6 7 8 Variable B1BEG B1END B2BEG B2END B3BEG B3END B4BEG B4END Type I I I I I I I I VARIABLE DESCRIPTION
+  B[N]BEG First shell ID in shell block N. B[N]END Last shell ID in block N. All defined ID''s between and including B[N]BEG
+  to B[N]END are added to the set. These sets are generated after all input is read so that gaps in the element numbering
+  are not a problem. B[N]BEG and B[N]END may simply be limits on the ID''s and not element IDs. Shell Element ID Range with
+  Increment Cards. This Card 2 format applies to the LIST_GENERATE_INCREMENT keyword option. For each block of shell elements
+  add one card to the deck. This input ends at the next keyword ("*") card. Card 2d 1 2 3 4 5 6 7 8 Variable BBEG BEND INCR
+  Type I I I VARIABLE DESCRIPTION BBEG First shell element ID in block. BEND Last shell element ID in block. INCR Shell element
+  ID increment. Shell element IDs BBEG, BBEG + INCR, BBEG + 2 × INCR, and so on through BEND are added to the set. Generalized
+  Shell Element ID Range Cards. This Card 2 format applies to the GENERAL keyword option. Include as many cards as needed.
+  This input ends at the next keyword ("*") card. Card 2e 1 2 3 4 5 6 7 8 Variable OPTION E1 E2 E3 E4 E5 E6 E7 Type A I I
+  I I I I I VARIABLE DESCRIPTION OPTION Option for GENERAL. See table below. E1, ..., E7 Specified entity. Each card must
+  have the option specified. See table below. The General Option: The "OPTION" column in the table below enumerates the allowed
+  values for the "OPTION" variable in Card 2 for the GENERAL option. Likewise, the variables E1, ..., E7 refer to the GENERAL
+  option Card 2. Each of the following operations accept up to 7 arguments, but they may take fewer. Values of "En" left unspecified
+  are ignored. OPTION DESCRIPTION ALL All shell elements will be included in the set. ELEM Shell elements E1, E2, E3, ...
+  will be included. DELEM Shell elements E1, E2, E3, ... previously added will be excluded. PART Shell elements of parts E1,
+  E2, E3, ... will be included. DPART Shell elements of parts E1, E2, E3, ... previously added will be excluded. BOX Shell
+  elements inside boxes E1, E2, E3, ... will be included. (see *DEFINE_BOX) DBOX Shell elements inside boxes E1, E2, E3, ...
+  previously added will be excluded. Remarks: 1. Shell Attributes. Shell attributes can be assigned for some input types.
+  For example, for contact options, the attributes for the SLAVE surface are: DA1 (NFLS) = Normal failure stress, *CONTACT_TIEBREAK_SURFACE
+  contact only, DA2 (SFLS) = Shear failure stress, *CONTACT_TIEBREAK_SURFACE contact only, DA3 (FSF) = Coulomb friction scale
+  factor, DA4 (VSF) = Viscous friction scale factor, and the attributes for the MASTER surface are: DA1 (FSF) = Coulomb friction
+  scale factor, DA2 (VSF) = Viscous friction scale factor. 2. Overriding Shell Attributes. The default shell attributes for
+  the set can be overridden for individual elements using Card 2b; otherwise, A1 = DA1, etc.'
+related:
+- '*CONTACT_TIEBREAK_SURFACE'
+- '*DEFINE_BOX'
+- '*SET'
+notes: ''

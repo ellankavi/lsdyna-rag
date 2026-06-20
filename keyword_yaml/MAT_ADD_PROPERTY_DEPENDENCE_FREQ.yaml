@@ -1,0 +1,41 @@
+keyword: '*MAT_ADD_PROPERTY_DEPENDENCE_FREQ'
+category: MAT
+pages:
+- 177
+- 178
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification for which the property dependence applies
+  - name: PROP
+    type: C
+    width: 10
+    default: none
+    desc: Name of the property (same as the variable for a material model in keyword card). For example, "E" is used for Young's
+      modulus in *MAT_ELASTIC. See Remark 4.
+  - name: LCID
+    type: I
+    width: 10
+    default: '0'
+    desc: Curve ID to define the property dependence. For the FREQ keyword option, the abscissa values define frequency; for
+      the TIME keyword option, the abscissa values define time. The ordinate values define the property at each frequency
+      or each time
+remarks: 1. Overview. This keyword defines how a property (for example, the Young's modulus) of a material changes with frequency
+  (for FREQ option) or with time (for TIME option). Particularly, *MAT_ADD_PROPERTY_DEPENDENCE_- FREQ can be used in direct
+  SSD analysis (*FREQUENCY_DOMAIN_SSD_DI- RECT_FREQUENCY_DEPENDENT). 2. Properties without Frequency/Time Dependence. Some
+  properties of a material model have no frequency or time dependence. A warning message will be issued if a dependence curve
+  is defined on a property of a material, which has no frequency or time dependence. 3. Initial Property Values. The original
+  property value defined in a material card will be overridden by the property values defined at frequency or time 0 in this
+  keyword. If the starting frequency or time of LCID in this keyword is larger than 0, then the original property value defined
+  in the material card is used until the starting frequency or time of LCID is reached. 4. Supported Material Models and Properties.
+  So far, only the Young's modulus (E) of *MAT_ELASTIC is supported by this keyword. More material models (and properties)
+  will be supported in the future.
+related:
+- '*FREQUENCY_DOMAIN_SSD_DI'
+- '*MAT_ELASTIC'
+notes: ''

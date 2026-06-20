@@ -1,0 +1,238 @@
+keyword: '*ELEMENT_SHELL_OFFSET'
+category: ELEMENT
+pages:
+- 2323
+- 2331
+purpose: Define three, four, six, and eight node elements including 3D shells, membranes, 2D plane stress, plane strain, and
+  axisymmetric solids. The type of the element and its formulation is specified through the part ID (see *PART) and the section
+  ID (see *SECTION_SHELL). Also, the thickness of each element can be specified when applicable on the element cards or else
+  a default thickness value is used from the section definition. For orthotropic and anisotropic materials, a local material
+  angle (variable BETA) can be defined which is cumulative with the integration point angles specified in *SECTION_- SHELL,
+  *PART_COMPOSITE, *ELEMENT_SHELL_COMPOSITE, or *ELEMENT_- SHELL_COMPOSITE_LONG. Alternatively, the material coordinate system
+  can be defined as the projection of a local coordinate system, MCID, onto the shell. An offset option, OFFSET, is available
+  for moving the shell reference surface from the nodal points that define the shell. The COMPOSITE or COMPOSITE_LONG option
+  allows an arbitrary number of integration points across the thickness of shells sharing the same part ID. This is independent
+  of thickness defined in *SECTION_SHELL. To maintain a direct association of through-thickness integration point numbers
+  with physical plies in the case where the number of plies varies from element to element, see Remark 12. The option, SHL4_TO_SHL8,
+  converts 3 node triangular and 4 node quadrilateral shell elements to 6 node triangular and 8 node quadrilateral quadratic
+  shell elements, respectively, by the addition of mid-side nodal points. See Remark 9 below. For the shell formulation that
+  uses additional nodal degrees-of-freedom, the option DOF is available to connect the nodes of the shell to corresponding
+  scalar nodes. Four scalar nodes are required for element type 25 to model the thickness changes that require 2 additional
+  degrees-of-freedom per shell node. Defining these nodes is optional; if left undefined, they will be automatically created.
+cards:
+- card: '1'
+  fields:
+  - name: EID
+    type: I
+    width: 8
+    default: none
+    desc: Element ID. Chose a unique number with respect to other elements.
+  - name: PID
+    type: I
+    width: 8
+    default: none
+    desc: Part ID, see *PART.
+  - name: N1
+    type: I
+    width: 8
+    default: none
+    desc: Nodal point 1
+  - name: N2
+    type: I
+    width: 8
+    default: none
+    desc: Nodal point 2
+  - name: N3
+    type: I
+    width: 8
+    default: none
+    desc: Nodal point 3
+  - name: N4
+    type: I
+    width: 8
+    default: none
+    desc: Nodal point 4 N5 - N8 Mid-side nodes for eight node shell
+  - name: N5
+    type: I
+    width: 8
+    default: '0'
+  - name: N6
+    type: I
+    width: 8
+    default: '0'
+  - name: N7
+    type: I
+    width: 8
+    default: '0'
+  - name: N8
+    type: I
+    width: 8
+    default: '0'
+- card: '2'
+  fields:
+  - name: THIC1
+    type: F
+    width: 8
+    default: '0.'
+    desc: Shell thickness at node 1
+  - name: THIC2
+    type: F
+    width: 8
+    default: '0.'
+    desc: Shell thickness at node 2
+  - name: THIC3
+    type: F
+    width: 8
+    default: '0.'
+    desc: Shell thickness at node 3
+  - name: THIC4
+    type: F
+    width: 8
+    default: '0.'
+    desc: Shell thickness at node 4
+  - name: BETA or MCID
+    type: F
+    width: 8
+    default: '0.'
+- card: '3'
+  fields:
+  - name: THIC5
+    type: F
+    width: 8
+    default: '0.'
+    desc: Shell thickness at node 5
+  - name: THIC6
+    type: F
+    width: 8
+    default: '0.'
+    desc: Shell thickness at node 6
+  - name: THIC7
+    type: F
+    width: 8
+    default: '0.'
+    desc: Shell thickness at node 7
+  - name: THIC8
+    type: F
+    width: 8
+    default: '0.'
+    desc: Shell thickness at node 8
+- card: '4'
+  fields:
+  - name: OFFSET
+    type: F
+    width: 8
+    default: '0.'
+    desc: The offset distance from the plane of the nodal points to the reference surface of the shell in the direction of
+      the normal vector to the shell.
+- card: '5'
+  fields:
+  - name: NS1
+    type: I
+    width: 8
+    default: Remarks
+    desc: Scalar node 1, parameter NDOF on the *NODE_SCALAR is normally set to 2. If the thickness is constrained, set NDOF
+      = 0.
+  - name: NS2
+    type: I
+    width: 8
+    desc: Scalar node 2
+  - name: NS3
+    type: I
+    width: 8
+    desc: Scalar node 3
+  - name: NS4
+    type: I
+    width: 8
+    default: '8'
+    desc: Scalar node 4 MIDi Material ID of integration point i, see *MAT_... Section.
+- card: '6'
+  fields:
+  - name: MID1
+    type: I
+    width: 8
+  - name: THICK1
+    type: F
+    width: 8
+  - name: B1
+    type: F
+    width: 8
+  - name: MID2
+    type: I
+    width: 8
+  - name: THICK2
+    type: F
+    width: 8
+  - name: B2
+    type: F
+    width: 8
+- card: '7'
+  fields:
+  - name: MID1
+    type: I
+    width: 8
+  - name: THICK1
+    type: F
+    width: 8
+  - name: B1
+    type: F
+    width: 8
+  - name: PLYID1
+    type: I
+    width: 8
+remarks: 1. Default Thickness. Default values in place of zero shell thicknesses are taken from the cross-section property
+  definition of the PID; see *SECTION_SHELL. 2. Ordering. Counterclockwise node numbering determines the top surface, see
+  Figure 18-25 3. Coordinate Systems. Stresses and strain output in the binary databases are given in the global coordinate
+  system, whereas stress resultants are output in the local coordinate system for the shell element. 4. Convexity. Interior
+  angles must be less than 180 degrees. 5. Material Orientation. To allow the orientation of orthotropic and anisotropic materials
+  to be defined for each shell element, a BETA angle can be defined. This BETA angle is used with the AOPT parameter and associated
+  data on the *MAT card to determine an element reference direction for the element. The AOPT data defines a coordinate system
+  and the BETA angle defines a subsequent rotation about the element normal to determine the element reference system. For
+  composite modeling, each layer in the element can have a unique n1 n2 n3 n1 n2 n3 n3 Figure 18-25. LS-DYNA shell elements.
+  Counterclockwise node numbering determines the top surface. material direction by defining an additional rotation angle
+  for the layer, using either the ICOMP and Bi parameters on *SECTION_SHELL or the Bi parameter on *PART_COMPOSITE. The material
+  direction for layer i is then determined by a rotation angle, θi as shown in Figures 18-26 and 18-27. 6. Activation of the
+  BETA Field and Its Interpretation. To activate the BETA field, either the BETA or THICKNESS keyword option must be used.
+  There is a difference in how a zero value or empty field is interpreted. When the BETA keyword option is used, a zero value
+  or empty BETA field will override the BETA on *MAT. However, when the THICKNESS keyword option is used, a zero value or
+  empty BETA field will not override the BETA value on *MAT. Therefore, to input BETA = 0, the BETA keyword option is recommended.
+  If a THIC value is omitted or input as zero, the thickness will default to the value on the *SECTION_SHELL card. If mid-side
+  nodes are defined (N5 - N8), then a second line of thickness values will be read. This line may be left blank, but cannot
+  be omitted. 7. Offset for the Reference Surface. The parameter OFFSET gives the offset from the nodal points of the shell
+  to the reference surface. This option applies θi θi = β+βi ζ ξ ψ Figure 18-26. A multi-layer laminate can be defined. The
+  angle βi is defined for the i'th lamina (integration point), see *SECTION_SHELL. n3 n4 n1 n2 βi a c b X β Figure 18-27.
+  Orientation of material directions (shown relative to the 1-2 side as when AOPT = 0 in *MAT). to most shell formulations
+  excluding two-dimensional elements, membrane elements, and quadratic shell elements. Except for Mortar contacts, the reference
+  surface offset given by OFFSET is not taken into account in the contact subroutines unless CNTCO is set to 1 in *CONTROL_SHELL.
+  For Mortar contacts the OFFSET determines the location of the contact surface. 8. Scalar Nodes. The scalar nodes specified
+  on the optional card refer to the scalar nodes defined by the user to hold additional degrees of freedom for shells with
+  this capability. Scalar nodes are used with shell element type 25 and 26. 9. Automatic Order Increase. The option, SHL4_TO_SHL8,
+  converts 3 node triangular and 4 node quadrilateral shell elements to 6 node triangular and 8 node quadrilateral quadratic
+  shell elements, respectively, by the addition of mid-side nodal points. The user node ID's for these generated nodes are
+  offset after the largest user node ID defined in the input file. When defining the *SECTION_SHELL keyword, the element type
+  must be specified as either 23 or 24 corresponding to quadratic quadrilateral and triangular shells, respectively. 10. Cohesive
+  Elements. Cohesive elements (ELFORM = 29, 46 or 47 on *SECTION_SHELL) may be defined with zero depth to connect surfaces
+  with no gap between them, but must have nodes 1 and 2 on one surface and nodes 3 and 4 on the other. 11. Contact Thickness
+  when using *ELEMENT_SHELL_THICKNESS in MPP. When using MPP, THEORY = 1 in *CONTROL_SHELL has special meaning when dealing
+  with non-uniform-thickness shells, that is, it serves to set the nodal contact thickness equal to the average of the nodal
+  thicknesses from the shells sharing that node. Thus when a contact surface is comprised of nonuniform-thickness shells,
+  THEORY = 1 is recommended; the actual shell formulation can be set using ELFORM in *SECTION_SHELL. (This remark does not
+  apply to segment based (SOFT=2) contact wherein each contact segment is considered to be of uniform thickness.) 12. Assignment
+  of Zero Thickness to Integration Points. The ability to assign zero- thickness integration points in the stacking sequence
+  allows the number of integration points to remain constant even as the number of physical plies varies from element to element
+  and eases post-processing since a particular integration point corresponds to a physical ply. Such a capability is important
+  when one or more of the physical plies are not continuous across a part. To represent a missing ply in *ELEMENT_SHELL_COMPOSITE,
+  set THICKi to 0.0 for the corresponding integration point and additionally, either set MID = - 1 or, if the LONG option
+  is used, set PLYID to any nonzero value When postprocessing the results using LS-PrePost version 4.5, read both the keyword
+  deck and d3plot database into the code and then select Option → N/A gray fringe. Then, when viewing fringe plots for a particular
+  integration point (FriComp → IPt → intpt#), the element will be grayed out if the selected integration point is missing
+  (or has zero thickness) in that element. 13. PID with COMPOSITE keyword option. When using the COMPOSITE keyword option,
+  the PID on Card 1 must reference a *PART card that does not also use the COMPOSITE keyword option.
+related:
+- '*CONTROL_SHELL'
+- '*ELEMENT_SHELL_COMPOSITE'
+- '*ELEMENT_SHELL_THICKNESS'
+- '*MAT'
+- '*NODE_SCALAR'
+- '*PART_COMPOSITE'
+- '*SECTION_SHELL'
+notes: ''

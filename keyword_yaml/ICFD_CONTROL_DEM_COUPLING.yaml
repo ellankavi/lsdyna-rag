@@ -1,0 +1,47 @@
+keyword: '*ICFD_CONTROL_DEM_COUPLING'
+category: ICFD
+pages:
+- 371
+- 372
+purpose: This keyword is needed to activate coupling between the ICFD and DEM solvers.
+cards:
+- card: '1'
+  fields:
+  - name: CTYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Indicates the coupling direction to the solver: EQ.0: Two-way coupling between the fluid and the solid particles.
+      EQ.1: One-way coupling. The DEM particles transfer their location to the fluid solver. EQ.2: One-way coupling. The fluid
+      solver transfers forces to the DEM particles.'
+  - name: BT
+    type: F
+    width: 10
+    default: '0.'
+    desc: Birth time for the DEM coupling
+  - name: DT
+    type: F
+    width: 10
+    default: '1028'
+    desc: Death time for the DEM coupling
+  - name: SF
+    type: F
+    width: 10
+    default: '1.'
+    desc: Scale factor applied to the force transmitted by the fluid to the structure
+  - name: MAXVEL
+    type: F
+    width: 10
+    default: none
+    desc: Maximal fluid velocity that can be used for the calculation of the fluid force passed on to the DEM particle. This
+      is to avoid having spurious velocities in the fluid causing very high and unrealistic forces on the DEM particles which
+      may lead to a crash.
+  - name: DTYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Drag calculation type: EQ.0: Constant Cd value 0.5 scaled by SF EQ.1: Morrison formula for Cd calculation based
+      on local Reynolds number value scaled by SF. See Remark 1.'
+remarks: '1. Morrison''s formula. Morrison''s formula for Cd calculation: Cd= 24 Re + 2.6(Re 5 ) 1 + (Re 5 ) 1.52 + 0.411
+  ( Re 2.63 × 105) −7.94 1 + ( Re 2.63 × 105) −8.00 + 0.25 (Re 106) 1 + (Re 106)'
+notes: ''

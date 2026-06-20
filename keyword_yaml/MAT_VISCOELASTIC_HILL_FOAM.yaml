@@ -1,0 +1,127 @@
+keyword: '*MAT_VISCOELASTIC_HILL_FOAM'
+category: MAT
+pages:
+- 1186
+- 1190
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A8
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density K Bulk modulus. This modulus is used for determining the contact interface stiffness. N Material constant.
+      Define if LCID = 0 below; otherwise, N is fit from the load curve data. See remarks below.
+  - name: K
+    type: F
+    width: 10
+    default: none
+  - name: N
+    type: F
+    width: 10
+    default: '0.0'
+  - name: MU
+    type: F
+    width: 10
+    default: '0.05'
+    desc: Damping coefficient (0.05 < recommended value < 0.50)
+  - name: LCID
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID that defines the force per unit area as a function of the stretch ratio. This curve can be given for
+      either uniaxial or biaxial data depending on FITTYPE. Load curve LCSR below must also be defined.
+  - name: FITTYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Type of fit: EQ.1: uniaxial data EQ.2: biaxial data'
+  - name: LCSR
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID that defines the uniaxial or biaxial stress ratio (see FITTYPE) as a function of the transverse stretch
+      ratio
+- card: '2'
+  fields:
+  - name: LCVE
+    type: I
+    width: 10
+    default: '0'
+    desc: Optional load curve ID that defines the relaxation function in shear. This curve is used to fit the coefficients
+      Gi and BETAi (see
+  - name: NT
+    type: I
+    width: 10
+    default: '6'
+  - name: GSTART
+    type: F
+    width: 10
+    default: 1 TMAX
+- card: '3'
+  fields:
+  - name: C1
+    type: F
+    width: 10
+  - name: C2
+    type: F
+    width: 10
+  - name: C3
+    type: F
+    width: 10
+  - name: C4
+    type: F
+    width: 10
+  - name: C5
+    type: F
+    width: 10
+  - name: C6
+    type: F
+    width: 10
+  - name: C7
+    type: F
+    width: 10
+  - name: C8
+    type: F
+    width: 10
+- card: '4'
+  fields:
+  - name: B1
+    type: F
+    width: 10
+  - name: B2
+    type: F
+    width: 10
+  - name: B3
+    type: F
+    width: 10
+  - name: B4
+    type: F
+    width: 10
+  - name: B5
+    type: F
+    width: 10
+  - name: B6
+    type: F
+    width: 10
+  - name: B7
+    type: F
+    width: 10
+  - name: B8
+    type: F
+    width: 10
+- card: '5'
+  fields:
+  - name: Gi
+    type: F
+    width: 10
+  - name: BETAi
+    type: F
+    width: 10
+notes: ''

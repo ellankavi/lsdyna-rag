@@ -1,0 +1,48 @@
+keyword: '*EM_CONTROL_COUPLING'
+category: EM
+pages:
+- 223
+- 224
+purpose: Allows the user to control couplings between various solvers with the EM solver.
+cards:
+- card: '1'
+  fields:
+  - name: THCPL
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Coupling to the thermal solver. When turned on, the EM solver will transfer the Joule heating terms to the solid
+      mechanics thermal solver. EQ.0: Coupling on. EQ.1: Coupling off.'
+  - name: SMCPL
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Coupling to the solid mechanics solver. When turned on, the EM solver will transfer the Lorentz forces to the solid
+      mechanics solver. EQ.0: Coupling on. EQ.1: Coupling off.'
+  - name: THLCID
+    type: I
+    width: 10
+    default: '0'
+    desc: Optional load curve ID. When defined, the heat rate transferred to the thermal solver will be scaled by the value
+      returned by THLCID.
+  - name: SMLCID
+    type: I
+    width: 10
+    default: '0'
+    desc: Optional load curve ID. When defined, the forces transferred to the solid mechanics solver will be scaled by the
+      value returned by SMLCID.
+  - name: THCPLFL
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Coupling to the heat equation when EM quantities are solved on fluid elements. When turned on, the EM solver will
+      transfer the Joule heating terms to the ICFD solver. EQ.0: Coupling off. EQ.1: Coupling on.'
+  - name: SMCPLFL
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Interaction between the solid mechanics solver and the ICFD solver when EM quantities are solved on fluid elements.
+      EQ.0: Default FSI. The fluid pressure will be passed to the solid mechanics solver. EQ.1: The fluid pressure is replaced
+      by the electrostatic pressure. EQ.2: Both the fluid pressure and the electrostatic pressure are passed on to the solid
+      mechanics solver.'
+notes: ''

@@ -1,0 +1,95 @@
+keyword: '*SET_NODE_LIST_COLLECT'
+category: SET
+pages: []
+purpose: Define a nodal set whose contents are merged across multiple keyword
+  instances that share the same set ID (SID). The _COLLECT option tells LS-DYNA
+  that two or more *SET_NODE_LIST_COLLECT blocks declaring the same SID are not
+  duplicate-definition errors; instead their node lists are accumulated into a
+  single node set. Card layout is identical to *SET_NODE_LIST.
+cards:
+- card: '1'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    default: none
+    desc: Set identification. With the COLLECT option, repeating the same SID
+      across multiple *SET_NODE_LIST_COLLECT blocks is permitted and causes the
+      node lists to be merged.
+  - name: DA1
+    type: F
+    width: 10
+    default: '0.'
+    desc: First nodal attribute default value
+  - name: DA2
+    type: F
+    width: 10
+    default: '0.'
+    desc: Second nodal attribute default value
+  - name: DA3
+    type: F
+    width: 10
+    default: '0.'
+    desc: Third nodal attribute default value
+  - name: DA4
+    type: F
+    width: 10
+    default: '0.'
+    desc: Fourth nodal attribute default value
+  - name: SOLVER
+    type: A
+    width: 10
+    default: MECH
+    desc: Name of solver using this set (MECH, CESE, etc.)
+- card: '2'
+  fields:
+  - name: NID1
+    type: I
+    width: 10
+    default: none
+    desc: First node ID on the card.
+  - name: NID2
+    type: I
+    width: 10
+    default: '0'
+  - name: NID3
+    type: I
+    width: 10
+    default: '0'
+  - name: NID4
+    type: I
+    width: 10
+    default: '0'
+  - name: NID5
+    type: I
+    width: 10
+    default: '0'
+  - name: NID6
+    type: I
+    width: 10
+    default: '0'
+  - name: NID7
+    type: I
+    width: 10
+    default: '0'
+  - name: NID8
+    type: I
+    width: 10
+    default: '0'
+remarks: 'Card 2 takes up to 8 node IDs per line at width 10. Add as many Card 2
+  lines as needed; the list ends at the next "*" keyword. Multiple
+  *SET_NODE_LIST_COLLECT blocks that share the same SID are merged into one
+  node set. Useful when the same set is built up from independent regions of
+  the model (e.g. surface rings around several axis nodes, or contact slave
+  nodes added by separate sub-models / include files).'
+related:
+- '*SET_NODE_LIST'
+- '*SET_NODE_LIST_GENERATE'
+- '*SET_NODE_LIST_GENERATE_INCREMENT'
+- '*SET_NODE_LIST_SMOOTH'
+notes: 'Added manually 2026-06-17 from a working deck (not parsed from PDF); pages
+  field left empty. Card layout mirrors *SET_NODE_LIST Card 1, with Card 2 as
+  the standard 8-NID-per-line list form. The _COLLECT semantics (same-SID
+  merging) is the only behavioral difference vs *SET_NODE_LIST. Baseline card
+  was verified in deck nodes.k where 14 ring-node lists were collected under
+  SID=30.'

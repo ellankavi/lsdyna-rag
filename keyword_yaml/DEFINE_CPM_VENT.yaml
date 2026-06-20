@@ -1,0 +1,143 @@
+keyword: '*DEFINE_CPM_VENT'
+category: DEFINE
+pages:
+- 1921
+- 1924
+purpose: To define extended vent hole options.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    default: none
+    desc: Unique ID for this card
+  - name: C23
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Vent hole coefficient. This is the Wang-Nefske leakage parameter.
+  - name: LCTC23
+    type: I
+    width: 10
+    default: none
+    desc: Load curve defining vent hole coefficient as a function of time
+  - name: LCPC23
+    type: I
+    width: 10
+    default: none
+    desc: Load curve defining vent hole coefficient as a function of pressure
+  - name: ENH_V
+    type: I
+    width: 10
+    default: see_below
+    desc: 'Enhance venting option. The default is 0; however, if the Joule- Thomson effect is enabled, this field will be
+      set to 1 automatically. EQ.0: disable EQ.1: enable'
+  - name: PPOP
+    type: F
+    width: 10
+    default: none
+    desc: Pressure difference between interior and ambient pressure to open the vent hole. Once the vent is open, then it
+      will stay open.
+  - name: C23UP
+    type: F
+    width: 10
+    default: none
+    desc: Scale factor of C23 while switching from CPM to uniform pressure calculation.
+  - name: IOPT
+    type: I
+    width: 10
+    default: none
+    desc: 'Directional venting: EQ.1: In shell normal EQ.2: Against shell normal One-way venting: EQ.10: In shell normal EQ.20:
+      Against shell normal Special vent option: EQ.100: Enable compression seal vent. Vent area is adjusted according to the
+      formula below (see Remark 1). Avent = max(Acurrent −A0, 0) EQ.200: Enable push-out vent. Particle remains active while
+      going through this external vent within the range of 2 times of its characteristic length, lvent. lvent = √Avent'
+- card: '2'
+  optional: true
+  fields:
+  - name: JT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Include the Joule-Thomson effect. When the Joule-Thomson effect is enabled, ENH_V is automatically set to 1 (enable).
+      EQ.0: disable EQ.1: use part pressure EQ.2: use chamber pressure'
+  - name: IDS1
+    type: I
+    width: 10
+    default: none
+    desc: JT's up stream condition part ID/chamber ID
+  - name: IDS2
+    type: I
+    width: 10
+    default: none
+    desc: JT's downstream condition part ID/chamber ID
+  - name: IOPT1
+    type: I
+    width: 10
+    default: none
+    desc: Upstream chamber ID for one-way vent hole. This will help the code to determine the probability function. PID1,
+      PID2 When specified, the vent probability function is evaluated from the difference of local part pressures between
+      PID1 and PID2 instead of the usual calculation involving the chamber pressure. This option is usually used for vents
+      near a long sleeve which causes unrealistic venting using chamber pressure alone.
+  - name: PID1
+    type: I
+    width: 10
+    default: none
+  - name: IPD2
+    type: I
+    width: 10
+    default: none
+  - name: VANG
+    type: F
+    width: 10
+    default: '0.'
+    desc: 'Cone angle in degrees. Particle going through this vent will be redirected based on this angle. This option is
+      only valid for an internal vent. GT.0.0: cone angle (maximum 270°) EQ.0.0: disabled (default) EQ.-1.0: direction follows
+      the vent normal (see Remark 2) EQ.-2.0: direction follows local coordinates system defined by three nodes (see Remark
+      2)'
+  - name: LCRED
+    type: I
+    width: 10
+    default: none
+    desc: Time dependent probability curve to control CPM particle through the internal vent with VANG option (see Remark
+      3). NID1-NID3 Three nodes define a moving coordinate system for the direction of flow through the vent when VANG = -2.
+- card: '3'
+  fields:
+  - name: NID1
+    type: I
+    width: 10
+    default: none
+  - name: NID2
+    type: I
+    width: 10
+    default: none
+  - name: NID3
+    type: I
+    width: 10
+    default: none
+  - name: LCAC23
+    type: I
+    width: 10
+    default: none
+    desc: Load curve defining vent hole coefficient as a function of current vent area
+  - name: PSETPV
+    type: I
+    width: 10
+    default: none
+    desc: 'Part set ID: Internal airbag parts interact with the push-out vent (IOPT = 200). Ambient pressure will be applied
+      to element in these parts which is a distance of SFPV × CL out of the vent. CL is defined as the √element area.'
+  - name: SFPV
+    type: F
+    width: 10
+    default: none
+    desc: Scale factor for element's characteristic length
+remarks: '1. Compression Seal Vent Model. In order to evaluate bag state variables correctly, the CPM domain needs to be a
+  closed surface for the volume to be well-defined. If the model contains a flap vent which is free to open and close, this
+  option will correctly maintain the bag''s integrity. 2. VANG < 0. When VANG < 0, all the particles passing through vent
+  are in a collinear stream following the venting direction with no spread, effectively a zero degree angle. The particles
+  disperse after the vent due to particle collisions. 3. LCRED. The application of the VANG option upon a particle passing
+  through the vent at a given time depends on the time dependent probability function, LCRED, if defined. This option can
+  be used to strengthen or weaken the directional vent stream. Example:'
+related:
+- '*AIRBAG_PARTICLE'
+notes: ''

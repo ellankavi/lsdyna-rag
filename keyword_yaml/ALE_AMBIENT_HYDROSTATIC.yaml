@@ -1,0 +1,91 @@
+keyword: '*ALE_AMBIENT_HYDROSTATIC'
+category: ALE
+pages:
+- 502
+- 504
+purpose: When an ALE model contains one or more ambient (or reservoir-type) ALE parts (ELFORM = 11 and AET = 4), this command
+  may be used to initialize the hydrostatic pressure field in the ambient ALE domain due to gravity. The *LOAD_- BODY_OPTION
+  keyword must be defined. The associated *INITIAL_HYDROSTAT- IC_ALE keyword may be used to define a similar initial hydrostatic
+  pressure field for the regular ALE domain (not reservoir-type region).
+cards:
+- card: '1'
+  fields:
+  - name: ALESID
+    type: I
+    width: 10
+    default: none
+    desc: ALESID defines the reservoir-type. ALE domain/mesh whose hydrostatic pressure field due to gravity is being initialized
+      by this keyword. See Remark 4.
+  - name: STYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'ALESID set type. See Remark 4. EQ.0: Part set ID (PSID), EQ.1: Part ID (PID), EQ.2: Solid set ID (SSID).'
+  - name: VECID
+    type: I
+    width: 10
+    default: none
+    desc: Vector ID of a vector defining the direction of gravity.
+  - name: GRAV
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Magnitude of the Gravitational acceleration. For example, in metric units the value is usually set to 9.80665 m/s2.
+  - name: PBASE
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Nominal or reference pressure at the top surface of all fluid layers. By convention, the gravity direction points
+      from the top layer to the bottom layer. Each fluid layer must be represented by an ALE multi-material group ID (AMMGID
+      or MMG). See Remark 1.
+  - name: RAMPTLC
+    type: I
+    width: 10
+    default: '0'
+    desc: A ramping time function load curve ID. This curve (via *DEFINE_CURVE) defines how gravity is ramped up as a function
+      of time. Given GRAV value above, the curve's ordinate varies from 0.0 to 1.0, and its abscissa is the (ramping) time.
+      See Remark 2.
+- card: '2'
+  fields:
+  - name: NID
+    type: I
+    width: 10
+    default: none
+    desc: Node ID defining the top of an ALE fluid (AMMG) layer.
+  - name: MMGBL
+    type: I
+    width: 10
+    default: none
+    desc: AMMG ID of the fluid layer immediately below this NID. Each node is defined in association with one AMMG layer below
+      it. See Remark 3.
+remarks: '1. Pressure in Multi-Layer Fluids. For models using multi-layer ALE Fluids the pressure at the top surface of the
+  top fluid layer is set to PBASE and the hydrostatic pressure is computed as following P= Pbase + ∑ρighi Nlayers i=1 . 2.
+  Hydrostatic Pressure Ramp Up. If RAMPTLC is activated (i.e. not equal to "0"), then the hydrostatic pressure is effectively
+  ramped up over a user-defined duration and kept steady. When this load curve is defined, do not define the associated *INITIAL_HYDROSTATIC_ALE
+  card to initialize the hydrostatic pressure for the non-reservoir ALE domain. The hydrostatic pressure in the regular ALE
+  region will be initialized indirectly because of the hydrostatic pressure generated in the reservoir-type ALE domain. The
+  same load curve should be used to ramp up gravity in a corresponding *LOAD_BODY card. With this approach, any submerged
+  Lagrangian structure coupled to the ALE fluids will have time to equilibrate to the proper hydrostatic condition. 3. Limitation
+  on EOS Model. This keyword only supports *EOS_GRUNEISEN and *EOS_LINEAR_POLYNOMIAL, but only in the following two cases:
+  c3 = c4 = c5 = c6 = 0, E0 = 0 c4 = c5 > 0, c1 = c2 = c3 = c6 = 0, V0 = 0. 4. Structured ALE usage. When used with structured
+  ALE, the PART and PART set options might not make too much sense. This is because all elements inside a structured ALE mesh
+  are assigned to one single PART ID. In the Structured ALE case, we should generate a solid set which contains those ALE
+  boundary elements we want to prescribe hydrostatic pressures on. To do this, define the solid set using *SET_SOLID_GENERAL
+  keyword with the SALECPT option and set STYPE = 2 (Solid element set ID) for this keyword. Example: Model Summary: Consider
+  a model consisting of 2 ALE parts, air on top of water. H3 = AMMG1 = Air part above H4 = AMMG2 = Water part below $...|....1....|....2....|....3....|....4....|....5....|....6....|....7....|....8
+  $ ALE materials (fluids) listed from top to bottom: $ $ NID AT TOP OF A LAYER SURFACE ALE MATERIAL LAYER BELOW THIS NODE
+  $ TOP OF 1st LAYER -------> 1681 ---------------------------------------- $ Air above = PID 3 = H3 = AMMG1 (AET=4) $ TOP
+  OF 2nd LAYER -------> 1671 ---------------------------------------- $ Water below = PID 4 = H4 = AMMG2 (AET=4) $ BOTTOM
+  --------------------> ---------------------------------------- $...|....1....|....2....|....3....|....4....|....5....|....6....|....7....|....8'
+related:
+- '*ALE_MULTI'
+- '*DEFINE_CURVE'
+- '*DEFINE_VECTOR'
+- '*EOS_GRUNEISEN'
+- '*EOS_LINEAR_POLYNOMIAL'
+- '*INITIAL_HYDROSTAT'
+- '*INITIAL_HYDROSTATIC_ALE'
+- '*LOAD_BODY_Y'
+- '*SET_PART_LIST'
+- '*SET_SOLID_GENERAL'
+notes: ''

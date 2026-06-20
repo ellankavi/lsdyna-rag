@@ -1,0 +1,56 @@
+keyword: '*INCLUDE_COMPENSATION'
+category: INCLUDE
+pages:
+- 2492
+- 2494
+purpose: 'This group of keywords allows for the inclusion of stamping tool and blank information for springback compensation.
+  In addition, trim curves from the target geometry can be included for mapping onto the intermediate compensated tool geometry,
+  which can be used for the next compensation iteration. Furthermore, compensation can be done for a localized tool region.
+  Basic options to perform springback compensation include the following: *INCLUDE_COMPENSATION_DESIRED_BLANK_SHAPE *INCLUDE_COMPENSATION_ORIGINAL_TOOL
+  *INCLUDE_COMPENSATION_COMPENSATED_SHAPE_NEXT_STEP If springback prediction is performed after trimming, the trimming curves
+  need to be modified based on the boundary change of the blank due to springback. The keyword to do that is: *INCLUDE_COMPENSATION_TRIM_CURVE
+  Compensation can be performed locally with *INCLUDE_COMPENSATION_CURVE To reduce the number of iterations in springback
+  compensation, the following keywords must be used with *INTERFACE_COMPENSATION_3D_ACCELERATOR: If the part has a symmetric
+  condition, this keyword ensures that the compensated rigid tools are also symmetric: *INCLUDE If there are regions with
+  undesired mesh quality, the surface can be smoothed locally with the following keyword together with *INTERFACE_COMPENSATION_3D_LO-
+  CAL_SMOOTH: *INCLUDE_COMPENSATION_ORIGINAL_RIGID_TOOL After compensation, the default file name for the new rigid tool is
+  rigid.new. However, the user can change its name using *INCLUDE_COMPENSATION_NEW_RIGID_TOOL After compensation has been
+  completed, if some minor part change is needed, the compensated tool may be modified without redoing the iteration using
+  the following keywords and *INTERFACE_COMPENSATION_3D_PART_CHANGE: During a hot forming process, due to the thickness change
+  of the blank, the gap between the blank and the rigid tools is not homogeneous which will cause inhomogeneity in cooling.
+  The following keyword is used with *INTERFACE_THICK- NESS_CHANGE_COMPENSATION to modify the tool surface and ensure a homogenous
+  gap: To ensure tangency continuity in the neighborhood of a trim curve, the following keyword can be used. These nodes can
+  also be generated from *INTERFACE_COM- PENSATION_3D_REFINE_RIGID. *INCLUDE_COMPENSATION_TRIM_NODE If the user does not want
+  to change the tangency along the punch boundary, the following keyword can be used: *INCLUDE_COMPENSATION_TANGENT_CONSTRAINT
+  Full Example of a Springback Compensation: The following example is for compensation of a localized area, defined by the
+  file curves.k. Trim lines are mapped onto the new compensated rigid tool, with trimcurves.k. Both files which were generated
+  by LS-PrePost 4.0 are in the XYZ format. A detailed explanation of each keyword is given in the manual pages related to
+  *INTERFACE_COMPENSATION_3D. *KEYWORD $---+----1----+----2----+----3----+----4----+----5----+----6----+----7----+-- *INTERFACE_COMPENSATION_3D
+  $ METHOD SL SF ELREF PSID UNDRCT ANGLE NLINEAR 8 10.000 1.000 0 1 0 0.0 1 *INCLUDE_COMPENSATION_BLANK_BEFORE_SPRINGBACK
+  blank0.k *INCLUDE_COMPENSATION_BLANK_AFTER_SPRINGBACK spbk.k *INCLUDE_COMPENSATION_DESIRED_BLANK_SHAPE reference0.k *INCLUDE_COMPENSATION_COMPENSATED_SHAPE
+  reference1.k *INCLUDE_COMPENSATION_CURRENT_TOOLS tools.k *INCLUDE_COMPENSATION_TRIM_CURVE trimcurves.k $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ For compensation of a localize region only, add the following keyword: *INCLUDE_COMPENSATION_CURVE curves.k $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  *SET_PART_LIST $ PSID 1 $ PID 3 $---+----1----+----2----+----3----+----4----+----5----+----6----+----7----+-- *END'
+cards: []
+related:
+- '*END'
+- '*INCLUDE_COMPENSATION_BLANK_AFTER_SPRINGBACK'
+- '*INCLUDE_COMPENSATION_BLANK_BEFORE_SPRINGBACK'
+- '*INCLUDE_COMPENSATION_COMPENSATED_SHAPE_NEXT_STEP'
+- '*INCLUDE_COMPENSATION_CURRENT_TOOLS'
+- '*INCLUDE_COMPENSATION_CURVE'
+- '*INCLUDE_COMPENSATION_DESIRED_BLANK_SHAPE'
+- '*INCLUDE_COMPENSATION_NEW_RIGID_TOOL'
+- '*INCLUDE_COMPENSATION_ORIGINAL_RIGID_TOOL'
+- '*INCLUDE_COMPENSATION_ORIGINAL_TOOL'
+- '*INCLUDE_COMPENSATION_TANGENT_CONSTRAINT'
+- '*INCLUDE_COMPENSATION_TRIM_CURVE'
+- '*INCLUDE_COMPENSATION_TRIM_NODE'
+- '*INTERFACE_COM'
+- '*INTERFACE_COMPENSATION_3D_ACCELERATOR'
+- '*INTERFACE_COMPENSATION_3D_LO'
+- '*INTERFACE_COMPENSATION_3D_PART_CHANGE'
+- '*INTERFACE_THICK'
+- '*KEYWORD'
+- '*SET_PART_LIST'
+notes: ''

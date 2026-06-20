@@ -1,0 +1,35 @@
+keyword: '*CESE_MAT_001( _GAS)'
+category: CESE
+pages:
+- 101
+- 101
+purpose: Define the fluid (gas) properties in a viscous flow for the CESE solver.
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    default: none
+    desc: Material identifier C1, C2 Two coefficients in the Sutherland's formula for viscosity, i.e., μ= C1T T+ C2
+  - name: C1
+    type: F
+    width: 10
+    default: 1.458E-
+  - name: C2
+    type: F
+    width: 10
+    default: '6'
+  - name: PRND
+    type: F
+    width: 10
+    default: '110.4'
+    desc: The Prandtl Number (used to determine the coefficient of thermal conductivity). It is approximately constant for
+      most gases. For air at standard conditions PRND = 0.72.
+remarks: 1. C1 and C2 are only used to calculate the viscosity in viscous flows, so for inviscid flows, this material card
+  is not needed. The Prandtl number is used to extract the thermal conductivity, which is used when thermal coupling with
+  the structure is activated. 2. As with other solvers in LS-DYNA, the user is responsible for unit consistency. For example,
+  if dimensionless variables are used, C1 and C2 should be replaced by the corresponding dimensionless ones.
+related:
+- '*CESE_MAT_001'
+notes: ''

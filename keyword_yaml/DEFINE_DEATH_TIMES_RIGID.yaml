@@ -1,0 +1,110 @@
+keyword: '*DEFINE_DEATH_TIMES_RIGID'
+category: DEFINE
+pages:
+- 2032
+- 2034
+purpose: To dynamically define the death times for *BOUNDARY_PRESCRIBED_MO- TION based on the locations of nodes and rigid
+  bodies. Once a node or rigid body moves past a plane or a geometric entity, the death time is set to the current time. The
+  input in this section continues until the next keyword ("*") card is detected.
+cards:
+- card: '1'
+  fields:
+  - name: GEO
+    type: I
+    width: 10
+    default: none
+    desc: 'Geometric entity type: EQ.1: Plane EQ.2: Infinite cylinder EQ.3: Sphere'
+  - name: N1
+    type: I
+    width: 10
+    default: '0'
+    desc: Node defining the origin of the geometric entity. See Remark 1.
+  - name: N2
+    type: I
+    width: 10
+    default: '0'
+    desc: Node defining the tail of the orientation vector. See Remark 2.
+  - name: N3
+    type: I
+    width: 10
+    default: '0'
+    desc: Node defining the head of the orientation vector. See Remark 2.
+- card: '2'
+  fields:
+  - name: X_T
+    type: F
+    width: 10
+    default: Rem 1
+    desc: x-coordinate of the origin of the geometric entity and the tail of the orientation vector. See Remark 1.
+  - name: Y_T
+    type: F
+    width: 10
+    default: Rem 1
+    desc: y-coordinate of the origin of the geometric entity and the tail of the orientation vector. See Remark 1.
+  - name: Z_T
+    type: F
+    width: 10
+    default: Rem 1
+    desc: z-coordinate of the origin of the geometric entity and the tail of the orientation vector. See Remark 1.
+  - name: X_H
+    type: F
+    width: 10
+    default: Rem 2
+    desc: x-coordinate of the head of the orientation vector. See Remark 2.
+  - name: Y_H
+    type: F
+    width: 10
+    default: Rem 2
+    desc: y-coordinate of the head of the orientation vector. See Remark 2. R O O V V O R GEO = 1 GEO = 2 GEO = 3 O = origin
+      = X_T, Y_T, Z_T or coordinates of N1 V = X_H - X_T, Y_H - Y_T, Z_H - Z_T or coordinates of N3 - coordinates of N2 Figure
+      16-35. Geometry types.
+  - name: Z_H
+    type: F
+    width: 10
+    default: Rem 2
+    desc: z-coordinate of the head of the orientation vector. See Remark 2. R Radius of cylinder or sphere.
+  - name: R
+    type: F
+    width: 10
+    default: none
+  - name: FLAG
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Flag for where the node or rigid body must be with respect to the geometric entity for the death time to be set
+      to the current time: EQ.1: The node or rigid body is outside of the geometric entity or on the positive side of the
+      plane as defined by the normal direction. EQ.-1: Node or rigid body is inside the geometric entity or on the negative
+      side of the plane. NSIDi ith node, node set, or rigid body'
+- card: '3'
+  fields:
+  - name: NSID1
+    type: I
+    width: 10
+  - name: NSID2
+    type: I
+    width: 10
+  - name: NSID3
+    type: I
+    width: 10
+  - name: NSID4
+    type: I
+    width: 10
+  - name: NSID5
+    type: I
+    width: 10
+  - name: NSID6
+    type: I
+    width: 10
+  - name: NSID7
+    type: I
+    width: 10
+  - name: NSID8
+    type: I
+    width: 10
+remarks: 1. Origin. Either N1 or X_T, Y_T, and Z_T should be specified, but not both. 2. Orientation Vector. Either N2 and
+  N3 or X_H, Y_H, and Z_H should be specified, but not both. Specifying N2 and N3 is equivalent to setting the head of the
+  vector equal to the tail of the vector (X_T,Y_T, Z_T) plus the vector from N2 to N3.
+related:
+- '*BOUNDARY_PRESCRIBED_MO'
+- '*DEFINE'
+notes: ''

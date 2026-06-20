@@ -1,0 +1,67 @@
+keyword: '*CESE_INITIAL_CHEMISTRY_SET'
+category: CESE
+pages:
+- 98
+- 99
+purpose: Initializes the chemistry and fluid state in every element of the specified element set in the CESE mesh that has
+  not already been initialized by *CESE_INITIAL_- CHEMISTRY_ELEMENT cards. This is only used when chemistry is being solved
+  with the CESE solver.
+cards:
+- card: '1'
+  fields:
+  - name: SETID
+    type: I
+    width: 10
+    default: none
+    desc: Identifier of the CESE element set to initialize.
+  - name: CHEMID
+    type: I
+    width: 10
+    default: none
+    desc: Identifier of chemistry control card to use.
+  - name: COMPID
+    type: I
+    width: 10
+    default: none
+    desc: Identifier of chemical composition to use.
+- card: '2'
+  fields:
+  - name: UIC
+    type: F
+    width: 10
+    default: none
+    desc: X-component of the fluid velocity.
+  - name: VIC
+    type: F
+    width: 10
+    default: none
+    desc: Y-component of the fluid velocity.
+  - name: WIC
+    type: F
+    width: 10
+    default: none
+    desc: Z-component of the fluid velocity.
+  - name: RHOIC
+    type: F
+    width: 10
+    default: none
+    desc: Initial fluid density.
+  - name: PIC
+    type: F
+    width: 10
+    default: none
+    desc: Initial fluid pressure.
+  - name: TIC
+    type: F
+    width: 10
+    default: none
+    desc: Initial fluid temperature.
+  - name: HIC
+    type: F
+    width: 10
+    default: none
+    desc: Initial fluid enthalpy. However, when CHEMID refers to a ZND 1-step reaction card, this is the progressive variable
+      (degree of combustion).
+related:
+- '*CESE_INITIAL'
+notes: ''

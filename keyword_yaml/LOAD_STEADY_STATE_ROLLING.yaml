@@ -1,0 +1,129 @@
+keyword: '*LOAD_STEADY_STATE_ROLLING'
+category: LOAD
+pages:
+- 2896
+- 2899
+purpose: Steady state rolling analysis is a generalization of *LOAD_BODY, allowing the user to apply body loads to part sets
+  due to translational and rotational accelerations in a manner that is more general than the *LOAD_BODY capability. *LOAD_STEADY_STATE_ROLLING
+  may be invoked multiple times as long as no part has the command applied more than once. Furthermore, the command may be
+  applied to arbitrary meshes, that is, axisymmetric meshes are not required.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    default: none
+  - name: PSID
+    type: I
+    width: 10
+    default: none
+    desc: Part set ID
+- card: '2'
+  fields:
+  - name: N1
+    type: I
+    width: 10
+    default: '0'
+    desc: Node 1 defining rotational axis
+  - name: N2
+    type: I
+    width: 10
+    default: '0'
+    desc: Node 2 defining rotational axis
+  - name: LCD1
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve defining angular velocity around rotational axis.
+  - name: LCD1R
+    type: I
+    width: 10
+    default: LCD1
+    desc: Optional load curve defining angular velocity around rotational axis for dynamic relaxation. LCD1 is used during
+      dynamic relaxation if LCD1R is not defined.
+- card: '3'
+  fields:
+  - name: N3
+    type: null
+    width: 10
+    default: '0'
+    desc: Node 3 defining turning axis
+  - name: N4
+    type: null
+    width: 10
+    default: '0'
+    desc: Node 4 defining turning axis
+  - name: LCD2
+    type: null
+    width: 10
+    default: '0'
+    desc: Load curve defining angular velocity around turning axis.
+  - name: LCD2R
+    type: null
+    width: 10
+    default: LCD2
+    desc: Optional load curve defining angular velocity around turning axis for dynamic relaxation. LCD2 is used during dynamic
+      relaxation if LCD2R is not defined.
+- card: '4'
+  fields:
+  - name: N5
+    type: I
+    width: 10
+    default: '0'
+    desc: Node 5 defining translational direction
+  - name: N6
+    type: I
+    width: 10
+    default: '0'
+    desc: Node 6 defining translational direction
+  - name: LCD3
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve defining translational velocity in translational direction.
+  - name: LCD3R
+    type: I
+    width: 10
+    default: LCD3
+    desc: Optional load curve defining translational velocity in translational direction. LCD3 is used during dynamic relaxation
+      if LCD3R is not defined.
+remarks: 1. Model. The steady state rolling capability adds inertial body loads in terms of a moving reference defined by
+  the user input. The current coordinates are defined in terms of the displacement, u, and the moving reference frame, Y,
+  xSSR= u+ Y ẋSSR= u̇ + Ẏ ẍSSR= ü + Ÿ Y= R(ω2t)[R(ω1t)(X−XO) −XC] + YT(t) where R is the rotation matrix obtained by integrating
+  the appropriate angular velocity, the magnitude of the angular velocities ω1 and ω2 are defined by load curves LCD1 and
+  LCD2 respectively, and the directions are defined by the current coordinates of the node pairs N1-N2 and N3-N4. The velocity
+  corresponding to the translational term, YT(t), is defined in magnitude by LCD3 and in direction by the node pair N5-N6.
+  The initial coordinates of the nodes are X, XO is the initial coordinate vector of node N1 and XC is the initial coordinate
+  vector of node N3. If data defining an angular velocity is not specified, the velocity is defaulted to zero, and R is the
+  identity matrix. In a similar manner, if the translational velocity is not specified, it is defaulted to zero. 2. Restrictions.
+  This capability is useful for initializing the stresses and velocity of tires during dynamic relaxation, and rolling processes
+  in manufacturing. It is available for solid formulations 1, 2, 10, 13, and 15, and for shell formulations 2, 4, 5, 6, 16,
+  25, 26, and 27. It is not available for beams and tshells. It is available for implicit and explicit simulations and is
+  invoked for dynamic relaxation by specifying that the load curves are used during dynamic relaxation. At the end of the
+  dynamic relaxation, the velocities of the parts are set to ẋSSRand the remaining parts are initialized according to the
+  input file. 3. Convergence and Stability. Users must ensure that the appropriate load curves are turned on during the relaxation
+  process, and if implicit dynamic relaxation is used, that sufficient constraints are applied during the initialization to
+  remove any rigid body motion and that they are removed at the end of the dynamic relaxation. The implicit iteration convergence
+  rate is often improved by adding the geometric stiffness matrix using *CONTROL_IMPLIC- IT_GENERAL. A consistent tangent
+  matrix is available by using *CONTROL_- IMPLICIT_GENERAL, and while it improves the convergence rate with problems with
+  small strains, it is often unstable for problems with large strains. The *CONTROL_STEADY_STATE_ROLLING options should be
+  used to ramp up the frictional forces to obtain smooth solutions and good convergence rates. 4. Angular Velocity and Hoop
+  Strain. To obtain the free-rolling angular velocity, the tire should be first inflated, then brought into contact with the
+  road while the frictional force is ramped up with a load curve and a large value of SCL_K specified in *CONTROL_STEADY_STATE_ROLLING.
+  The angular velocity of the tire is then slowly varied over a range that covers the free rolling velocity. The free rolling
+  velocity is obtained when either the frictional force in the direction of rolling or the moment about the tire axis is near
+  zero. For a tire with an initial radius of R and a translational velocity of V, the approximate value for the free rolling
+  value of the rolling velocity is ω= V (1 + ε)R , where ε is the hoop strain of the rolling tire. For a first guess, the
+  hoop strain can be set to 0.0, and the rolling velocity will be within 10% of the actual value. After the first calculation,
+  a smaller range bracketing the free rolling velocity should be used in a second calculation to refine the free rolling velocity.
+  An accurate value of the free rolling velocity is necessary for subsequent analyses, such as varying the slip angle of the
+  tire. 5. Slip Angle. A time varying slip angle can be specified by moving one of the nodes defining the direction vector
+  of the translational velocity. To check that the stiffness scale factor in *CONTROL_STEADY_STATE_ROLLING is high enough,
+  a complete cycle from a zero slip angle to a maximum value, then back to zero, should be performed. If the loading and unloading
+  values are reasonably close, then the stiffness scale factor is adequate.
+related:
+- '*CONTROL_IMPLIC'
+- '*CONTROL_STEADY_STATE_ROLLING'
+- '*LOAD_BODY'
+notes: ''

@@ -1,0 +1,55 @@
+keyword: '*INITIAL_STRESS_SECTION'
+category: INITIAL
+pages:
+- 2609
+- 2611
+purpose: Initialize (pre-load) the stress normal to a plane intersecting the model using a curve (*DEFINE_CURVE). The initialization
+  is applied to a set of solid elements that are specified using the *DATABASE_CROSS_SECTION card. This option is compatible
+  only with those material models that are incrementally updated (such as elastic, viscoelastic, and elastoplastic). Except
+  as noted in Remark 3, rubbers, foams, and materials that are combined with equations-of-state cannot be initialized with
+  this card.
+cards:
+- card: '1'
+  fields:
+  - name: ISSID
+    type: I
+    width: 10
+    default: none
+    desc: ID for this card.
+  - name: CSID
+    type: I
+    width: 10
+    default: none
+    desc: Cross-section ID. See *DATABASE_CROSS_SECTION.
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID defining preload stress as a function of time. When the load curve ends or goes to zero, the initialization
+      is assumed to be completed. See Remark 2.
+  - name: PSID
+    type: I
+    width: 10
+    default: none
+    desc: Part set ID. Stress is initialized on only those parts included in both PSID from this card and the PSID field from
+      the associated *DATABASE_CROSS_SECTION card.
+  - name: VID
+    type: I
+    width: 10
+    default: none
+    desc: Vector ID (see *DEFINE_VECTOR) specifies the direction normal to the cross section (CSID). VID must be set when
+      the "SET" variant of
+  - name: IZSHEAR
+    type: I
+    width: 10
+    default: '0'
+  - name: ISTIFF
+    type: I
+    width: 10
+    default: '0'
+related:
+- '*DAMPING_PART_STIFFNESS'
+- '*DATABASE_CROSS_SECTION'
+- '*DEFINE_CURVE'
+- '*DEFINE_VECTOR'
+notes: ''

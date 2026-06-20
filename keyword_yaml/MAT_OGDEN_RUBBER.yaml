@@ -1,0 +1,118 @@
+keyword: '*MAT_OGDEN_RUBBER'
+category: MAT
+pages:
+- 583
+- 588
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: PR
+    type: F
+    width: 10
+    desc: Poisson's ratio (≥ .49 is recommended; smaller values may not work and should not be used). If this is set to a
+      negative number, then the absolute value is used, and an extra card is read for Mullins effect. N Order of fit to curve
+      LCID1 for the Ogden model, (currently < 9, 2 generally works okay). The constants generated during the fit are printed
+      in d3hsp and can be directly input in future runs, thereby, saving the cost of performing the nonlinear fit. The goodness
+      of the fit can be visually evaluated by plotting data in the output file curveplot* using LS-PrePost (click XYplot →
+      Add to read the curveplot* file).
+  - name: N
+    type: I
+    width: 10
+  - name: NV
+    type: I
+    width: 10
+    desc: Number of Prony series terms for fitting curve LCID2. If zero, the default is 6. Currently, the maximum number is
+      set to 12. Values less than 12, possibly 3 – 5, are recommended, since each term used adds significantly to the cost.
+      Caution should be exercised when taking the results from the fit. Preferably, all generated coefficients should be positive.
+      Negative values may lead to unstable results. Once a satisfactory fit has been achieved, it is recommended that the
+      coefficients which are written into the output file be input in future runs. G Shear modulus for frequency independent
+      damping. Frequency independent damping is based on a spring and slider in series. The critical stress for the slider
+      mechanism is SIGF defined below. For the best results, the value of G should be 250 - 1000 times greater than SIGF.
+  - name: G
+    type: F
+    width: 10
+  - name: SIGF
+    type: F
+    width: 10
+    desc: Limit stress for frequency independent frictional damping
+  - name: REF
+    type: F
+    width: 10
+    desc: 'Use reference geometry to initialize the stress tensor. The reference geometry is defined by the keyword: *INITIAL_-
+      FOAM_REFERENCE_GEOMETRY. EQ.0.0: off EQ.1.0: on Hysteresis Card. Additional card read in when PR < 0 (Mullins Effect).'
+- card: '2'
+  fields:
+  - name: TBHYS
+    type: F
+    width: 10
+    desc: Table ID for hysteresis, could be positive or negative; see Remarks 1 and 2 in the manual page for *MAT_HYPERELAS-
+      TIC_RUBBER. This only applies to solid elements.
+- card: 3a
+  fields:
+  - name: SGL
+    type: F
+    width: 10
+    desc: Specimen gauge length
+  - name: SW
+    type: F
+    width: 10
+    desc: Specimen width
+  - name: ST
+    type: F
+    width: 10
+    desc: Specimen thickness
+  - name: LCID1
+    type: F
+    width: 10
+    desc: Load curve ID giving the force as a function of actual change in the gauge length. If SGL, SW, and ST are set to
+      unity (1.0), then curve LCID1 is also engineering stress as a function of engineering strain.
+  - name: DATA
+    type: F
+    width: 10
+    desc: 'Type of experimental data: EQ.1.0: uniaxial data (default) EQ.2.0: biaxial data EQ.3.0: pure shear data'
+  - name: LCID2
+    type: F
+    width: 10
+    desc: Load curve ID of the deviatoric stress relaxation curve, neglecting the long term deviatoric stress. If LCID2 is
+      given, constants Gi and βi are determined using a least squares fit. See M76-1 for an example relaxation curve. The
+      ordinate of the curve is the viscoelastic deviatoric stress divided by the quantity 2 times the constant value of deviatoric
+      strain where the stress and strain are in the direction of the prescribed strain. If in non-directional terms, it is
+      the effective stress divided by the quantity 3 times the effective strain.
+  - name: BSTART
+    type: null
+    width: 10
+    desc: In the fit, βi is set to zero, β2 is set to BSTART, β3 is 10 times β2, β4 is 10 times β3, and so on. If zero, BSTART
+      is determined by an iterative trial and error scheme.
+  - name: TRAMP
+    type: F
+    width: 10
+    desc: Optional ramp time for loading
+- card: '4'
+  fields:
+  - name: Gi
+    type: F
+    width: 10
+    default: none
+  - name: BETAi
+    type: F
+    width: 10
+    default: none
+  - name: VFLAG
+    type: I
+    width: 10
+    default: '0'
+related:
+- '*INITIAL'
+- '*MAT_HYPERELAS'
+- '*MAT_OGDEN_RUBBER'
+- '*PART'
+notes: ''

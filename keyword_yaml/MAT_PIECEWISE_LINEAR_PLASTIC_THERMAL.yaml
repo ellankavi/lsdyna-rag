@@ -1,0 +1,91 @@
+keyword: '*MAT_PIECEWISE_LINEAR_PLASTIC_THERMAL'
+category: MAT
+pages:
+- 1594
+- 1596
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A8
+    width: 10
+    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: E
+    type: F
+    width: 10
+  - name: PR
+    type: F
+    width: 10
+    desc: 'Poisson''s ratio. LT.0.0: |PR| is a load curve ID for Poisson''s ratio as a function of temperature. GT.0.0: constant
+      C Strain rate parameter. See Remark 1. P Strain rate parameter. See Remark 1.'
+  - name: C
+    type: F
+    width: 10
+  - name: P
+    type: F
+    width: 10
+  - name: FAIL
+    type: F
+    width: 10
+    desc: Effective plastic strain when the material fails. User defined failure subroutine, matusr_24 in dyn21.F, is called
+      to determine failure when FAIL < 0. Note that for solids the *MAT_ADD_- EROSION can be used for additional failure criteria.
+  - name: TDEL
+    type: F
+    width: 10
+    desc: A time step less than TDEL is not allowed. A step size less than TDEL will trigger automatic element deletion. This
+      option is ignored for implicit analyses.
+- card: '2'
+  fields:
+  - name: TABIDC
+    type: I
+    width: 10
+    desc: Table ID for yield stress in compression; see Remark 2.
+  - name: TABIDT
+    type: I
+    width: 10
+    desc: Table ID for yield stress in tension; see Remark 2.
+  - name: LALPHA
+    type: I
+    width: 10
+    desc: 'Load curve ID for thermal expansion coefficient as a function of temperature: GT.0: the instantaneous thermal expansion
+      coefficient based on the following formula: dεij thermal = α(T)dTδij LT.0: the thermal coefficient is defined relative
+      a reference temperature TREF, such that the total thermal strain is given by: εij thermal = α(T)(T−Tref)δij With this
+      option active, ALPHA is ignored.'
+  - name: VP
+    type: F
+    width: 10
+    desc: 'Formulation for rate effects; see Remarks 1 and 2. EQ.0.0: effective total strain rate (default)'
+- card: '3'
+  fields:
+  - name: ALPHA
+    type: F
+    width: 10
+    desc: Coefficient of thermal expansion
+  - name: TREF
+    type: F
+    width: 10
+    desc: Reference temperature, which is required if and only if LALPHA is given with a negative load curve ID
+remarks: 1. Strain Rate Effects. The strain rate effect is modelled by using the Cowper and Symonds model which scales the
+  yield stress according to the factor 1 + (ε̇eff C) 1 P ⁄ where ε̇eff = √tr(ε̇ε̇T) is the Euclidean norm of the total strain
+  rate tensor if VP = 0 (default), otherwise ε̇eff = ε̇eff p. 2. Yield Stress Tables. The dependence of the yield stresses
+  on the effective plastic strains is given in two tables. a) TABIDC gives the behaviour of the yield stresses in compression
+  b) TABIDT gives the behaviour of the yield stresses in tension. The table indices consist of temperatures, and at each temperature
+  a yield stress curve must be defined. Both TABIDC and TABIDT can be 3D tables, in which temperatures indexes the main table
+  and strain rates are defined as values for the sub tables with hardening curves as targets for those strain rates. If the
+  same yield stress should be used in both tension and compression, only one table needs to be defined and the same TABID
+  is put in position 1 and 2 on Card 2. If VP = 0, effective total strain rates are used in the 3D tables, otherwise plastic
+  strain rates. 3. History Variables. Two history variables are added to the d3plot file, the Young's modulus and the Poisson's
+  ratio, respectively. They can be requested through the *DATABASE_EXTENT_BINARY keyword. 4. Nodal Temperatures. Nodal temperatures
+  must be defined by using a coupled analysis or some other way to define the temperatures, such as *LOAD_THERMAL_VARIABLE
+  or *LOAD_THERMAL_LOAD_CURVE.
+related:
+- '*DATABASE_EXTENT_BINARY'
+- '*LOAD_THERMAL_LOAD_CURVE'
+- '*LOAD_THERMAL_VARIABLE'
+- '*MAT_ADD_ERO'
+notes: ''

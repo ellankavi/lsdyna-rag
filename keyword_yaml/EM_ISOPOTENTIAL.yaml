@@ -1,0 +1,36 @@
+keyword: '*EM_ISOPOTENTIAL'
+category: EM
+pages:
+- 273
+- 273
+purpose: Defining an isopotential, i.e. constrain nodes so that they have the same scalar potential value. This card is to
+  be used with the EM solver of type 3.
+cards:
+- card: '1'
+  fields:
+  - name: ISOID
+    type: I
+    width: 10
+    default: none
+    desc: ID of the Isopotential
+  - name: SETTYPE
+    type: I
+    width: 10
+    default: none
+    desc: 'Set type: EQ.1: Segment Set. EQ.2: Node Set. EQ.3: Fluid surface part. See *ICFD_PART.'
+  - name: SETID
+    type: I
+    width: 10
+    default: none
+    desc: Set ID
+  - name: RDLTYPE
+    type: I
+    width: 10
+    default: none
+    desc: 'Used for the application: composite Tshell battery, with *EM_- RANDLES_TSHELL. Selects which layers of the underlying
+      EM mesh is included in the isopotential: EQ.1: Current Collector Positive EQ.2: Positive Electrode EQ.3: Separator EQ.4:
+      Negative Electrode EQ.5: Current Collector Negative The layers functions are defined in *EM_MAT_001.'
+related:
+- '*EM_MAT_001'
+- '*ICFD_PART'
+notes: ''

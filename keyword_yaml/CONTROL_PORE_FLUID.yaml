@@ -1,0 +1,153 @@
+keyword: '*CONTROL_PORE_FLUID'
+category: CONTROL
+pages:
+- 1581
+- 1586
+purpose: Set parameters for pore water pressure calculations.
+cards:
+- card: '1'
+  fields:
+  - name: ATYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Analysis type for pore water pressure calculations (see Analysis Types): EQ.0: No pore water pressure calculation.
+      EQ.1: Undrained analysis, EQ.2: Drained analysis, EQ.3: Time dependent consolidation (coupled), EQ.4: Consolidate to
+      steady state (uncoupled), EQ.5: Drained in dynamic relaxation, undrained in transient, EQ.6: Same as 4 but do not check
+      convergence, continue to end time.'
+  - name: (blank)
+    type: F
+    width: 10
+    default: '0.0'
+  - name: WTABLE
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Default z-coordinate of water table (where pore pressure is zero).
+  - name: PF_RHO
+    type: F
+    width: 10
+    default: none
+    desc: Default density for pore water
+  - name: GRAV
+    type: F
+    width: 10
+    default: none
+    desc: Gravitational acceleration used to calculate hydrostatic pore water pressure.
+  - name: PF_BULK
+    type: F
+    width: 10
+    default: none
+    desc: Default bulk modulus of pore fluid (stress units)
+  - name: OUTPUT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Output flag controlling stresses to D3PLOT and D3THDT binary files: EQ.0: Total stresses are output. EQ.1: Effective
+      stresses are output; see Output section below.'
+  - name: TMF
+    type: F
+    width: 10
+    default: '1.0'
+    desc: 'Initial Time Magnification Factor for seepage (ATYPE = 3,4 only): GT.0: Factor (can be used with automatic control,
+      see TARG,'
+- card: '2'
+  fields:
+  - name: TARG
+    type: F
+    width: 10
+    default: TMF
+    desc: Target for maximum change of excess pore pressure at any node, per timestep. If the actual change falls below the
+      target, the time factor for the seepage calculation will be increased (see Time Factoring). If zero, the constant value
+      of TMF is used. If non-zero, TMF is taken as the initial factor.
+  - name: FMIN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Minimum time factor for seepage calculation
+  - name: FMAX
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Maximum time factor for seepage calculation
+  - name: FTIED
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Analysis type for pore water pressure calculations (see Remark 1): EQ.0.0: Tied contacts act as impermeable membranes,
+      EQ.1.0: Fluid may flow freely through tied contacts.'
+  - name: CONV
+    type: F
+    width: 10
+    default: '1.E-4'
+    desc: Convergence tolerance for ATYPE = 4. Maximum head change per time step at any node as measured in units of characteristic
+      length, l. l= p ρg where, ρ= pore fluid density, PF_RHO g= gravitational acceleration.
+  - name: CONMAX
+    type: F
+    width: 10
+    default: 1.E20
+    desc: Maximum factor on permeability for ATYPE = -4
+  - name: ETERM
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Event time termination (ATYPE = 3)
+  - name: THERM
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Thermal expansion: Volumetric strain per degree increase for undrained soil.'
+- card: '3'
+  fields:
+  - name: ETFLAG
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for interpretation of time (see Time Factoring): EQ.0: Time means analysis time. EQ.1: Time means event time.
+      Analysis Types (see ATYPE): 1. Undrained. For analyses of the "undrained" type the pore fluid is trapped within the
+      material. Volume changes result in pore pressure changes. This approximation is used to simulate the effect of rapidly-applied
+      loads on relatively impermeable soil. 2. Drained. For analyses of the "drained" type the pore fluid is free to move
+      within the material such that the user-defined pressure as a function of zcoordinate relationship is always maintained.
+      This approximation is used to model high-permeability soils. 3. Time-Dependent Consolidation. For the analysis type
+      "time dependent consolidation" pressure gradients cause pore fluid to flow through the material according to Darcy''s
+      law: v = κ∇(p + z) , where v = fluid velocity vector κ = permeability p = pressure head z = z-coordinate. Net inflow
+      or outflow at a node leads to a theoretical volume gain or loss. The analysis is coupled, that is, any difference between
+      actual and theoretical volume leads to pore pressure change, which in turn affects the fluid flow. The result is a prediction
+      of response as a function of time. 4. Steady-state consolidation. For the analysis type "steady-state consolidation"
+      an iterative method is used to calculate the steady-state pore pressure. The analysis is uncoupled, that is, only the
+      final state is meaningful, not the response as a function of time. Time Factoring: Consolidation occurs over time intervals
+      of days, weeks or months. To simulate this process using explicit time integration, a time factor is used. The permeability
+      of the soil is increased by the time factor so that consolidation occurs more quickly. The output times in the D3PLOT
+      and D3THDT files are modified to reflect the time factor. The factored time ("Event Time") is intended to represent
+      the time taken in the real-life consolidation process and will usually be much larger than the analysis time (the analysis
+      time is the sum of the LS-DYNA timesteps). The time factor may be chosen explicitly (using TMF), but it is recommended
+      to use automatic factoring instead. The automatic scheme adjusts the time factor according to how quickly the pore pressure
+      is changing; usually at the start of consolidation the pore pressure changes quickly and the time factor is low; the
+      time factor increases gradually as the rate of pore pressure change reduces. Automatic time factoring is input by setting
+      TARG (the target pore pressure head change per timestep) and maximum and minimum allowable time factors, for example
+      TARG = 0.001 to 0.01 m head, FMIN = 1.0, FMAX = 106. Optimum settings for these are model-dependent.'
+remarks: '1. Tied Contacts. By default, the mesh discontinuity at a tied contact will act as a barrier to fluid flow. If the
+  flag FTIED is set to 1.0, then pore fluid will be transmitted across tied nodes in tied contacts (*CONTACT_TIED_SURFACE_-
+  TO_SURFACE and *CONTACT_TIED_NODES_TO_SURFACE, including OFFSET and non-OFFSET types). This algorithm has an effect only
+  when the analysis type of at least one of the contacting parts is 3, 4 or 6. 2. Thermal. Note that this property is for
+  VOLUMETRIC strain increase. Typical thermal expansion coefficients are linear; the volumetric expansion will be three times
+  the linear thermal expansion coefficient. Regular thermal expansion coefficients (e.g. on *MAT or *MAT_ADD_THERMAL_EXPANSION)
+  apply to the soil skeleton and to drained parts. Pore pressure can be generated due to the difference of expansion coefficients
+  of the soil skeleton and pore fluid. 3. Part Associativity. Pore pressure is a nodal variable, but analysis type and other
+  pore pressure related inputs are properties of parts. When a node is shared by elements of different parts, and those parts
+  have different pore pressure inputs, the following rules are followed to determine which part''s properties should be applied
+  to the node. a) Dry parts (i.e. parts without a *BOUNDARY_PORE_FLUID card) will never be used (lowest priority). b) If a
+  part is initially dormant (due to staged construction inputs), it has next-lowest priority. c) Parts with analysis type
+  = drained have highest priority. d) Next, higher permeability gives higher priority. e) If two or more parts have equal-highest
+  priority at a node, the part with lowest ID will win. 4. Related Cards. The following are cards related to this keyword:'
+related:
+- '*BOUNDARY_PORE_FLUID'
+- '*CONTACT_TIED_NODES_TO_SURFACE'
+- '*CONTACT_TIED_SURFACE'
+- '*DATABASE_EXTENT_BINARY'
+- '*DATABASE_PWP_FLOW'
+- '*DATABASE_PWP_OUTPUT'
+- '*DEFINE_CURVE'
+- '*MAT_ADD_PERMEABILITY'
+- '*MAT_ADD_THERMAL_EXPANSION'
+notes: ''

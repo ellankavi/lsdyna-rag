@@ -1,0 +1,196 @@
+keyword: '*MAT_ELASTIC_PLASTIC_THERMAL'
+category: MAT
+pages:
+- 210
+- 212
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density Ti Temperatures. The minimum required is 2 while the maximum allowed is 8. Ei Corresponding Young's
+      modulus at temperature Ti PRi Corresponding Poisson's ratio at temperature Ti ALPHAi Corresponding coefficient of thermal
+      expansion at temperature Ti SIGYi Corresponding yield stress at temperature Ti ETANi Corresponding plastic hardening
+      modulus at temperature Ti
+- card: '2'
+  fields:
+  - name: T1
+    type: F
+    width: 10
+  - name: T2
+    type: F
+    width: 10
+  - name: T3
+    type: F
+    width: 10
+  - name: T4
+    type: F
+    width: 10
+  - name: T5
+    type: F
+    width: 10
+  - name: T6
+    type: F
+    width: 10
+  - name: T7
+    type: F
+    width: 10
+  - name: T8
+    type: F
+    width: 10
+- card: '3'
+  fields:
+  - name: E1
+    type: F
+    width: 10
+  - name: E2
+    type: F
+    width: 10
+  - name: E3
+    type: F
+    width: 10
+  - name: E4
+    type: F
+    width: 10
+  - name: E5
+    type: F
+    width: 10
+  - name: E6
+    type: F
+    width: 10
+  - name: E7
+    type: F
+    width: 10
+  - name: E8
+    type: F
+    width: 10
+- card: '4'
+  fields:
+  - name: PR1
+    type: F
+    width: 10
+  - name: PR2
+    type: F
+    width: 10
+  - name: PR3
+    type: F
+    width: 10
+  - name: PR4
+    type: F
+    width: 10
+  - name: PR5
+    type: F
+    width: 10
+  - name: PR6
+    type: F
+    width: 10
+  - name: PR7
+    type: F
+    width: 10
+  - name: PR8
+    type: F
+    width: 10
+- card: '5'
+  fields:
+  - name: ALPHA1
+    type: F
+    width: 10
+  - name: ALPHA2
+    type: F
+    width: 10
+  - name: ALPHA3
+    type: F
+    width: 10
+  - name: ALPHA4
+    type: F
+    width: 10
+  - name: ALPHA5
+    type: F
+    width: 10
+  - name: ALPHA6
+    type: F
+    width: 10
+  - name: ALPHA7
+    type: F
+    width: 10
+  - name: ALPHA8
+    type: F
+    width: 10
+- card: '6'
+  fields:
+  - name: SIGY1
+    type: F
+    width: 10
+  - name: SIGY2
+    type: F
+    width: 10
+  - name: SIGY3
+    type: F
+    width: 10
+  - name: SIGY4
+    type: F
+    width: 10
+  - name: SIGY5
+    type: F
+    width: 10
+  - name: SIGY6
+    type: F
+    width: 10
+  - name: SIGY7
+    type: F
+    width: 10
+  - name: SIGY8
+    type: F
+    width: 10
+- card: '7'
+  fields:
+  - name: ETAN1
+    type: F
+    width: 10
+  - name: ETAN2
+    type: F
+    width: 10
+  - name: ETAN3
+    type: F
+    width: 10
+  - name: ETAN4
+    type: F
+    width: 10
+  - name: ETAN5
+    type: F
+    width: 10
+  - name: ETAN6
+    type: F
+    width: 10
+  - name: ETAN7
+    type: F
+    width: 10
+  - name: ETAN8
+    type: F
+    width: 10
+remarks: '1. Material Model. The stress update for this material follows the standard approach for hypo-elastoplasticity,
+  using the Jaumann rate for objectivity. The rate of Cauchy stress σ can be expressed as σ̇ = C(ε̇ −ε̇T−ε̇p) + ĊC−1σ , where
+  C is the temperature dependent isotropic elasticity tensor, ε̇ is the rateof-deformation, ε̇T is the thermal strain rate,
+  and ε̇p is the plastic strain rate. The coefficient of thermal expansion is defined as the instantaneous value. Thus, the
+  thermal strain rate becomes ε̇T= αṪI where α is the temperature dependent thermal expansion coefficient, Ṫ is the rate of
+  temperature and I is the identity tensor. Associated von Mises plasticity is adopted, resulting in ε̇p= ε̇p 3s 2σ̅̅̅̅ where
+  ε̇p is the effective plastic strain rate, s is the deviatoric stress tensor, and σ̅̅̅̅ is the von Mises effective stress.
+  The last term accounts for stress changes due to change in stiffness with respect to temperature, using the total elastic
+  strain defined as εe= C−1σ. As a way to intuitively understand this contribution, the special case of small displacement
+  elasticity neglecting everything but the temperature dependent elasticity parameters gives σ̇ = d dt(Cε) , showing that
+  the stress may change without any change in strain. 2. Model Requirements and Restrictions. At least two temperatures and
+  their corresponding material properties must be defined. The analysis will be terminated if a material temperature falls
+  outside the range defined in the input. If a thermo-elastic material is considered, do not define SIGY and ETAN. 3. History
+  Variables. This material has the following extra history history variables. History Variable # Description 1 Reference temperature
+  3 Current temperature'
+related:
+- '*LOAD_THERMAL_LOAD'
+- '*LOAD_THERMAL_VARIABLE'
+- '*PART'
+notes: ''

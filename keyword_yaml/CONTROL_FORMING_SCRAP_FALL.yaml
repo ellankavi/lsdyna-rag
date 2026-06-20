@@ -1,0 +1,169 @@
+keyword: '*CONTROL_FORMING_SCRAP_FALL'
+category: CONTROL
+pages:
+- 1350
+- 1363
+purpose: Direct and aerial trimming of a sheet metal part by trim steels in a trim die. According to the trim steels and trim
+  vectors defined, the sheet metal part will be trimmed into a parent piece and multiple scrap pieces. The parent piece is
+  defined as a fixed rigid body. Trimmed scraps (deformable shells) are constrained along trim edges until they come into
+  contact with the trim steel; the edge constraints are gradually released as the trim steel's edge contacts the scrap piece,
+  allowing for simulating contact-based scrap fall. This keyword applies to shell elements only.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part ID of a scrap piece. This part ID becomes a dummy ID if all trimmed scrap pieces are defined by NEWID. See
+      definition for NEWID and Figure 12-47.
+  - name: VECTID
+    type: I
+    width: 10
+    default: global z
+    desc: 'Trim post Constraint release (final). Last contacted node along the trim line gets released last from the constraints.
+      Cutting Tolerance. When a portion of the trim steel comes within DEPTH of a constrained node, the constraint is released.
+      In the above schematic the tolerance is indicated by the highlighted region. Figure 12-46. Contact-based separation
+      and contact-driven kinematics and dynamics in the constraint release method. Drawing modified from the original sketches
+      courtesy of the Ford Motor Company. Note: The trim steel cannot have walls that are parallel to the trim direction;
+      otherwise the scrap will not be trimmed properly from the parent piece. This is illustrated in Figure 12-49. Parameters
+      related to the constraint release method: 1. The value of DEPTH is typically set to one-half of the scrap thickness.
+      2. The initial gap separating the scrap from the post must be greater than the average of the scrap and post thickness
+      values; see Figure 12-45. 3. The input parameter DIST should be set larger than the maximum distance between nodes along
+      the trim steel edge and scrap edge in the view along the trim direction; see Figure 12-45. Parameters related to the
+      scrap trimming method: 1. Similar to DEPTH, EFFSET should be typically set to one-half of the scrap thickness, although
+      it may be larger for some poorly modeled trim steels and trim posts. Contact: Only *CONTACT_FORMING contact interfaces
+      are allowed for contact between the scrap piece and the trim steel. In particular, *CONTACT_FORMING_SURFACE_TO_- SURFACE
+      is recommended. A negative contact offset must be used; this is done typically by setting the variable MST in *CONTACT_FORMING_SURFACE_TO_SUR-
+      FACE to the negative thickness value of the scrap piece.'
+  - name: NDSET
+    type: I
+    width: 10
+    default: none
+    desc: A node set consisting of all nodes along the cutting edge of the trim steel. Note that prior to Revision 90339 the
+      nodes in the set must be defined in consecutive order. See Remarks (LS-PrePost) below on how to define a node set along
+      a path in LS-PrePost. This node set, together with VECTID, is projected to the sheet metal to form a trim curve. To
+      trim a scrap out of a parent piece involving a neighboring trim steel, which also serves as a scrap cutter, the node
+      set needs to be defined for the scrap cutter portion only for the scrap, see Figure 12-47.
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: 'Load curve ID governing the trim steel kinematics, as defined by *DEFINE_CURVE. GT.0: velocity-controlled kinematics
+      LT.0: displacement-controlled kinematics Example input decks are provided below.'
+  - name: DEPTH
+    type: F
+    width: 10
+    default: none
+    desc: A small penetrating distance between the cutting edge of the trim steel and the scrap piece, as shown in Figure
+      12-46. Nodes along the scrap edge are released from automatically added constraints at the simulation start and are
+      free to move after this distance is reached.
+  - name: DIST
+    type: F
+    width: 10
+    default: none
+    desc: GAP > 0.5 × (scrap thickness + shell thickness of trim post) Trim post The Scrap piece is modeled as a deformable
+      shell part; parent piece does not need to be modeled. Figure 12-45. Modeling details of the constraint release method.
+      Drawing modified from the original sketches courtesy of the Ford Motor Company. 2. Poorly (or coarsely) modeled draw
+      beads in the scrap piece do not fit properly in badly modeled draw beads on the tooling, resulting in initial interferences
+      between the two and therefore affecting the simulation results. 3. For poorly (or coarsely) modeled scrap edges and
+      trim posts, users have to manually modify the scrap trim edges to clear the initial interference with the trim posts.
+      4. Users must clear all other initial interferences (e.g. between scrap and scrap cutter) manually.
+  - name: IDRGD
+    type: I
+    width: 10
+    default: none
+    desc: Part ID of a parent piece, which is the remaining sheet metal after the scrap is successfully trimmed out of a large
+      sheet metal. Note the usual *PART needs to be defined somewhere in the input deck, along with *MAT_20 and totally fixed
+      translational and rotational DOFs. See Figure 12-47.
+  - name: IFSEED
+    type: I
+    width: 10
+    default: none
+    desc: 'A flag to indicate the location of the scrap piece. EQ.0: automatically determined. The trim steel defined will
+      be responsible to trim as well as to push (have contact with) the scrap piece. EQ.1: automatically determined; however,
+      the trim steel in definition will only be used to trim out the scrap, not to push (have contact with) the scrap piece.
+      EQ.-1: user specified by defining SEEDX, SEEDY, and'
+- card: '2'
+  fields:
+  - name: NDBEAD
+    type: I
+    width: 10
+    default: none
+    desc: A node set to be excluded from initially imposed constraints after trimming. This node set typically consists of
+      nodes in the scrap draw bead region where due to modeling problems the beads on the scrap initially interfere with the
+      beads on the rigid tooling; it causes scrap to get stuck later in the simulation if left as is. See Figure 12-48. SEEDX,
+      SEEDY,
+  - name: SEEDX
+    type: F
+    width: 10
+    default: see_below
+  - name: SEEDY
+    type: F
+    width: 10
+    default: see_below
+  - name: SEEDZ
+    type: F
+    width: 10
+    default: see_below
+    desc: x, y, z coordinates of the seed node on the scrap side; define only when IFSEED is set to "-1". See Figure 12-47.
+  - name: EFFSET
+    type: F
+    width: 10
+    default: none
+    desc: Scrap edge offset amount away from the trim steel edge, towards the scrap seed node side. This is useful to remove
+      initial interference between the trimmed scrap (because of poorly modeled trim steel) and coarsely modeled lower trim
+      post. See Figure 12-47.
+  - name: GAP
+    type: F
+    width: 10
+    default: none
+    desc: Scrap piece offset amount from the part set defined by IPSET (e.g. top surfaces of the scrap cutters), in the direction
+      of the element normals of the IPSET. This parameter makes it easier to remove initial interference between the scrap
+      and other die components. See Figure 12-50.
+  - name: IPSET
+    type: I
+    width: 10
+    default: none
+    desc: A part set ID from which the scrap will be offset to remove the initial interference; works together only with GAP.
+      The part set ID should only include portions of tool parts that are directly underneath the scrap (top surface portion
+      of the tools). The normals of the IPSET must point toward the scrap. The parts that should belong to IPSET are typically
+      of those elements on the top surface of the scrap cutter; see Figure 12-50.
+  - name: EXTEND
+    type: F
+    width: 10
+    default: none
+    desc: An amount to extend a trim steel's edge based on the NDSET defined, so it can form a continuous trim line together
+      with a neighboring trim steel, whose edge may also be extended, to trim out the scrap piece. See Figure 12-47.
+- card: '3'
+  fields:
+  - name: NEWID
+    type: I
+    width: 10
+    default: none
+    desc: 'New part ID of a scrap piece for the scrap area defined by the seed location. If this is not defined (left blank)
+      or input as "0", the scrap piece will retain original PID as its part ID. See Figure 12-47. This is useful when one
+      original scrap is trimmed into multiple smaller pieces, and contacts between these smaller pieces need to be defined.
+      Background: Sheet metal trimming and the resulting scrap fall are top factors in affecting the efficiency of stamping
+      plants worldwide. Difficult trimming conditions, such as those multiple direct trims, a mixture of direct and cam trims,
+      and multiple cam trims involving bypass condition, can cause trimmed scraps to get stuck around and never separate from
+      the trim edge of the upper trim steels or lower trim post. Inappropriate design of die structure and scrap chute can
+      slow down or prevent scraps from tumbling out to the scrap collectors. Smaller scrap pieces (especially aluminum) can
+      sometimes shoot straight up, and get stuck and gather in areas of the die structure. All these problems result in shutdowns
+      of stamping presses, reducing stroke-per-minute (SPM) and causing hundreds of thousands of dollars in lost productivity.'
+related:
+- '*BOUNDARY_PRESCRIBED_MO'
+- '*BOUNDARY_PRESCRIBED_MOTION_RIGID_LOCAL'
+- '*CONTACT_AUTOMATIC_GENERAL_ID'
+- '*CONTACT_FORMING_SURFACE_TO_SUR'
+- '*CONTACT_FORMING_SURFACE_TO_SURFACE'
+- '*CONTROL'
+- '*DEFINE_CURVE'
+- '*DEFINE_VECTOR'
+- '*END'
+- '*MAT_037'
+- '*MAT_20'
+- '*PART'
+- '*SECTION_SHELL'
+- '*SET_NODE_LIST'
+notes: ''

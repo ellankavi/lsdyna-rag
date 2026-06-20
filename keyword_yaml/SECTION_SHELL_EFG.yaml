@@ -1,0 +1,361 @@
+keyword: '*SECTION_SHELL_EFG'
+category: SECTION
+pages:
+- 3103
+- 3123
+purpose: Define section properties for shell elements.
+cards:
+- card: '1'
+  fields:
+  - name: SECID
+    type: I/A
+    width: 10
+    default: none
+    desc: Section ID. SECID is referenced on the *PART card. A unique number or label must be specified.
+  - name: ELFORM
+    type: I
+    width: 10
+    default: none
+    desc: 'Element formulation options, see Remarks 1 and 2 below: EQ.1: Hughes-Liu EQ.2: Belytschko-Tsay EQ.3: BCIZ triangular
+      shell EQ.4: C0 triangular shell EQ.5: Belytschko-Tsay membrane EQ.6: Selectively reduced Hughes-Liu EQ.7: Selectively
+      reduced, co-rotational Hughes-Liu EQ.8: Belytschko-Leviathan shell EQ.9: Fully integrated Belytschko-Tsay membrane EQ.10:
+      Belytschko-Wong-Chiang'
+  - name: SHRF
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Shear correction factor which scales the transverse shear stress. The shell formulations in LS-DYNA, with the exception
+      of the BCIZ and DK elements, are based on a first order shear deformation theory that yields constant transverse shear
+      strains which violates the condition of zero traction on the top and bottom surfaces of the shell. The shear correction
+      factor is an attempt to compensate for this error. A suggested value is 5/6 for isotropic materials. This value is incorrect
+      for sandwich or laminated shells; consequently, laminated/sandwich shell theory is now an option in some of the constitutive
+      models, that is, material types 22, 54, and 55.
+  - name: NIP
+    type: F
+    width: 10
+    default: '2'
+    desc: 'Number of through thickness integration points. Either Gauss (default) or Lobatto integration can be used. The
+      flag for Lobatto integration is set with INTGRD in *CONTROL_SHELL. The location of the Gauss and Lobatto integration
+      points are tabulated below. EQ.0.0: Set to 2 integration points for shell elements. EQ.1.0: 1 point (no bending) EQ.2.0:
+      2 points EQ.3.0: 3 points EQ.4.0: 4 points EQ.5.0: 5 points EQ.6.0: 6 points EQ.7.0: 7 points EQ.8.0: 8 points EQ.9.0:
+      9 points EQ.10.0: 10 points GT.10.0: Trapezoidal or user defined rule Through thickness integration for the two-dimensional
+      elements (options 12-15, 43, 44, 52 and 55 above) is not meaningful;'
+  - name: PROPT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Printout option (***NOT ACTIVE***): EQ.1.0: Average resultants and fiber lengths EQ.2.0: Resultants at plan points
+      and fiber lengths EQ.3.0: Resultants, stresses at all points, fiber lengths QR/IRID Quadrature rule or Integration rule
+      ID, see *INTEGRATION_- SHELL: LT.0.0: Absolute value is specified rule number. EQ.0.0: Gauss/Lobatto (up to 10 points
+      are permitted) EQ.1.0: Trapezoidal, not recommended for accuracy reasons'
+  - name: QR / IRID
+    type: F
+    width: 10
+    default: '0.0'
+  - name: ICOMP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for orthotropic/anisotropic layered composite material model. This option applies to material types 21, 22,
+      23, 33, 33_96, 34, 36, 40, 41-50, 54, 55, 58, 59, 103, 103_P, 104, 108, 116, 122, 133, 135, 135_PLC, 136, 157, 158,
+      190, 219, 226, 233, 234, 235, 242, and 243. For these material types, see *PART_COMPOSITE as an alternative to *SECTION_SHELL.
+      Note: Please refer to Remark 5 under *MAT_034 for additional information specific to fiber directions for fabrics. EQ.1:
+      A material angle in degrees is defined for each through thickness integration point. Thus, each layer has one integration
+      point.'
+  - name: SETYP
+    type: I
+    width: 10
+    default: '1'
+    desc: Not used (obsolete)
+- card: '2'
+  fields:
+  - name: T1
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Shell thickness at node n1, unless the thickness is defined on the *ELEMENT_SHELL_OPTION card.
+  - name: T2
+    type: F
+    width: 10
+    default: T1
+    desc: Shell thickness at node n2, see comment for T1 above.
+  - name: T3
+    type: F
+    width: 10
+    default: T1
+    desc: Shell thickness at node n3, see comment for T1 above.
+  - name: T4
+    type: F
+    width: 10
+    default: T1
+    desc: Shell thickness at node n4, see comment for T1 above.
+  - name: NLOC
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Location of reference surface (shell mid-thickness) for threedimensional shell elements. If nonzero, the offset
+      distance from the plane of the nodal points to the reference surface of the shell in the direction of the shell normal
+      vector is a value, offset = −0.50 × NLOC × (average shell thickness) . Except for Mortar contacts, this offset is not
+      considered in the contact subroutines unless CNTCO is set to 1 in *CONTROL_- SHELL. Alternatively, the offset can be
+      specified by using the OFFSET option in the *ELEMENT_SHELL input section. For Mortar contacts, NLOC or OFFSET determines
+      the location of the contact surface regardless the value of CNTCO. EQ.1.0: Nodes are located at top surface of shell.
+      EQ.0.0: Nodes are located at mid-thickness of shell (default). EQ.-1.0: Nodes are located at bottom surface of shell.'
+  - name: MAREA
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Non-structural mass per unit area. This is additional mass which comes from materials such as carpeting. This mass
+      is not directly included in the time step calculation. Another and often more convenient alternative for defining distributed
+      mass is by the option: *ELEMENT_MASS_PART, which allows additional nonstructural mass to be distributed by an area weighted
+      distribution to all nodes of a given part ID).'
+  - name: IDOF
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Treatment of through thickness strain (see Remark 6). LT.0: Same as IDOF = 3 but the contact pressure is averaged
+      over a time –IDOF in order to reduce noise and thus improve stability. EQ.1: The thickness field is continuous across
+      the element edges for metal forming applications. This option applies to element types 25, 26 and 27. EQ.2: The thickness
+      field is discontinuous across the element edges. This is necessary for crashworthiness simulations due to shell intersections,
+      sharp included angles, and non-smooth deformations. This option applies to element types 25, 26 and 27. This is the
+      default for these element types. EQ.3: The thickness strain is governed by the contact stress, meaning that the strain
+      is adjusted for the through thickness stress to equilibrate the contact pressure. This option applies to element types
+      2, 4, and ±16. EQ.11: Same as IDOF = 1 but the through thickness strain is simplified in the kinematics in order to
+      reduce locking effects which were observed for considerable thickness changes. This option applies to element type 25
+      only. EQ.12: Same as IDOF = 2 but the through thickness strain is simplified in the kinematics in order to reduce locking
+      effects which were observed for considerable thickness changes. This option applies to element type 25 only.'
+  - name: EDGSET
+    type: I
+    width: 10
+    default: see_below
+    desc: Edge node set required for shell type seatbelts. See Remark 7. See Figure 18-16 in the section *ELEMENT_SEATBELT
+      for additional clarification.
+- card: '3'
+  fields:
+  - name: B1
+    type: F
+    width: 10
+  - name: B2
+    type: F
+    width: 10
+  - name: B3
+    type: F
+    width: 10
+  - name: B4
+    type: F
+    width: 10
+  - name: B5
+    type: F
+    width: 10
+  - name: B6
+    type: F
+    width: 10
+  - name: B7
+    type: F
+    width: 10
+  - name: B8
+    type: F
+    width: 10
+- card: 4a
+  fields:
+  - name: DX
+    type: F
+    width: 10
+    default: '1.1'
+  - name: DY
+    type: F
+    width: 10
+    default: '1.1'
+  - name: ISPLINE
+    type: I
+    width: 10
+    default: '0'
+    desc: Replace the choice for the EFG kernel functions definition in *CONTROL_EFG which permits defining different ISPLINE
+      in different sections.
+  - name: IDILA
+    type: I
+    width: 10
+    default: '0'
+    desc: Replace the choice for the normalized dilation parameter definition in *CONTROL_EFG which permits defining different
+      IDILA in different sections.
+  - name: IEBT
+    type: I
+    width: 10
+    default: -1 or 1
+    desc: 'Essential boundary condition treatment EQ.1: Full transformation (default for ELFORM = 42) EQ.-1: Without full
+      transformation (default for ELFORM = 41) EQ.3: Coupled FEM/EFG EQ.7: Maximum entropy approximation'
+  - name: IDIM
+    type: I
+    width: 10
+    default: 2 or 1
+    desc: 'For mesh-free shell local approach (ELFORM = 41) EQ.1: First-kind local boundary condition method EQ.2: Gauss integration
+      (default) For mesh-free shell global approach (ELFORM = 42) EQ.1: First-kind local boundary condition method (default)
+      EQ.2: Second-kind local boundary condition method'
+- card: '5'
+  fields:
+  - name: NIPP
+    type: I
+    width: 10
+    default: '0'
+    desc: Number of in-plane integration points for user-defined shell (0 if resultant/discrete element)
+  - name: NXDOF
+    type: I
+    width: 10
+    default: '0'
+    desc: Number of extra degrees of freedom per node for user-defined shell
+  - name: IUNF
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for using nodal fiber vectors in user-defined shell: EQ.0: Nodal fiber vectors are not used. EQ.1: Nodal fiber
+      vectors are used.'
+  - name: IHGF
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for using hourglass stabilization (NIPP is greater than 0) EQ.0: Hourglass stabilization is not used. EQ.1:
+      LS-DYNA hourglass stabilization is used. EQ.2: User-defined hourglass stabilization is used. EQ.3: Same as 2, but the
+      resultant material tangent moduli are passed'
+  - name: ITAJ
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for setting up finite element matrices (NIPP is greater than 0) EQ.0: Set up matrices with respect to isoparametric
+      domain EQ.1: Set up matrices with respect to physical domain'
+  - name: LMC
+    type: I
+    width: 10
+    default: '0'
+    desc: Number of property parameters
+  - name: NHSV
+    type: I
+    width: 10
+    default: '0'
+    desc: Number of history variables
+  - name: ILOC
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Coordinate system option: EQ.0: Pass all variables in LS-DYNA local coordinate system EQ.1: Pass all variables
+      in global coordinate system'
+remarks: '1. Formulations. The default shell formulation is 2 unless overridden by THEORY in *CONTROL_SHELL. ELFORM in *SECTION_SHELL
+  overrides THEORY. For implicit calculations the following element formulations are implemented: 2, 5, 6, 10, 12,12, 13,
+  14, 15, 16, -16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 27, 29, 41, 42, 55. If another element formulation is requested for
+  an implicit analysis, LS-DYNA will substitute one of the above in place of the one chosen. 2. Linear Elements Type 18 and
+  20. The linear elements consist of an assembly of membrane and plate elements. They have six degrees of freedom per node
+  and can, therefore, be connected to beams or used in complex shell surface intersections. These elements possess the required
+  zero energy rigid body modes and have exact constant strain and curvature representation, that is, they pass all the first
+  order patch tests. In addition, the elements have behavior approaching linear bending (cubic displacement) in the plate-bending
+  configuration. a) The membrane component is based on an 8-node/6-node isoparametric mother element which incorporates nodal
+  in-plane rotations through cubic displacement constraints of the sides [Taylor 1987; Wilson 2000]. b) The plate component
+  of element 18 is based on the Discrete Kirchhoff Quadrilateral (DKQ) [Batoz 1982]. Because the Kirchhoff assumption is enforced,
+  the DKQ is transverse-shear rigid and can only be used for thin shells. No transverse shear stress information is available.
+  The triangle is based on a degeneration of the DKQ. This element sometimes gives slightly lower eigenvalues when compared
+  with element type 20. c) The plate component of element 20 is based on the 8-node serendipity element. At the mid-side,
+  the parallel rotations and transverse displacements are constrained and the normal rotations are condensed to yield a 4-node
+  element. The element is based on thick plate theory and is recommended for thick and thin plates. d) The quadrilateral elements
+  contain a warpage correction using rigid links. e) The membrane component of element 18 has a zero energy mode associated
+  with in-plane rotations. This is automatically suppressed in a non-flat shell by the plate stiffness of the adjacent elements.
+  In contrast, element 20 has no spurious zero energy modes. 3. Linear Shear Element (22). The linear shear panel element
+  resist tangential in plane shearing along the four edges and can only be used with the elastic material constants of *MAT_ELASTIC.
+  Membrane forces and out-of-plane loads are not resisted. 4. Simplified Element for Time Domain Vibrations (99). Element
+  type 99 is intended for vibration studies carried out in the time domain. These models may have very large numbers of elements
+  and may be run for relatively long durations. The purpose of this element is to achieve substantial CPU savings. This is
+  achieved by imposing strict limitations on the range of applicability, thereby simplifying the calculations: a) Elements
+  must be rectangular; all edges must parallel to the global x-, yor z-axis; b) Small displacement, small strain, negligible
+  rigid body rotation; c) Elastic material only. If these conditions are satisfied, the performance of the element is similar
+  to the fully integrated shell (ELFORM = 16) but at less CPU cost than the default Belytschko-Tsay shell element (ELFORM
+  = 2). Single element torsion and inplane bending modes are included; meshing guidelines are the same as for fully integrated
+  shell elements. No damping is included in the element formulation (such as volumetric damping). It is strongly recommended
+  that damping be applied with keywords such as *DAMPING_PART_MASS or *DAMPING_FREQUENCY_RANGE. 5. 2D Formulations. For 2D
+  formulations (12-15, 43, 44, 46, 47, 52, and 55), nodes must lie in the global xy-plane, so the z-coordinate must be zero.
+  Furthermore, the element normal should be in positive z direction. For axisymmetric element formulations, the global y-axis
+  is taken as the axis of symmetry, and all nodes must have x-coordinate values greater than or equal to 0. Shell thickness
+  values on Card 2 are ignored by formulations 13, 14, 15, 43, 44, 52, and 55. For formulation 14 input values of loads, lumped
+  masses, discrete element stiffnesses, etc. in axisymmetric models are interpreted as values per unit circumference (that
+  is per unit length in the circumferential direction) whereas for formulation 15 they are interpreted per radian. Output
+  of forces for shell formulation 15 are in units of force per radian in the output files, such as bndout, nodfor, secforc,
+  spcforc, and rcforc. The units of forces output for shell formulation 14 are, at present, inconsistent. For defining contact
+  in 2D simulations, see the entry for the *CONTACT_2D keyword. 6. Shells with Thickness Stretch. Shell element formulation
+  25 and 26 are the fully integrated shell element based on the Belytschko-Tsay element but with two additional degrees of
+  freedom allowing for a linear variation of strain through the thickness. By specifying IDOF = 1, the thickness field is
+  continuous across the element edges implying that there can be no complex intersections since this would lock up the structure.
+  It assumes a relatively flat surface and is intended primarily for sheets in metal forming. By default, the thickness field
+  is decoupled between elements which makes the element suited for crash. 7. Seatbelts. Users must input a set of nodes along
+  one of the transverse edges of a seatbelt. If there is no retractor associated with a belt, the node set can be on either
+  edge. If the retractor exists, the edge should be on the retractor side and input in the same sequence of retractor node
+  set. Therefore, another restriction on the seatbelt usage is each belt has its own section definition and a different part.
+  8. Fracture. XFEM 2D and shell formulations are recommended for brittle or semi-brittle fracture with pre-crack (see *BOUNDARY_PRECRACK)
+  or with geometry imperfection such as a notch or a hole. XFEM shell formulation can be used for ductile fracture analysis
+  with regularized effective plastic strain criterion. 9. Discrete Kirchoff Theory Shell (17). Shell element formulation 17
+  (DKT) is based on discrete Kirchhoff theory. It neglects out-of-plane shear strain energy and is thus valid only for thin
+  plates where shear strain energy is negligible compared to bending energy. 10. Limitations of Area-Weight Shell (14). The
+  exact stiffness matrix for the areaweighted shell formulation type 14 is nonsymmetric. The nonsymmetric terms are dropped
+  for computational efficiency, making this formulation unsuitable for implicit linear analysis and eigenvalue analysis. It
+  may, however, be used effectively for implicit nonlinear analysis. For explicit dynamics, viscous hourglass limits high
+  frequency noise that may otherwise lead to nonphysical element distortion when nodes are on or near the axis of symmetry.
+  Viscosity can be added to type 6 or 7 hourglass control by using VDC > 0 under the *HOURGLASS keyword. Alternatively, type
+  1 hourglass control is viscous. 11. Eight Node Singular Shell (55). The eight node singular element for fracture analysis
+  is based on the eight node quadratic quadrilateral element. There are two ways to include the singularity around the crack
+  tip: a) Move the two mid-nodes on the edges connected to the crack tip to the quarter location and obtain a strain singularity
+  of 1/√r along the edges with quarter-point mid-nodes and of weaker than one-half order elsewhere. b) Collapse the three
+  nodes on one side of a quadrilateral element to the crack tip (but the three nodes remain independent) and move the two
+  neighboring mid-nodes to the quarter location to obtain a strain singularity of exact one-half order 1/√r everywhere around
+  the crack tip.. This element uses 2 × 2, 3 × 3, or 4 × 4 quadrature (default 2 × 2) and is available in implicit analysis
+  only. The reference coordinates of the quadrature points are as in the Gaussian Quadrature Points table but have a different
+  order (#2, #1 and #3) in one direction for the 3 × 3 quadrature scheme. The global coordinates of the quadrature points
+  depend on the connectivity of the element, as shown in Figure 37-23. To easily access the stress data, the stress components
+  at all the integration points are output to the ELOUT file. 12. Cohesive Shell (+/-29). Element type +/-29 is a cohesive
+  element that models cohesive interfaces between shell element edges. The element takes bending forces into account and uses
+  drilling force stabilization. Consider two shell elements in the same plane with nodes m1, m2, m3, m4, n1, n2, n3, and n4
+  such that the (m3, m4) edge and the (n1, n2) edge are connected through a cohesive shell having nodes m4, m3, n2, and n1;
+  see Figure 37-24. The initial area of the cohesive element may be zero, in which case density is defined in terms of the
+  length of the single connecting edge. Element type +/-29 works similarly to solid element type 20. For example, extruding
+  the two non-cohesive shells in their respective normal directions defines two 8 node solids. The cohesive mid-surface is
+  located between the opposing faces of the solids, and tractions are calculated in four mid-surface points using differences
+  of displacements between the opposing faces, giving rise to nodal forces and moments in the cohesive shell nodes m4, m3,
+  n2, and n1. Additional details can be found in the Theory Manual. Difference between type 29 and -29: In both formulations,
+  the cohesive coordinate system direction q2 is defined by the midpoints of the (n1, m4) and (n2, m3) edges. Type 29 defines
+  the cohesive midsurface normal q3 using the midpoints on the far side edges (m1, m2) and (n3, n4), while type -29 defines
+  q1 1 2 3 4 5 6 7 8 9 Figure 37-23. Integration point locations for a type 55 element with a 3 × 3 quadrature scheme to be
+  the mean of the neighboring element normals. Thus, in pure out-of-plane shear, type 29 will initially have pure tangential
+  traction that turns into a normal traction as the separation increases, while type -29 will only have tangential traction.
+  Cohesive shell formulations +/-29 output three tractions having units of force per unit area into the d3plot database rather
+  than the usual six stress components. The out-of-plane shear traction replaces the x-stress (mode III), the in-plane shear
+  traction replaces the y-stress (mode II), and the traction in the normal direction replaces the z-stress (mode I). 13. Accurate
+  fully-integrated shell (-16). Accuracy issues have been observed in shell formulation 16 under large deformations/rotations
+  over a single time step. Formulation -16 is a version of formulation 16 which has been enhanced to address those accuracy
+  issues. Formulation 16 is unchanged to maintain back compatibility and, although element -16 is supported in explicit mode,
+  it is primarily intended for implicit time integration. A strongly objective version can be activated by combining ELFORM
+  = -16 and IACC = 1 on *CONTROL_- ACCURACY, thereby ensuring that arbitrarily large rigid body rotation in a single step
+  will transform stresses correctly and not generate any spurious strains. 14. XFEM ductile fracture. This feature is supported
+  by a joint research among Honda, JSOL and LSTC. For FAILCR = -2, the failure strain is given by: EPS = FS + (FS1 −FS) ×
+  min(LCL ⁄ , 1.0) t q3 m1 n1 q1 q2 m2 m4 m3 n2 n3 n4 Figure 37-24. Cohesive interface coordinate system for element type
+  +/-29 15. Cohesive Element Stress Output. Like cohesive solids, plane strain and axisymmetric cohesive formulations 46 and
+  47 output three tractions having units of force per unit area into the d3plot database rather than the usual six stress
+  components. The in-plane shear traction along the 1-2 edge replaces the x-stress, the orthogonal in plane shear traction
+  replaces the y-stress, and the traction in the normal direction replaces the z-stress. Example: $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $$$$ *SECTION_SHELL $ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ $ $ Define a shell
+  section that specifies the following: $ elform = 10 Belytschko-Wong-Chiang shell element formulation. $ nip = 3 Three through
+  the shell thickness integration points. $ t1 - t4 = 2.0 A shell thickness of 2 mm at all nodes. $'
+related:
+- '*BOUNDARY_PRECRACK'
+- '*CONTACT_2D'
+- '*CONTROL_EFG'
+- '*CONTROL_SHELL'
+- '*DAMPING_FREQUENCY_RANGE'
+- '*DAMPING_PART_MASS'
+- '*DEFINE_ELEMENT_GENERAL'
+- '*ELEMENT_MASS_PART'
+- '*ELEMENT_SEATBELT'
+- '*ELEMENT_SHELL_OPTION'
+- '*HOURGLASS'
+- '*INTEGRATION'
+- '*MAT_034'
+- '*MAT_ADD_EROSION'
+- '*MAT_COHESIVE_TH'
+- '*MAT_ELASTIC'
+- '*MAT_SIMPLI'
+- '*NOT'
+- '*PART_COMPOSITE'
+- '*SECTION'
+notes: ''

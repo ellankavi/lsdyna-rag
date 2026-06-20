@@ -1,0 +1,57 @@
+keyword: '*CONTROL_CHECK_SHELL'
+category: CONTROL
+pages:
+- 1218
+- 1219
+purpose: Check for various problems in the mesh.
+cards:
+- card: '1'
+  fields:
+  - name: PSID
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Part or part set ID to be checked: EQ.0: do not check GT.0: part ID LT.0: part set ID'
+  - name: IFAUTO
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag to automatically correct bad elements: EQ.0: write warning message only EQ.1: fix bad element, write message'
+  - name: CONVEX
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Check element convexity (internal angles less than 180 degrees). See Remark 2. EQ.0: do not check EQ.1: check'
+  - name: ADPT
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Check adaptive constraints EQ.0: do not check EQ.1: check'
+  - name: ARATIO
+    type: F
+    width: 10
+    default: '0.25'
+    desc: Minimum allowable aspect ratio. Elements which do not meet minimum aspect ratio test will be treated according to
+      IFAUTO above.
+  - name: ANGLE
+    type: F
+    width: 10
+    default: '150.0'
+    desc: Maximum allowable internal angle. Elements which fail this test will be treated according to IFAUTO above.
+  - name: SMIN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Minimum element size. Elements which fail this test will be treated according to IFAUTO above. See Remark 4.
+remarks: 1. Metal Forming Applications. Shell element integrity checks which have been identified as important in metal forming
+  applications are performed. These checks can improve springback convergence and accuracy. This keyword will repair bad elements
+  created, for example, during trimming operations. 2. Convexity. If the convexity test is activated, all failed elements
+  will be fixed regardless of IFAUTO. 3. Mesh Connectivities. In addition to illegal constraint definitions (slave which is
+  also a master), checks are performed for mesh connectivities which have been found to cause convergence trouble in implicit
+  springback applications. 4. SMIN. Variable SMIN should be set between 1/4 and 1/3 of the smallest pretrim element length.
+  5. Input Deck. Shell checking is done during the input phase (in springback input deck) in LS-DYNA R5 Revision 63063 and
+  prior releases. After that revision, it is done after trimming is completed. Therefore the keyword should be included in
+  a trimming input deck.
+related:
+- '*CONTROL'
+notes: ''

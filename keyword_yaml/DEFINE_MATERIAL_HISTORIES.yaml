@@ -1,0 +1,64 @@
+keyword: '*DEFINE_MATERIAL_HISTORIES'
+category: DEFINE
+pages:
+- 2098
+- 2104
+purpose: 'To control the content of the history variables in the d3plot database. This feature is supported for solid, beam
+  and shell elements. NOTE: Whenever this keyword is included in the input file, the effective plastic strain output will
+  be zero for all materials for which there is no plastic strain (see remarks for more details).'
+cards:
+- card: '1'
+  fields:
+  - name: LABEL
+    type: A40
+    width: 10
+    default: none
+    desc: String identifying history variable type. Labels are case-sensitive. An Attributes; see discussion below.
+  - name: A1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: A2
+    type: F
+    width: 10
+    default: '0.0'
+  - name: A3
+    type: F
+    width: 10
+    default: '0.0'
+  - name: A4
+    type: F
+    width: 10
+    default: '0.0'
+remarks: 'Material models in LS-DYNA use history variables that are specific to the constitutive model being used. For most
+  materials, 6 are reserved for the Cauchy stress components and 1 for the effective plastic strain, but many models have
+  more than that. The history variables may include physical quantities like material damage, material phase compositions,
+  strain energy density and strain rate, as well as nonphysical quantities like material direction cosines and scale factors.
+  By using NEIPS, NEIPB and NEIPH on *DATABASE_EXTENT_BINARY, these extra history variables can be exported to the d3plot
+  database in the order that they are stored, and in LS-PrePost the variables may then be plotted (Hist button) or fringed
+  (Misc menu). There are a few drawbacks with this approach. The user must, for instance, have knowledge of the storage location
+  of a certain history variable for a given material model and element type. While this information can be retrieved either
+  in the LS-DY- NA manual, on LS-DYNA support sites or in LS-PrePost itself, it is not always convenient. Furthermore, the
+  same physical quantity may be stored in different locations for different materials and different element types, meaning
+  that history variable #1 will correspond to different things in different parts which complicates post-processing of large
+  models. The user may also be interested in a certain material specific quantity that is not necessarily stored as a history
+  variable; this is not retrievable using this approach. Finally, if the history variable of interest happens to be stored
+  in a bad location, that is, among the last ones in a long list, it would be necessary to set NEIPS, NEIPB and/or NEIPH large
+  enough to access this variable in LS-PrePost. This could result in unnecessarily large binary plot files. The present keyword
+  is an attempt to organize the extra history variables with respect to uniformity with the goal of obtaining an output that
+  is reasonably small and easy to interpret. The input is very simple: use the keyword *DEFINE_MATERIAL_HISTO- RIES in the
+  keyword input deck, followed by lines that specify the history variables of interest using predetermined labels and attributes.
+  NEIPS, NEIPB and NEIPH on *DATABASE_EXTENT_BINARY will then be overridden by the number of history variables, that is, number
+  of lines, requested on this card. As an example'
+related:
+- '*DATABASE_EXTENT_BINARY'
+- '*DEFINE_CURVE'
+- '*DEFINE_MATERIAL_HISTO'
+- '*MAT_ADD_DAMAGE_DIEM'
+- '*MAT_ADD_DAMAGE_GISSMO'
+- '*MAT_ADD_EROSION'
+- '*MAT_ADD_INELASTICITY'
+- '*MAT_ELASTIC'
+- '*MAT_PIECEWISE_LINEAR_PLAS'
+- '*SET_PART_LIST'
+notes: ''

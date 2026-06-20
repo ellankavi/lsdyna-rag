@@ -1,0 +1,24 @@
+keyword: '*PARAMETER_DUPLICATION'
+category: PARAMETER
+pages:
+- 2961
+- 2961
+purpose: The purpose is to control how the code behaves if a duplicate parameter definition is found in the input. This command
+  must appear in the keyword deck before all *PARAMETER definitions.
+cards:
+- card: '1'
+  fields:
+  - name: DFLAG
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Flag to control treatment of duplicate parameter definitions: EQ.1: issue a warning and ignore the new definition
+      (default) EQ.2: issue a warning and accept the new definition EQ.3: issue an error and ignore (terminates at end of
+      input) EQ.4: accept silently EQ.5: ignore silently'
+remarks: 1. LOCAL and non-LOCAL Variables. A LOCAL variable appearing in a file, which masks a non-LOCAL parameter, won't
+  trigger these actions; however, a LOCAL that masks another LOCAL or a non-LOCAL that masks a non- LOCAL will. 2. Multiple
+  Cards. Only one *PARAMETER_DUPLICATION card is allowed. If more than one is found, a warning is issued and any after the
+  first are ignored.
+related:
+- '*PARAMETER'
+notes: ''

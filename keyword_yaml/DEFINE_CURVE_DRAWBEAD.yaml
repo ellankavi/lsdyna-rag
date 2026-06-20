@@ -1,0 +1,84 @@
+keyword: '*DEFINE_CURVE_DRAWBEAD'
+category: DEFINE
+pages:
+- 1940
+- 1942
+purpose: This keyword simplifies the definition of a draw bead, which previously required the use of many keywords.
+cards:
+- card: '1'
+  fields:
+  - name: CID
+    type: I
+    width: 10
+    default: none
+    desc: Draw bead curve ID; must be unique.
+  - name: TCTYPE
+    type: I
+    width: 10
+    default: none
+    desc: 'Flag to indicate input curve data format: EQ.1: XYZ data, EQ.2: IGES format data.'
+  - name: VID
+    type: I
+    width: 10
+    default: none
+    desc: Vector ID, as defined by *DEFINE_VECTOR. This vector is used to project the supplied curves to the rigid tool, defined
+      by the PID below.
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part ID of a rigid tool to which the curves are projected and attached.
+  - name: BLKID
+    type: I
+    width: 10
+    default: none
+    desc: Part ID of the blank.
+  - name: PERCT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Draw bead lock percentage or draw bead force. GT.0: Percentage of the full lock force for the bead defined. This
+      is the ratio of desired restraining force over the full lock force. The value should be between 0.0 and 100.0. LT.0:
+      Absolute value is the draw bead force.'
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID defining material hardening curve of the sheet blank, BLKID. CX, CY, CZ Points on the curve.
+- card: '2'
+  fields:
+  - name: CX
+    type: F
+    width: 10
+    default: '0.0'
+  - name: CY
+    type: F
+    width: 10
+    default: '0.0'
+  - name: CZ
+    type: null
+    width: 10
+- card: '2'
+  fields:
+  - name: FILENAME
+    type: C
+    width: 10
+    default: none
+    desc: IGES file name.
+remarks: '1. This feature implements the following input algorithm for drawbeads: a) It reads a draw bead curve in either
+  XYZ or IGES format b) projects the curve to the rigid tool specified c) creates extra node set and attaches it to the rigid
+  tool. d) With supplied material hardening curve (LCID), full lock force is calculated. There is no need to define *CONTACT_DRAWBEAD
+  and *CONSTRAINED_- RIGID_BODIES since they are treated internally within the code. 2. The "curve" menu in LS-PrePost can
+  be used to break or join multiple disconnected curves, and output in either ''XYZ'' or IGES format. 3. The following partial
+  keyword example defines a draw bead curve ID 98 (IGES file "bead1.iges") to restrain blank part ID 63. Full lock force is
+  calculated from the strain hardening curve ID 400. The draw bead is projected along vector ID 991, and is attached to a
+  rigid tool of part ID 3. $---+----1----+----2----+----3----+----4----+----5----+----6----+----7----+--- -8 991,0.0,0.0,0.0,0.0,0.0,10.0'
+related:
+- '*CONSTRAINED'
+- '*CONTACT_DRAWBEAD'
+- '*DEFINE_CURVE'
+- '*DEFINE_MULTI_DRAWBEADS_IGES'
+- '*DEFINE_VECTOR'
+- '*END'
+- '*MAT_037'
+notes: ''

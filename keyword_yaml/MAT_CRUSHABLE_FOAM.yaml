@@ -1,0 +1,110 @@
+keyword: '*MAT_CRUSHABLE_FOAM'
+category: MAT
+pages:
+- 507
+- 511
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density E Young's modulus. E may affect contact stiffness but otherwise is not used. The final slope of curve
+      LCID determines the elastic stiffness for loading and unloading. This slope is also used in the time step calculation.
+  - name: E
+    type: F
+    width: 10
+    default: none
+  - name: PR
+    type: F
+    width: 10
+    default: none
+    desc: (Elastic) Poisson's ratio
+  - name: LCID
+    type: F
+    width: 10
+    default: none
+    desc: 'MODEL.EQ.0: Load curve ID defining yield stress as a function of volumetric strain, γ (see Figure M63-1). MODEL.EQ.1:
+      Load curve or table ID. If a load curve ID is specified, then the load curve defines uniaxial yield stress as a function
+      of equivalent plastic strain. If a table ID is specified, then each strain rate references a load curve ID that gives
+      uniaxial yield stress as a function of equivalent plastic strain.'
+  - name: TSC
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Tensile stress cutoff (only for MODEL = 0). A nonzero, positive value is strongly recommended for realistic behavior.
+  - name: DAMP
+    type: F
+    width: 10
+    default: '0.10'
+    desc: Rate sensitivity via damping coefficient (.05 < recommended value < .50). Only available for MODEL = 0.
+  - name: MODEL
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Choice of material model formulation: EQ.0: von Mises yield condition (default), EQ.1: Elliptical yield surface
+      in p-q space.'
+- card: '2'
+  fields:
+  - name: PRP
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Plastic Poisson's ratio (only for MODEL = 1). PRP determines the yield potential, that is, the direction of plastic
+      flow. It ranges from -1 to 0.5. K Ratio of uniaxial yield stress to hydrostatic yield stress under compression (only
+      for MODEL = 1). K determines the shape of the yield ellipse.
+  - name: K
+    type: F
+    width: 10
+    default: '0.0'
+  - name: RFILTF
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Rate filtering parameter (for MODEL = 1): EQ.0.0: Plastic strain rates are used if LCID is a table (default). GT.0.0:
+      Filtered total strain rates are used if LCID is a table. See Remark 2.'
+  - name: BVFLAG
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Bulk viscosity deactivation flag (for MODEL = 1): EQ.0.0: Bulk viscosity active (default). EQ.1.0: No bulk viscosity'
+  - name: SRCRT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Critical stretch ratio for high compression regime (MODEL = 1). A value of 0.1 for SRCRT, for instance, means at
+      10% residual length an elastic stiffness is added to avoid excessive compression.
+  - name: ESCAL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Scale factor for high compression stiffness as a multiple of the Young's modulus (MODEL = 1).
+remarks: '1. Volumetric Strain. The volumetric strain is defined in terms of the relative volume, V, as: γ= 1 −V The relative
+  volume is defined as the ratio of the current to the initial volume. In place of the effective plastic strain in the d3plot
+  database, the integrated volumetric strain (natural logarithm of the relative volume) is output. Stress increases at higher
+  strain rates Nominal Yield Stress Volumetric Strain Figure M63-1. Behavior of strain rate sensitive crushable foam. Unloading
+  is elastic to the tension cutoff. Subsequent reloading follows the unloading curve. 2. Elliptical Yield Surface Formulation.
+  An alternative formulation for crushable foam can be invoked by setting MODEL = 1. It has the following yield condition:
+  F= √q2 + α2p2 −B(σy) = 0 , corresponding to an elliptical yield surface in the pressure (p) – deviator Mises stress (q)
+  space; see Figure M63-2. In the above yield condition, p= −1 3 I1 q= √3J2 α= 3k √9 −k2 B(σy) = σy,uniaxial√1 + (α 3) 2 B(σy),
+  the yield stress, gives the size of the q-axis of elliptical yield surface. k, the stress ratio, is given by k= σ0 y, uniaxial
+  σ0 y, hydrostatic . k describes the shape of the yield surface and is input as field K. It ranges from 0 (von Mises) to
+  less than 3. 1 3 hydrostatic compression q= √3 J2 p= −1 3 I1 Figure M63-2. Yield surface for MODEL = 1 in p-q space For
+  lateral straining, individual Poisson''s ratios can be defined for the elastic (PR) and the plastic (PRP) regime. The associated
+  flow potential is given by G= √q2 + β2p2 −B(σy) = 0 , where β= 3 √2 √1 −2νpl 1 + νpl with plastic Possion''s ratio νpl (PRP).
+  Hardening is defined with yield curve or table LCID. If LCID is a yield curve, it relates uniaxial yield stress as a function
+  of equivalent plastic strain. If LCID refers to a table, then rate dependence is taken into account. The definition of parameter
+  RFILTF determines if plastic strain rates (RFILT = 0) or filtered total strain rates (RFILTF > 0) are used. In the latter
+  case, exponential smoothing is used ε̇avg = RFILTF × ε̇n−1 avg + (1 −RFILTF) × ε̇n cur , Thus, as RFILTF increases, more
+  filtering is done.'
+related:
+- '*MAT_CRUSHABLE_FOAM'
+- '*PART'
+notes: ''

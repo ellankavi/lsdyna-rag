@@ -1,0 +1,97 @@
+keyword: '*MAT_T07'
+category: MAT_THERMAL
+pages:
+- 1871
+- 1873
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: TMID
+    type: A8
+    width: 10
+    desc: Thermal material identification. A unique number or label not exceeding 8 characters must be specified.
+  - name: TRO
+    type: F
+    width: 10
+    desc: 'Thermal density: EQ.0.0: default to structural density'
+  - name: TGRLC
+    type: F
+    width: 10
+    desc: 'Thermal generation rate curve ID (see *DEFINE_CURVE): GT.0: function of time, EQ.0: use constant multiplier value,
+      TGMULT LT.0: function of temperature.'
+  - name: TGMULT
+    type: F
+    width: 10
+    desc: 'Thermal generation rate multiplier: EQ.0.0: no heat generation'
+  - name: HDEAD TDEAD
+    type: F
+    width: 10
+  - name: TLAT
+    type: F
+    width: 10
+    desc: Phase change temperature
+  - name: HLAT
+    type: F
+    width: 10
+    desc: Latent heat
+  - name: null
+    type: F
+    width: 10
+- card: '2'
+  fields:
+  - name: LCHC
+    type: F
+    width: 10
+    desc: Load curve (or table) for specific heat as function of temperature (and maximum temperature up to current time)
+  - name: LCTC
+    type: F
+    width: 10
+    desc: Load curve for thermal conductivity as function of temperature
+  - name: TLSTART
+    type: F
+    width: 10
+    desc: Birth temperature of material start
+  - name: TLEND
+    type: F
+    width: 10
+    desc: Birth temperature of material end
+  - name: TISTART
+    type: F
+    width: 10
+    desc: Birth time start
+  - name: TIEND
+    type: F
+    width: 10
+    desc: Birth time end
+  - name: HGHOST
+    type: F
+    width: 10
+    desc: Specific heat for ghost (quiet) material
+  - name: TGHOST
+    type: F
+    width: 10
+    desc: Thermal conductivity for ghost (quiet) material
+remarks: This material is initially in a quiet state, sometimes referred to as a ghost material. In this state the material
+  has the thermal properties defined by the quiet specific heat (HGHOST) and quiet thermal conductivity (TGHOST). These should
+  represent the void, for example, by picking a relatively small thermal conductivity. However, the ghost specific heat must
+  be chosen with care, since the temperature must be allowed to increase at a reasonable rate due to the heat from the weld
+  source. When the temperature reaches the birth temperature, a history variable representing the indicator of the welding
+  material is incremented. This variable follows γ(t) = min [1, max (0, Tmax −Tl start Tl end −Tl start)] , where Tmax = max{T(s)|s<
+  t}. The effective thermal material properties are interpolated as c̃p= cp(T, Tmax)γ+ cp quiet(1 −γ) μ̃ = μ(T)γ+ μquiet(1
+  −γ) where cp and μ are the specific heat and thermal conductivity, respectively. Here, the specific heat, cp, is either
+  a temperature dependent curve, or a collection of temperature dependent curves, ordered in a table according to maximum
+  temperature Tmax. The time parameters for creating the material provide additional formulae for the final values of the
+  thermal properties. Before the birth time ti start of the material has been reached, the specific heat cp dead and thermal
+  conductivity μdead are used. The default values, that is, the values used if no user input is given, are cp dead = 1010cp(T,
+  Tmax) μdead = 0 Thus, the final values of the thermal properties read cp= ⎩{{{{{{⎨ {{{{{{⎧cp dead c̃p t−ti start ti end
+  −ti start + cp dead t−ti end ti start −ti end c̃p t≤ti start ti start < t≤ti end ti end < t μ= ⎩{{{{{{⎨ {{{{{{⎧μdead μ̃
+  t−ti start ti end −ti start + μdead t−ti end ti start −ti end μ̃ t≤ti start ti start < t≤ti end ti end < t These parameters
+  allow the user to control when the welding layer becomes active and thereby define a multistage welding process. Prior to
+  the birth time, the temperature is kept more or less constant due to the large specific heat, and, thus, the material is
+  prevented from being created
+related:
+- '*DEFINE_CURVE'
+- '*MAT_CWM'
+- '*MAT_THERMAL_CWM'
+notes: ''

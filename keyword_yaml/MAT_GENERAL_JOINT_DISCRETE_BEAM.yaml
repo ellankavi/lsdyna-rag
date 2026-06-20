@@ -1,0 +1,61 @@
+keyword: '*MAT_GENERAL_JOINT_DISCRETE_BEAM'
+category: MAT
+pages:
+- 669
+- 670
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density; see also volume in *SECTION_BEAM definition.
+  - name: TR
+    type: I
+    width: 10
+    desc: 'Translational constraint code along the r-axis: EQ.0: Free EQ.1: Constrained'
+  - name: TS
+    type: I
+    width: 10
+    desc: 'Translational constraint code along the s-axis: EQ.0: Free EQ.1: Constrained'
+  - name: TT
+    type: I
+    width: 10
+    desc: 'Translational constraint code along the t-axis: EQ.0: Free EQ.1: Constrained'
+  - name: RR
+    type: I
+    width: 10
+    desc: 'Rotational constraint code about the r-axis: EQ.0: Free EQ.1: Constrained'
+  - name: RS
+    type: I
+    width: 10
+    desc: 'Rotational constraint code about the s-axis: EQ.0: Free EQ.1: Constrained'
+  - name: RT
+    type: I
+    width: 10
+    desc: 'Rotational constraint code about the t-axis: EQ.0: Free EQ.1: Constrained'
+- card: '2'
+  fields:
+  - name: RPST
+    type: F
+    width: 10
+    desc: Penalty stiffness scale factor for translational constraints
+  - name: RPSR
+    type: F
+    width: 10
+    desc: Penalty stiffness scale factor for rotational constraints
+remarks: 1. Inertia and Stability. For explicit calculations, the additional stiffness due to this joint may require addition
+  mass and inertia for stability. Mass and rotary inertia for this beam element is based on the defined mass density, the
+  volume, and the mass moment of inertia defined in the *SECTION_BEAM input. 2. Penalty Stiffness. The penalty stiffness applies
+  to explicit calculations. For implicit calculations, constraint equations are generated and imposed on the system equations;
+  therefore, these constants, RPST and RPSR, are not used.
+related:
+- '*MAT_GENERAL_JOINT_DISCRETE_BEAM'
+- '*PART'
+- '*SECTION_BEAM'
+notes: ''

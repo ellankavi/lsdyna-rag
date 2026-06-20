@@ -1,0 +1,42 @@
+keyword: '*DEFINE_BEAM_SOLID_COUPLING'
+category: DEFINE
+pages:
+- 1860
+- 1860
+purpose: To define a coupling interface between embedded structure and a block defined by solid(s) without sharing nodes.
+cards:
+- card: '1'
+  fields:
+  - name: SLAVE
+    type: I
+    width: 10
+    default: none
+    desc: Part set ID or part ID of the Lagrangian structure. STYPE below indicates the ID type specified by SLAVE.
+  - name: MASTER
+    type: I
+    width: 10
+    default: none
+    desc: Part set ID or part ID of the solid block. MTYPE below indicates the ID type specified by MASTER.
+  - name: STYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Type of slave set: EQ.0: Part set EQ.1: Part'
+  - name: MTYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Type of master set: EQ.0: Part set EQ.1: Part Form Coupling type: EQ.0: constrained acceleration and velocity EQ.1:
+      penalty tied in all directions'
+  - name: FORM
+    type: I
+    width: 10
+    default: '0'
+  - name: PSF
+    type: F
+    width: 10
+    default: '1.'
+    desc: Scale factor for penalty stiffness
+related:
+- '*DEFINE'
+notes: ''

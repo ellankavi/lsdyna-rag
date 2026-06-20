@@ -1,0 +1,127 @@
+keyword: '*MAT_187'
+category: MAT
+pages:
+- 1219
+- 1228
+purpose: This is Material Type 187 (Semi-Analytical Model for Polymers). This material model uses an isotropic C-1 smooth
+  yield surface for the description of non-reinforced plastics. Details of the implementation are given in [Kolling, Haufe,
+  Feucht and Du Bois 2005]. This material law has been developed at DaimlerChrysler, Sindelfingen, in collaboration with Paul
+  Du Bois and Dynamore, Stuttgart.
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: BULK
+    type: F
+    width: 10
+    desc: Optional bulk modulus used in the time step calculation for solids only
+  - name: GMOD
+    type: F
+    width: 10
+    desc: Optional shear modulus used in the time step calculation for solids only
+  - name: EMOD
+    type: F
+    width: 10
+    desc: Young's modulus
+  - name: NUE
+    type: F
+    width: 10
+    desc: Poisson ratio
+  - name: RBCFAC
+    type: F
+    width: 10
+    desc: Ratio of yield in biaxial compression as a function of yield in uniaxial compression. If RBCFAC is nonzero and all
+      four curves LCID-T, LCID-C, LCID-S, and LCID-B are defined, a piecewiselinear yield surface as shown in Figure M187-1
+      is activated. See Remark 3. Default is 0. q p qc qbc RBCFAC = qbc qc
+  - name: NUMINT
+    type: I/F
+    width: 10
+- card: '2'
+  fields:
+  - name: LCID-T
+    type: I
+    width: 10
+  - name: LCID-C
+    type: I
+    width: 10
+  - name: LCID-S
+    type: I
+    width: 10
+  - name: LCID-B
+    type: I
+    width: 10
+  - name: NUEP
+    type: F
+    width: 10
+  - name: LCID-P
+    type: I
+    width: 10
+  - name: INCDAM
+    type: I
+    width: 10
+- card: '3'
+  fields:
+  - name: LCID-D
+    type: I
+    width: 10
+  - name: EPFAIL
+    type: F
+    width: 10
+  - name: DEPRPT
+    type: F
+    width: 10
+  - name: LCID_TRI
+    type: I
+    width: 10
+  - name: LCID_LC
+    type: I
+    width: 10
+- card: '4'
+  fields:
+  - name: MITER
+    type: I
+    width: 10
+    default: 'EQ.1: Yield surface is internally modified by increasing the'
+  - name: MIPS
+    type: I
+    width: 10
+    default: shear yield until a convex yield surface is achieved.
+  - name: INCFAIL
+    type: I
+    width: 10
+    default: Safety factor used only if ICONV = 1.  Values between 1 and 2 can
+  - name: ICONV
+    type: I
+    width: 10
+    default: improve convergence, however the shear yield will be artificially
+  - name: ASAF
+    type: F
+    width: 10
+    default: increased if this option is used.  The default is 1.
+  - name: NHSV
+    type: I
+    width: 10
+    default: Number of history variables.  Default is 22. Set to 28 if the
+- card: '5'
+  fields:
+  - name: LCEMOD
+    type: F
+    width: 10
+  - name: BETA
+    type: F
+    width: 10
+  - name: FILT
+    type: F
+    width: 10
+related:
+- '*DATABASE_EXTENT_BINARY'
+- '*MAT_SAMP'
+- '*PART'
+notes: ''

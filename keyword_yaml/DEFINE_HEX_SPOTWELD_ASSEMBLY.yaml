@@ -1,0 +1,59 @@
+keyword: '*DEFINE_HEX_SPOTWELD_ASSEMBLY'
+category: DEFINE
+pages:
+- 2095
+- 2096
+purpose: Define a list of hexahedral elements that make up a single spot weld for computing the force and moment resultants
+  that are written into the swforc output file. A maximum of 16 elements may be used to define an assembly representing a
+  single spot weld. See Figure 16-51. This table of element IDs is generated automatically when beam elements are converted
+  to solid elements. See the input parameter RPBHX associated with the keyword *CONTROL_SPOTWELD_BEAM.
+cards:
+- card: '1'
+  fields:
+  - name: ID_SW
+    type: I
+    width: 10
+    default: '0'
+    desc: Spot weld ID. A unique ID number must be used. EIDn Element ID n for up to 16 solid hexahedral elements.
+- card: '2'
+  fields:
+  - name: EID1
+    type: I
+    width: 10
+    default: '0'
+  - name: EID2
+    type: I
+    width: 10
+    default: '0'
+  - name: EID3
+    type: I
+    width: 10
+    default: '0'
+  - name: EID4
+    type: I
+    width: 10
+    default: '0'
+  - name: EID5
+    type: I
+    width: 10
+    default: '0'
+  - name: EID6
+    type: I
+    width: 10
+    default: '0'
+  - name: EID7
+    type: I
+    width: 10
+    default: '0'
+  - name: EID8
+    type: I
+    width: 10
+    default: '0'
+remarks: The elements comprising a spot weld assembly may share a part ID (PID) with elements in other spot weld assemblies
+  defined using *DEFINE_HEX_SPOTWELD_ASSEMBLY but may not share a PID or even a material ID (MID) with elements that are not
+  included in a *DEFINE_HEX_SPOTWELD_ASSEMBLY. Figure 16-51. Illustration of four, eight, and sixteen element assemblies of
+  solid hexahedron elements forming a single spot weld.
+related:
+- '*CONTROL_SPOTWELD_BEAM'
+- '*DEFINE'
+notes: ''

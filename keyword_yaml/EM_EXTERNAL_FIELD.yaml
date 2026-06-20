@@ -1,0 +1,45 @@
+keyword: '*EM_EXTERNAL_FIELD'
+category: EM
+pages:
+- 272
+- 272
+purpose: Define the components of a time dependent exterior field uniform in space applied on the conducting parts.
+cards:
+- card: '1'
+  fields:
+  - name: FIELDID
+    type: I
+    width: 10
+    default: '0'
+    desc: External Field ID
+  - name: FTYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Field type: EQ.1: magnetic field EQ.2: electric field (not available yet) EQ.3: charge density (resistive heating
+      solver only)'
+  - name: FDEF
+    type: F
+    width: 10
+    default: '0'
+    desc: 'Field defined by: EQ.1: load curves EQ.2: define function (FTYPE = 3 only). If a define function is used, the following
+      parameters are accepted: x, y, z, time, emdt, pot, curr, sigma. LCID[X,Y,Z] Load curve ID defining the (X, Y, Z) component
+      of the field function of time for FTYPE = 1. For FTYPE = 3, only LCIDY is used and should be a simple a load curve or
+      define function ID.'
+  - name: LCIDX
+    type: I
+    width: 10
+    default: '0'
+  - name: LCIDY
+    type: I
+    width: 10
+    default: '0'
+  - name: LCIDZ
+    type: I
+    width: 10
+    default: '0'
+remarks: 1. Electrostatic Problems. FTYPE = 3 is mostly used in electrostatic problem configurations. The material's conductivity
+  then represents the permittivity.
+related:
+- '*EM'
+notes: ''

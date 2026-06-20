@@ -1,0 +1,123 @@
+keyword: '*SET_SEGMENT'
+category: SET
+pages:
+- 3215
+- 3221
+purpose: Define a set of segments with optional identical or unique attributes. For three-dimensional geometries, a segment
+  can be triangular or quadrilateral. For twodimensional geometries, a segment is a line defined by two nodes and the GENERAL
+  option does not apply.
+cards:
+- card: '1'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    default: none
+    desc: Set ID. All segment sets should have a unique set ID.
+  - name: DA1
+    type: F
+    width: 10
+    default: '0.'
+    desc: First segment attribute default value. See Remark 1.
+  - name: DA2
+    type: F
+    width: 10
+    default: '0.'
+    desc: Second segment attribute default value. See Remark 1.
+  - name: DA3
+    type: F
+    width: 10
+    default: '0.'
+    desc: Third segment attribute default value. See Remark 1.
+  - name: DA4
+    type: F
+    width: 10
+    default: '0.'
+    desc: Fourth segment attribute default value. See Remark 1.
+  - name: SOLVER
+    type: A
+    width: 10
+    default: MECH
+    desc: Name of solver using this set (MECH, CESE, etc.). See Remark 3.
+- card: 2a
+  fields:
+  - name: N1
+    type: I
+    width: 10
+    desc: Nodal point n1
+  - name: N2
+    type: I
+    width: 10
+    desc: Nodal point n2
+  - name: N3
+    type: I
+    width: 10
+    desc: Nodal point n3
+  - name: N4
+    type: I
+    width: 10
+    desc: Nodal point n4. To define a triangular segment, set N4 = N3.
+  - name: A1
+    type: F
+    width: 10
+    desc: First segment attribute. See Remark 2.
+  - name: A2
+    type: F
+    width: 10
+    desc: Second segment attribute. See Remark 2.
+  - name: A3
+    type: F
+    width: 10
+    desc: Third segment attribute. See Remark 2.
+  - name: A4
+    type: F
+    width: 10
+    desc: Fourth segment attribute. See Remark 2. Generalized Part ID Range Cards. This Card 2 format applies to the GENERAL
+      keyword option. Include as many cards as needed. This input ends at the next keyword ("*") card.
+- card: 2b
+  fields:
+  - name: OPTION
+    type: A
+    width: 10
+    desc: 'Option for GENERAL. See table below. E1, ..., E7 Specified entity. Each card must have an option specified. See
+      table below. The General Option: The "OPTION" column in the table below enumerates the allowed values for the "OPTION"
+      variable in Card 2 for the GENERAL option. Likewise, the variables E1, ..., E7 refer to the GENERAL option Card 2.'
+  - name: E1
+    type: I
+    width: 10
+  - name: E2
+    type: I
+    width: 10
+  - name: E3
+    type: I
+    width: 10
+  - name: E4
+    type: I or F
+    width: 10
+  - name: E5
+    type: I or F
+    width: 10
+  - name: E6
+    type: I or F
+    width: 10
+  - name: E7
+    type: I or F
+    width: 10
+remarks: '1. Segment Attributes. Segment attributes can be assigned for some input types. For example, for the contact options:
+  The attributes for the SLAVE surface are: DA1 (NFLS) = Normal failure stress, *CONTACT_TIEBREAK_SURFACE contact only, DA2
+  (SFLS) = Shear failure stress, *CONTACT_TIEBREAK_SURFACE contact only, DA3 (FSF) = Coulomb friction scale factor, DA4 (VSF)
+  = Viscous friction scale factor, and the attributes for the MASTER surface are: DA3 (FSF) = Coulomb friction scale factor,
+  DA4 (VSF) = Viscous friction scale factor. For airbags, see *AIRBAG, a time delay, DA1 = T1, can be defined before pressure
+  begins to act on a segment along with a time delay, DA2 = T2, before full pressure is applied to the segment, (default T2
+  = T1), and for the constraint option, 2. Setting Individual Attributes. The default segment attributes can be overridden
+  on Card 2a; otherwise, A1 = DA1, A2 = DA2, etc. 3. Solvers. The SOLVER field is used by a non-mechanics solver to create
+  a set defined on that solver''s mesh. By default, the set refers to the mechanics mesh. FACE Hexahedron Pentahedron Tetrahedron
+  1 N1, N5, N8, N4 N1, N2, N5 N1, N2, N4 2 N2, N3, N7, N6 N4, N6, N3 N2, N3, N4 3 N1, N2, N6, N5 N1, N4, N3, N2 N1, N3, N2
+  4 N4, N8, N7, N3 N2, N3, N6, N5 N1, N4, N3 5 N1, N4, N3, N2 N1, N5, N6, N4 6 N5, N6, N7, N8 Table 39-1. Face definition
+  of solid elements'
+related:
+- '*AIRBAG'
+- '*ALE_STRUCTURED_MESH_CONTROL'
+- '*CONTACT_TIEBREAK_SURFACE'
+- '*SET_PART_TREE'
+notes: ''

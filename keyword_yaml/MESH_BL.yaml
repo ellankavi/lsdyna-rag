@@ -1,0 +1,51 @@
+keyword: '*MESH_BL'
+category: MESH
+pages:
+- 470
+- 473
+purpose: This keyword is used to define a boundary-layer mesh as a refinement on volume-mesh. The boundary layer mesh is constructed
+  by subdividing elements near the surface.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part identifier for the surface element.
+  - name: NELTH
+    type: I
+    width: 10
+    default: none
+    desc: Number of elements normal to the surface (in the boundary layer) is NELTH+1.
+  - name: BLTH
+    type: F
+    width: 10
+    default: '0.'
+    desc: Boundary layer mesh thickness if BLST = 1 or BLST = 2. Growth scale factor if BLST = 3. Ignored if BLST = 0.
+  - name: BLFE
+    type: F
+    width: 10
+    default: '0.'
+    desc: Distance between the wall and the first volume mesh node if BLST = 3. Scaling coefficient if BLST = 1 or BLST =
+      2. Ignored if BLST = 0.
+  - name: BLST
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Boundary layer mesh generation strategy : EQ.0: Default. 2NELTH+1 subdivision based on surface mesh size. EQ.1:
+      Power law using BLTH, and NELTH with BLFE as a scale factor. EQ.2: Geometric series based on BLTH and BLFE. EQ.3: Repartition
+      following a growth scale factor (BLTH).'
+remarks: '1. For BLST = 0, for every additional NELTH, the automatic volume mesher will divide the elements closest to the
+  surface by two so that the smallest element in the boundary layer mesh will have an aspect ratio of 2NELTH+1. A default
+  boundary layer mesh thickness based on the surface mesh size will be chosen. 2. For a constant repartition of the nodes
+  in the boundary layer, use BLST = 1 with BLFE = 1. For BLST = 1, starting from the wall, the position of node n in the normal
+  direction is given by : Xn= ( n NELTH+ 1) [5×(1−BLFE)] BLTH ∑ [i(NELTH+ 1) ⁄ ][5×(1−BLFE)] NELTH+1 i=1 3. Setting BLFE =
+  1 makes BLST = 2 equivalent to BLST = 0 except that BLST = 0 allows BLTH to be specified by the user instead of automatically
+  using the local surface mesh size. For BLST = 2, starting from BLTH, each newly inserted node will have its location closer
+  to the wall, following this law : Xn= (0.5 × BLFE)n∗BLTH∗(1 −0.5 ∗BLFE) Figure [1]. BLST = 1 example 4. For BLST = 3, starting
+  from the wall, the position of node n in the normal direction is given by : Xn= ∑BLFE∗BLTHi n i=0 with 0 ≤n≤NELTH Figure
+  [2]. BLST = 2 example Figure [3]. BLST = 3 example'
+related:
+- '*MESH'
+notes: ''

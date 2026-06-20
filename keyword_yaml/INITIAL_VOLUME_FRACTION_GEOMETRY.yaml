@@ -1,0 +1,281 @@
+keyword: '*INITIAL_VOLUME_FRACTION_GEOMETRY'
+category: INITIAL
+pages:
+- 2653
+- 2666
+purpose: This is a volume-filling command for defining the volume fractions of various ALE multi-material groups (AMMG) that
+  initially occupy several spatial regions in an ALE mesh. This applies only to ELFORMs 11 and 12 in *SECTION_SOLID and ALEFORM
+  11 in *SECTION_ALE2D. For ELFORM 12, AMMGID 2 is void. See Remark 2.
+cards:
+- card: '1'
+  fields:
+  - name: FMSID
+    type: I
+    width: 10
+    default: none
+    desc: A background ALE (fluid) mesh SID to be initialized or filled with various AMMG's. This set ID refers to one or
+      more ALE parts.
+  - name: FMIDTYP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'ALE mesh set ID type: EQ.0: FMSID is an ALE part set ID (PSID). EQ.1: FMSID is an ALE part ID (PID).'
+  - name: BAMMG
+    type: I
+    width: 10
+    default: none
+    desc: The background fluid group ID or ALE Multi-Material group ID (AMMGID) that initially fills all ALE mesh region defined
+      by FMSID.
+  - name: NTRACE
+    type: I
+    width: 10
+    default: '3'
+    desc: Number of sampling points for volume filling detection. Typically, NTRACE ranges from 3 to maybe 10 (or more). The
+      higher it is, the finer the ALE element is divided so that small gaps between 2 Lagrangian shells may be filled in.
+      See Remark 4. Container Card. Defines the container type and the AMMGID that fills the region defined by the container
+      type.
+- card: '2'
+  fields:
+  - name: CNTTYP
+    type: I
+    width: 10
+    default: none
+    desc: 'A "container" defines a Lagrangian surface boundary of a spatial region, inside (or outside) of which, an AMMG
+      would fill up. CNTTYP defines the container geometry type of this surface boundary (or shell structure). EQ.1: The container
+      geometry is defined by a part ID (PID) or a part set ID (PSID), where the parts should be defined by shell elements
+      (see *PART or *SET_PART). EQ.2: The container geometry is defined by a segment set (SGSID). EQ.3: The container geometry
+      is defined by a plane: a point and a normal vector. EQ.4: The container geometry is defined by a conical surface: 2
+      end points and 2 corresponding radii (in 2D see Remark 6). EQ.5: The container geometry is defined by a cuboid or rectangular
+      box: 2 opposing end points, minimum to maximum coordinates. EQ.6: The container geometry is defined by a sphere: 1 center
+      point, and a radius. EQ.7: The container geometry is defined with a user-defined function implemented using *DEFINE_FUNCTION.
+      The arguments of the function should be the coordinates of a point (x, y, z). The function should return 1.0 if the
+      point is inside the geometry.'
+  - name: FILLOPT
+    type: I
+    width: 10
+    default: '0'
+    desc: A flag to indicate which side of the container surface the AMMG is supposed to fill. The "head" side of a container
+      sur-
+  - name: FAMMG
+    type: I
+    width: 10
+    default: none
+    desc: 'This defines the fluid group ID or ALE Multi-Material group ID (AMMGID) which will fill up the interior (or exterior)
+      of the space defined by the "container". The order of AMMGIDs is determined by the order in which they are listed under
+      *ALE_MULTI-MATERIAL_- GROUP card. For example, the first data card under the *ALE_- MULTI-MATERIAL_GROUP keyword defines
+      the multi-material group with ID (AMMGID) 1, the second data card defined AMMGID = 2, and so on. LT.0: |FAMMG| is a
+      *SET_MULTI-MATERIAL_GROUP_LIST ID listing pairs of group IDs. For each pair, the 2nd group replaces the first one in
+      the "container".'
+  - name: VX
+    type: F
+    width: 10
+    default: '0'
+    desc: Initial velocity in the global x-direction for this AMMGID.
+  - name: VY
+    type: F
+    width: 10
+    default: '0'
+    desc: Initial velocity in the global y-direction for this AMMGID.
+  - name: VZ
+    type: F
+    width: 10
+    default: '0'
+    desc: Initial velocity in the global z-direction for this AMMGID.
+- card: 3a
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    default: none
+  - name: STYPE
+    type: I
+    width: 10
+    default: '0'
+  - name: NORMDIR
+    type: I
+    width: 10
+    default: '0'
+  - name: XOFFST
+    type: F
+    width: 10
+    default: '0.0'
+- card: 3b
+  fields:
+  - name: SGSID
+    type: I
+    width: 10
+    default: none
+  - name: NORMDIR
+    type: I
+    width: 10
+    default: '0'
+  - name: XOFFST
+    type: F
+    width: 10
+    default: '0.0'
+- card: 3c
+  fields:
+  - name: X0
+    type: F
+    width: 10
+    default: none
+  - name: Y0
+    type: F
+    width: 10
+    default: none
+  - name: Z0
+    type: F
+    width: 10
+    default: none
+  - name: XCOS
+    type: F
+    width: 10
+    default: none
+  - name: YCOS
+    type: F
+    width: 10
+    default: none
+  - name: ZCOS
+    type: F
+    width: 10
+    default: none
+- card: 3d
+  fields:
+  - name: X0
+    type: F
+    width: 10
+    default: none
+  - name: Y0
+    type: F
+    width: 10
+    default: none
+  - name: Z0
+    type: F
+    width: 10
+    default: none
+  - name: X1
+    type: F
+    width: 10
+    default: none
+  - name: Y1
+    type: F
+    width: 10
+    default: none
+  - name: Z1
+    type: F
+    width: 10
+    default: none
+  - name: R1
+    type: F
+    width: 10
+    default: none
+  - name: R2
+    type: F
+    width: 10
+    default: none
+- card: 3e
+  fields:
+  - name: X0
+    type: F
+    width: 10
+    default: none
+  - name: Y0
+    type: F
+    width: 10
+    default: none
+  - name: Z0
+    type: F
+    width: 10
+    default: none
+  - name: X1
+    type: F
+    width: 10
+    default: none
+  - name: Y1
+    type: F
+    width: 10
+    default: none
+  - name: Z1
+    type: F
+    width: 10
+    default: none
+  - name: LCSID
+    type: I
+    width: 10
+    default: none
+- card: 3f
+  fields:
+  - name: X0
+    type: F
+    width: 10
+    default: none
+  - name: Y0
+    type: F
+    width: 10
+    default: none
+  - name: Z0
+    type: F
+    width: 10
+    default: none
+  - name: R0
+    type: F
+    width: 10
+    default: none
+- card: 3g
+  fields:
+  - name: IDFUNC
+    type: I
+    width: 10
+    default: none
+remarks: 'obsolete VARIABLE DESCRIPTION SID A set ID pointing to a part ID (PID) or part set ID (PSID) of the Lagrangian shell
+  element structure defining the "container" geometry to be filled (see *PART or *SET_PART). SSTYPE Set ID type: EQ.0: Container
+  SID is a Lagrangian part set ID (PSID). EQ.1: Container SID is a Lagrangian part ID (PID). NORMDIR Obsolete (see Remark
+  5). XOFFST Absolute length unit for offsetting the fluid interface from the nominal fluid interface LS-DYNA would otherwise
+  define by default. This field only applies to GEOTYP = 1 and GEOTYP = 2 (see *CONTACT_ENTITY). This is applicable to cases
+  in which high pressure fluid is contained within a container. The offset allows LS-DYNA time to prevent leakage. In general,
+  this may be set to roughly 5-10% of the ALE elm width. It may be important only for when ILEAK is turned ON to give the
+  code time to "catch" the leakage (see *CONSTRAINED_LAGRANGE_IN_SOL- ID). If ILEAK is not ON, this may not be necessary.
+  Segment Set Container Card. Additional card for CNTTYP = 2. Card 3b 1 2 3 4 5 6 7 8 Variable SGSID NORMDIR XOFFST Type I
+  I F Default none 0 0.0 Remark obsolete VARIABLE DESCRIPTION SGSID Segment Set ID defining the "container", see *SET_SEGMENT.
+  NORMDIR Obsolete (see Remark 5). VARIABLE DESCRIPTION XOFFST Absolute length unit for offsetting the fluid interface from
+  the nominal fluid interface LSDYNA would otherwise define by default. This field only applies to GEOTYP = 1 and GEOTYP =
+  2 (see *CONTACT_ENTITY). This is applicable to cases in which high pressure fluid is contained within a container. The offset
+  allows LS-DYNA time to prevent leakage. In general, this may be set to roughly 5-10% of the ALE element width. It may be
+  important only for when ILEAK is turned ON to give the code time to "catch" the leakage (see *CONSTRAINED_LAGRANGE_- IN_SOLID).
+  If ILEAK is not ON, this may not be necessary. Plane Card. Additional card for CNTTYP = 3. Card 3c 1 2 3 4 5 6 7 8 Variable
+  X0 Y0 Z0 XCOS YCOS ZCOS Type F F F F F F Default none none none none none none VARIABLE DESCRIPTION X0, Y0, Z0 x, y and
+  z coordinate of a spatial point on the plane. XCOS, YCOS, ZCOS x, y and z direction cosines of the plane normal vector.
+  The filling will occur on the side pointed to by the plane normal vector (or "head" side). Cylinder/Cone Container Card.
+  Additional Card for CNTTYP = 4 (see Remark 6 for 2D). Card 3d 1 2 3 4 5 6 7 8 Variable X0 Y0 Z0 X1 Y1 Z1 R1 R2 Type F F
+  F F F F F F Default none none none none none none none none VARIABLE DESCRIPTION X0, Y0, Z0 x, y and z coordinate of the
+  center of the 1st base of the cone. X1, Y1, Z1 x, y and z coordinate of the center of the 2nd base of the cone. R1 Radius
+  of the 1st base of the cone R2 Radius of the 2nd base of the cone Rectangular Box Container Card. Additional Card for CNTTYP
+  = 5. Card 3e 1 2 3 4 5 6 7 8 Variable X0 Y0 Z0 X1 Y1 Z1 LCSID Type F F F F F F I Default none none none none none none none
+  VARIABLE DESCRIPTION X0, Y0, Z0 Minimum x, y and z coordinates of the box. X1, Y1, Z1 Maximum x, y and z coordinates of
+  the box. LCSID Local coordinate system ID, if defined, the box is aligned with the local coordinate system instead of global
+  coordinate system. Please see *DEFINE_COORDINATE_OPTIONfor details. Sphere Container Card. Additional card for CNTTYP =
+  6. Card 3f 1 2 3 4 5 6 7 8 Variable X0 Y0 Z0 R0 Type F F F F Default none none none none VARIABLE DESCRIPTION X0, Y0, Z0
+  x, y and z coordinate of the center of the sphere. VARIABLE DESCRIPTION R0 Radius of the sphere User Defined Container Card.
+  Additional card for CNTTYP = 7. Card 3g 1 2 3 4 5 6 7 8 Variable IDFUNC Type I Default none VARIABLE DESCRIPTION IDFUNC
+  Function ID (*DEFINE_FUNCTION) for the function of the coordinates (x, y, z) that gives the container geometry. If the point
+  (x, y, z) is in the container, the function should return 1.0. Remarks: 1. Structure of Data Cards. After Card 1 which defines
+  the basic mesh filled by a certain fluid group (AMMGID), each "filling action" will require 2 additional lines of input:
+  Cards 2 and 3α, where α depends on the CNTTYP value. At the minimum there will be 3 cards required for this command (1,
+  2, and 3α) for 1 "filling action". There can be one or more "filling actions" prescribed for each instance of this command.
+  The "filling actions" take place in the prescribed order and the effects are cumulative. Later "filling actions" will over-write
+  the previous ones. Therefore, any complex filling logic will require some planning. For example, the following card sequence
+  with 2 "filling actions" is allowable:'
+related:
+- '*ALE_MULTI'
+- '*CONSTRAINED_LAGRANGE_IN_SOL'
+- '*CONTACT_ENTITY'
+- '*DEFINE_COORDINATE_OPTION'
+- '*DEFINE_FUNCTION'
+- '*INITIAL_VOLIME_FRACTION_GEOMETRY'
+- '*PART'
+- '*SECTION_ALE2D'
+- '*SECTION_SOLID'
+- '*SET_MULTI'
+- '*SET_PART'
+- '*SET_SEGMENT'
+notes: ''

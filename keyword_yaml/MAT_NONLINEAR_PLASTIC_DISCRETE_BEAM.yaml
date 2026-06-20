@@ -1,0 +1,242 @@
+keyword: '*MAT_NONLINEAR_PLASTIC_DISCRETE_BEAM'
+category: MAT
+pages:
+- 526
+- 533
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density; see also volume on *SECTION_BEAM definition.
+  - name: TKR
+    type: F
+    width: 10
+    default: none
+    desc: 'Translational stiffness along local r-axis LT.0.0: |TKR| is the load curve ID defining the elastic translational
+      force along local r-axis as a function of relative translational displacement. Useful for nonlinear elastic behavior.'
+  - name: TKS
+    type: F
+    width: 10
+    default: none
+    desc: 'Translational stiffness along local s-axis LT.0.0: |TKS| is the load curve ID defining the elastic translational
+      force along local s-axis as a function of relative translational displacement. Useful for nonlinear elastic behavior.'
+  - name: TKT
+    type: F
+    width: 10
+    default: none
+    desc: 'Translational stiffness along local t-axis LT.0.0: |TKT| is the load curve ID defining the elastic translational
+      force along local t-axis as a function of relative translational displacement. Useful for nonlinear elastic behavior.'
+  - name: RKR
+    type: F
+    width: 10
+    default: none
+    desc: 'Rotational stiffness about the local r-axis LT.0.0: |RKR| is the load curve ID defining the elastic rotational
+      moment along local r-axis as a function of relative rotational displacement. Useful for nonlinear elastic behavior.'
+  - name: RKS
+    type: F
+    width: 10
+    default: none
+    desc: 'Rotational stiffness about the local s-axis LT.0.0: |RKS| is the load curve ID defining the elastic rotational
+      moment along local s-axis as a function of relative rotational displacement. Useful for nonlinear elastic behavior.'
+  - name: RKT
+    type: F
+    width: 10
+    default: none
+    desc: 'Rotational stiffness about the local t-axis LT.0.0: |RKT| is the load curve ID defining the elastic rotational
+      moment along local t-axis as a function of relative rotational displacement. Useful for nonlinear elastic behavior.'
+- card: '2'
+  fields:
+  - name: TDR
+    type: F
+    width: 10
+    default: none
+    desc: Translational viscous damper along local r-axis
+  - name: TDS
+    type: F
+    width: 10
+    default: none
+    desc: Translational viscous damper along local s-axis
+  - name: TDT
+    type: F
+    width: 10
+    default: none
+    desc: Translational viscous damper along local t-axis
+  - name: RDR
+    type: F
+    width: 10
+    default: none
+    desc: Rotational viscous damper about the local r-axis
+  - name: RDS
+    type: F
+    width: 10
+    default: none
+    desc: Rotational viscous damper about the local s-axis
+  - name: RDT
+    type: F
+    width: 10
+    default: none
+    desc: Rotational viscous damper about the local t-axis
+  - name: RYLD
+    type: F
+    width: 10
+    default: none
+    desc: 'Flag for method of computing plastic yielding: EQ.0: Original method of determining plastic yielding (default)
+      EQ.1: Compute yield displacement/rotation by taking the first point of the relevant curve as the yield force/moment
+      and dividing it by the relevant stiffness'
+- card: '3'
+  fields:
+  - name: LCPDR
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID-yield force as a function of plastic displacement raxis. If the curve ID is zero, and TKR is nonzero,
+      then elastic behavior is obtained for this component.
+  - name: LCPDS
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID-yield force as a function of plastic displacement saxis. If the curve ID is zero, and TKS is nonzero,
+      then elastic behavior is obtained for this component.
+  - name: LCPDT
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID-yield force as a function of plastic displacement taxis. If the curve ID is zero, and TKT is nonzero,
+      then elastic behavior is obtained for this component.
+  - name: LCPMR
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID-yield moment as a function of plastic rotation raxis. If the curve ID is zero, and RKR is nonzero,
+      then elastic behavior is obtained for this component.
+  - name: LCPMS
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID-yield moment as a function of plastic rotation saxis. If the curve ID is zero, and RKS is nonzero,
+      then elastic behavior is obtained for this component.
+  - name: LCPMT
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID-yield moment as a function of plastic rotation taxis. If the curve ID is zero, and RKT is nonzero,
+      then elastic behavior is obtained for this component.
+- card: '4'
+  fields:
+  - name: FFAILR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional failure parameter. If zero, the corresponding force, Fr, is not considered in the failure calculation.
+  - name: FFAILS
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional failure parameter. If zero, the corresponding force, Fs, is not considered in the failure calculation.
+  - name: FFAILT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional failure parameter. If zero, the corresponding force, Ft, is not considered in the failure calculation.
+  - name: MFAILR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional failure parameter. If zero, the corresponding moment, Mr, is not considered in the failure calculation.
+  - name: MFAILS
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional failure parameter. If zero, the corresponding moment, Ms, is not considered in the failure calculation.
+  - name: MFAILT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional failure parameter. If zero, the corresponding moment, Mt, is not considered in the failure calculation.
+- card: '5'
+  fields:
+  - name: UFAILR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional failure parameter. If zero, the corresponding displacement, ur, is not considered in the failure calculation.
+  - name: UFAILS
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional failure parameter. If zero, the corresponding displacement, us, is not considered in the failure calculation.
+  - name: UFAILT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional failure parameter. If zero, the corresponding displacement, ut, is not considered in the failure calculation.
+  - name: TFAILR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional failure parameter. If zero, the corresponding rotation, θr, is not considered in the failure calculation.
+  - name: TFAILS
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional failure parameter. If zero, the corresponding rotation, θs, is not considered in the failure calculation.
+  - name: TFAILT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional failure parameter. If zero, the corresponding rotation, θt, is not considered in the failure calculation.
+- card: '6'
+  fields:
+  - name: FOR
+    type: F
+    width: 10
+    desc: Preload force in r-direction (optional).
+  - name: FOS
+    type: F
+    width: 10
+    desc: Preload force in s-direction (optional).
+  - name: FOT
+    type: F
+    width: 10
+    desc: Preload force in t-direction (optional).
+  - name: MOR
+    type: F
+    width: 10
+    desc: Preload moment about r-axis (optional).
+  - name: MOS
+    type: F
+    width: 10
+    desc: Preload moment about s-axis (optional).
+  - name: MOT
+    type: F
+    width: 10
+    desc: Preload moment about t-axis (optional).
+remarks: '1. Elastic Behavior. For the translational and rotational degrees of freedom where elastic behavior is desired,
+  set the load curve ID to zero. 2. Plastic Displacement. The plastic displacement for the load curves is defined as: plastic
+  displacement = total displacement −yield force/elastic stiffness . 3. Discrete Beam Formulation. The formulation of the
+  discrete beam (type 6) assumes that the beam is of zero length and requires no orientation node. A small distance between
+  the nodes joined by the beam is permitted. The local coordinate system which determines (r, s, t) is given by the coordinate
+  ID (see *DEFINE_COORDINATE_OPTION) in the cross-sectional input (see *SECTION_BEAM) where the global system is the default.
+  The local coordinate system axes can rotate with either node of the beam or an average rotation of both nodes (see SCOOR
+  variable in *SECTION_BEAM). 4. Failure. Catastrophic failure based on force resultants occurs if the following inequality
+  is satisfied. ( Fr Frfail) 2 + ( Fs Fsfail) 2 + ( Ft Ft fail) 2 + ( Mr Mrfail) 2 + ( Ms Msfail) 2 + ( Mt Mt fail) 2 −1.
+  ≥0. After failure the discrete element is deleted. Likewise, catastrophic failure based on displacement resultants occurs
+  if the following inequality is satisfied: ( ur urfail) 2 + ( us usfail) 2 + ( ut ut fail) 2 + ( θr θrfail) 2 + ( θs θsfail)
+  2 + ( θt θt fail) 2 −1. ≥0. After failure the discrete element is deleted. If failure is included, either or both of the
+  criteria may be used. PLASTIC DISPLACEMENT RESULTANT Figure M68-1. The resultant forces and moments are limited by the yield
+  definition. The initial yield point corresponds to a plastic displacement of zero. 5. Rotational Displacement. Rotational
+  displacement is measured in radians.'
+related:
+- '*DEFINE_COORDINATE_OPTION'
+- '*PART'
+- '*SECTION_BEAM'
+notes: ''

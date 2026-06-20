@@ -1,0 +1,125 @@
+keyword: '*MAT_174'
+category: MAT
+pages:
+- 1167
+- 1172
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A8
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density
+  - name: EUNL
+    type: F
+    width: 10
+    default: See
+    desc: Initial unloading elastic modulus (See Remarks).
+  - name: PR
+    type: F
+    width: 10
+    desc: Poisson's ratio.
+  - name: FC
+    type: F
+    width: 10
+    desc: Cylinder strength (stress units)
+  - name: EC1
+    type: F
+    width: 10
+    desc: User-defined values for EUNL lower than this are not permitted, but higher values may be defined if desired. FT
+      = 1.4 (FC 10) where FC is in MPa as per Park and Kent test data. ESOFT = EUNL User-defined values higher than EUNL are
+      not permitted.
+  - name: EC50
+    type: F
+    width: 10
+    desc: Strain at which the stress has dropped to 50% FC
+  - name: RESID
+    type: F
+    width: 10
+    desc: Residual strength factor
+- card: '2'
+  fields:
+  - name: FT
+    type: F
+    width: 10
+    default: See
+    desc: Maximum tensile stress
+  - name: UNITC
+    type: F
+    width: 10
+    desc: Factor to convert stress units to MPa (See Remarks)
+  - name: (blank)
+    type: F
+    width: 10
+  - name: (blank)
+    type: F
+    width: 10
+  - name: (blank)
+    type: F
+    width: 10
+  - name: ESOFT
+    type: F
+    width: 10
+    desc: Slope of stress-strain curve post-cracking in tension
+  - name: LCHAR
+    type: F
+    width: 10
+    desc: Characteristic length for strain-softening behavior
+  - name: OUTPUT
+    type: F
+    width: 10
+    desc: 'Output flag controlling what is written as "plastic strain" EQ.0.0: Curvature EQ.1.0: "High-tide" plastic strain
+      in reinforcement'
+- card: '3'
+  fields:
+  - name: FRACR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Fraction of reinforcement (e.g. for 1% reinforcement FRACR = 0.01)
+  - name: YMREIN
+    type: F
+    width: 10
+    default: none
+    desc: Young's Modulus of reinforcement
+  - name: PRREIN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Poisson's Ratio of reinforcement
+  - name: SYREIN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Yield stress of reinforcement
+  - name: SUREIN
+    type: F
+    width: 10
+    default: SYREIN
+    desc: Ultimate stress of reinforcement
+  - name: ESHR
+    type: F
+    width: 10
+    default: '0.03'
+    desc: Strain at which reinforcement begins to harden
+  - name: EUR
+    type: F
+    width: 10
+    default: '0.2'
+    desc: Strain at which reinforcement reaches ultimate stress
+  - name: RREINF
+    type: F
+    width: 10
+    default: '4.0'
+related:
+- '*DATABASE_EXTENT_BINARY'
+- '*INTEGRATION_BEAM'
+- '*MAT_RC_BEAM'
+notes: ''

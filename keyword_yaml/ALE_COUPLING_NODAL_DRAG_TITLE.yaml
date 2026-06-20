@@ -1,0 +1,79 @@
+keyword: '*ALE_COUPLING_NODAL_DRAG_TITLE'
+category: ALE
+pages:
+- 513
+- 516
+purpose: This command provides a coupling mechanism to model the drag interaction between ALE fluids, which provide the master
+  elements, and discrete element forms, which comprise the slave nodes. The slave nodes are assumed to be of spherical shape
+  being either SPH elements or discrete elements (*ELEMENT_DISCRETE_SPHERE). The coupling forces are proportional to the relative
+  speed between the fluid and particles plus the buoyancy force due to gravitational loading. This keyword requires a 3D ALE
+  formulation. It is, therefore, incompatible with parts defined using *SECTION_- ALE2D or *SECTION_ALE1D.
+cards:
+- card: '1'
+  fields:
+  - name: SLAVE
+    type: I
+    width: 10
+    default: none
+    desc: Slave set ID defining a part, part set, or segment set ID of the Lagrangian or slave structure (see *PART, *SET_PART
+      or *SET_- SEGMENT).
+  - name: MASTER
+    type: I
+    width: 10
+    default: none
+    desc: Master set ID defining a part or part set ID of the ALE or master solid elements (see *PART or *SET_PART, and see
+      Remark 1).
+  - name: SSTYP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Slave set type: EQ.0: part set ID (PSID). EQ.1: part ID (PID). EQ.2: segment set ID (SGSID). EQ.3: node set ID
+      (NSID).'
+  - name: MSTYP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Master set type: EQ.0: part set ID (PSID). EQ.1: part ID (PID).'
+- card: '2'
+  fields:
+  - name: START
+    type: F
+    width: 10
+    default: '0'
+    desc: Start time for coupling.
+  - name: END
+    type: F
+    width: 10
+    default: '1010'
+    desc: End time for coupling.
+  - name: FCOEF
+    type: F
+    width: 10
+    default: '1.0'
+    desc: 'Drag coefficient scale factor or function ID to calculate drag coefficient GT.0: Drag coefficient scale factor.
+      LT.0: The absolute value of FCOEF is the Function ID of the user provided function to calculate drag coefficient; See
+      Remark 1.'
+  - name: DIRECG
+    type: I
+    width: 10
+    default: none
+    desc: 'Gravity force direction. EQ.1: Global x direction EQ.2: Global y direction EQ.3: Global z direction'
+  - name: GRAV
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Gravity value. This value is used to calculate buoyance force.
+remarks: '1. Drag Coupling Force. The drag coupling force in between the particles and ALE fluids takes the following form.
+  Fdrag = cdrag × 1 2ρv2 × 1 4πd2 where cdrag is the drag coefficient, ρ the fluid density in which the particle is submerged,
+  v the relative velocity between the particle and the fluid, d the diameter of the particle. The default drag coefficient
+  is a function of Reynolds''s number and calculated by using the following formula: cdrag = ⎝ ⎜⎛0.63 + 4.8 √Re⎠ ⎟⎞ 2 . Users
+  can define their own function of drag coefficient. To do that, one needs to define a function using *DEFINE_FUNCTION and
+  assign the negative function ID to FCOEF flag. An example is provided below to illustrate the setup. It is equivalent to
+  the default drag coefficient calculation.'
+related:
+- '*DEFINE_FUNCTION'
+- '*ELEMENT_DISCRETE_SPHERE'
+- '*PART'
+- '*SECTION_ALE1D'
+- '*SET_PART'
+notes: ''

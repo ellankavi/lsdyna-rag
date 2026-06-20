@@ -1,0 +1,452 @@
+keyword: '*MAT_OPTIONTROPIC_ELASTIC_PHASE_CHANGE_ORTHO'
+category: MAT
+pages:
+- 1376
+- 1385
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A8
+    width: 10
+    desc: 'Material identification. A unique number or label not exceeding 8 characters must be specified. ROi Mass density
+      for phase i. Define for the ORTHO option only: EAi Ea, Young''s modulus in a-direction for phase i. EBi Eb, Young''s
+      modulus in b-direction for phase i. ECi Ec, Young''s modulus in c-direction phase i (nonzero value required but not
+      used for shells). PRBAi νba, Poisson''s ratio in the ba direction for phase i. PRCAi νca, Poisson''s ratio in the ca
+      direction for phase i. PRCBi νcb, Poisson''s ratio in the cb direction for phase i. GABi Gab, shear modulus in the ab
+      direction for phase i. GBCi Gbc, shear modulus in the bc direction for phase i. GCAi Gca, shear modulus in the ca direction
+      for phase i. Due to symmetry define the upper triangular Cij''s for the ANISO option only: C11i The 1,1 term in the
+      6 × 6 anisotropic constitutive matrix for phase i. Note that 1 corresponds to the a material direction C12i The 1,2
+      term in the 6 × 6 anisotropic constitutive matrix for phase i. Note that 2 corresponds to the b material direction ⋮
+      ⋮ C66i The 6,6 term in the 6 × 6 anisotropic constitutive matrix for phase i. Define AOPT for both options: AOPTi Material
+      axes option for phase i, see Figure M2-1. EQ.0.0: locally orthotropic with material axes determined by element nodes
+      as shown in part (a) of Figure M2-1. The a-direction is from node 1 to node 2 of the element. The b-direction is orthogonal
+      to the a-direction and is in the plane formed by nodes 1, 2, and 4. When this option is used in two-dimensional planar
+      and axisymmetric analysis, it is critical that the nodes in the element definition be numbered counterclockwise for
+      this op- tion to work correctly. EQ.1.0: locally orthotropic with material axes determined by a point in space and the
+      global location of the element center; this is the a-direction. This option is for solid elements only. EQ.2.0: globally
+      orthotropic with material axes determined by vectors defined below, as with *DEFINE_COORDI- NATE_VECTOR. EQ.3.0: locally
+      orthotropic material axes determined by rotating the material axes about the element normal by an angle, BETA, from
+      a line in the plane of the element defined by the cross product of the vector v with the element normal. The plane of
+      a solid element is the midsurface between the inner surface and outer surface defined by the first four nodes and the
+      last four nodes of the connectivity of the element, respectively. EQ.4.0: locally orthotropic in cylindrical coordinate
+      system with the material axes determined by a vector v, and an originating point, P, which define the centerline axis.
+      This option is for solid elements only. LT.0.0: the absolute value of AOPT is a coordinate system ID number (CID on
+      *DEFINE_COORDINATE_NODES, *DEFINE_COORDINATE_SYSTEM or *DEFINE_CO- ORDINATE_VECTOR). Available in R3 version of 971
+      and later. G Shear modulus for frequency independent damping. Frequency independent damping is based of a spring and
+      slider in series. The critical stress for the slider mechanism is SIGF defined below. For the best results, the value
+      of G should be 250-1000 times greater than SIGF. This option applies only to solid elements.'
+  - name: RO1
+    type: F
+    width: 10
+  - name: EA
+    type: F
+    width: 10
+  - name: EB
+    type: F
+    width: 10
+  - name: EC
+    type: F
+    width: 10
+  - name: PRBA
+    type: F
+    width: 10
+  - name: PRCA
+    type: F
+    width: 10
+  - name: PRCB
+    type: F
+    width: 10
+- card: '2'
+  fields:
+  - name: GAB
+    type: F
+    width: 10
+  - name: GBC
+    type: F
+    width: 10
+  - name: GCA
+    type: F
+    width: 10
+  - name: AOPT1
+    type: F
+    width: 10
+  - name: G
+    type: F
+    width: 10
+  - name: SIGF
+    type: F
+    width: 10
+    desc: 'Limit stress for frequency independent, frictional, damping. XPi, YPi, ZPi Define coordinates of the ith phase''s
+      point p for AOPT = 1 and 4. A1i, A2i, A3i Define components of the ith phase''s vector a for AOPT = 2. MACFi Material
+      axes change flag for brick elements in phase i: EQ.1: No change, default, EQ.2: switch material axes a and b, EQ.3:
+      switch material axes a and c, EQ.4: switch material axes b and c.'
+  - name: null
+    type: Anisotropic Card 1 (phase 1).  Card 1 for ANISO keyword option for phase 1.
+    width: 10
+- card: '1'
+  fields:
+  - name: MID
+    type: A8
+    width: 10
+    desc: 'Material identification. A unique number or label not exceeding 8 characters must be specified. ROi Mass density
+      for phase i. Define for the ORTHO option only: EAi Ea, Young''s modulus in a-direction for phase i. EBi Eb, Young''s
+      modulus in b-direction for phase i. ECi Ec, Young''s modulus in c-direction phase i (nonzero value required but not
+      used for shells). PRBAi νba, Poisson''s ratio in the ba direction for phase i. PRCAi νca, Poisson''s ratio in the ca
+      direction for phase i. PRCBi νcb, Poisson''s ratio in the cb direction for phase i. GABi Gab, shear modulus in the ab
+      direction for phase i. GBCi Gbc, shear modulus in the bc direction for phase i. GCAi Gca, shear modulus in the ca direction
+      for phase i. Due to symmetry define the upper triangular Cij''s for the ANISO option only: C11i The 1,1 term in the
+      6 × 6 anisotropic constitutive matrix for phase i. Note that 1 corresponds to the a material direction C12i The 1,2
+      term in the 6 × 6 anisotropic constitutive matrix for phase i. Note that 2 corresponds to the b material direction ⋮
+      ⋮ C66i The 6,6 term in the 6 × 6 anisotropic constitutive matrix for phase i. Define AOPT for both options: AOPTi Material
+      axes option for phase i, see Figure M2-1. EQ.0.0: locally orthotropic with material axes determined by element nodes
+      as shown in part (a) of Figure M2-1. The a-direction is from node 1 to node 2 of the element. The b-direction is orthogonal
+      to the a-direction and is in the plane formed by nodes 1, 2, and 4. When this option is used in two-dimensional planar
+      and axisymmetric analysis, it is critical that the nodes in the element definition be numbered counterclockwise for
+      this op- tion to work correctly. EQ.1.0: locally orthotropic with material axes determined by a point in space and the
+      global location of the element center; this is the a-direction. This option is for solid elements only. EQ.2.0: globally
+      orthotropic with material axes determined by vectors defined below, as with *DEFINE_COORDI- NATE_VECTOR. EQ.3.0: locally
+      orthotropic material axes determined by rotating the material axes about the element normal by an angle, BETA, from
+      a line in the plane of the element defined by the cross product of the vector v with the element normal. The plane of
+      a solid element is the midsurface between the inner surface and outer surface defined by the first four nodes and the
+      last four nodes of the connectivity of the element, respectively. EQ.4.0: locally orthotropic in cylindrical coordinate
+      system with the material axes determined by a vector v, and an originating point, P, which define the centerline axis.
+      This option is for solid elements only. LT.0.0: the absolute value of AOPT is a coordinate system ID number (CID on
+      *DEFINE_COORDINATE_NODES, *DEFINE_COORDINATE_SYSTEM or *DEFINE_CO- ORDINATE_VECTOR). Available in R3 version of 971
+      and later. G Shear modulus for frequency independent damping. Frequency independent damping is based of a spring and
+      slider in series. The critical stress for the slider mechanism is SIGF defined below. For the best results, the value
+      of G should be 250-1000 times greater than SIGF. This option applies only to solid elements.'
+  - name: RO2
+    type: F
+    width: 10
+  - name: C111
+    type: F
+    width: 10
+  - name: C121
+    type: F
+    width: 10
+  - name: C221
+    type: F
+    width: 10
+  - name: C131
+    type: F
+    width: 10
+  - name: C231
+    type: F
+    width: 10
+  - name: C331
+    type: F
+    width: 10
+- card: '2'
+  fields:
+  - name: C141
+    type: F
+    width: 10
+  - name: C241
+    type: F
+    width: 10
+  - name: C341
+    type: F
+    width: 10
+  - name: C441
+    type: F
+    width: 10
+  - name: C151
+    type: F
+    width: 10
+  - name: C251
+    type: F
+    width: 10
+  - name: C351
+    type: F
+    width: 10
+  - name: C451
+    type: F
+    width: 10
+- card: '3'
+  fields:
+  - name: C551
+    type: F
+    width: 10
+  - name: C161
+    type: F
+    width: 10
+  - name: C261
+    type: F
+    width: 10
+  - name: C361
+    type: F
+    width: 10
+  - name: C461
+    type: F
+    width: 10
+  - name: C561
+    type: F
+    width: 10
+  - name: C661
+    type: F
+    width: 10
+  - name: AOPT1
+    type: F
+    width: 10
+- card: '4'
+  fields:
+  - name: XP1
+    type: F
+    width: 10
+  - name: YP1
+    type: F
+    width: 10
+  - name: ZP1
+    type: F
+    width: 10
+  - name: A11
+    type: F
+    width: 10
+  - name: A21
+    type: F
+    width: 10
+  - name: A31
+    type: F
+    width: 10
+  - name: MACF
+    type: I
+    width: 10
+  - name: IHIS
+    type: F
+    width: 10
+    desc: 'Flag for anisotropic stiffness terms initialization (for solid elements only). EQ.0: C11, C12, ... from Cards 1,
+      2, and 3 are used. EQ.1: C11, C12, ... are initialized by *INITIAL_STRESS_SOL- ID''s history data. V1i, V2i, V3i Define
+      components of the ith phase''s vector v for AOPT = 3 and 4. D1i, D2i, D3i Define components of the ith phase''s vector
+      d for AOPT = 2. BETAi Material angle of ith phase in degrees for AOPT = 3, may be overridden on the element card, see
+      *ELEMENT_SHELL_BETA or *ELEMENT_SOLID_ORTHO. REFi Use reference geometry to initialize the stress tensor for the ith
+      phase. The reference geometry is defined by the keyword: *INITIAL_FOAM_REFERENCE_GEOMETRY (see there for more details).
+      EQ.0.0: off, EQ.1.0: on. X1, Y1, Z1 Coordinates of a point on the phase transition page. X2, Y2, Z2 Coordinates of a
+      point that defines the exterior normal with the first point.'
+- card: '5'
+  fields:
+  - name: V11
+    type: F
+    width: 10
+  - name: V21
+    type: F
+    width: 10
+  - name: V31
+    type: F
+    width: 10
+  - name: D11
+    type: F
+    width: 10
+  - name: D21
+    type: F
+    width: 10
+  - name: D31
+    type: F
+    width: 10
+  - name: BETA1
+    type: F
+    width: 10
+  - name: REF
+    type: F
+    width: 10
+- card: '6'
+  fields:
+  - name: EA2
+    type: F
+    width: 10
+  - name: EB2
+    type: F
+    width: 10
+  - name: EC2
+    type: F
+    width: 10
+  - name: PRBA2
+    type: F
+    width: 10
+  - name: PRCA2
+    type: F
+    width: 10
+  - name: PRCB2
+    type: F
+    width: 10
+  - name: null
+    type: Orthotropic Card 4 (phase 2).  Card 2 for ORTHO keyword option phase 2.
+    width: 10
+- card: '7'
+  fields:
+  - name: GAB2
+    type: F
+    width: 10
+  - name: GBC2
+    type: F
+    width: 10
+  - name: GCA2
+    type: F
+    width: 10
+- card: '6'
+  fields:
+  - name: C112
+    type: F
+    width: 10
+  - name: C122
+    type: F
+    width: 10
+  - name: C222
+    type: F
+    width: 10
+  - name: C132
+    type: F
+    width: 10
+  - name: C232
+    type: F
+    width: 10
+  - name: C332
+    type: F
+    width: 10
+  - name: null
+    type: Anisotropic Card 5 (phase 2).  Card 2 for ANISO keyword option for phase 2.
+    width: 10
+- card: '7'
+  fields:
+  - name: C142
+    type: F
+    width: 10
+  - name: C242
+    type: F
+    width: 10
+  - name: C342
+    type: F
+    width: 10
+  - name: C442
+    type: F
+    width: 10
+  - name: C152
+    type: F
+    width: 10
+  - name: C252
+    type: F
+    width: 10
+  - name: C352
+    type: F
+    width: 10
+  - name: C452
+    type: F
+    width: 10
+- card: '8'
+  fields:
+  - name: C552
+    type: F
+    width: 10
+  - name: C162
+    type: F
+    width: 10
+  - name: C262
+    type: F
+    width: 10
+  - name: C362
+    type: F
+    width: 10
+  - name: C462
+    type: F
+    width: 10
+  - name: C562
+    type: F
+    width: 10
+  - name: C662
+    type: F
+    width: 10
+- card: '9'
+  fields:
+  - name: XP2
+    type: F
+    width: 10
+  - name: YP2
+    type: F
+    width: 10
+  - name: ZP2
+    type: F
+    width: 10
+  - name: A12
+    type: F
+    width: 10
+  - name: A22
+    type: F
+    width: 10
+  - name: A32
+    type: F
+    width: 10
+  - name: MACF2
+    type: I
+    width: 10
+- card: '10'
+  fields:
+  - name: V12
+    type: F
+    width: 10
+  - name: V22
+    type: F
+    width: 10
+  - name: V32
+    type: F
+    width: 10
+  - name: D12
+    type: F
+    width: 10
+  - name: D22
+    type: F
+    width: 10
+  - name: D32
+    type: F
+    width: 10
+  - name: BETA2
+    type: F
+    width: 10
+- card: '11'
+  fields:
+  - name: X1
+    type: F
+    width: 10
+    default: none
+  - name: Y1
+    type: F
+    width: 10
+    default: none
+  - name: Z1
+    type: F
+    width: 10
+    default: none
+  - name: X2
+    type: F
+    width: 10
+    default: none
+  - name: Y2
+    type: F
+    width: 10
+    default: none
+  - name: Z2
+    type: F
+    width: 10
+    default: none
+  - name: THKFAC
+    type: F
+    width: 10
+    default: '1.0'
+    desc: 'Scale factor applied to the shell thickness after the phase transformation. Phases: The material properties for
+      each element are initialized using the data for the first phase. After the center of the element passes through the
+      transition plane defined by the two points, the material properties are irreversibly changed to the second phase.'
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_SHELL_BETA'
+- '*ELEMENT_SOLID_ORTHO'
+- '*INITIAL_FOAM_REFERENCE_GEOMETRY'
+- '*INITIAL_STRESS_SOL'
+- '*INTEGRATION_SHELL'
+- '*MAT_ANISOTROPIC_ELASTIC_PHASE_CHANGE'
+- '*MAT_ORTHOTROPIC_ELASTIC_PHASE_CHANGE'
+- '*PART_COMPOSITE_TSHELL'
+- '*SECTION'
+notes: ''

@@ -1,0 +1,282 @@
+keyword: '*MAT_GURSON_JC'
+category: MAT
+pages:
+- 809
+- 817
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density E Young's modulus
+  - name: E
+    type: F
+    width: 10
+    default: none
+  - name: PR
+    type: F
+    width: 10
+    default: none
+    desc: Poisson's ratio
+  - name: SIGY
+    type: F
+    width: 10
+    default: none
+    desc: Yield stress N Exponent for power law. This field is only used if ATYP = 1 and LCSS = 0 (see Cards 2 and 6).
+  - name: N
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Q1
+    type: F
+    width: 10
+    default: none
+    desc: Gurson flow function parameter q1
+  - name: Q2
+    type: F
+    width: 10
+    default: none
+    desc: Gurson flow function parameter q2
+- card: '2'
+  fields:
+  - name: FC
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Critical void volume fraction, fc, where voids begin to aggregate
+  - name: F0
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Initial void volume fraction, f0. This field is only used if LCF0 = 0.
+  - name: EN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Mean nucleation strain, εN: GT.0.0: Constant value LT.0.0: Load curve ID = (-EN) which defines mean nucleation
+      strain, εN, as a function of element length'
+  - name: SN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Standard deviation, sN, of the normal distribution of εN: GT.0.0: Constant value LT.0.0: Load curve ID = (-SN)
+      which defines standard deviation, sN, of the normal distribution of εN as a function of element length'
+  - name: FN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Void volume fraction of nucleating particles, fN. This field is only used if LCFN = 0.
+  - name: ETAN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Hardening modulus. This field is only used if ATYP = 2 and LCSS = 0 (see Card 6).
+  - name: ATYP
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Type of hardening: EQ.0.0: Ideal plastic, σY= SIGY EQ.1.0: Power law, σY= SIGY × (εp+ SIGY/E SIGY/E ) 1/N'
+  - name: FF0
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Failure void volume fraction, fF. This field is only used if LCFF = 0 (see Card 6).
+- card: '3'
+  fields:
+  - name: EPS1
+    type: F
+    width: 10
+  - name: EPS2
+    type: F
+    width: 10
+  - name: EPS3
+    type: F
+    width: 10
+  - name: EPS4
+    type: F
+    width: 10
+  - name: EPS5
+    type: F
+    width: 10
+  - name: EPS6
+    type: F
+    width: 10
+  - name: EPS7
+    type: F
+    width: 10
+  - name: EPS8
+    type: F
+    width: 10
+- card: '4'
+  fields:
+  - name: SIG1
+    type: F
+    width: 10
+  - name: SIG2
+    type: F
+    width: 10
+  - name: SIG3
+    type: F
+    width: 10
+  - name: SIG4
+    type: F
+    width: 10
+  - name: SIG5
+    type: F
+    width: 10
+  - name: SIG6
+    type: F
+    width: 10
+  - name: SIG7
+    type: F
+    width: 10
+  - name: SIG8
+    type: F
+    width: 10
+- card: '5'
+  fields:
+  - name: LCDAM
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve defining the scaling factor, Λ, as a function of element length. It scales the Johnson-Cook failure strain
+      (see remarks). If LCDAM = 0, no scaling is performed.
+  - name: L1
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Lower triaxiality factor defining failure evolution (Johnson-Cook)
+  - name: L2
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Upper triaxiality factor defining failure evolution (Johnson-Cook) D1 - D4 Johnson-Cook damage parameters
+  - name: D1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: D2
+    type: F
+    width: 10
+    default: '0.0'
+  - name: D3
+    type: F
+    width: 10
+    default: '0.0'
+  - name: D4
+    type: F
+    width: 10
+    default: '0.0'
+  - name: LCJC
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve defining the scaling factor for Johnson-Cook failure as a function of triaxiality (see remarks). If LCJC
+      > 0, parameters D1, D2 and D3 are ignored.
+- card: '6'
+  fields:
+  - name: LCSS
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID or Table ID. If defined, ATYP, EPS1 - EPS8 and ES1 - ES8 are ignored. Load Curve. When LCSS is a load
+      curve ID, it is taken as defining effective stress as a function of effective plastic strain. Tabular Data. The table
+      ID defines for each strain rate value a load curve ID giving the effective stress as a function effective plastic strain
+      for that rate; see Figure M24-1 and *MAT_024. When the strain rate falls below the minimum value, the stress as a function
+      of effective plastic strain curve for the lowest value of strain rate is used. Logarithmically Defined Tables. If the
+      first value in the table is negative, LS-DYNA assumes that all the table values represent the natural logarithm of a
+      strain rate. Since the tables are internally discretized to equally space the table values, it makes good sense from
+      an accuracy standpoint that the table values represent the natural log of strain rate when the lowest strain rate and
+      highest strain rate differ by several orders of magnitude.
+  - name: LCFF
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID defining failure void volume fraction, fF, as a function of element length
+  - name: NUMINT
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Number of through thickness integration points which must fail before the element is deleted. This option is available
+      for shells and solids. LT.0.0: |NUMINT| is the percentage of integration points/layers which must fail before shell
+      element fails. For fully integrated shells, a methodology is used where a layer fails if one integration point fails
+      and then the given percentage of layers must fail before the element fails. Only available for shells.'
+  - name: LCF0
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID defining initial void volume fraction, f0, as a function of element length
+  - name: LCFC
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID defining critical void volume fraction, fc, as a function of element length
+  - name: LCFN
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID defining void volume fraction of nucleating particles, fN, as a function of element length
+  - name: VGTYP
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Type of void growth behavior. EQ.0.0: Void growth in case of tension and void contraction in case of compression,
+      but never below f0 (default) EQ.1.0: Void growth only in case of tension EQ.2.0: Void growth in case of tension and
+      void contraction in case of compression, even below f0'
+  - name: DEXP
+    type: F
+    width: 10
+    default: '3.0'
+    desc: Exponent value for damage history variable 16
+- card: '7'
+  fields:
+  - name: KW
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Parameter kω for void growth in shear-dominated states. See remarks.
+  - name: BETA
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Parameter β in Lode cosine function. See remarks. M Parameter for generalization of Johnson-Cook damage evolution.
+      See remarks.
+  - name: M
+    type: F
+    width: 10
+    default: '1.0'
+remarks: 'The Gurson flow function is defined as: Φ = σM 2 σY 2 + 2q1f∗cosh (3q2σH 2σY ) −1 −(q1f∗)2 = 0 where σM is the equivalent
+  von Mises stress, σY is the yield stress, and σH is the mean hydrostatic stress. The effective void volume fraction is defined
+  as f∗(f) = ⎩{⎨ {⎧f f≤fc fc+ 1/q1 −fc fF−fc (f−fc) f> fc The growth of void volume fraction is defined as ḟ= ḟG+ ḟN where
+  the growth of existing voids is defined as ḟG= (1 −f)ε̇kk p+ kωω(σ)f(1 −f)ε̇M plσY σM The second term is an optional extension
+  for shear failure proposed by Nahshon and Hutchinson [2008] with new parameter kω (= 0 by default), effective plastic strain
+  rate in the matrix ε̇M pl, and Lode cosin function ω(σ): ω(σ) = 1 −ξ2 −β× ξ(1 −ξ), ξ= cos(3θ) = 27 2 J3 σM 3 with parameter
+  β, Lode angle θ and third deviatoric stress invariant J3. Nucleation of new voids is defined as ḟN= Aε̇M pl with function
+  A A= fN SN√2π exp ⎣ ⎢⎢⎡−1 2 ⎝ ⎜⎛εM pl−εN SN ⎠ ⎟⎞ 2 ⎦ ⎥⎥⎤ . Voids are nucleated only in tension. The Johnson-Cook failure
+  criterion is added to this material model. Based on the triaxiality ratio σH/σM failure is calculated as: σH/σM> L1 : Gurson
+  model L1 ≥σH/σM≥L2 : Gurson model and Johnson-Cook failure criteria L2 < σH/σM : Gurson model Johnson-Cook failure strain
+  is defined as εf= [D1 + D2exp (D3 σH σM )] (1 + D4ln ε̇)Λ , where D1, D2, D3 and D4 are the Johnson-Cook failure parameters
+  and Λ is a function for including mesh-size dependency. An alternative expression can be used, where the first term of the
+  above equation (including D1, D2 and D3) is replaced by a general function LCJC which depends on triaxiality εf= LCJC ×
+  (σH σM ) (1 + D4lnε̇)Λ . The Johnson-Cook damage parameter Df is calculated with the following evolution equation: Ḋ f=
+  ε̇pl εf ⇒Df= ∑Δεpl εf . where Δεpl is the increment in effective plastic strain. The material fails when Df reaches 1.0.
+  A more general (non-linear) damage evolution is possible if M> 1 is chosen: Ḋ f= M εf Df (1−1 M) ε̇pl, M≥1.0 History variables:
+  Shell Solid Description 1 1 Void volume fraction 4 2 Triaxiality variable σH/σM 5 3 Effective strain rate 6 4 Growth of
+  voids 7 5 Nucleation of voids 8 6 Johnson-Cook failure strain εf 9 7 Johnson-Cook damage parameter Df 0 8 Domain variable:
+  EQ.0: Elastic stress update EQ.1: Region (a) Gurson EQ.2: Region (b) Gurson + Johnson-Cook Shell Solid Description EQ.3:
+  Region (c) Gurson 11 11 Dimensionless material damage value = ⎩{⎨ {⎧(f−f0) (fc−f0) f≤fc 1 + (f−fc) (fF−fc) f> fc 13 13 Deviatoric
+  part of microscopic plastic strain 14 14 Volumetric part of macroscopic plastic strain 16 16 Dimensionless material damage
+  value = ( f−f0 fF−f0) 1/DEXP'
+related:
+- '*MAT_024'
+- '*MAT_GURSON_JC'
+- '*PART'
+notes: ''

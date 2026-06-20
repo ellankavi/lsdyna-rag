@@ -1,0 +1,232 @@
+keyword: '*LOAD_SUPERPLASTIC_FORMING'
+category: LOAD
+pages:
+- 2902
+- 2907
+purpose: Perform superplastic forming (SPF) analysis. This option can be applied to 2D and 3D solid elements and to 3D shell
+  elements, and has been implemented for both explicit and implicit analyses. The pressure loading controlled by the load
+  curve ID given below is scaled to maintain a constant maximal strain rate or other target value. This option must be used
+  with material model 64, *MAT_RATE_SENSITIVE_POWER- LAW_PLASTICITY, for strain rate sensitive, powerlaw plasticity. For the
+  output of data, see *DATABASE_SUPERPLASTIC_FORMING. Mass scaling is recommended in SPF applications. New options to compute
+  the target value with various averaging techniques and autojump options to control the simulation are implemented. Strain-rate
+  speedup is also available. See Remarks 5, 6, and 7 for details.
+cards:
+- card: '1'
+  fields:
+  - name: LCP1
+    type: I
+    width: 10
+    default: none
+    desc: Load curve number for Phase I pressure loading; see *DEFINE_- CURVE. The scaled version of this curve as calculated
+      by LS-DYNA is output to curve1. See Remark 3.
+  - name: CSP1
+    type: I
+    width: 10
+    default: none
+    desc: Contact surface number to determine completion of Phase I.
+  - name: NCP1
+    type: F
+    width: 10
+    default: none
+    desc: Percent of nodes in contact to terminate Phase I; see *CONTACT_OPTION.
+  - name: LCP2
+    type: I
+    width: 10
+    default: optional optional optional
+    desc: Load curve number for Phase II pressure loading (reverse); see *DEFINE_CURVE. The scaled version of this curve as
+      calculated by LS-DYNA is output to curve2. See Remark 3.
+  - name: CSP2
+    type: I
+    width: 10
+    default: '100.0'
+    desc: Contact surface to determine completion of Phase II; see *CONTACT_OPTION.
+  - name: NCP2
+    type: F
+    width: 10
+    default: '100.0'
+    desc: Percent of nodes in contact to terminate Phase II.
+  - name: PCTS1
+    type: F
+    width: 10
+    desc: Percentage of nodes-in-contact to active autojump in Phase I forming.
+  - name: PCTS2
+    type: F
+    width: 10
+    desc: Percentage of nodes-in-contact to active autojump in Phase II forming.
+- card: '2'
+  fields:
+  - name: ERATE
+    type: F
+    width: 10
+    default: none
+    desc: Desired target value. If it's strain rate, this is the time derivative of the logarithmic strain.
+  - name: SCMIN
+    type: F
+    width: 10
+    default: none
+    desc: Minimum allowable value for load curve scale factor. To maintain the target value, the pressure curve is scaled.
+      In the case of a snap through buckling the pressure may be removed completely. By putting a value here the pressure
+      will continue to act but at a value given by this scale factor multiplying the pressure curve.
+  - name: SCMAX
+    type: F
+    width: 10
+    default: none
+    desc: Maximum allowable value for load curve scale factor. Generally, it is a good idea to put a value here to keep the
+      pressure from going to unreasonable values after full contact has been attained. When full contact is achieved the strain
+      rates will approach zero and pressure will go to infinity unless it is limited or the calculation terminates.
+  - name: NCYL
+    type: I
+    width: 10
+    default: '0'
+    desc: Number of cycles for monotonic pressure after reversal.
+  - name: NTGT
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Type of the target (controlling) variable: EQ.1: strain rate. EQ.2: effective stress.'
+  - name: LEVEL
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Criterion to compute averaged maximum of controlling variable: EQ.0: no average used. GE.1: averaging over neighbors
+      of element with peak value of the controlling variable. This parameter determines the level of neighbor search. EQ.-1:
+      averaging over elements within selective range of peak controlling variable.'
+  - name: TSRCH
+    type: F
+    width: 10
+    default: none
+    desc: Time interval to conduct neighbors search.
+  - name: AT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Time when SPF Phase I simulation starts.
+- card: '3'
+  fields:
+  - name: TPEAK
+    type: F
+    width: 10
+    default: '10.0'
+    desc: Additional run time to terminate simulation when maximum pressure is reached.
+  - name: TNEG
+    type: F
+    width: 10
+    default: '5.0'
+    desc: Additional run time to terminate simulation when percentage change of nodes-in-contact is zero or negative.
+  - name: TOSC
+    type: F
+    width: 10
+    default: '10.0'
+    desc: Additional run time to terminate simulation when percentage change of nodes-in-contact oscillates within a specific
+      value.
+  - name: POSC
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Percentage change to define the oscillation of percentage of nodes-in-contact.
+  - name: PDROP
+    type: F
+    width: 10
+    default: '2.0'
+    desc: Drop in percentage of nodes-in-contact from the maximum to terminate simulation after the specified termination
+      percentage has been reached.
+  - name: RILIM
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Maximum percentage change for pressure increment.
+  - name: RDLIM
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Maximum percentage change for pressure decrement.
+  - name: STR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Autojump option or strike-through time (period of time without autojump check): EQ.0: no autojump EQ.-1: autojump
+      controlled by peak pressure EQ.-2: autojump controlled by percentage of nodes in contact EQ.-3: autojump controlled
+      by both above GT.0: strike-through time, then same as STR = -3'
+- card: '4'
+  fields:
+  - name: THRES
+    type: F
+    width: 10
+    default: '5.0'
+    desc: Threshold percentage that gives the threshold value above which elements are considered for average.
+  - name: LOWER
+    type: F
+    width: 10
+    default: '90.0'
+    desc: Lower percentile of elements above the threshold value to be included for average.
+  - name: UPPER
+    type: F
+    width: 10
+    default: '99.0'
+    desc: Upper percentile of elements above the threshold value to be included for average.
+  - name: TFACT
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Strain rate speedup factor.
+  - name: NTFCT
+    type: I
+    width: 10
+    default: '10'
+    desc: Number of computing cycles to ramp up speedup.
+  - name: BOX
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Box ID or Box Set ID. See Remark 8. GT.0: Box ID; see *DEFINE_BOX. LT.0: |BOX| is box set ID; see *SET_BOX.'
+remarks: '1. Second Phase. Optionally, a second phase can be defined. In this second phase a unique set of pressure segments
+  must be defined whose pressure is controlled by LCP2. During the first phase, the pressure segments of LCP2 are inactive,
+  and likewise, during the second phase the pressure segments of the first phase are inactive. When shell elements are used,
+  the complete set of pressure segments can be repeated in the input with a sign reversal used on the load curve. When solid
+  elements are used, the pressure segments for each phase, in general, must be unique. 2. NCYCL. This is an ad hoc parameter
+  which should probably not be used. 3. Output Files. There are three output files pressure, curve1, and curve2 from the SPF
+  simulation, and they may be plotted using ASCII → superpl in LSPrePost. The file curve2 is created only if the second phase
+  is active. The time interval for writing out these files is controlled by *DATABASE_SUPERPLAS- TIC_FORMING. The files curve1
+  and curve2 contain the adjusted pressure histories calculated by SPF solver. The file pressure contains time histories of
+  scaling factor, maximal target value, averaged target value, and percentage of contact. 4. Contact. The constraint method
+  contact, *CONTACT_CONSTRAINT_- NODES_TO_SURFACE, is recommended for superplastic forming simulations since the penalty methods
+  are not as reliable when mass scaling is applied. Generally, in superplastic simulations mass scaling is used to enable
+  the calculation to be carried out in real time. 5. Averaging Algorithms. In order to reduce the oscillation in pressure,
+  the maximal target value used to adjust the pressure load is calculated by a special averaging algorithm. There are two
+  options available: a) Averaging over neighbors of element with maximum target value: In this method, the element that has
+  the maximum strain rate or other controlling variable is stored in each cycle of the computation. The elements close to
+  the element with the maximum value are searched and stored in an array. The averaged maximal target value is computed over
+  the neighboring elements. The user can input an integer number to control the level of neighbor search, which will affect
+  the total number of elements for average. Because the neighbor search is time consuming, the user can input a time interval
+  to limit the occurrence of searching. The neighbor search is conducted only when the simulation time reaches the specified
+  time or the element with maximum target value falls out of the array of neighbors. b) Averaging over elements within selective
+  range of target value: In this method, all elements that have target value above a threshold value (a threshold percentage
+  of maximum target value) are sorted according to their target value, and the elements between the user specified lower percentile
+  and upper percentile are selected to compute the average of the maximal target value. 6. Autojump. The SPF simulation can
+  be controlled by various autojump options. When autojump conditions are met, the SPF simulation will be either terminated
+  or continued from phase I to phase II simulation. The autojump check can be held inactive by setting a strikethrough time.
+  In this case the SPF simulation will continue for that period of time and only be interrupted when the percentage of nodes-in-contact
+  reaches 100% for a specified time. The available autojump conditions are: a) Peak pressure is reached and stays for certain
+  time: The peak pressure is determined by the maximum allowable scale factor and the load curve. The simulation will continue
+  for a user specified time before termination. b) User specified percentage of nodes-in-contact is reached: The simulation
+  will be terminated or continued to Phase II automatically if one of the following conditions is met: i) If the change of
+  the percentage of nodes-in-contact is zero or negative for a specified time. ii) If the percentage of nodes-in-contact oscillates
+  in a specified range for a specified time. iii) If the percentage of nodes-in-contact drops more than a specified value
+  from the maximum value recorded. iv) If the percentage of nodes-in-contact reaches a user specified stop value. 7. Computation
+  Time. In order to speed up the simulation of the superplastic forming process, we scale down the computation time. By doing
+  this we increase the strain rate allowed in the SPF process, resulting in reduced simulation time. However, caution should
+  be utilized with this speedup as it may affect the accuracy of the results. We recommend no or small strain rate speedup
+  for simulations with complex geometry or tight angles. 8. Critical Regions. If the user knows the area(s) in the workpiece
+  that are critical in the SPF process, he can use the box option to limit the region(s) where the elements are checked for
+  computing the average of the maximal target value.'
+related:
+- '*CONTACT_CONSTRAINT'
+- '*CONTACT_OPTION'
+- '*DATABASE_SUPERPLAS'
+- '*DATABASE_SUPERPLASTIC_FORMING'
+- '*DEFINE_BOX'
+- '*DEFINE_CURVE'
+- '*LOAD'
+- '*MAT_RATE_SENSITIVE_POWER'
+- '*SET_BOX'
+notes: ''

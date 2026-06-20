@@ -1,0 +1,53 @@
+keyword: '*ICFD_CONTROL_ADAPT'
+category: ICFD
+pages:
+- 367
+- 368
+purpose: This keyword will activate the adaptive mesh refinement feature. The solver will use an a-posteriori error estimator
+  to compute a new mesh size bounded by the user to satisfy a maximum perceptual global error.
+cards:
+- card: '1'
+  fields:
+  - name: MINH
+    type: F
+    width: 10
+    default: None
+    desc: Minimum mesh size allowed to the mesh generator. The resulting mesh will not have an element smaller than MINH even
+      if the minimum size does not satisfy the maximum error.
+  - name: MAXH
+    type: F
+    width: 10
+    default: none
+    desc: Maximum mesh size
+  - name: ERR
+    type: F
+    width: 10
+    default: none
+    desc: Maximum perceptual error allowed in the whole domain
+  - name: MTH
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Specify if the mesh size is computed based on function error or gradient error: EQ.0: function error EQ.1: gradient
+      error'
+  - name: NIT
+    type: I
+    width: 10
+    default: '0'
+    desc: Number of iterations before a re-meshing is forced. Default forces a re-meshing at every timestep. A negative value
+      will refer to a time dependent load curve ID.
+  - name: VAR
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Specify which variable is taken into account for the error calculation: EQ.0: Velocity, pressure and levelset function
+      are taken into account. EQ.1: Remove the levelset function from the error calculation. EQ.2: Remove the pressure from
+      the error calculation. EQ.3: Remove both pressure and levelset function. Only the fluid velocity will therefore remain.'
+  - name: KIS
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Keep initial mesh size: EQ.0: Turned Off. The remeshing process will ignore the initial mesh size in the volume.
+      EQ.1: Turned on. Whenever a remeshing occurs, the new local mesh size will not be allowed to be substantially coarser
+      than the one from the previous mesh. The object is to diminish the excessive coarsening that can occur between two remeshes.'
+notes: ''

@@ -1,0 +1,76 @@
+keyword: '*DATABASE_ALE'
+category: DATABASE
+pages:
+- 1741
+- 1743
+purpose: For each ALE group (or material), this card controls the output for element time-history variables (in a tabular
+  format that can be plotted in LS-PrePost by using the XYPlot button). It can also control d3plot output for ALE elements
+  (see Remark 3).
+cards:
+- card: '1'
+  fields:
+  - name: DTOUT
+    type: F
+    width: 10
+    default: none
+    desc: Time interval between the outputs (see Remark 3)
+  - name: SETID
+    type: I
+    width: 10
+    default: none
+    desc: 'ALE element set ID (see Remark 3). If the model is 1D (*SECTION_ALE1D), the set should be *SET_- BEAM. If the model
+      is 2D (*SECTION_ALE2D), the set should be *SET_- SHELL. If the model is 3D (*SECTION_SOLID), the set should be *SET_-
+      SOLID. VARi Variable rank in the following list: LT.0: |VARi| is the rank of the auxiliary variable to be replaced in
+      d3plot (see Remark 3)'
+- card: '2'
+  fields:
+  - name: VAR1
+    type: I
+    width: 10
+    default: '0'
+  - name: VAR2
+    type: I
+    width: 10
+    default: '0'
+  - name: VAR3
+    type: I
+    width: 10
+    default: '0'
+  - name: VAR4
+    type: I
+    width: 10
+    default: '0'
+  - name: VAR5
+    type: I
+    width: 10
+    default: '0'
+  - name: VAR6
+    type: I
+    width: 10
+    default: '0'
+  - name: VAR7
+    type: I
+    width: 10
+    default: '0'
+  - name: VAR8
+    type: I
+    width: 10
+    default: '0'
+remarks: '1. Creating .xy Files. The .xy files are created when the termination time is reached or if one of the following
+  switches (after pressing the keys Ctrl - C) stops the job: sw1, stop, quit. During the run, they can be created with the
+  switch sw2. 2. Curve Output. The .xy files are created by element. There is a curve for each ALE group (or material). A
+  curve can be added for volume averaged variables. 3. Modification of Auxiliary Variables in d3plot. If VAR1 and VAR2 are
+  input with VAR1 > 0 and VAR2 < 0, |VAR2| is a location in the auxiliary array (array listing for each element and ALE group:
+  6 stresses, plastic strain, internal energy, bulk viscosity, previous volume, history variable #1, history variable #2,...).
+  Before outputting data to d3plot, the variable at location |VAR2| is replaced by the variable at location VAR1 in the variable
+  list. For instance, if VAR1 = 10 and VAR2 = -1, then the previous volume will be output in the xx-stress spot in d3plot.
+  More than one variable can be output using this method by setting additional VARi. This is a way to control output to d3plot.
+  If this method is used, the .xy file is not output. Therefore, DTOUT is not used (see *DATABASE_EXTENT_BINARY). If SETID
+  is not provided, all the ALE elements are considered.'
+related:
+- '*DATABASE_EXTENT_BINARY'
+- '*SECTION_ALE1D'
+- '*SECTION_ALE2D'
+- '*SECTION_SOLID'
+- '*SET'
+notes: ''

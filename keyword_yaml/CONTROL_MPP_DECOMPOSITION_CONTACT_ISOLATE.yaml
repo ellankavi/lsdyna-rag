@@ -1,0 +1,39 @@
+keyword: '*CONTROL_MPP_DECOMPOSITION_CONTACT_ISOLATE'
+category: CONTROL
+pages:
+- 1537
+- 1537
+purpose: Ensures that the indicated contact interfaces are isolated on a single processor, which can lead to decreased communication.
+cards:
+- card: '1'
+  fields:
+  - name: ID1
+    type: I
+    width: 10
+    default: none
+    desc: First contact interface ID to isolate. If no contact ID's are specified, the number given here corresponds to the
+      order of the interfaces as they appear in the input, with the first being 1. ID2, ID3, ID4, ID5 Remaining interfaces
+      ID's to isolate.
+  - name: ID2
+    type: I
+    width: 10
+    default: none
+  - name: ID3
+    type: I
+    width: 10
+    default: none
+  - name: ID4
+    type: I
+    width: 10
+    default: none
+  - name: ID5
+    type: I
+    width: 10
+    default: none
+remarks: 'Up to 5 contact interfaces can be specified. The decomposition is modified as follows: First, all the elements involved
+  in the first contact interface ID are assigned to the first processor. Then all the elements involved in the second contact
+  interface ID (excluding any already assigned to processors) are assigned to the next processor, and so on. After all the
+  contact interfaces given are processed, the rest of the input is decomposed in the normal manner. This will result in each
+  of the interfaces being processed on a single processor. For small contact interfaces this can result in better parallelism
+  and decreased communication.'
+notes: ''

@@ -1,0 +1,66 @@
+keyword: '*CONTROL_PARALLEL'
+category: CONTROL
+pages:
+- 1577
+- 1579
+purpose: Control parallel processing usage by defining the number of processors and invoking the optional consistency of the
+  global vector assembly. This command applies only to shared memory parallel (SMP) LS-DYNA. It does not apply to distributed
+  memory parallel (MPP) LS-DYNA.
+cards:
+- card: '1'
+  fields:
+  - name: NCPU
+    type: I
+    width: 10
+    default: '1'
+    desc: Number of cpus used. (This parameter is disabled in 971 R5 and later versions. Set number of cpus using "ncpu ="
+      on the execution line — see Execution Syntax section of Getting Started — or on the *KEYWORD line of the input.)
+  - name: NUMRHS
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Number of right-hand sides allocated in memory: EQ.0: same as NCPU, always recommended, EQ.1: allocate only one.'
+  - name: CONST
+    type: I
+    width: 10
+    default: '2'
+    desc: 'Consistency flag. (Including "ncpu = n" on the execution line or on the *KEYWORD line of input overrides CONST.
+      The algebraic sign of n determines the consistency setting.) EQ.1 or n < 0: on (recommended) EQ.2 or n > 0: off, for
+      a faster solution (default).'
+  - name: PARA
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for parallel force assembly if CONST = 1. (Including "para =" on the execution line overrides PARA.) EQ.0:
+      off EQ.1: on (see Remark 3) EQ.2: on (see Remark 3)'
+remarks: 1. NUMHRS. It is recommended to always set NUMRHS = NCPU because then the force assembly is done in parallel which
+  greatly improves the parallel performance. Setting NUMRHS to one reduces storage by one right hand side vector for each
+  additional processor after the first. If the consistency flag is active, that is, CONST = 1, NUMRHS defaults to unity. 2.
+  Consistency. For any given problem with the consistency option off, i.e., CONST = 2, slight differences in results are seen
+  when running the same job multiple times with the same number of processors and also when varying the number of processors.
+  Comparisons of nodal accelerations often show wide discrepancies; however, it is worth noting that the results of accelerometers
+  often show insignificant variations due to the smoothing effect of the accelerometers which are generally attached to nodal
+  rigid bodies. The accuracy issues are not new and are inherent in numerical simulations of automotive crash and impact problems
+  where structural bifurcations under compressive loads are common. This problem can be easily demonstrated by using a perfectly
+  square thin-walled tubular beam of uniform cross section under a compressive load. Typically, every run on one processor
+  that includes a minor input change (i.e., element or hourglass formulation) will produces dramatically different results
+  in terms of the final shape, and, likewise, if the same problem is again run on a different brand of computer. If the same
+  problem is run on multiple processors the results can vary dramatically from run to run WITH NO INPUT CHANGE. The problem
+  here is due to the randomness of numerical round-off which acts as a trigger in a "perfect" beam. Since summations will
+  (CONST = 2) occur in a different order from run to run, the round-off is also random. The consistency flag, CONST = 1, provides
+  for identical results (or nearly so) whether one, two, or more processors are used while running in the shared memory parallel
+  (SMP) mode. This is done by requiring that all contributions to global vectors be summed in a precise order independently
+  of the number of processors used. When checking for consistent results, nodal displacements or element stresses should be
+  compared. The NODOUT and ELOUT files should be digit to digit identical. However, the GLSTAT, SECFORC, and many of the other
+  ASCII files will not be identical since the quantities in these files are summed in parallel for efficiency reasons and
+  the ordering of summation operations are not enforced. The biggest drawback of this option is the CPU cost penalty which
+  is at least 15 percent if PARA = 0 and is much less if PARA = 1 and 2 or more processors are used. Unless the PARA flag
+  is on (for non-vector processors), parallel scaling is adversely affected. The consistency flag does not apply to MPP parallel.
+  3. PARA. The PARA flag set to 1 or 2 will cause the force assembly for the consistency option to be performed in parallel
+  for the SMP version, so better scaling will be obtained. However, PARA = 1 will increase memory usage while PARA = 2 will
+  not. This flag does not apply to the MPP version. If PARA = 0, CONST = 0, and NUMRHS = NCPU, the force assembly by default
+  is done in parallel, but without consistency. The value of the flag may also be given by including "para = <value>" on the
+  execution line, and the value given in this manner will override the value of PARA in *CONTROL_PARALLEL.
+related:
+- '*KEYWORD'
+notes: ''

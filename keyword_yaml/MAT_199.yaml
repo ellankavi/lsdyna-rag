@@ -1,0 +1,173 @@
+keyword: '*MAT_199'
+category: MAT
+pages:
+- 1303
+- 1306
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density E Young's modulus
+  - name: E
+    type: F
+    width: 10
+  - name: PR
+    type: F
+    width: 10
+    desc: Poisson's ratio CPij 9 coefficients cij ′ of the first linear transformation matrix C′ CPPij 9 coefficients cij
+      ′′ of the second linear transformation matrix C′′
+- card: '2'
+  fields:
+  - name: CP12
+    type: F
+    width: 10
+  - name: CP13
+    type: F
+    width: 10
+  - name: CP21
+    type: F
+    width: 10
+  - name: CP23
+    type: F
+    width: 10
+  - name: CP31
+    type: F
+    width: 10
+  - name: CP32
+    type: F
+    width: 10
+- card: '3'
+  fields:
+  - name: CPP12
+    type: F
+    width: 10
+  - name: CPP13
+    type: F
+    width: 10
+  - name: CPP21
+    type: F
+    width: 10
+  - name: CPP23
+    type: F
+    width: 10
+  - name: CPP31
+    type: F
+    width: 10
+  - name: CPP32
+    type: F
+    width: 10
+- card: '4'
+  fields:
+  - name: CP44
+    type: F
+    width: 10
+  - name: CP55
+    type: F
+    width: 10
+  - name: CP66
+    type: F
+    width: 10
+  - name: CPP44
+    type: F
+    width: 10
+  - name: CPP55
+    type: F
+    width: 10
+  - name: CPP66
+    type: F
+    width: 10
+- card: '5'
+  fields:
+  - name: AOPT
+    type: F
+    width: 10
+    desc: 'Material axes option (see *MAT_OPTIONTROPIC_ELASTIC for details): EQ.0.0: locally orthotropic with material axes
+      determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI-'
+  - name: A
+    type: F
+    width: 10
+  - name: LCSS
+    type: I
+    width: 10
+    desc: Load curve ID or table ID for (isotropic) hardening. If LCSS is a load curve, then yield stress σ̅̅̅̅ is a function
+      of plastic strain. If LCSS is a table, then yield stress σ̅̅̅̅ is a function of plastic strain and plastic strain rate.
+      XP YP ZP Define coordinates of point P for AOPT = 1 and 4 A1, A2, A3 Components of vector a for AOPT = 2
+- card: '6'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+  - name: YP
+    type: F
+    width: 10
+  - name: ZP
+    type: F
+    width: 10
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+  - name: MACF
+    type: I
+    width: 10
+    desc: 'Material axes change flag for brick elements: EQ.1: no change (default) EQ.2: switch material axes a and b. EQ.3:
+      switch material axes a and c. EQ.4: switch material axes b and c. V1, V2, V3 Components of vector v for AOPT = 3 D1,
+      D2, D3 Components of vector d for AOPT = 2'
+- card: '7'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+  - name: V2
+    type: F
+    width: 10
+  - name: V3
+    type: F
+    width: 10
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+  - name: BETA
+    type: F
+    width: 10
+    desc: Material angle in degrees for AOPT = 3. It may be overridden on the element card; see *ELEMENT_SOLID_ORTHO.
+remarks: 'The 3D yield condition for this material can be written (see Barlat et al. [2005]) φ= φ(S̃′, S̃′′) = ∣S̃1 ′ −S̃1
+  ′′∣ a+ ∣S̃1 ′ −S̃2 ′′∣ a+ |S̃1 ′ −S̃3 ′′|a+ |S̃2 ′ −S̃1 ′′|a+ |S̃2 ′ −S̃2 ′′|a + |S̃2 ′ −S̃3 ′′|a+ |S̃3 ′ −S̃1 ′′|a+ |S̃3
+  ′ −S̃2 ′′|a+ |S̃3 ′ −S̃3 ′′|a = 4σ̅̅̅̅a with the 6 principal values S̃i ′ and S̃i ′′ (i = 1,2,3), the flow potential exponent
+  a, and the effective uniaxial yield stress σ̅̅̅̅ (defined with LCSS). The diagonal tensors S̃′ = diag(S̃1 ′ , S̃2 ′ , S̃3
+  ′ ) and S̃′′ = diag(S̃1 ′′, S̃2 ′′, S̃3 ′′) contain the principal values of s̃′ and s̃′′, which in turn result from two
+  linear transformations of the deviatoric portion of the Cauchy stress, s: s̃′ = C′s s̃′′ = C′′s with the following matrices
+  C′ = ⎣ ⎢⎢⎢⎢⎢⎢⎡0 ˗c12 ′ ˗c13 ′ 0 0 0 ˗c21 ′ 0 ˗c23 ′ 0 0 0 ˗c31 ′ ˗c32 ′ 0 0 0 0 0 0 0 ˗c44 ′ 0 0 0 0 0 0 ˗c55 ′ 0 0 0 0
+  0 0 ˗c66 ′ ⎦ ⎥⎥⎥⎥⎥⎥⎤ C′′ = ⎣ ⎢⎢⎢⎢⎢⎢⎡0 ˗c12 ′′ ˗c13 ′′ 0 0 0 ˗c21 ′′ 0 ˗c23 ′′ 0 0 0 ˗c31 ′′ ˗c32 ′′ 0 0 0 0 0 0 0 ˗c44 ′′
+  0 0 0 0 0 0 ˗c55 ′′ 0 0 0 0 0 0 ˗c66 ′′ ⎦ ⎥⎥⎥⎥⎥⎥⎤ Each transformation matrix requires 9 coefficients that must be defined
+  on Cards 2, 3, and 4 of this material model input. For identification of all 18 coefficients, uniaxial tests in several
+  directions, biaxial tests, and crystal plasticity models (for out-of-plane properties) are needed. See Barlat et al. [2005]
+  for more details and examples for parameters sets.'
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_SOLID_ORTHO'
+- '*MAT_BARLAT_YLD2004'
+- '*MAT_OPTIONTROPIC_ELASTIC'
+- '*PART'
+notes: ''

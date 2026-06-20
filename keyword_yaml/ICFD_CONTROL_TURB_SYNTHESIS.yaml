@@ -1,0 +1,38 @@
+keyword: '*ICFD_CONTROL_TURB_SYNTHESIS'
+category: ICFD
+pages:
+- 410
+- 410
+purpose: This keyword enables the user impose a divergence-free turbulent field on inlets.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: '0'
+    desc: Part ID of the surface with the turbulent velocity inlet condition. IU, IV, IW Intensity of field fluctuations over
+      x, y, and z directions, IU = u′ uavg .
+  - name: IU
+    type: F
+    width: 10
+    default: 10-3
+  - name: IV
+    type: F
+    width: 10
+    default: 10-3
+  - name: IW
+    type: F
+    width: 10
+    default: 10-3
+  - name: LS
+    type: F
+    width: 10
+    default: hmin
+    desc: Integral length scale of turbulence
+remarks: 1. If this card is not defined but a turbulent field inlet has been activated. See VAD = 4 of *ICFD_BOUNDARY_PRESCRIBED_VEL,
+  the default parameters will be used.
+related:
+- '*ICFD_BOUNDARY_PRE'
+- '*ICFD_BOUNDARY_PRESCRIBED_VEL'
+notes: ''

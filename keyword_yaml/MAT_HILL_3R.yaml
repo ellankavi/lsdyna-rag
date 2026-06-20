@@ -1,0 +1,114 @@
+keyword: '*MAT_HILL_3R'
+category: MAT
+pages:
+- 827
+- 830
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density E Young's modulus, E
+  - name: E
+    type: F
+    width: 10
+  - name: PR
+    type: F
+    width: 10
+    desc: Poisson's ratio, ν
+  - name: HR
+    type: F
+    width: 10
+    desc: 'Hardening rule: EQ.1.0: Linear (default) EQ.2.0: Exponential EQ.3.0: Load curve'
+  - name: P1
+    type: F
+    width: 10
+    desc: 'Material parameter: HR.EQ.1.0: Tangent modulus HR.EQ.2.0: k, strength coefficient for exponential hardening'
+  - name: P2
+    type: F
+    width: 10
+    desc: 'Material parameter: HR.EQ.1.0: Yield stress HR.EQ.2.0: n, exponent'
+- card: '2'
+  fields:
+  - name: R00
+    type: F
+    width: 10
+    desc: R00, Lankford parameter determined from experiments
+  - name: R45
+    type: F
+    width: 10
+    desc: R45, Lankford parameter determined from experiments
+  - name: R90
+    type: F
+    width: 10
+    desc: R90, Lankford parameter determined from experiments
+  - name: LCID
+    type: F
+    width: 10
+    desc: Load curve ID for the load curve hardening rule
+  - name: E0
+    type: F
+    width: 10
+    desc: ε0 for determining initial yield stress for exponential hardening. (default = 0.0)
+- card: '3'
+  fields:
+  - name: AOPT
+    type: F
+    width: 10
+    desc: 'Material axes option (see *MAT_OPTIONTROPIC_ELASTIC for a more complete description): EQ.0.0: Locally orthotropic
+      with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES. The material axes are
+      then rotated about the shell element normal by an angle BETA. EQ.2.0: Globally orthotropic with material axes determined
+      by the vector a defined below, as with *DEFINE_COOR-'
+- card: '4'
+  fields:
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+- card: '5'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+  - name: V2
+    type: F
+    width: 10
+  - name: V3
+    type: F
+    width: 10
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+  - name: BETA
+    type: F
+    width: 10
+    desc: Μaterial angle in degrees for AOPT = 0 and 3. It may be overridden on the element card; see *ELEMENT_SHELL_BETA.
+remarks: 'The calculated effective stress is stored in history variable #4.'
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COOR'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_SHELL_BETA'
+- '*MAT_HILL_3R'
+- '*MAT_OPTIONTROPIC_ELASTIC'
+- '*PART'
+notes: ''

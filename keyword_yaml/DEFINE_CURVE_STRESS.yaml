@@ -1,0 +1,63 @@
+keyword: '*DEFINE_CURVE_STRESS'
+category: DEFINE
+pages:
+- 1974
+- 1976
+purpose: This keyword defines a material hardening curve based on a few commonly used material hardening laws. The hardening
+  curve can also be a weighted combination of some of the laws. The load curve ID for this curve can be referenced in the
+  load curve ID field used by a specific material model. This feature is applicable to all material models with a hardening
+  curve that can be defined by a load curve using *DEFINE_CURVE.
+cards:
+- card: '1'
+  fields:
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID for the stress-strain curve to be generated.
+  - name: ITYPE
+    type: I
+    width: 10
+    default: none
+    desc: 'Type of hardening law: EQ.1: Swift power law: σ= K(e0 + εp) n , where σ is true effective stress, e0 is the residual
+      plastic strain at the initial yield point, K is a strength coefficient, εp is true effective plastic strain, and n is
+      the work hardening coefficient. EQ.2: Voce law with form: σ= σ0 + Rsat(1.0 −e−ζεp) , where σ0 is the initial yield stress,
+      Rsat is the stress differential between σ0 and the saturated stress, and ζ is a strain coefficient. EQ.3: Voce law with
+      form: σ= A−Be−Cεp,'
+  - name: P1
+    type: F
+    width: 10
+    default: none
+  - name: P2
+    type: F
+    width: 10
+    default: '1'
+  - name: P3
+    type: F
+    width: 10
+    default: none
+  - name: P4
+    type: F
+    width: 10
+    default: none
+  - name: P5
+    type: F
+    width: 10
+    default: none
+  - name: P6
+    type: F
+    width: 10
+    default: none
+    desc: K n e0
+remarks: 1. Default for P2. For ITYPE = 1, the default value (also the minimum) for P2 is 0.000001. 2. Combining Hardening
+  Laws. With ITYPE = 11, the Swift power law (ITYPE = 1) can be combined with another law through a weighted sum. To do this
+  two cards are needed with the same LCID. The first card has ITYPE = 11 in place of ITYPE = 1. This card also requires a
+  weight, w1, in the P4 field which is the weight applied to the Swift power law in the sum. The second card has the ITYPE
+  of the law that is being summed to the Swift power law. This card also requires a weight, w2, in the Pi field specified
+  for that ITYPE. The following example generates a hardening curve (LCID 90903) that is the sum of 0.5 (w1) times the Swift
+  power law and 0.8 (w2) times the Hockett- Sherby law (ITYPE = 4). This curve then has the equation σ= 0.5(350.0(0.01 + εp)
+  0.22) + 0.8 (162.2 −72.2e−4.34εp 1.2 ) .
+related:
+- '*DEFINE_CURVE'
+- '*MAT_037'
+notes: ''

@@ -1,0 +1,108 @@
+keyword: '*MAT_185'
+category: MAT
+pages:
+- 1210
+- 1213
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A8
+    width: 10
+    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: ROFLG
+    type: F
+    width: 10
+    desc: Flag for whether density is specified per unit area or volume. ROFLG = 0 specified density per unit volume (default),
+      and ROFLG = 1 specifies the density is per unit area for controlling the mass of cohesive elements with an initial volume
+      of zero.
+  - name: INTFAIL
+    type: F
+    width: 10
+    desc: The number of integration points required for the cohesive element to be deleted. If it is zero, the element won't
+      be deleted even if it satisfies the failure criterion. The value of INTFAIL may range from 1 to 4, with 1 the recommended
+      value.
+  - name: SIGMAX
+    type: F
+    width: 10
+    desc: Peak traction.
+  - name: NLS
+    type: F
+    width: 10
+    desc: Length scale (maximum separation) in the normal direction.
+  - name: TLS
+    type: F
+    width: 10
+    desc: Length scale (maximum separation) in the tangential direction.
+  - name: TLS2
+    type: F
+    width: 10
+    desc: Length scale (maximum separation) in the tear direction.
+- card: '2'
+  fields:
+  - name: LAMDA1
+    type: F
+    width: 10
+    desc: Scaled distance to peak traction (Λ1).
+  - name: LAMDA2
+    type: F
+    width: 10
+    desc: Scaled distance to beginning of softening (Λ2).
+  - name: LAMDAF
+    type: F
+    width: 10
+    desc: Scaled distance for failure (Λfail).
+  - name: STFSF
+    type: F
+    width: 10
+    desc: 'Penetration stiffness multiplier. The penetration stiffness, PS, in terms of input parameters becomes: PS = STFSF
+      × SIGMAX NLS × (LAMDA1 LAMDAF)'
+  - name: ISW
+    type: I
+    width: 10
+    desc: 'EQ. -1: initially rigid cohesive law (type I) EQ. -2: initially rigid cohesive law (type II)'
+  - name: ALPHA1
+    type: F
+    width: 10
+    desc: Ratio of maximum mode II shear traction to normal traction
+  - name: ALPHA2
+    type: F
+    width: 10
+    desc: Ratio of maximum mode III shear traction to normal traction (available in shell)
+- card: '3'
+  fields:
+  - name: DR
+    type: F
+    width: 10
+    desc: Critical rotation scale (available in shell)
+  - name: ALPHA3
+    type: F
+    width: 10
+    desc: Ratio of maximum bending moment to normal traction (available in shell)
+remarks: 'In this cohesive material model, a dimensionless separation measure λ is used, which grasps for the interaction
+  between relative displacements in normal (δ3 - mode I) and tangential (δ1, δ2 - mode II) directions (see Figure M185-1 left):
+  λ= √( δ1 TLS) 2 + ( δ2 TLS) 2 + (⟨δ3⟩ NLS) 2 where the Mc-Cauley bracket is used to distinguish between tension (δ3≥0) and
+  compression (δ3 < 0). NLS and TLS are critical values, representing the maximum separations in the interface in normal and
+  tangential direction. For stress calculation, a trilinear traction-separation law is used, which is given by (see Figure
+  M185-1 right): t(λ) = ⎩{{{⎨ {{{⎧σmax λ Λ1/Λfail λ< Λ1/Λfail σmax Λ1/Λfail < λ< Λ2/Λfail σmax 1 −λ 1 −Λ2/Λfail Λ2/Λfail <
+  λ< 1 With these definitions, the traction drops to zero when λ= 1. Then, a potential φ is defined as: φ(δ1, δ2, δ3) = NLS
+  × ∫t(λ̅̅̅) λ 0 dλ̅̅̅ Finally, tangential components (t1, t2) and normal component (t3) of the traction acting on the interface
+  in the fracture process zone are given by: t1,2 = ∂φ ∂δ1,2 = t(λ) λ δ1,2 TLS NLS TLS , t3 = ∂φ ∂δ3 = t(λ) λ δ3 NLS δ 1 2
+  3 max σ 2/ fail Λ Λ 1 / fail λ λ ( ) t λ 1/ fail Λ Λ reversible loading/unloadin g Figure M185-1. Relative displacement
+  and trilinear traction-separation law which in matrix notation is ⎣ ⎢⎡t1 t2 t3⎦ ⎥⎤= t(λ) λ ⎣ ⎢⎢⎢⎢⎢⎢⎡NLS TLS2 0 0 0 NLS TLS2
+  0 0 0 1 NLS⎦ ⎥⎥⎥⎥⎥⎥⎤ ⎣ ⎢⎡δ1 δ2 δ3⎦ ⎥⎤ In case of compression (δ3 < 0), penetration is avoided by: t3 = STFSF × σmax NLS
+  × Λ1/Λfail δ3 Loading and unloading follows the same path, i.e. this model is completely reversible. This cohesive material
+  model outputs three tractions having units of force per unit area into the D3PLOT database rather than the usual six stress
+  components. The in plane shear traction t1 along the 1-2 edge replaces the x-stress, the orthogonal in plane shear traction
+  t2 replaces the y-stress, and the traction in the normal direction t3 replaces the zstress. Used in XFEM, TLS corresponding
+  to δ2 in above equations is replaced with TLS2. Since the initially rigid cohesive law is used, element fails only when
+  the stress level reaches the SIGMAX and Λ1 is only used to define the penetration stiffness in case of crack closing (compression).'
+related:
+- '*SECTION_SHELL_XFEM'
+- '*SECTION_SOLID'
+notes: ''

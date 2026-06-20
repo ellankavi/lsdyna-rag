@@ -1,0 +1,233 @@
+keyword: '*MAT_103'
+category: MAT
+pages:
+- 710
+- 717
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified.
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density E Young's modulus
+  - name: E
+    type: F
+    width: 10
+  - name: PR
+    type: F
+    width: 10
+    desc: Poisson's ratio
+  - name: SIGY
+    type: F
+    width: 10
+    desc: Initial yield stress
+  - name: FLAG
+    type: F
+    width: 10
+    desc: 'Flag: EQ.0: Give all material parameters EQ.1: Material parameters Qr1, Cr1, Qr2, and Cr2 for pure isotropic hardening
+      (α= 1) are determined by a least squares fit to the curve or table specified by the variable LCSS. If α is input as
+      less than 1, Qr1 and Qr2 are then modified by multiplying them by the factor α, while the factors Qx1 and Qx2 are taken
+      as the product of the factor (1 −α) and the original parameters Qr1and Qr2, respectively, for pure isotropic hardening.
+      Cx1 is set equal to Cr1 and Cx2 is set equal to Cr2. α is input as variable ALPHA on Card 1. EQ.2: Use load curve directly,
+      that is, no fitting is required for the parameters Qr1, Cr1, Qr2, and Cr2. A table is not allowed and only isotropic
+      hardening is implemented. EQ.4: Use table definition directly. No fitting is required and the values for Qr1, Cr1, Qr2,
+      Cr2, Vk, and Vm are ignored. Only isotropic hardening is implemented, and this option is only available for solids.'
+  - name: LCSS
+    type: F
+    width: 10
+    desc: 'Load curve ID or Table ID. Card 2 is ignored with this option. Load Curve ID. The load curve ID defines effective
+      stress as a function of effective plastic strain. For this load curve case, viscoplasticity is modeled when the coefficients
+      Vk and Vm are provided. Table ID. The table consists of stress as a function of effective plastic strain curves indexed
+      by strain rate. See Figure M24-1. FLAG.EQ.1: Table is used to calculate the coefficients Vk and Vm. FLAG.EQ.4: Table
+      is interpolated and used directly. This option is available only for solid elements.'
+  - name: ALPHA
+    type: F
+    width: 10
+    desc: α distribution of hardening used in the curve-fitting. α= 0 is pure kinematic hardening while α= 1 provides pure
+      isotropic hardening.
+- card: '2'
+  fields:
+  - name: QR1
+    type: F
+    width: 10
+    desc: Isotropic hardening parameter Qr1
+  - name: CR1
+    type: F
+    width: 10
+    desc: Isotropic hardening parameter Cr1
+  - name: QR2
+    type: F
+    width: 10
+    desc: Isotropic hardening parameter Qr2
+  - name: CR2
+    type: F
+    width: 10
+    desc: Isotropic hardening parameter Cr2
+  - name: QX1
+    type: F
+    width: 10
+    desc: Kinematic hardening parameter Qχ1
+  - name: CX1
+    type: F
+    width: 10
+    desc: Kinematic hardening parameter Cχ1
+  - name: QX2
+    type: F
+    width: 10
+    desc: Kinematic hardening parameter Qχ2
+  - name: CX2
+    type: F
+    width: 10
+    desc: Kinematic hardening parameter Cχ2 Shell Elements Card. This card is included for shell elements.
+- card: 3a
+  fields:
+  - name: VK
+    type: F
+    width: 10
+    desc: Viscous material parameter Vk
+  - name: VM
+    type: F
+    width: 10
+    desc: Viscous material parameter Vm F F for brick (default = 1/2) G G for brick (default = 1/2) H H for brick (default
+      = 1/2) L L for brick (default = 3/2) M M for brick (default = 3/2) N N for brick (default = 3/2)
+  - name: R00
+    type: F
+    width: 10
+    desc: R00 for shell (default = 1.0)
+  - name: R45
+    type: F
+    width: 10
+    desc: R45 for shell (default = 1.0)
+  - name: R90
+    type: F
+    width: 10
+    desc: R90 for shell (default = 1.0)
+- card: 3b
+  fields:
+  - name: VK
+    type: F
+    width: 10
+    desc: Viscous material parameter Vk
+  - name: VM
+    type: F
+    width: 10
+    desc: Viscous material parameter Vm F F for brick (default = 1/2) G G for brick (default = 1/2) H H for brick (default
+      = 1/2) L L for brick (default = 3/2) M M for brick (default = 3/2) N N for brick (default = 3/2)
+  - name: F
+    type: F
+    width: 10
+  - name: G
+    type: F
+    width: 10
+  - name: H
+    type: F
+    width: 10
+  - name: L
+    type: F
+    width: 10
+  - name: M
+    type: F
+    width: 10
+  - name: N
+    type: F
+    width: 10
+- card: '4'
+  fields:
+  - name: AOPT
+    type: F
+    width: 10
+    desc: 'Material axes option (see MAT_OPTION TROPIC_ELASTIC for a more complete description): EQ.0.0: Locally orthotropic
+      with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES, and then, for shells
+      only, rotated about the shell element normal by an angle BETA EQ.1.0: Locally orthotropic with material axes determined
+      by a point in space and the global location of the element center; this is the a-direction. This option is for solid
+      elements only. EQ.2.0: Globally orthotropic with material axes determined by vectors defined below, as with *DEFINE_COORDI-'
+  - name: FAIL
+    type: F
+    width: 10
+    desc: 'Failure flag: LT.0.0: User defined failure subroutine is called to determine failure. This is subroutine named,
+      MATUSR_103, in'
+  - name: NUMINT
+    type: F
+    width: 10
+    desc: Number of integration points which must fail before element deletion. If zero, all points must fail. This option
+      applies to shell elements only. For the case of one point shells, NUMINT should be set to a value that is less than
+      the number of through thickness integration points. Nonphysical stretching can sometimes appear in the results if all
+      integration points have failed except for one point away from the midsurface because unconstrained nodal rotations will
+      prevent strains from developing at the remaining integration point. In fully integrated shells, similar problems can
+      occur.
+  - name: MACF
+    type: I
+    width: 10
+    desc: 'Material axes change flag for brick elements: EQ.1: No change, default EQ.2: Switch material axes a and b EQ.3:
+      Switch material axes a and c EQ.4: Switch material axes b and c'
+- card: '5'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+  - name: YP
+    type: F
+    width: 10
+  - name: ZP
+    type: F
+    width: 10
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+- card: '6'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+  - name: V2
+    type: F
+    width: 10
+  - name: V3
+    type: F
+    width: 10
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+  - name: BETA
+    type: F
+    width: 10
+    desc: Material angle in degrees for AOPT = 0 (shells only) and AOPT = 3. BETA may be overridden on the element card; see
+      *ELEMENT_SHELL_BETA and *ELEMENT_SOLID_ORTHO.
+remarks: 'The uniaxial stress-strain curve is given on the following form σ(εeff p, ε̇eff p) = σ0 + Qr1[(1 −exp(−Cr1εeff p))]
+  + Qr2[1 −exp(−Cr2εeff p)] + Qχ1[(1 −exp(−Cχ1εeff p))] + Qχ2[(1 −exp(−Cχ2εeff p))] + Vkε̇eff pVm For bricks the following
+  yield criteria is used F(σ22 −σ33)2 + G(σ33 −σ11)2 + H(σ11 −σ22)2 + 2Lσ23 2 + 2Mσ31 2 + 2Nσ12 2 = [σ(εeff p, ε̇eff p)] 2
+  where εeff p is the effective plastic strain and ε̇eff p is the effective plastic strain rate. For shells the anisotropic
+  behavior is given by R00, R45 and R90. The model will work when the three first parameters in Card 3 are given values. When
+  Vk= 0, the material will behave elasto-plastically. Default values are given by: F= G= H= 1 2 L= M= N= 3 2 R00 = R45 = R90
+  = 1 Strain rates are accounted for using the Cowper and Symonds model which scales the yield stress with the factor: 1 +
+  ( ε̇eff p C) 1 p ⁄ To convert these constants set the viscoelastic constants, Vk and Vm, to the following values: Vk= (1
+  C) 1 p Vm= 1 p If LCSS is nonzero, substitute the initial, quasi-static yield stress for SIGY in the equation for Vk above.
+  This model properly treats rate effects. The viscoplastic rate formulation is an option in other plasticity models in LS-DYNA,
+  such as *MAT_003 and *MAT_024, invoked by setting the parameter VP to 1.'
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_SHELL_BETA'
+- '*ELEMENT_SOLID_ORTHO'
+- '*MAT_003'
+- '*MAT_024'
+notes: ''

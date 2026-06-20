@@ -1,0 +1,50 @@
+keyword: '*AIRBAG_LOAD_CURVE'
+category: AIRBAG
+pages:
+- 428
+- 429
+purpose: ''
+cards:
+- card: '3'
+  fields:
+  - name: STIME
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Time at which pressure is applied. LCID is offset by this amount.
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID defining pressure as a function of time; see *DEFINE_CURVE.
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Initial density of gas (ignored if LCID > 0)
+  - name: PE
+    type: F
+    width: 10
+    default: none
+    desc: Ambient pressure (ignored if LCID > 0)
+  - name: P0
+    type: F
+    width: 10
+    default: none
+    desc: Initial gauge pressure (ignored if LCID > 0) T Gas Temperature (ignored if LCID > 0)
+  - name: T
+    type: F
+    width: 10
+    default: none
+  - name: T0
+    type: F
+    width: 10
+    default: none
+    desc: Absolute zero on temperature scale (ignored if LCID > 0)
+remarks: Within this simple model the control volume is inflated with a pressure defined as a function of time or calculated
+  using the following equation if LCID = 0. Ptotal = Cρ(T−T0) Pgauge = Ptotal −Pambient The pressure is uniform throughout
+  the control volume.
+related:
+- '*AIRBAG_INTERACTION'
+- '*DEFINE_CURVE'
+notes: ''

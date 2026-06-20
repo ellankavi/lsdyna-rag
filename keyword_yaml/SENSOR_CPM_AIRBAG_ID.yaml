@@ -1,0 +1,46 @@
+keyword: '*SENSOR_CPM_AIRBAG_ID'
+category: SENSOR
+pages:
+- 3158
+- 3159
+purpose: This command will associate a CPM airbag with a sensor switch (see *SENSOR_SWITCH). When the condition flag is raised,
+  the specified CPM airbag will deploy. All time dependent curves used for the CPM airbag are shifted by the activation time
+  including the *AIRBAG_PARTICLE curves for the inflator and vent as well as the *MAT_FABRIC curves for TSRFAC.
+cards:
+- card: '1'
+  fields:
+  - name: CPMID
+    type: I
+    width: 10
+    desc: Bag ID of *AIRBAG_PARTICLE_ID
+  - name: SWITID
+    type: I
+    width: 10
+    desc: Switch ID of *SENSOR_SWITCH
+  - name: TBIRTH
+    type: F
+    width: 10
+    desc: If SWITID is set, TBIRTH is not active. If SWITID is 0, TBIRTH is the activation time for the bag with ID = CPMID.
+      All of the time dependent curves that are used in this bag will be offset by the
+  - name: TDEATH
+    type: F
+    width: 10
+    desc: Disable the CPMID bag when the simulation time exceeds this value.
+  - name: TDR
+    type: F
+    width: 10
+    desc: If TDR is greater than 0 the bag with ID = CPMID will be rigid starting at first cycle and switch to deformable
+      at time TDR.
+  - name: DEFPS
+    type: I
+    width: 10
+    desc: Part set ID specifiying which parts of the bag with ID = CPMID are deformable.
+  - name: RBPID
+    type: I
+    width: 10
+    desc: Part ID of the master rigid body to which the part is merged.
+related:
+- '*AIRBAG_PARTICLE_ID'
+- '*MAT_FABRIC'
+- '*SENSOR_SWITCH'
+notes: ''

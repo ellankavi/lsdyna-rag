@@ -1,0 +1,149 @@
+keyword: '*PART_COMPOSITE_LONG'
+category: PART
+pages:
+- 2985
+- 2994
+purpose: The following input provides a simplified method of defining a composite material model for shell elements and thick
+  shell (TSHELL) elements that eliminates the need for user defined integration rules and part ID's for each composite layer.
+  When *PART_COMPOSITE is used, a section definition, *SECTION_SHELL or *SECTION_- TSHELL, and integration rule definition,
+  *INTEGRATION_SHELL, are unnecessary. Using *PART_COMPOSITE, the user specifies layer thicknesses, and integration points
+  reside at the mid-points of layers. Integration is by the trapezoidal rule. So while *PART_COMPOSITE is more straightforward
+  than *INTEGRATION_SHELL, it does not offer the same generality as *INTEGRATION_SHELL in terms of defining an integration
+  rule.
+cards:
+- card: '1'
+  fields:
+  - name: HEADING
+    type: C
+    width: 10
+    default: none
+    desc: Heading for the part
+- card: '3'
+  fields:
+  - name: FS
+    type: F
+    width: 10
+    desc: Static coefficient of friction. The functional coefficient is assumed to be dependent on the relative velocity vrel
+      of the surfaces in contact as μc= FD + (FS −FD)e−DC×∣vrel∣.
+  - name: FD
+    type: F
+    width: 10
+    desc: Dynamic coefficient of friction. The functional coefficient is assumed to be dependent on the relative velocity
+      vrel of the surfaces in contact as μc= FD + (FS −FD)e−DC×∣vrel∣.
+  - name: DC
+    type: F
+    width: 10
+    desc: Exponential decay coefficient. The functional coefficient is assumed to be dependent on the relative velocity vrel
+      of the surfaces in contact as μc= FD + (FS −FD)e−DC×∣vrel∣.
+  - name: VC
+    type: F
+    width: 10
+    desc: Coefficient for viscous friction. This is necessary to limit the friction force to a maximum. A limiting force is
+      computed Flim = VC × Acont. Acont being the area of the segment contacted by the node in contact. The suggested value
+      for VC is to use the yield stress in shear VC = σo√3 ⁄ where σ0 is the yield stress of the contacted material.
+  - name: OPTT
+    type: F
+    width: 10
+    desc: Optional contact thickness. This applies to shells only.
+  - name: SFT
+    type: F
+    width: 10
+    desc: Optional thickness scale factor for PART ID in automatic contact (scales true thickness). This option applies only
+      to contact with shell elements. True thickness is the element thickness of the shell elements.
+  - name: SSF
+    type: F
+    width: 10
+    desc: Scale factor on default slave penalty stiffness for this PART ID whenever it appears in the contact definition.
+      If zero, SSF is taken as unity.
+- card: 4a
+  fields:
+  - name: MID1
+    type: I
+    width: 10
+  - name: THICK1
+    type: F
+    width: 10
+  - name: B1
+    type: F
+    width: 10
+  - name: TMID1
+    type: I
+    width: 10
+  - name: MID2
+    type: I
+    width: 10
+  - name: THICK2
+    type: F
+    width: 10
+  - name: B2
+    type: F
+    width: 10
+  - name: TMID2
+    type: I
+    width: 10
+- card: 4b
+  fields:
+  - name: MID1
+    type: I
+    width: 10
+  - name: THICK1
+    type: F
+    width: 10
+  - name: B1
+    type: F
+    width: 10
+  - name: TMID1
+    type: I
+    width: 10
+  - name: PLYID1
+    type: I
+    width: 10
+  - name: SHRFAC1
+    type: F
+    width: 10
+remarks: 1. Orthotropic Materials. In cases where there is more than one orthotropic material model referenced by *PART_COMPOSITE,
+  the orthotropic material orientation parameters (AOPT, BETA, and associated vectors) from the material model of the first
+  orthotropic integration point apply to all the orthotropic integration points. AOPT, BETA, etc. input for materials of subsequent
+  integration points are ignored. Bi, not to be confused with BETA, is applied into account for each integration point. 2.
+  SHRF Field and Zero Traction Condition. Thick shell formulations 1, 2, and 3, and all shell formulations, except for BCIZ
+  and DK elements, are based on first order shear deformation theory that yields constant transverse shear strains which violates
+  the condition of zero traction on the top and bottom surfaces of the shell. For these elements, setting SHRF = 0.83333 will
+  compensate for this error and result in the correct transverse shear deformation, so long as all layers have the same transverse
+  stiffness. SHRF is not used by thick shell forms 3, 5, or 7 except for materials 33, 36, 133, 135, and 243. 3. Thick Shell
+  5 or 6 and Shear Stress. When thick shell formulation 5 and 6 are used, LS-Dyna will use either a parabolic transverse shear
+  stress distribution when TSHEAR = 0 or a constant shear stress distribution when TSHEAR = 1. The parabolic option is recommended
+  when elements are used in a single layer to model a plate or beam. The constant option may be better when elements are stacked
+  so there are two or more elements through the thickness. 4. Laminated Shear Stress Theory to Minimize Discontinuities. For
+  composites that have a transverse shear stiffness that varies by layer, laminated shell theory, activated by LAMSHT on *CONTROL_SHELL,
+  will correct the transverse shear stress to minimize stress discontinuities between layers and at the bottom and top surfaces
+  by imposing a parabolic transverse shear stress. SHRF should be set to the default value of 1.0 when the shear stress distribution
+  is parabolic. If thick shells are stacked so that there is more than one element through the thickness of a plate or beam
+  model, setting TSHEAR = 1 will cause a constant shear stress distribution which may be more accurate than parabolic. The
+  TSHEAR parameter is available for all thick shell forms when laminated shell theory is active. Alternatively, a scale factor
+  can be defined for transverse shear stress in each layer of shell or thick shell composites using the SHRFAC parameter.
+  The inputted SHRFAC values are normalized so that overall shear stiffness is unaffected by the distribution. Therefore,
+  only the ratio of parameter values is significant. 5. Assignment of Zero Thickness to Integration Points. The ability to
+  assign zero thickness integration points in the stacking sequence allows the number of integration points to remain constant
+  even as the number of physical plies varies from part to part and eases post-processing since a particular integration point
+  corresponds to a physical ply. Such a capability is important when one or more of the physical plies are not continuous
+  across a composite structure. To represent a missing ply in *PART_COMPOSITE, set THICKi to 0.0 for the corresponding integration
+  point and additionally, set either MID = -1 or, if the LONG option is used, set PLYID to any nonzero value. When the number
+  of physical plies varies from element to element in a part, one can assign zero thickness to integration points in exactly
+  the same manner as described above but on an element-by-element basis using *ELEMENT_- SHELL_COMPOSITE(_LONG) or *ELMENT_TSHELL_COMPOSITE.
+  When postprocessing the results using LS-PrePost version 4.5, read both the keyword deck and d3plot database into the code
+  and then select Option →N/A gray fringe. Then, when viewing fringe plots for a particular integration point (FriComp → IPt
+  → intpt#), the element will be grayed out if the selected integration point is missing (or has zero thickness) in that element.
+related:
+- '*CONTACT'
+- '*CONTROL_CONTACT'
+- '*CONTROL_SHELL'
+- '*ELEMENT_SHELL_COMPOSITE'
+- '*ELEMENT_SHELL_THICKNESS'
+- '*ELEMENT_TSHELL_COMPOSITE'
+- '*ELMENT_TSHELL_COMPOSITE'
+- '*HOURGLASS'
+- '*INTEGRATION_SHELL'
+- '*MAT'
+- '*PART'
+- '*SECTION_SHELL'
+notes: ''

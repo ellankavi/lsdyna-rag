@@ -1,0 +1,33 @@
+keyword: '*EM_EOS_TABULATED2'
+category: EM
+pages:
+- 271
+- 271
+purpose: Define the electrical conductivity as a function of time by using a load curve.
+cards:
+- card: '1'
+  fields:
+  - name: EOSID
+    type: I
+    width: 10
+    default: none
+    desc: ID of the EM_EOS
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID, Define Function ID, Table ID or Table 2D ID.
+  - name: IFLAG
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Only used is a Table ID or a Table 2D ID is given in LCID EQ.0: Gives load curve ID function of temperature. Load
+      curves give conductivity function of material''s density. EQ.1: Gives load curve ID function of material''s density.
+      Load curves give conductivity function of temperature.'
+remarks: '1. The load curve describes the electrical conductivity (ordinate) vs the time (abscissa). The user needs to make
+  sure the time and the electrical conductivity given by the load curve are in the correct units. Also, it is advised to give
+  some bounds to the load curve (conductivities at t = 0 at after a long time) to avoid bad extrapolations of the conductivity
+  if the run time gets out of the load curve bounds. 2. LCID can also refer to a DEFINE FUNCTION. If a DEFINE_FUNCTION is
+  used, the following parameters are allowed: f(vx, vy, vz, temp, pres, vol, mass, Ex, Ey, Ez, Bx, By, Bz, Fx, Fy, Fz, JHrate,
+  time). Fx, Fy, Fz refers to the Lorentz force vector.'
+notes: ''

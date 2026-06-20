@@ -1,0 +1,127 @@
+keyword: '*CONTROL_SOLID'
+category: CONTROL
+pages:
+- 1640
+- 1643
+purpose: Provides controls for solid element response.
+cards:
+- card: '1'
+  optional: true
+  fields:
+  - name: ESORT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Automatic sorting of tetrahedral and pentahedral elements to avoid use of degenerate formulations for these shapes.
+      See *SECTION_SOLID. EQ.0: No sorting (default) EQ.1: Sort tetrahedron to type 10; pentahedron to type 15;'
+  - name: FMATRX
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Default method used in the calculation of the deformation gradient matrix. EQ.1: Update incrementally in time.
+      This is the default for explicit. EQ.2: Directly compute F. This is the default for implicit and implicit/explicit switching.'
+  - name: NIPTETS
+    type: I
+    width: 10
+    default: '4'
+    desc: Number of integration points used in the quadratic tetrahedron elements. Either 4 or 5 can be specified. This option
+      applies to the types 4, 16, and 17 tetrahedron elements.
+  - name: SWLOCL
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Output option for stresses in solid elements used as spot welds with material *MAT_SPOTWELD. Affects elout, d3plot,
+      d3part, etc. EQ.1: Stresses in global coordinate system (default) EQ.2: Stresses in element coordinate system'
+  - name: PSFAIL
+    type: I
+    width: 10
+    default: '0'
+    desc: Solid element erosion from negative volume is limited only to solid elements in the part set indicated by PSFAIL.
+      This is similar to setting ERODE = 1 in *CONTROL_TIMESTEP except that it is not global.
+  - name: T10JTOL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Tolerance for Jacobian in 4-point 10-noded quadratic tetrahedra (type 16). If the quotient between the minimum and
+      maximum
+  - name: ICOH
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Breaking LS-DYNA convention ICOH is interpreted digit-wise, namely as, ICOH = [LK] = K+ 10 × L . The first digit,
+      in the one''s place, which we shall call K is interpreted as follows: K.EQ.0: No cohesive element deletion due to neighbor
+      failure. K.EQ.1: Solid elements having ELFORM = 19 – 22 will be eroded when neighboring shell or solid elements fail.
+      This works for nodewise connected parts and tied contacts. The second digit, in the ten''s place is, which we shall
+      call L is interpreted as stated below. Note that if ICOH is less than 10 (having a single digit) then L defaults to
+      zero. L.EQ.0: Default stable time step estimate, which is computed from the stiffness and the nodal masses of the top
+      and bottom as with discrete elements. L.EQ.1: Most conservative (smallest) stable time step estimate. This method calculates
+      mass by integrating the density. L.EQ.2: Intermediate stable time step estimate. Same as the default except reduced
+      by a factor of 1/√2 corresponding to halving the masses.'
+  - name: TET13K
+    type: I
+    width: 10
+    default: '0'
+    desc: Set to 1 to invoke a consistent tangent stiffness matrix for the pressure averaged tetrahedron (type 13). This feature
+      is available only for the implicit integrator and it is not supported in the MPP/MPI version. This element type averages
+      the volumetric strain over adjacent elements to alleviate volumetric locking; therefore, the corresponding material
+      tangent stiffness should be treated accordingly. In contrast to a hexahedral mesh where a node usually connects to fewer
+      than 8 elements, tetrahedral meshes offer no such regularity. Consequently, for nonlinear implicit analysis matrix assembly
+      is computationally expensive, so this option is recommended only for linear or eigenvalue analysis to exploit the stiffness
+      characteristics of the type 13
+- card: '2'
+  optional: true
+  fields:
+  - name: PM1
+    type: I
+    width: 10
+    default: none
+  - name: PM2
+    type: I
+    width: 10
+    default: none
+  - name: PM3
+    type: I
+    width: 10
+    default: none
+  - name: PM4
+    type: I
+    width: 10
+    default: none
+  - name: PM5
+    type: I
+    width: 10
+    default: none
+  - name: PM6
+    type: I
+    width: 10
+    default: none
+  - name: PM7
+    type: I
+    width: 10
+    default: none
+  - name: PM8
+    type: I
+    width: 10
+    default: none
+  - name: PM9
+    type: I
+    width: 10
+    default: none
+  - name: PM10
+    type: I
+    width: 10
+    default: none
+- card: '3'
+  fields:
+  - name: TET13V
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Choice of type 13 solid implementation: EQ.0: Efficient version (default). With the single precision version of
+      LS-DYNA, a little noise in the solution for elements that are moving long distances with rigid body motion could be
+      observed. EQ.1: More accurate version (smoother results) with an additional cost of about 15%.'
+related:
+- '*CONTROL_TIMESTEP'
+- '*MAT_SPOTWELD'
+- '*SECTION_SOLID'
+notes: ''

@@ -1,0 +1,183 @@
+keyword: '*MAT_067'
+category: MAT
+pages:
+- 520
+- 525
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density; see also volume in *SECTION_BEAM.
+  - name: LCIDTR
+    type: F
+    width: 10
+    desc: Load curve ID defining translational force resultant along local raxis as a function of relative translational displacement;
+      see Remarks 1 and 3 and Figure M67-1.
+  - name: LCIDTS
+    type: F
+    width: 10
+    desc: Load curve ID defining translational force resultant along local saxis as a function of relative translational displacement.
+  - name: LCIDTT
+    type: F
+    width: 10
+    desc: Load curve ID defining translational force resultant along local taxis as a function of relative translational displacement.
+  - name: LCIDRR
+    type: F
+    width: 10
+    desc: Load curve ID defining rotational moment resultant about local raxis as a function of relative rotational displacement.
+  - name: LCIDRS
+    type: F
+    width: 10
+    desc: Load curve ID defining rotational moment resultant about local saxis as a function of relative rotational displacement.
+  - name: LCIDRT
+    type: F
+    width: 10
+    desc: Load curve ID defining rotational moment resultant about local taxis as a function of relative rotational displacement.
+- card: '2'
+  fields:
+  - name: LCIDTDR
+    type: F
+    width: 10
+    desc: Load curve ID defining translational damping force resultant along local r-axis as a function of relative translational
+      velocity.
+  - name: LCIDTDS
+    type: F
+    width: 10
+    desc: Load curve ID defining translational damping force resultant along local s-axis as a function of relative translational
+      velocity.
+  - name: LCIDTDT LCIDRDR LCIDRDS LCIDRDT
+    type: F
+    width: 10
+  - name: null
+    type: F
+    width: 10
+  - name: null
+    type: F
+    width: 10
+  - name: null
+    type: F
+    width: 10
+- card: '3'
+  fields:
+  - name: FOR
+    type: F
+    width: 10
+    desc: Preload force in r-direction (optional).
+  - name: FOS
+    type: F
+    width: 10
+    desc: Preload force in s-direction (optional).
+  - name: FOT
+    type: F
+    width: 10
+    desc: Preload force in t-direction (optional).
+  - name: MOR
+    type: F
+    width: 10
+    desc: Preload moment about r-axis (optional).
+  - name: MOS
+    type: F
+    width: 10
+    desc: Preload moment about s-axis (optional).
+  - name: MOT
+    type: F
+    width: 10
+    desc: Preload moment about t-axis (optional).
+- card: '4'
+  fields:
+  - name: FFAILR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional failure parameter. If zero, the corresponding force, Fr, is not considered in the failure calculation.
+      See Remark 4.
+  - name: FFAILS
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional failure parameter. If zero, the corresponding force, Fs, is not considered in the failure calculation.
+  - name: FFAILT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional failure parameter. If zero, the corresponding force, Ft, is not considered in the failure calculation.
+  - name: MFAILR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional failure parameter. If zero, the corresponding moment, Mr, is not considered in the failure calculation.
+  - name: MFAILS
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional failure parameter. If zero, the corresponding moment, Ms, is not considered in the failure calculation.
+  - name: MFAILT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional failure parameter. If zero, the corresponding moment, Mt, is not considered in the failure calculation.
+- card: '5'
+  fields:
+  - name: UFAILR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional failure parameter. If zero, the corresponding displacement, ur, is not considered in the failure calculation.
+      See Remark 4.
+  - name: UFAILS
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional failure parameter. If zero, the corresponding displacement, us, is not considered in the failure calculation.
+  - name: UFAILT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional failure parameter. If zero, the corresponding displacement, ut, is not considered in the failure calculation.
+  - name: TFAILR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional failure parameter. If zero, the corresponding rotation, θr, is not considered in the failure calculation.
+  - name: TFAILS
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional failure parameter. If zero, the corresponding rotation, θs, is not considered in the failure calculation.
+  - name: TFAILT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional failure parameter. If zero, the corresponding rotation, θt, is not considered in the failure calculation.
+remarks: '1. Null Load Curve IDs. For null load curve IDs, no forces are computed. 2. Discrete Beam Formulation. The formulation
+  of the discrete beam (type 6) assumes that the beam is of zero length and requires no orientation node. A small distance
+  between the nodes joined by the beam is permitted. The local coordinate system which determines (r, s, t) is given by the
+  coordinate ID (see *DEFINE_COORDINATE_OPTION) in the cross-sectional input (see *SECTION_BEAM) where the global system is
+  the default. The local coordinate system axes can rotate with either node of the beam or an average rotation of both nodes
+  (see SCOOR variable in *SECTION_BEAM). 3. Tension and Compression. If different behavior in tension and compression is desired
+  in the calculation of the force resultants, the load curve(s) must be defined in the negative quadrant starting with the
+  most negative displacement then increasing monotonically to the most positive. If the load curve behaves similarly in tension
+  and compression, define only the positive quadrant. Whenever displacement values fall outside of the defined range, the
+  resultant forces will be extrapolated. Figure M67-1 depicts a typical load curve for a force resultant. Load curves used
+  for determining the damping forces and moment resultants always act identically in tension and compression, since DISPLACEMENT
+  | | DISPLACEMENT (a) (b) RESULTANT RESULTANT Figure M67-1. The resultant forces and moments are determined by a table lookup.
+  If the origin of the load curve is at [0,0] as in (b) and tension and compression responses are symmetric. only the positive
+  quadrant values are considered, that is, start the load curve at the origin [0,0]. 4. Failure. Catastrophic failure based
+  on force resultants occurs if the following inequality is satisfied. ( Fr Frfail) 2 + ( Fs Fsfail) 2 + ( Ft Ft fail) 2 +
+  ( Mr Mrfail) 2 + ( Ms Msfail) 2 + ( Mt Mt fail) 2 −1. ≥0 . After failure the discrete element is deleted. Likewise, catastrophic
+  failure based on displacement resultants occurs if the following inequality is satisfied: ( ur urfail) 2 + ( us usfail)
+  2 + ( ut ut fail) 2 + ( θr θrfail) 2 + ( θs θsfail) 2 + ( θt θt fail) 2 −1. ≥0 . After failure the discrete element is deleted.
+  If failure is included, either or both of the criteria may be used. 5. Rotational Displacement. Rotational displacement
+  is measured in radians.'
+related:
+- '*DEFINE_COORDINATE_OPTION'
+- '*PART'
+- '*SECTION_BEAM'
+notes: ''

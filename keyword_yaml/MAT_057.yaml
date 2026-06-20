@@ -1,0 +1,126 @@
+keyword: '*MAT_057'
+category: MAT
+pages:
+- 469
+- 473
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density E Young's modulus used in tension. For implicit problems E is set to the initial slope of load curve
+      LCID.
+  - name: E
+    type: F
+    width: 10
+    default: none
+  - name: LCID
+    type: F
+    width: 10
+    default: none
+    desc: Load curve ID (see *DEFINE_CURVE) or table ID defining the nominal stress as a function of nominal strain. If a
+      table is used, a family of curves is defined each corresponding to a discrete temperature; see *DEFINE_TABLE.
+  - name: TC
+    type: F
+    width: 10
+    default: '1020'
+    desc: Cut-off for the nominal tensile stress, τi.
+  - name: HU
+    type: F
+    width: 10
+    default: '1.'
+    desc: Hysteretic unloading factor between 0.0 and 1.0 (default = 1.0, that is, no energy dissipation); see also Figure
+      M57-1.
+  - name: BETA
+    type: F
+    width: 10
+    default: none
+    desc: Decay constant to model creep in unloading, β.
+  - name: DAMP
+    type: F
+    width: 10
+    default: '0.05'
+    desc: 'Viscous coefficient (.05 < recommended value < .50) to model damping effects. LT.0.0: |DAMP| is the load curve
+      ID, which defines the damping constant as a function of the maximum strain in compression defined as: εmax = max(1 −λ1,
+      1 −λ2, 1. −λ3) . In tension, the damping constant is set to the value corresponding to the strain at 0.0. The abscissa
+      should be defined from 0.0 to 1.0.'
+- card: '2'
+  fields:
+  - name: SHAPE
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Shape factor for unloading. Active for nonzero values of the hysteretic unloading factor. Values less than one reduces
+      the energy dissipation and greater than one increases dissipation; see also Figure M57-1.
+  - name: FAIL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Failure option after cutoff stress is reached: EQ.0.0: tensile stress remains at cut-off value. EQ.1.0: tensile
+      stress is reset to zero.'
+  - name: BVFLAG
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Bulk viscosity activation flag: EQ.0.0: no bulk viscosity (recommended) EQ.1.0: bulk viscosity active'
+  - name: ED
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional Young's relaxation modulus, Ed, for rate effects.
+  - name: BETA1
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional decay constant, β1.
+  - name: KCON
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Stiffness coefficient for contact interface stiffness. If undefined the maximum slope in the stress as a function
+      of strain curve is used. When the maximum slope is taken for the contact, the time step size for this material is reduced
+      for stability. In some cases, Δt may be significantly smaller, so defining a reasonable stiffness is recommended.
+  - name: REF
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Use reference geometry to initialize the stress tensor. The reference geometry is defined by the keyword: *INITIAL_-
+      FOAM_REFERENCE_GEOMETRY. EQ.0.0: off EQ.1.0: on Material Formulation: The compressive behavior is illustrated in Figure
+      M57-1 where hysteresis upon unloading is shown. This behavior under uniaxial loading is assumed not to significantly
+      couple in the transverse directions. In tension the material behaves in a linear fashion until tearing occurs. Although
+      our implementation may be somewhat unusual, it was motivated by Storakers [1986].'
+remarks: '1. Decay Constant and Hysteretic Unloading. When hysteretic unloading is used the reloading will follow the unloading
+  curve if the decay constant, β, is set to zero. If β is nonzero the decay to the original loading curve is governed by the
+  expression: 1 −e−βt . 2. Bulk Viscosity. The bulk viscosity, which generates a rate dependent pressure, may cause an unexpected
+  volumetric response and, consequently, it is optional with this model. 3. Hysteretic Unloading Factor. The hysteretic unloading
+  factor results in the unloading curve to lie beneath the loading curve as shown in Figure M57-1 This unloading provides
+  energy dissipation which is reasonable in certain kinds of foam. 4. Output. Note that since this material has no effective
+  plastic strain, the internal energy per initial volume is written into the output databases. 5. Rate Effects. Rate effects
+  are accounted for through linear viscoelasticity by a convolution integral of the form σij r= ∫gijkl t 0 (t−τ) ∂εkl ∂τdτ
+  , where gijkl(t−τ) is the relaxation function. The stress tensor, σij r, augments the stresses determined from the foam,
+  σij f; consequently, the final stress, σij, is taken as the summation of the two contributions: σij= σij f+ σij r . Since
+  we wish to include only simple rate effects, the relaxation function is represented by one term from the Prony series: g(t)
+  = α0 + ∑αm N m=1 e−βmt given by, g(t) = Ede−β1t . This model is effectively a Maxwell fluid which consists of a damper and
+  spring in series. We characterize this in the input by a Young''s modulus, Ed, and decay constant, β1. The formulation is
+  performed in the local system of principal stretches where only the principal values of stress are computed and triaxial
+  coupling is avoided. Consequently, the one-dimensional nature of this foam material is unaffected by this addition of rate
+  effects. The addition of rate effects necessitates twelve additional history variables per integration point. The cost and
+  memory overhead of this model comes primarily from the need to "remember" the local system of principal stretches. 6. Time
+  Step Size. The time step size is based on the current density and the maximum of the instantaneous loading slope, E, and
+  KCON. If KCON is undefined, the maximum slope in the loading curve is used instead.'
+related:
+- '*DATABASE_EXTENT'
+- '*DEFINE_CURVE'
+- '*DEFINE_TABLE'
+- '*INITIAL'
+- '*MAT_LOW_DENSITY_FOAM'
+- '*PART'
+notes: ''

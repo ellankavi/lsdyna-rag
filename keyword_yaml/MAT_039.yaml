@@ -1,0 +1,57 @@
+keyword: '*MAT_039'
+category: MAT
+pages:
+- 427
+- 428
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density E Young's modulus
+  - name: E
+    type: F
+    width: 10
+  - name: PR
+    type: F
+    width: 10
+    desc: Poisson's ratio
+  - name: SIGY
+    type: F
+    width: 10
+    desc: Yield stress
+  - name: ETAN
+    type: F
+    width: 10
+    desc: Plastic hardening modulus; see Remarks for MAT 37. R Anisotropic hardening parameter; see Remarks for MAT 37.
+  - name: R
+    type: F
+    width: 10
+  - name: HLCID
+    type: F
+    width: 10
+    desc: Load curve ID defining effective stress as a function of effective plastic strain. The yield stress and hardening
+      modulus are ignored with this option.
+- card: '2'
+  fields:
+  - name: LCFLD
+    type: F
+    width: 10
+    desc: Load curve ID defining the Forming Limit Diagram. Minor strains in percent are defined as abscissa values and major
+      strains in percent are defined as ordinate values. The forming limit diagram is shown in Figure M39-1. In defining the
+      curve list pairs of minor and major strains starting with the left most point and ending with the right most point;
+      see *DEFINE_CURVE.
+remarks: 'See material model 37 for the theoretical basis. The first history variable is the maximum strain ratio: εmajorworkpiece
+  εmajorfld , corresponding to εminorworkpiece. 80 70 60 50 40 30 20 10 -50 -40 -30 -20 -10 0 10 20 30 40 50 % Major Strain
+  % Minor Strain Draw Stretch Plane Strain εmnr εmjr εmjr = 0 εmjr εmjr εmnr Figure M39-1. Forming limit diagram.'
+related:
+- '*DEFINE_CURVE'
+- '*MAT_FLD_TRANSVERSELY_ANISOTROPIC'
+- '*PART'
+notes: ''

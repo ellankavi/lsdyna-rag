@@ -1,0 +1,61 @@
+keyword: '*CONTROL_MPP_DECOMPOSITION_TRANSFORMATION'
+category: CONTROL
+pages:
+- 1556
+- 1557
+purpose: Specifies transformations to apply to modify the decomposition. There are 10 different kinds of decomposition transformations
+  available. For a detailed description of each, see Appendix O the LS-DYNA MPP user guide. The data cards for this keyword
+  consist of transformation operations. Each operation, depending on its type, involves either one or two additional cards.
+  The input deck may include an arbitrary number of transformations with the next keyword, "*" card, terminating this input.
+cards:
+- card: '1'
+  fields:
+  - name: TYPE
+    type: A10
+    width: 10
+    default: none
+    desc: 'Which transformation to apply. The allowed values are RX, RY, RZ, SX, SY, SZ, VEC3, C2R, S2R, and MAT. V1 - V9
+      For type set to either RX, RY, RZ, SX, SY, or SZ: The parameter V1 gives either the angle of rotation (RX, RY, RZ) or
+      the magnitude for the scaling (SX, SY, SZ). The remaining parameters are ignored.'
+  - name: V1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: V2
+    type: F
+    width: 10
+    default: '0.0'
+  - name: V3
+    type: F
+    width: 10
+    default: '0.0'
+  - name: V4
+    type: F
+    width: 10
+    default: '0.0'
+  - name: V5
+    type: F
+    width: 10
+    default: '0.0'
+  - name: V6
+    type: F
+    width: 10
+    default: '0.0'
+- card: '2'
+  fields:
+  - name: V7
+    type: F
+    width: 10
+    default: '0.0'
+  - name: V8
+    type: F
+    width: 10
+    default: '0.0'
+  - name: V9
+    type: F
+    width: 10
+    default: '0.0'
+remarks: When using scale factors (SX, SY, SZ), specify a non-zero scale factor; if left blank, it will be set to use 0.0.
+related:
+- '*CONTROL'
+notes: ''

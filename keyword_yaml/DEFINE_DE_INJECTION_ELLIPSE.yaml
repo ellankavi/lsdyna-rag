@@ -1,0 +1,107 @@
+keyword: '*DEFINE_DE_INJECTION_ELLIPSE'
+category: DEFINE
+pages:
+- 2020
+- 2022
+purpose: This keyword injects discrete element spheres (DES) from specified a region at a flow rate given by a user defined
+  curve. When the option is blank, the region from which the DES emanate is assumed rectangular. The ELLIPSE keyword option
+  indicates that the region is elliptical.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part ID of generated DES nodes
+  - name: SID
+    type: I
+    width: 10
+    default: none
+    desc: Node set ID. Nodes and DES properties are generated automatically during input phase based on the user input and
+      assigned to this SID. XC, YC, ZC x, y, z coordinate of the center of injection plane
+  - name: XC
+    type: F
+    width: 10
+    default: '0.0'
+  - name: YC
+    type: F
+    width: 10
+    default: '0.0'
+  - name: ZC
+    type: F
+    width: 10
+    default: '0.0'
+  - name: XL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: For rectangular planes XL specifies the planar length along the xaxis in the coordinate system specified by CID.
+      For elliptical planes XL specifies the length of the major axis.
+  - name: YL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: For rectangular planes YL specifies the planar length along the yaxis in the coordinate system specified by CID.
+      For elliptical planes YL specifies the length of the minor axis.
+  - name: CID
+    type: I
+    width: 10
+    default: '0'
+    desc: Optional local coordinate system ID; see *DEFINE_COORDI- NATE_SYSTEM or *DEFINE_COORDINATE_NOTES
+- card: '2'
+  fields:
+  - name: RMASS
+    type: F
+    width: 10
+    default: none
+    desc: 'Mass flow rate LT.0: Curve ID'
+  - name: RMIN
+    type: F
+    width: 10
+    default: none
+    desc: Minimum DES radius
+  - name: RMAX_S
+    type: F
+    width: 10
+    default: RMIN
+  - name: VX
+    type: F
+    width: 10
+    default: '0.0'
+  - name: VY
+    type: F
+    width: 10
+    default: '0.0'
+  - name: VZ
+    type: F
+    width: 10
+    default: '0.0'
+  - name: TBEG
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Birth time
+  - name: TEND
+    type: F
+    width: 10
+    default: '1020'
+    desc: Death time
+- card: '3'
+  fields:
+  - name: IFUNC
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Distribution of particle radii: EQ.0: Uniform distribution (default) EQ.1: Gaussian distribution (see Remarks)'
+  - name: NID
+    type: I
+    width: 10
+    default: '0'
+    desc: An optional node ID. If defined, the center of injection plane follows the motion of this node.
+remarks: 'The distribution of particle radii for IFUNC = 1 follows the Gaussian distribution: f(r∣r0, σ) = 1 σ√2π e −(r−r0)2
+  2σ2 , where the mean radius is given by r0 = 1 2 (rmax + rmin) and the standard deviation is σ= 1 2 (rmax −rmin) .'
+related:
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NOTES'
+notes: ''

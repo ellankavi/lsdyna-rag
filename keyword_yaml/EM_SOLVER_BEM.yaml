@@ -1,0 +1,49 @@
+keyword: '*EM_SOLVER_BEM'
+category: EM
+pages:
+- 333
+- 334
+purpose: Define the type of linear solver and pre-conditioner as well as tolerance for the EM_BEM solve.
+cards:
+- card: '1'
+  fields:
+  - name: RELTOL
+    type: I
+    width: 10
+    default: 10-6
+    desc: Relative tolerance for the iterative solvers (PCG or GMRES). If the results are not accurate enough, the user should
+      try to decrease this tolerance. More iterations will then be needed.
+  - name: MAXITE
+    type: I
+    width: 10
+    default: '1000'
+  - name: STYPE
+    type: I
+    width: 10
+    default: '2'
+    desc: 'Solver type: EQ.1: direct solve – the matrices will then be considered as dense. EQ.2: pre-conditioned gradient
+      method (PCG) - this method allows for block matrices with low rank blocks, and thus reduces memory used. EQ.3: GMRES
+      method - this method allows for block matrices with low rank blocks and thus reduces memory used. The GMRES option only
+      works in serial for now.'
+  - name: PRECON
+    type: I
+    width: 10
+    default: '2'
+    desc: 'Preconditioner type for PCG or GMRES iterative solves: EQ.0: no preconditioner EQ.1: diagonal line EQ.2: diagonal
+      block EQ.3: broad diagonal including all neighbor faces EQ.4: LLT factorization. 3.136 (EM) LS-DYNA Version 980'
+  - name: USELAST NCYLBEM
+    type: I
+    width: 10
+    default: '1'
+  - name: null
+    type: I
+    width: 10
+    default: '5000'
+remarks: 1. USELAST. Using USELAST = 1 can save many iterations in the subsequent solves if the vector solution of the present
+  solve is assumed to be nearly parallel to the vector solution of the previous solve, as usually happens in timedomain eddy-current
+  problems. 2. Moving Conductors. Since the BEM matrices depend on (and only on) the surface node coordinates of the conductors,
+  it is important to recalculate them when the conductors are moving. The frequency with which they are updated is controlled
+  by NCYLBEM. Note that very small values, for example NCYLBEM = 1, should, generally, be avoided since this calculation involves
+  a high computational cost. However, when two conductors are moving and in contact with each other it is recommended to recalculate
+  the matrices at every time step.
+notes: ''

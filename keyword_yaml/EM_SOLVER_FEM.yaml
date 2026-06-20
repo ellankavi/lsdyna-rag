@@ -1,0 +1,46 @@
+keyword: '*EM_SOLVER_FEM'
+category: EM
+pages:
+- 336
+- 337
+purpose: Define some parameters for the EM FEM solver.
+cards:
+- card: '1'
+  fields:
+  - name: RELTOL
+    type: I
+    width: 10
+    default: 10-3
+    desc: Relative tolerance for the iterative solvers (PCG or GMRES). If the results are not accurate enough, you should
+      try to decrease this tolerance. More iterations will then be needed.
+  - name: MAXITE
+    type: I
+    width: 10
+    default: '1000'
+  - name: STYPE
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Solver type: EQ.1: direct solve EQ.2: Conditioned Gradient Method (PCG)'
+  - name: PRECON
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Preconditioner type for PCG. EQ.0: no preconditioner EQ.1: diagonal line'
+  - name: USELAST NCYCLFEM
+    type: I
+    width: 10
+    default: '1'
+  - name: null
+    type: I
+    width: 10
+    default: '5000'
+remarks: 1. Starting from Previous Solution. Using USELAST = 1 can save many iterations in the subsequent solves if the vector
+  solution of the present solve is assumed to be nearly parallel to the vector solution of the previous solve, as usually
+  happens in time-domain eddy-current problems. 2. Default Values. The default values are only valid when the PCG resolution
+  method (STYPE = 2) is used. For the default direct solve (STYPE = 1), those values are ignored. 3. NCYCLFEM. When the conductor
+  parts are deforming or undergoing changes in their EM material properties (conductivity for example), the FEM matrices should
+  be recalculated more often, so NCYCLFEM may need to be changed.
+related:
+- '*EM'
+notes: ''

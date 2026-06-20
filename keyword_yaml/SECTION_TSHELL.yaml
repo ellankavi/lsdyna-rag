@@ -1,0 +1,114 @@
+keyword: '*SECTION_TSHELL'
+category: SECTION
+pages:
+- 3147
+- 3150
+purpose: Define section properties for thick shell elements.
+cards:
+- card: '1'
+  fields:
+  - name: SECID
+    type: I/A
+    width: 10
+    default: none
+    desc: Section ID. SECID is referenced on the *PART card. A unique number or label must be specified.
+  - name: ELFORM
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Element formulation: EQ.1: one point reduced integration (default), EQ.2: selective reduced 2 × 2 in plane integration.
+      EQ.3: assumed strain 2 × 2 in plane integration, see remark below. EQ.5: assumed strain reduced integration with brick
+      materials EQ.6: assumed strain reduced integration with shell materials EQ.7: assumed strain 2 × 2 in plane integration.'
+  - name: SHRF
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Shear factor. A value of 5/6 is recommended (see Remark 4).
+  - name: NIP
+    type: I
+    width: 10
+    default: '2'
+    desc: 'Number of through thickness integration points for the thick shell. See the variable INTGRD in *CONTROL_SHELL for
+      details of the through thickness integration rule. EQ.0: set to 2 integration points.'
+  - name: PROPT
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Printout option: EQ.1: average resultants and fiber lengths, EQ.2: resultants at plan points and fiber lengths,
+      EQ.3: resultants, stresses at all points, fiber lengths.'
+  - name: QR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Quadrature rule: LT.0.0: absolute value is specified rule number, EQ.0.0: Gauss (up to ten points are permitted),
+      EQ.1.0: trapezoidal, not recommended for accuracy reasons.'
+  - name: ICOMP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for layered composite material mode: EQ.1: a material angle is defined for each through thickness integration
+      point. For each layer one integration point is used.'
+  - name: TSHEAR
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for transverse shear strain or stress distribution (see Remarks 4 and 5): EQ.0: Parabolic, EQ.1: Constant
+      through thickness.'
+- card: '2'
+  fields:
+  - name: B1
+    type: F
+    width: 10
+    desc: β1, material angle at first integration point. The same procedure for determining material directions is use for
+      thick shells that is used for the 4 node quadrilateral shell.
+  - name: B2
+    type: F
+    width: 10
+    desc: β2, material angle at second integration point
+  - name: B3
+    type: F
+    width: 10
+    desc: β3, material angle at third integration point ⋮
+  - name: B4
+    type: F
+    width: 10
+  - name: B5
+    type: F
+    width: 10
+  - name: B6
+    type: F
+    width: 10
+  - name: B7
+    type: F
+    width: 10
+  - name: B8
+    type: F
+    width: 10
+remarks: 1. Thick Shell Element Formulations. Thick shell elements are bending elements that have 4 nodes on the bottom face
+  and 4 on the top face. Thick shell element formulations 1, 2 and 6 are extruded thin shell elements and use thin shell material
+  models and have an uncoupled stiffness in the z-direction. Thick shell element formulations 3, 5, and 7 are layered brick
+  elements that use 3D brick material models. Thick shell formulations 3 and 5, and 6 are distortion sensitive and should
+  not be used in situations where the elements are badly shaped. A single thick shell element through the thickness will capture
+  bending response, but with thick shell formulation 3, at least two elements through the thickness are recommended to avoid
+  excessive softness. 2. Formulation 1 Quadrature Quirk. When using Gaussian quadrature with element formulation 1, the number
+  of integration points is automatically switched to 3 when NIP = 2 and 5 when NIP = 4. 3. Implicit Time Integration. Thick
+  shell elements are available for implicit analysis with the exception of thick shell formulation 1. If an element of type
+  1 is specified in an implicit analysis, it is internally switched to type 2 4. SHRF Field. For ELFORM = 1, 2 and 6, the
+  transverse shear stiffness is scaled by the SHRF parameter. Since the strain is assumed to be constant through the thickness,
+  setting SHRF = 5/6 is recommended to obtain the correct shear energy. For ELFORM = 3 and 5, the SHRF parameter is not used,
+  except for material types 33, 36, 133, 135, and 243. For ELFORM = 3, the shear stiffness is assumed constant through the
+  thickness. For ELFORM = 5, 6, and 7, the shear distribution is assumed either parabolic if TSHEAR = 0, or constant if TSHEAR
+  = 1. The parabolic assumption is good when the elements are used in a single layer to model a shell type structure, but
+  the constant option may be better when elements are stacked one on top of the other. 5. Modeling Composites. Thick shell
+  elements of all formulations can be used to model layered composites, but element formulations 5 and 6 use assumed strain
+  to capture the complex Poisson's effects and through thickness stress distribution in layered composites. To define the
+  layers of a composite, use QR < 0 to point to *INTEGRATION_SHELL data. Alternatively, the *PART_- COMPOSITE_TSHELL keyword
+  offers a simplified way to define the layers. When modeling composites, laminated shell theory may be used to correct the
+  transverse shear strain if the shear stiffness varies by layer. Laminated shell theory is activated by setting LAMSHT =
+  4 or 5 on *CONTROL_SHELL. When laminated shell theory is active, the TSHEAR parameter works with all ELFORM values to select
+  either a parabolic or constant shear stress distribution.
+related:
+- '*CONTROL_SHELL'
+- '*INTEGRATION_SHELL'
+- '*PART'
+notes: ''

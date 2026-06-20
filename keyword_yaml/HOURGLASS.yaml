@@ -1,0 +1,66 @@
+keyword: '*HOURGLASS'
+category: HOURGLASS
+pages:
+- 2475
+- 2482
+purpose: Define hourglass and bulk viscosity properties which are referenced using HGID in the *PART command. Properties specified
+  here, when invoked for a particular part, override those in *CONTROL_HOURGLASS and *CONTROL_BULK_VISCOSI- TY. An additional
+  option TITLE may be appended to *HOURGLASS keywords. If this option is used, then an additional line is read for each section
+  in 80a format which can be used to describe the section. At present, the title serves no purpose other than to perhaps lend
+  clarity to input decks.
+cards:
+- card: '1'
+  fields:
+  - name: HGID
+    type: I/A
+    width: 10
+    default: '0'
+    desc: Hourglass ID. A unique number or label must be specified. This ID is referenced by HGID in the *PART command.
+  - name: IHQ
+    type: I
+    width: 10
+    default: Rem 9
+    desc: 'Hourglass control type. For solid elements six options are available. For quadrilateral shell and membrane elements
+      the hourglass control is based on the formulation of Belytschko and Tsay, that is, options 1-3 are identical, and options
+      4-5 are identical. See Remark 1. EQ.0: See Remark 9. EQ.1: Standard LS-DYNA viscous form EQ.2: Flanagan-Belytschko viscous
+      form EQ.3: Flanagan-Belytschko viscous form with exact volume integration for solid elements EQ.4: Flanagan-Belytschko
+      stiffness form EQ.5: Flanagan-Belytschko stiffness form with exact volume integration for solid elements.'
+  - name: QM
+    type: F
+    width: 10
+    default: '.10'
+  - name: IBQ
+    type: I
+    width: 10
+    default: not used
+  - name: Q1
+    type: F
+    width: 10
+    default: '1.5'
+  - name: Q2
+    type: F
+    width: 10
+    default: '0.06'
+  - name: QB, VDC
+    type: F
+    width: 10
+    default: QM, 0.
+  - name: QW
+    type: F
+    width: 10
+    default: QM
+related:
+- '*CONTROL_BULK_VISCOSI'
+- '*CONTROL_BULK_VISCOSITY'
+- '*CONTROL_HOUGRGLASS'
+- '*CONTROL_HOURGLASS'
+- '*INCLUDE_COMPENSATION_BLANK_AFTER_SPRINGBACK'
+- '*INCLUDE_COMPENSATION_COMPENSATED_SHAPE_NEXT_STEP'
+- '*INCLUDE_COMPENSATION_DESIRED_BLANK_SHAPE'
+- '*INCLUDE_COMPENSATION_ORIGINAL_RIGID_TOOL'
+- '*INCLUDE_COMPENSATION_SYMMETRIC_LINES'
+- '*INCLUDE_COMPENSATION_TRIM_NODE'
+- '*INCLUDE_UNITCELL'
+- '*MAT_NULL'
+- '*PART'
+notes: ''

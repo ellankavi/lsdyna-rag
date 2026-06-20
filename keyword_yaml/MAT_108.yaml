@@ -1,0 +1,147 @@
+keyword: '*MAT_108'
+category: MAT
+pages:
+- 750
+- 754
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: E11
+    type: F
+    width: 10
+    desc: Young's modulus in 11-direction
+  - name: E22
+    type: F
+    width: 10
+    desc: Young's modulus in 22-direction
+  - name: G12
+    type: F
+    width: 10
+    desc: Shear modulus in 12-direction
+  - name: PR12
+    type: F
+    width: 10
+    desc: Poisson's ratio 12
+  - name: PR23
+    type: F
+    width: 10
+    desc: Poisson's ratio 23
+  - name: PR31
+    type: F
+    width: 10
+    desc: Poisson's ratio 31
+- card: '2'
+  fields:
+  - name: SIGMA0
+    type: F
+    width: 10
+    desc: Initial yield stress, σ0
+  - name: LC
+    type: I
+    width: 10
+    desc: Load curve defining effective stress as a function of effective plastic strain. If defined, QR1, CR1, QR2, and CR2
+      are ignored.
+  - name: QR1
+    type: F
+    width: 10
+    desc: Isotropic hardening parameter, QR1
+  - name: CR1
+    type: F
+    width: 10
+    desc: Isotropic hardening parameter, CR1
+  - name: QR2
+    type: F
+    width: 10
+    desc: Isotropic hardening parameter, QR2
+  - name: CR2
+    type: F
+    width: 10
+    desc: Isotropic hardening parameter, CR2
+- card: '3'
+  fields:
+  - name: R11
+    type: F
+    width: 10
+    desc: Yield criteria parameter, R11
+  - name: R22
+    type: F
+    width: 10
+    desc: Yield criteria parameter, R22
+  - name: R33
+    type: F
+    width: 10
+    desc: Yield criteria parameter, R33
+  - name: R12
+    type: F
+    width: 10
+    desc: Yield criteria parameter, R12
+- card: '4'
+  fields:
+  - name: AOPT
+    type: F
+    width: 10
+    desc: 'Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description): EQ.0.0: Locally orthotropic
+      with material axes determined by element nodes as shown in Figure M2-1. Nodes 1, 2 and 4 of an element are identical
+      to the node used for the definition of a coordinate system as by *DEFINE_- COORDINATE_NODES, and then rotated about
+      the shell element normal by an angle BETA EQ.2.0: Globally orthotropic with material axes determined by vectors defined
+      below, as with *DEFINE_COORDI-'
+  - name: BETA
+    type: F
+    width: 10
+    desc: Material angle in degrees for AOPT = 0 and 3. BETA may be overridden on the element card; see *ELEMENT_SHELL_BETA.
+- card: '5'
+  fields:
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+- card: '6'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+  - name: V2
+    type: F
+    width: 10
+  - name: V3
+    type: F
+    width: 10
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+remarks: The yield function is defined as f= f̅(σ) −[σ0 + R(εp)] , where the equivalent stress σeq is defined as an anisotropic
+  yield criterion σeq = √F(σ22 −σ33)2 + G(σ33 −σ11)2 + H(σ11 −σ22)2 + 2Lσ23 2 + 2Mσ31 2 + 2Nσ12 2 . Here F, G, H, L, M and
+  N are constants obtained by testing the material in different orientations. They are defined as F= 1 2 ( 1 R22 2 + 1 R33
+  2 −1 R11 2 ) , L= 3 2R23 2 G= 1 2 ( 1 R33 2 + 1 R11 2 −1 R22 2 ) , M= 3 2R31 2 H= 1 2 ( 1 R11 2 + 1 R22 2 −1 R33 2 ) , N=
+  3 2R12 2 The yield stress ratios are defined as follows R11 = σ̅̅̅̅11 σ0 , R12 = σ̅̅̅̅12 τ0 R22 = σ̅̅̅̅22 σ0 , R23 = σ̅̅̅̅23
+  τ0 R33 = σ̅̅̅̅33 σ0 , R31 = σ̅̅̅̅31 τ0 where σij is the measured yield stress values, σ0 is the reference yield stress,
+  and τ0 = σ0/√3. The strain hardening, R, is either defined by the load curve or by the extended Voce law, R(εp) = ∑QRi[1
+  −exp(−CRiεp)] 2 i=1 , where εp is the effective (or accumulated) plastic strain, and QRi and CRi are strain hardening parameters.
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_SHELL_BETA'
+- '*PART'
+notes: ''

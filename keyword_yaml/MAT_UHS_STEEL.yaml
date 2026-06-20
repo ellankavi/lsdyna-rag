@@ -1,0 +1,478 @@
+keyword: '*MAT_UHS_STEEL'
+category: MAT
+pages:
+- 1503
+- 1524
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A8
+    width: 10
+    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+  - name: RO
+    type: F
+    width: 10
+    desc: 'Material density 7830 Kg/m3 E Young''s modulus: GT.0.0: constant value is used LT.0.0: temperature dependent Young''s
+      modulus given by load curve or table ID = -E. See Remark 8 for more information about using a table to specify the Young''s
+      modulus. 100 GPa [1]'
+  - name: E
+    type: F
+    width: 10
+  - name: PR
+    type: F
+    width: 10
+    desc: 'Poisson''s ratio: GT.0.0: constant value LT.0.0: temperature dependent Poisson ratio given by load curve or table
+      ID = -PR. The table input is described in Remark 8. 0.30 [1]'
+  - name: TUNIT
+    type: F
+    width: 10
+    desc: Number of time units per hour. Default is seconds, that is, 3600 time units per hour. TUNIT is used only for hardness
+      calculations. 3600.
+  - name: CRSH
+    type: I
+    width: 10
+    desc: 'Switch to use a simple and fast material model but with the actual phases active. EQ.0: the original model where
+      phase transitions are active and trip is used.'
+  - name: PHASE
+    type: I
+    width: 10
+    desc: 'Switch to include or exclude middle phases from the simulation. EQ.0: all phases active (default) EQ.1: pearlite
+      and bainite excluded EQ.2: bainite excluded EQ.3: ferrite and pearlite excluded EQ.4: ferrite and bainite excluded EQ.5:
+      exclude middle phases (only austenite → martensite)'
+  - name: HEAT
+    type: I
+    width: 10
+    desc: 'Switch to activate the heating algorithms: EQ.0: heating is not activated which means that no transformation to
+      Austenite is possible. EQ.1: heating is activated which means that only transformation to Austenite is possible. EQ.2:
+      automatic switching between cooling and heating. LS-DYNA checks the temperature gradient and calls the appropriate algorithms.
+      For example, this can be used to simulate the heat affected zone during welding. LT.0: the switch between cooling and
+      heating is defined by a time dependent load curve with ID = |HEAT|. The ordinate should be 1.0 when heating'
+- card: '2'
+  fields:
+  - name: LCY1
+    type: I
+    width: 10
+    desc: Load curve or table
+  - name: LCY2
+    type: I
+    width: 10
+    desc: Load curve ID for ferrite hardening (stress as a function of effective plastic strain)
+  - name: LCY3
+    type: I
+    width: 10
+    desc: Load curve or table ID for pearlite. See LCY1 for description.
+  - name: LCY4
+    type: I
+    width: 10
+    desc: Load curve or table ID for bainite. See LCY1 for description.
+  - name: LCY5
+    type: I
+    width: 10
+    desc: Load curve or table ID for martensite. See LCY1 for description.
+  - name: KFER
+    type: F
+    width: 10
+  - name: KPER
+    type: F
+    width: 10
+    desc: B Type I I I I I F F F Defaults none none none none none 0.0 0.0 0.0
+  - name: B
+    type: F
+    width: 10
+- card: '3'
+  fields:
+  - name: C
+    type: F
+    width: 10
+  - name: Co
+    type: F
+    width: 10
+  - name: Mo
+    type: F
+    width: 10
+  - name: Cr
+    type: F
+    width: 10
+  - name: Ni
+    type: F
+    width: 10
+  - name: Mn
+    type: F
+    width: 10
+  - name: Si
+    type: F
+    width: 10
+  - name: V
+    type: F
+    width: 10
+- card: '4'
+  fields:
+  - name: W
+    type: F
+    width: 10
+  - name: Cu
+    type: F
+    width: 10
+  - name: P
+    type: F
+    width: 10
+  - name: Al
+    type: F
+    width: 10
+  - name: As
+    type: F
+    width: 10
+  - name: Ti
+    type: F
+    width: 10
+  - name: CWM
+    type: I
+    width: 10
+    desc: 'Flag for computational welding mechanics input. One additional input card is read. EQ.1.0: active EQ.0.0: inactive'
+  - name: LCTRE
+    type: I
+    width: 10
+    desc: Load curve for transformation induced strains. See Remark 13.
+- card: '5'
+  fields:
+  - name: THEXP1
+    type: F
+    width: 10
+    desc: Coefficient of thermal expansion in austenite 25.1 × 10−6 1/K [7]
+  - name: THEXP5
+    type: F
+    width: 10
+    desc: Coefficient of thermal expansion in martensite 11.1 × 10−6 1/K [7]
+  - name: LCTH1
+    type: I
+    width: 10
+    desc: 'Load curve for the thermal expansion coefficient for austenite: LT.0.0: curve ID = -LA and TREF is used as reference
+      temperature GT.0.0: curve ID = LA'
+  - name: LCTH5
+    type: I
+    width: 10
+    desc: 'Load curve for the thermal expansion coefficient for martensite: LT.0.0: curve ID = -LA and TREF is used as reference
+      temperature GT.0.0: curve ID = LA'
+  - name: TREF
+    type: F
+    width: 10
+    desc: Reference temperature for thermal expansion. Used if and only if LA < 0.0 or/and LM < 0.0. 293.15
+  - name: LAT1
+    type: F
+    width: 10
+    desc: 'Latent heat for the decomposition of austenite into ferrite, pearlite and bainite. GT.0.0: constant value LT.0.0:
+      load curve ID or table ID. See Remark 9 for more information. 590 × 106 J/m3 [2]'
+  - name: LAT5
+    type: F
+    width: 10
+    desc: 'Latent heat for the decomposition of austenite into martensite. GT.0.0: constant value LT.0.0: load curve ID. Note
+      that LAT5 is ignored if a table ID is used in LAT1. 640 × 106 J/m3 [2]'
+  - name: TABTH
+    type: I
+    width: 10
+    desc: 'Table ID for thermal expansion coefficient. With this option active THEXP1, THEXP2, LCTH1 and LCTH5 are ignored.
+      See Remark 10. GT.0: a table for instantaneous thermal expansion (TREF is ignored). LT.0: a table with thermal expansion
+      with'
+- card: '6'
+  fields:
+  - name: QR2
+    type: F
+    width: 10
+    desc: 'Activation energy divided by the universal gas constant for the diffusion reaction of the austenite-ferrite reaction:
+      Q2 R ⁄ . R = 8.314472 [J/mol K]. 10324 K [3] = (23000 cal/mole) × (4.184 J/cal) / (8.314 J/mole/K)'
+  - name: QR3
+    type: F
+    width: 10
+    desc: 'Activation energy divided by the universal gas constant for the diffusion reaction for the austenite-pearlite reaction:
+      Q3/R. R = 8.314472 [J/mol K]. 13432. K [3]'
+  - name: QR4
+    type: F
+    width: 10
+    desc: 'Activation energy divided by the universal gas constant for the diffusion reaction for the austenite-bainite reaction:
+      Q4/R. R = 8.314472 [J/mol K]. 15068. K [3]'
+  - name: ALPHA
+    type: F
+    width: 10
+    desc: Material constant for the martensite phase. A value of 0.011 means that 90% of the available austenite is transformed
+      into martensite at 210 degrees below the martensite start temperature (see messag file for information), whereas a value
+      of 0.033 means a 99.9% transformation. 0.011
+  - name: GRAIN
+    type: F
+    width: 10
+    desc: ASTM grain size number for austenite, usually a number between 7 and 11. 6.8
+  - name: TOFFE
+    type: F
+    width: 10
+    desc: Number of degrees that the ferrite is bleeding over into the pearlite reaction 0.0
+  - name: TOFPE
+    type: F
+    width: 10
+    desc: Number of degrees that the pearlite is bleeding over into the bainite reaction 0.0
+  - name: TOFBA
+    type: F
+    width: 10
+    desc: Number of degrees that the bainite is bleeding over into the martensite reaction 0.0
+- card: '7'
+  fields:
+  - name: PLMEM2 PLMEM3 PLMEM4 PLMEM5
+    type: I
+    width: 10
+  - name: STRC
+    type: F
+    width: 10
+    desc: 'Effective strain rate parameter C. LT.0.0: load curve ID = -STRC GT.0.0: constant value EQ.0.0: strain rate NOT
+      active 0.0'
+  - name: STRP
+    type: F
+    width: 10
+    desc: 'Effective strain rate parameter P. LT.0.0: load curve ID = -STRP 0.0'
+  - name: REACT
+    type: F
+    width: 10
+    desc: 'Flag for advanced reaction kinetics input. One additional input card is read. EQ.1.0: active EQ.0.0: inactive 0.0'
+  - name: TEMPER
+    type: F
+    width: 10
+    desc: 'Flag for tempering input. One additional input card is read. EQ.1.0: active EQ.0.0: inactive 0.0'
+  - name: null
+    type: F
+    width: 10
+  - name: null
+    type: I
+    width: 10
+  - name: null
+    type: I
+    width: 10
+- card: '8'
+  fields:
+  - name: AUST
+    type: F
+    width: 10
+    default: '0.0'
+    desc: If a heating process is initiated at t = 0, this field sets the initial amount of austenite in the blank. If heating
+      is activated at t > 0 during a simulation, this value is ignored. Note that, AUST + FERR + PEAR + BAIN + MART = 1.0
+      0.0
+  - name: FERR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: See AUST for description 0.0
+  - name: PEAR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: See AUST for description 0.0
+  - name: BAIN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: See AUST for description 0.0
+  - name: MART
+    type: F
+    width: 10
+    default: '0.0'
+    desc: See AUST for description 0.0
+  - name: GRK
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Growth parameter k (μm2/sec) 1011 [9]
+  - name: GRQR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Grain growth activation energy (J/mol) divided by the universal gas constant: Q/R where R = 8.314472 (J/mol K)
+      3 × 104 [9]'
+  - name: TAU1
+    type: F
+    width: 10
+    default: '2.08E+8'
+    desc: Empirical grain growth parameter c1 describing the function τ(T) 2.08 × 108 [9]
+- card: '9'
+  fields:
+  - name: GRA
+    type: F
+    width: 10
+    default: '3.11'
+    desc: Grain growth parameter A [9]
+  - name: GRB
+    type: F
+    width: 10
+    default: '7520.'
+    desc: Grain growth parameter B. A table of recommended values of GRA and GRB is included in Remark 7. [9]
+  - name: EXPA
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Grain growth parameter a 1.0 [9]
+  - name: EXPB
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Grain growth parameter b 1.0 [9]
+  - name: GRCC
+    type: F
+    width: 10
+    default: none
+    desc: Grain growth parameter with the concentration of non-metals in the blank, weight% of C or N [9]
+  - name: GRCM
+    type: F
+    width: 10
+    default: none
+    desc: Grain growth parameter with the concentration of metals in the blank, lowest weight% of Cr, V, Nb, Ti, Al [9]
+  - name: HEATN
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Grain growth parameter n for the austenite formation 1.0 [9]
+  - name: TAU2
+    type: F
+    width: 10
+    default: '4.806'
+    desc: Empirical grain growth parameter c2 describing the function τ(T) 4.806 [9]
+- card: '10'
+  fields:
+  - name: FS
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Manual start temperature Ferrite GT.0.0: same temperature is used for heating and cooling. LT.0.0: different start
+      temperatures for cooling and heating given by load curve ID = -FS. First ordinate value is used for cooling, last ordinate
+      value for heating.'
+  - name: PS
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Manual start temperature Pearlite. See FS for description.
+  - name: BS
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Manual start temperature Bainite. See FS for description.
+  - name: MS
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Manual start temperature Martensite. See FS for description.
+  - name: MSIG
+    type: F
+    width: 10
+    default: none
+    desc: 'Describes the increase of martensite start temperature for cooling due to applied stress. LT.0: load curve ID describes
+      MSIG as a function of triaxiality (pressure /'
+  - name: LCEPS23
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID dependent on plastic strain that scales the activation energy QR2 and QR3. QRx= Qx× LCEPS23(εpl) R
+      ⁄
+  - name: LCEPS4
+    type: I
+    width: 10
+    default: none
+    desc: Load Curve ID dependent on plastic strain that scales the activation energy QR4. QR4 = Q4 × LCEPS4(εpl) R ⁄
+  - name: LCEPS5
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID which describe the increase of the martensite start temperature for cooling as a function of plastic
+      strain. MS∗= MS + MSIG × σeff + LCEPS5(εpl)
+- card: '11'
+  fields:
+  - name: LCH4
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID of Vicker hardness as a function of temperature for Bainite hardness calculation
+  - name: LCH5
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID of Vicker hardness as a function of temperature for Martensite hardness calculation
+  - name: DTCRIT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Critical cooling rate to detect holding phase
+  - name: TSAMP
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Sampling interval for temperature rate monitoring to detect the holding phase Computational Welding Mechanics Card.
+      Additional card for CWM = 1.
+- card: '12'
+  fields:
+  - name: TASTART
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Annealing temperature start
+  - name: TAEND
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Annealing temperature end
+  - name: TLSTART
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Birth temperature start
+  - name: TLEND
+    type: F
+    width: 10
+    default: '0.0'
+  - name: EGHOST
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Young's modulus for ghost (quiet) material
+  - name: PGHOST
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Poisson's ratio for ghost (quiet) material
+  - name: AGHOST
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Thermal expansion coefficient for ghost (quiet) material
+remarks: '1. History Variables. History variables 1 through 8 include the different phases, the Vickers hardness, the yield
+  stress and the ASTM grain size number. Set NEIPS = 8 (shells) or NEIPH = 8 (solids) on *DATABASE_EXTENT_BINARY. History
+  Variable Description 1 Amount austenite 2 Amount ferrite 3 Amount pearlite 4 Amount bainite 5 Amount martensite 6 Vickers
+  hardness 7 Yield stress 8 ASTM grain size number (a low value means large grains and vice versa) 2. Excluding Phases. To
+  exclude a phase from the simulation, set the PHASE parameter accordingly. 3. STRC and STRP. Note that both strain rate parameters
+  must be set to include the effect. It is possible to use a temperature dependent load curve for both parameters simultaneously
+  or for one parameter keeping the other constant. 4. TUNIT. TUNIT is time units per hour and is only used for calculating
+  the Vicker Hardness. By default, it is assumed that the time unit is seconds. If another time unit is used, for example
+  milliseconds, then TUNIT must be changed to TUNIT = 3.6 × 106 5. TSF. The thermal speedup factor TSF of *CONTROL_THERMAL_SOLVER
+  is used to scale reaction kinetics and hardness calculations in this material model. Strain rate dependent properties (see
+  LCY1 to LCY5 or STRC/STRP), however, are not scaled by TSF. 6. CRSH. With the CRSH = 1 option it is now possible to transfer
+  the material properties from a hot stamping simulation (CRSH = 0) into another simulation. The CRSH = 1 option reads a dynain
+  file from a simulation with CRSH = 0 and keeps all the history variables (austenite, ferrite, pearlite, bainite, martensite,
+  etc.) constant. This will allow steels with inhomogeneous strength to be analyzed in, for example, a crash simulation. The
+  speed with the CRSH = 1 option is comparable with *MAT_024. Note that for keeping the speed the temperature used in the
+  CRSH simulation should be constant and the thermal solver should be inactive. 7. HEAT. When HEAT is activated the re-austenitization
+  and grain growth algorithms are also activated. The grain growth is activated when the temperature exceeds a threshold value
+  that is given by T= B A−log10[(GRCM)a(GRCC)b] , and the rate equation for the grain growth is, ġ = k 2ge −Q RT . The rate
+  equation for the phase re-austenitization is given in Oddy (1996) and is here mirrored ẋa= n[ln ( xeu xeu−xa )] n−1 n[xeu−xa
+  τ(T) ] , where n is the parameter HEATN. The temperature dependent function τ(T) is given from Oddy as τ(T) = c1(T−Ts)c2.
+  The empirical parameters c1 and c2 are calibrated in Oddy to 2.06 × 108 and 4.806 respectively. Note that τ above given
+  in seconds. Recommended values for GRA and GRB are given in the following table. Compound Metal Non-metal GRA GRB Cr23C6
+  Cr C 5.90 7375 V4C3 V C0.75 5.36 8000 TiC Ti C 2.75 7000 NbC Nb C0.7 3.11 7520 Mo2C Mo C 5.0 7375 Nb(CN) Nb (CN) 2.26 6770
+  VN V N 3.46 + 0.12%Mn 8330 AlN Al N 1.03 6770 NbN Nb N 4.04 10230 TiN Ti N 0.32 8000 8. Using the Table Capability for Temperature
+  Dependence of Young''s Modulus. Use *DEFINE_TABLE_2D and set the abscissa value equal to 1 for the austenite YM-curve, equal
+  to 2 for the ferrite YM-curve, equal to 3 for the pearlite YM curve, equal to 4 for the bainite YM-curve and finally equal
+  to 5 for the martensite YM-curve. If you use the PHASE option you only need to define the curves for the included phases,
+  but you can define all five. LS-DYNA uses the number 1 - 5 to get the right curve for the right phase. The total YM is calculated
+  by a linear mixture law: YM = YM1 × PHASE1 + ⋯+ YM5 × PHASE5. For example:'
+related:
+- '*CONTROL_THERMAL_SOLVER'
+- '*DATABASE_EXTENT_BINARY'
+- '*DEFINE_CURVE'
+- '*DEFINE_TABLE_2D'
+- '*INTER'
+- '*MAT_024'
+- '*MAT_UHS_STEEL'
+notes: ''

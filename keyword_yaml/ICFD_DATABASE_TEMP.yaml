@@ -1,0 +1,28 @@
+keyword: '*ICFD_DATABASE_TEMP'
+category: ICFD
+pages:
+- 423
+- 423
+purpose: This keyword enables the computation of the average temperature and the heat flux over given parts of the model.
+  If multiple keywords are given, separate files are output.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part ID of the surface where the average temperature and heat flux will be computed.
+  - name: DTOUT
+    type: F
+    width: 10
+    default: none
+    desc: Output frequency. Default is at every fluid timestep.
+remarks: '1. The file name for this database is icfd_thermal.dat. 2. Two average temperature are given in the icfd_thermal.dat
+  file: "Temp-avg" and "Temp-sum". The average temperature is calculated using the local node area as weighting factor, Tavg
+  = ∑ TiAi N i ∑ Ai N i , whereas, the sum is not weighted by area Tsum = ∑ Ti N i N If the mesh is regular, the two values
+  will be of similar value. The icfd_thermal.dat output file also includes the average heat flux, the total surface area,
+  and the average heat transfer coefficients (See *ICFD_DATABASE_HTC).'
+related:
+- '*ICFD_DATABASE_HTC'
+notes: ''

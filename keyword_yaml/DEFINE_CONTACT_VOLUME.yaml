@@ -1,0 +1,122 @@
+keyword: '*DEFINE_CONTACT_VOLUME'
+category: DEFINE
+pages:
+- 1899
+- 1901
+purpose: Define a rectangular, a cylindrical, or a spherical volume in a local coordinate system. The volume can be referenced
+  by *SET_NODE_GENERAL for the purpose of defining a node set consisting of nodes inside the volume, or by *CONTACT_... for
+  the purpose of defining nodes or segments on the slave side or the master side of the contact (see SBOXID and MBOXID on
+  Card 1 of *CONTACT_...).
+cards:
+- card: '1'
+  fields:
+  - name: CVID
+    type: I
+    width: 10
+    default: '0'
+    desc: Contact volume ID
+  - name: CID
+    type: I
+    width: 10
+    default: '0'
+    desc: Coordinate system ID. Required for rectangular and cylindrical volumes.
+  - name: TYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Volume type: EQ.0: Rectangle EQ.1: Cylinder EQ.2: Sphere'
+  - name: XC
+    type: F
+    width: 10
+    default: '0.'
+    desc: x-coordinate which defines the origin of coordinate system or the center of the sphere (TYPE= 3) in the global coordinate
+      system.
+  - name: YC
+    type: F
+    width: 10
+    default: '0.'
+    desc: y-coordinate which defines the origin of coordinate system or the center of the sphere (TYPE = 3) in the global
+      coordinate system.
+  - name: ZC
+    type: F
+    width: 10
+    default: '0.'
+    desc: z-coordinate which defines the origin of coordinate system or the center of the sphere (TYPE = 3) in the global
+      coordinate system.
+- card: 2a
+  fields:
+  - name: XMN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Minimum x-coordinate in local coordinate system.
+  - name: XMX
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Maximum x-coordinate in local coordinate system.
+  - name: YMN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Minimum y-coordinate in local coordinate system.
+  - name: YMX
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Maximum y-coordinate in local coordinate system.
+  - name: ZMN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Minimum z-coordinate in local coordinate system.
+  - name: ZMX
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Maximum z-coordinate in local coordinate system. Cylinder. Use when TYPE = 1.
+- card: 2b
+  fields:
+  - name: LENGTH
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Length of cylinder originating at (XC,YC,ZC) and revolving around the local x-axis.
+  - name: RINNER
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Inner radius of sphere
+  - name: ROUTER
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Outer radius of sphere
+  - name: D_ANGC
+    type: F
+    width: 10
+    default: '0.0'
+    desc: If the included angle between the axis of the cylinder and the normal vector to the contact segment is less than
+      this angle, the segment is deleted.
+- card: 2c
+  fields:
+  - name: RINNER
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Inner radius of sphere
+  - name: ROUTER
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Outer radius of sphere
+  - name: D_ANGS
+    type: F
+    width: 10
+    default: '0.0'
+    desc: If the included angle between a line draw from the center of the sphere to the centroid of the segment and the normal
+      vector to the contact segment is greater than this angle, the segment is deleted.
+related:
+- '*CONTACT'
+- '*SET_NODE_GENERAL'
+notes: ''

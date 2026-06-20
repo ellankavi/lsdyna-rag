@@ -1,0 +1,63 @@
+keyword: '*BATTERY_ECHEM_CONTROL_SOLVER'
+category: BATTERY
+pages:
+- 17
+- 18
+purpose: Set general purpose control variables for a BATTERY simulation.
+cards:
+- card: '1'
+  fields:
+  - name: IMODEL
+    type: I
+    width: 10
+    default: none
+    desc: 'Sets the battery model. EQ.1: A single insertion model EQ.2: Dual insertion model EQ.3: Non-porous model (not working)'
+  - name: IGEOM
+    type: I
+    width: 10
+    default: none
+    desc: 'Sets the geometric dimension: EQ.1: A single cell (1D) problem EQ.2: Two-dimensional (2D) problem (not working)
+      EQ.3: Three-dimensional (3D) problem (not working) EQ.101: A single cell with thermal coupling'
+  - name: IMODE
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Battery running mode identifier. EQ.1: Galvanostatic run EQ.2: Potentiostatic run (not working)'
+  - name: NCYCLE
+    type: I
+    width: 10
+    default: '1'
+    desc: The number of cycles to run. Default is 1 cycle
+- card: '2'
+  fields:
+  - name: IRUN
+    type: I
+    width: 10
+    default: none
+    desc: 'Battery simulation running or terminating identifier EQ.1: The current cycle runs for a given time EQ.2: The current
+      cycle runs until the cell voltage reaches VCUT.'
+  - name: LCUR
+    type: I
+    width: 10
+    default: none
+    desc: 'Running current. EQ.0: Constant current. EQ.1: Variable current.'
+  - name: CURV
+    type: F
+    width: 10
+    default: none
+    desc: Current/Voltage value to run.
+  - name: CTIME
+    type: F
+    width: 10
+    default: none
+    desc: Running time for each cycle.
+  - name: VCUT
+    type: F
+    width: 10
+    default: none
+    desc: Cutoff voltage to terminate.
+remarks: 1. Default simulation for the Battery model is galvanostatic charge/discharge mode. A potentiostatic mode is simulated
+  by running the galvanostatic mode until the desired cell potential is achieved via iteration of the cell current density.
+  Currently, this is not working. 2. When the number of cycles is more than 1, one "Card 2" must be included for each of the
+  cycles. 3. When LCUR is equal to 1, the value of CURV will be the initial current to run.
+notes: ''

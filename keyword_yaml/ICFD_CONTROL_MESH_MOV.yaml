@@ -1,0 +1,32 @@
+keyword: '*ICFD_CONTROL_MESH_MOV'
+category: ICFD
+pages:
+- 384
+- 384
+purpose: With this keyword the user can choose the type of algorithm for mesh movement.
+cards:
+- card: '1'
+  fields:
+  - name: MMSH
+    type: I
+    width: 10
+    default: '2'
+    desc: 'Mesh motion selector: EQ.-1: completely shuts off any mesh movement EQ.1: mesh moves based on the distance to moving
+      walls. EQ.2: mesh moves by solving a linear elasticity problem using the element sizes as stiffness.(default) EQ.3:
+      mesh uses a Laplacian smoothing with stiffness on edges and from node to opposite faces. Very robust, but costly. EQ.4:
+      full Lagrangian: The mesh moves with the velocity of the flow. EQ.11: mesh moves using an implicit ball-vertex spring
+      method.'
+  - name: LIM_ITER
+    type: I
+    width: 10
+    default: '100'
+    desc: Maximum number of linear solver iterations for the ball-vertex linear system.
+  - name: RELTOL
+    type: F
+    width: 10
+    default: '1.0e-3'
+    desc: Relative tolerance to use as a stopping criterion for the ball-vertex method iterative linear solver (conjugate
+      gradient solver with diagonal scaling preconditioner).
+related:
+- '*ICFD'
+notes: ''

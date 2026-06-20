@@ -1,0 +1,175 @@
+keyword: '*MAT_THERMO_ELASTO_VISCOPLASTIC_CREEP'
+category: MAT
+pages:
+- 1233
+- 1239
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A8
+    width: 10
+    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density E Young's modulus
+  - name: E
+    type: F
+    width: 10
+  - name: PR
+    type: F
+    width: 10
+    desc: Poisson's ratio
+  - name: SIGY
+    type: F
+    width: 10
+    desc: Initial yield stress
+  - name: ALPHA
+    type: F
+    width: 10
+    desc: Thermal expansion coefficient
+  - name: LCSS
+    type: F
+    width: 10
+    desc: Load curve ID or Table ID. The load curve defines effective stress as a function of effective plastic strain. The
+      table defines for each temperature value a load curve ID referencing stress as a function of effective plastic strain
+      for that temperature. The stress as a function of effective plastic strain curve for the lowest value of temperature
+      is used if the temperature falls below the minimum value. Likewise, the stress as a function of effective plastic strain
+      curve for the highest value of temperature is used if the temperature exceeds the maximum value. Card 2 is ignored with
+      this option.
+  - name: REFTEM
+    type: F
+    width: 10
+    desc: Reference temperature that defines thermal expansion coefficient
+- card: '2'
+  fields:
+  - name: QR1
+    type: F
+    width: 10
+    desc: Isotropic hardening parameter Qr1
+  - name: CR1
+    type: F
+    width: 10
+    desc: Isotropic hardening parameter Cr1
+  - name: QR2
+    type: F
+    width: 10
+    desc: Isotropic hardening parameter Qr2
+  - name: CR2
+    type: F
+    width: 10
+    desc: Isotropic hardening parameter Cr2
+  - name: QX1
+    type: F
+    width: 10
+    desc: Kinematic hardening parameter Qχ1
+  - name: CX1
+    type: F
+    width: 10
+    desc: Kinematic hardening parameter Cχ1
+  - name: QX2
+    type: F
+    width: 10
+    desc: Kinematic hardening parameter Qχ2
+  - name: CX2
+    type: F
+    width: 10
+    desc: Kinematic hardening parameter Cχ2
+- card: '3'
+  fields:
+  - name: C
+    type: F
+    width: 10
+  - name: P
+    type: F
+    width: 10
+  - name: LCE
+    type: F
+    width: 10
+    desc: Load curve for scaling Young's modulus as a function of temperature
+  - name: LCPR
+    type: F
+    width: 10
+    desc: Load curve for scaling Poisson's ratio as a function of temperature
+  - name: LCSIGY
+    type: F
+    width: 10
+    desc: Load curve for scaling initial yield stress as a function of temperature
+  - name: LCQR
+    type: F
+    width: 10
+    desc: Load curve for scaling the isotropic hardening parameters QR1 and QR2 or the stress given by the load curve LCSS
+      as a function of temperature
+  - name: LCQX
+    type: F
+    width: 10
+    desc: Load curve for scaling the kinematic hardening parameters QX1 and QX2 as a function of temperature
+  - name: LCALPH
+    type: F
+    width: 10
+    desc: Load curve for scaling the thermal expansion coefficient as a function of temperature
+- card: '4'
+  fields:
+  - name: LCC
+    type: F
+    width: 10
+    desc: Load curve for scaling the viscous material parameter C as a function of temperature
+  - name: LCP
+    type: F
+    width: 10
+    desc: Load curve for scaling the viscous material parameter P as a function of temperature
+  - name: LCCR
+    type: F
+    width: 10
+    desc: Load curve for scaling the isotropic hardening parameters CR1 and CR2 as a function of temperature
+  - name: LCCX
+    type: F
+    width: 10
+    desc: Load curve for scaling the kinematic hardening parameters CX1 and CX2 as a function of temperature
+  - name: CRPA
+    type: F
+    width: 10
+    desc: 'Creep law parameter A GT.0.0: constant value LT.0.0: load curve ID = (-CRPA) which defines A as a function of temperature,
+      A(T)'
+  - name: CRPB
+    type: F
+    width: 10
+    desc: 'Creep law parameter B GT.0.0: constant value LT.0.0: load curve ID = (-CRPB) which defines B as a function of temperature,
+      B(T)'
+  - name: CRPQ
+    type: F
+    width: 10
+    desc: 'Creep law parameter Q= E/R where E is the activation energy and R is the universal gas constant. GT.0.0: constant
+      value LT.0.0: load curve ID = (-CRPQ) which defines Q as a function of temperature, Q(T)'
+  - name: CRPM
+    type: F
+    width: 10
+    desc: 'Creep law parameter m GT.0.0: constant value LT.0.0: load curve ID = (-CRPM) which defines m as a function of temperature,
+      m(T) Optional card 5'
+- card: '5'
+  fields:
+  - name: CRPLAW
+    type: F
+    width: 10
+    desc: 'Creep law definition (see Remarks): EQ.0.0: Garofalo''s hyperbolic sine law (default) EQ.1.0: Norton''s power law'
+remarks: 'If LCSS is not defined, the uniaxial stress-strain curve has the form σ(εeff p) = σ0 + Qr1[1 −exp(−Cr1εeff p)] +
+  Qr2[1 −exp(−Cr2εeff p)] + Qχ1[1 −exp(−Cχ1εeff p)] + Qχ2[1 −exp(−Cχ2εeff p)]. Viscous effects are accounted for using the
+  Cowper-Symonds model, which scales the yield stress with the factor: 1 + ( ε̇eff p C) 1 p ⁄ . For CRPLAW = 0, the steady-state
+  creep strain rate of Garafalo''s hyperbolic sine equation is given by ε̇c= A[sinh(Bτe)]mexp (−Q T) . For CRPLAW = 1, the
+  steady-state creep strain rate is given by Norton''s power law equation: ε̇c= A(τe)Btm. In the above, τe is the effective
+  elastic stress in the von Mises sense, T is the temperature and t is the time. The following is a schematic overview of
+  the resulting stress update. The multiaxial creep strain increment is given by Δεc= Δεc3τe 2τe , where τe is the elastic
+  deviatoric stress tensor. Similarly, the plastic and thermal strain increments are given by Δεp= Δεp3τe 2τe ΔεT= αt+Δt(T−Tref)I−εt
+  T where α is the thermal expansion coefficient (note the definition compared to that of other materials). Adding it all
+  together, the stress update is given by σt+Δt= Ct+Δt(εt e+ Δε−Δεp−Δεc−ΔεT) . The plasticity is isotropic or kinematic but
+  with a von Mises yield criterion, the subscript in the equation above indicates the simulation time of evaluation. Internally,
+  this stress update requires the solution of a nonlinear equation in the effective stress, the viscoelastic strain increment
+  and potentially the plastic strain increment. *DEFINE_MATERIAL_HISTORIES can be used to output the viscoelastic (creep strain).
+  *DEFINE_MATERIAL_HISTORIES Properties Label Attributes Description Effective Creep Strain - - - - Viscoelastic strain εc,
+  see above Plastic Strain Rate - - - - Effective plastic strain rate ε̇eff p'
+related:
+- '*DEFINE_MATERIAL_HISTORIES'
+- '*MAT_THERMO_ELASTO_VISCOPLASTIC_CREEP'
+notes: ''

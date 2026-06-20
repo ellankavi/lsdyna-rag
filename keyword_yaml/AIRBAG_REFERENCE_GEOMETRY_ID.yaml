@@ -1,0 +1,44 @@
+keyword: '*AIRBAG_REFERENCE_GEOMETRY_ID'
+category: AIRBAG
+pages:
+- 494
+- 496
+purpose: 'If the reference configuration of the airbag is taken as the folded configuration, the geometrical accuracy of the
+  deployed bag will be affected by both the stretching and the compression of elements during the folding process. Such element
+  distortions are very difficult to avoid in a folded bag. By reading in a reference configuration such as the final unstretched
+  configuration of a deployed bag, any distortions in the initial geometry of the folded bag will have no effect on the final
+  geometry of the inflated bag. This is because the stresses depend only on the deformation gradient matrix: Fij= ∂xi ∂Xj'
+cards:
+- card: '1'
+  fields:
+  - name: BIRTH
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Time at which the reference geometry activates
+- card: '2'
+  fields:
+  - name: NID
+    type: I
+    width: 10
+    default: none
+    desc: Node ID for which a reference configuration is defined. Nodes defined in this section must also appear under the
+      *NODE input. It is only necessary to define the reference coordinates of nodal points, if their coordinates are different
+      than those defined in the *NODE section. X x coordinate Y y coordinate Z z coordinate
+  - name: X
+    type: F
+    width: 10
+    default: '0.'
+  - name: Y
+    type: F
+    width: 10
+    default: '0.'
+  - name: Z
+    type: F
+    width: 10
+    default: '0.'
+related:
+- '*AIRBAG_REFERENCE_GEOMETRY_BIRTH'
+- '*MAT_FABRIC'
+- '*NODE'
+notes: ''

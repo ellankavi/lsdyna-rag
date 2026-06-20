@@ -1,0 +1,82 @@
+keyword: '*MAT_PLASTIC_NONLINEAR_KINEMATIC_B'
+category: MAT
+pages:
+- 1105
+- 1106
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density E Young's modulus
+  - name: E
+    type: F
+    width: 10
+    default: none
+  - name: PR
+    type: F
+    width: 10
+    default: none
+    desc: Poisson's ratio
+  - name: RE
+    type: F
+    width: 10
+    default: none
+    desc: Yield stress; see Remarks. B Material parameter; see Remarks. Q Material parameter; see Remarks. Ci Material parameters;
+      see Remarks. GAMMAi Material parameters; see Remarks.
+  - name: B
+    type: F
+    width: 10
+    default: none
+  - name: Q
+    type: F
+    width: 10
+    default: none
+  - name: C1
+    type: F
+    width: 10
+    default: none
+- card: '2'
+  fields:
+  - name: GAMMA1
+    type: F
+    width: 10
+    default: none
+  - name: C2
+    type: F
+    width: 10
+    default: none
+  - name: GAMMA2
+    type: F
+    width: 10
+    default: none
+  - name: C3
+    type: F
+    width: 10
+    default: none
+  - name: GAMMA3
+    type: F
+    width: 10
+    default: none
+remarks: 'This material model is based on a 2013 paper by S. Plessis which modeled a doublenotched specimen with Herbland
+  (2009) material model. The elastoplastic stress tensor is given by: σ= σM−L: εp where, σM is elastic stress and εp is the
+  plastic strain tensor. In a one-dimensional problem, the above equation becomes: σ= σM−L′εp where, L′ is a parameter identified
+  with FEM on a monotonic loading. In the elasticity domain: f = J2(σ−XT) −Re−R≤0 where J2 is the second stress invariant,
+  σ is the stress tension, R is the isotropic hardening variable, Re (variable RE) is the yield stress. Evolution law of the
+  isotropic hardening variable R: Ṙ = b X(Q−R)ṗ where b (variable B) and Q (variable Q) are two material parameters, ṗ is
+  the plastic strain rate defined by: ṗ = √2 3 ε̇p: ε̇p with ε̇p as the plastic strain rate tensor. Evolution law of the variable
+  of kinematic hardening: ẊT = ∑Ẋi i with Ẋi = 2 3 Ciε̇p−γiXiṗ . Here ẊT is the kinematic hardening tensor and is the sum
+  of three tensors Xı̇ (i = 1~3), each dependent on the one set of material coefficients Ci (variables C1, C2, C3) and γi
+  (variables GAMMA1, GAMMA2, GAMMA3). Revision information: This material model is available starting in Revision 102594.'
+related:
+- '*MAT_PLASTIC_NONLINEAR_KINEMATIC_B'
+- '*PART'
+notes: ''

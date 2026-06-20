@@ -1,0 +1,68 @@
+keyword: '*COMPONENT_GEBOD'
+category: COMPONENT
+pages:
+- 784
+- 785
+purpose: Generate a rigid body dummy based on dimensions and mass properties from the GEBOD database. The motion of the dummy
+  is governed by equations integrated within LS-DYNA separately from the finite element model. Default joint characteristics
+  (stiffnesses, stop angles, etc.) are set internally and should give reasonable results, however, they may be altered using
+  the *COMPONENT_GEBOD_- JOINT command. Contact between the segments of the dummy and the finite element model is defined
+  using the *CONTACT_GEBOD command. The use of a positioning file is essential with this feature; see Appendix N for further
+  details. OPTION specifies the human subject type. The male and female types represent adults while the child is genderless.
+  MALE FEMALE CHILD
+cards:
+- card: '1'
+  fields:
+  - name: DID
+    type: I
+    width: 10
+    default: none
+    desc: Dummy ID. A unique number must be specified.
+  - name: UNITS
+    type: I
+    width: 10
+    default: none
+    desc: 'System of units used in the finite element model. EQ.1: lbf × s2 / in - in - s EQ.2: kg - m - s EQ.3: kgf × s2
+      / mm - mm - s EQ.4: metric ton - mm - s EQ.5: kg - mm – ms'
+  - name: SIZE
+    type: F
+    width: 10
+    default: none
+    desc: 'Size of the dummy. This represents a combined height and weight percentile ranging from 0 to 100 for the male and
+      female types. For the child the number of months of age is input with an admissible range from 24 to 240. VX, VY, VZ
+      Initial velocity of the dummy in the global x, y and z directions. GX, GY, GZ Global x, y, and z components of gravitational
+      acceleration applied to the dummy. Example: $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+      $ $$$$ *COMPONENT_GEBOD_MALE $ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ $ $
+      A 50th percentile male dummy with the ID number of 7 is generated in the $ lbf*sec^2-inch-sec system of units. The dummy
+      is given an initial velocity of $ 616 in/sec in the negative x direction and gravity acts in the negative z $ direction
+      with a value 386 in/sec^2. $'
+- card: '2'
+  fields:
+  - name: VX
+    type: F
+    width: 10
+    default: '0.'
+  - name: VY
+    type: F
+    width: 10
+    default: '0.'
+  - name: VZ
+    type: F
+    width: 10
+    default: '0.'
+  - name: GX
+    type: F
+    width: 10
+    default: '0.'
+  - name: GY
+    type: F
+    width: 10
+    default: '0.'
+  - name: GZ
+    type: F
+    width: 10
+    default: '0.'
+related:
+- '*COMPONENT_GEBOD_MALE'
+- '*CONTACT_GEBOD'
+notes: ''

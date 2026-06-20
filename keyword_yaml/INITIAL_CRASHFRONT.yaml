@@ -1,0 +1,26 @@
+keyword: '*INITIAL_CRASHFRONT'
+category: INITIAL
+pages:
+- 2553
+- 2553
+purpose: For some composite materials, the strength of an element is reduced if one of its neighboring elements fails due
+  to damage. The damaged nodes are considered crashfront. In general, all nodes are initially perfect and there are no initial
+  crashfront nodes. However, this card allows the user to initialize crashfront nodes for damage that may occur prior to the
+  simulation, such as during the manufacturing process. Any elements connected to these crashfront nodes are initialized with
+  reduced strength. The crashfront node set can be initialized using the nodes that are in a set of segments, shell elements,
+  parts, or nodes. This keyword works with material models 17, 54, 55, 58, 169, 261, and 262.
+cards:
+- card: '1'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    default: none
+    desc: Set ID from which the initial crashfront nodes are defined.
+  - name: STYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'ID type of SID: EQ.0: segment set ID, EQ.1: shell element set ID, EQ.2: part set ID, EQ.3: part ID, EQ.4: node
+      set ID.'
+notes: ''

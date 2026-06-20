@@ -1,0 +1,153 @@
+keyword: '*CONTROL_FORMING_USER'
+category: CONTROL
+pages:
+- 1412
+- 1415
+purpose: 'This keyword, along with *CONTROL_FORMING_POSITION, or *CONTROL_FORMING_TRAVEL, allow user to set up a stamping
+  process simulation. From this card various model parameters may be specified: • material properties, • material model, •
+  tooling kinematics, • mesh adaptivity • D3PLOT generation'
+cards:
+- card: '1'
+  fields:
+  - name: BLANK
+    type: I
+    width: 10
+    default: none
+    desc: PID of a sheet blank, as in *PART.
+  - name: TYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag of part or part set ID for the blank: EQ.0: Part ID. EQ.1: Part set ID.'
+  - name: THICK
+    type: F
+    width: 10
+    default: none
+    desc: Thickness of the blank. This variable is ignored if the thickness is already defined in *SECTION_SHELL. R00, R45,
+  - name: R00
+    type: F
+    width: 10
+    default: '1.0'
+  - name: R45
+    type: F
+    width: 10
+    default: R00
+  - name: R90
+    type: F
+    width: 10
+    default: R00
+    desc: 'Material anisotropic parameters. For transverse anisotropy the R value is set to the average value of R00, R45,
+      and R90. AL/FE This parameter is used to define the Young''s Modulus, E, and density, ρ, for the sheet blank. If this
+      variable is defined, E and ρ will be found by using the proper unit, as listed in Table 8.1, under *CONTROL_FORMING_TEMPLATE.
+      EQ.A: the blank is aluminum EQ.F: the blank is steel (default)'
+  - name: AL/FE
+    type: A
+    width: 10
+    default: F
+  - name: UNIT
+    type: I
+    width: 10
+    default: '1'
+    desc: Units adopted in this simulation. Define a number between 1 and 10. Table 8.1 is used to determine the value for
+      UNIT. This unit is used to obtain proper values for punch velocity, acceleration, time step, and physical and material
+      properties.
+- card: '2'
+  fields:
+  - name: LCSS
+    type: I
+    width: 10
+    default: none
+    desc: If the material for the blank has not been defined, this curve will be used to define the stress-strain relation.
+      Otherwise, this variable is ignored.
+  - name: K
+    type: F
+    width: 10
+    default: none
+  - name: N
+    type: F
+    width: 10
+    default: none
+  - name: E
+    type: F
+    width: 10
+    default: none
+  - name: DENSITY
+    type: F
+    width: 10
+    default: none
+    desc: Material density of the blank. If AL/FE is defined, this variable is unnecessary.
+  - name: PR
+    type: F
+    width: 10
+    default: none
+    desc: Poisson's ratio. If AL/FE is user defined, this variable is unnecessary.
+  - name: FS
+    type: F
+    width: 10
+    default: '0.1'
+    desc: Coulomb friction coefficient. If contact is defined with *CONTACT_FORMING_..., this variable is ignored.
+  - name: MTYPE
+    type: I
+    width: 10
+    default: '37'
+- card: '3'
+  fields:
+  - name: PATERN
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Velocity profile of the moving tool. If the velocity and the profile are defined by *BOUNDARY_PRESCRIBED_MOTION_RIGID,
+      and *DEFINE_CURVE, this variable is ignored. EQ.1: Ramped velocity profile. EQ.2: Smooth velocity curve.'
+  - name: VMAX
+    type: F
+    width: 10
+    default: 1000.0 500000.
+    desc: The maximum allowable tool travel velocity.
+  - name: AMAX
+    type: F
+    width: 10
+    default: '0'
+    desc: The maximum allowable tool acceleration.
+  - name: LVLADA
+    type: I
+    width: 10
+    default: '0'
+    desc: Maximum mesh adaptive level.
+  - name: SIZEADA ADATIMS
+    type: F
+    width: 10
+    default: '0'
+  - name: D3PLT
+    type: I
+    width: 10
+    default: '10'
+    desc: The total number of output states in the D3PLOT database.
+  - name: GAP
+    type: I
+    width: 10
+    default: 1.1t
+    desc: 'Minimum gap between two closing tools at home position, in the travel direction of the moving tool. This variable
+      will be used for *CONTROL_FORMING_POSITION. Keyword examples: A partial keyword example provided below is for tools
+      in their home positions in a simple 2-piece crash forming die. A steel sheet blank PID 1, is assigned with a thickness
+      of 0.76mm (UNIT = 1) and *MAT_037 with anisotropic values indicated, to follow hardening curve of 90903, form in a ''ramped''
+      type of velocity profile with maximum velocity of 5000mm/s and acceleration of 500000.0 mm/s2, adapt mesh 5 levels with
+      smallest adapted element size of 0.9 for a total of 20 adaptive steps, create a total of 15 post-processing states,
+      and to finish forming with a final gap of 1.1mm between the tools (PID3 and 5) at home position. The upper tool with
+      PID 3 is to be moved back in Z axis to clear the interference with the blank before close toward the lower tool of target
+      PID 5.'
+  - name: null
+    type: F
+    width: 10
+related:
+- '*BOUNDARY_PRESCRIBED_MOTION_RIGID'
+- '*CONTACT_FORMING'
+- '*CONTROL_FORMING_AUTOPOSITION_PARAME'
+- '*CONTROL_FORMING_POSITION'
+- '*CONTROL_FORMING_TEMPLATE'
+- '*CONTROL_FORMING_TRAVEL'
+- '*DEFINE_CURVE'
+- '*MAT_036'
+- '*MAT_037'
+- '*PART'
+- '*SECTION_SHELL'
+notes: ''

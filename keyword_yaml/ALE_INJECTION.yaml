@@ -1,0 +1,150 @@
+keyword: '*ALE_INJECTION'
+category: ALE
+pages:
+- 538
+- 547
+purpose: Select nodes and elements in a user defined volume to prescribe the velocities of the selected nodes and set the
+  materials in the selected elements with material(s) from a multi-material group set.
+cards:
+- card: '1'
+  fields:
+  - name: MMGSET
+    type: I
+    width: 10
+    default: none
+    desc: Multi-Material Set ID (see *SET_MULTI-MATERIAL_GROUP_- LIST).
+  - name: SEGSET
+    type: I
+    width: 10
+    default: none
+    desc: 'EQ.__1: Geometrical parameters are natural to SEGSET segments (see Remark 3 and Figure 4-1) EQ._0_: Velocities
+      are applied in local coordinate systems attached to each segment of SEGSET EQ._1_: Velocities are applied in the global
+      coordinate system EQ.0__: Select the elements and nodes in the local volume around each segment of SEGSET EQ.1__: Select
+      the elements in the global volume formed by all the segments of SEGSET. The nodes are selected in the local volume around
+      each segment of SEGSET. EQ.2__: Select the elements and nodes in the global volume formed by all the segments of SEGSET.
+      Velocities are applied in the global coordinate system.'
+  - name: GLOBAL
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Three digit flag to control how to select the elements, how to prescribe the velocities, and how to define the
+      geometrical parameters of Cards 2 and 3 (including BOXV): EQ.__0: Geometrical parameters are local to the segments of'
+  - name: LCE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Curve ID for the internal energy (see Remark 6): GT.0: Load curve ID; see *DEFINE_CURVE. See Remark 2. LT.0: -LCE
+      is the function ID for the internal energy which depends on 26 arguments: time, number of cycles, and nodal coordinates
+      of the 8 nodes for the ALE element. See *DEFINE_FUNCTION. See Remark 5.'
+  - name: LCRVL
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Curve ID for the relative volume (see Remark 6): GT.0: Load curve ID; see *DEFINE_CURVE. See Remark 2. LT.0: -LCRVL
+      is the function ID for the relative volume which depends on 26 arguments: time, number of cycles, and nodal coordinates
+      of the 8 nodes for the ALE element. See *DEFINE_FUNCTION. See Remark 5.'
+- card: '2'
+  fields:
+  - name: LCVT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Curve ID for the translational velocity: GT.0: Load curve ID; see *DEFINE_CURVE. LT.0: -LCVT is the function ID
+      for the translational velocity which depends on 5 arguments: time, number of cycles, and nodal coordinates. See *DEFINE_FUNCTION.
+      See Remark 5.'
+  - name: VECT
+    type: I
+    width: 10
+    default: '0'
+    desc: Vector to orient the translation. See *DEFINE_VECTOR.
+  - name: LCVR
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Curve ID for the rotational velocity: GT.0: Load curve ID; see *DEFINE_CURVE. LT.0: -LCVR is the function ID for
+      the rotational velocity which depends on 5 arguments: time, number of cycles, and nodal coordinates. See *DEFINE_FUNCTION.
+      See Remark 5.'
+  - name: VECR
+    type: I
+    width: 10
+    default: '0'
+    desc: Vector to orient the rotational axis (see *DEFINE_VECTOR).
+  - name: BOXV
+    type: I
+    width: 10
+    default: '0'
+    desc: Box (see *DEFINE_BOX) defining the region where the velocities are applied (see Remark 7). XG, YG, ZG Position of
+      the rotation center (see Remark 8).
+  - name: XG
+    type: F
+    width: 10
+    default: '0.0'
+  - name: YG
+    type: F
+    width: 10
+    default: '0.0'
+  - name: ZG
+    type: F
+    width: 10
+    default: '0.0'
+- card: '3'
+  fields:
+  - name: SURFCT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag to define the surface, inside which the nodes and elements are selected: LT.0: -SURFCT is the Function ID
+      (see *DEFINE_FUNCTION) for the rotational velocity with 17 arguments: time, number of cycles, ALE element center coordinates,
+      segment nodal coordinates. EQ.0: Ellipsoid: x2 XL2 + y2 YL2 + z2 ZL2 = 1 where ZL = −ZD if z< 0 and ZL = ZU if z> 0
+      (see Remark 9 and Figure 4-3) EQ.1: Ellipse-based cylinder: x2 XL2 + y2 YL2 = 1 where −ZD < z< ZU (see Remark 10 and
+      Figure 4-4) EQ.2: Truncated ellipse-based cone:'
+  - name: NDIV
+    type: I
+    width: 10
+    default: '3'
+    desc: Number of divisions of an element cut by the surface SURFCT to compute the volume fractions (see Remark 13 and Figure
+      4-2).
+  - name: XL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Length of the geometry SURFCT in the local x-direction
+  - name: YL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Length of the geometry SURFCT in the local y-direction
+  - name: ZD
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Length for the geometry SURFCT in the local z-direction for z< 0, except for SURFCT = 2 where z> 0. ZD can be input
+      as a negative or positive value.
+  - name: ZU
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Length for the geometry SURFCT in the local z-direction for z> 0
+  - name: XC
+    type: F
+    width: 10
+    default: '0.0'
+    desc: x-coordinate in the segment of the local coordinate center (see Remark 14).
+  - name: YC
+    type: F
+    width: 10
+    default: '0.0'
+    desc: y-coordinate in the segment of the local coordinate center (see Remark 14).
+remarks: '1.'
+related:
+- '*ALE'
+- '*BOUNDARY'
+- '*DEFINE_BOX'
+- '*DEFINE_CURVE'
+- '*DEFINE_FUNCTION'
+- '*DEFINE_VECTOR'
+- '*EOS'
+- '*INITIAL_VOLUME_FRACTION_GEOME'
+- '*SET_MULTI'
+- '*SET_SEGMENT'
+notes: ''

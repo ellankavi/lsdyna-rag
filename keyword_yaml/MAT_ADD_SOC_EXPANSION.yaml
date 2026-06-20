@@ -1,0 +1,28 @@
+keyword: '*MAT_ADD_SOC_EXPANSION'
+category: MAT
+pages:
+- 183
+- 183
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part ID for which the SOC expansion property applies
+  - name: LCID
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID defining the SOC expansion coefficient as a function of state of charge. If LCID is zero, the SOC
+      expansion coefficient is constant and equal to MULT.
+  - name: MULT
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Scale factor scaling load curve given by LCID
+remarks: When invoking the isotropic SOC expansion property for a material, the stress update is based on the elastic strain
+  rates given by ε̇ij e= ε̇ij−γ(SOC)SOĊ δij rather than on the total strain rates ε̇ij.
+notes: ''

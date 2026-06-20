@@ -1,0 +1,194 @@
+keyword: '*CESE_BOUNDARY_SOLID_WALL'
+category: CESE
+pages:
+- 61
+- 64
+purpose: Define a solid wall boundary condition (SBC) for this CESE compressible flow solver. This boundary condition can
+  be applied at a solid boundary that is the physical boundary for the flow field. For inviscid flow, this will be a slip
+  boundary condition; while for viscous flows, it is a no-slip boundary condition.
+cards:
+- card: 1a
+  fields:
+  - name: MSURFID
+    type: I
+    width: 10
+    default: none
+    desc: Mesh surface part ID referenced in *MESH_SURFACE_ELE- MENT cards.
+  - name: LCID
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Load curve ID to define this solid wall boundary movement If OPTION2 = <BLANK>: Vx, Vy, Vz velocity vector of the
+      solid wall: LCID.EQ.0: it is defined by (Vx, Vy, Vz) itself; LCID.NE.0: it will be defined by both of the load curve
+      and (Vx, Vy, Vz); Nx, Ny, Nz are not used in this case. If OPTION2 = ROTAT: Vx, Vy, Vz x-,y- & z-coordinates of a point
+      on the rotating axis Nx, Ny, Nz Unit vector of the rotating axis (for the 2D case, this is not used). The rotating frequency
+      (Hz) is given by the load curve.'
+  - name: Vx
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Vy
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Vz
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Nx
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Ny
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Nz
+    type: F
+    width: 10
+    default: '0.0'
+- card: 1b
+  fields:
+  - name: MSURF_S
+    type: I
+    width: 10
+    default: none
+    desc: Identifier of a set of mesh surface part IDs created with a *LSO_- ID_SET card, where each mesh surface part ID
+      in the set is referenced in *MESH_SURFACE_ELEMENT cards.
+  - name: LCID
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Load curve ID to define this solid wall boundary movement If OPTION2 = <BLANK>: Vx, Vy, Vz velocity vector of the
+      solid wall: LCID.EQ.0: it is defined by (Vx, Vy, Vz) itself; LCID.NE.0: it will be defined by both of the load curve
+      and (Vx, Vy, Vz); Nx, Ny, Nz are not used in this case. If OPTION2 = ROTAT: Vx, Vy, Vz x-,y- & z-coordinates of a point
+      on the rotating axis Nx, Ny, Nz Unit vector of the rotating axis (for the 2D case, this is not used). The rotating frequency
+      (Hz) is given by the load curve.'
+  - name: Vx
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Vy
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Vz
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Nx
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Ny
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Nz
+    type: F
+    width: 10
+    default: '0.0'
+- card: 1c
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    default: none
+    desc: Segment set ID N1, N2, ... Node ID's defining a segment
+  - name: LCID
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Load curve ID to define this solid wall boundary movement If OPTION2 = <BLANK>: Vx, Vy, Vz velocity vector of the
+      solid wall: LCID.EQ.0: it is defined by (Vx, Vy, Vz) itself; LCID.NE.0: it will be defined by both of the load curve
+      and (Vx, Vy, Vz); Nx, Ny, Nz are not used in this case. If OPTION2 = ROTAT: Vx, Vy, Vz x-,y- & z-coordinates of a point
+      on the rotating axis Nx, Ny, Nz Unit vector of the rotating axis (for the 2D case, this is not used). The rotating frequency
+      (Hz) is given by the load curve.'
+  - name: Vx
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Vy
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Vz
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Nx
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Ny
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Nz
+    type: F
+    width: 10
+    default: '0.0'
+- card: 1d
+  fields:
+  - name: N1
+    type: I
+    width: 10
+    default: none
+  - name: N2
+    type: I
+    width: 10
+    default: none
+  - name: N3
+    type: I
+    width: 10
+    default: none
+  - name: N4
+    type: I
+    width: 10
+    default: none
+  - name: LCID
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Load curve ID to define this solid wall boundary movement If OPTION2 = <BLANK>: Vx, Vy, Vz velocity vector of the
+      solid wall: LCID.EQ.0: it is defined by (Vx, Vy, Vz) itself; LCID.NE.0: it will be defined by both of the load curve
+      and (Vx, Vy, Vz); Nx, Ny, Nz are not used in this case. If OPTION2 = ROTAT: Vx, Vy, Vz x-,y- & z-coordinates of a point
+      on the rotating axis Nx, Ny, Nz Unit vector of the rotating axis (for the 2D case, this is not used). The rotating frequency
+      (Hz) is given by the load curve.'
+  - name: Vx
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Vy
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Vz
+    type: F
+    width: 10
+    default: '0.0'
+- card: '2'
+  fields:
+  - name: Nx
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Ny
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Nz
+    type: F
+    width: 10
+    default: '0.0'
+remarks: 1. In this solid-wall condition (SBC), the boundary movement can only be in the tangential direction of the wall
+  and should not affect the fluid domain size and mesh during the calculation, otherwise an FSI or moving mesh solver should
+  be used. Also, this moving SBC only affects viscous flows (no-slip BC). 2. If LCID = 0 and Vx = Vy = Vz = 0.0 (default),
+  this will be a regular solid wall BC. 3. For rotating SBC, LCID > 0 must be used to define the rotating speed frequency
+  (Hz). Also, in the 2D case, (Nx, Ny, Nz) does not need to be defined because it is not needed.
+related:
+- '*ELEMENT_SOLID'
+- '*LSO'
+- '*MESH_SURFACE_ELE'
+- '*MESH_SURFACE_ELEMENT'
+notes: ''

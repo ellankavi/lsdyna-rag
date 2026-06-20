@@ -1,0 +1,77 @@
+keyword: '*CESE_BOUNDARY_BLAST_LOAD_MSURF_SET'
+category: CESE
+pages:
+- 35
+- 36
+purpose: For the CESE compressible flow solver, set boundary values for velocity, density, and pressure from a blast wave
+  defined by a *LOAD_BLAST_ENHANCED card. Boundary values are applied at the centroid of elements connected with this boundary.
+  OPTION = SET and OPTION = SEGMENT are for user defined meshes whereas OPTION = MSURF or MSURF_SET are associated with the
+  automatic volume mesher (See *MESH keywords).
+cards:
+- card: 1a
+  fields:
+  - name: BID
+    type: I
+    width: 10
+    default: none
+    desc: Blast source ID (see *LOAD_BLAST_ENHANCED).
+  - name: MSURFID
+    type: I
+    width: 10
+    default: none
+    desc: A mesh surface part ID referenced in *MESH_SURFACE_ELE- MENT cards
+- card: 1b
+  fields:
+  - name: BID
+    type: I
+    width: 10
+    default: none
+    desc: Blast source ID (see *LOAD_BLAST_ENHANCED).
+  - name: MSURF_S
+    type: I
+    width: 10
+    default: none
+    desc: Identifier of a set of mesh surface part IDs created with a *LSO_- ID_SET card, where each mesh surface part ID
+      in the set is referenced in *MESH_SURFACE_ELEMENT cards.
+- card: 1c
+  fields:
+  - name: BID
+    type: I
+    width: 10
+    default: none
+    desc: Blast source ID (see *LOAD_BLAST_ENHANCED).
+  - name: SSID
+    type: I
+    width: 10
+    default: none
+    desc: Segment set ID N1, N2, ... Node ID's defining a segment
+- card: 1d
+  fields:
+  - name: BID
+    type: I
+    width: 10
+    default: none
+    desc: Blast source ID (see *LOAD_BLAST_ENHANCED).
+  - name: N1
+    type: I
+    width: 10
+    default: none
+  - name: N2
+    type: I
+    width: 10
+    default: none
+  - name: N3
+    type: I
+    width: 10
+    default: none
+  - name: N4
+    type: I
+    width: 10
+    default: none
+related:
+- '*ELEMENT_SOLID'
+- '*LOAD_BLAST_ENHANCED'
+- '*LSO'
+- '*MESH_SURFACE_ELE'
+- '*MESH_SURFACE_ELEMENT'
+notes: ''

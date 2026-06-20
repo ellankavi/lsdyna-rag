@@ -1,0 +1,66 @@
+keyword: '*ALE_MESH_INTERFACE'
+category: ALE
+pages:
+- 560
+- 562
+purpose: Mesh with triangular shells the material interfaces (isosurfaces of the volume fraction 0.5) of ALE groups selected
+  by a multi-material group set. The keyword also meshes the volume of these materials with tetrahedra. The meshes are output
+  in keyword format when the run reaches termination time or if the user applies a sense switch (Ctrl-C and then enter a SW
+  code when prompted. See "Sense Switch Controls" in "Getting Started").
+cards:
+- card: '1'
+  fields:
+  - name: MMGSET
+    type: I
+    width: 10
+    default: none
+    desc: Multi-Material Set ID (see *SET_MULTI-MATERIAL_GROUP_- LIST). The materials (or ALE groups) in this set are selected
+      to be meshed.
+  - name: NOWRT
+    type: I
+    width: 10
+    default: '000'
+    desc: 'File output flag. NOWRT must be a three digit number: NOWRT = L + M × 10 + N × 100 The 1''s digit controls the
+      output of the initial triangular mesh on the material interfaces: L.EQ.0: Write the initial triangular meshes for the
+      material'
+  - name: VOLRAT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Mesh volume ratio beyond which the mesh is output (see Remark 3)
+- card: '2'
+  fields:
+  - name: EDGMIN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Minimum triangle edge applied during remeshing (see Remark 2)
+  - name: EDGMAX
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Maximum triangle edge applied during remeshing (see Remark 2)
+remarks: 1. Initial material interface mesh. The isosurfaces of the volume fraction 0.5 (material interfaces) for the selected
+  ALE groups (materials) are first meshed with triangles, whose areas depend on the ALE element face sizes and how the material
+  interface cuts these elements. For instance, if a material interface in an ALE element is parallel to one of its faces,
+  the area of the 2 triangles meshing the interface will be half the face area. If the material interface only cuts one corner
+  of an ALE element, the resulting triangular surface will be one shell. In this case, if the material volume is small, the
+  triangle meshing the material interface will be small as well. Thus, the interface mesh can have triangles of very different
+  sizes. If the material volume needs to be meshed, a remeshing of its surface is required. If a material is in contact with
+  the ALE mesh boundary, this contact surface will be meshed to ensure a closed volume. 2. Remeshing of the material interface.
+  The material interface is remeshed based on the coordinates of the first try to mesh it. The remeshing code is the same
+  as the one controlled by *CONTROL_REMESHING. Similar to RMIN and RMAX for that keyword, each triangle edge of the new mesh
+  should be between a minimum EDGMIN and maximum EDGMAX. If these parameters are not provided, EDGMIN and EDGMAX are the minimum
+  and maximum edge size of the initial mesh respectively. 3. Mesh volume ratio threshold. A material can be divided into several
+  volumes. Some of them could be so small that they would be useless or difficult to mesh. If one of these fragments has a
+  ratio of its volume over the total material volume smaller than VOLRAT, the fragment will not be meshed. 4. Part IDs in
+  alemeshmatint.k. If a material is fragmented into N volumes, each of these fragments will have a specific part ID in alemeshmatint.k.
+  The ID for fragment i with 1 ≤i≤N of the jth ALE group is i× 1000 + j . 5. File names. If there are several *ALE_MESH_INTERFACE,
+  files are output for each of these keywords. The base names for a given instance of this keyword are appended with a number
+  that refers to the order in which that instance is included, meaning the output for the second instance, for example, would
+  have a 2 appended.
+related:
+- '*ALE'
+- '*CONTROL_REMESHING'
+- '*SET_MULTI'
+notes: ''

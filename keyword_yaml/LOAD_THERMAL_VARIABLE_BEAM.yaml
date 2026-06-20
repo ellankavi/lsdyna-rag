@@ -1,0 +1,74 @@
+keyword: '*LOAD_THERMAL_VARIABLE_BEAM'
+category: LOAD
+pages:
+- 2923
+- 2925
+purpose: Define a known temperature time history as a function of the section coordinates for Hughes-Liu beam elements. To
+  set the temperature for the whole element see *LOAD_THERMAL_VARIABLE_ELEMENT_BEAM.
+cards:
+- card: '1'
+  repeat: true
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    default: none
+    desc: Load case ID EID/SID Beam ID or beam set ID
+  - name: EID/SID
+    type: I
+    width: 10
+    default: none
+  - name: IPOLAR
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag to use polar coordinates instead of rectangular coordinates. GT.0: The coordinates SCOOR and TCOOR are given
+      in polar coordinates. See Remark 3.'
+- card: '2'
+  fields:
+  - name: TBASE
+    type: F
+    width: 10
+    default: '0.'
+    desc: Base temperature
+  - name: TSCALE
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Constant scale factor applied to temperature from curve
+  - name: TCURVE
+    type: I
+    width: 10
+    default: '0'
+    desc: Curve ID for temperature as a function of time
+  - name: TCURDR
+    type: I
+    width: 10
+    default: TCURVE
+    desc: Curve ID for temperature as a function of time used during dynamic relaxation
+  - name: SCOOR
+    type: F
+    width: 10
+    default: none
+    desc: Normalized coordinate in local s-direction (-1.0 to +1.0)
+  - name: TCOOR
+    type: F
+    width: 10
+    default: none
+    desc: Normalized coordinate in local t-direction (-1.0 to +1.0)
+remarks: '1. Temperature Curve. The temperature T is defined as: T = TBASE + TSCALE × f(t) where f(t) is the current ordinate
+  value of the curve. If the curve is undefined, then T = TBASE at all times. 2. Cross Section Coordinates. At least four
+  points (four Card 2''s) must be defined in a rectangular grid since each edge can have a different temperature history.
+  The required order of the points is as shown in Figure 0-1. First, define the bottom row of points (most negative t), left
+  to right in order of increasing s. Then increment t to define the next row of points, left-to-right in order of increasing
+  s, and so on. The s-t axes are in the plane of the beam cross-section with the s-axis in the plane of nodes N1, N2, N3 defined
+  in *ELEMENT_BEAM. 3. Polar Cross Section Coordinates. For this option only two points (two Card 2''s) must be defined for
+  the center and edge of the section because the temperature changes are assumed to only be in the radial direction. For the
+  polar option, SCOOR is the non-dimensional radius R/R0 where R0 is the outer radius Figure 0-1. Figure illustrating point
+  ordering. 1 4 2 3 5 6 7 8 11 12 10 9 s t s (1,1) t (-1,1) (1,-1) (-1,-1) of the section; and TCOOR is defined as θ/π, where
+  θ is the angle in radians from the s-axis and ranges from –π to π. 4. Integration Point Temperatures. Temperatures will
+  be assigned to the integration points by linear interpolation from the points defined using this command.'
+related:
+- '*ELEMENT_BEAM'
+- '*LOAD_THERMAL_VARIABLE_ELEMENT_BEAM'
+notes: ''

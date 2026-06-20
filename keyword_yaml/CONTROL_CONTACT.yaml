@@ -1,0 +1,266 @@
+keyword: '*CONTROL_CONTACT'
+category: CONTROL
+pages:
+- 1222
+- 1235
+purpose: Change defaults for computation with contact surfaces.
+cards:
+- card: '1'
+  fields:
+  - name: SLSFAC
+    type: F
+    width: 10
+    default: '.1'
+    desc: 'Scale factor for sliding interface penalties, SLSFAC: EQ.0.0: Default = 0.1.'
+  - name: RWPNAL
+    type: F
+    width: 10
+    default: none
+    desc: 'Scale factor for rigid wall penalties, which treat nodal points interacting with rigid walls, RWPNAL. The penalties
+      are set so that an absolute value of unity should be optimal; however, this penalty value may be very problem dependent.
+      If rigid/deformable materials switching is used, this option should be used if the switched materials are interacting
+      with rigid walls. LT.0.0: All nodes are treated by the penalty method. This is set to -1.0 for implicit calculations.
+      Since seven (7) variables are stored for each slave node, only the nodes that may interact with the wall should be included
+      in the node list. EQ.0.0: The constraint method is used and nodal points which belong to rigid bodies are not considered.
+      GT.0.0: Rigid bodies nodes are treated by the penalty method and all other nodes are treated by the constraint method.'
+  - name: ISLCHK
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Initial penetration check in contact surfaces with indication of initial penetration in output files (see Remark
+      3): EQ.1: No checking (default) EQ.2: full check of initial penetration is performed.'
+  - name: SHLTHK
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for consideration of shell thickness offsets in non-automatic surface-to-surface and non-automatic nodes-to-surface
+      type contacts. Shell thickness offsets are always included in single surface, constraint-based, automatic surface-to-surface,
+      and automatic nodes-to-surface contact types (see Remarks 1 and 2): EQ.0: Thickness is not considered. EQ.1: Thickness
+      is considered, but rigid bodies are excluded. EQ.2: Thickness is considered, including rigid bodies.'
+  - name: PENOPT
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Penalty stiffness value option. For default calculation of the penalty value, please refer to the LS-DYNA Theory
+      Manual. EQ.1: Minimum of master segment and slave node (default for most contact types)'
+  - name: THKCHG
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Shell thickness changes considered in single surface contact (see Remark 1): EQ.0: No consideration (default) EQ.1:
+      Shell thickness changes are included.'
+  - name: ORIEN
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Optional automatic reorientation of contact interface segments during initialization. See Remark 4. EQ.1: Active
+      for automated (part) input only (default). Contact surfaces are given by *PART definitions. EQ.2: Active for manual
+      (segment) and automated (part) input EQ.3: Inactive for non-forming contact EQ.4: Inactive for *CONTACT_FORMING types
+      and *CONTACT_DRAWBEAD'
+  - name: ENMASS
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for treatment of eroded nodes in contact. An eroded node is defined as a node that is no longer attached to
+      any element owing to element deletion. ENMASS is not supported by all contact types; it is suggested that the user toggle
+      on "Show Deleted Nodes" in LS-PrePost when postprocessing to display eroded nodes as particles, and in so doing, determine
+      if ENMASS affects the contact behavior. ENMASS is not supported when SOFT = 2 on Optional Card A of *CONTACT. EQ.0:
+      Eroded nodes are not considered in the contact algorithm. EQ.1: Eroded nodes of solid elements remain active in the
+      contact algorithm. EQ.2: Eroded nodes of solid and shell elements remain active'
+- card: '2'
+  fields:
+  - name: USRSTR
+    type: I
+    width: 10
+    default: '0'
+    desc: Storage per contact interface for user supplied interface control subroutine; see Appendix F. If zero, no input
+      data is read and no interface storage is permitted in the user subroutine. This storage should be large enough to accommodate
+      input parameters and any history data. This input data is available in the user supplied subroutine.
+  - name: USRFRC
+    type: I
+    width: 10
+    default: '0'
+    desc: Storage per contact interface for user supplied interface friction subroutine; see Appendix G. If zero, no input
+      data is read and no interface storage is permitted in the user subroutine. This storage should be large enough to accommodate
+      input parameters and any history data. This input data is available in the user supplied subroutine.
+  - name: NSBCS
+    type: I
+    width: 10
+    default: 10-100
+    desc: Number of cycles between contact searching using threedimensional bucket searches. Using the default value for this
+      field is strongly recommended. For mortar contact (option MORTAR on the CONTACT card), the default is 100.
+  - name: INTERM
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for intermittent searching in old surface-to-surface contact using the interval specified as NSBCS above:
+      EQ.0: Off EQ.1: On'
+  - name: XPENE
+    type: F
+    width: 10
+    default: '4.0'
+    desc: 'Contact surface maximum penetration check multiplier. If the small penetration checking option, PENCHK, on the
+      contact surface control card is active, then nodes whose penetration then exceeds the product of XPENE and the element
+      thickness are set free, see *CONTACT_OPTION_... EQ.0.0: Set to default which is 4.0.'
+  - name: SSTHK
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for determining default contact thickness for shells in single surface contact types. This variable does not
+      apply when SOFT = 2. See Remark 2. EQ.0: Default contact thickness may be controlled by shell thickness or by shell
+      edge length (default). EQ.1: Default contact thickness is equal to the shell thickness.'
+  - name: ECDT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Time step size override for eroding contact: EQ.0: Contact time size may control DT. EQ.1: Contact is not considered
+      in DT determination.'
+  - name: TIEDPRJ
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Bypass projection of slave nodes to master surface in types:'
+- card: '3'
+  fields:
+  - name: SFRIC
+    type: F
+    width: 10
+    default: '0.0'
+  - name: DFRIC
+    type: F
+    width: 10
+    default: '0.0'
+  - name: EDC
+    type: F
+    width: 10
+    default: '0.0'
+  - name: VFC
+    type: F
+    width: 10
+    default: '0.0'
+  - name: TH
+    type: F
+    width: 10
+    default: '0.0'
+  - name: TH_SF
+    type: F
+    width: 10
+    default: '0.0'
+  - name: PEN_SF
+    type: F
+    width: 10
+    default: '0.0'
+  - name: PTSCL
+    type: F
+    width: 10
+    default: '1.0'
+- card: '4'
+  fields:
+  - name: IGNORE
+    type: I
+    width: 10
+    default: '0'
+  - name: FRCENG
+    type: I
+    width: 10
+    default: '0'
+  - name: SKIPRWG
+    type: I
+    width: 10
+    default: '0'
+  - name: OUTSEG
+    type: I
+    width: 10
+    default: '0'
+  - name: SPOTSTP
+    type: I
+    width: 10
+    default: '0'
+  - name: SPOTDEL SPOTHIN
+    type: I
+    width: 10
+    default: '0'
+  - name: null
+    type: F
+    width: 10
+    default: inactive
+- card: '5'
+  fields:
+  - name: ISYM
+    type: I
+    width: 10
+    default: '0'
+  - name: NSEROD
+    type: I
+    width: 10
+    default: '0'
+  - name: RWGAPS RWGDTH
+    type: I
+    width: 10
+    default: '0'
+  - name: RWKSF
+    type: F
+    width: 10
+    default: '0.'
+  - name: ICOV
+    type: F
+    width: 10
+    default: '1.0'
+  - name: SWRADF
+    type: I
+    width: 10
+    default: '0'
+  - name: ITHOFF
+    type: F
+    width: 10
+    default: '0.'
+  - name: null
+    type: I
+    width: 10
+    default: '0'
+- card: '6'
+  fields:
+  - name: SHLEDG
+    type: I
+    width: 10
+    default: '0'
+  - name: PSTIFF
+    type: I
+    width: 10
+    default: '0'
+  - name: ITHCNT
+    type: I
+    width: 10
+    default: '0'
+  - name: TDCNOF
+    type: I
+    width: 10
+    default: '0'
+  - name: FTALL
+    type: I
+    width: 10
+    default: '0'
+  - name: SHLTRW
+    type: F
+    width: 10
+    default: '0.'
+  - name: IGACTC
+    type: I
+    width: 10
+    default: '0'
+related:
+- '*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE'
+- '*CONTACT_DRAWBEAD'
+- '*CONTACT_FORMING'
+- '*CONTACT_OPTION'
+- '*CONTACT_SURFACE_TO_SURFACE'
+- '*CONTACT_TIED_SURFACE_TO_SURFACE'
+- '*CONTROL_BULK_VISCOSI'
+- '*CONTROL_SHELL'
+- '*DAMPING_PART_STIFFNESS'
+- '*DATABASE_EXTENT_BI'
+- '*MAT_SPOTWELD'
+- '*PART_CONTACT'
+- '*RIGID'
+- '*SECTION_SHELL'
+notes: ''

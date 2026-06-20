@@ -1,0 +1,85 @@
+keyword: '*RAIL_TRAIN'
+category: RAIL
+pages:
+- 3030
+- 3032
+purpose: Define train properties. A train is defined by a set of nodes in contact with a rail defined by *RAIL_TRACK.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    default: none
+    desc: Train ID
+  - name: NSETID
+    type: I
+    width: 10
+    default: none
+    desc: Node set ID containing all nodes that are in contact with rails.
+  - name: (blank)
+    type: null
+    width: 10
+  - name: FINIT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Estimate of initial vertical force on each wheel (optional) – speeds up the process of initial settling down under
+      gravity loading.
+  - name: (blank)
+    type: null
+    width: 10
+  - name: TRID
+    type: I
+    width: 10
+    default: '0'
+    desc: ID of track for this train, see *RAIL_TRACK.
+  - name: LCUR
+    type: I
+    width: 10
+    default: see_below
+    desc: 'Load curve ID (see *DEFINE_CURVE) containing wheel roughness (distance of wheel surface away from perfect circle)
+      as a function of distance traveled. The curve does not repeat with each rotation of the wheel – the last point should
+      be at a greater distance than the train is expected to travel. Default: no wheel roughness.'
+  - name: OFFS
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Offset distance used to generate different roughness curves for each wheel from the roughness curve LCUR. The curve
+      is offset on the x-axis by a different whole number multiple of OFFS for each wheel.
+- card: '2'
+  fields:
+  - name: VERTSTF
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Vertical stiffness of rail contact.
+  - name: LATSTF
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Lateral stiffness of rail contact. V2,V3 Unused variables – leave blank.
+  - name: V2
+    type: F
+    width: 10
+    default: '0.0'
+  - name: V3
+    type: F
+    width: 10
+    default: '0.0'
+  - name: L2
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Lateral clearance from rail to wheel rim. Lateral force is applied to a wheel only when it has moved more than L2
+      away from the other rail, that is, the wheel rims are assumed to be near the inner face of the rail.
+  - name: L3
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Further lateral distance before full lateral stiffness applies (forcedeflection curve follows a parabola up to this
+      point).
+related:
+- '*DEFINE_CURVE'
+- '*RAIL_TRACK'
+notes: ''

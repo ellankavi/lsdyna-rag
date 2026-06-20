@@ -1,0 +1,264 @@
+keyword: '*MAT_ARUP_ADHESIVE'
+category: MAT
+pages:
+- 1119
+- 1128
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density E Young's modulus
+  - name: E
+    type: F
+    width: 10
+    default: none
+  - name: PR
+    type: F
+    width: 10
+    default: none
+    desc: Poisson's ratio
+  - name: TENMAX
+    type: F
+    width: 10
+    default: '1020'
+    desc: 'Maximum through-thickness tensile stress (see Remark 7): GT.0.0: Constant value LT.0.0: |TENMAX| is a *DEFINE_FUNCTION
+      ID.'
+  - name: GCTEN
+    type: F
+    width: 10
+    default: '1020'
+    desc: 'Energy per unit area to fail the bond in tension (see Remark 7): GT.0.0: Constant value LT.0.0: |GCTEN| is a *DEFINE_FUNCTION
+      ID.'
+  - name: SHRMAX
+    type: F
+    width: 10
+    default: '1020'
+    desc: 'Maximum through-thickness shear stress (see Remark 7): GT.0.0: Constant value LT.0.0: |SHRMAX| is a *DEFINE_FUNCTION
+      ID.'
+  - name: GCSHR
+    type: F
+    width: 10
+    default: '1020'
+    desc: 'Energy per unit area to fail the bond in shear (see Remark 7): GT.0.0: Constant value LT.0.0: |GCSHR| is a *DEFINE_FUNCTION
+      ID.'
+- card: '2'
+  fields:
+  - name: PWRT
+    type: F
+    width: 10
+    default: '2.0'
+    desc: Power law term for tension
+  - name: PWRS
+    type: F
+    width: 10
+    default: '2.0'
+    desc: Power law term for shear
+  - name: SHRP
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Shear plateau ratio (optional): GT.0.0: Constant value LT.0.0: |SHRP| is a *DEFINE_FUNCTION ID (see Remark 7).'
+  - name: SHT_SL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Slope (non-dimensional) of yield surface at zero tension (see Remark 3)
+  - name: EDOT0
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Strain rate at which the "static" properties apply
+  - name: EDOT2
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Strain rate at which the "dynamic" properties apply (Card 5)
+  - name: THKDIR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Through-thickness direction flag (see Remark 1): EQ.0.0: Smallest element dimension (default) EQ.1.0: Direction
+      from nodes 1-2-3-4 to nodes 5-6-7-8'
+  - name: EXTRA
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Flag to input further data: EQ.1.0: Interfacial failure properties (Cards 3 and 4) EQ.2.0: Bond thickness and more
+      (Card 6) EQ.3.0: Both of the above Interfacial Failure Properties Card. Additional card for EXTRA = 1 or 3.'
+- card: '3'
+  fields:
+  - name: TMAXE
+    type: F
+    width: 10
+    default: '1020'
+    desc: Maximum tensile force per unit length on edges of joint
+  - name: GCTE
+    type: F
+    width: 10
+    default: '1020'
+    desc: Energy per unit length to fail the edge of the bond in tension
+  - name: SMAXE
+    type: F
+    width: 10
+    default: '1020'
+    desc: Maximum shear force per unit length on edges of joint
+  - name: GCSE
+    type: F
+    width: 10
+    default: '1020'
+    desc: Energy per unit length to fail the edge of the bond in shear
+  - name: PWRTE
+    type: F
+    width: 10
+    default: '2.0'
+    desc: Power law term for tension
+  - name: PWRSE
+    type: F
+    width: 10
+    default: '2.0'
+    desc: Power law term for shear
+- card: '4'
+  fields:
+  - name: FACET
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Stiffness scaling factor for edge elements – tension
+  - name: FACCT
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Stiffness scaling factor for interior elements – tension
+  - name: FACES
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Stiffness scaling factor for edge elements – shear
+  - name: FACCS
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Stiffness scaling factor for interior elements – shear
+  - name: SOFTT
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Tensile strength reduction factor applied when a neighbor fails
+  - name: SOFTS
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Shear strength reduction factor applied when a neighbor fails
+- card: '5'
+  fields:
+  - name: SDFAC
+    type: F
+    width: 10
+    default: '1.0'
+    desc: 'Factor on TENMAX and SHRMAX at strain rate EDOT2: GT.0.0: Constant value LT.0.0: |SDFAC| is a *DEFINE_FUNCTION
+      ID (see Remark 7).'
+  - name: SGFAC
+    type: F
+    width: 10
+    default: '1.0'
+    desc: 'Factor on GCTEN and GCSHR at strain rate EDOT2: GT.0.0: Constant value LT.0.0: |SGFAC| is a *DEFINE_FUNCTION ID
+      (see Remark 7).'
+  - name: SDEFAC
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Factor on TMAXE and SMAXE at strain rate EDOT2
+  - name: SGEFAC
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Factor on GCTE and GCSE at strain rate EDOT2
+- card: '6'
+  fields:
+  - name: BTHK
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Bond thickness (overrides thickness from element dimensions; see Remark 1): LT.0.0: |BTHK| is bond thickness, but
+      critical time step remains unaffected. Helps to avoid very small time steps, but it can affect stability.'
+  - name: OUTFAIL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Flag for additional output to messag file which includes information about damage initiation time, failure function
+      terms and forces: EQ.0.0: Off EQ.1.0: On'
+  - name: FSIP
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Effective in-plane strain at failure
+  - name: FBR713
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Fallback option to get results from previous version. See Remark 8. EQ.0.0: Off EQ.1.0: LS-DYNA release R7.1.3'
+remarks: '1. Through-Thickness Direction and Bond Thickness. The through-thickness direction is identified from the smallest
+  dimension of each element by default (THKDIR = 0.0). It is expected that this dimension will be smaller than in-plane dimensions
+  (typically 1 - 2 mm compared with 5 - 10 mm). If this is not the case, one can set the through-thickness direction using
+  element numbering (THKDIR = 1.0). Then the thickness direction is expected to point from lower face (nodes 1-2-3-4) to upper
+  face (nodes 5-6-7-8). For wedge elements these faces are the two triangular faces (nodes 1-2-5) and (nodes 3-4-6). The bond
+  thickness is assumed to be the element size in the thickness direction. This may be overridden using BTHK. In this case
+  the behavior becomes independent of the element thickness. The elastic stiffness is affected by BTHK, so it is necessary
+  to set the characteristic element length to a smaller value le new = √BTHK × leold . This again affects the critical time
+  step of the element, that is, a small BTHK can decrease the element time step significantly. 2. Bond Stiffness and Strength.
+  In-plane stresses are set to zero: it is assumed that the stiffness and strength of the substrate is large compared with
+  that of the adhesive, given the relative thicknesses. If the substrate is modeled with shell elements, it is expected that
+  these will lie at the mid-surface of the substrate geometry. Therefore, the solid elements representing the adhesive will
+  be thicker than the actual bond. If the elastic compliance of the bond is significant, this can be corrected by increasing
+  the elastic stiffness property E. 3. Stress and Failure. The yield and failure surfaces are treated as a power-law combination
+  of direct tension and shear across the bond: ( σ σmax ) PWRT + ( τ τmax −SHT_SL × σ) PWRS = 1.0 At yield SHT_SL is the slope
+  of the yield surface at σ= 0. See Figure M169-1. The stress-displacement curves for tension and shear are shown in Figure
+  M169-2. In both cases, GC is the area under the curve. The displacement to failure in tension is given by dft = 2 ( GCTEN
+  TENMAX) , subject to a lower limit dft, min = (2L0 E′ ) TENMAX , where L0 is the initial element thickness (or BTHK if used)
+  and E′ = E(1 −ν) (1 −2ν)(1 + ν) . If GCTEN is input such that dft < dft, min, LS-DYNA will automatically increase GCTEN
+  to make dft = dft, min. Therefore, GCTEN has a minimum value of SHT_SL > 0 SHT_SL = 0 shear stress SHRMAX TENMAX direct
+  stress Figure M169-1. Figure illustrating the yield surface GCTEN ≥L0 E′ (TENMAX)2 Similarly, the minimum value for GCSHR
+  is GCSHR ≥L0 G(SHRMAX)2 where G is the elastic shear modulus. Because of the algorithm used, yielding in tension across
+  the bond does not require strains in the plane of the bond – unlike the plasticity models, plastic flow is not treated as
+  volume-conserving. 4. Output Variables. The Plastic Strain output variable has a special meaning: 0 < PS < 1: PS is the
+  maximum value of the yield function experienced since time zero 1 < PS < 2: the element has yielded and the strength is
+  reducing towards failure – yields at PS = 1, fails at PS = 2. The damage cause by cohesive deformation (0 at first yield
+  to 1 at failure) and by interfacial deformation are stored in the first two extra history variables. These can be plotted
+  if NEIPH on *DATABASE_EXTENT_BINARY is 2 or more. By this means, the reasons for failure may be assessed. 5. Rate Effects.
+  When the plastic strain rate rises above EDOT0, rate effects are assumed to scale with the logarithm of the plastic strain
+  rate, as in the example shown in Figure M169-3 for cohesive tensile strength with dynamic factor SDFAC. The same form of
+  relationship is applied for the other dynamic factors. If EDOT0 is zero or blank, no rate effects are applied. Rate effects
+  are applied using the viscoplastic method. 6. Interfacial Failure. Interfacial failure is assumed to arise from stress concentrations
+  at the edges of the bond – typically the strength of the bond becomes almost independent of bond length. This type of failure
+  is usually more brittle than cohesive failure. To simulate this, LS-DYNA identifies the Stress TENAMX Displacement (Tension)
+  Failure (dft) Area = GCten Failure (dfs) Area = GCshr dp = SHRP × dfs SHRMAX Stress Displacement (Shear) Figure M169-2.
+  Stress-Displacement Curves for Tension and Shear free edges of the bond (made up of element faces that are not shared by
+  other elements of material type *MAT_ARUP_ADHESIVE, excluding the faces that bond to the substrate). Only these elements
+  can fail initially. The neighbors of failed elements can then develop free edges and fail in turn. In real adhesive bonds,
+  the stresses at the edges can be concentrated over very small areas; in typical finite element models the elements are much
+  too large to capture this. Therefore, the concentration of loads onto the edges of the bond is accomplished artificially,
+  by stiffening elements containing free edges (e.g. FACET, FACES > 1) and reducing the stiffness of interior elements (e.g.
+  FACCT, FACCS < 1). Interior elements are allowed to yield at reduced loads (equivalent to TMAXE × FACET/FACCT and SMAXE
+  × FACES/FACCS) to prevent excessive stresses developing before the edge elements have failed - but cannot be damaged until
+  they become edge elements after the failure of their neighbors. 7. Function Arguments. Parameters TENMAX, GCTEN, SHRMAX,
+  GCSHR, SHRP, SDFAC, and SGFAC can be defined as negative values. In that case, the absolute values refer to *DEFINE_FUNCTION
+  IDs. The arguments of those functions include several properties of both connection partners if corresponding solid elements
+  are in a tied contact with shell elements. These functions depend on: (t1, t2) = thicknesses of both bond partners (sy1,
+  sy2) = initial yield stresses at plastic strain of 0.002 (sm1, sm2) = maximum engineering yield stresses (necking points)
+  Figure M169-3. Figure illustrating rate effects SDFAC 1.0 log EDOT0 log EDOT2 log (plastic strain rate) σmax TENMAX ⁄ r
+  = strain rate a = element area For TENMAX = -100 such a function could look like:'
+related:
+- '*DATABASE_EXTENT_BINARY'
+- '*DEFINE_FUNCTION'
+- '*MAT_ARUP_ADHESIVE'
+- '*PART'
+notes: ''

@@ -1,0 +1,52 @@
+keyword: '*ICFD_BOUNDARY_PERIODIC'
+category: ICFD
+pages:
+- 355
+- 356
+purpose: Allows the user to impose various kind of constraints between two fluid surfaces.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: PID for a fluid surface.
+  - name: PTYPE
+    type: I
+    width: 10
+    default: none
+    desc: 'Boundary type: EQ.1: Periodic rotation boundary condition. EQ.2: Periodic reflective boundary condition. EQ.3:
+      Sliding mesh boundary condition.'
+  - name: PID2
+    type: I
+    width: 10
+    default: none
+    desc: PID for the second surface mesh. The boundary condition defined in PTYPE will applied between PID and PID2. See
+      Remark 1.
+  - name: PDLCID
+    type: I
+    width: 10
+    default: none
+  - name: AXE
+    type: I
+    width: 10
+    default: none
+    desc: 'If PTYPE = 1 :'
+  - name: PTID
+    type: I
+    width: 10
+    default: none
+    desc: Origin point ID for PTYPE = 1 and PTYPE = 2 (See *ICFD_DE- FINE_POINT).
+  - name: ANGLE
+    type: F
+    width: 10
+    default: none
+    desc: Rotation angle for PTYPE = 1. Characterizes contact distance for PTYPE = 3 and axe different then 0.
+remarks: 1. Selection of master PID. When the two meshes are of different densities, it is recommended to select the finer
+  mesh as PID and the coarser as PID2.
+related:
+- '*DEFINE_CURVE'
+- '*DEFINE_FUNCTION'
+- '*ICFD_DE'
+notes: ''

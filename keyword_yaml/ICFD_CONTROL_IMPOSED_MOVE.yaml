@@ -1,0 +1,116 @@
+keyword: '*ICFD_CONTROL_IMPOSED_MOVE'
+category: ICFD
+pages:
+- 378
+- 380
+purpose: This keyword allows the user to impose a velocity on specific ICFD parts or on the whole volume mesh. Global translation,
+  global rotation and local rotation components can be defined and combined. This can be used in order to save calculation
+  time in certain applications such as sloshing where the modeling of the whole fluid box and the solving of the consequent
+  FSI problem is not necessarily needed.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: PID. This can be any part ID referenced in *ICFD_PART or *ICFD_PART_VOL. If PID = 0, then the whole volume mesh
+      will be used. LCVX, LCVY, LCVZ LCID for the velocity/displacements in the three global directions (x, y, z).
+  - name: LCVX
+    type: I
+    width: 10
+    default: none
+  - name: LCVY
+    type: I
+    width: 10
+    default: none
+  - name: LCVZ
+    type: I
+    width: 10
+    default: none
+  - name: VADT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Velocity/Displacements flag for translation components EQ.0: Prescribe Velocity EQ.1: Prescribe Displacements ALPHAL,
+      BETAL, GAMMAL LCID for the three Euler angle rotational velocities/displacements in the local reference frame (See Remark
+      2). ALPHAG, BETAG, GAMMAG LCID for the three Euler angle rotational velocities/displacements in the global reference
+      frame (See Remark 2).'
+- card: '2'
+  fields:
+  - name: ALPHAL
+    type: I
+    width: 10
+    default: none
+  - name: BETAL
+    type: I
+    width: 10
+    default: none
+  - name: GAMMAL
+    type: I
+    width: 10
+    default: none
+  - name: ALPHAG
+    type: I
+    width: 10
+    default: none
+  - name: BETAG
+    type: I
+    width: 10
+    default: none
+  - name: GAMMAG
+    type: I
+    width: 10
+    default: none
+  - name: VADR
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Velocity/Displacements flag for rotation components EQ.0: Prescribe Velocity EQ.1: Prescribe Displacements'
+- card: '3'
+  fields:
+  - name: PTID
+    type: I
+    width: 10
+    default: '0'
+    desc: Point ID for the origin of the local reference frame. If not defined, the barycenter of the volume mesh will be
+      used. X1, Y1, Z1 Three components of the local reference X1 axis. If not defined, the global x axis will be used. X2,
+      Y2, Z2 Three components of the local reference X2 axis. If not defined, the global y axis will be used.
+  - name: X1
+    type: F
+    width: 10
+    default: '1.'
+  - name: Y1
+    type: F
+    width: 10
+    default: '0.'
+  - name: Z1
+    type: F
+    width: 10
+    default: '0.'
+  - name: X2
+    type: F
+    width: 10
+    default: '0.'
+  - name: Y2
+    type: F
+    width: 10
+    default: '1.'
+  - name: Z2
+    type: F
+    width: 10
+    default: '0.'
+remarks: '1. Rotations. Any target orientation can be reached starting from a known reference orientation using a specific
+  sequence of intrinsic rotations whose magnitudes are the Euler angles (α, β, γ). Equivalently, any rotation matrix R can
+  be decomposed as a product of three elemental rotation matrices. For instance: R= X(α)Y(β)Z(γ) However, different definition
+  of the elemental rotation matrices (x, y, z) and their multiplication order can be adopted. The ICFD solver uses the following
+  approach and rotation matrix: Z(α)X(β)Z(γ) = ⎣ ⎢⎢⎢⎢⎡ cαcγ −cβsαsγ −cβcγsα−cαsγ sαsβ cγsα+ cαcβsγ cαcβcγ−sαsγ −cαsβ sβsγ
+  cγsβ cβ ⎦ ⎥⎥⎥⎥⎤ where X(α), Y(β), and Z(γ) are the matrices representing the elemental rotations about the axes (x, y, z),
+  sα= sin(α), and cβ= cos(β). 2. Local Coordinate Systems. It is possible to have the ICFD parts or ICFD_- PART_VOLs rotate
+  around the global reference frame but also to define and use a local reference frame by defining its point of origin and
+  two of its vectors v1 = (X1, Y1, Z1) and v2 = (X2, Y2, Z2). The third vector is, then, in the direction of v1 × v2. See
+  Figure 7-1. Y X Z x y z Y X Z X X Z Y X Z x y z x z α β γ y x y z Figure 7-1. A rotation represented by Euler angles (α,
+  β, γ) using Z(α)X(β)Z(γ) intrinsic rotations.'
+related:
+- '*ICFD_PART_VOL'
+notes: ''

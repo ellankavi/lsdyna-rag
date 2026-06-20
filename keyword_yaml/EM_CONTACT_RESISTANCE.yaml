@@ -1,0 +1,38 @@
+keyword: '*EM_CONTACT_RESISTANCE'
+category: EM
+pages:
+- 215
+- 216
+purpose: Calculate the electric contact resistance of a previously defined EM contact in *EM_CONTACT.
+cards:
+- card: '1'
+  fields:
+  - name: CRID
+    type: I
+    width: 10
+    default: none
+    desc: Resistive contact ID
+  - name: CONTID
+    type: I
+    width: 10
+    default: none
+    desc: EM contact ID defined in *EM_CONTACT
+  - name: CTYPE
+    type: I
+    width: 10
+    default: none
+    desc: 'Contact Resistance type : EQ.1: Electric Contact resistance defined by user defined define function.'
+  - name: JHRTYPE
+    type: I
+    width: 10
+    default: none
+    desc: 'Indicates how the Joule heating calculated by the contact resistance shall be taken into account: EQ.0: No addition:
+      The Joule heating calculated by the contact resistance is not taken into account. EQ.1: The Joule heating coming from
+      the contact resistance is divided and distributed evenly among all elements neighboring the contact surface.'
+remarks: '1. The parameters for the DEFINE_FUNCTION are : a) time/emdt : current time and EM timestep. b) arealoc/areatot
+  : local area associated to each face in contact and total contact area. c) ctdist : Contact distance between the two faces
+  in contact. Curvature of the current lines induces a Lorentz Force Contact Area Current flow Electrode Workpiece 2a D Lorentz
+  Force: Fc Figure 6-2. Electrode coming into contact with workpiece (RSW application).'
+related:
+- '*EM_CONTACT'
+notes: ''

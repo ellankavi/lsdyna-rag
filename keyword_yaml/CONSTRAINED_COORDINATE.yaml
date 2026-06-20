@@ -1,0 +1,71 @@
+keyword: '*CONSTRAINED_COORDINATE'
+category: CONSTRAINED
+pages:
+- 807
+- 810
+purpose: Define constraints on position coordinates for springback simulations. With the frequent application of an adaptive
+  mesh in stamping simulations, nodes needed for springback constraints are often unavailable until the last process simulation
+  before springback is complete, making defining the springback constraints in the beginning of the simulation process setup
+  impossible. On the other hand, if the nodes are available, their positions may not be exactly at the desired locations required
+  for springback constraints. With this keyword, it is possible to define constraints in both scenarios.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    default: none
+    desc: Identification number of the constraint
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: 'Part or part set to be constrained: GT.0: Part ID LT.0: |PID| is a part set ID.'
+  - name: IDIR
+    type: I
+    width: 10
+    default: none
+    desc: 'Constraint flag. IDIR > 0 works for implicit (not explicit dynamic) simulations only with no active adaptive refinement
+      (adaptive blank is acceptable); the magnitude of IDIR defines the degrees-offreedom below to be constrained at (X1,Y1,Z1).
+      IDIR < 0 works for both implicit and explicit simulations with active adaptive refinement; the magnitude of IDIR determines
+      the degrees-offreedom below to be constrained at the node nearest to (X1,Y1,Z1). |IDIR|.EQ.1: x translational degree-of-freedom
+      |IDIR|.EQ.2: y translational degree-of-freedom'
+  - name: X1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Y1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Z1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: CID
+    type: I
+    width: 10
+    default: '0'
+    desc: Local coordinate system ID
+remarks: '1. Constraint IDs. The identification number of a constraint must be unique; the IDs must be unique even for two
+  constraints with the same (X, Y, Z) position that constrain different degrees of freedom. When the LOCAL option is invoked,
+  a local coordinate system ID (see *DEFINE_COORDINATE_{OPTION}) should be provided in the CID field. 2. Moving Parts. Starting
+  with Revision 127848, the constraints defined by this keyword will take effect after the deformable part is moved by *PART_MOVE.
+  This is necessary, for example, in the case of a formed panel springback supported by a checking fixture, where the panel
+  is automatically positioned by *CONTROL_FORMING_AUTOPOSITION. x y z Figure 10-2. Constrained locations of a trim panel (NUMISHEET
+  2005 cross member). 3. SPC Forces. It is possible to output SPC forces on the coordinates constrained. For each position
+  coordinate set, an extra node will be generated and SPC forces are calculated and output to the SPCFORC file. The frequency
+  of the output is specified with the keyword *DATABASE_SPCFORC. For example, Figure 10-2 shows the Z-constrained locations
+  on the trimmed panel (half with symmetric conditions at the smaller end) of the NUMISHEET 2005 cross member. SPC forces
+  in the Z-direction of these 10 locations were recovered after a multi-step static implicit springback with this over-constrained
+  boundary condition (see Figure 10-3). The summation of these Z-forces is shown in Figure 10-4, and it approaches zero as
+  the residual stresses are balanced out by the springback shape absent of gravity. Example: A partial keyword input deck
+  is shown below. A part with PID 18 is constrained in 6 locations in a local coordinate system with ID 9. Constrained DOFs
+  are indicated by IDIR. $---+----1----+----2----+----3----+----4----+----5----+----6----+----7----+----8'
+related:
+- '*CONSTRAINED'
+- '*CONTROL_FORMING_AUTOPOSITION'
+- '*DATABASE_SPCFORC'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*PART_MOVE'
+notes: ''

@@ -1,0 +1,38 @@
+keyword: '*MODULE_LOAD'
+category: MODULE
+pages:
+- 2934
+- 2935
+purpose: Load a dynamic library for user subroutines.
+cards:
+- card: '1'
+  fields:
+  - name: MDLID
+    type: A20
+    width: 10
+    default: none
+    desc: Module identification. A unique string label must be specified.
+  - name: TITLE
+    type: A60
+    width: 10
+    default: none
+    desc: Description of the module
+- card: '2'
+  fields:
+  - name: FILENAME
+    type: A80
+    width: 10
+    default: none
+    desc: File name of the library to be loaded, 80 characters maximum. If the file name has no path component, LS-DYNA will
+      search in all directories specified in *MODULE_PATH first. If not found and the file name starts with "+" (a plus sign),
+      LS-DYNA will continue to search all directories specified in the system environment variable LD_LIBRARY_PATH.
+remarks: 1. Library Restrictions. The MODULE capability described here and in *MODULE_USE is still under development and is
+  considered experimental. As such, it is currently only supported in specially compiled executables on Linux systems for
+  pure MPP. 2. Execution Line Option. If only one dynamic library is loaded and no rules are required (*MODULE_USE), this
+  dynamic library can be specified through the execution line option "module=dll". The system environment variable LD_LI-
+  BRARY_PATH is also used for searching the dynamic library if the file name starts with "+". This execution line option provides
+  the support to the classic user subroutine subroutines without modifying the input deck.
+related:
+- '*MODULE_PATH'
+- '*MODULE_USE'
+notes: ''

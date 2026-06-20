@@ -1,0 +1,81 @@
+keyword: '*DEFINE_COORDINATE_SYSTEM_IGES'
+category: DEFINE
+pages:
+- 1904
+- 1909
+purpose: Define a local coordinate system. This card implements the same method as *DEFINE_COORDINATE_NODES; but, instead
+  of reading coordinate positions from nodal IDs, it directly reads the three coordinates from its data cards as Cartesian
+  triples. When the IGES option is active, LS-DYNA will generate the coordinate system from an IGES file containing three
+  straight curves representing the x-, y-, and z-axes. See Remark 4.
+cards:
+- card: '1'
+  fields:
+  - name: CID
+    type: I
+    width: 10
+    default: '0'
+    desc: Coordinate system ID. A unique number must be defined.
+  - name: XO
+    type: F
+    width: 10
+    default: '0.0'
+    desc: X-coordinate of origin.
+  - name: YO
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Y-coordinate of origin.
+  - name: ZO
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Z-coordinate of origin.
+  - name: XL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: X-coordinate of point on local x-axis.
+  - name: YL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Y-coordinate of point on local x-axis.
+  - name: ZL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Z-coordinate of point on local x-axis.
+  - name: CIDL
+    type: I
+    width: 10
+    default: '0'
+    desc: Coordinate system ID applied to the coordinates used to define the current system. The coordinates X0, Y0, Z0, XL,
+      YL, ZL, XP, YP, and ZP are defined with respect to the coordinate system CIDL.
+- card: '2'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+    default: '0.0'
+  - name: YP
+    type: F
+    width: 10
+    default: '0.0'
+  - name: ZP
+    type: F
+    width: 10
+    default: '0.0'
+- card: '3'
+  fields:
+  - name: FILENAME
+    type: C
+    width: 10
+    default: none
+related:
+- '*BOUNDARY_PRESCRIBED_MOTION_RIGID_LOCAL'
+- '*DEFINE_COORDINATE_NODES'
+- '*MAT_20'
+- '*MAT_RIGID'
+- '*PART'
+- '*SYSTEM'
+notes: ''

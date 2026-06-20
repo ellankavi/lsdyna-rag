@@ -1,0 +1,212 @@
+keyword: '*CONSTRAINED_INTERPOLATION_SPOTWELD'
+category: CONSTRAINED
+pages:
+- 839
+- 848
+purpose: Define a spotweld with failure. This model includes a plasticity-damage model that reduces the force and moment resultants
+  to zero as the spotweld fails. The location of the spotweld is defined by a single node at the center of two connected sheets.
+  The domain of influence is specified by a radius, which should be approximately equal to the spotweld's radius. The algorithm
+  does a normal projection from the two sheets to the spotweld node and locates all nodes within the user-defined diameter
+  of influence. The numerical implementation of this model is similar to the SPR2 model (*CONSTRAINED_SPR2).
+cards:
+- card: '1'
+  fields:
+  - name: PID1
+    type: I
+    width: 10
+    default: none
+    desc: Part ID of first sheet
+  - name: PID2
+    type: I
+    width: 10
+    default: none
+    desc: Part ID of second sheet. PID2 can be identical to PID1 if the spotweld location nodes from NSID lie in between the
+      shell elements that should be self-connected.
+  - name: NSID
+    type: I
+    width: 10
+    default: none
+    desc: Node set ID of spotweld location nodes
+  - name: THICK
+    type: F
+    width: 10
+    default: none
+    desc: Total thickness of both sheets R Spotweld radius
+  - name: R
+    type: F
+    width: 10
+    default: none
+  - name: STIFF
+    type: F
+    width: 10
+    default: none
+    desc: 'Elastic stiffness. Function ID if MODEL > 10 (see Remark 2). GT.0: Constant value LT.0: |STIFF| refers to separate
+      material data in *MAT_CON- STRAINED_SPR3 (*MAT_265).'
+  - name: ALPHA1
+    type: F
+    width: 10
+    default: none
+    desc: Scaling factor α1. Function ID if MODEL > 10 (see Remark 2).
+  - name: MODEL
+    type: F
+    width: 10
+    default: '1.0'
+    desc: 'Material behavior and damage model (see Remarks 3 and 4). EQ.1: SPR3 (default) EQ.2: SPR4 EQ.11: Same as 1 with
+      selected material parameters as functions EQ.12: Same as 2 with selected material parameters as functions EQ.21: Same
+      as 11 with slight modification EQ.22: Same as 12 with slight modification'
+- card: '2'
+  fields:
+  - name: RN
+    type: F
+    width: 10
+    default: none
+    desc: Tensile strength factor, Rn. Function ID if MODEL > 10 (see Remark 2).
+  - name: RS
+    type: F
+    width: 10
+    default: none
+    desc: Shear strength factor, Rs. Function ID if MODEL > 10 (see Remark 2).
+  - name: BETA1
+    type: F
+    width: 10
+    default: none
+    desc: Exponent for plastic potential β1. Function ID if MODEL > 10 (see Remark 2).
+  - name: LCF
+    type: I
+    width: 10
+    default: none
+    desc: Load curve or table ID. Load curve ID describing force as a function of plastic displacement, that is, F0(u̅pl).
+      Table ID describing force as a function of mode mixity (table values) and plastic displacement (curves), that is, F0(u̅pl,
+      κ).
+  - name: LCUPF
+    type: I
+    width: 10
+    default: see_below
+    desc: Load curve ID describing plastic initiation displacement as a function of mode mixity, that is, u̅0 pl(κ). Only
+      for MODEL = 1, 11, or 21.
+  - name: LCUPR
+    type: I
+    width: 10
+    default: see_below
+    desc: Load curve ID describing plastic rupture displacement as a function of mode mixity, that is, u̅f pl(κ). Only for
+      MODEL = 1, 11, or 21.
+  - name: DENS
+    type: F
+    width: 10
+    default: none
+    desc: Spotweld density (necessary for time step calculation)
+  - name: INTP
+    type: F
+    width: 10
+    default: '0'
+    desc: 'Flag for interpolation: EQ.0: Linear (default), EQ.1: Uniform EQ.2: Inverse distance weighting'
+- card: '3'
+  fields:
+  - name: UPFN
+    type: F
+    width: 10
+    default: none
+    desc: Plastic initiation displacement in normal direction, u̅0,ref pl,n.
+  - name: UPFS
+    type: F
+    width: 10
+    default: none
+    desc: Plastic initiation displacement in shear direction, u̅0,ref pl,s.
+  - name: ALPHA2
+    type: F
+    width: 10
+    default: none
+    desc: Plastic initiation displacement scaling factor, α2.
+  - name: BETA2
+    type: F
+    width: 10
+    default: none
+    desc: Exponent for plastic initiation displacement, β2.
+  - name: UPRN
+    type: F
+    width: 10
+    default: none
+    desc: Plastic rupture displacement in normal direction, u̅f,ref pl,n.
+  - name: UPRS
+    type: F
+    width: 10
+    default: none
+    desc: Plastic rupture displacement in shear direction, u̅f,ref pl,s.
+  - name: ALPHA3
+    type: F
+    width: 10
+    default: none
+    desc: Plastic rupture displacement scaling factor, α3.
+  - name: BETA3
+    type: F
+    width: 10
+    default: none
+    desc: Exponent for plastic rupture displacement, β3. Additional Card for MODEL = 2, 12, or 22.
+- card: '4'
+  fields:
+  - name: MRN
+    type: F
+    width: 10
+    default: none
+    desc: Proportionality factor for dependency, mRn.
+  - name: MRS
+    type: F
+    width: 10
+    default: none
+    desc: Proportionality factor for dependency, mRs.
+- card: '5'
+  fields:
+  - name: STIFF2
+    type: F
+    width: 10
+    default: STIFF
+    desc: Elastic shear stiffness
+  - name: STIFF3
+    type: F
+    width: 10
+    default: STIFF
+    desc: Elastic bending stiffness
+  - name: STIFF4
+    type: F
+    width: 10
+    default: STIFF
+    desc: Elastic torsional stiffness
+  - name: LCDEXP
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Load curve for damage exponent as a function of mode mixity
+  - name: GAMMA
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Scaling factor, γ1
+  - name: SROPT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Shear rotation option that defines local kinematics system: EQ.0: Pure shear does not create normal component (default).
+      EQ.1: Pure shear creates normal component.'
+  - name: PIDVB
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Part ID for beams used to represent SPR3 in post-processing. EQ.0: Part ID automatically set (default). GT.0: PIDVB
+      defines the part ID. LT.0: |PIDVB| defines the part ID, but an alternative type of beam representation (deformation)
+      is invoked. Also, beams are deleted after failure.'
+remarks: '1. Drilling Rotation Constraint Method. When this feature is used, it is recommended to use the drilling rotation
+  constraint method for the connected components in explicit analysis, that is, parameter DRCPSID of *CONTROL_- SHELL should
+  refer to all shell parts involved in INTERPOLATION_- SPOTWELD connections. 2. Function Inputs. If MODEL is chosen to be
+  greater than 10, then 5 variables must be defined as function IDs: STIFF, ALPHA1, RN, RS, and BETA1. These functions incorporate
+  the following input values: thicknesses of both weld partners (t1, t2) and maximum engineering yield stresses, also called
+  necking points (sm1, sm2). For ALPHA1 = 100 such a function could look like,'
+related:
+- '*CONSTRAINED_INTERPOLATION'
+- '*CONSTRAINED_SPR2'
+- '*CONSTRAINED_SPR3'
+- '*CONTROL'
+- '*DATABASE'
+- '*DEFINE_FUNCTION'
+- '*MAT_265'
+- '*MAT_CON'
+notes: ''

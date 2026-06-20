@@ -1,0 +1,54 @@
+keyword: '*INITIAL_EOS_ALE'
+category: INITIAL
+pages:
+- 2558
+- 2559
+purpose: This card initializes the pressure in ALE elements that have materials with *EOS.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    default: none
+    desc: Part ID or part set ID or element set ID.
+  - name: TYP
+    type: I
+    width: 10
+    default: none
+    desc: 'Type of "ID": EQ.0: part set ID. EQ.1: part ID. EQ.2: element set ID (*SET_BEAM in 1D, *SET_SHELL in 2D, *SET_SOLID
+      in 3D).'
+  - name: MMG
+    type: I
+    width: 10
+    default: none
+    desc: 'Specifies the multi-material group. GT.0: ALE multi-material group. LT.0: Set ID of ALE multi-material groups defined
+      in *SET_- MULTI-MATERIAL_GROUP.'
+  - name: E0
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Initial internal energy per reference volume unit (as defined in *EOS). See Remark 1.
+  - name: V0
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Initial relative volume (as defined in *EOS). See Remark 1.
+  - name: P0
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Initial pressure. See Remark 2.
+remarks: 1. Initialization with Volume and Energy. For most *EOS, E0 and V0 should be used to initialize the pressure. If
+  only the internal energy is initialized, V0 should be 1.0 ( If V0 = 0.0, E0 will not be applied). 2. Initial Pressure with
+  Derived Volume and Energy. For *EOS_001, *EOS_004 and *EOS_006, the initial pressure P0 can be input directly. An iterative
+  method will compute the initial internal energy and relative volume. This approach is applied if E0 = 0.0 and V0 = 0.0.
+related:
+- '*EOS_001'
+- '*EOS_004'
+- '*EOS_006'
+- '*INITIAL'
+- '*SET_BEAM'
+- '*SET_SHELL'
+- '*SET_SOLID'
+notes: ''

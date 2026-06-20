@@ -1,0 +1,142 @@
+keyword: '*DEFINE_POROUS_LAGRANGIAN'
+category: DEFINE
+pages:
+- 2126
+- 2128
+purpose: The *DEFINE_POROUS_ALE card defines the Ergun porous coefficients for ALE elements. It is to be used with *LOAD_BODY_POROUS.
+  This card with the LAGRANGIAN option, *DEFINE_POROUS_LAGRANGIAN, defines the porous coefficients for Lagrangian elements
+  and is to be used with *CONSTRAINED_LA- GRANGE_IN_SOLID (slave parts with CTYPE = 11 or 12).
+cards:
+- card: '1'
+  fields:
+  - name: EIDBEG
+    type: I
+    width: 10
+    default: none
+  - name: EIDEND
+    type: I
+    width: 10
+    default: '0'
+  - name: LOCAL
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag to activate an element coordinate system: EQ.0: The forces are applied in the global directions. EQ.1: The
+      forces are applied in a local system attached to the element. The system is consistent with DIREC = 1 and CTYPE = 12
+      in *CONSTRAINED_LAGRANGE_IN_SOL- ID. For CTYPE = 11, LOCAL is always 1 and the x-axis is aligned with the element normal
+      while the y-axis passes through the element center and the first node in the element connectivity (*ELEMENT_BEAM in
+      2D or *ELEMENT_SHELL in 3D) VECID1, VECID2 *DEFINE_VECTOR IDs to define a specific coordinate system. VECID1 and VECID2
+      give the x- and y-direction respectively. The z-vector is a cross product of VECID1 and VECID2. If this latter is not
+      orthogonal to VECID1, its direction will be corrected with a cross-product of z- and x-vectors. The vectors are stored
+      as isoparametric locations to update their directions if the element deforms or rotates.'
+  - name: VECID1
+    type: I
+    width: 10
+    default: '0'
+  - name: VECID2
+    type: I
+    width: 10
+    default: '0'
+  - name: USERDEF
+    type: I
+    width: 10
+    default: '0'
+    desc: Flag to compute Aij and Bij with a user defined routine in the file dyn21.F called lagpor_getab_userdef. The file
+      is part of the general package usermat. Aij Viscous matrix for the porous flow Ergun equation (see Remark 1) Bij Inertial
+      matrix for the porous flow Ergun equation (see Remark 1)
+- card: '2'
+  fields:
+  - name: Axx
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Axy
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Axz
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Bxx
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Bxy
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Bxz
+    type: F
+    width: 10
+    default: '0.0'
+- card: '3'
+  fields:
+  - name: Ayx
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Ayy
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Ayz
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Byx
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Byy
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Byz
+    type: F
+    width: 10
+    default: '0.0'
+- card: '4'
+  fields:
+  - name: Azx
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Azy
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Azz
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Bzx
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Bzy
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Bzz
+    type: F
+    width: 10
+    default: '0.0'
+remarks: '1. Ergun Equation. The Ergun equation computing the pressure gradient along each direction i= x, y, z can be written
+  as follows: dP dxi = ∑[μAijVj+ ρBij∣Vj∣Vj] 3 j=1 where, a) Vi is the relative velocity of the flow in the porous media b)
+  Aij are the viscous coefficients of the Ergun-type porous flow equation in the ith direction. This matrix is similar to
+  the viscous coefficients used in *LOAD_BODY_POROUS. c) Bij are the inertial coefficient of the Ergun-type porous flow equation
+  in the ith direction. This matrix is similar to the inertial coefficients used in *LOAD_BODY_POROUS. If this keyword defines
+  the porous properties of Lagrangian elements in *CONSTRAINED_LAGRANGE_IN_SOLID, the porous coupling forces are computed
+  with the pressure gradient as defined above instead of the equations used for CTYPE = 11 and 12.'
+related:
+- '*CONSTRAINED_LA'
+- '*CONSTRAINED_LAGRANGE_IN_SOL'
+- '*CONSTRAINED_LAGRANGE_IN_SOLID'
+- '*DEFINE_POROUS_ALE'
+- '*DEFINE_POROUS_LAGRANGIAN'
+- '*DEFINE_VECTOR'
+- '*ELEMENT_BEAM'
+- '*ELEMENT_SHELL'
+- '*LOAD_BODY_POROUS'
+notes: ''

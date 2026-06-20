@@ -1,0 +1,148 @@
+keyword: '*MAT_FINITE_ELASTIC_STRAIN_PLASTICITY'
+category: MAT
+pages:
+- 762
+- 764
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density E Young's modulus
+  - name: E
+    type: F
+    width: 10
+    default: none
+  - name: PR
+    type: F
+    width: 10
+    default: none
+    desc: Poisson's ratio
+  - name: SIGY
+    type: F
+    width: 10
+    default: none
+    desc: Yield stress
+  - name: ETAN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Tangent modulus; ignored if LCSS > 0 C Strain rate parameter, C; see Remarks below. P Strain rate parameter, p;
+      see Remarks below.
+- card: '2'
+  fields:
+  - name: C
+    type: F
+    width: 10
+    default: '0.0'
+  - name: P
+    type: F
+    width: 10
+    default: '0.0'
+  - name: LCSS
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID or table ID. Load Curve ID. The load curve defines effective stress as a function of effective plastic
+      strain. If defined, EPS1 - EPS8 and ES1 - ES8 are ignored. Table ID. The table defines for each strain rate value a
+      load curve ID giving the stress as a function of effective plastic strain for that rate; see Figure M24-1. The stress
+      as a function of effective plastic strain curve for the lowest value of strain rate is used if the strain rate falls
+      below the minimum value. Likewise, the stress as a function of effective plastic strain curve for the highest value
+      of strain rate is used if the strain rate exceeds the maximum value. The strain rate parameters, C and p; the curve
+      ID LCSR; EPS1 - EPS8; and ES1 - ES8 are ignored if a table ID is defined.
+  - name: LCSR
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID defining strain rate scaling effect on yield stress EPS1 - EPS8 Effective plastic strain values (optional
+      if SIGY is defined). At
+- card: '3'
+  fields:
+  - name: EPS1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: EPS2
+    type: F
+    width: 10
+    default: '0.0'
+  - name: EPS3
+    type: F
+    width: 10
+    default: '0.0'
+  - name: EPS4
+    type: F
+    width: 10
+    default: '0.0'
+  - name: EPS5
+    type: F
+    width: 10
+    default: '0.0'
+  - name: EPS6
+    type: F
+    width: 10
+    default: '0.0'
+  - name: EPS7
+    type: F
+    width: 10
+    default: '0.0'
+  - name: EPS8
+    type: F
+    width: 10
+    default: '0.0'
+- card: '4'
+  fields:
+  - name: ES1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: ES2
+    type: F
+    width: 10
+    default: '0.0'
+  - name: ES3
+    type: F
+    width: 10
+    default: '0.0'
+  - name: ES4
+    type: F
+    width: 10
+    default: '0.0'
+  - name: ES5
+    type: F
+    width: 10
+    default: '0.0'
+  - name: ES6
+    type: F
+    width: 10
+    default: '0.0'
+  - name: ES7
+    type: F
+    width: 10
+    default: '0.0'
+  - name: ES8
+    type: F
+    width: 10
+    default: '0.0'
+remarks: By defining the tangent modulus ETAN, the stress strain behavior is treated using a bilinear stress strain curve.
+  Alternately, a curve similar to that shown in Figure M10-1 is expected to be defined by (EPS1, ES1) - (EPS8, ES8); however,
+  an effective stress as a function of effective plastic strain curve (LCSS) may be input instead if eight points are insufficient.
+  The cost is roughly the same for either approach. The most general approach is to use the table definition (LCSS) discussed
+  below. Three options to account for strain rate effects are possible. 1. Strain rate may be accounted for using the Cowper
+  and Symonds model which scales the yield stress with the factor 1 + (ε̇ C) 1 p ⁄ , where ε̇ is the strain rate, ε̇ = √ε̇ijε̇ij.
+  2. For complete generality a load curve (LCSR) to scale the yield stress may be input instead. In this curve the scale factor
+  as a function of strain rate is defined. 3. If different stress as a function of strain curves can be provided for various
+  strain rates, the option using the reference to a table (LCSS) can be used. Then the table input in *DEFINE_TABLE must be
+  used; see Figure M24-1.
+related:
+- '*DEFINE_TABLE'
+- '*PART'
+notes: ''

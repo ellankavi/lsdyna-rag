@@ -1,0 +1,30 @@
+keyword: '*CESE_MAT_000'
+category: CESE
+pages:
+- 100
+- 100
+purpose: Define the fluid (gas) properties in a viscous flow for the CESE solver.
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    default: none
+    desc: Material identifier
+  - name: MU
+    type: F
+    width: 10
+    default: none
+    desc: Fluid dynamic viscosity. For Air at 15 °C, MU = 1.81 × 10−5 kg ms ⁄
+  - name: K
+    type: F
+    width: 10
+    default: none
+remarks: 1. The viscosity is only used viscous flows, so for inviscid flows, it is not necessary to define it. The thermal
+  conductivity is only used to calculate the heat transfer between the structure and the thermal solver when coupling is activated.
+  2. As with other solvers in LS-DYNA, the user is responsible for unit consistency. For example, if dimensionless variables
+  are used, MU should be replaced by the corresponding dimensionless one.
+related:
+- '*CESE'
+notes: ''

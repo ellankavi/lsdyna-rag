@@ -1,0 +1,312 @@
+keyword: '*MAT_MOHR_NON_ASSOCIATED_FLOW'
+category: MAT
+pages:
+- 1616
+- 1629
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density E Young's Modulus
+  - name: E
+    type: F
+    width: 10
+    default: none
+  - name: PR
+    type: F
+    width: 10
+    default: none
+    desc: Poisson's ratio P12, P22, P33 Yield function parameters, defined by Lankford parameters in rolling (0°), diagonal
+      (45°) and transverse (90°) directions, respectively; see Remark 1.
+  - name: P12
+    type: F
+    width: 10
+    default: '-0.5'
+  - name: P22
+    type: F
+    width: 10
+    default: '1.0'
+  - name: P33
+    type: F
+    width: 10
+    default: '3.0'
+  - name: G12
+    type: F
+    width: 10
+    default: '-0.5'
+    desc: Plastic flow potential parameters, defined by Lankford parameters in rolling (0°), diagonal (45°) and transverse
+      (90°) directions; see Remark 1.
+- card: '2'
+  fields:
+  - name: G22
+    type: F
+    width: 10
+    default: '1.0'
+  - name: G33
+    type: F
+    width: 10
+    default: '3.0'
+  - name: LCIDS
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID defining stress as a function of strain hardening from a uniaxial tension test; it must be along the
+      rolling direction. Also see Remark 2.
+  - name: LCIDV
+    type: I
+    width: 10
+    default: none
+    desc: 'Load curve ID defining stress scale factors as a function of strain rates (see Figure M260B-1 middle) as determined
+      from experiments. Strain rates are stored in history variable #5. Strain rate scale factors are stored in history variable
+      #6. To output these history variables to d3plot, set NEIPS to at least "6" in *DATABASE_EXTENT_BINARY. Also see Remark
+      2'
+  - name: LCIDT
+    type: I
+    width: 10
+    default: none
+    desc: 'Load curve ID defining stress scale factors as a function of temperature in Kelvin (see Figure M260B-1 bottom)
+      as determined from experiments. Temperatures are stored in history variable #4. Temperature scale factors are stored
+      in history variable #7. To output these history variables to d3plot, set NEIPS to at least "7" in *DATABASE_EXTENT_BINARY.
+      Also see Remark 2.'
+  - name: LFLD
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID defining a traditional Forming Limit Diagram for linear strain paths
+  - name: LFRAC
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID defining a fracture limit curve. Leave this field empty if fields A, B0, GAMMA, C, and N are defined.
+      However, if this field is defined, fields A, B0, GAMMA, C, and N will be ignored even if they are defined.
+  - name: W0
+    type: F
+    width: 10
+    default: none
+    desc: Neck (FLD failure) width which typically is the blank thickness
+- card: '3'
+  fields:
+  - name: A
+    type: F
+    width: 10
+    default: none
+  - name: B0
+    type: F
+    width: 10
+    default: none
+  - name: GAMMA
+    type: F
+    width: 10
+    default: none
+    desc: C N
+  - name: C
+    type: F
+    width: 10
+    default: none
+  - name: N
+    type: F
+    width: 10
+    default: none
+  - name: SCALE
+    type: F
+    width: 10
+    default: '1.0'
+    desc: This field can be used to speed up the simulation while equalizing the strain rate effect, which is useful especially
+      in cases where the pulling speed or punch speed is slow. For example, if the pulling speed is 15 mm/s but running the
+      simulation at this speed will take a long time, the pulling speed can be increased to 500 mm/s while "SCALE" can be
+      set to 0.03, giving the same results as those from 15 mm/s with greatly reduced computational time; see examples and
+      Figures in *MAT_260A for details. Furthermore, the increased absolute value (within a reasonable range) of mass scaling
+      -1.0 × dt2ms frequently used in forming simulation does not affect the strain rates, as shown in the examples and Figures
+      in *MAT_260A.
+  - name: SIZE0
+    type: F
+    width: 10
+    default: none
+    desc: Fracture gauge length used in an experimental measurement, typically between 0.2~0.5 mm
+- card: '4'
+  fields:
+  - name: TREF
+    type: F
+    width: 10
+    default: none
+    desc: Material parameters for strain softening effect due to temperature. TINI is the initial temperature. See Remark
+      2 for other parameters' definitions.
+  - name: TMELT
+    type: F
+    width: 10
+    default: none
+    desc: Reference temperature for modified Johnson-Cook Plasticity Model; see Remark 2. M Exponent coefficient, m, for modified
+      Johnson-Cook Plasticity Model; see Remark 2.
+  - name: M
+    type: F
+    width: 10
+    default: none
+  - name: ETA
+    type: F
+    width: 10
+    default: none
+    desc: Taylor-Quinney coefficient, ηk; see Remark 2.
+  - name: CP
+    type: F
+    width: 10
+    default: none
+    desc: Heat capacity, Cp; see Remark 2.
+  - name: TINI
+    type: F
+    width: 10
+    default: none
+    desc: Initial temperature; see Remark 2.
+  - name: DEPSO
+    type: F
+    width: 10
+    default: none
+  - name: DEPSAD
+    type: F
+    width: 10
+    default: none
+    desc: ε̇a; see Remark 2.
+- card: '5'
+  fields:
+  - name: EF0
+    type: F
+    width: 10
+    default: none
+  - name: PLIM
+    type: F
+    width: 10
+    default: none
+    desc: Q
+  - name: Q
+    type: F
+    width: 10
+    default: none
+  - name: GAMA
+    type: F
+    width: 10
+    default: none
+    desc: M
+  - name: M
+    type: F
+    width: 10
+    default: none
+- card: '6'
+  fields:
+  - name: AOPT
+    type: F
+    width: 10
+    default: none
+    desc: 'Material axes option (see *MAT_OPTION TROPIC_ELASTIC for a more complete description): EQ.0.0: locally orthotropic
+      with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES, and then rotated about
+      the shell element normal by the angle BETA. EQ.2.0: globally orthotropic with material axes determined by the vector
+      a for shells, as with *DEFINE_COORDI- NATE_VECTOR. EQ.3.0: locally orthotropic material axes determined by a line in
+      the plane of the element defined by the cross product of the vector v with the element normal LT.0.0: the absolute value
+      of AOPT is a coordinate system ID number (CID on *DEFINE_COORDINATE_NODES, *DEFINE_COORDINATE_SYSTEM or *DEFINE__CO-
+      ORDINATE_VECTOR). A1, A2, A3 Components of vector a for AOPT = 2 V1, V2, V3 Components of vector v for AOPT = 3'
+- card: '7'
+  fields:
+  - name: A1
+    type: F
+    width: 10
+    default: none
+  - name: A2
+    type: F
+    width: 10
+    default: none
+  - name: A3
+    type: F
+    width: 10
+    default: none
+- card: '8'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+    default: none
+  - name: V2
+    type: F
+    width: 10
+    default: none
+  - name: V3
+    type: F
+    width: 10
+    default: none
+remarks: '1. Non-associated Flow Rule. Referring to [1] and [2], Hill''s 1948 quadratic yield function is written as: f(σ,
+  k) = σ̅̅̅̅ −k= 0 , where σ is the Cauchy stress tensor and σ̅̅̅̅ is the equivalent stress, defined by: σ̅̅̅̅ = √(Pσ) ∙σ
+  . P is a symmetric positive-definite matrix defined through three independent parameters, P12, P22, and P33: P= ⎣ ⎢⎡1 P12
+  0 P12 P22 0 0 0 P33⎦ ⎥⎤ . The flow rule, which defines the incremental plastic strain tensor, is written as follows: dεp=
+  dδ∂g(σ) ∂σ , where dδ is a scalar plastic multiplier. The plastic potential function g(σ) can be defined as a quadratic
+  function in stress space: g(σ) = √(Gσ) ∙σ with, G= ⎣ ⎢⎡1 G12 0 G12 G22 0 0 0 G33⎦ ⎥⎤ . When PG, the flow rule is non-associated.
+  The associated flow rule is recovered if P= G. For example, P can represent an isotropic von-Mises yield surface by setting
+  P11 = P22 = 1.0, P12 = −0.5, and P33 = 3.0. G can represent an orthotropic plastic flow potential by setting: G12 = − r0
+  1 + r0 , G22 = r0(1 + r90) r90(1 + r0) , G33 = (1 + 2r45)(r0 + r90) r90(1 + r0) . Here r0, r45, and r90 are the Lankford
+  coefficients in the rolling, diagonal and transverse directions, respectively. Experiments have shown on the stress level,
+  some AHSS (Advanced High Strength Steel), e.g., DP590, and TRIP780 show strong directional dependency for the r-values,
+  while nearly the same stressstrain curves have been measured in all directions. The directional dependency of r-values suggests
+  planar anisotropy while the material response for the stress is planar isotropic, which is the main reason to employ the
+  nonassociated flow rule. 2. A Modified Johnson-Cook Plasticity Model with Mixed Swift-Voce Hardening. The Johnson-Cook plasticity
+  model (1983) multiplicatively decomposes the deformation resistance into three functions representing the effects of strain
+  hardening, strain rate, and temperature. The Johnson-Cook model is modified to include hardening saturation with a mixed
+  Swift-Voce hardening law (Sung et al, 2010 [3]), which gives a better description of the hardening at large strain levels,
+  thus improving the prediction of the necking and postnecking response of metal sheet: σy= (α(A(ε̅pl+ ε0) n) + (1 −α) (k0
+  + Q(1 −e−βε̅pl))) ⎝ ⎜⎛1 + Cln ⎝ ⎜⎛ ε̇pl ε0̇ ⎠ ⎟⎞ ⎠ ⎟⎞(1 −( T−Tr Tm−Tr ) m ) where ε̅pl and ε̇pl are effective plastic strain
+  and strain rate, respectively; Tm (TMELT), Tr (TREF) and T are the melting temperature, reference temperature (ambient temperature
+  293 K) and current temperature, respectively; and m (M) is an exponent coefficient. For other symbols'' definitions refer
+  to the aforementioned paper. To make this material model more general and flexible, three load curves are used to define
+  the three components of the deformation resistance. A load curve (LCIDS) is used to describe the strain hardening: α(A(ε̅pl+
+  ε0) n) + (1 −α) (k0 + Q(1 −e−βε̅pl)) Strain rate is described by a load curve LCIDV (stress scale factor vs. strain rates,
+  Figure M260B-1 middle), which scales the stresses based on the strain rates during a simulation: 1 + Cln ⎝ ⎜⎛ ε̇pl ε0̇ ⎠
+  ⎟⎞ The temperature softening effect is defined by another load curve LCIDT (stress scale factor as a function of temperature,
+  Figure M260B-1 bottom), which scales the stresses based on the temperatures during the simulation: 1 −( T−Tr Tm−Tr ) m The
+  temperature effect is a self-contained model, meaning it does not require thermal exchange with the environment. It calculates
+  temperatures based on plastic strain and strain rate. The temperature evolution is determined with: dT= ω[ε̇pl] ηk ρCp σ̅̅̅̅dε̅pl
+  . where ηk (ETA) is the Taylor-Quinney coefficient; ρ (R0) is the mass density; Cp (CP) is the heat capacity; and ω[ε̇pl]
+  = ⎩{{{{⎨ {{{{⎧ 0 (ε̇pl−ε̇it) 2(3ε̇a−2ε̇pl−ε̇it) (ε̇a−ε̇it)3 1 for ε̇pl< ε̇it for ε̇it≤ ε̇pl≤ε̇a for ε̇a< ε̇pl Here ε̇it>
+  0 and ε̇a> ε̇it define the limits of the respective domains of isothermal and adiabatic conditions (ε̇a = DEPSAD). For simplicity,
+  ε̇it= ε̇0 × DEPS0. As shown in a single shell element undergoing uniaxial stretching (see Figure M260B-1), the general effect
+  of LCIDV is to elevate the strain hardening behavior as the strain rate increases (curve "D" in Figure M260B-2 top), while
+  the effect of LCIDT is strain softening as the temperature rises (curve "C" in Figure M260B-2 top). Initially, due to the
+  combined effect of both LCIDV and LCIDT strain hardening may occur before the temperature rises enough to cause strain softening
+  in the model (curve "E" in Figure M260B-2 top). The temperature and strain rates calculated for each element can be viewed
+  with history variables #4 and #5 (curves "C" and "D" in Figure M260B-2 bottom), respectively, while the strain rate scale
+  factors and temperature scale factors can be viewed with history variable #6 and #7, respectively. 3. Rate-dependent Hosford-Coulomb
+  Fracture Initiation Model. An extension of the Hosford-Coulomb fracture initiation model is used to account for the effect
+  of strain rate on ductile fracture. The damage accumulation is calculated through history variable #3. When this history
+  variable reaches 1.0, fracture occurs at an equivalent plastic strain, ε̅f, that is, ∫ dε̅pl ε̅f pr[η, θ̅] εf 0 = 1 . Here
+  ε̅f pr, η, and θ̅ are strain to fracture, stress triaxiality, and the Lode parameter, respectively. The fracture parameters,
+  A, B0, GAMMA, C, and N, are used in the following equations as (a, b0, γ, c, n), respectively. Strain to fracture for a
+  proportional load is given as: ε̅f pr[η, θ̅] = b(1 + c) 1 n ⎝ ⎜⎜⎛{1 2 ((f1 −f2)a+ (f2 −f3)a+ (f1 −f3)a)} 1 a + c(2η+ f1
+  + f3) ⎠ ⎟⎟⎞ −1 n where a is the Hosford exponent, c is the friction coefficient controlling the effect of triaxiality, and
+  n is the stress state sensitivity. The Lode angle parameter dependent trigonometric functions are given as: f1[θ̅] = 2 3
+  cos [π 6 (1 −θ̅)] f2[θ̅] = 2 3 cos [π 6 (3 + θ̅)] f3[θ̅] = −2 3 cos [π 6 (1 + θ̅)] The coefficient b (strain to fracture
+  for uniaxial or equi-biaxial stretching) is: b= ⎩{⎨ {⎧ b0 b0 (1 + γln[ ε̇p ε̇0 ]) for ε̇p< ε̇0 for ε̇p> ε̇0 where γ is the
+  strain rate sensitivity. 4. Corresponding Parameters Summary. The following table lists variable names used in this material
+  model and corresponding symbols employed in [1], [2], and [3]: Variable P12 P22 P33 G12 G22 G33 A B0 Symbol P12 P22 P33
+  G12 G22 G33 a b0 Variable GAMMA C N TREF TMELT M ETA CP Symbol γ c N Tr Tm m ηk Cp Variable DEPS0 DEPSAD R0 Symbol ε̇itε̇0
+  ⁄ ε̇a ρ The following table lists variable names used in this material model and corresponding symbols in Xue''s 2009 paper
+  [4], for the option XUE: Variable EF0 P22 P33 G12 G22 Symbol εf0 Plim q γ m 5. Additional History Variables. The table below
+  lists the extra history variables associated with this material. See NEIPS on the manual page for *DATABASE_EXTENT_BINARY.
+  History Variable # Description 3 Damage accumulation. Elements will be deleted if this variable reaches 1.0 for more than
+  half of the throughthickness integration points. 4 Temperatures 5 Strain rates 6 Strain rate scale factors 7 Temperature
+  scale factor Keyword Example Input: A sample material input card can be found below, with parameters from Mohr, D., et al.
+  (2010) and Roth, C.C. and Mohr, D. (2014).'
+related:
+- '*DATABASE_EXTENT_BINARY'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_CURVE'
+- '*DEFINE__CO'
+- '*MAT_260A'
+- '*MAT_260B'
+- '*MAT_OPTION'
+- '*PART'
+notes: ''

@@ -1,0 +1,73 @@
+keyword: '*CONTROL_THERMAL_TIMESTEP'
+category: CONTROL
+pages:
+- 1689
+- 1691
+purpose: Set time step controls for the thermal solution in a thermal only or coupled structural/thermal analysis. This card
+  requires that the deck also include *CONTROL_- SOLUTION, and, *CONTROL_THERMAL_SOLVER needed.
+cards:
+- card: '1'
+  fields:
+  - name: TS
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Time step control: EQ.0: fixed time step, EQ.1: variable time step (may increase or decrease).'
+  - name: TIP
+    type: F
+    width: 10
+    default: '1.0'
+    desc: 'Time integration parameter. See Remark 1 for details. EQ.0.5: Crank-Nicolson scheme EQ.1.0: fully implicit (default)'
+  - name: ITS
+    type: F
+    width: 10
+    default: none
+    desc: Initial thermal time step
+  - name: TMIN
+    type: F
+    width: 10
+    default: see_below
+    desc: 'Minimum thermal time step: EQ.0.0: set to structural explicit time step (default). LT.0.0: curve ID = (-TMIN) gives
+      minimum thermal time step size as function of time. The load curve defines pairs (thermal time breakpoint, new minimum
+      time step). See Remark 2.'
+  - name: TMAX
+    type: F
+    width: 10
+    default: see_below
+    desc: 'Maximum thermal time step: EQ.0.0: set to 100 * structural explicit time step (default). LT.0.0: curve ID = (-TMAX)
+      gives maximum thermal time step size as function of time. The load curve defines pairs (thermal time breakpoint, new
+      minimum time step). The time step will be adjusted to hit the time break-'
+  - name: DTEMP
+    type: F
+    width: 10
+    default: '1.0'
+    desc: 'Maximum temperature change in each time step above which the thermal time step will be decreased: EQ.0.0: set to
+      a temperature change of 1.0. LT.0.0: curve ID = (-DTEMP) gives maximum temperature change as function of time. The load
+      curve defines pairs (thermal time breakpoint, new temperature change). See Remark 2.'
+  - name: TSCP
+    type: F
+    width: 10
+    default: '0.5'
+    desc: 'Time step control parameter (0. < TSCP < 1.0). The thermal time step is decreased by this factor, if the temperature
+      change in the time step exceeds DTEMP or if the nonlinear solver fails to reach convergence within the given maximum
+      number of matrix reformations. If the nonlinear solution algorithm is actually diverging, the thermal time step is decreased
+      by DCP defined in *CONTROL_THERMAL_NONLINEAR. EQ.0.0: set to a factor of 0.5.'
+  - name: LCTS
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve
+remarks: 1. Time Integration Parameter. TIP is relevant only to a transient analysis and is ignored for a steady state analysis.
+  The only two accepted values that make mathematical sense are TIP = 0.5 or TIP = 1. TIP = 0.5 is the classical Crank- Nicolson
+  method. It is mathematically more accurate than TIP = 1 and is unconditionally stable in time. However, a plot of nodal
+  temperature as a function of time can be oscillatory, especially in a nonlinear problem. The oscillations decrease with
+  time. TIP = 1.0 is the classical implicit method. It is also unconditionally stable. For this method, the plot of nodal
+  temperature as a function of time does not have oscillations. 2. Time Step Size Control. If automatic time step size control
+  is used with load curve definitions of the limits (dtmin, dtmax, dtemp), the time step is adjusted to hit the breakpoints
+  in the curves exactly. The time stepping algorithm en- sures that the step size of the last time step before the breakpoint
+  is not smaller than 50% of the previous one. If necessary, the sizes of the last two time steps before the breakpoint are
+  averaged.
+related:
+- '*CONTROL_THERMAL_NONLINEAR'
+- '*CONTROL_THERMAL_SOLVER'
+notes: ''

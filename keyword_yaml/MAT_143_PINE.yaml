@@ -1,0 +1,145 @@
+keyword: '*MAT_143_PINE'
+category: MAT
+pages:
+- 982
+- 992
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see*PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: NPLOT
+    type: I
+    width: 10
+    desc: 'Controls what is written as component 7 to the d3plot database. LS-PrePost always blindly labels this component
+      as effective plastic strain. EQ.1: Parallel damage (default) EQ.2: Perpendicular damage'
+  - name: ITERS
+    type: I
+    width: 10
+    desc: 'Number of plasticity algorithm iterations. The default is one iteration. GE.0: Original plasticity iteration developed
+      by Murray [2002] LT.0: Plasticity iteration (return mapping) with non-associated flow direction for perpendicular yielding.
+      The absolute value of ITERS is used as number of plasticity algorithm iterations.'
+  - name: IRATE
+    type: I
+    width: 10
+    desc: 'Rate effects option: EQ.0: Rate effects model turned off (default). EQ.1: Rate effects model turned on with the
+      original rate dependence described by Murray [2002]. EQ.2: Rate effects model turned on with Johnson-Cook like rate
+      dependence of the strength parameters, as described below in Remark 2. Only works when ITERS < 0 and the keyword option
+      is unset (<BLANK>).'
+  - name: GHARD
+    type: F
+    width: 10
+    desc: Perfect plasticity override. Values greater than or equal to zero are allowed. Positive values model late time hardening
+      in compression (an increase in strength with increasing strain). A zero value models perfect plasticity (no increase
+      in strength with increasing strain). The default is zero.
+  - name: IFAIL
+    type: I
+    width: 10
+    desc: 'Erosion perpendicular to the grain: EQ.0: No (default) EQ.1: Yes (not recommended except for debugging)'
+  - name: IVOL
+    type: I
+    width: 10
+    desc: 'Flag to invoke erosion based on negative volume or strain increments greater than 0.01: EQ.0: No, do not apply
+      erosion criteria. EQ.1: Yes, apply erosion criteria.'
+- card: 2a
+  fields:
+  - name: MOIS
+    type: F
+    width: 10
+    desc: Percent moisture content. If left blank, the moisture content defaults to saturated at 30%.
+  - name: TEMP
+    type: F
+    width: 10
+    desc: Temperature in ̊C. If left blank, the temperature defaults to room temperature at 20 ̊C
+  - name: QUAL_T
+    type: F
+    width: 10
+    desc: 'Quality factor options (see Remark 1). These quality factors reduce the clear wood tension, shear, and compression
+      strengths as a function of grade. EQ.0.0: Grade 1, 1D, 2, 2D: Predefined strength reduction factors are: Wood Type Tension/Shear
+      Factor Compression Factor Pine 0.47 0.63 Fir 0.40 0.73 EQ.-1.0: DS-65 or SEl STR (pine and fir). Predefined strength
+      reduction factors are 0.80 in tension/shear and 0.93 in compression. EQ.-2.0: Clear wood. No strength reduction factors
+      are applied, that is, the reduction factors are 1.0 in tension, shear, and compression. GT.0.0: User defined quality
+      factor in tension/shear. Values between 0 and 1 are expected. Values greater than one are allowed but may not be realistic.'
+  - name: QUAL_C
+    type: F
+    width: 10
+    desc: User defined quality factor in compression (see Remark 1). This input value is used if QUAL_T > 0. Values between
+      0 and 1 are expected. Values greater than one are allowed but may not be realistic. If left blank, a default value of
+      QUAL_C = QUAL_T is used.
+  - name: UNITS
+    type: I
+    width: 10
+    desc: 'Units options: EQ.0: GPa, mm, msec, Kg/mm3, kN. EQ.1: MPa, mm, msec, g/mm3, Nt. EQ.2: MPa, mm, sec, Mg/mm3, Nt.
+      EQ.3: Psi, inch, sec, lb-s2/inch4, lb'
+  - name: IQUAL
+    type: I
+    width: 10
+    desc: 'Apply quality factors perpendicular to the grain: EQ.0: Yes (default) EQ.1: No This card is included if the keyword
+      option is unset (<BLANK>).'
+- card: '3'
+  fields:
+  - name: AOPT
+    type: F
+    width: 10
+  - name: MACF
+    type: I
+    width: 10
+  - name: BETA
+    type: F
+    width: 10
+- card: '4'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+  - name: YP
+    type: F
+    width: 10
+  - name: ZP
+    type: F
+    width: 10
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+- card: '5'
+  fields:
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+  - name: V1
+    type: F
+    width: 10
+  - name: V2
+    type: F
+    width: 10
+  - name: V3
+    type: F
+    width: 10
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_SOLID_ORTHO'
+- '*MAT_WOOD'
+- '*PART'
+notes: ''

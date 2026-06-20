@@ -1,0 +1,72 @@
+keyword: '*BOUNDARY_PRESCRIBED_ORIENTATION_RIGID_VECTOR'
+category: BOUNDARY
+pages:
+- 695
+- 703
+purpose: Prescribe the orientation of rigid body as a function of time.
+cards:
+- card: '1'
+  fields:
+  - name: PIDB
+    type: I
+    width: 10
+    default: none
+    desc: Part ID for rigid body B whose orientation is prescribed
+  - name: PIDA
+    type: I
+    width: 10
+    default: see_below
+    desc: Part ID for rigid body A. The orientation of PIDB is measured with respect to the coordinate system of PIDA, as
+      defined by LCO on *MAT_RIGID. If zero, then the orientation of PIDB is measured with respect to the global reference
+      frame except for when BODY = 1 for the ANGLES option; see Remark 5.
+  - name: INTRP
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Interpolation method used on time history curves: EQ.1: linear interpolation (default) EQ.2: cubic spline interpolation
+      (experimental – under development)'
+  - name: BIRTH
+    type: F
+    width: 10
+    default: '0.'
+    desc: Prior to this time the body moves freely under the action of other agents.
+  - name: DEATH
+    type: F
+    width: 10
+    default: '1020'
+    desc: The body is freed at this time and subsequently allowed to move under the action of other agents.
+  - name: TOFFSET
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Time offset flag: EQ.0: no time offset is applied EQ.1: the time value of all load curves will be offset by the
+      birth time'
+- card: 2d
+  fields:
+  - name: LCIDV1
+    type: I
+    width: 10
+    default: none
+  - name: LCIDV2
+    type: I
+    width: 10
+    default: none
+  - name: LCIDV3
+    type: I
+    width: 10
+    default: none
+  - name: LCIDS
+    type: I
+    width: 10
+    default: '0'
+  - name: VALSPIN
+    type: F
+    width: 10
+    default: '0.'
+related:
+- '*BOUNDARY'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_CURVE'
+- '*MAT_RIGID'
+- '*SENSOR_CONTROL'
+notes: ''

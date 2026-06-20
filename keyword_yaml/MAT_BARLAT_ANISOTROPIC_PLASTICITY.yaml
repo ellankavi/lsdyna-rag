@@ -1,0 +1,134 @@
+keyword: '*MAT_BARLAT_ANISOTROPIC_PLASTICITY'
+category: MAT
+pages:
+- 341
+- 344
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density E Young's modulus, E
+  - name: E
+    type: F
+    width: 10
+  - name: PR
+    type: F
+    width: 10
+    desc: Poisson's ratio, ν K k, strength coefficient (see remarks below)
+  - name: K
+    type: F
+    width: 10
+  - name: E0
+    type: F
+    width: 10
+    desc: ε0, strain corresponding to the initial yield (see remarks below) N n, hardening exponent for yield strength M m,
+      flow potential exponent in Barlat's Model A a, anisotropy coefficient in Barlat's Model B b, anisotropy coefficient
+      in Barlat's Model C c, anisotropy coefficient in Barlat's Model F f, anisotropy coefficient in Barlat's Model G g, anisotropy
+      coefficient in Barlat's Model H h, anisotropy coefficient in Barlat's Model
+  - name: N
+    type: F
+    width: 10
+  - name: M
+    type: F
+    width: 10
+- card: '2'
+  fields:
+  - name: A
+    type: F
+    width: 10
+  - name: B
+    type: F
+    width: 10
+  - name: C
+    type: F
+    width: 10
+  - name: F
+    type: F
+    width: 10
+  - name: G
+    type: F
+    width: 10
+  - name: H
+    type: F
+    width: 10
+  - name: LCID
+    type: F
+    width: 10
+    desc: Option load curve ID defining effective stress as a function of effective plastic strain. If nonzero, this curve
+      will be used to define the yield stress. The load curve is implemented for solid elements only.
+- card: '3'
+  fields:
+  - name: AOPT
+    type: F
+    width: 10
+    desc: 'Material axes option: EQ.0.0: locally orthotropic with material axes determined by element nodes 1, 2, and 4, as
+      with *DEFINE_COORDI-'
+  - name: BETA
+    type: F
+    width: 10
+    desc: Material angle in degrees for AOPT = 1 (shells only) and AOPT = 3, may be overridden on the element card, see *ELEMENT_SHELL_BETA
+      or *ELEMENT_SOLID_ORTHO.
+- card: '4'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+  - name: YP
+    type: F
+    width: 10
+  - name: ZP
+    type: F
+    width: 10
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+- card: '5'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+  - name: V2
+    type: F
+    width: 10
+  - name: V3
+    type: F
+    width: 10
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+remarks: 'The yield function Φ is defined as: Φ = |S1 −S2|m+ ∣S2 −S3∣m+ ∣S3 −S1∣m= 2σ̅̅̅̅m where σ̅̅̅̅ is the effective stress
+  and Si=1,2,3 are the principal values of the symmetric matrix Sαβ, Sxx= [c(σxx−σyy) −b(σzz−σxx)] 3 ⁄ , Syz= fσyz Syy= [a(σyy−σzz)
+  −c(σxx−σyy)] 3 ⁄ , Szx= gσzx Szz= [b(σzz−σxx) −a(σyy−σzz)] 3 ⁄ , Sxy= hσxy The material constants a, b, c, f, g and h represent
+  anisotropic properties. When a= b= c= f= g= h= 1, the material is isotropic and the yield surface reduces to the Tresca
+  yield surface for m= 1 and von Mises yield surface for m= 2 or 4. For face centered cubic (FCC) materials m= 8 is recommended
+  and for body centered cubic (BCC) materials m= 6 is used. The yield strength of the material is σy= k(εp+ ε0)n , where ε0
+  is the strain corresponding to the initial yield stress and εp is the plastic strain.'
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_SHELL_BETA'
+- '*ELEMENT_SOLID_ORTHO'
+- '*MAT_BARLAT_ANISOTROPIC_PLASTICITY'
+- '*PART'
+notes: ''

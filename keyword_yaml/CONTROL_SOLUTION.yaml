@@ -1,0 +1,55 @@
+keyword: '*CONTROL_SOLUTION'
+category: CONTROL
+pages:
+- 1644
+- 1645
+purpose: To specify the analysis solution procedure if thermal only or combined thermal analysis is performed. Other solutions
+  parameters including the vector length and NaN (not a number) checking can be set.
+cards:
+- card: '1'
+  fields:
+  - name: SOLN
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Analysis solution procedure: EQ.0: Structural analysis only EQ.1: Thermal analysis only EQ.2: Combined structural,
+      multiphysics, and thermal analysis'
+  - name: NLQ
+    type: I
+    width: 10
+    default: '0'
+    desc: Define the vector length used in the solution. This value must not exceed the vector length of the system which
+      varies based on the machine manufacturer. The default vector length is printed at termination in the messag file.
+  - name: ISNAN
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag to check for a NaN in the force and moment arrays after the assembly of these arrays is completed. This option
+      can be useful for debugging purposes. A cost overhead of approximately 2% is incurred when this option is active. EQ.0:
+      No checking EQ.1: Checking is active.'
+  - name: LCINT
+    type: I
+    width: 10
+    default: '100'
+    desc: Number of equally spaced points used in curve (*DEFINE_- CURVE) rediscretization. A minimum number of 100 is always
+      used, that is, only larger input values are possible. Curve rediscretization applies only to curves used in material
+      models. Curves defining loads, motion, etc. are not rediscretized.
+  - name: LCACC
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag to truncate curves to 6 significant figures for single precision and 13 significant figures for double precision.
+      The truncation is done after applying the offset and scale factors specified in *DEFINE_CURVE. Truncation is intended
+      to prevent curve values from deviating from the input value, such as 0.7 being stored as 0.69999999. This small deviation
+      was seen to have an adverse effect in a particular analysis using *MAT_083. In general, curve truncation is not necessary
+      and is unlikely to have any effect on results. EQ.0: No truncation NE.0: Truncate'
+  - name: NCDCF
+    type: I
+    width: 10
+    default: '1'
+    desc: Global option to evaluate *DEFINE_CURVE_FUNCTION every NCDCFth cycle.
+related:
+- '*CONTROL'
+- '*DEFINE_CURVE_FUNCTION'
+- '*MAT_083'
+notes: ''

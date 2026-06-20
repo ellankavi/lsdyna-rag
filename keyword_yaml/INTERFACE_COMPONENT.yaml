@@ -1,0 +1,53 @@
+keyword: '*INTERFACE_COMPONENT'
+category: INTERFACE
+pages:
+- 2747
+- 2748
+purpose: Create an interface for use in subsequent linking calculations. This command applies to the first analysis for storing
+  interfaces in the interface file specified either by "Z=isf1" on the execution line or by the *INTERFACE_COMPONENT_FILE
+  command. The output interval used to write data to the interface file is controlled by OPIFS on *CONTROL_OUTPUT. If OPIFS
+  is not specified, the interval defaults to 1/10th the value of DT specified in *DATABASE_BINARY_D3PLOT.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    default: none
+    desc: ID for this interface in the linking file Title Title for this interface
+  - name: Title
+    type: A70
+    width: 10
+    default: None
+- card: '2'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    desc: Set ID, see *SET_NODE or *SET_SEGMENT.
+  - name: CID
+    type: I
+    width: 10
+    desc: Coordinate system ID
+  - name: NID
+    type: I
+    width: 10
+    desc: Node ID
+remarks: CID and NID are optional. If CID appears, the transformation matrix for this coordinate system is written to the
+  linking file at each output state. If NID appears, the displacement of this node is also written to the file. This information
+  is then available to be used by the *INTEFACE_LINKING_NODE_LOCAL. If either of these is non-zero, then the linking file
+  will be written in the LSDA format, as the old format cannot support this optional output. If the old style binary format
+  is used for the linking file (see *INTERFACE_COMPO- NENT_FILE) then the ID values are ignored and all components are numbered
+  according to their input order, starting from 1.
+related:
+- '*CONTROL_OUTPUT'
+- '*DATABASE_BINARY_D3PLOT'
+- '*INTEFACE_LINKING_NODE_LOCAL'
+- '*INTERFACE_COMPO'
+- '*INTERFACE_COMPONENT_FILE'
+- '*INTERFACE_LINKING_EDGE'
+- '*INTERFACE_LINKING_NODE'
+- '*INTERFACE_LINKING_SEGMENT'
+- '*SET_NODE'
+- '*SET_SEGMENT'
+notes: ''

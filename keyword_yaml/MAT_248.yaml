@@ -1,0 +1,537 @@
+keyword: '*MAT_248'
+category: MAT
+pages:
+- 1530
+- 1550
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A8
+    width: 10
+    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+  - name: RO
+    type: F
+    width: 10
+    desc: 'Material density at room temperature (necessary for calculating transformation induced strains) 7830 Kg/m3 E Youngs''
+      modulus: GT.0.0: constant value is used. LT.0.0: temperature dependent Young''s modulus given by load curve or table
+      ID = -E. The table input is described in Remark 10. 100.e+09 Pa [1]'
+  - name: E
+    type: F
+    width: 10
+  - name: PR
+    type: F
+    width: 10
+    desc: 'Poisson''s ratio: GT.0.0: constant value is used. LT.0.0: temperature dependent Poisson''s ratio given by load
+      curve or table ID = -PR. The table input is described in Remark 10. 0.30 [1]'
+  - name: TUNIT
+    type: F
+    width: 10
+    desc: Number of time units per hour. Default is seconds, that is, 3600 time units per hour. It is used only for hardness
+      calculations. 3600.
+  - name: TRIP
+    type: I
+    width: 10
+    desc: Flag to activate (0) or deactivate (1) trip effect calculation
+  - name: PHASE
+    type: I
+    width: 10
+    desc: 'Switch to exclude middle phases from the simulation: EQ.0: all phases active (default) EQ.1: pearlite and bainite
+      active EQ.2: bainite active EQ.3: ferrite and pearlite active EQ.4: ferrite and bainite active EQ.5: no active middle
+      phases (only austenite → martensite)'
+  - name: HEAT
+    type: I
+    width: 10
+    desc: 'Heat flag as in MAT_244: EQ.0: heating is not activated. EQ.1: heating is activated. EQ.2: automatic switching
+      between cooling and heating LT.0: switch between cooling and heating is defined by a time dependent load curve with
+      ID |HEAT|.'
+- card: '2'
+  fields:
+  - name: LCY1
+    type: I
+    width: 10
+    desc: Load curve or table
+  - name: LCY2
+    type: I
+    width: 10
+    desc: Load curve or table ID for ferrite. See LCY1 for description.
+  - name: LCY3
+    type: I
+    width: 10
+    desc: Load curve or table ID for pearlite. See LCY1 for description.
+  - name: LCY4
+    type: I
+    width: 10
+    desc: Load curve or table ID for bainite. See LCY1 for description.
+  - name: LCY5
+    type: I
+    width: 10
+    desc: Load curve or table ID for martensite. See LCY1 for description.
+  - name: C_F
+    type: F
+    width: 10
+    desc: Alloy dependent factor Cf for ferrite (controls the alloying effects beside of Boron on the time-temperature-transformation
+      start line of ferrite)
+  - name: C_P
+    type: F
+    width: 10
+    desc: Alloy dependent factor Cp for pearlite (see C_F for description)
+  - name: C_B
+    type: F
+    width: 10
+    desc: Alloy dependent factor Cb for bainite (see C_F for description)
+- card: '3'
+  fields:
+  - name: C
+    type: F
+    width: 10
+  - name: Co
+    type: F
+    width: 10
+  - name: Mo
+    type: F
+    width: 10
+  - name: Cr
+    type: F
+    width: 10
+  - name: Ni
+    type: F
+    width: 10
+  - name: Mn
+    type: F
+    width: 10
+  - name: Si
+    type: F
+    width: 10
+  - name: V
+    type: F
+    width: 10
+- card: '4'
+  fields:
+  - name: W
+    type: F
+    width: 10
+  - name: Cu
+    type: F
+    width: 10
+  - name: P
+    type: F
+    width: 10
+  - name: Al
+    type: F
+    width: 10
+  - name: As
+    type: F
+    width: 10
+  - name: Ti
+    type: F
+    width: 10
+  - name: B
+    type: F
+    width: 10
+- card: '5'
+  fields:
+  - name: TABRHO
+    type: I
+    width: 10
+    desc: Table definition for phase and temperature dependent densities. Needed for calculation of transformation induced
+      strains.
+  - name: TREF
+    type: F
+    width: 10
+    desc: Reference temperature for thermal expansion (only necessary for thermal expansion calculation with the secant method).
+      293.15
+  - name: LAT1
+    type: F
+    width: 10
+    desc: 'Latent heat for the decomposition of austenite into ferrite, pearlite and bainite. GT.0.0: constant value LT.0.0:
+      curve ID or table ID. See Remark 11 for more information. 590 × 106 J/m3 [2]'
+  - name: LAT5
+    type: F
+    width: 10
+    desc: 'Latent heat for the decomposition of austenite into martensite. GT.0.0: constant value LT.0.0: curve ID. Note that
+      LAT 5 is ignored if a table ID is used in LAT1. 640 × 106 J/m3 [2]'
+  - name: TABTH
+    type: I
+    width: 10
+    desc: 'Table definition for thermal expansion coefficient. See Remark 12. GT.0: a table for instantaneous thermal expansion
+      (TREF is ignored) LT.0: a table with thermal expansion with reference to TREF'
+- card: '6'
+  fields:
+  - name: QR2
+    type: F
+    width: 10
+    desc: 'Activation energy divided by the universal gas constant for the diffusion reaction of the austenite-ferrite reaction:
+      Q2/R. R = 8.314472 [J/mol K]. 10324 K [3] = (23000 cal/mole) × (4.184 J/cal) / (8.314 J/mole/K)'
+  - name: QR3
+    type: F
+    width: 10
+    desc: 'Activation energy divided by the universal gas constant for the diffusion reaction for the austenite-pearlite reaction:
+      Q3/R. R = 8.314472 [J/mol K]. 13432. K [3]'
+  - name: QR4
+    type: F
+    width: 10
+    desc: 'Activation energy divided by the universal gas constant for the diffusion reaction for the austenite-bainite reaction:
+      Q4/R. R = 8.314472 [J/mol K]. 15068. K [3]'
+  - name: ALPHA
+    type: F
+    width: 10
+    desc: Material constant for the martensite phase. A value of 0.011 means that 90% of the available austenite is transformed
+      into martensite at 210 degrees below the martensite start temperature (see message file for information), whereas a
+      value of 0.033 means a 99.9% transformation. 0.011
+  - name: GRAIN
+    type: F
+    width: 10
+    desc: ASTM grain size number G for austenite, usually a number between 7 and 11. 6.8
+  - name: TOFFE
+    type: F
+    width: 10
+    desc: 'Number of degrees that the ferrite is bleeding over into the pearlite reaction: Toff,f 0.0'
+  - name: TOFPE
+    type: F
+    width: 10
+    desc: 'Number of degrees that the pearlite is bleeding over into the bainite reaction: Toff,p 0.0'
+  - name: TOFBA
+    type: F
+    width: 10
+    desc: 'Number of degrees that the bainite is bleeding over into the martensite reaction: Toff,b 0.0'
+- card: '7'
+  fields:
+  - name: PLMEM2 PLMEM3 PLMEM4 PLMEM5
+    type: F
+    width: 10
+  - name: STRC
+    type: F
+    width: 10
+    desc: 'Cowper and Symonds strain rate parameter C LT.0.0: load curve ID = -STRC GT.0.0: constant value EQ.0.0: strain
+      rate not active 0.0'
+  - name: STRP
+    type: F
+    width: 10
+    desc: 'Cowper and Symonds strain rate parameter P LT.0.0: load curve ID = -STRP GT.0.0: constant value EQ.0.0: strain
+      rate not active 0.0'
+  - name: null
+    type: F
+    width: 10
+  - name: null
+    type: F
+    width: 10
+  - name: null
+    type: F
+    width: 10
+- card: '8'
+  fields:
+  - name: FS
+    type: F
+    width: 10
+    desc: 'Manual start temperature ferrite, FS. GT.0.0: same temperature is used for heating and cooling. LT.0.0: different
+      start temperatures for cooling and heating given by load curve ID = -FS. First ordinate value is used for cooling, last
+      ordinate value for heating.'
+  - name: PS
+    type: F
+    width: 10
+    desc: Manual start temperature pearlite, PS. See FS for description.
+  - name: BS
+    type: F
+    width: 10
+    desc: Manual start temperature bainite, BS. See FS for description.
+  - name: MS
+    type: F
+    width: 10
+    desc: Manual start temperature martensite, MS. See FS for description.
+  - name: MSIG
+    type: F
+    width: 10
+    desc: 'Describes the increase of martensite start temperature for cooling due to applied stress. LT.0: load curve ID describes
+      MSIG as a function of triaxiality (pressure / effective stress). MS* = MS + MSIG × σeff'
+  - name: LCEPS23
+    type: I
+    width: 10
+    desc: Load curve ID dependent on plastic strain that scales the activation energy QR2 and QR3. QRn = Qn × LCEPS23(εpl)/R
+  - name: LCEPS4
+    type: I
+    width: 10
+    desc: Load curve ID dependent on plastic strain that scales the activation energy QR4. QR4 = Q4 × LCEPS4(εpl)/R
+  - name: LCEPS5
+    type: I
+    width: 10
+    desc: Load Curve ID which describe the increase of the martensite start temperature for cooling as a function of plastic
+      strain. MS∗= MS + MSIG × σeff + LCEPS5(εpl)
+- card: '9'
+  fields:
+  - name: LCH4
+    type: I
+    width: 10
+    desc: Load curve ID of Vickers hardness as a function of temperature for bainite hardness calculation
+  - name: LCH5
+    type: I
+    width: 10
+    desc: Load curve ID of Vickers hardness as a function of temperature for martensite hardness calculation
+  - name: DTCRIT
+    type: F
+    width: 10
+    desc: Critical cooling rate to detect holding phase
+  - name: TSAMP
+    type: F
+    width: 10
+    desc: Sampling interval for temperature rate monitoring to detect the holding phase
+  - name: ISLC
+    type: I
+    width: 10
+    desc: 'Flag for definition of evolution parameters on Cards 10 and 11. EQ.0.0: All 16 fields on Cards 10 and 11 are constant
+      values. EQ.1.0: PHI_F, CR_F, PHI_P, CR_P, PHI_B, and CR_B are load curves defining values as functions of cooling rate.'
+  - name: IEXTRA
+    type: I
+    width: 10
+    desc: Flag to read extra cards (see Cards 14 and 15)
+- card: '10'
+  fields:
+  - name: ALPH_M
+    type: F
+    width: 10
+    desc: Martensite evolution parameter αm 0.0428
+  - name: N_M
+    type: F
+    width: 10
+    desc: Martensite evolution parameter nm 0.191
+  - name: PHI_M
+    type: F
+    width: 10
+    desc: Martensite evolution parameter φm 0.382
+  - name: PSI_M
+    type: F
+    width: 10
+    desc: Martensite evolution exponent ψm. If ψm< 0, then ψm= ∣ψm∣(2 −ςa). 2.421
+  - name: OMG_F
+    type: F
+    width: 10
+    desc: Ferrite grain size factor ωf (mainly controls the alloying effect of Boron on the timetemperature-transformation
+      start line of ferrite) 0.41
+  - name: PHI_F
+    type: F
+    width: 10
+    desc: Ferrite evolution parameter φf (controls the incubation time till 1 vol% of ferrite is built) 0.4
+  - name: PSI_F
+    type: F
+    width: 10
+    desc: Ferrite evolution parameter ψf (controls the time till 99 vol% of ferrite is built without effect on the incubation
+      time) 0.4
+  - name: CR_F
+    type: F
+    width: 10
+    desc: Ferrite evolution parameter Cr,f (retardation coefficient to influence the kinetics of phase transformation of ferrite,
+      should be determined at slow cooling conditions, can also be defined in dependency to the cooling rate) 0.0
+- card: '11'
+  fields:
+  - name: OMG_P
+    type: F
+    width: 10
+    desc: Pearlite grain size factor ωp (see OMG_F for description) 0.32
+  - name: PHI_P
+    type: F
+    width: 10
+    desc: Pearlite evolution parameter φp (see PHI_F for description) 0.4
+  - name: PSI_P
+    type: F
+    width: 10
+    desc: Pearlite evolution parameter ψp (see PSI_F for description) 0.4
+  - name: CR_P
+    type: F
+    width: 10
+    desc: Pearlite evolution parameter Cr,p (see CR_F for description) 0.0
+  - name: OMG_B
+    type: F
+    width: 10
+    desc: Bainite grain size factor ωb (see OMG_F for description) 0.32
+  - name: PHI_B
+    type: F
+    width: 10
+    desc: Bainite evolution parameter φb (see PHI_F for description) 0.4
+  - name: PSI_B
+    type: F
+    width: 10
+    desc: Bainite evolution parameter ψb (see PSI_F for description) 0.4
+  - name: CR_B
+    type: F
+    width: 10
+    desc: Bainite evolution parameter Cr,b (see CR_F for description) 0.0 Heat Card 1. Additional Card for HEAT ≠ 0.
+- card: '12'
+  fields:
+  - name: AUST
+    type: F
+    width: 10
+    default: '0.0'
+    desc: If a heating process is initiated at t = 0, this field sets the initial amount of austenite in the blank. If heating
+      is activated at t> 0 during a simulation, this value is ignored. Note that, AUST + FERR + PEAR + BAIN + MART = 1.0 0.0
+  - name: FERR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: See AUST for description 0.0
+  - name: PEAR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: See AUST for description 0.0
+  - name: BAIN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: See AUST for description 0.0
+  - name: MART
+    type: F
+    width: 10
+    default: '0.0'
+    desc: See AUST for description 0.0
+  - name: GRK
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Growth parameter k (μm2/sec) 1011[9]
+  - name: GRQR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Grain growth activation energy (J/mol) divided by the universal gas constant: Q/R. R = 8.314472 (J/mol K) 3.0 ×
+      104[9]'
+  - name: TAU1
+    type: F
+    width: 10
+    default: '2.08E+8'
+    desc: Empirical grain growth parameter c1 describing the function τ(T) 2.08 × 108[9] Heat Card 2. Additional Card for
+      HEAT ≠ 0.
+- card: '13'
+  fields:
+  - name: GRA
+    type: F
+    width: 10
+    default: '3.11'
+    desc: Grain growth parameter A [9]
+  - name: GRB
+    type: F
+    width: 10
+    default: '7520.'
+    desc: Grain growth parameter B. A table of recommended values of GRA and GRB is included in Remark 7 of *MAT_244. [9]
+  - name: EXPA
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Grain growth parameter a 1.0 [9]
+  - name: EXPB
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Grain growth parameter b 1.0 [9]
+  - name: GRCC
+    type: F
+    width: 10
+    default: none
+    desc: Grain growth parameter with the concentration of nonmetals in the blank, weight% of C or N [9]
+  - name: GRCM
+    type: F
+    width: 10
+    default: none
+    desc: Grain growth parameter with the concentration of metals in the blank, lowest weight% of Cr, V, Nb, Ti, Al [9]
+  - name: HEATN
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Grain growth parameter n for the austenite formation 1.0[9]
+  - name: TAU2
+    type: F
+    width: 10
+    default: '4.806'
+    desc: Empirical grain growth parameter c2 describing the function τ(T) 4.806[9] Extra Card 1. Additional Card for IEXTRA
+      ≥ 1
+- card: '14'
+  fields:
+  - name: FUNCA
+    type: F
+    width: 10
+    default: '0.0'
+    desc: ID of a *DEFINE_FUNCTION for saturation stress A (Hockett-Sherby approach)
+  - name: FUNCB
+    type: F
+    width: 10
+    default: '0.0'
+    desc: ID of a *DEFINE_FUNCTION for initial yield stress B (Hockett-Sherby approach)
+  - name: FUNCM
+    type: F
+    width: 10
+    default: '0.0'
+    desc: ID of a *DEFINE_FUNCTION for saturation rate M (Hockett-Sherby approach)
+  - name: TCVUP
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Upper temperature for determination of average cooling velocity
+  - name: TCVLO
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Lower temperature for determination of average cooling velocity
+  - name: CVCRIT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Critical cooling velocity. If the average cooling velocity is less than or equal to CVCRIT, the cooling rate at
+      temperature TCVSL is used.
+  - name: TCVSL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Temperature for determination of cooling velocity for small cooling velocities. Extra Card 2. Additional Card for
+      IEXTRA ≥ 2
+- card: '15'
+  fields:
+  - name: EPSP
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Plastic strain in Hockett-Sherby approach
+  - name: EXPON
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Exponent in Hockett-Sherby approach
+remarks: '1. Start Temperatures. Start temperatures for ferrite, pearlite, bainite, and martensite can be defined manually
+  using FS, PS, BS, and MS. Or they are initially defined using the following composition equations: FS= 273.15 + 912 −203
+  × √C −15.2 × Ni + 44.7 × Si + 104 × V + 31.5 × Mo + 13.1 × W −30 × Mn −11 × Cr −20 × Cu + 700 × P + 400 × Al + 120 × As
+  + 400 PS= 273.15 + 723 −10.7 × Mn −16.9 × Ni + 29 × Si + 16.9 × Cr + 290 × As + 6.4 × W BS= 273.15 + 637 −58 × C −35 × Mn
+  −15 × Ni −34 × Cr −41 × Mo MS= 273.15 + 539 −423 × C −30.4 × Mn −17.7 × Ni −12.1 × Cr −7.5 × Mo + 10 × Co −7.5 × Si 2. Martensite
+  Phase Evolution. Martensite phase evolution according to Lee et al. [2008, 2010] if PSI_M > 0: dξm dT= αm(MS−T)nξm φm(1
+  −ξm)ψm Martensite phase evolution according to Lee et al. [2008, 2010] with extension by Hippchen et al. [2013] if PSI_M
+  < 0: dξm dT= αm(MS−T)nξm φm(1 −ξm)ψm(2−ζa) 3. Phase Change Kinetics for Ferrite, Pearlite and Bainite. dξf dt= 2ωfG exp
+  (− Qf RT) Cf (FS−T)3 ξφf(1−ξf)(1 −ξf) ψfξf exp(Cr,fξf 2) for FS≥T≥(PS−Toff,f) dξp dt= 2ωpG exp (− Qp RT) Cp (PS−T)3 ξφp(1−ξp)(1
+  −ξp) ψpξp exp(Cr,pξp2) for PS≥T≥(BS−Toff,p) dξb dt= 2ωbGexp (−Qb RT) Cb (BS−T)2 ξφb(1−ξb)(1 −ξb)ψbξb exp(Cr,bξb 2) for MS≥T≥(MS−Toff,b)
+  4. History Variables. History variables of this material model are listed in the following table. To be able to post-process
+  that data, parameters NEIPS (shells) or NEIPH (solids) must be defined on *DATABASE_EXTENT_BINARY. History Variable Description
+  1 Amount austenite 2 Amount ferrite 3 Amount pearlite 4 Amount bainite 5 Amount martensite 6 Vickers hardness 7 Yield stress
+  8 ASTM grain size number 9 Young''s modulus 10 Saturation stress A (H-S approach) 11 Initial yield stress B (H-S approach)
+  12 Saturation rate M (H-S approach) 13 Yield stress of H-S approach σy= A−(A−B) × e−M×EPSPEXPON 17 Temperature rate 19 Current
+  temperature 25 Plastic strain rate 26 Effective thermal expansion coefficient 5. Choosing/Excluding Phases. To exclude a
+  phase from the simulation, set the PHASE parameter accordingly. 6. Strain Rate Effects. Note that both strain rate parameters
+  (STRC and STRP) must be set to include the effect. It is possible to use a temperature dependent load curve for both parameters
+  simultaneously or for one parameter keeping the other constant. 7. Time Units. TUNIT is time units per hour and is only
+  used for calculating the Vicker Hardness. By default, it is assumed that the time unit is seconds. If another time unit
+  is used, for example milliseconds, then TUNIT must be changed to TUNIT = 3.6 × 106. 8. Thermal Speedup Factor. The thermal
+  speedup factor TSF of *CONTROL_- THERMAL_SOLVER is used to scale reaction kinetics and hardness calculations in this material
+  model. Strain rate dependent properties (see LCY1 to LCY5 or STRC/STRP), however, are not scaled by TSF. 9. Re-Austenization
+  and Grain Growth with the HEAT Field. When HEAT is activated, the re-austenitization and grain growth algorithms are also
+  activated. See Remark 7 of MAT_244 for details. 10. Phase Indexed Tables. When using a table ID to describe the Young''s
+  modulus as dependent on the temperature, use *DEFINE_TABLE_2D. Set the abscissa value equal to 1 for the austenite YM-curve,
+  equal to 2 for the ferrite YM-curve, equal to 3 for the pearlite YM curve, equal to 4 for the bainite YM- curve and finally
+  equal to 5 for the martensite YM-curve. When using the PHASE option only the curves for the included phases are required,
+  but all five phases may be included. The total YM is calculated by a linear mixture law: YM = YM1 × PHASE1 + ⋯+ YM5 × PHASE5
+  For example:'
+related:
+- '*CONTROL'
+- '*DATABASE_EXTENT_BINARY'
+- '*DEFINE_CURVE'
+- '*DEFINE_FUNCTION'
+- '*DEFINE_TA'
+- '*DEFINE_TABLE_2D'
+- '*MAT_244'
+- '*MAT_UHS_STEEL'
+notes: ''

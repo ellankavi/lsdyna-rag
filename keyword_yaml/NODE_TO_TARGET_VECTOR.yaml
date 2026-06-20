@@ -1,0 +1,38 @@
+keyword: '*NODE_TO_TARGET_VECTOR'
+category: NODE
+pages:
+- 2955
+- 2955
+purpose: When the input contains a *CONTROL_FORMING_BESTFIT_VECTOR card, LS-DYNA writes as output a keyword file named bestfit.out.
+  Unlike most keyword cards, which are read by LS-DYNA to define a model, LS-DYNA's keyword reader ignores this card. This
+  card and its associated data cards are a kind of output for the user's benefit (or for post-processing). Recall that the
+  *CONTROL_FORMING_BESTFIT_VECTOR keyword (mentioned above) rigidly moves a part to best fit a target, such as a scanned part.
+  For each node of the best fit part LS-DYNA writes a data card (Card 1, below) consisting of the components of the vector
+  that is the shortest distance from the node to the target.
+cards:
+- card: '1'
+  fields:
+  - name: NID
+    type: I
+    width: 8
+    default: none
+    desc: Node ID on a part best fitted to the target.
+  - name: XDELTA
+    type: F
+    width: 16
+    default: '0.'
+    desc: x-component of the shortest vector from the node to the target
+  - name: YDELTA
+    type: F
+    width: 16
+    default: '0.'
+    desc: y-component of the shortest vector from the node to the target.
+  - name: ZDELTA
+    type: F
+    width: 16
+    default: '0.'
+    desc: 'z-component of the shortest vector from the node to the target. Revision Information: The keyword is available
+      starting from revision 112655.'
+related:
+- '*CONTROL_FORMING_BESTFIT_VECTOR'
+notes: ''

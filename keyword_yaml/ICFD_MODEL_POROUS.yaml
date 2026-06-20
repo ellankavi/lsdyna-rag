@@ -1,0 +1,198 @@
+keyword: '*ICFD_MODEL_POROUS'
+category: ICFD
+pages:
+- 447
+- 454
+purpose: Specify a porous media model.
+cards:
+- card: '1'
+  fields:
+  - name: PMMOID PMMTYPE
+    type: I
+    width: 10
+    default: none
+  - name: null
+    type: I
+    width: 10
+    default: none
+- card: 2a
+  fields:
+  - name: POR
+    type: F
+    width: 10
+    default: '0.'
+    desc: Porosity, ε
+  - name: PER
+    type: F
+    width: 10
+    default: '0.'
+    desc: Permeability, κ
+  - name: FF
+    type: F
+    width: 10
+    default: '0.'
+    desc: Forchheimer factor to be defined if PMMTYPE = 2 or 8.
+  - name: PSFLCID
+    type: I
+    width: 10
+    default: optional
+    desc: 'Optional permeability scale factor load curve ID, *DEFINE_- CURVE_FUNCTION ID or *DEFINE_FUNCTION ID for PMMTYPE
+      = 1 or 2. If a *DEFINE_FUNCTION is used, the following parameters are allowed: f( x, y, z, vx, vy, vz, temp, pres, time).'
+- card: 2b
+  fields:
+  - name: POR
+    type: F
+    width: 10
+    default: '0.'
+    desc: Porosity, ε
+  - name: TH
+    type: F
+    width: 10
+    default: '0.'
+    desc: Probe thickness if PMMTYPE = 3
+  - name: FABTH
+    type: F
+    width: 10
+    default: '0.'
+    desc: Fabric thickness if PMMTYPE = 10
+  - name: PVLCID
+    type: I
+    width: 10
+    default: none
+    desc: Pressure as a function of velocity load curve ID
+- card: 2c
+  fields:
+  - name: POR
+    type: F
+    width: 10
+    default: '0.'
+    desc: Porosity, ε
+- card: 2d
+  fields:
+  - name: POR
+    type: F
+    width: 10
+    default: '0.'
+    desc: Porosity, ε
+  - name: THX
+    type: F
+    width: 10
+    default: '0.'
+    desc: Probe thickness, ∆x
+  - name: THY
+    type: F
+    width: 10
+    default: '0.'
+    desc: Probe thickness, ∆y
+  - name: THZ
+    type: F
+    width: 10
+    default: '0.'
+    desc: Probe thickness, ∆z
+  - name: PVLCIDX
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID for pressure as a function of velocity in the global X-direction
+  - name: PVLCIDY
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID for pressure as a function of velocity in the global Y-direction
+  - name: PVLCIDZ
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID for pressure as a function of velocity in the global Z-direction
+- card: 2e
+  fields:
+  - name: POR
+    type: F
+    width: 10
+    default: '0.'
+    desc: Porosity, ε
+  - name: ALPHA
+    type: F
+    width: 10
+    default: '0.'
+    desc: Coefficient, α
+  - name: BETA
+    type: F
+    width: 10
+    default: '0.'
+    desc: Coefficient, β
+- card: '3'
+  fields:
+  - name: KXP
+    type: F
+    width: 10
+    default: '0.'
+  - name: KYP
+    type: F
+    width: 10
+    default: '0.'
+  - name: KZP
+    type: F
+    width: 10
+    default: '0.'
+    desc: Permeability vector in local reference frame (x', y', z'). Those values become scale factors if PMMTYPE = 5.
+- card: 4a
+  fields:
+  - name: PROJXPX PROJXPY PROJXPZ
+    type: F/I
+    width: 10
+    default: 0./0
+  - name: PROJYPX
+    type: F/I
+    width: 10
+    default: 0./0
+  - name: PROJYPY
+    type: F/I
+    width: 10
+    default: 0./0
+  - name: PROJYPZ
+    type: F/I
+    width: 10
+    default: 0./0
+    desc: Projection of the local permeability vector, y', in the global reference frame, (x, y, z). If PMMTYPE = 6, PROJYPX,
+      PROJYPY, and PRPJYPZ become load curve IDs, so the coordinates of the local y' vector can change in time.
+  - name: null
+    type: F/I
+    width: 10
+    default: 0./0
+  - name: null
+    type: F/I
+    width: 10
+    default: 0./0
+- card: 4b
+  fields:
+  - name: PID1REF
+    type: I
+    width: 10
+    default: '0'
+  - name: PID2REF
+    type: I
+    width: 10
+    default: '0.'
+    desc: Two local reference frame vectors are defined by the coordinates of the two-point IDs defined by PID1REF and PID2REF.
+      (See
+remarks: '1. Generalized Flow Equations in a Porous Media. Let ε be the porosity and κ be the permeability of the porous media.
+  Then, ε= void volume total volume . ui, the volume averaged velocity field, can then be defined in terms of the fluid velocity
+  field, uif, as: ui= εuif . The generalized flow equations of momentum and mass conservation can be expressed as: ∂ui ∂xi
+  = 0 ρ ε[∂ui ∂t+ ∂ ∂xj ( ∂uiuj ε )] = −1 ε ∂(Pε) ∂xi + μ ε( ∂2ui ∂xj∂xj ) + ρgi−Di where Di are the forces exerted on the
+  fluid by the porous matrix (see Remarks 2 and 3). x'' y'' X Y u Figure 7-3. Anisotropic porous media vectors definition
+  (PMMTYPE = 4, 5, 6, and 7). The vectors X and Y are the global axes; x′ and y′ define system for the primed coordinate(x′,
+  y′, z′). 2. Porous Forces for Isotropic Models. For the isotropic model, the porous forces are a function of the matrix
+  porosity and its permeability. For the isotropic case, three models are available: a) Model 1 (Ergun correlation). Di= μui
+  κ+ 1.75ρ|U| √150√κε3/2 ui b) Model 2 (Darcy-Forcheimer). Di= μui κ+ Fερ|U| √κ ui c) Model 3. Using the ΔP−V experimental
+  data. In this case, it is assumed that the pressure-velocity curve was obtained by applying a pressure difference or pressure
+  drop on both ends of a porous slab of thickness Δx with porous properties κ and ε. It then becomes possible for the solver
+  to fit that experimental curve with a quadratic polynomial of the form ΔP(ux) = αux 2 + βux. Once α and β are known, it
+  is possible to estimate Di. 3. Anisotropic Darcy-Forcheimer Term. The anisotropic (see Figure 0-1) version of the Darcy-Forcheimer
+  term can be written as: Di= μBijμj+ Fε|U|Cijuj Bij= (Kij) −1 Cij= (Kij) −1/2 Here Kij is the anisotropic permeability tensor.'
+related:
+- '*DEFINE_FUNCTION'
+- '*ICFD_DEFINE_POINT'
+- '*LOAD'
+- '*MESH_EM'
+notes: ''

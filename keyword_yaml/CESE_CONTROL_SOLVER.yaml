@@ -1,0 +1,60 @@
+keyword: '*CESE_CONTROL_SOLVER'
+category: CESE
+pages:
+- 68
+- 69
+purpose: Set general purpose control variables for the CESE compressible flow solver.
+cards:
+- card: '1'
+  fields:
+  - name: ICESE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Sets the framework of the CESE solver. EQ.0: Fixed Eulerian EQ.100: Moving Mesh FSI EQ.200: Immersed boundary FSI'
+  - name: IFLOW
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Sets the compressible flow types: EQ.0: Viscous flows (laminar) EQ.1: Invisid flows'
+  - name: IGEOM
+    type: I
+    width: 10
+    default: none
+    desc: 'Sets the geometric dimension: EQ.2: Two-dimensional (2D) problem EQ.3: Three-dimensional (3D) problem EQ.101: 2D
+      axisymmetric'
+  - name: IFRAME
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Choose the frame of reference: EQ.0: Usual non-moving reference frame (default). EQ.1000: Non-inertial rotating
+      reference frame.'
+  - name: MIXID
+    type: I
+    width: 10
+    default: none
+    desc: Chemistry model ID that defines the chemical species to include in the mixing model (see *CHEMISTRY_MODEL). The
+      species information is given through the model's card specifying the Chemkin-compatible input.
+  - name: IDC
+    type: F
+    width: 10
+    default: '0.25'
+    desc: Contact interaction detection coefficient (for FSI and conjugate heat transfer problems).
+  - name: ISNAN
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag to check for a NaN in the CESE solver solution arrays at the completion of each time step. This option can
+      be useful for debugging purposes. There is a cost overhead when this option is active. EQ.0: No checking, EQ.1: Checking
+      is active.'
+remarks: 1. If the user wants to use the 2D (IGEOM = 2) or 2D axisymmetric (IGEOM = 101) solver, the mesh should only be distributed
+  in the x-y plane with the boundary conditions given only at the x-y domain boundaries. Otherwise, a warning message will
+  be given and the 3D solver will be triggered instead. 2. The 2D axisymmetric case will work only if the 2D mesh and corresponding
+  boundary conditions are properly defined, with the x and y coordinates corresponding to the radial and axial directions
+  respectively. 3. IDC is the same type of variable that is input on the *ICFD_CONTROL_FSI card. For an explanation, see Remark
+  1 for the *ICFD_CONTROL_FSI card.
+related:
+- '*CESE'
+- '*CHEMISTRY_MODEL'
+- '*ICFD_CONTROL_FSI'
+notes: ''

@@ -1,0 +1,67 @@
+keyword: '*EOS_GASKET'
+category: EOS
+pages:
+- 60
+- 62
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: EOSID
+    type: A8
+    width: 10
+    desc: Equation of state ID. A unique number or label must be specified (see *PART).
+  - name: LCID1
+    type: I
+    width: 10
+    desc: Load curve for loading
+  - name: LCID2
+    type: I
+    width: 10
+    desc: Load curve for unloading
+  - name: LCID3
+    type: I
+    width: 10
+    desc: Load curve for damping as a function of volumetric strain rate
+  - name: LCID4
+    type: I
+    width: 10
+    desc: Load curve for scaling the damping as a function of the volumetric strain
+- card: '2'
+  fields:
+  - name: UNLOAD
+    type: F
+    width: 10
+    desc: 'Unloading option (see Figure EOS15-1): EQ.0.0: Loading and unloading follow loading curve. EQ.1.0: Loading follows
+      loading curve, unloading follows unloading curve. The unloading curve ID if undefined is taken as the loading curve.
+      EQ.2.0: Loading follows loading curve, unloading follows'
+  - name: K
+    type: F
+    width: 10
+  - name: DMPF
+    type: F
+    width: 10
+    desc: Damping factor for stability. Values in the neighborhood of unity are recommended. The damping factor is properly
+      scaled to eliminate time step size dependency. K Unloading curve Unload = 2 μ = ρ∕ρ0 − 1 P R E S S U R E umin umin ×
+      OFFSET Quadratic unloading Unload = 3 μ = ρ∕ρ0 − 1 P R E S S U R E Unload = 1 Unloading curve μ = ρ∕ρ0 − 1 P R E S S
+      U R E Unload = 0 Loading-unloading curve μ = ρ∕ρ0 − 1 P R E S S U R E
+  - name: TFS
+    type: F
+    width: 10
+    desc: Tensile failure strain
+  - name: CFS
+    type: F
+    width: 10
+    desc: Compressive failure strain
+  - name: LOFFSET
+    type: F
+    width: 10
+  - name: IVS
+    type: F
+    width: 10
+    desc: Initial volume strain
+related:
+- '*EOS'
+- '*MAT_GENERAL_NONLINEAR_6DOF_DISCRETE_BEAM'
+- '*PART'
+notes: ''

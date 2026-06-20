@@ -1,0 +1,37 @@
+keyword: '*DEFINE_GROUND_MOTION'
+category: DEFINE
+pages:
+- 2090
+- 2090
+purpose: Define an earthquake ground motion history using ground motion records provided as load curves, for use in conjunction
+  with *LOAD_SEISMIC_SSI for dynamic earthquake analysis including nonlinear soil-structure interaction.
+cards:
+- card: '1'
+  fields:
+  - name: GMID
+    type: I
+    width: 10
+    default: none
+    desc: Ground motion ID. A unique number has to be defined.
+  - name: ALCID
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID of ground acceleration history.
+  - name: VLCID
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID of ground velocity history.
+remarks: 1. Earthquake Ground Motion Data. Earthquake ground motion data is typically available either only as ground accelerations,
+  or as a triple of ground accelerations, velocities and displacements. Usually, the velocities and the displacements are
+  computed from the accelerations using specialized filtering and baseline correction techniques. Either input is accepted,
+  with each quantity specified as a load curve. Only the acceleration and the velocity are required in the latter case; LS-DYNA
+  does not require the ground displacement. 2. Generated Velocity Load Curve. If only the ground acceleration data is provided
+  for a particular ground motion, LS-DYNA generates a corresponding load curve for the velocity by integrating the acceleration
+  numerically. The generated load curves are printed out to the d3hsp file. It is up to the user to ensure that these generated
+  load curves are satisfactory for the analysis.
+related:
+- '*DEFINE'
+- '*LOAD_SEISMIC_SSI'
+notes: ''

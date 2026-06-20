@@ -1,0 +1,40 @@
+keyword: '*LOAD_BEAM_ELEMENT'
+category: LOAD
+pages:
+- 2794
+- 2795
+purpose: Apply the distributed traction load along any local axis of a beam or a set of beams. The local axes are defined
+  in Figure 29-1; see also *ELEMENT_BEAM.
+cards:
+- card: '1'
+  fields:
+  - name: EID/ESID
+    type: I
+    width: 10
+    default: none
+  - name: DAL
+    type: I
+    width: 10
+    default: none
+    desc: 'Direction of applied load: EQ.1: parallel to r-axis of beam, EQ.2: parallel to s-axis of beam, EQ.3: parallel to
+      t-axis of beam.'
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID (see *DEFINE_CURVE) or function ID (see *DEFINE_FUNCTION). See Remark 1.
+  - name: SF
+    type: F
+    width: 10
+    default: '1.'
+    desc: Load curve scale factor. This is for a simple modification of the function values of the load curve.
+remarks: '1. LCID Function Arguments. The function defined by LCID has 7 arguments: time, the 3 current coordinates, and the
+  3 reference coordinates. For example, the function (see *DEFINE_FUNCTION), f(t,x,y,z,x0,y0,z0)= -10.*sqrt ( (x-x0)*(x-x0)+(y-y0)*(y-y0)+(z-z0)*(z-z0)
+  ), applies a force proportional to the distance from the initial coordinates.'
+related:
+- '*DEFINE_CURVE'
+- '*DEFINE_FUNCTION'
+- '*ELEMENT_BEAM'
+- '*LOAD'
+- '*SET_BEAM'
+notes: ''

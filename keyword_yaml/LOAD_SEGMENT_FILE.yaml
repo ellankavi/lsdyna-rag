@@ -1,0 +1,36 @@
+keyword: '*LOAD_SEGMENT_FILE'
+category: LOAD
+pages:
+- 2869
+- 2870
+purpose: To define time-varying distributed pressure loads over triangular or quadrilateral segments defined by four, six,
+  or eight nodes using a binary file.
+cards:
+- card: '1'
+  fields:
+  - name: FILENAME
+    type: A80
+    width: 10
+    desc: Filename of binary database containing segment pressures as a function of time. There are three sections in this
+      database.
+- card: '2'
+  fields:
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: Optional load curve ID defining segment pressure scale factor as a function of time.
+remarks: 'Each database is assumed to be written with a block size equal to a multiple of 512 words, with each block containing
+  1 or more states. If the data does not complete the last block, it is padded with zeros. The code will open and read the
+  next family file if it detects a phony word or EOF. If the IO returns a zero length read, the code assumes end of IO and
+  stops reading. Linear interpolation is used if the IO can find the current time between two states. Therefore, the given
+  database can have more states than simulation time steps. Linear extrapolation will only be used when the IO reaches the
+  end of the database. The last two states will be used and the warning message "MSG_SOL+1323" will be issued to the d3hsp
+  and messag files. Section Words Description Control Section 64 words 10 Title 1 NSEG: The absolute value, |NSEG|, specifies
+  the number of segments contained within the file. If NSEG < 0, then the file contains mid-side nodes. Segment Data 4 words
+  1 N1: Node ID. 1 N2: Node ID. 1 N3: Node ID. Repeat N2 for two-dimensional geometries. 1 N4: Node ID. Repeat N2 for two-dimensional
+  geometries or repeat N3 for 3-node triangular segments. Mid-side Nodes 4 Words. Omitted unless NSEG < 0. 1 N5: Optional
+  mid-side node ID. 1 N6: Optional mid-side node ID. 1 N7: Optional mid-side node ID. 1 N8: Optional mid-side node ID. ⋮ 4
+  or 8 ⋮ NSEGth segment data 4 or 8 Last set of segment data "State" Section 1 + |NSEG| words 1 Time 1 Segment Pressure ⋮
+  ⋮ 1 Pressure of last segment ⋮ 1 ⋮ NSEG ⋮'
+notes: ''

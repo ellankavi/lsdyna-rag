@@ -1,0 +1,189 @@
+keyword: '*LOAD_BLAST_ENHANCED'
+category: LOAD
+pages:
+- 2801
+- 2807
+purpose: Define an air blast function for the application of pressure loads due the detonation of a conventional explosive.
+  While similar to *LOAD_BLAST, this feature includes enhancements for treating ground-reflected waves, moving warheads and
+  multiple blast sources. The loads are applied to facets defined with the keyword *LOAD_BLAST_SEGMENT. A database containing
+  blast pressure history is also available (see *DATABASE_BINARY_BLSTFOR).
+cards:
+- card: '1'
+  fields:
+  - name: BID
+    type: I
+    width: 10
+    default: none
+    desc: Blast ID. A unique number must be defined for each blast source (charge). Multiple charges may be defined, however,
+      interaction of the waves in air is not considered. M Equivalent mass of TNT (see Remark 1).
+  - name: M
+    type: F
+    width: 10
+    default: '0.0'
+  - name: XBO
+    type: F
+    width: 10
+    default: '0.0'
+    desc: x-coordinate of charge center.
+  - name: YBO
+    type: F
+    width: 10
+    default: '0.0'
+    desc: y-coordinate of charge center.
+  - name: ZBO
+    type: F
+    width: 10
+    default: '0.0'
+    desc: z-coordinate of charge center.
+  - name: TBO
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Time of detonation. See Remark 3.
+  - name: UNIT
+    type: I
+    width: 10
+    default: '2'
+    desc: 'Unit conversion flag. See Remark 4. EQ.1: pound-mass, foot, second, psi EQ.2: kilogram, meter, second, Pascal (default)
+      EQ.3: dozen slugs (i.e., lbf-s2/in), inch, second, psi EQ.4: centimeters, grams, microseconds, Megabars EQ.5: user conversions
+      will be supplied (see Card 2) EQ.6: kilogram, millimeter, millisecond, GPa EQ.7: metric ton, millimeter, second, MPa
+      EQ.8: gram, millimeter, millisecond, MPa'
+  - name: BLAST
+    type: I
+    width: 10
+    default: '2'
+    desc: 'Type of blast source (see Remark 5). EQ.1: Hemispherical surface burst – charge is located on or very near the
+      ground surface (see Remark 7) EQ.2: Spherical air burst (default) – no amplification of the initial shock wave due to
+      interaction with the ground surface EQ.3: Air burst – moving non-spherical warhead EQ.4: Air burst with ground reflection
+      – initial shock wave impinges on the ground surface and is reinforced by the reflected wave to produce a Mach front.
+      See Remark 8.'
+- card: '2'
+  fields:
+  - name: CFM
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Conversion factor - pounds per LS-DYNA mass unit.
+  - name: CFL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Conversion factor - feet per LS-DYNA length units.
+  - name: CFT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Conversion factor - milliseconds per LS-DYNA time unit.
+  - name: CFP
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Conversion factor - psi per LS-DYNA pressure unit.
+  - name: NIDBO
+    type: I
+    width: 10
+    default: none
+    desc: Optional node ID representing the charge center. If non-zero then XBO, YBO, and ZBO are ignored.
+  - name: DEATH
+    type: F
+    width: 10
+    default: '1020'
+    desc: Death time. Blast pressures are deactivated at this time.
+  - name: NEGPHS
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Treatment of negative phase: EQ.0: Negative phase dictated by the Friedlander equation. EQ.1: Negative phase ignored
+      as in ConWep.'
+- card: 3a
+  fields:
+  - name: VEL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Speed of warhead
+  - name: TEMP
+    type: F
+    width: 10
+    default: '70.0'
+    desc: Ambient air temperature, Fahrenheit
+  - name: RATIO
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Aspect ratio of the non- spheroidal blast front. This is the longitudinal axis radius divided by the lateral axis
+      radius. Shaped charge and EFP warheads typically have significant lateral blast resembling an oblate spheroid with RATIO
+      < 1. Cylindrically cased explosives produce more blast in the longitudinal direction, so RATIO > 1, rendering a prolate
+      spheroid blast front, is more appropriate.
+  - name: VID
+    type: F
+    width: 10
+    default: none
+    desc: Vector ID representing the longitudinal axis of the warhead (see *DEFINE_VECTOR). This vector is parallel to the
+      velocity vector when a non-zero velocity VEL is defined.
+- card: 3b
+  fields:
+  - name: GNID
+    type: I
+    width: 10
+    default: none
+    desc: ID of node residing on the ground surface
+  - name: GVID
+    type: I
+    width: 10
+    default: none
+    desc: ID of vector representing the vertically upward direction, that is, normal to the ground surface (see *DEFINE_VECTOR).
+  - name: FLOOR
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Treatment subterranean segments. EQ.0: Subterranean segments are not affected by the blast. EQ.1: Blast pressure
+      is applied to segments residing below the ground plane. The pressure is computed for the ground plane location regardless
+      of the segment''s depth below the plane.'
+remarks: '1. Equivalent Mass of TNT. Several methods can be used to approximate the equivalent mass of TNT for a given explosive.
+  The simplest involves scaling the mass by the ratio of the Chapman-Jouguet detonation velocities given by: MTNT = Me ve
+  2 vTNT 2 where MTNT is the equivalent TNT mass and vTNT is the Chapman-Jouguet (CJ) detonation velocity of TNT. Me and ve
+  are, respectively, the mass and CJ velocity of the explosive under consideration. LS-DYNA takes the density of "Standard"
+  TNT to be 1.57 g cm3 ⁄ and vTNT to be 0.693 cm μs ⁄ . 2. Orientation. The target''s segments must be consistently oriented
+  so that the normal vector of the portion of the target having a direct line of sight to the blast points roughly towards
+  the blast, unless pressure is to be applied to the leeward side of a structure. For example, segments defining a structure
+  being blasted from the outside should have outwardly oriented normal vectors, whereas a cavity containing a blast should
+  have inwardly facing normal vectors. The angle of incidence is zero when the segment normal points directly at the charge.
+  Only incident pressure is applied to a segment when the angle of incidence is greater than 90 degrees. 3. Detonation Time.
+  The blast time offset TBO can be used to adjust the detonation time of the charge relative to the start time of the LS-DYNA
+  simulation. The detonation time is delayed when TBO is positive. More commonly, TBO is set negative so that the detonation
+  occurs before time-zero of the LSDYNA calculation. Time is, therefore, not wasted while "waiting" for the blast wave to
+  reach the structure. The following message, written to the messag and d3hsp files as well as the screen, is useful for setting
+  TBO: Blast wave reaches structure at 2.7832E-01 milliseconds For example, one might run LS-DYNA for one integration cycle
+  and record the arrival time listed in the message above. Then TBO is set to a negative number slightly smaller in magnitude
+  than the reported arrival time, for example TBO = -0.275 milliseconds. For this case, the blast wave would reach the structure
+  shortly after the start of the simulation. 4. Units. Computation of blast pressure relies on an underlying method which
+  uses base units of lbm-foot-millisecond-psi; note that this internal unit system is inconsistent. Calculations require that
+  the system of units in which the LSDYNA model is constructed must be converted to this internal set of units. Predefined
+  and user-defined unit conversion factors are available (see the parameter UNIT) and these unit conversion factors are echoed
+  back in the d3hsp file. Below is an example of user-defined (UNIT = 5) conversion factors for the gm-mm-millisecond-MPa
+  unit system. 1 = [ CFM × lb LS-DYNA mass unit] = [ 2.2 × 10−3 ⏟⏟⏟⏟⏟ = CFM lbm gm ] 1 = [ CFL × ft LS-DYNA length unit] =
+  [3.28 × 10−3 ft mm] 1 = [ CFT × ms LS-DYNA time unit] = [1.0 ms ms] 1 = [ CFP × psi LS-DYNA pressure unit] = [145.0 psi
+  MPa] 5. Limits of Model''s Validity. Define a scaled distance, Z, as follows: Z= R Me 1 3 ⁄ , where R is the distance from
+  the charge center to the target and Me is the equivalent TNT mass (see Remark 1). The scaled distance determines the range
+  of validity for these models. The spherical airburst model is valid for Z ranging from 0.37 ft/lbm1/3 (0.147 m/kg1/3) out
+  to 100 ft/lbm1/3 (40 m/kg1/3). The hemispherical surface burst is valid for Z ranging from 0.45 ft/lbm1/3 (0.178 m/kg1/3)
+  out to 100 ft/lbm1/3 (40 m/kg1/3). For the spherical air burst with ground reflection (BLAST = 4), the same scaled distance
+  can be used to determine validity, except R is now the height of the charge center above the ground. This model is valid
+  for Z ranging from 1.0 ft/lbm1/3 (0.397 m/kg1/3) out to 7.0 ft/lbm1/3 (2.78 m/kg1/3) 6. Axisymmetric Analyses. Blast loads
+  can be used in 2D axisymmetric analyses. Repeat the second node for the third and fourth nodes of the segment definition
+  in *LOAD_BLAST_SEGMENT and *LOAD_BLAST_SEG- MENT_SET. 7. Surface Burst Model. The surface blast model is ideal for when
+  a charge is located on or very near the ground. In this case the initial blast wave is immediately reflected and reinforced
+  by the nearly rigid ground (the model accounts for yielding) to produce a hemispherical reflected wave from the point of
+  the burst. This reflected wave merges with the initial incident wave producing overpressures which are greater than those
+  produced by the initial wave alone. Target points equidistant from the burst point are loaded identically with the surface
+  burst option. 8. BLSTFOR Components. The BLSTFOR file (see *DATABASE_BINARY_- BLSTFOR) contains blast pressures, blast wind
+  velocity, air density, and wave index. The "wave index", relevant only for BLAST = 4, denotes the nature of the blast pressure
+  applied to the segment, such that, EQ.-1: below the ground plane EQ.0: no blast pressure EQ.1: primary incident wave EQ.2:
+  detached ground-reflected wave EQ.3: Mach stem region'
+related:
+- '*DATABASE_BINARY_BLSTFOR'
+- '*DEFINE_VECTOR'
+- '*LOAD_BLAST_SEG'
+- '*LOAD_BLAST_SEGMENT'
+notes: ''

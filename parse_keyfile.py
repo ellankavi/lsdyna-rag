@@ -1,0 +1,167 @@
+"""
+LS-DYNA keyfile (input deck) parser.
+
+A deck is a sequence of keyword blocks. Each block starts with a line whose
+first non-whitespace character is "*" and runs until the next such line.
+Lines starting with "$" are comments and do NOT belong to the data of the
+preceding keyword (they're just annotations). All other lines — including
+blank lines — are data lines and are preserved verbatim (LS-DYNA cards are
+strict fixed-width).
+
+Special markers:
+  *KEYWORD  — file header, no data
+  *END      — explicit end-of-file marker
+
+This module is the shared foundation for the whole pipeline. All other scripts
+import `parse_keyfile`, `find_yaml`, `unique_keywords`, `deck_title`, and
+`SKIP_KEYWORDS` from here.
+"""
+
+import functools
+import os
+import re
+from dataclasses import dataclass, field
+from typing import List, Tuple
+
+
+@dataclass
+class KeywordBlock:
+    keyword: str               # canonical *UPPERCASE form
+    raw_keyword: str           # exactly as written in the file
+    line_number: int           # 1-based line of the keyword line
+    comments: List[Tuple[int, str]] = field(default_factory=list)   # (line_no, text)
+    data_lines: List[Tuple[int, str]] = field(default_factory=list) # (line_no, raw_line_no_newline)
+
+    def data_text(self) -> str:
+        return "\n".join(d for _, d in self.data_lines)
+
+
+def parse_keyfile(path: str) -> List[KeywordBlock]:
+    blocks: List[KeywordBlock] = []
+    current: KeywordBlock | None = None
+
+    with open(path, "r", encoding="utf-8", errors="replace") as f:
+        for i, raw in enumerate(f, start=1):
+            line = raw.rstrip("\n").rstrip("\r")
+            stripped = line.lstrip()
+
+            if stripped.startswith("*"):
+                kw_token = stripped.split()[0] if stripped.split() else stripped
+                current = KeywordBlock(
+                    keyword=kw_token.upper(),
+                    raw_keyword=kw_token,
+                    line_number=i,
+                )
+                blocks.append(current)
+                continue
+
+            if stripped.startswith("$"):
+                if current is not None:
+                    current.comments.append((i, line))
+                continue
+
+            if current is not None:
+                current.data_lines.append((i, line))
+
+    return blocks
+
+
+@functools.lru_cache(maxsize=2048)
+def find_yaml(keyword: str, yaml_dir: str) -> str | None:
+    """Resolve a *KEYWORD reference to a YAML file path, or None.
+
+    Lookup order:
+      1. Exact name (CONTROL_THERMAL_TIMESTEP.yaml)
+      2. Singular/plural toggle of the last token
+         (DEFINE_COORDINATE_NODE ↔ DEFINE_COORDINATE_NODES)
+      3. Progressively shorter underscore prefixes, each with singular/plural
+         (CONTROL_THERMAL → CONTROL — covers variants the parser didn't expand)
+
+    Results are cached so repeated calls across many decks hit the filesystem
+    only once per (keyword, yaml_dir) pair.
+    """
+    name = keyword.lstrip("*").upper()
+
+    def _try(stem: str) -> str | None:
+        p = os.path.join(yaml_dir, f"{stem}.yaml")
+        return p if os.path.exists(p) else None
+
+    # Singular/plural toggle covers common deck-side typos and version drift.
+    for stem in (name, name + "S" if not name.endswith("S") else name[:-1]):
+        hit = _try(stem)
+        if hit:
+            return hit
+
+    parts = name.split("_")
+    while len(parts) > 1:
+        parts.pop()
+        stem = "_".join(parts)
+        hit = _try(stem) or _try(stem + "S" if not stem.endswith("S") else stem[:-1])
+        if hit:
+            return hit
+    return None
+
+
+# ---------------------------------------------------------------------------
+# Deck-level helpers used by multiple scripts
+# ---------------------------------------------------------------------------
+
+# Keywords that are file-structure markers, not simulation content.
+SKIP_KEYWORDS = {"*KEYWORD", "*END", "*TITLE"}
+
+
+def unique_keywords(blocks: List[KeywordBlock],
+                    skip: set = SKIP_KEYWORDS) -> List[str]:
+    """Return distinct keyword strings in first-encounter order, omitting `skip`.
+
+    Used by summarize_examples, explain_deck, and audit_examples to collect
+    the set of simulation keywords without structural markers.
+    """
+    seen: set = set()
+    result: List[str] = []
+    for b in blocks:
+        if b.keyword in skip or b.keyword in seen:
+            continue
+        seen.add(b.keyword)
+        result.append(b.keyword)
+    return result
+
+
+def deck_title(blocks: List[KeywordBlock]) -> str:
+    """Return the first data line of a *TITLE block, or '' if absent."""
+    for b in blocks:
+        if b.keyword == "*TITLE" and b.data_lines:
+            return b.data_lines[0][1].strip()
+    return ""
+
+
+# ---------------------------------------------------------------------------
+# Pretty-print helpers (CLI demo / __main__)
+# ---------------------------------------------------------------------------
+
+
+def summarize(path: str, yaml_dir: str = "keyword_yaml"):
+    blocks = parse_keyfile(path)
+    print(f"\n{'=' * 78}")
+    print(f"DECK: {path}")
+    print(f"{'=' * 78}")
+    print(f"Total keyword blocks: {len(blocks)}")
+
+    seen = {}
+    for b in blocks:
+        seen.setdefault(b.keyword, []).append(b)
+
+    print(f"Unique keywords: {len(seen)}")
+    print()
+    for kw, blks in seen.items():
+        n = len(blks)
+        yaml_path = find_yaml(kw, yaml_dir)
+        marker = "✓" if yaml_path else "✗"
+        suffix = f"  → {os.path.basename(yaml_path)}" if yaml_path else "  (no YAML found)"
+        print(f"  {marker} {kw:45s} ×{n}{suffix}")
+
+
+if __name__ == "__main__":
+    import sys
+    for path in sys.argv[1:]:
+        summarize(path)

@@ -1,0 +1,80 @@
+keyword: '*LOAD_NODE_SET'
+category: LOAD
+pages:
+- 2845
+- 2847
+purpose: Apply a concentrated nodal force to a node or each node in a set of nodes.
+cards:
+- card: '1'
+  fields:
+  - name: NID/NSID
+    type: I
+    width: 10
+    default: none
+  - name: DOF
+    type: I
+    width: 10
+    default: none
+    desc: 'Applicable degrees-of-freedom: EQ.1: x-direction of load action, EQ.2: y-direction of load action, EQ.3: z-direction
+      of load action, EQ.4: Follower force (see Remark 2), EQ.5: Moment about the x-axis (see Remark 4), EQ.6: Moment about
+      the y-axis axis (see Remark 4), EQ.7: Moment about the z-axis axis (see Remark 4), EQ.8: Follower moment (see Remarks
+      2 and 4).'
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID (see *DEFINE_CURVE) or function ID (see *DEFINE_FUNCTION and Remark 5 below).
+  - name: SF
+    type: F
+    width: 10
+    default: '1.'
+    desc: Load curve scale factor
+  - name: CID
+    type: I
+    width: 10
+    default: global
+    desc: Coordinate system ID (optional); see Remark 1.
+  - name: M1
+    type: I
+    width: 10
+    default: see_below
+    desc: Node 1 ID. Only necessary if DOF = 4 or 8; see Remark 2 below.
+  - name: M2
+    type: I
+    width: 10
+    default: see_below
+    desc: Node 2 ID. Only necessary if DOF = 4 or 8; see Remark 2 below.
+  - name: M3
+    type: I
+    width: 10
+    default: see_below
+    desc: Node 3 ID. Only necessary if DOF = 4 or 8; see Remark 2 below.
+remarks: '1. Coordinate Systems. The global coordinate system is the default. If CID is nonzero, the local coordinate is defined
+  using *DEFINE_COORDI- NATE_option, and furthermore, if *DEFINE_COORDINATE_NODES is used with FLAG=1 to define the local
+  coordinate system, the local coordinate system and thus the direction of the applied load is updated with time; otherwise
+  the direction of the load is static. An alternative way to update the direction of the load is to use the follower forces
+  option (see next remark). 2. Follower Forces. The current position of nodes M1, M2, and M3 are used to control the direction
+  of a follower force. A positive follower force acts normal to the plane defined by these nodes, and a positive follower
+  moment puts a counterclockwise torque about the t-axis. These actions are depicted in Figure 29-9. An alternative way to
+  define the force direction is by setting M3 to any non-positive value, in which case the follower force is in the M1 to
+  M2 direction. 3. Axisymmetric Elements with Area and Volume Weighting. For shell formulations 14 and 15, the axisymmetric
+  solid elements with area and volume m3 m3 m2 m1 t w v Figure 29-9. Nodes M1, M2, and M3 define a plane. A positive follower
+  force acts in the positive t-direction of that plane, that is, along the normal vector of the plane. A positive follower
+  moment puts a counterclockwise torque about the normal vector. The normal vector is found by the cross product t= v× w where
+  v and w are vectors as shown. weighting, respectively, the specified nodal load is per unit length (type14) and per radian
+  (type 15). 4. Moments. Moments can only be applied to nodes that have rotational degrees of freedom. Element type and formulation
+  determine the degrees of freedom for a node. For example, the nodes of solid formulation 1 have only 3 translational degrees
+  of freedom and no rotational degrees of freedom. 5. *DEFINE_FUNCTION for LCID. The function defined by LCID has 7 arguments:
+  time, the 3 current coordinates, and the 3 reference coordinates. A function that applies a force proportional to the distance
+  from the initial coordinates would be: f(t,x,y,z,x0,y0,z0)= -10.*sqrt ( (x-x0)*(x-x0)+(y-y0)*(y-y0)+(z-z0)*(z-z0) ) Example:
+  $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ $ $$$$ *LOAD_NODE_SET $ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $ A cantilever beam (made from shells) is loaded on the two end nodes $ (nodes 21 & 22). The load is applied in the y-direction
+  (dof=2). $ Load curve number 1 defines the load, but is scaled by sf=0.5 in the $ *LOAD_NODE_SET definition. $'
+related:
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_CURVE'
+- '*DEFINE_FUNCTION'
+- '*LOAD_NODE_SET'
+- '*SET_NODE_LIST'
+notes: ''

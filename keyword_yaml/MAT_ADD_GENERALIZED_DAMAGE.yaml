@@ -1,0 +1,171 @@
+keyword: '*MAT_ADD_GENERALIZED_DAMAGE'
+category: MAT
+pages:
+- 148
+- 159
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material ID for which this generalized damage definition applies
+  - name: IDAM
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for damage model: EQ.0: No damage model is used. EQ.1: GISSMO damage model'
+  - name: DTYP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for damage behavior: EQ.0: Damage is accumulated; no coupling to flow stress, no failure. EQ.1: Damage is
+      accumulated; element failure occurs for D = 1.'
+  - name: REFSZ
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Reference element size, for which an additional output of damage will be generated. This is necessary to ensure
+      the applicability of resulting damage quantities when transferred to different mesh sizes.
+  - name: NUMFIP
+    type: F
+    width: 10
+    default: '1.0'
+    desc: 'Number of failed integration points prior to element deletion. The default is unity. LT.0: |NUMFIP| is the percentage
+      of layers which must fail before the element fails.'
+  - name: PDDT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Pre-defined damage tensors. If non-zero, damage tensor coefficients D11 to D66 on Cards 3 and 4 will be ignored.
+      See Remark 0. EQ.0: No pre-defined damage tensor is used. EQ.1: Isotropic damage tensor EQ.2: 2-parameter isotropic
+      damage tensor for volumetric-'
+  - name: NHIS
+    type: I
+    width: 10
+    default: '1'
+    desc: Number of history variables as driving quantities (min = 1, max = 3)
+- card: '2'
+  fields:
+  - name: HIS1
+    type: I
+    width: 10
+    default: '0'
+  - name: HIS2
+    type: I
+    width: 10
+    default: optional optional
+  - name: HIS3
+    type: I
+    width: 10
+    default: '0'
+  - name: IFLG1
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Damage driving quantities: EQ.0: Rates of history variables HISn EQ.1: Specific components of the plastic strain
+      rate tensor; see Remarks 0 and 3. EQ.2: Predefined functions of plastic strain rate components for orthotropic damage
+      model. HISn inputs will be ignored, and IFLG2 should be set to 1. This option is for shell elements only.'
+  - name: IFLG2
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Damage strain coordinate system: EQ.0: Local element system (shells) or global system (solids) EQ.1: Material system,
+      only applicable for non-isotropic material models. Supported models for shells: all materials with AOPT feature. Supported
+      models for solids: 22, 33, 41-50, 103, 122, 157, 233. EQ.2: Principal strain system (rotating) EQ.3: Principal strain
+      system (fixed when instability/coupling starts)'
+  - name: IFLG3
+    type: I
+    width: 10
+    desc: 'Erosion criteria and damage coupling system: EQ.0: Erosion occurs when one of the damage parameters computed reaches
+      unity; the damage tensor components are based on the individual damage parameters d1 to d3. EQ.1: Erosion occurs when
+      a single damage parameter D reaches unity; the damage tensor components are based on this single damage parameter.'
+- card: '3'
+  fields:
+  - name: D11
+    type: I
+    width: 10
+  - name: D22
+    type: I
+    width: 10
+  - name: D33
+    type: I
+    width: 10
+  - name: D44
+    type: I
+    width: 10
+  - name: D55
+    type: I
+    width: 10
+  - name: D66
+    type: I
+    width: 10
+- card: 4a
+  fields:
+  - name: D12
+    type: I
+    width: 10
+  - name: D21
+    type: I
+    width: 10
+  - name: D24
+    type: I
+    width: 10
+  - name: D42
+    type: I
+    width: 10
+  - name: D14
+    type: I
+    width: 10
+  - name: D41
+    type: I
+    width: 10
+  - name: null
+    type: Damage for Solid Elements.  This card is included for solid elements.
+    width: 10
+- card: 4b
+  fields:
+  - name: D12
+    type: I
+    width: 10
+    default: '0'
+  - name: D21
+    type: I
+    width: 10
+    default: '0.0'
+  - name: D23
+    type: I
+    width: 10
+    default: '1.0'
+  - name: D32
+    type: I
+    width: 10
+    default: '0.0'
+  - name: D13
+    type: I
+    width: 10
+    default: '1.0'
+  - name: D31
+    type: I
+    width: 10
+    default: '0'
+remarks: '1. Comparison to GISSMO Damage Model. The GISSMO damage model is described in detail in the remarks of *MAT_ADD_DAMAGE_GISSMO.
+  If NHIS = 1 and HIS1 = 0 is used, this keyword behaves the same as GISSMO. The main difference between this keyword and
+  GISSMO is that up to 3 independent but simultaneous damage evolutions are possible. Therefore, parameters LCSDG, ECRIT,
+  DMGEXP, DCRIT, FADEXP, LCREGD, LCSRS, SHRF, BIAXF, and LCDLIM can be defined separately for each history variable. 2. Damage
+  Tensor. The relation between nominal (damaged) stresses σij and effective (undamaged) stresses σ̃ij is now expressed as
+  ⎣ ⎢⎢⎢⎢⎢⎡ σ11 σ22 σ33 σ12 σ23 σ31⎦ ⎥⎥⎥⎥⎥⎤ = ⎣ ⎢⎢⎢⎢⎢⎢⎡D11 D12 D13 0 0 0 D21 D22 D23 0 0 0 D31 D32 D33 0 0 0 0 0 0 D44 0 0
+  0 0 0 0 D55 0 0 0 0 0 0 D66⎦ ⎥⎥⎥⎥⎥⎥⎤ ⎣ ⎢⎢⎢⎢⎢⎢⎡σ̃11 σ̃22 σ̃33 σ̃12 σ̃23 σ̃31⎦ ⎥⎥⎥⎥⎥⎥⎤ with damage tensor D. Each damage tensor
+  coefficient Dij can be defined using *DEFINE_FUNCTION as a function of damage parameters d1 to d3. For simple isotropic
+  damage driven by plastic strain (NHIS = 1, HIS1 = 0, IFLG1 = IFLG2 = IFLG3 = 0) that would be ⎣ ⎢⎢⎢⎢⎢⎡ σ11 σ22 σ33 σ12 σ23
+  σ31⎦ ⎥⎥⎥⎥⎥⎤ = (1 −d1) ⎣ ⎢⎢⎢⎢⎢⎡1 0 0 0 0 0 0 1 0 0 0 0 0 0 1 0 0 0 0 0 0 1 0 0 0 0 0 0 1 0 0 0 0 0 0 1⎦ ⎥⎥⎥⎥⎥⎤ ⎣ ⎢⎢⎢⎢⎢⎢⎡σ̃11
+  σ̃22 σ̃33 σ̃12 σ̃23 σ̃31⎦ ⎥⎥⎥⎥⎥⎥⎤ That means the following function should be defined for D11 to D66 (Card 3):'
+related:
+- '*DEFINE_FUNCTION'
+- '*MAT_024'
+- '*MAT_036'
+- '*MAT_187'
+- '*MAT_ADD_DAMAGE_GISSMO'
+notes: ''

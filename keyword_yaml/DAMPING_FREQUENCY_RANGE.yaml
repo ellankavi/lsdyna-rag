@@ -1,0 +1,88 @@
+keyword: '*DAMPING_FREQUENCY_RANGE'
+category: DAMPING
+pages:
+- 1710
+- 1713
+purpose: 'This feature provides approximately constant damping (that is, frequencyindependent) over a range of frequencies.
+  It applies to explicit analysis and to timeintegrated implicit dynamic analysis (IMASS = 1 on *CONTROL_IMPLICIT_DYN- AMICS)
+  but not to any of the implicit analysis types that use modal superposition or those that work in the frequency domain. Available
+  OPTIONS are: <BLANK> Applies damping to global motion DEFORM Applies damping to element deformation'
+cards:
+- card: '1'
+  fields:
+  - name: CDAMP
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Damping in fraction of critical. Accurate application of this damping depends on the time step being small compared
+      to the period of interest.
+  - name: FLOW
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Lowest frequency in range of interest (cycles per unit time, such as Hz if time unit is seconds)
+  - name: FHIGH
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Highest frequency in range of interest (cycles per unit time, such as Hz if time unit is seconds)
+  - name: PSID
+    type: I
+    width: 10
+    default: '0'
+    desc: Part set ID. The requested damping is applied only to the parts in the set. If PSID = 0, the damping is applied
+      to all parts except those referred to by other *DAMPING_FREQUENCY_RANGE cards.
+  - name: PIDREL
+    type: I
+    width: 10
+    default: '0'
+    desc: Optional part ID of rigid body. Damping is then applied to the motion relative to the rigid body motion. This input
+      does not apply to the DEFORM option.
+  - name: IFLG
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Method used for internal calculation of damping constants: EQ.0: iterative (more accurate) EQ.1: approximate (same
+      as R9 and previous versions)'
+remarks: 'This feature provides approximately constant damping (frequency-independent) over a range of frequencies. Flow <
+  F< Fhigh. It is intended for small damping ratios (< 0.05) and frequency ranges such that Fhigh/Flow is in the range 10
+  to 300. The drawback to this method of damping without the DEFORM keyword option is that it reduces the dynamic stiffness
+  of the model, especially at low frequencies. Where the model contains, for example, a rigid foundation or base, the effects
+  of this stiffness reduction can be ameliorated by using PIDREL. In this case, the damping forces resist motion relative
+  to the base and are reacted onto the rigid part PIDREL. "Relative motion" here means the difference between the velocity
+  of the node being damped, and the velocity of a point rigidly connected to PIDREL at the same coordinates as the node being
+  damped. This undesirable effect of *DAMPING_FREQUENCY_RANGE on dynamic stiffness is somewhat predictable. As an example,
+  when the DEFORM keyword option is not used, the natural frequencies of modes close to Flow are reduced by 3% for a damping
+  ratio of 0.01 and Fhigh/Flow in the range 10-30. Near Fhigh the error is between zero and one third of the error at Flow.
+  Estimated frequency errors are shown in the following table. The tabulated values indicate the percent reduction in frequency
+  at FLOW. The error at FHIGH is much less. Damping Ratio % error in frequency for Fhigh/Flow = 3 to 30 30 to 300 300 to 3000
+  0.01 3% 4.5% 6% 0.02 6% 9% 12% 0.04 12% 18% 24% We recommend that the elastic stiffnesses in the model be increased slightly
+  to account for this effect; for example, for 1% damping across a frequency range of 30 to 600 Hz, the average error across
+  the frequency range is about 2%. It would therefore be appropriate to increase the stiffness by (1.02)2, that is, by 4%.
+  Keyword Option DEFORM: The DEFORM option applies damping to the element responses (unlike the standard *DAMPING_FREQUENCY_RANGE
+  which damps the global motion of the nodes). Therefore, rigid body motion is not damped when the DEFORM keyword option is
+  used. For this reason, DEFORM is recommended over the standard option. The damping is adjusted based on current tangent
+  stiffness; this is believed to be more appropriate for a nonlinear analysis, which could be over-damped if a strain-rateproportional
+  or viscous damping scheme were used. The DEFORM keyword option works with the following element formulations: • Solids –
+  types -1, -2, 1, 2, 3, 4, 9, 10, 13, 15, 16, 17, 99 • Beams – types 1, 2, 3, 4, 5, 9 (note: not type 6) • Shells – types
+  1-5, 7-17, 20, 21, 23-27, 99 • Thick Shells – all types • Discrete elements The DEFORM option differs from the standard
+  option in several ways: Standard Damping vs. Deformation Damping Characteristic Property Keyword Option <BLANK> DEFORM Damping
+  on Node velocities Element responses Rigid body motion Can be damped Never damped Natural frequencies Reduced (by percentages
+  shown in the above table) Increased (percentages shown in the above table) Recommended compensation Increase elastic stiffness
+  Reduce elastic stiffness Effect on time step None Small reduction applied automatically, same percentage as in the frequency
+  change Element types damped All See list above Characteristic Property Keyword Option <BLANK> DEFORM Damping energy output
+  Included in "system damping energy" Included in Internal Energy only if RYLEN = 2 on *CONTROL_ENERGY The effect of the DEFORM
+  option on frequency is to increase the frequency, which is opposite the effect when the DEFORM option is not used. Furthermore,
+  when the DEFORM option is invoked, the percent error in frequency shown in first table above occurs at FHIGH and the error
+  at FLOW is much less. Iterative Method in R10: Starting with version R10, an iterative method is used by default for the
+  internal calculation of the damping constants (see input variable IFLG). This iterative method is available both with and
+  without the DEFORM keyword option. The iterative method results in the actual damping matching the user-input damping ratio
+  CDAMP more closely across the frequency range FLOW to FHIGH. As an example, for CDAMP = 0.01, FLOW = 1 Hz and FHIGH = 30
+  Hz, the actual damping achieved by the previous approximate method varied between 0.008 and 0.012 (different values at different
+  frequencies), that is, there were errors of up to 20% of the target CDAMP. With the iterative algorithm, the errors are
+  reduced to 1% of the target CDAMP.'
+related:
+- '*CONTROL_ENERGY'
+- '*CONTROL_IMPLICIT_DYN'
+- '*DAMPING'
+notes: ''

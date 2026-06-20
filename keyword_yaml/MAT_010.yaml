@@ -1,0 +1,207 @@
+keyword: '*MAT_010'
+category: MAT
+pages:
+- 226
+- 231
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density G Shear modulus
+  - name: G
+    type: F
+    width: 10
+    default: none
+  - name: SIG0
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Yield stress; see Remark 2.
+  - name: EH
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Plastic hardening modulus; see Remark 2.
+  - name: PC
+    type: F
+    width: 10
+    default: -∞
+    desc: Pressure cutoff (≤ 0.0). If zero, a cutoff of -∞ is assumed.
+  - name: FS
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Effective plastic strain at which erosion occurs.
+  - name: CHARL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Characteristic element thickness for deletion. This applies to 2D solid elements that lie on a boundary of a part.
+      If the boundary element thins down due to stretching or compression, and if it thins to a value less than CHARL, the
+      element will be deleted. The primary application of this option is to predict the break-up of axisymmetric shaped charge
+      jets.
+- card: '2'
+  fields:
+  - name: A1
+    type: F
+    width: 10
+    desc: Linear pressure hardening coefficient
+  - name: A2
+    type: F
+    width: 10
+    desc: Quadratic pressure hardening coefficient
+  - name: SPALL
+    type: F
+    width: 10
+    desc: 'Spall type (see Remark 3): EQ.0.0: Default set to "1.0" EQ.1.0: Tensile pressure is limited by PC, that is, p is
+      always ≥ PC. EQ.2.0: If σmax ≥−PC element spalls and tension, p< 0, is never allowed. EQ.3.0: p< PC element spalls and
+      tension, p< 0, is never allowed.'
+- card: '3'
+  fields:
+  - name: EPS1
+    type: F
+    width: 10
+  - name: EPS2
+    type: F
+    width: 10
+  - name: EPS3
+    type: F
+    width: 10
+  - name: EPS4
+    type: F
+    width: 10
+  - name: EPS5
+    type: F
+    width: 10
+  - name: EPS6
+    type: F
+    width: 10
+  - name: EPS7
+    type: F
+    width: 10
+  - name: EPS8
+    type: F
+    width: 10
+- card: '4'
+  fields:
+  - name: EPS9
+    type: F
+    width: 10
+  - name: EPS10
+    type: F
+    width: 10
+  - name: EPS11
+    type: F
+    width: 10
+  - name: EPS12
+    type: F
+    width: 10
+  - name: EPS13
+    type: F
+    width: 10
+  - name: EPS14
+    type: F
+    width: 10
+  - name: EPS15
+    type: F
+    width: 10
+  - name: EPS16
+    type: F
+    width: 10
+- card: '5'
+  fields:
+  - name: ES1
+    type: F
+    width: 10
+  - name: ES2
+    type: F
+    width: 10
+  - name: ES3
+    type: F
+    width: 10
+  - name: ES4
+    type: F
+    width: 10
+  - name: ES5
+    type: F
+    width: 10
+  - name: ES6
+    type: F
+    width: 10
+  - name: ES7
+    type: F
+    width: 10
+  - name: ES8
+    type: F
+    width: 10
+- card: '6'
+  fields:
+  - name: ES9
+    type: F
+    width: 10
+  - name: ES10
+    type: F
+    width: 10
+  - name: ES11
+    type: F
+    width: 10
+  - name: ES12
+    type: F
+    width: 10
+  - name: ES13
+    type: F
+    width: 10
+  - name: ES14
+    type: F
+    width: 10
+  - name: ES15
+    type: F
+    width: 10
+  - name: ES16
+    type: F
+    width: 10
+remarks: '1. Model Overview. This model is applicable to a wide range of materials, including those with pressure-dependent
+  yield behavior. The use of 16 points in the yield stress as a function of effective plastic strain curve allows complex
+  post-yield hardening behavior to be accurately represented. In addition, the incorporation of an equation of state permits
+  accurate modeling of a variety of 0 Piecewise linear curve defining the yield stress versus effective plastic strain. As
+  illustrated, the yield stress at zero plastic strain should be nonzero. σy ep Figure M10-1. Effective stress as a function
+  of effective plastic strain curve. See EPS and ES input. different materials. The spall model options permit incorporation
+  of material failure, fracture, and disintegration effects under tensile loads. The STOCHASTIC option allows spatially varying
+  yield and failure behavior. See *DEFINE_STOCHASTIC_VARIATION for additional information. 2. Yield Stress and Plastic Hardening
+  Modulus. If ES and EPS values are undefined, the yield stress and plastic hardening modulus are taken from SIG0 and EH.
+  In this case, the bilinear stress-strain curve shown in M10-1 is obtained with hardening parameter, β= 1. The yield strength
+  is calculated as σy= σ0 + Ehε̅p+ (a1 + pa2)max[p, 0] . The quantity Eh is the plastic hardening modulus defined in terms
+  of Young''s modulus, E, and the tangent modulus, Et, as follows Eh= EtE E−Et . The pressure, p, is taken as positive in
+  compression. If ES and EPS are specified, a curve like that shown in Figure M10-1 may be defined. Effective stress is defined
+  in terms of the deviatoric stress tensor, sij, as: σ̅̅̅̅ = (3 2 sijsij) 1 2 ⁄ and effective plastic strain by: ε̅p= ∫(2
+  3 Dij pDij p) 1 2 ⁄ dt t 0 , where t denotes time and Dij p is the plastic component of the rate of deformation tensor.
+  In this case the plastic hardening modulus on Card 1 is ignored and the yield stress is given as σy= f(ε̅p) , where the
+  value for f(ε̅p) is found by interpolating the data curve. 3. Spall Models. A choice of three spall models is offered to
+  represent material splitting, cracking, and failure under tensile loads. a) The pressure limit model, SPALL = 1, limits
+  the hydrostatic tension to the specified value, pcut. If pressures more tensile than this limit are calculated, the pressure
+  is reset to pcut. This option is not strictly a spall model, since the deviatoric stresses are unaffected by the pressure
+  reaching the tensile cutoff, and the pressure cutoff value, pcut, remains unchanged throughout the analysis. b) The maximum
+  principal stress spall model, SPALL = 2, detects spall if the maximum principal stress, σmax, exceeds the limiting value
+  -pcut. Note that the negative sign is required because pcut is measured positive in compression, while σmax is positive
+  in tension. Once spall is detected with this model, the deviatoric stresses are reset to zero, and no hydrostatic tension
+  (p< 0) is permitted. If tensile pressures are calculated, they are reset to 0 in the spalled material. Thus, the spalled
+  material behaves as a rubble or incohesive material. c) The hydrostatic tension spall model, SPALL = 3, detects spall if
+  the pressure becomes more tensile than the specified limit, pcut. Once spall is detected the deviatoric stresses are reset
+  to zero, and nonzero values of pressure are required to be compressive (positive). If hydrostatic tension (p< 0) is subsequently
+  calculated, the pressure is reset to 0 for that element.'
+related:
+- '*DEFINE_STOCHASTIC_VARIATION'
+- '*EOS'
+- '*MAT_ELASTIC_PLASTIC_HYDRO_SPALL'
+- '*MAT_ELASTIC_PLASTIC_HYDRO_STOCHASTIC'
+- '*PART'
+notes: ''

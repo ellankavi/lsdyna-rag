@@ -1,0 +1,56 @@
+keyword: '*LOAD_HEAT_GENERATION_SOLID'
+category: LOAD
+pages:
+- 2834
+- 2835
+purpose: Define elements or element sets with heat generation.
+cards:
+- card: '1'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    default: none
+    desc: Element ID or element set ID, see *ELEMENT_SOLID, *SET_SOL- ID, *ELEMENT_SHELL, and *SET_SHELL, respectively.
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: 'Volumetric heat generation rate, q̇′′′, specification. SI units are W/m3. This parameter can reference a load curve
+      ID (see *DEFINE_CURVE) or a function ID (see *DEFINE_FUNCTION and Remark 1). When the reference is to a curve, LCID
+      has the following interpretation: GT.0: q̇′′′ is defined by a curve consisting of (time, q̇′′′) data pairs. EQ.0: q̇′′′
+      is a constant defined by the value MULT. LT.0: q̇′′′ is defined by a curve consisting of (temperature, q̇′′′) data pairs.
+      Enter |-LCID| on the DEFINE_CURVE keyword.'
+  - name: MULT
+    type: F
+    width: 10
+    default: '0.'
+    desc: Volumetric heat generation, q̇′′′, curve multiplier.
+  - name: WBLCID
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID defining the blood perfusion rate [e.g., kg/m3 sec] as a function of time.
+  - name: CBLCID
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID defining the blood specific heat [e.g., J/kg C] as a function of the blood temperature.
+  - name: TBLCID
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID defining the blood temperature [e.g., C] as a function of time.
+remarks: '1. Volumetric Heat Generation Rate Function. If LCID references a *DEFINE_- FUNCTION, the volumetric heat generation
+  rate can be a function of element centroid coordinates, element centroid velocity components, the element integration point
+  temperature, and solution time, that is, "f(x, y, z, vx, vy, vz, temp, time)." 2. Blood Heat Transfer to Tissue Rate. Rate
+  of heat transfer from blood to tissue is WbCb(Tb−T) [units: J/m3 sec].'
+related:
+- '*DEFINE_CURVE'
+- '*DEFINE_FUNCTION'
+- '*ELEMENT_SHELL'
+- '*ELEMENT_SOLID'
+- '*LOAD'
+- '*SET_SHELL'
+- '*SET_SOL'
+notes: ''

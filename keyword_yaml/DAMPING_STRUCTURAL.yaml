@@ -1,0 +1,42 @@
+keyword: '*DAMPING_STRUCTURAL'
+category: DAMPING
+pages:
+- 1723
+- 1726
+purpose: Define structural damping coefficients to be used in frequency domain analysis.
+cards:
+- card: '1'
+  fields:
+  - name: G
+    type: F
+    width: 10
+    default: '0.0'
+  - name: LCID
+    type: I
+    width: 10
+    default: '0'
+    desc: Curve ID to define frequency dependent structural damping coefficients.
+  - name: LCTYP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Type of load curve defining structural damping coefficients: EQ.0: abscissa value defines frequency. EQ.1: abscissa
+      value defines mode number.'
+remarks: '1. Damping Force. The structural damping force F is calculated as follows: F = iGKu where i is imaginary unit, G
+  is structural damping coefficient, K is global stiffness matrix, and u is nodal displacements. The damping force F and the
+  nodal displacements u are both complex variables. The database definitions are optional, but they are necessary to obtain
+  output files containing results information. The ordering of the database definition cards in the input file is completely
+  arbitrary. In this section the database keywords are defined in alphabetical order: *DATABASE_OPTION1_{OPTION2} *DATABASE_BINARY_OPTION1_{OPTION2}
+  *DATABASE_CROSS_SECTION_OPTION1_{OPTION2}'
+related:
+- '*DATABASE_EXTENT_BINARY'
+- '*DATABASE_EXTENT_MOVIE'
+- '*DATABASE_FATXML'
+- '*DATABASE_FREQUENCY_BINARY_OPTION'
+- '*DATABASE_NODAL_FORCE_GROUP'
+- '*DATABASE_PROFILE'
+- '*DATABASE_RCFORC_MOMENT'
+- '*DATABASE_SUPERPLASTIC_FORMING'
+- '*DATABASE_TRACER_GENERAL'
+- '*DATABASE_TRACER_GENERATE'
+notes: ''

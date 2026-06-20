@@ -1,0 +1,51 @@
+keyword: '*ICFD_CONTROL_STEADY'
+category: ICFD
+pages:
+- 394
+- 394
+purpose: This keyword allows to specify convergence options for the steady state solver.
+cards:
+- card: '1'
+  fields:
+  - name: ITS
+    type: I
+    width: 10
+    default: 1e6
+    desc: Maximum number of iterations to reach convergence. TOL1/2/3 Tolerance limits for the momentum pressure and temperature
+      equations respectfully. REL1/2 Relaxation parameters for the velocity and pressure respectfully. Decreasing those values
+      may add stability but more iterations may be needed to reach convergence.
+  - name: TOL1
+    type: F
+    width: 10
+    default: '1.e-3'
+  - name: TOL2
+    type: F
+    width: 10
+    default: '1.e-3'
+  - name: TOL3
+    type: F
+    width: 10
+    default: '1.e-3'
+  - name: REL1
+    type: F
+    width: 10
+    default: '0.3'
+  - name: REL2
+    type: F
+    width: 10
+    default: '0.7'
+  - name: UREL
+    type: F
+    width: 10
+    default: '1.'
+    desc: Under relaxation parameter. Lowering this value may improve the final accuracy of the solution but more iterations
+      may be needed to achieve convergence.
+  - name: ORDER
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Analysis order : EQ.0: Second order. More accurate but more time consuming. EQ.1: First order: More stable and
+      faster but may be less accurate.'
+related:
+- '*ICFD'
+notes: ''

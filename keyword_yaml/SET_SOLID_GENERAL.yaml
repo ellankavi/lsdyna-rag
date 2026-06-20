@@ -1,0 +1,98 @@
+keyword: '*SET_SOLID_GENERAL'
+category: SET
+pages:
+- 3234
+- 3238
+purpose: Define a set of solid elements.
+cards:
+- card: '1'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    default: none
+    desc: Set ID. All solid sets should have a unique set ID.
+  - name: SOLVER
+    type: A
+    width: 10
+    default: MECH
+    desc: Name of solver using this set (MECH, CESE, etc.). See Remark 1.
+- card: 2b
+  fields:
+  - name: B1BEG
+    type: I
+    width: 10
+  - name: B1END
+    type: I
+    width: 10
+  - name: B2BEG
+    type: I
+    width: 10
+  - name: B2END
+    type: I
+    width: 10
+  - name: B3BEG
+    type: I
+    width: 10
+  - name: B3END
+    type: I
+    width: 10
+  - name: B4BEG
+    type: I
+    width: 10
+  - name: B4END
+    type: I
+    width: 10
+- card: 2c
+  fields:
+  - name: BBEG
+    type: I
+    width: 10
+    desc: First solid element ID in block.
+  - name: BEND
+    type: I
+    width: 10
+    desc: Last solid element ID in block.
+  - name: INCR
+    type: I
+    width: 10
+    desc: Solid ID increment. Solid IDs BBEG, BBEG + INCR, BBEG + 2 × INCR, and so on through BEND are added to the set. Generalized
+      Solid Element ID Range Cards. This card format applies to the GENER- AL keyword option. Include as many cards as needed.
+      This input ends at the next keyword ("*") card.
+- card: 2d
+  fields:
+  - name: OPTION
+    type: A
+    width: 10
+    desc: 'Option for GENERAL. See table below. E1, ..., E7 Specified entity. Each card must have the option specified. See
+      table below. The General Option: The "OPTION" column in the table below enumerates the allowed values for the "OPTION"
+      variable in Card 2d for the GENERAL option. Likewise, the variables E1, ..., E7 refer to the GENERAL option of Card
+      2d.'
+  - name: E1
+    type: I
+    width: 10
+  - name: E2
+    type: I
+    width: 10
+  - name: E3
+    type: I
+    width: 10
+  - name: E4
+    type: I
+    width: 10
+  - name: E5
+    type: I
+    width: 10
+  - name: E6
+    type: I
+    width: 10
+  - name: E7
+    type: I
+    width: 10
+remarks: 1. Solvers and Mesh. This field is used by a non-mechanics solver to create a set defined on that solver's mesh.
+  By default, the set refers to the mechanics mesh.
+related:
+- '*ALE_STRUCTURED_MESH_CONTROL'
+- '*DEFINE_BOX'
+- '*SET'
+notes: ''

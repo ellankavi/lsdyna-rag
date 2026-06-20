@@ -1,0 +1,132 @@
+keyword: '*DEFINE_STOCHASTIC_VARIATION'
+category: DEFINE
+pages:
+- 2181
+- 2186
+purpose: Define the stochastic variation in the yield stress and damage/failure models for material models with the STOCHASTIC
+  keyword option. This keyword currently works with materials 10, 15, 24, 81, 98 and the shell version of material 123. It
+  is now also possible to vary failure strain in GISSMO with this keyword.
+cards:
+- card: '1'
+  fields:
+  - name: ID_SV
+    type: I
+    width: 10
+    default: none
+    desc: Stochastic variation ID. A unique ID number must be used.
+  - name: PID
+    type: I
+    width: 10
+    default: '0'
+    desc: '*PART ID or *SET_PART ID.'
+  - name: PID_TYP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for PID type. If PID and PID_TYP are both 0, then the properties defined here apply to all shell and solid
+      parts using materials with the STOCHASTIC option. EQ.0: PID is a *PART ID. EQ.1: PID is a *SET_PART ID'
+  - name: ICOR
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Correlation between the yield stress and failure strain scaling. EQ.0: Perfect correlation. EQ.1: No correlation.
+      The yield stress and failure strain are independently scaled.'
+  - name: VAR_S
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Variation type for scaling the yield stress. EQ.0: The scale factor is 1.0 everywhere. EQ.1: The scale factor is
+      a random number in the uniform random distribution in the interval defined by R1 and R2. EQ.2: The scale factor is a
+      random number obeying the Gaussian distribution defined by R1, R2, and R3. EQ.3: The scale factor is defined by the
+      probability distribution function defined by curve LCID. EQ.4: The scale factor is defined by the cumulative distribution
+      function defined by curve LCID.'
+  - name: VAR_F
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Variation type for scaling failure strain. EQ.0: The scale factor is 1.0 everywhere. EQ.1: The scale factor is
+      random number in the uniform random distribution in the interval defined by R1 and R2. EQ.2: The scale factor is a random
+      number obeying the Gaussian distribution defined by R1, R2, and R3. EQ.3: The scale factor is defined by the probability
+      distribution function defined by curve LCID. EQ.4: The scale factor is defined by the cumulative distribution function
+      defined by curve LCID.'
+  - name: IRNG
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for random number generation. EQ.0: Use deterministic (pseudo-) random number generator. The same input always
+      leads to the same distribution. EQ.1: Use non-deterministic (true) random number generator. With the same input, a different
+      distribution is achieved in each run.'
+- card: 2a
+  fields:
+  - name: R1
+    type: F
+    width: 10
+  - name: R2
+    type: F
+    width: 10
+  - name: R3
+    type: F
+    width: 10
+- card: 2b
+  fields:
+  - name: LCID
+    type: I
+    width: 10
+    desc: Curve ID defining the stochastic distribution. See below.
+- card: 3a
+  fields:
+  - name: R1
+    type: F
+    width: 10
+  - name: R2
+    type: F
+    width: 10
+  - name: R3
+    type: F
+    width: 10
+- card: 3b
+  fields:
+  - name: LCID
+    type: I
+    width: 10
+    desc: Curve ID defining the stochastic distribution. See below.
+remarks: 'Each integration point xg in the parts specifed by PID is assigned the random scale factors RS and RF that are applied
+  to the values calculated by the material model for the yield stress and failure strain. σy= Rs(xg)σy(ε̅p, ... ) ε̅FAIL p
+  = RF(xg)ε̅FAIL p (ε̇, ε̅p, ... ) The scale factors vary spatially over the model according to the chosen statistical distributions
+  defined in this section and are independent of time. The scale factors may be completely correlated or uncorrelated with
+  the default being completely correlated since the failure strain is generally reduced as the yield stress increases. The
+  scale factors RS and RF may be stored as extra history variables as follows: Material Model History Variable # for RS History
+  Variable # for RF 10 5 6 15 7 8 24 6 7 81 6 7 98 7 8 123 (shells only) 6 7 GISSMO n.a. ND+20 The user is responsible for
+  defining the distributions so that they are physically meaningful and are restricted to a realistic range. Since neither
+  the yield stress nor the failure strain may be negative, for example, the minimum values of the distributions must always
+  be greater than zero. The probability that a particular value R will occur defines the probability distribution function,
+  P(R). Since a value must be chosen from the distribution, the integral from the minimum to the maximum value of R of the
+  probability distribution function must be 1.0, ∫ P(R)dR= 1.0 RMAX RMIN . Another way to characterize a distribution is the
+  cumulative distribution function C(R) which defines the probability that a value will lie between RMIN and R, C(R) = ∫ P(R̂)dR̂
+  R RMIN . By definition C(RMIN) = 0 and C(RMAX) = 1. An inverse cumulative probability function D gives the number for a
+  cumulative probability of C(R), D(C(R)) = R. A random variable satisfying the probability distribution function P(R) can
+  be generated from a sequence of uniformly distributed numbers, R̂ I, for I= 1, N, using the inverse cumulative distribution
+  function D as RI= D(R̂ I). The scale factors for the yield stress and the failure strain may be generated using the same
+  value of R̂ I for both (ICOR = 0) or by using independent values each one (ICOR = 1). If the same values are used, there
+  is perfect correlation, and the failure strain scale factor becomes an implicit value of yield stress scale factor. VAR
+  = 0. No Scaling. The corresponding yield stress or failure strain is not scaled. VAR = 1. Scaling from Uniform Distribution
+  A uniform distribution is specified by setting VAR = 1. The input variable R1 is interpreted as RMIN and R2 as RMAX. If
+  R1 = R2, then the yield stress or failure strain will be scaled by R1. When using the uniform random distribution, the probability
+  of a particular value is given by P(R) = 1 RMAX −RMIN and the cumulative probability function is given by C(R) = R−RMIN
+  RMAX −RMIN . VAR = 2. Gaussian Distribution The Gaussian distribution, VAR = 2, is smoothly varying with a peak at μ and
+  63 percent of the values occurring within the interval of one standard deviation σ, [μ−σ, μ+ σ]. The input parameter R1
+  is interpreted as the mean, μ,, while R2 is interpreted as the standard deviation, σ. There is a finite probability that
+  the values of R will be outside of the range that are physically meaningful in the scaling process, and R3 which is interpreted
+  as δ restricts the range of R to [μ−δ, μ+ δ] The resulting truncated Gaussian distribution is rescaled such that, D(μ+ δ)
+  = 1 . VAR = 3 or 4. Distribution from a Load Curve The user may directly specify the probability distribution function or
+  the cumulative probability distribution function with *DEFINE_CURVE by setting VAR = 3 or VAR = 4, respectively, and then
+  specifying the required curve ID on the next data card. Stochastic variations may be used simultaneously with the heat affected
+  zone (HAZ) options in LS-DYNA (see *DEFINE_HAZ_PROPERTIES). The effect of the scale factors from stochastic variation and
+  HAZ options are multiplied together to scale the yield stress and failure strain, σy= RS(xg)RS HAZσy(ε̅p, ... ) ε̅FAIL p
+  = RF(xg)RF HAZε̅FAIL p (ε̇, ε̅p, ... ).'
+related:
+- '*DEFINE_CURVE'
+- '*DEFINE_HAZ_PROPERTIES'
+- '*PART'
+- '*SET_PART'
+notes: ''

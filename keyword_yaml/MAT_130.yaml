@@ -1,0 +1,134 @@
+keyword: '*MAT_130'
+category: MAT
+pages:
+- 887
+- 890
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: YS
+    type: F
+    width: 10
+    desc: Yield stress. This parameter is optional and approximates the yield condition. Set to zero if the behavior is elastic.
+  - name: EP
+    type: F
+    width: 10
+    desc: Plastic hardening modulus
+- card: '2'
+  fields:
+  - name: E11P
+    type: F
+    width: 10
+    desc: E11p, for in plane behavior
+  - name: E22P
+    type: F
+    width: 10
+    desc: E22p, for in plane behavior
+  - name: V12P
+    type: F
+    width: 10
+    desc: ν12p, for in plane behavior.
+  - name: V21P
+    type: F
+    width: 10
+  - name: G12P
+    type: F
+    width: 10
+    desc: G12p, for in plane behavior
+  - name: G23P
+    type: F
+    width: 10
+    desc: G23p, for in plane behavior
+  - name: G31P
+    type: F
+    width: 10
+    desc: G31p, for in plane behavior
+- card: '3'
+  fields:
+  - name: E11B
+    type: F
+    width: 10
+    desc: E11b, for bending behavior
+  - name: E22B
+    type: F
+    width: 10
+    desc: E22b, for bending behavior
+  - name: V12B
+    type: F
+    width: 10
+    desc: ν12b, for bending behavior
+  - name: V21B
+    type: F
+    width: 10
+    desc: ν21b, for bending behavior
+  - name: G12B
+    type: F
+    width: 10
+    desc: G12b, for bending behavior
+  - name: AOPT
+    type: F
+    width: 10
+    desc: 'Material axes option (see MAT_{OPTION}TROPIC_ELASTIC for a more complete description): EQ.0.0: Locally orthotropic
+      with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES, and then rotated about
+      the shell element normal by an angle BETA EQ.2.0: Globally orthotropic with material axes determined by vectors defined
+      below, as with *DEFINE_COORDI-'
+- card: '4'
+  fields:
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+- card: '5'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+  - name: V2
+    type: F
+    width: 10
+  - name: V3
+    type: F
+    width: 10
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+  - name: BETA
+    type: F
+    width: 10
+    desc: Material angle in degrees for AOPT = 0 and 3. It may be overridden on the element card; see *ELEMENT_SHELL_BETA.
+remarks: 'The in-plane elastic matrix for in-plane, plane stress behavior is given by: Cin plane = ⎣ ⎢⎢⎢⎢⎢⎡Q11p Q12p 0 0 0
+  Q12p Q22p 0 0 0 0 0 Q44p 0 0 0 0 0 Q55p 0 0 0 0 0 Q66p⎦ ⎥⎥⎥⎥⎥⎤ The terms Qijp are defined as: Q11p= E11p 1 −ν12pν21p Q22p=
+  E22p 1 −ν12pν21p Q12p= ν21pE11p 1 −ν12pν21p Q44p= G12p Q55p= G23p Q66p= G31p The elastic matrix for bending behavior is
+  given by: Cbending = ⎣ ⎢⎡Q11b Q12b 0 Q12b Q22b 0 0 0 Q44b⎦ ⎥⎤ The terms Qijb are similarly defined. Because this is a resultant
+  formulation, nothing is written to the six stress slots of d3plot. Resultant forces and moments may be written to elout
+  and to dynain in place of the six stresses. The first two extra history variables may be used to complete output of the
+  eight resultants to elout and dynain.'
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_SHELL_BETA'
+- '*MAT_SPECIAL_ORTHOTROPIC'
+- '*PART'
+notes: ''

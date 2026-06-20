@@ -1,0 +1,125 @@
+keyword: '*EM_RANDLES_MESHLESS'
+category: EM
+pages:
+- 305
+- 311
+purpose: define the distributed Randles circuit parameters for a Randles cell which is not associated with a mesh (lumped
+  Randles circuit).
+cards:
+- card: '1'
+  fields:
+  - name: RDLID
+    type: I
+    width: 10
+    default: none
+    desc: ID of the Randles Cell
+  - name: RDLTYPE
+    type: I
+    width: 10
+    default: none
+    desc: 'Type of Randles Cell EQ.0: 0-order Randles Cell. EQ.1: 1-order Randles Cell. EQ.2: 2-order Randles Cell. EQ.3:
+      3-order Randles Cell. Q Cell capacity.'
+- card: '2'
+  fields:
+  - name: Q
+    type: F
+    width: 10
+    default: none
+  - name: CQ
+    type: F
+    width: 10
+    default: none
+    desc: SOC conversion factor (%/s), known to be equal to 1/36 in S.I units.
+  - name: SOCINIT
+    type: F
+    width: 10
+    default: none
+    desc: Initial state of charge of the cell.
+  - name: SOCTOU
+    type: F
+    width: 10
+    default: none
+    desc: 'Equilibrium voltage (OCV): GE.0.0: constant value LT.0.0: |SOCTOU| is a load curve ID defining equilibrium voltage
+      (OCV) as a function of the state of charge (SOC). R0CHA/ R10CHA/'
+- card: '3'
+  fields:
+  - name: R0CHA
+    type: F
+    width: 10
+    default: none
+  - name: R0DIS
+    type: F
+    width: 10
+    default: none
+  - name: R10CHA
+    type: F
+    width: 10
+    default: none
+  - name: R10DIS
+    type: F
+    width: 10
+    default: none
+  - name: C10CHA
+    type: F
+    width: 10
+    default: none
+    desc: 'r0/r10/c10 when the current flows in the charge direction: GE.0.0: constant value LT.0.0: absolute value is a define
+      function or table ID. See Remark 3 for the accepted define function arguments. For a define table, the circuit parameters
+      can be made function of the SOC and temperature. R0DIS/ R10DIS/'
+  - name: C10DIS
+    type: F
+    width: 10
+    default: none
+    desc: 'r0/r10/c10 when the current flows in the discharge direction: GE.0.0: constant value LT.0.0: absolute value is
+      a define function or table ID. See Remark 3 for the accepted define function arguments. For a define table, the circuit
+      parameters can be made function of the SOC and temperature. 3.110 (EM) LS-DYNA Version 980'
+- card: '4'
+  fields:
+  - name: TEMP
+    type: F
+    width: 10
+    default: '0.'
+    desc: Constant temperature value used for the Randles circuit parameters in case there is no coupling with the thermal
+      solver.
+  - name: DUDT
+    type: F
+    width: 10
+    default: none
+    desc: If negative integer, load curve ID of the reversible heat as a function of SOC.
+  - name: TEMPU
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Temperature Unit : EQ.0: The temperature is in Celsius EQ.1: The Temperature is in Kelvin'
+- card: '5'
+  fields:
+  - name: USESOCS
+    type: I
+    width: 10
+    default: none
+    desc: 'Use SOC shift (See Remark 1) : EQ.0: Don''t use the added SOCshift EQ.1: Use the added SOCshift'
+  - name: TAU
+    type: F
+    width: 10
+    default: none
+    desc: Damping time in the SOCshift equation (See Remark 1)
+  - name: FLCID
+    type: I
+    width: 10
+    default: none
+    desc: Load curve giving f(i) where I is the total current in the unit cell
+remarks: '1. Accounting for Diffusion Limitations. Sometimes, an extra term called SOCshift (or SocS) can be added at high
+  rate discharges to account for diffusion limitations. The SOCshift is added to SOC for the calculation of the OCV u(SOC
+  + SOCshift) and r0(SOC + SOCshift). SOCshift satisfies the following equation: d(SOCshift) dt + SOCshift τ = f(i(t)) τ with
+  SOCshift(t= 0) = 0. 2. User defined ECMs. Randles circuits are based on the finite element Robin boundary condition, acting
+  similarly to a convection boundary condition for the heat equation. As such, the circuit equation is decomposed into a term
+  that will enter the left-hand-side of the stiffness matrix and a term that will be added to the right-hand-side. Changing
+  the definition of those terms allows the user to replace the Randles circuits by any type of Equivalent Circuit model (ECM).
+  This is the purpose of RDLTYPE=-1 where the term entering the l.h.s is defined by a negative integer referring to a *DEFINE_FUNCTION
+  ID in R0CHA (unit consistency: Resistance) while a negative integer in R0DIS, associated to a *DEFINE_FUNCTION will give
+  the term entering in the r.h.s (unit consistency : current). 3. DEFINE FUNCTION. Variables available for *DEFINE_FUNTION
+  in EM_- RANDLES keywords :'
+related:
+- '*DEFINE_FUNCTION'
+- '*DEFINE_FUNTION'
+notes: ''

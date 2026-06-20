@@ -1,0 +1,99 @@
+keyword: '*INITIAL_STRESS_BEAM'
+category: INITIAL
+pages:
+- 2601
+- 2605
+purpose: Initialize stresses, plastic strains and history variables for Hughes-Liu beam elements, or the axial force, moment
+  resultants and history variables for Belytschko- Schwer beam elements and discrete beams.
+cards:
+- card: '1'
+  fields:
+  - name: EID
+    type: I
+    width: 10
+    default: none
+    desc: Element ID
+  - name: RULE
+    type: I
+    width: 10
+    default: '2'
+    desc: 'Integration rule type number: EQ.1: 1 × 1 Gauss quadrature, EQ.2: 2 × 2 Gauss quadrature (default beam), EQ.3:
+      3 × 3 Gauss quadrature, EQ.4: 3 × 3 Lobatto quadrature, EQ.5: 4 × 4 Gauss quadrature.'
+  - name: NPTS
+    type: I
+    width: 10
+    default: none
+    desc: Number of integration points. For the Belytschko-Schwer resultant beam element, NPTS = 1.
+  - name: LOCAL
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Coordinate system for stresses: EQ.0: Stress components are defined in the global coordinate system. EQ.1: Stress
+      components are defined in the local beam system. In the local system components SIG22, SIG33, and SIG23 are set to 0.0.'
+  - name: LARGE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Format size: EQ.0: off, EQ.1: on. Each field is twice as long for higher precision.'
+  - name: NHISV
+    type: I
+    width: 10
+    default: '0'
+    desc: Number of additional history variables. Only available for LARGE = 1.
+  - name: NAXES
+    type: I
+    width: 10
+    default: '0'
+    desc: Number of variables giving beam local axes (0 or 12)
+- card: 2a
+  repeat: true
+  fields:
+  - name: F11
+    type: F
+    width: 10
+  - name: T11
+    type: F
+    width: 10
+  - name: M12
+    type: F
+    width: 10
+  - name: M13
+    type: F
+    width: 10
+  - name: M22
+    type: F
+    width: 10
+  - name: M23
+    type: F
+    width: 10
+  - name: PARM
+    type: F
+    width: 10
+- card: 2c
+  repeat: true
+  fields:
+  - name: SIG11
+    type: F
+    width: 10
+  - name: SIG22
+    type: F
+    width: 10
+  - name: SIG33
+    type: F
+    width: 10
+  - name: SIG12
+    type: F
+    width: 10
+  - name: SIG23
+    type: F
+    width: 10
+  - name: SIG31
+    type: F
+    width: 10
+  - name: EPS
+    type: F
+    width: 10
+related:
+- '*CONTROL'
+- '*INTERFACE_SPRINGBACK_LSDYNA'
+notes: ''

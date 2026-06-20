@@ -1,0 +1,92 @@
+keyword: '*CONTROL_FORMING_TIPPING'
+category: CONTROL
+pages:
+- 1385
+- 1391
+purpose: Reorient or reposition a part between the stamping dies. In a stamping line die simulation, panel tipping and translation
+  between the die stations are frequently required. Typically, such transformations involve only a small rotation (less than
+  15 degrees) but a large translation. For example, a part may need to be tipped by an angle of 10 degrees along the Y-axis
+  and translated 2000 mm along the X-axis between the current trimming die and next flanging die.
+cards:
+- card: '1'
+  fields:
+  - name: PID/SID
+    type: I
+    width: 10
+    default: none
+  - name: ITYPE
+    type: I
+    width: 10
+    default: none
+    desc: 'Part ID or part set ID indicator: EQ.1: PID means part ID, EQ.2: PID/SID means part set ID.'
+  - name: ISTRAIN
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Strain tensors inclusion option: EQ.1: include in tipping/translation.'
+  - name: IFSTRSS
+    type: I
+    width: 10
+    default: '0'
+  - name: NMOVE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Total number of tipping and translation transformations intended for this part/part set. However, when NMOVE: EQ.-6:
+      Transformation is done based on user-specified coordinates of 3 points on the source, and the corresponding point coordinates
+      on the target. Move Card 2a (Rotation). Include when first entry, ROT/TRAN, is set to 1.'
+- card: 2a
+  fields:
+  - name: null
+    type: I
+    width: 10
+    default: none
+  - name: null
+    type: F
+    width: 10
+    default: '0.0'
+  - name: null
+    type: F
+    width: 10
+    default: '0.0'
+  - name: null
+    type: F
+    width: 10
+    default: '0.0'
+  - name: null
+    type: F
+    width: 10
+    default: '0.0'
+  - name: null
+    type: F
+    width: 10
+    default: '0.0'
+  - name: null
+    type: F
+    width: 10
+    default: '0.0'
+  - name: null
+    type: F
+    width: 10
+    default: '0.0'
+- card: 2b
+  fields:
+  - name: P1
+    type: I
+    width: 10
+    default: none
+  - name: X1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Y1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Z1
+    type: F
+    width: 10
+    default: '0.0'
+related:
+- '*INCLUDE'
+notes: ''

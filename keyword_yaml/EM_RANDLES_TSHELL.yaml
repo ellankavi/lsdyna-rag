@@ -1,0 +1,119 @@
+keyword: '*EM_RANDLES_TSHELL'
+category: EM
+pages:
+- 312
+- 319
+purpose: Define the distributed Randles circuit parameters for a Randles cell when using a composite tshell mechanical model.
+cards:
+- card: '1'
+  fields:
+  - name: RDLID
+    type: I
+    width: 10
+    default: none
+    desc: ID of the Randles Cell 3.116 (EM) LS-DYNA Version 980
+  - name: RDLTYPE
+    type: I
+    width: 10
+    default: none
+    desc: 'Type of Randles Cell: EQ.-1: User defined equivalent circuit model. See Remark 3. EQ.0: 0-order Randles Cell EQ.1:
+      1-order Randles Cell EQ.2: 2-order Randles Cell EQ.3: 3-order Randles Cell'
+  - name: RDLAREA
+    type: I
+    width: 10
+    default: '2'
+    desc: 'Randles Area: EQ.1: the parameters are per unit area and will be scaled in each Randle circuit by a factor depending
+      on the local area of the circuit. Unit consistency in S.I : Ohms times square meters. EQ.2: the parameters are defined
+      for the whole cell and will be scaled in each Randle circuit by a factor depending on the local area of the circuit
+      and the global area of the cell (default). Unit consistency in S.I : Ohms. EQ.3: the parameters are not scaled by area
+      factors. Unit consistency in S.I : Ohms. Q Cell capacity'
+  - name: PSID
+    type: I
+    width: 10
+    default: none
+    desc: Part Set ID of all the parts composing the cell
+- card: '2'
+  fields:
+  - name: Q
+    type: F
+    width: 10
+    default: none
+  - name: CQ
+    type: F
+    width: 10
+    default: none
+    desc: SOC conversion factor (%/s), known to be equal to 1 36 ⁄ in SI units
+  - name: SOCINIT
+    type: F
+    width: 10
+    default: none
+    desc: Initial state of charge of the cell
+  - name: SOCTOU
+    type: F
+    width: 10
+    default: none
+    desc: 'Equilibrium voltage (OCV): GE.0.0: constant value LT.0.0: |SOCTOU| is a load curve ID defining equilibrium voltage
+      (OCV) as a function of the state of charge (SOC).'
+- card: '4'
+  fields:
+  - name: TEMP
+    type: F
+    width: 10
+    default: '0.'
+    desc: 'EQ.1: the temperature used in the Randles circuit parameter is the temperature from the thermal solver.'
+  - name: FRTHER
+    type: I
+    width: 10
+    default: '0'
+    desc: 'From thermal: EQ.0: the temperature used in the Randles circuit parameters is'
+  - name: R0TOTH
+    type: I
+    width: 10
+    default: '0'
+    desc: 'r0 to thermal: 3.118 (EM) LS-DYNA Version 980'
+  - name: DUDT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: If negative integer, load curve ID of the reversible heat as a function of SOC.
+  - name: TEMPU
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Temperature unit: EQ.0: the temperature is in Celsius. EQ.1: the temperature is in Kelvin.'
+- card: '5'
+  fields:
+  - name: USESOCS
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Use SOCshift (see Remark 2): EQ.0: don''t use the added SOCshift. EQ.1: use the added SOCshift.'
+  - name: TAU
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Damping time in the SOCshift equation (see Remark 2)
+  - name: FLCID
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve giving f(i) where i is the total current in the unit cell
+remarks: '1. Sectioning of Circuit. Each part of PSID is defined by *PART_COMPOSITE_- TSHELL. With this keyword for defining
+  the part, each layer of a part can serve a different function, namely, as a current collector positive, current collector
+  negative, separator, negative electrode, or positive electrode. A given layer''s function is defined in the RDLTYPE field
+  of *EM_MAT_001. 2. Accounting for Diffusion Limitations. Sometimes, an extra term called SOCshift (or SocS) can be added
+  at high rate discharges to account for diffusion limitations. The SOCshift is added to SOC for the calculation of the OCV
+  u(SOC + SOCshift) and r0(SOC + SOCshift). SOCshift satisfies the following equation: d(SOCshift) dt + SOCshift τ = f(i(t))
+  τ with SOCshift(t= 0) = 0. 3. User defined ECMs. Randles circuits are based on the finite element Robin boundary condition,
+  acting similarly to a convection boundary condition for the heat equation. As such, the circuit equation is decomposed into
+  a term that will enter the left-hand-side of the stiffness matrix and a term that will be added to the right-hand-side.
+  Changing the definition of those terms allows the user to replace the Randles circuits by any type of Equivalent Circuit
+  model (ECM). This is the purpose of RDLTYPE = -1 where the term entering the l.h.s is defined by a negative integer referring
+  to a *DEFINE_FUNCTION ID in R0CHA (unit consistency: Resistance) while a negative integer in R0DIS, associated to a *DEFINE_FUNCTION
+  will give the term entering in the r.h.s (unit consistency : current). 4. DEFINE FUNCTION variables available in EM_RANDLES
+  keywords :'
+related:
+- '*DEFINE_FUNCTION'
+- '*EM_MAT_001'
+- '*PART_COMPOSITE'
+notes: ''

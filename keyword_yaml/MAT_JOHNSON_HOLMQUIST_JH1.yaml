@@ -1,0 +1,109 @@
+keyword: '*MAT_JOHNSON_HOLMQUIST_JH1'
+category: MAT
+pages:
+- 1484
+- 1487
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A8
+    width: 10
+    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+  - name: RO
+    type: F
+    width: 10
+    desc: Density. G Shear modulus.
+  - name: G
+    type: F
+    width: 10
+  - name: P1
+    type: F
+    width: 10
+    desc: Pressure point 1 for intact material.
+  - name: S1
+    type: F
+    width: 10
+    desc: Effective stress at P1.
+  - name: P2
+    type: F
+    width: 10
+    desc: Pressure point 2 for intact material.
+  - name: S2
+    type: F
+    width: 10
+    desc: Effective stress at P2.
+  - name: C
+    type: F
+    width: 10
+- card: '2'
+  fields:
+  - name: EPS0
+    type: F
+    width: 10
+    desc: Quasi-static threshold strain rate. See *MAT_015. T Maximum tensile pressure strength. This value is positive in
+      tension.
+  - name: T
+    type: F
+    width: 10
+  - name: null
+    type: F
+    width: 10
+  - name: ALPHA
+    type: F
+    width: 10
+    desc: Equivalent Stress
+  - name: SFMAX
+    type: F
+    width: 10
+    desc: Maximum strength of the fractured material.
+  - name: BETA
+    type: F
+    width: 10
+    desc: Fraction of elastic energy loss converted to hydrostatic energy (affects bulking pressure (history variable 1) that
+      accompanies damage).
+  - name: DP1
+    type: F
+    width: 10
+    desc: Maximum compressive pressure strength. This value is positive in compression.
+- card: '3'
+  fields:
+  - name: EPFMIN
+    type: F
+    width: 10
+    desc: Plastic strain for fracture at tensile pressure T. See Figure M241-2.
+  - name: EPFMAX
+    type: F
+    width: 10
+    desc: Plastic strain for fracture at compressive pressure DP1. See Figure M241-1.
+  - name: K1
+    type: F
+    width: 10
+    desc: First pressure coefficient (equivalent to the bulk modulus).
+  - name: K2
+    type: F
+    width: 10
+    desc: Second pressure coefficient. Intact material strength (D < 0) Fractured material strength (D ≥ 0) (T, 0) (P1, S1)
+      (P2, S2) (P3, S3) Pressure ε*=1 .ε*>1 . ε*>1 . ε*=1 .
+  - name: K3
+    type: F
+    width: 10
+    desc: Third pressure coefficient.
+  - name: FS
+    type: F
+    width: 10
+    desc: 'Element deletion criteria. LT.0: delete if P < FS (tensile failure). EQ.0: no element deletion (default).'
+remarks: The equivalent stress for both intact and fractured ceramic-type materials is given by σy= (1 + c ln ε̇∗)σ(P) where
+  σ(P) is evaluated according to Figure M241-1. D= ∑Δεp/εf p(P) represents the accumulated damage (history variable 2) based
+  upon the increase in plastic strain per computational cycle and the plastic strain to fracture is evaluated according to
+  Figure M241-2. In undamaged material, the hydrostatic pressure is given by P= k1μ+ k2μ2 + k3μ3 + ΔP in compression and by
+  P= k1μ+ ΔP in tension where μ= ρρ0 −1 ⁄ . A fraction, between 0 and 1, of the elastic energy loss, β, is converted into
+  hydrostatic potential energy (pressure). The pressure increment, ΔP, associated with the increment in the hydrostatic potential
+  energy is calculated at fracture, where σy and σy f are the intact and failed yield stresses respectively. This (T, EPFMIN)
+  Pressure (DP1, EPFMAX) Fracture Strain (εf p) Figure M241-2. Fracture strain versus pressure. pressure increment is applied
+  both in compression and tension, which is not true for JH2 where the increment is added only in compression. ΔP= −k1μf+
+  √(k1μf) 2 + 2βk1ΔU ΔU= σy−σy f 6G
+related:
+- '*MAT_015'
+notes: ''

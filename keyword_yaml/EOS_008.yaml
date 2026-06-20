@@ -1,0 +1,99 @@
+keyword: '*EOS_008'
+category: EOS
+pages:
+- 39
+- 41
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: EOSID
+    type: A
+    width: 10
+    desc: Equation of state ID. A unique number or label must be specified (see *PART).
+  - name: GAMMA
+    type: F
+    width: 10
+    desc: γ (unitless); see equation in Remarks.
+  - name: E0
+    type: F
+    width: 10
+    desc: Initial internal energy per unit reference volume (force per unit area)
+  - name: V0
+    type: F
+    width: 10
+    desc: Initial relative volume (unitless)
+  - name: LCC
+    type: I
+    width: 10
+    desc: Load curve defining tabulated function C. See equation in Remarks. The abscissa values of LCC, LCT and LCK must
+      be
+  - name: LCT
+    type: I
+    width: 10
+    desc: Load curve defining tabulated function T. See equation in Remarks.
+  - name: LCK
+    type: I
+    width: 10
+    desc: Load curve defining tabulated bulk modulus
+  - name: LCID
+    type: I
+    width: 10
+    desc: Load curve ID, which can be the ID of *DEFINE_CURVE, *DEFINE_CURVE_FUNCTION or *DEFINE_FUNCTION, defining the energy
+      deposition rate as a function of time. If an energy leak rate is intended, do not specify a negative ordinate in LCID,
+      rather, use the constant(s) in the equation of state, that is, set GAMMA to a negative value. If *DEFINE_FUNCTION is
+      used, the input of the defined function is time. εv1, εv2, ..., εvN Volumetric strain, ln(V). The first abscissa point,
+      EV1, must be 0.0 or positive if the curve extends into the tensile regime with subsequent points decreasing monotonically.
+      C1, C2, ..., CN C(εV) (units = force per unit area); see equation in Remarks. T1, T2, ..., TN T(εV) (unitless) ; see
+      equation in Remarks. K1, K2, ..., KN Bulk unloading modulus (units = force per unit area)
+- card: '3'
+  fields:
+  - name: '[VAR]1'
+    type: F
+    width: 10
+  - name: '[VAR]2'
+    type: F
+    width: 10
+  - name: '[VAR]3'
+    type: F
+    width: 10
+  - name: '[VAR]4'
+    type: F
+    width: 10
+  - name: '[VAR]5'
+    type: F
+    width: 10
+- card: '4'
+  fields:
+  - name: '[VAR]6'
+    type: F
+    width: 10
+  - name: '[VAR]7'
+    type: F
+    width: 10
+  - name: '[VAR]8'
+    type: F
+    width: 10
+  - name: '[VAR]9'
+    type: F
+    width: 10
+  - name: '[VAR]10'
+    type: F
+    width: 10
+remarks: The tabulated compaction model is linear in the internal energy E, which is increased according to an energy deposition
+  rate as a function of time curve (LCID). Pressure is defined by p= C(εV) + γ T(εV)E in the loading phase. The volumetric
+  strain, εV, is given by the natural logarithm of the relative volume, V. Unloading occurs along the unloading bulk modulus
+  to the pressure cutoff. The pressure cutoff, a tension limit, is defined in the material model definition. Reloading always
+  follows the unloading path to the point where unloading began and continues on the loading path; see Figure EOS8-1. Up to
+  10 points and as few as 2 may be used when defining the tabulated functions. LS-DYNA will extrapolate to find the pressure
+  if necessary. εv1 εv3 εv2 εv4 εv5 εv6 ln(V/V0) P Figure EOS8-1. Pressure as a function of volumetric strain curve for Equation
+  of State Form 8 with compaction. In the compacted states the bulk unloading modulus depends on the peak volumetric strain.
+  Volumetric strain values should be input with correct sign (negative in compression) and in descending order. Pressure is
+  positive in compression.
+related:
+- '*DEFINE_CURVE_FUNCTION'
+- '*DEFINE_FUNCTION'
+- '*EOS_009'
+- '*EOS_TABULATED_COMPACTION'
+- '*PART'
+notes: ''

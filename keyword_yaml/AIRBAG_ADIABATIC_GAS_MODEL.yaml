@@ -1,0 +1,51 @@
+keyword: '*AIRBAG_ADIABATIC_GAS_MODEL'
+category: AIRBAG
+pages:
+- 406
+- 408
+purpose: ''
+cards:
+- card: '3'
+  fields:
+  - name: PSF
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Pressure scale factor
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: Optional load curve for preload flag. See *DEFINE_CURVE.
+  - name: GAMMA
+    type: F
+    width: 10
+    default: none
+    desc: Ratio of specific heats
+  - name: P0
+    type: F
+    width: 10
+    default: none
+    desc: Initial pressure (gauge)
+  - name: PE
+    type: F
+    width: 10
+    default: none
+    desc: Ambient pressure
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Initial density of gas
+remarks: 'The optional load curve ID, LCID, defines a preload flag. During the preload phase the function value of the load
+  curve versus time is zero, and the pressure in the control volume is given as: p= PSF × p0 When the first nonzero function
+  value is encountered, the preload phase stops and the ideal gas law applies for the rest of the analysis. If LCID is zero,
+  no preload is performed. The gamma law equation of state for the adiabatic expansion of an ideal gas is used to determine
+  the pressure after preload: p= (γ−1)ρe , where p is the pressure, ρ is the density, e is the specific internal energy of
+  the gas, and γ is the ratio of the specific heats: γ= cp cv . The pressure above is the absolute pressure. The resultant
+  pressure acting on the control volume is: ps= PSF × (p−pe) where PSF is the pressure scale factor. Starting from the initial
+  pressure p0 an initial internal energy is calculated: e0 = p0 + pe ρ(γ−1) .'
+related:
+- '*AIRBAG_INTERACTION'
+- '*DEFINE_CURVE'
+notes: ''

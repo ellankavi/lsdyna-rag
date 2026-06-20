@@ -1,0 +1,25 @@
+keyword: '*INCLUDE_PATH_RELATIVE'
+category: INCLUDE
+pages:
+- 2518
+- 2519
+purpose: Define directories in which to look for include files. LS-DYNA's default behavior is to search for files in the local
+  directory first. If an include file is not found and the filename has no path, LS-DYNA will search for it in all the directories
+  defined by *INCLUDE_PATH. When the RELATIVE option is used, all directories are relative to the location of the input file.
+  For example, if "i=/home/test/problems/input.k" is given on the command line, and the input contains *INCLUDE_PATH_RELATIVE
+  includes ../includes then the two directories /home/test/problems/includes and /home/test/includes will be searched for
+  include files.
+cards:
+- card: '1'
+  fields:
+  - name: PATHNAME
+    type: C
+    width: 10
+    desc: Directory path. If the RELATIVE keyword option is used, this directory is relative to the input file.
+remarks: 1. Pathname Length Limitations. Pathnames are limited to 236 characters spread over up to three 80 character lines.
+  When 2 or 3 lines are needed to specify the pathname, end the preceding line with "˽+" (space followed by a plus sign) to
+  signal that a continuation line follows. Note that the "˽+" combi- nation is, itself, part of the 80 character line; hence
+  the maximum number of allowed characters is 78 + 78 + 80 = 236.
+related:
+- '*INCLUDE_PATH_RELATIVE'
+notes: ''

@@ -1,0 +1,62 @@
+keyword: '*EOS_006'
+category: EOS
+pages:
+- 33
+- 34
+purpose: Define coefficients for a linear polynomial EOS and initialize the thermodynamic state of the material by defining
+  E0 and V0 below. Energy deposition is prescribed using a curve.
+cards:
+- card: '1'
+  fields:
+  - name: EOSID
+    type: A
+    width: 10
+    desc: Equation of state ID. A unique number or label must be specified (see*PART). Ci Constants in the equation of state
+  - name: C0
+    type: F
+    width: 10
+  - name: C1
+    type: F
+    width: 10
+  - name: C2
+    type: F
+    width: 10
+  - name: C3
+    type: F
+    width: 10
+  - name: C4
+    type: F
+    width: 10
+  - name: C5
+    type: F
+    width: 10
+  - name: C6
+    type: F
+    width: 10
+- card: '2'
+  fields:
+  - name: E0
+    type: F
+    width: 10
+    desc: Initial internal energy
+  - name: V0
+    type: F
+    width: 10
+    desc: Initial relative volume
+  - name: LCID
+    type: I
+    width: 10
+    desc: Load curve ID, which can be the ID of *DEFINE_CURVE, *DEFINE_CURVE_FUNCTION or *DEFINE_FUNCTION, defining the energy
+      deposition rate as a function of time. If an energy leak rate is intended, do not specify a negative ordinate in LCID,
+      rather, use the constant(s) in the equation of state, such as setting C4 to a negative value. If *DEFINE_FUNCTION is
+      used, the input of the defined function is time.
+remarks: This polynomial equation of state, linear in the internal energy per initial volume, E, is given by p= C0 + C1μ+
+  C2μ2 + C3μ3 + (C4 + C5μ+ C6μ2)E in which C1, C2, C3, C4, C5, and C6 are user defined constants and μ= 1 V−1 . where V is
+  the relative volume. In expanded elements, we set the coefficients of μ2 to zero, that is, C2 = C6 = 0 Internal energy,
+  E, is increased according to an energy deposition rate as a function of time curve (LCID).
+related:
+- '*DEFINE_CURVE_FUNCTION'
+- '*DEFINE_FUNCTION'
+- '*EOS_LINEAR_POLYNOMIAL_WITH_ENERGY_LEAK'
+- '*PART'
+notes: ''

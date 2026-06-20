@@ -1,0 +1,46 @@
+keyword: '*DEFINE_ELEMENT_GENERALIZED_SOLID'
+category: DEFINE
+pages:
+- 2046
+- 2048
+purpose: Define a general 3D solid formulation to be used in combination with *ELEMENT_GENERALIZED_SOLID. New solid element
+  formulations may be rapidly prototyped in the input deck using this feature. All necessary information, like the values
+  of the shape functions and their derivatives at all integration points, must be defined using this keyword. The example
+  shown in Figure 16-37 illustrates this procedure by prototyping an 18-noded generalized solid element with 8 integration
+  points. The element formulation ID (called ELFORM) used in this keyword needs to be greater or equal than 1000 and will
+  be referenced through *SECTION_SOLID (see Figure 18-4 in *ELEMENT_GENERALIZED_SOLID).
+cards:
+- card: '1'
+  fields:
+  - name: ELFORM
+    type: I
+    width: 10
+    default: none
+    desc: Element Formulation ID referenced by *SECTION_SOLID to connect *ELEMENT_GENERALIZED_SOLID with the appropriate solid
+      formulation. The chosen number needs to be greater or equal than 1000.
+  - name: NIP
+    type: I
+    width: 10
+    default: none
+    desc: Number of integration points.
+  - name: NMNP
+    type: I
+    width: 10
+    default: none
+    desc: Number of nodes for this element formulation.
+  - name: IMASS
+    type: I
+    width: 10
+    default: none
+    desc: 'Option for lumping of mass matrix: EQ.0: row sum EQ.1: diagonal weighting.'
+remarks: '1. Post-Processing. For post-processing the use of interpolation solid elements (see *ELEMENT_INTERPOLATION_SOLID
+  and *CONSTRAINED_NODE_- INTERPOLATION) is necessary. 2. Input Order. Data input order for the NMNP nodal points must correlate
+  with the definition of the connectivity of the element in *ELEMENT_GENERAL- IZED_SOLID. Example:'
+related:
+- '*CONSTRAINED_NODE'
+- '*DEFINE_EL'
+- '*ELEMENT_GENERAL'
+- '*ELEMENT_GENERALIZED_SOLID'
+- '*ELEMENT_INTERPOLATION_SOLID'
+- '*SECTION_SOLID'
+notes: ''

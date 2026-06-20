@@ -1,0 +1,57 @@
+keyword: '*INITIAL_VELOCITY_RIGID_BODY'
+category: INITIAL
+pages:
+- 2643
+- 2643
+purpose: Define the initial translational and rotational velocities at the center of gravity (c.g.) for a rigid body or a
+  nodal rigid body. This input overrides all other velocity input for the rigid body and the nodes which define the rigid
+  body.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part ID of the rigid body or the nodal rigid body.
+  - name: VX
+    type: F
+    width: 10
+    default: '0.'
+    desc: Initial translational velocity at the c.g. in global x-direction.
+  - name: VY
+    type: F
+    width: 10
+    default: '0.'
+    desc: Initial translational velocity at the c.g. in global y-direction.
+  - name: VZ
+    type: F
+    width: 10
+    default: '0.'
+    desc: Initial translational velocity at the c.g. in global z-direction.
+  - name: VXR
+    type: F
+    width: 10
+    default: '0.'
+    desc: Initial rotational velocity at the c.g. about the global x-axis.
+  - name: VYR
+    type: F
+    width: 10
+    default: '0.'
+    desc: Initial rotational velocity at the c.g. about the global y-axis.
+  - name: VZR
+    type: F
+    width: 10
+    default: '0.'
+    desc: Initial rotational velocity at the c.g. about the global z-axis.
+  - name: ICID
+    type: I
+    width: 10
+    default: '0'
+    desc: Local coordinate system ID. The specified velocities are in the local system if ICID is greater than zero. Furthermore,
+      if ICID is greater than zero, *INCLUDE_TRANSFORM does not transform the initial velocity values specified by VX, VY,
+      ..., VZR. See Remarks 3 and 4 of the *INITIAL_VELOCITY input description.
+related:
+- '*INCLUDE_TRANSFORM'
+- '*INITIAL_VELOCITY'
+notes: ''

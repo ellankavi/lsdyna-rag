@@ -1,0 +1,121 @@
+keyword: '*MAT_FRAZER_NASH_RUBBER_MODEL'
+category: MAT
+pages:
+- 335
+- 338
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: PR
+    type: F
+    width: 10
+    desc: Poisson's ratio. Values between .49 and .50 are suggested.
+  - name: C100
+    type: F
+    width: 10
+    desc: C100, constant in strain energy functional. If a least squares fit is being used, set this constant to 1.0 if the
+      term it belongs to in the strain energy functional is to be included. See Remarks.
+  - name: C200
+    type: F
+    width: 10
+    desc: C200, constant in strain energy functional. If a least squares fit is being used, set this constant to 1.0 if the
+      term it belongs to in the strain energy functional is to be included. See Remarks.
+  - name: C300
+    type: F
+    width: 10
+    desc: C300, constant in strain energy functional. If a least squares fit is being used, set this constant to 1.0 if the
+      term it belongs to in the strain energy functional is to be included. See Remarks.
+  - name: C400
+    type: F
+    width: 10
+    desc: C400, constant in strain energy functional. If a least squares fit is being used, set this constant to 1.0 if the
+      term it belongs to in the strain energy functional is to be included. See Remarks.
+- card: '2'
+  fields:
+  - name: C110
+    type: F
+    width: 10
+    desc: C110, constant in strain energy functional. If a least squares fit is being used, set this constant to 1.0 if the
+      term it belongs to in the strain energy functional is to be included. See Remarks.
+  - name: C210
+    type: F
+    width: 10
+    desc: C210, constant in strain energy functional. If a least squares fit is being used, set this constant to 1.0 if the
+      term it belongs to in the strain energy functional is to be included. See Remarks.
+  - name: C010
+    type: F
+    width: 10
+    desc: C010, constant in strain energy functional. If a least squares fit is being used, set this constant to 1.0 if the
+      term it belongs to in the strain energy functional is to be included. See Remarks.
+  - name: C020
+    type: F
+    width: 10
+    desc: C020, constant in strain energy functional. If a least squares fit is being used, set this constant to 1.0 if the
+      term it belongs to in the strain energy functional is to be included. See Remarks.
+  - name: EXIT
+    type: F
+    width: 10
+    desc: 'Exit option: EQ.0.0: stop if strain limits are exceeded (recommended) NE.0.0: continue if strain limits are exceeded.
+      The curve is then extrapolated.'
+  - name: EMAX
+    type: F
+    width: 10
+    desc: Maximum strain limit, (Green-St, Venant Strain).
+  - name: EMIN
+    type: F
+    width: 10
+    desc: Minimum strain limit, (Green-St, Venant Strain).
+  - name: REF
+    type: F
+    width: 10
+    desc: 'Use reference geometry to initialize the stress tensor. The reference geometry is defined by the keyword: *INITIAL_FOAM_REFERENCE_GEOMETRY
+      (see there for more details). EQ.0.0: off, EQ.1.0: on.'
+- card: '3'
+  fields:
+  - name: SGL
+    type: F
+    width: 10
+    desc: Specimen gauge length; see Figure M27-1.
+  - name: SW
+    type: F
+    width: 10
+    desc: Specimen width; see Figure M27-1.
+  - name: ST
+    type: F
+    width: 10
+    desc: Specimen thickness; see Figure M27-1.
+  - name: LCID
+    type: F
+    width: 10
+    desc: Load curve ID (see DEFINE_CURVE) giving the force as a function of actual change in gauge length. See also Figure
+      M27-2 for an alternative definition.
+remarks: 'The constants can be defined directly or a least squares fit can be performed if the uniaxial data (SGL, SW, ST
+  and LCID) is available. If a least squares fit is chosen, then the terms to be included in the energy functional are flagged
+  by setting their corresponding coefficients to unity. If all coefficients are zero, the default is to use only the terms
+  involving I1 and I2. C100 defaults to unity if the least square fit is used. The strain energy functional, U, is defined
+  in terms of the input constants as: U= C100I1 + C200I1 2 + C300I1 3 + C400I1 4 + C110I1I2 + C210I1 2I2 + C010I2 + C020I2
+  2 + f(J) , where the invariants can be expressed in terms of the deformation gradient matrix, Fij, and the Green-St. Venant
+  strain tensor, Eij: J= ∣Fij∣ I1 = Eii I2 = 1 2! δpq ijEpiEqj The derivative of U with respect to a component of strain gives
+  the corresponding component of stress Sij= ∂U ∂Eij . Here, Sij is the second Piola-Kirchhoff stress tensor. The load curve
+  definition that provides the uniaxial data should give the change in gauge length, ΔL, and the corresponding force. In compression
+  both the force and the change in gauge length must be specified as negative values. In tension the force and change in gauge
+  length should be input as positive values. The principal stretch ratio in the uniaxial direction, λ1, is then given by λ=
+  Lo+ ΔL Lo Alternatively, the stress as a function of strain curve can also be input by setting the gauge length, thickness,
+  and width to unity and defining the engineering strain in place of the change in gauge length and the nominal (engineering)
+  stress in place of the force; see Figure M27-2 The least square fit to the experimental data is performed during the initialization
+  phase, and a comparison between the fit and the actual input is provided in the printed file. It is a good idea to visually
+  check the fit to make sure it is acceptable. The coefficients C100 through C020 are also printed in the output file.'
+related:
+- '*INITIAL_FOAM_REFERENCE_GEOMETRY'
+- '*MAT_FRAZER_NASH_RUBBER_MODEL'
+- '*PART'
+notes: ''

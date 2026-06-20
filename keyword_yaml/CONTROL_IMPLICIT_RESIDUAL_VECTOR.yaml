@@ -1,0 +1,51 @@
+keyword: '*CONTROL_IMPLICIT_RESIDUAL_VECTOR'
+category: CONTROL
+pages:
+- 1488
+- 1491
+purpose: Activate and control the computations of residual vectors. Residual vectors are the linear response of a model to
+  a specified load which is then orthogonalized to a set of eigenmodes and any previously computed residual vectors. The eigenmodes
+  can either be computed during the execution or read from an input file. The computation of residual vectors is the same
+  as multi-step linear (see NSOLVR = -1 on *CONTROL_IM- PLICIT_SOLUTION) but has the additional step of orthogonalization.
+cards:
+- card: 1a
+  fields:
+  - name: IRESVEC
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Residual vector control flag: EQ.0: Do not compute residual vectors. GT.0: Compute residual vectors.'
+  - name: NEIG
+    type: I
+    width: 10
+    default: '0'
+    desc: Number of eigenmodes to compute for the purpose of orthogonalizing the computed load (NEIG > 0)
+  - name: IFORMAT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Format for processing eigenmodes (NEIG > 0): EQ.0: Do not dump the computed eigenmodes. LT.0: Dump the computed
+      eigenmodes in binary format. GT.0: Dump the computed eignemodes in ASCII format.'
+- card: 1b
+  fields:
+  - name: IRESVEC
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Residual vector control flag: EQ.0: Do not compute residual vectors. GT.0: Compute residual vectors.'
+  - name: NEIG
+    type: I
+    width: 10
+    default: '0'
+    desc: Number of eigenmodes to compute for the purpose of orthogonalizing the computed load (NEIG > 0)
+  - name: IFORMAT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Format for processing eigenmodes (NEIG > 0): EQ.0: Do not dump the computed eigenmodes. LT.0: Dump the computed
+      eigenmodes in binary format. GT.0: Dump the computed eignemodes in ASCII format.'
+related:
+- '*CONTROL_IM'
+- '*CONTROL_IMPLICIT_EIGENVALUE'
+- '*CONTROL_IMPLICIT_SOLUTION'
+notes: ''

@@ -1,0 +1,35 @@
+keyword: '*DEFINE_CURVE_FLD_FROM_TRIAXIAL_LIMIT'
+category: DEFINE
+pages:
+- 1952
+- 1954
+purpose: Create a forming limit diagram (FLD) curve from a given stress triaxial limit curve, which can be referred to by
+  material models utilizing a FLD curve, such as *MAT_037_NLP_FAILURE or *MAT_260B. The conversion assumes plane stress and
+  Von-Mises yield criterion. The converted FLD curve can be found in the ".o" file (a scratch file from batch queue run).
+  A related keyword is *DEFINE_CURVE_TRIAXI- AL_LIMIT_FROM_FLD.
+cards:
+- card: '1'
+  fields:
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: 'The FLD curve ID to be created. A1, A2, ... Abscissas represent stress triaxialities, typically ranging from -1/3
+      to 2/3. O1, O2, ... Ordinates represent equivalent plastic strains to fracture. Example: The keyword input below includes
+      the FLD limit curve obtained from Li et al. [1]. Figure 16-20 shows the calculated FLD curve from a uniaxial tension
+      model on a single element using LS-DYNA, which matches the FLD curve from the paper.'
+- card: '2'
+  fields:
+  - name: A1
+    type: E20.0
+    width: 10
+    default: '0.0'
+  - name: O1
+    type: E20.0
+    width: 10
+    default: '0.0'
+related:
+- '*DEFINE_CURVE_TRIAXI'
+- '*MAT_037_NLP_FAILURE'
+- '*MAT_260B'
+notes: ''

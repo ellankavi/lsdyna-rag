@@ -1,0 +1,54 @@
+keyword: '*MAT_SPRING_MAXWELL'
+category: MAT
+pages:
+- 1832
+- 1833
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A8
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+  - name: K0
+    type: F
+    width: 10
+    default: none
+    desc: K0, short time stiffness
+  - name: KI
+    type: F
+    width: 10
+    default: none
+    desc: K∞, long time stiffness
+  - name: BETA
+    type: F
+    width: 10
+    default: none
+    desc: Decay parameter, β
+  - name: TC
+    type: F
+    width: 10
+    default: '1020'
+    desc: Cut off time. After this time, a constant force/moment is transmitted.
+  - name: FC
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Force/moment after cutoff time
+  - name: COPT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Time implementation option: EQ.0.0: incremental time change NE.0.0: continuous time change'
+remarks: 1. Stiffness. The time varying stiffness, K(t), may be described in terms of the input parameters as K(T) = K∞+ (K0
+  −K∞) exp(−βt) . This equation was implemented by Schwer [1991] as either a continuous function of time or incrementally
+  following the approach of Herrmann and Peter- son [1968]. The continuous function of time implementation has the disadvantage
+  of the energy absorber's resistance decaying with increasing time even without deformation. The advantage of the incremental
+  implementation is that an energy absorber must undergo some deformation before its resistance decays, meaning there is no
+  decay until impact, even in delayed impacts. The disadvantage of the incremental implementation is that very rapid decreases
+  in resistance cannot be easily matched. 2. Rotational Displacement. Rotational displacement is measured in radians.
+related:
+- '*ELEMENT_DISCRETE'
+notes: ''

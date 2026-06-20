@@ -1,0 +1,151 @@
+keyword: '*DATABASE_BINARY'
+category: DATABASE
+pages:
+- 1745
+- 1752
+purpose: 'Request binary output. See also *DATABASE_EXTENT_BINARY. Choices for OPTION1 are:'
+cards:
+- card: '0'
+  fields:
+  - name: FNAME
+    type: A80
+    width: 10
+    desc: Name of the database for the INTFOR data. S=filename on the execution line will override FNAME.
+- card: '1'
+  fields:
+  - name: DT/CYCL LCDT/NR
+    type: F/I
+    width: 10
+  - name: BEAM
+    type: I
+    width: 10
+    desc: 'Discrete element option flag (*DATABASE_BINARY_D3PLOT only): EQ.0: Discrete spring and damper elements are added
+      to the d3plot database where they are displayed as beam elements. The discrete elements'' global x, global y, global
+      z and resultant forces (moments) and change in length (rotation) are written to the database where LS-PrePost (incorrectly)
+      labels them as though they were beam quantities, such as axial force, S-shear resultant, T-shear resultant, etc. EQ.1:
+      No discrete spring, damper and seatbelt elements are added to the d3plot database. This option is useful when translating
+      old LS-DYNA input decks to KEYWORD input. In older input decks there is no requirement that beam and spring elements
+      have unique IDs, and beam elements may be created for the spring and dampers with identical IDs to existing beam elements
+      causing a fatal error. However, this option comes with some limitations and, therefore, should be used with caution.
+      1. Contact interfaces which are based on part IDs of seatbelt elements will not be properly generated if this option
+      is used. 2. DEFORMABLE_TO_RIGID will not work if PID refers to discrete, damper, or seatbelt elements. EQ.2: Discrete
+      spring and damper elements are added to the d3plot database where they are displayed as beam elements (similar to option
+      0). In this option the element resultant force is written to its first database position allowing beam axial forces
+      and spring resultant forces to be plotted at the same time. This can be useful during some post-processing applications.
+      This flag, set in *DATABASE_BINARY_D3PLOT, also affects the'
+  - name: NPLTC
+    type: I
+    width: 10
+    desc: DT = ENDTIM/NPLTC. Applies to D3PLOT and D3PART options only. This overrides the DT specified in the first field.
+      ENDTIM is specified in *CONTROL_TERMINATION.
+  - name: PSETID
+    type: I
+    width: 10
+    desc: Part set ID for D3PART and D3PLOT options only. See *SET_- PART. Parts in PSETID will excluded in the d3plot database.
+      Only parts in PSETID are included in the d3part database.
+  - name: CID
+    type: I
+    width: 10
+    desc: Coordinate system ID for FSIFOR and FSILNK. See *DEFINE_- COORDINATE_SYSTEM.
+  - name: null
+    type: I
+    width: 10
+- card: '2'
+  fields:
+  - name: IOOPT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'This variable applies to the D3PLOT option only and governs how the plot state frequency is determined from curve
+      LCDT: EQ.1: When a plot is generated at time tn, then next plot time tn+1 is computed as tn+1 = tn+ LCDT(tn) . This
+      is the default behavior. EQ.2: When a plot is generated at time tn, then next plot time tn+1 is computed as tn+1 = tn+
+      LCDT(tn+1) . EQ.3: A plot is generated for each abscissa point in the load curve definition. The actual value of the
+      load curve is ignored.'
+  - name: RATE
+    type: F
+    width: 10
+    default: none
+    desc: Time interval T between filter sampling. See Remark 7.
+  - name: CUTOFF
+    type: F
+    width: 10
+    default: none
+    desc: Frequency cut-off C in Hz. See Remark 7.
+  - name: WINDOW
+    type: F
+    width: 10
+    default: none
+    desc: The width of the window W in units of time for storing the single, forward filtering required for the TYPE = 2 filter
+      option. Increasing the width of the window will increase the memory required for the analysis. A window that is too
+      narrow will reduce the amplitude of the filtered result significantly, and values below 15 are not recommended for that
+      reason. In general, the results for the TYPE = 2 option are sensitive to the width of the window and experimentation
+      is required. See Remark 7.
+  - name: TYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for filtering options. See Remark 7. EQ.0: No filtering (default). EQ.1: Single pass, forward Butterworth
+      filtering. EQ.2: Two pass filtering over the specified time window. Backward Butterworth filtering is applied to the
+      forward Butterworth results that have been stored. This option improves the phase accuracy significantly at the expense
+      of memory.'
+  - name: PSET
+    type: I
+    width: 10
+    default: '0'
+    desc: Part set ID for filtering. If no set is specified, all parts are included. For each element integration point in
+      the d3plot file, 24 words of memory are required in LS-DYNA for the single pass filtering, and more for the two pass
+      filtering. Specifying PSET is recommended to minimize the memory requirements. See Remark 7.
+remarks: '1. FSIFOR. *DATABASE_BINARY_FSIFOR only applies to models having penalty-based coupling between Lagrangian and ALE
+  materials CTYPE = 4 or 5 in the coupling card, *CONSTRAINED_LAGRANGE_IN_SOLID. When *DATABASE_FSI is defined, a few pieces
+  of coupling information of some Lagrangian surface entities interacting with the ALE materials may be output as history
+  parameters into a file called "dbfsi". Coupling pressure is one of the output variables. However, this coupling pressure
+  is averaged over the whole surface entity being monitored. To obtain coupling pressure contour plot as a function of time
+  over the coupled surface, a user can define the *DATABASE_- BINARY_FSIFOR keyword. To use it, three things must be done:
+  a) The INTFORC parameter (*CONSTRAINED_LAGRANGE_IN_SOLID, 4th row, 3rd column) must be turned ON (INTFORC = 1). b) A *DATABASE_BINARY_FSIFOR
+  card is defined controlling the output interval. The time interval between output is defined by the parameter DT in this
+  card. c) This interface force file is activated by executing LS-DYNA as follows: lsdyna i=inputfilename.k ... h=interfaceforcefilename
+  LS-DYNA will then write out the segment coupling pressure and forces to a binary interface force file for contour plotting
+  over the whole simulation interval. To plot the binary data in this file, type: lsprepost interfaceforcefilename. For example,
+  when all 3 of the above actions are taken, and assuming "h" is set to "fsifor", then a series of "fsifor##" binary files
+  are output for contour plotting. To plot this, type "lsprepost fsifor" (without the double quotes). d) Forces from a 2D
+  axisymmetric simulation are reported per radian, regardless of the element formulation used. Multiply the 2D force by 2π
+  to get the 3D force. 2. CPMFOR. *DATABASE_BINARY_CPMFOR applies to models using *AIRBAG_PARTICLE feature which controls
+  the output interval of CPM interface force file. This interface force file is activated by executing LS-DYNA with command
+  line option (cpm=). lsdyna i=inputfilename.k ... cpm=interfaceforce_filename CPM interface force file stores segment''s
+  coupling pressure and forces. The coupling pressure is averaged over each segment without considering the effect of ambient
+  pressure, Patm. 3. BLSTFOR. The BLSTFOR database is available for two dimensional axisymmetric analysis. While line plotting
+  is possible, fringing is not, at this time. 4. FSILNK. The *DATABASE_BINARY_FSILNK variant writes the selected *CONSTRAINED_LAGRANGE_IN_SOLID
+  interface''s segment pressure to the fsilink file for the next analysis without ALE meshes. lsdyna i=inputfilename.k ...
+  fsilnk=filename 5. DEMFOR. *DATABASE_BINARY_DEMFOR applies to models using DEM coupling option *DEFINE_DE_TO_SURFACE_COUPLING.
+  This card will control the output interval of DEM interface force file. This interface force file is activated by LS-DYNA
+  command line option (dem=). lsdyna i=inputfilename.k ... dem=interfaceforce_filename DEM interface force file stores segment''s
+  coupling pressure and forces. 6. PBMFOR. *DATABASE_BINARY_PBMFOR applies to models using *PARTI- CLE_BLAST feature which
+  controls the output interval of PBM interface force file. This interface force file is activated by executing LS-DYNA with
+  command line option (pbm=). lsdyna i=inputfilename.k ... pbm=interfaceforce_filename PBM interface force file stores segment''s
+  coupling pressure and forces. 7. D3PLOT Filtering. The filtering fields cause the stress data in the d3plot file to be replaced
+  with the filtered stress data.'
+related:
+- '*AIRBAG_PARTICLE'
+- '*CONSTRAINED_LAGRANGE_IN_SOLID'
+- '*CONTACT'
+- '*CONTROL_TERMINATION'
+- '*DATABASE_BINARY_CPMFOR'
+- '*DATABASE_BINARY_D3PLOT'
+- '*DATABASE_BINARY_DEMFOR'
+- '*DATABASE_BINARY_FSIFOR'
+- '*DATABASE_BINARY_FSILNK'
+- '*DATABASE_BINARY_INTFOR'
+- '*DATABASE_BINARY_PBMFOR'
+- '*DATABASE_EXTENT_BI'
+- '*DATABASE_EXTENT_BINA'
+- '*DATABASE_EXTENT_BINARY'
+- '*DATABASE_EXTENT_D3PART'
+- '*DATABASE_FSI'
+- '*DATABASE_HISTORY'
+- '*DEFINE_DE_TO_SURFACE_COUPLING'
+- '*LOAD_BLAST_ENHANCED'
+- '*MAT_084'
+- '*PARTI'
+- '*RESTART'
+- '*SET'
+notes: ''

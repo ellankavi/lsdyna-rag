@@ -1,0 +1,102 @@
+keyword: '*AIRBAG_SIMPLE_AIRBAG_MODEL'
+category: AIRBAG
+pages:
+- 402
+- 405
+purpose: ''
+cards:
+- card: '3'
+  fields:
+  - name: CV
+    type: F
+    width: 10
+    default: none
+    desc: Heat capacity at constant volume (e.g., Joules/kg/oK). See Remark 3.
+  - name: CP
+    type: F
+    width: 10
+    default: none
+    desc: Heat capacity at constant pressure (e.g., Joules/kg/oK). See Remark 3. T Temperature of input gas
+  - name: T
+    type: F
+    width: 10
+    default: none
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID specifying input mass flow rate. See *DEFINE_- CURVE. See Remark 2.
+  - name: MU
+    type: F
+    width: 10
+    default: none
+    desc: 'Shape factor for exit hole, μ (see Remark 2): LT.0.0: ∣μ∣ is the load curve number defining the shape factor as
+      a function of absolute pressure.'
+  - name: AREA
+    type: F
+    width: 10
+    default: none
+    desc: 'Exit area, A (see Remark 2): GE.0.0: A is the exit area and is constant in time. LT.0.0: |A| is the load curve
+      number defining the exit area as a function of absolute pressure.'
+  - name: PE
+    type: F
+    width: 10
+    default: none
+    desc: Ambient pressure, pe
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Ambient density, ρ
+- card: 4a
+  fields:
+  - name: LOU
+    type: I
+    width: 10
+    default: '0'
+    desc: Optional load curve ID giving mass flow out as a function of gauge pressure in bag. See *DEFINE_CURVE. See Remark
+      2.
+  - name: T_EXT
+    type: F
+    width: 10
+    default: '0.'
+    desc: Ambient temperature A First heat capacity coefficient of inflator gas (e.g., Joules/mole/oK) B Second heat capacity
+      coefficient of inflator gas, (e.g., Joules/mole/oK2)
+  - name: A
+    type: F
+    width: 10
+    default: '0.'
+  - name: B
+    type: F
+    width: 10
+    default: '0.'
+  - name: MW
+    type: F
+    width: 10
+    default: '0.'
+    desc: Molecular weight of inflator gas (e.g., kg/mole)
+  - name: GASC
+    type: F
+    width: 10
+    default: '0.'
+    desc: Universal gas constant of inflator gas (e.g., 8.314 Joules/mole/oK)
+- card: 4b
+  fields:
+  - name: LOU
+    type: I
+    width: 10
+    default: '0'
+    desc: Optional load curve ID giving mass flow out as a function of gauge pressure in bag. See *DEFINE_CURVE. See Remark
+      2.
+remarks: '1. Airbag Pressure. The gamma law equation of state used to determine the pressure in the airbag is given by: p=
+  (γ−1)ρe , where p is the pressure, ρ is the density, e is the specific internal energy of the gas, and γ is the ratio of
+  the specific heats, such that γ= cp cv . 2. Leakage. From conservation of mass, the time rate of change of mass flowing
+  into the bag is given as: dM dt= dMin dt −dMout dt . The inflow mass flow rate is given by the load curve ID, LCID. Leakage,
+  the mass flow rate out of the bag, can be modeled in two alternative ways. One is to give an exit area with the corresponding
+  shape factor, then the load curve ID, LOU, must be set to zero. The other is to define a mass flow out by a load curve,
+  then μ and A must both be set to zero. 3. Specific Heats. If CV = 0. then the constant-pressure specific heat is given by:
+  cp= (a+ bT) MW , and the constant-volume specific heat is then found from: cv= cp− R MW .'
+related:
+- '*AIRBAG_INTERACTION'
+- '*DEFINE_CURVE'
+notes: ''

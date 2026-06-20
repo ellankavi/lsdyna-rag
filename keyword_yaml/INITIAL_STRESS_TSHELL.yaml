@@ -1,0 +1,118 @@
+keyword: '*INITIAL_STRESS_TSHELL'
+category: INITIAL
+pages:
+- 2629
+- 2631
+purpose: Initialize stresses and plastic strains for thick shell elements. Card Sets per Element. Define as many thick shell
+  elements in this section as desired. The input is assumed to terminate when a new keyword is detected.
+cards:
+- card: '1'
+  fields:
+  - name: EID
+    type: I
+    width: 10
+    default: none
+    desc: Element ID
+  - name: NPLANE
+    type: I
+    width: 10
+    default: none
+    desc: Number of in plane integration points.
+  - name: NTHICK
+    type: I
+    width: 10
+    default: none
+    desc: Number of integration points through the thickness. T Parametric coordinate of through thickness integration point
+      between -1 and 1 inclusive.
+  - name: NHISV
+    type: I
+    width: 10
+    default: '0'
+    desc: Number of additional history variables.
+  - name: LARGE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Format size. See keywords above. EQ.0: off EQ.1: on SIGij Define the ij stress component. The stresses are defined
+      in the GLOBAL Cartesian system.'
+- card: '2'
+  fields:
+  - name: T
+    type: F
+    width: 10
+  - name: SIGXX
+    type: F
+    width: 10
+  - name: SIGYY
+    type: F
+    width: 10
+  - name: SIGZZ
+    type: F
+    width: 10
+  - name: SIGXY
+    type: F
+    width: 10
+  - name: SIGYZ
+    type: F
+    width: 10
+  - name: SIGZX
+    type: F
+    width: 10
+  - name: EPS
+    type: F
+    width: 10
+    desc: Effective plastic strain
+- card: '2'
+  fields:
+  - name: T
+    type: F
+    width: 10
+  - name: SIGXX
+    type: F
+    width: 10
+  - name: SIGYY
+    type: F
+    width: 10
+  - name: SIGZZ
+    type: F
+    width: 10
+  - name: SIGXY
+    type: F
+    width: 10
+  - name: null
+    type: Stress Card 2.  Additional card for LARGE = 1.
+    width: 10
+- card: '3'
+  fields:
+  - name: SIGYZ
+    type: F
+    width: 10
+  - name: SIGZX
+    type: F
+    width: 10
+  - name: EPS
+    type: F
+    width: 10
+    desc: Effective plastic strain
+  - name: null
+    type: History Cards.  Additional Card for LARGE = 1.  Include as many History Cards as
+    width: 10
+  - name: null
+    type: needed to define all NHIST history variables.
+    width: 10
+  - name: null
+    type: Optional
+    width: 10
+  - name: null
+    type: '1'
+    width: 10
+  - name: null
+    type: '2'
+    width: 10
+  - name: null
+    type: '3'
+    width: 10
+  - name: null
+    type: '4'
+    width: 10
+notes: ''

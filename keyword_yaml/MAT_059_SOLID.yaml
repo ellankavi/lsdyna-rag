@@ -1,0 +1,129 @@
+keyword: '*MAT_059_SOLID'
+category: MAT
+pages:
+- 491
+- 496
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Density
+  - name: EA
+    type: F
+    width: 10
+    desc: Ea, Young's modulus - longitudinal direction
+  - name: EB
+    type: F
+    width: 10
+    desc: Eb, Young's modulus - transverse direction
+  - name: EC
+    type: F
+    width: 10
+    desc: Ec, Young's modulus - normal direction
+  - name: PRBA
+    type: F
+    width: 10
+    desc: νba, Poisson's ratio ba
+  - name: PRCA
+    type: F
+    width: 10
+    desc: νca, Poisson's ratio ca
+  - name: PRCB
+    type: F
+    width: 10
+    desc: νcb, Poisson's ratio cb
+- card: '2'
+  fields:
+  - name: GAB
+    type: F
+    width: 10
+    desc: Gab, shear modulus
+  - name: GBC
+    type: F
+    width: 10
+    desc: Gbc, shear modulus
+  - name: GCA
+    type: F
+    width: 10
+    desc: Gca, shear modulus
+  - name: KF
+    type: F
+    width: 10
+    desc: Bulk modulus of failed material
+  - name: AOPT
+    type: F
+    width: 10
+    desc: 'Material axes option (see MAT_{OPTION}TROPIC_ELASTIC for a more complete description) (SPH particles only support
+      AOPT = 2.0): EQ.0.0: Locally orthotropic with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI-
+      NATE_NODES. For shells only, the axes are then rotated about the shell element normal by an angle BETA. EQ.1.0: Locally
+      orthotropic with material axes determined by a point in space and the global location of the element center; this is
+      the a-direction. This option is for solid elements only. EQ.2.0: Globally orthotropic with material axes determined
+      by vectors defined below, as with *DEFINE_COORDI-'
+  - name: MACF
+    type: I
+    width: 10
+    desc: 'Material axes change flag for brick elements. EQ.1: No change, default EQ.2: Switch material axes a and b EQ.3:
+      Switch material axes a and c EQ.4: Switch material axes b and c'
+- card: '3'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+  - name: YP
+    type: F
+    width: 10
+  - name: ZP
+    type: F
+    width: 10
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+- card: '4'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+  - name: V2
+    type: F
+    width: 10
+  - name: V3
+    type: F
+    width: 10
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+  - name: BETA
+    type: F
+    width: 10
+    desc: Material angle in degrees for AOPT = 0 (shells only) and AOPT = 3. BETA may be overridden on the element card; see
+      *ELEMENT_SHELL_BETA or *ELEMENT_SOLID_ORTHO.
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_SHELL_BETA'
+- '*ELEMENT_SOLID_ORTHO'
+- '*EOS'
+- '*MAT_COMPOSITE_FAILURE_OPTION_MODEL'
+- '*PART'
+notes: ''

@@ -1,0 +1,30 @@
+keyword: '*CESE_PART'
+category: CESE
+pages:
+- 104
+- 104
+purpose: Define CESE solver parts, i.e., connect CESE material and EOS information.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part identifier (must be different from any PID on a *PART card)
+  - name: MID
+    type: I
+    width: 10
+    default: none
+    desc: Material identifier defined by a *CESE_MAT_... card
+  - name: EOSID
+    type: I
+    width: 10
+    default: none
+    desc: Equation of state identifier defined by a *CESE_EOS_... card
+remarks: 1. Since material coefficients are only used in viscous flows, the MID can be left blank for inviscid flows.
+related:
+- '*CESE_EOS'
+- '*CESE_MAT'
+- '*PART'
+notes: ''

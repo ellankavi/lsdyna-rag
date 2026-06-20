@@ -1,0 +1,58 @@
+keyword: '*CESE_BOUNDARY_CONJ_HEAT_MSURF'
+category: CESE
+pages:
+- 37
+- 38
+purpose: Define a conjugate heat transfer interface condition for CESE compressible flows. This condition identifies those
+  boundary faces of the CESE mesh that are in contact with non-moving structural parts, and through which heat flows. This
+  is only possible when the structural thermal solver is also in being used in the structural parts.
+cards:
+- card: 1a
+  fields:
+  - name: MSURFID
+    type: I
+    width: 10
+    default: none
+    desc: Mesh surface part ID referenced in *MESH_SURFACE_ELE- MENT cards.
+- card: 1b
+  repeat: true
+  fields:
+  - name: MSURF_S
+    type: I
+    width: 10
+    default: none
+    desc: Identifier of a set of mesh surface part IDs created with an *LSO_- ID_SET card, where each mesh surface part ID
+      in the set is referenced in *MESH_SURFACE_ELEMENT cards.
+- card: 1c
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    default: none
+    desc: Segment set ID N1, N2, ... Node IDs defining a segment
+- card: 1d
+  fields:
+  - name: N1
+    type: I
+    width: 10
+    default: none
+  - name: N2
+    type: I
+    width: 10
+    default: none
+  - name: N3
+    type: I
+    width: 10
+    default: none
+  - name: N4
+    type: I
+    width: 10
+    default: none
+remarks: 1. This boundary condition should only be imposed on a CESE mesh boundary that is in contact with non-moving structural
+  parts. An Eulerian CESE solver is required, as is use of the structural thermal solver.
+related:
+- '*ELEMENT_SOLID'
+- '*LSO'
+- '*MESH_SURFACE_ELE'
+- '*MESH_SURFACE_ELEMENT'
+notes: ''

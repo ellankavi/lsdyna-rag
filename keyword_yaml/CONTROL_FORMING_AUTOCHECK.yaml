@@ -1,0 +1,92 @@
+keyword: '*CONTROL_FORMING_AUTOCHECK'
+category: CONTROL
+pages:
+- 1277
+- 1285
+purpose: This keyword detects and corrects flaws in the mesh for the rigid body that models the tooling. Among its diagnostics
+  are checks for duplicated elements, overlapping elements, skinny/long elements, degenerated elements, disconnected elements,
+  and inconsistent element normal vectors.
+cards:
+- card: '1'
+  fields:
+  - name: ICHECK
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Tool mesh checking/correcting flag: EQ.0: Do not activate mesh checking/correcting feature. EQ.1: Activate comprehensive
+      mesh check and correct problematic tool meshes (see Figure 12-20). This option reduces the likelihood of unreasonable
+      forming results and/or error termination. This is only for regular forming simulations. The calculation will continue
+      after the tool mesh checking/correcting phase is completed. See Example 1.'
+  - name: IGD
+    type: I
+    width: 10
+    default: blank
+    desc: Not used.
+  - name: IOFFSET
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Tool mesh offset flag. This variable works only when IOUTPUT is defined, and ICHECK is set to "1": EQ.0: Do not
+      offset rigid tool mesh. The sheet blank does not need to be present. In this case the output files rigid_offset.inc
+      and rigid_offset_before.inc will be identical. See Example 2. EQ.1: Perform rigid tool mesh offset using the variable
+      MST (see Figure 12-19) as specified on a *CONTACT_FORM- ING_... card. The blank must be defined and positioned completely
+      above or below the rigid tool to be offset. Both part ID and part SID (MSTYP) can be used in defining the MSID. IOUTPUT
+      must also be defined.'
+  - name: IOUTPUT
+    type: I
+    width: 10
+    default: blank
+    desc: 'Output option flag: EQ.1: Output offset rigid tool meshes into a keyword file rigid_offset.inc, and terminate the
+      simulation. EQ.2: Output offset rigid tool meshes as well as nodes used to define draw beads into a keyword file rigid_offset.inc,
+      and terminate the simulation. See Example 4. EQ.3: Output checked/corrected tool as well as offset rigid tool meshes
+      into two separate keyword files, rigid_offset_before.inc, and rigid_offset.inc, respectively, and terminate the simulation.
+      See Example 3. EQ.4: Output checked/corrected tool meshes, offset rigid tool meshes as well as the nodes used to define
+      draw beads into two separate keyword files, rigid_offset_before.inc, and rigid_offset.inc, respectively, and terminate
+      the simulation. If not defined and ICHECK = 1, corrected and reoriented tool meshes can be viewed and recovered from
+      d3plot files. See Example 1.'
+  - name: IFSHARP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Sharp edge checking option for those tool area without fillet radii: EQ.0: Check any sharp edges and delete the
+      elements. EQ.1: Skip checking sharp edges.'
+remarks: 'In sheet metal forming, tools are typically modelled as rigid bodies, and their meshes are prepared from CAD (IGES
+  or STEP) files according to the following procedure: 1. The user imports the CAD data into a preprocessor, such as LS-PrePost.
+  2. The preprocessor automatically generates a mesh. LS-PrePost features a streamlined GUI for this application. 3. Export
+  the generated mesh to LS-DYNA input files. The LS-PrePost eZ-Setup user interface provides quick access to generate the
+  necessary input files for metal forming applications. Ideally, this process should produce a good mesh requiring no manual
+  intervention. Often, though, such meshes that have been automatically generated from CAD data have flaws severe enough to
+  prevent an accurate or complete calculation. This feature, *CONTROL_FORMING_AUTOCHECK, is intended to make LS-DYNA more
+  robust with respect to tooling mesh quality. This keyword requires that the tooling meshes represent rigid bodies. Also,
+  when this keyword is used, a part ID or a part set ID, corresponding to MSTYP = 2 or 3 on the *CONTACT_FORMING_... card,
+  may be used to define the master side, MSID. Segment set ID input, MSTYP = 0, is not supported. Some cases of incoming bad
+  tooling meshes which can be corrected by this keyword are shown in Figure 12-20. This keyword can be inserted anywhere in
+  the input deck. To include the corrected tooling mesh into the d3plot the ICHECK field must be defined. The corrected mesh
+  is written to rigid_offset_before.inc file if IOFFSET and IOUTPUT are defined. When IOFFSET = 1 and IOUTPUT is defined,
+  the tool meshes will first be checked, corrected, and reoriented correctly towards the blank. Then the tool is offset by
+  an amount of 0.5|MST| either on the same or opposite side of the blank, depending on the signs of the MST field on the *CONTACT_FORMING_...
+  card (Figure 12-19). A new keyword file, "rigid_offset.inc" file, will be output as containing the corrected, reoriented,
+  and offset tooling mesh. Note this keyword does not work with the SMOOTH option in *CONTACT_FORM- ING_... prior to Revision
+  95456; see Revision information. Example 1 - Mesh checking/correction in a regular forming simulation: The keyword can be
+  inserted anywhere in a regular forming simulation input deck. A partial input example of checking, correcting the tool meshes
+  and reorienting all tools'' normals is provided below. Note that although MST is defined between blank and die contact interface,
+  die meshes will not be offset, since IOFFSET is not defined. Simulation will continue if "&endtime" is not zero, but will
+  terminate as soon as the checking and correcting are done if "&endtime" is set to "0.0", or *CONTROL_TERMI- NATION is absent
+  all together. Corrected and reoriented tool meshes can be viewed and recovered from d3plot files. Tool_blank.k'
+related:
+- '*CONSTRAINED_EXTRA_NODES_SET'
+- '*CONTACT_DRAWBEAD_ID'
+- '*CONTACT_FORM'
+- '*CONTACT_FORMING_ONE_WAY_SURFACE_TO_SURFACE_ID'
+- '*CONTROL_CHECK_SHELL'
+- '*CONTROL_TERMI'
+- '*CONTROL_TERMINATION'
+- '*END'
+- '*INCLUDE'
+- '*KEYWORD'
+- '*MAT_RIGID'
+- '*PARAMETER_EXPRESSION'
+- '*PART'
+- '*SECTION_SHELL'
+- '*SET_NODE_LIST'
+notes: ''

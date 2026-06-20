@@ -1,0 +1,109 @@
+keyword: '*ALE_TANK_TEST'
+category: ALE
+pages:
+- 621
+- 624
+purpose: Control volume airbags (*AIRBAG_) only require two engineering curves to define the gas inflator, i.e. ṁ (t) and
+  T̅̅̅̅̅gas(t); those two curves can be experimentally measured. However, the ALE inflator needs one additional state variable
+  - the inlet gas velocity which is impractical to obtain. This keyword provides such a curve through an engineering approximation.
+  It takes two curves from the accompanying *SECTION_POINT_SOURCE as input. It assumes inflator gas under choking condition
+  to generate the velocity curve. During this process, the original curves, ṁ (t) and T̅̅̅̅̅gas(t), are modified accordingly.
+  This keyword complements and must be used together with the*SECTION_POINT_- SOURCE command. Please see *SECTION_POINT_SOURCE
+  for additional information.
+cards:
+- card: '1'
+  fields:
+  - name: MDOTLC
+    type: I
+    width: 10
+    default: '0'
+    desc: LCID for mass flow rate as a function of time. This may be obtained directly from the control-volume type input
+      data.
+  - name: TANKV
+    type: I
+    width: 10
+    default: '0.0'
+    desc: Volume of the tank used in a tank test from which the tank pressure is measured; ṁ(t) and T̅̅̅gas(t) are computed
+      from this tank pressure data.
+  - name: PAMB
+    type: I
+    width: 10
+    default: '0.0'
+    desc: The pressure inside the tank before jetting (usually 1 bar).
+  - name: PFINAL
+    type: I
+    width: 10
+    default: '0.0'
+    desc: The final equilibrated pressure inside the tank from the tank test.
+  - name: MACHL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: A limiting MACH number for the gas at the throat (MACH = 1 preferred).
+  - name: VELMAX
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Maximum allowable gas velocity across the inflator orifice (not preferred).
+  - name: AORIF
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Total inflator orifice area (optional, only needed if the *SECTION_POINT_SOURCE card is not used).
+- card: '2'
+  fields:
+  - name: AMGIDG
+    type: I
+    width: 10
+    default: '0'
+    desc: The ALE multi-material group ID (AMMGID) of the gas.
+  - name: AMGIDA
+    type: I
+    width: 10
+    default: '0'
+    desc: The ALE multi-material group ID (AMMGID) of the air.
+  - name: NUMPNT
+    type: I
+    width: 10
+    default: '50'
+    desc: The number of points in ṁ(t) and T̅̅̅gas(t) curves. If NUMPNT = 0, defaults to 50 points.
+remarks: 'In an airbag inflator tank test, the tank pressure data is measured. This pressure is used to derive ṁ(t) and to
+  estimate T̅̅̅gas(t), the stagnation temperature of the inflator gas. This is done by applying a lumped-parameter method
+  to the system of conservation equations using an equation of state. Together ṁ(t) and T̅̅̅gas(t) provide enough information
+  to model an airbag with the control volume method (see *AIRBAG cards). However, for an ALE or Eulerian fluidstructure interaction
+  analysis, the gas velocity, v(t), and density, ρ(t), at the inlet must be computed. But, since only ṁ(t) is known, additional
+  assumptions must be made about the inlet conditions. If v(t) and ρ(t) are calculated outside of LS-DYNA, then LSDYNA combines
+  them with ṁ(t) and T̅̅̅gas(t) to obtain T̅̅̅gas corrected(t), v(t) and ρ(t) which are sufficient input for an ALE calculation.
+  The curves v(t) and ρ(t) need not be calculated outside of LS-DYNA as LS-DYNA features a method for calculating them itself.
+  This card, *ALE_TANK_TEST, activates this capability. Thus, with the combination of this card and the *SECTION_POINT_- SOURCE
+  card, LS-DYNA can proceed directly from the control volume method input, ṁ(t) and T̅̅̅gas(t), to an ALE or Eulerian fluid-structure
+  interaction analysis. The user does not have to do the conversion himself. If the *ALE_TANK_TEST card is present: 1. The
+  definitions of the relative volume, V(t), and the velocity, v(t), curves in the *SECTION_POINT_SOURCE card will be ignored
+  in favor of those computed by LS-DYNA. 2. The ṁ(t)curve is read in on *ALE_TANK_TEST card. 3. The Tgas(t) curve (stagnation
+  temperature), as opposed to Tgas corrected(t), is read in on *SECTION_POINT_SOURCE card. There is a subtle, but important,
+  distinction between the two temperatures. Tgas(t) is derived directly from the tank pressure data based on a lumpparameter
+  approach, whereas Tgas corrected(t) is computed from ṁ(t) and Tgas(t) with additional isentropic and sonic flow assumptions
+  for the maximum velocity at an orifice. Tgas corrected(t) is most appropriately interpreted as the static temperature. These
+  assumptions provide a necessary and physically reasonable supplement to the governing equation, ṁ(t) = ρ(t)v(t)A in which
+  only ṁ(t) and A are known, leaving two parameters, ρ(t) and v(t), as unkown. 4. The inflator area is computed from the *SECTION_POINT_SOURCE
+  card that has the AMMGID of the inflator gas in the *ALE_TANK_TEST card. If the *BOUNDARY_AMBIENT_EOS card is used instead
+  of the *SECTION_- POINT_SOURCE card, then the area may be input in this *ALE_TANK_TEST card. 5. The reference density of
+  the propellant "gas," ρ0, is computed internally and automatically used for the calculation. The ρ0 value from the *MAT_NULL
+  card is ignored. Example: Consider a tank test model that consists of the inflator gas (PID 1) and the air inside the tank
+  (PID 2). The following information from the control volume model is available: • ṁ(t) (LCID 1 is from control volume model
+  input). • T̅̅̅gas(t) (LCID 2 is from control volume model input). • Volume of the tank used in the inflator tank test. •
+  Final equilibrated pressure inside the tank. • Ambient pressure in the air. Also available are: • The nodal IDs of the nodes
+  defining the orifice holes through which the gas flows into the tank. • The area associated with each hole (the node is
+  assumed to be at the center of this area). • The vector associated with each hole defining the direction of flow. In the
+  input below LCID 1 and 2 are ṁ(t) and T̅̅̅gas(t), respectively. LCID 4 and 5 will be ignored when the *ALE_TANK_TEST card
+  is present. If it is not present, all 3 curves in the *SECTION_POINT_SOURCE card will be used. When the *SECTION_POINT_-
+  SOURCE card is present, the element formulation is equivalent to an ELFORM = 11. $...|....1....|....2....|....3....|....4....|....5....|....6....|....7....|...8'
+related:
+- '*AIRBAG'
+- '*ALE_MULTI'
+- '*BOUNDARY_AMBIENT_EOS'
+- '*MAT_NULL'
+- '*PART'
+- '*SECTION_POINT_SOURCE'
+- '*SECTION_SOLID'
+notes: ''

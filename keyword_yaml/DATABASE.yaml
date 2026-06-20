@@ -1,0 +1,24 @@
+keyword: '*DATABASE'
+category: Restart Input Data
+pages:
+- 3312
+- 3313
+purpose: 'Change the output interval for ASCII files. If a file is not specified in the restart deck, then the output interval
+  for the file will remain unchanged. Options for ASCII files include:'
+cards:
+- card: '1'
+  fields:
+  - name: DT
+    type: F
+    width: 10
+    desc: 'Time interval between outputs: EQ.0.0: Output interval is unchanged.'
+remarks: 1. File Output Termination. To terminate output to a particular file, set DT to a high value. 2. NODOUT Results.
+  If IACCOP = 2 was specified in *CONTROL_OUTPUT, the best results are obtained in the NODOUT file by keeping the same DT
+  on restart. When DT is changed for NODOUT, oscillations may occur around the restart time. If DT is larger than initially
+  specified in the original input file, more memory is required to store the time states for the averaging than was originally
+  allocated. A warning message is printed, and the filtering is applied using the available memory. When DT is smaller than
+  initially specified, more oscillations may appear in the output than earlier in the calculation because the frequency content
+  of the averaged output increases as DT decreases.
+related:
+- '*CONTROL_OUTPUT'
+notes: ''

@@ -1,0 +1,149 @@
+keyword: '*MAT_LOW_DENSITY_SYNTHETIC_FOAM_ORTHO'
+category: MAT
+pages:
+- 1191
+- 1196
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A8
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density E Young's modulus. This modulus is used if the elongations are tensile as described for the *MAT_LOW_DENSITY_FOAM.
+  - name: E
+    type: F
+    width: 10
+    default: none
+  - name: LCID1
+    type: F
+    width: 10
+    default: none
+    desc: 'Load curve or table ID describing nominal stress as a function of strain for the undamaged material (see Remark
+      2): GT.0: Load curve ID (see *DEFINE_CURVE) for nominal stress as a function of strain for the undamaged material. LT.0:
+      -LCID1 is a table ID (see *DEFINE_TABLE) for nominal stress as a function of strain for the undamaged material as a
+      function of strain rate'
+  - name: LCID2
+    type: F
+    width: 10
+    default: none
+    desc: Load curve or table ID. The load curve ID (see *DEFINE_- CURVE) defines the nominal stress as a function of strain
+      for the damaged material. The table ID (see *DEFINE_TABLE) defines the nominal stress as a function of strain for the
+      damaged material as a function of strain rate. See Remark 2.
+  - name: HU
+    type: F
+    width: 10
+    default: '1.'
+    desc: Hysteretic unloading factor between 0.0 and 1.0 (default = 1.0, that is, no energy dissipation); see Figure M179-1
+      and Remarks 1 and 2.
+  - name: BETA
+    type: F
+    width: 10
+    default: none
+    desc: Decay constant to model creep in unloading, β
+  - name: DAMP
+    type: F
+    width: 10
+    default: '0.05'
+    desc: 'Viscous coefficient (.05 < recommended value < .50) to model damping effects. LT.0.0: |DAMP| is the load curve
+      ID that defines the damping'
+- card: '2'
+  fields:
+  - name: SHAPE
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Shape factor for unloading. Active for nonzero values of the hysteretic unloading factor. Values less than one reduce
+      the energy dissipation and greater than one increase dissipation; see also Figure M179-1 and Remarks 1 and 2.
+  - name: FAIL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Failure option after cutoff stress is reached: EQ.0.0: tensile stress remains at cut-off value, EQ.1.0: tensile
+      stress is reset to zero.'
+  - name: BVFLAG
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Bulk viscosity activation flag: EQ.0.0: no bulk viscosity (recommended), EQ.1.0: bulk viscosity active.'
+  - name: ED
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional Young's relaxation modulus, Ed, for rate effects.
+  - name: BETA1
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional decay constant, β1.
+  - name: KCON
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Stiffness coefficient for contact interface stiffness. If undefined, the maximum slope in the stress as a function
+      of strain curve is used. When the maximum slope is used for the contact, the time step size for this material is reduced
+      for stability. In some cases, Δt may be significantly smaller, so defining a reasonable stiffness
+  - name: REF
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Use reference geometry to initialize the stress tensor. The reference geometry is defined by the keyword *INITIAL_FOAM_-
+      REFERENCE_GEOMETRY. EQ.0.0: Off EQ.1.0: On'
+  - name: TC
+    type: F
+    width: 10
+    default: '1020'
+    desc: Tension cut-off stress
+- card: '3'
+  fields:
+  - name: RFLAG
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Rate type for input: EQ.0.0: LCID1 and LCID2 should be input as functions of true strain rate. EQ.1.0: LCID1 and
+      LCID2 should be input as functions of engineering strain rate.'
+  - name: DTRT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Strain rate averaging flag: EQ.0.0: Use weighted running average. LT.0.0: Average the last 11 values. GT.0.0: Average
+      over the last DTRT time units. Additional card for WITH_FAILURE keyword option.'
+- card: '4'
+  fields:
+  - name: K
+    type: F
+    width: 10
+  - name: GAMA1
+    type: F
+    width: 10
+    desc: Material failure parameter; see Figure M181-1.
+  - name: GAMA2
+    type: F
+    width: 10
+    desc: Material failure parameter
+  - name: EH
+    type: F
+    width: 10
+    desc: Damage parameter Loading curve for first cycle Loading curve for second and subsequent cycles Strain σ
+remarks: 1. Uniaxial Response. This model is based on *MAT_LOW_DENSITY_FOAM. The uniaxial response is shown in Figure M179-1
+  with a large shape factor and small hysteretic factor. If the shape factor is not used, the unloading will occur on the
+  loading curve for the second and subsequent cycles. 2. Damage and Hysteresis. The damage is defined as the ratio of the
+  current volume strain to the maximum volume strain, and it is used to interpolate between the responses defined by LCID1
+  and LCID2. HU defines a hysteretic scale factor that is applied to the stress interpolated from LCID1 and LCID2, σ= [HU
+  + (1 −HU) × min (1, eint eint max) s ] σ(LCID1,LCID2) where eint is the internal energy and S is the shape factor. Setting
+  HU to 1 results in a scale factor of 1. Setting HU close to zero scales the stress by the ratio of the internal energy to
+  the maximum internal energy raised to the power S, resulting in the stress being reduced when the strain is low.
+related:
+- '*DEFINE_CURVE'
+- '*DEFINE_TABLE'
+- '*INITIAL_FOAM'
+- '*MAT_LOW_DENSITY_FOAM'
+- '*MAT_LOW_DENSITY_SYNTHETIC_FOAM'
+- '*MAT_SIMPLIFIED_RUBBER'
+notes: ''

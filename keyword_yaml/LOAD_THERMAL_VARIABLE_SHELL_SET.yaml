@@ -1,0 +1,57 @@
+keyword: '*LOAD_THERMAL_VARIABLE_SHELL_SET'
+category: LOAD
+pages:
+- 2928
+- 2929
+purpose: Define a known temperature time history as a function of the throughthickness coordinate for the shell elements.
+cards:
+- card: '1'
+  repeat: true
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    default: none
+    desc: Load case ID EID/SID Shell ID or shell set ID
+  - name: EID/SID
+    type: I
+    width: 10
+    default: none
+- card: '2'
+  fields:
+  - name: TBASE
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Base temperature
+  - name: TSCALE
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Constant scale factor applied to temperature from curve
+  - name: TCURVE
+    type: I
+    width: 10
+    default: Rem 1
+    desc: Curve ID for temperature as a function of time
+  - name: TCURDR
+    type: I
+    width: 10
+    default: TCURVE
+    desc: Curve ID for temperature as a function of time used during dynamic relaxation
+  - name: ZCO
+    type: F
+    width: 10
+    default: none
+    desc: Normalized through-thickness coordinate (-1.0 to +1.0). See Remarks 2 and 3.
+remarks: '1. Temperature Definition. The temperature T is defined as: T= TBASE + TSCALE × f(t) , where f(t) is the current
+  ordinate value of the curve. If the curve is undefined, then T = TBASE at all times. 2. Through-Thickness Coordinate. Through-thickness
+  points must be defined in order of increasing ZCO (-1.0 to +1.0). ZCO = +1.0 is the top surface of the element, that is,
+  the element surface in the positive outward normal vector direction from the mid-plane. 3. Shell Temperature Distribution.
+  At least two points (two Card 2''s) must be defined. Temperatures will be assigned in the through-thickness direction by
+  linear interpolation from the points defined using this command. If the element has multiple in-plane integration points,
+  the same temperature distribution is used at each in-plane integration point. 4. LOAD_THERMAL_NODE. If a shell''s temperature
+  distribution is defined using this card, any values defined by *LOAD_THERMAL_NODE are ignored for that shell.'
+related:
+- '*LOAD_THERMAL_NODE'
+notes: ''

@@ -1,0 +1,164 @@
+keyword: '*MAT_142'
+category: MAT
+pages:
+- 977
+- 981
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see*PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: E11
+    type: F
+    width: 10
+    desc: Elastic modulus in axial direction
+  - name: E22
+    type: F
+    width: 10
+    desc: Elastic modulus in transverse direction (E22 = E33)
+  - name: E12
+    type: F
+    width: 10
+    desc: Elastic shear modulus (E12 = E31)
+  - name: E23
+    type: F
+    width: 10
+    desc: Elastic shear modulus in transverse plane G Shear modulus K Bulk modulus for contact stiffness
+  - name: G
+    type: F
+    width: 10
+  - name: K
+    type: F
+    width: 10
+- card: '2'
+  fields:
+  - name: I11
+    type: I
+    width: 10
+    desc: Load curve for nominal axial stress as a function of volumetric strain
+  - name: I22
+    type: I
+    width: 10
+    desc: Load curve ID for nominal transverse stresses as a function of volumetric strain (I22 = I33)
+  - name: I12
+    type: I
+    width: 10
+    desc: Load curve ID for shear stress component 12 and 31 as a function of volumetric strain (I12 = I31)
+  - name: I23
+    type: I
+    width: 10
+    desc: Load curve ID for shear stress component 23 as a function of volumetric strain
+  - name: IAA
+    type: I
+    width: 10
+    desc: Load curve ID (optional) for nominal stress as a function of volumetric strain for load at angle, ANG, relative
+      to the material a-axis
+  - name: NSYM
+    type: I
+    width: 10
+    desc: Set to unity for a symmetric yield surface in volumetric compression and tension direction
+  - name: ANG
+    type: F
+    width: 10
+    desc: Angle corresponding to load curve ID, IAA
+  - name: MU
+    type: F
+    width: 10
+    desc: Damping coefficient for tensor viscosity which acts in both tension and compression. Recommended values vary between
+      0.05 to 0.10. If zero, bulk viscosity is used instead of tensor viscosity. Bulk viscosity creates a pressure as the
+      element compresses that is added to the normal stresses which can have the effect of creating transverse deformations
+      when none are expected.
+- card: '3'
+  fields:
+  - name: AOPT
+    type: F
+    width: 10
+    desc: 'Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description): EQ.0.0: Locally orthotropic
+      with material axes determined by element nodes as shown in Figure M2-1. Nodes 1, 2, and 4 of an element are identical
+      to the nodes used for the definition of a coordinate system as by *DEFINE_-'
+  - name: ISCL
+    type: I
+    width: 10
+    desc: Load curve ID for the strain rate scale factor as a function of the volumetric strain rate. The yield stress is
+      scaled by the value specified by the load curve.
+  - name: BETA
+    type: F
+    width: 10
+    desc: Material angle in degrees for AOPT = 0 (shells and tshells only) and AOPT = 3 (all element types). This angle may
+      be overridden on the element card; see *ELEMENT_SHELL_BETA, *ELEMENT_TSHELL_BETA, and *ELEMENT_SOLID_ORTHO.
+  - name: MACF
+    type: I
+    width: 10
+    desc: 'Material axes change flag: EQ.1: No change (default) EQ.2: Switch material axes a and b EQ.3: Switch material axes
+      a and c EQ.4: Switch material axes b and c XP YP ZP Coordinates of point p for AOPT = 1 and 4 A1 A2 A3 Components of
+      vector a for AOPT = 2 D1 D2 D3 Components of vector d for AOPT = 2 V1 V2 V3 Define components of vector v for AOPT =
+      3 and 4'
+- card: '4'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+  - name: YP
+    type: F
+    width: 10
+  - name: ZP
+    type: F
+    width: 10
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+- card: '5'
+  fields:
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+  - name: V1
+    type: F
+    width: 10
+  - name: V2
+    type: F
+    width: 10
+  - name: V3
+    type: F
+    width: 10
+remarks: This model behaves in a more physical way for off axis loading the material than, for example, *MAT_HONEYCOMB which
+  can exhibit nonphysical stiffening for loading conditions that are off axis. The curves given for I11, I22, I12 and I23
+  are used to define a yield surface of Tsai-Wu-type that bounds the deviatoric stress tensor. Hence the elastic parameters
+  E11, E12, E22 and E23 as well as G and K must be defined in a consistent way. For the curve definitions volumetric strain
+  εv= 1 −V/V0 is used as the abscissa parameter. If the symmetric option (NSYM = 1) is used, a curve must be provided for
+  the first quadrant, but may also be defined in both the first and second quadrants. If NSYM = 0 is chosen, the curve definitions
+  for I11, I22, I12 and I23 (and IAA) must be in the first and second quadrant as shown in Figure M142-1. Tensor viscosity,
+  which is activated by a nonzero value for MU, is generally more stable than bulk viscosity. A damping coefficient less than
+  0.01 has little effect, and a value greater than 0.10 may cause numerical instabilities. NSYM = 0 0 NSYM = 1 0 Figure M142-1.
+  Differences between options NSYM = 1 and NSYM = 0.
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_SHELL_BETA'
+- '*ELEMENT_SOLID_ORTHO'
+- '*ELEMENT_TSHELL_BETA'
+- '*MAT_HONEYCOMB'
+- '*MAT_TRANSVERSELY_ISOTROPIC_CRUSHABLE_FOAM'
+- '*PART'
+notes: ''

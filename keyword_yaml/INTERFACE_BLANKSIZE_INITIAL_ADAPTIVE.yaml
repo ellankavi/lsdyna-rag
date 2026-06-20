@@ -1,0 +1,338 @@
+keyword: '*INTERFACE_BLANKSIZE_INITIAL_ADAPTIVE'
+category: INTERFACE
+pages:
+- 2687
+- 2717
+purpose: 'This keyword causes LS-DYNA to run a blank-size development calculation instead of a finite element calculation.
+  The input for this feature consists of (1) the result of a completed metal forming simulation, (2) the corresponding initial
+  blank, and (3) the desired result from the simulation in the form of a boundary curve or full mesh. From these inputs the
+  *INTERFACE_BLANKSIZE method adjusts the initial blank so that the resulting formed piece more closely matches the target.
+  The blank''s starting geometry may be systematically improved by iterating. A GUI for using this available in LSPrePost
+  as of version 4.2 under APPLICATION → Metal Forming → Blank Size/Trim line. NOTE: When this card is present, LS-DYNA does
+  not proceed to the finite element simulation.'
+cards:
+- card: '1'
+  fields:
+  - name: IOPTION
+    type: I
+    width: 10
+    default: '-2'
+    desc: 'Target curve definition input type: EQ.1: (entire) blank mesh in keyword format. EQ.2: consecutive position coordinates
+      of blank boundary loop curve in XYZ format, defined by *DEFINE_TAR- GET_BOUNDARY. The blank mesh''s normal vector and
+      the closed boundary curve are consistently oriented according to the right-hand rule, see Figure 27-2. Note the target
+      boundary curves must have enough points for a successful prediction of the initial blank size. EQ.-2: consecutive position
+      coordinates of blank boundary loop curve in XYZ format, defined by *DEFINE_TAR- GET_BOUNDARY. The blank mesh''s normal
+      vector and the closed boundary curve are consistently oriented according to the left-hand rule, see Figure 27-2. Note
+      the target boundary curves must have enough points for a successful prediction of the initial blank size. NOTE: Starting
+      with Revision 100589, curve direction is desensitized, meaning both IOPTION = 2 and IOPTION = -2 will give the same
+      results. IOPTION = 2 IOPTION = -2 mesh normal direction mesh normal direction'
+  - name: IADAPT
+    type: I
+    width: 10
+    default: '1'
+    desc: Adaptive mesh control flag. If IADAPT = 1, the number of elements in the meshes initial (FILENAME3) and simulated
+      blank (FILENAME2) can be different, so it is not necessary to use the sheet blank from the file adapt.msh (created by
+      setting IOFLAG = 1 in *CONTROL_ADAPTIVE) for the initial blank mesh.
+  - name: MAXSIZE
+    type: F
+    width: 10
+    default: '30.0'
+    desc: The maximum change in initial blank size in each iteration. It is used to limit the blank size change in each iteration
+      during mapping to avoid convergence problems when the initial blank is curved.
+  - name: REF
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag to indicate trim curve projection to a reference surface (mesh); see Figure 27-1: EQ.0: no projection. EQ.1:
+      the trim curves will be projected to the reference surface. In addition, the mesh file for the reference surface is
+      given in FILENAME4.'
+  - name: SPACE
+    type: F
+    width: 10
+    default: '2.0'
+    desc: Point spacing distance on the reference surface for the projected curve; see Figure 27-1. If the gap between two
+      neighboring points in the modified trimming curve is larger than this value, extra nodes will be added in the final
+      blank and projected to the reference surface. A smaller value should be used for large reference surface curvature.
+  - name: MAXGAP
+    type: F
+    width: 10
+    default: '30.0'
+    desc: When REF is set to 1, the nodes from the final blank will be projected to the reference surface. However, if the
+      distance between the nodes and the surface is larger than MAXGAP, the nodes will not be projected.
+  - name: ORIENT
+    type: I
+    width: 10
+    default: none
+    desc: 'A flag to control iterative optimization efficiency or to include a reference surface file for the final formed
+      blank. EQ.1: activates a new algorithm to potentially reduce the number of iterations during the iterative blank size
+      optimization loop. This activation should be used in conjunction with the keyword option SCALE_FACTOR (0.75~0.9).'
+- card: '2'
+  fields:
+  - name: FILENAME1
+    type: A80
+    width: 10
+    desc: Target input file name. When a blank mesh is used (IOPTION = 1), the keyword file must contain *NODE and *ELEMENT_SHELL
+      keywords. When using the blank boundary curve for target (|IOPTION| = 2), the file must consist of *DEFINE_TARGET_BOUNDARY.
+      See the Target Boundaries (and IGES) in the Remarks section.
+  - name: null
+    type: Final blank Card.  See "Final blank (final.k)" in Figure 27-1.
+    width: 10
+- card: '3'
+  fields:
+  - name: FILENAME2
+    type: A80
+    width: 10
+    desc: Simulated (formed or flanged) sheet blank mesh in keyword format. This mesh can be obtained from the final state
+      of any downstream process simulation.
+  - name: null
+    type: Initial blank Card.  See "Initial blank (initial.k)" in Figure 27-1.
+    width: 10
+- card: '4'
+  fields:
+  - name: FILENAME3
+    type: A80
+    width: 10
+    desc: Initial sheet blank mesh in keyword format. This can be the first state mesh from any process simulation prior to
+      FILENAME2 simulation. Set IADAPT = 1 if adaptive refinement is used in any simulation.
+  - name: null
+    type: Reference Surface Card.  See "Reference surface (ref3.k)" in Figure 27-1and
+    width: 10
+  - name: null
+    type: Example II.
+    width: 10
+- card: '5'
+  fields:
+  - name: FILENAME4
+    type: A80
+    width: 10
+    desc: Reference surface onto which adjustments to the blank's trim curves in its initial state are projected (ref3.k in
+      Figure 27-1). This surface is typically a curved extension of the initial blank and must be defined as a mesh in keyword
+      format. This file name must be defined when REF is set to 1. Also see extended reference surface for the final state
+      (formed state), FILENAME13.
+  - name: null
+    type: Reference Surface Card.  See "Reference surface (ref4.k)" in Figure 27-1 and
+    width: 10
+  - name: null
+    type: Example II.
+    width: 10
+- card: '6'
+  fields:
+  - name: FILENAME13
+    type: A80
+    width: 10
+    desc: Reference surface onto which adjustments to the blank's trim curves in its final state are projected (ref4.k in
+      Figure 27-1). This surface is typically a curved extension of the formed blank and must be defined as mesh in keyword
+      format. This file name must be defined when ORIENT is set to 2. Card Set for *INTERFACE_BLANKSIZE_INITIAL_TRIM. Initial
+      Flat blank. FILENAME5 should specify the mesh of a blank that has been refined during a subsequent forming operation.
+      FILENAME5 is usually set to the adapt.msh output. See "OP10 Initial Adapted blank mesh" in Figure 27-3.
+  - name: null
+    type: Modified initial blank boundary (trimcurves.ibo)
+    width: 10
+  - name: null
+    type: Target curves (FILENAME1, target.xyz)
+    width: 10
+  - name: null
+    type: Initial blank (FILENAME3, initial.k)
+    width: 10
+  - name: null
+    type: Final blank (FILENAME2, final.k)
+    width: 10
+  - name: null
+    type: Reference surface
+    width: 10
+  - name: null
+    type: (FILENAME4, ref3.k)
+    width: 10
+  - name: null
+    type: SPACE
+    width: 10
+- card: '1'
+  fields:
+  - name: FILENAME5
+    type: A80
+    width: 10
+    desc: Initial blank in its flat configuration with adapted mesh in keyword format. FILENAME5 usually points to an adapt.msh
+      file. For example see OP10 in Figures 27-4, 27-22 and 27-3, in which FILENAME5 is the adapt.msh from a draw-forming
+      calculation.
+  - name: null
+    type: Formed blank.  FILENAME6 specifies a dynain file from a forming simulation.  See
+    width: 10
+  - name: null
+    type: '"OP10 Final blank" in Figure 27-3.'
+    width: 10
+- card: '2'
+  fields:
+  - name: FILENAME6
+    type: A80
+    width: 10
+    desc: Final formed blank in keyword format. This is usually the dynain file corresponding to the adapt.msh file mentioned
+      above for FILENAME5; see Figures 27-4, 27-22 and 27-3.
+  - name: null
+    type: Trimmed Formed blank.  A dynain file from a trimming simulation that started with
+    width: 10
+  - name: null
+    type: the state given in FILENAME6.  See "OP20 Final blank" in Figure 27-3.
+    width: 10
+- card: '3'
+  fields:
+  - name: FILENAME7
+    type: A80
+    width: 10
+    desc: A trimmed blank in keyword format. This file should be derived from FILENAME6 as the dynain file from a trimming
+      simulation. See OP20 in Figures 27-4, 27-22 and 27-3. OP10 initial adapted blank mesh (.msh) OP10 final blank (adapted)
+      OP20 final blank (adapted around hole) OP30 Target (nearly uniform tool mesh) OP20 flat new (intermediate output) OP30
+      flat new (more mesh around hole, intermediate output) OP30 initial blank (more mesh around hole, .msh file) OP30 initial
+      blank (adapted) OP30 final blank (more mesh around hole) OP10 flat trim outline (output)) Figure 27-3. Inputs and outputs
+      (Courtesy of Metal Forming Analysis Corp.). For exposition of labels OP10, OP20, and OP30 see Figure 27-4.
+  - name: null
+    type: Trimmed Flat blank (output).  This field specifies the name for the file to which the
+    width: 10
+  - name: null
+    type: trimmed flat blank is written.  See "OP20 Flat New" in Figure 27-3.
+    width: 10
+- card: '4'
+  fields:
+  - name: FILENAME8
+    type: A80
+    width: 10
+    desc: This field specifies the name for the file in which the trimmed flat blank is to be written. See OP20 in Figures
+      27-4, 27-22 and 27-3.
+- card: '1'
+  fields:
+  - name: FILENAME9
+    type: A80
+    width: 10
+    desc: FILENAME9 should point to the blank defined by FILENAME8, as in Figures 27-4, 27-22 and 27-3.
+  - name: null
+    type: Initial blank.  FILENAME10 is the result from the first stage of a two-step process.  See,
+    width: 10
+  - name: null
+    type: for example, "OP30 Initial blank" in Figure 27-3 where FILENAME10 has been formed
+    width: 10
+  - name: null
+    type: and trimmed and refined along the way.
+    width: 10
+- card: '2'
+  fields:
+  - name: FILENAME10
+    type: A80
+    width: 10
+    desc: Initial-stage result file name. This may be extracted from d3plot files using LS-PrePost or it may be generated
+      by LS-DYNA as a dynain file. See, for example, "OP30 Initial Blank" in Figure 27-3 where FILENAME10 has been formed,
+      trimmed and refined along the way. To obtain from d3plot file the necessary mesh in keyword format using LS-PrePost4.0
+      select POST → OUTPUT → Dynain ASCII and check the box for Exclude strain and stress.
+  - name: null
+    type: Adapted Initial blank.  FILENAME11 contains a refined version of the mesh in FILENAME10.  It is expect to name the
+      adapt.msh file from some operation performed on
+    width: 10
+  - name: null
+    type: the mesh of FILENAME10.  See, for example, "OP30 Initial blank (with more mesh)" in
+    width: 10
+  - name: null
+    type: Figure 27-3, where the adapt.msh file comes from a flanging simulation.
+    width: 10
+- card: '3'
+  fields:
+  - name: FILENAME11
+    type: A80
+    width: 10
+    desc: FILENAME11 contains a refined version of the mesh in FILENAME10. FILENAME11 can be obtained from adapt.msh file
+      from the same operation performed on the mesh of FILENAME10. See, for example, "OP30 Initial Blank (with more mesh)"
+      in Figure 27-3, where the adapt.msh file comes from a flanging calculation.
+  - name: null
+    type: Refined Flat blank (output).  This field specifies the name of the file to which the
+    width: 10
+  - name: null
+    type: refined flat blank is written.  The blank's mesh is refined to exactly match the forming
+    width: 10
+  - name: null
+    type: process.  See, for example, "OP30 Flat New" in Figure 27-3.
+    width: 10
+- card: '4'
+  fields:
+  - name: FILENAME12
+    type: A80
+    width: 10
+    desc: This field specifies the name of the file to which the refined flat blank is written. The blank's mesh is refined
+      to exactly match the forming process. See, for example, "OP30 Flat New" in Figure 27-3. Card Set for *INTERFACE_BLANKSIZE_SCALE_FACTOR.
+      Scale Factor Card. Define one card for each curve. Include as many cards in the following format as desired. This input
+      ends at the next keyword ("*") card.
+- card: '1'
+  fields:
+  - name: IDCRV
+    type: I
+    width: 10
+    default: '1'
+    desc: Curve ID in the order of appearance as in FILENAME1 in the target card, as defined by *DEFINE_TARGET_BOUNDARY.
+  - name: SF
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Scale factor for the IDCRV defined above. It defines a fraction of the changes required for the predicted initial
+      blank shape. For example, if SF is set to 0.0, the corresponding IDCRV will be excluded from the calculation (although
+      the original initial curve still will be output); on the other hand, if SF is set to 1.0, full change will be applied
+      to obtain the modified initial blank that reflects the forming process. A SF of 0.5 will apply 50% of the changes required
+      to map the initial blank. This feature is especially important for inner holes that are small and hole boundary expansions
+      are large, so the predicted initial hole can avoid "crisscross" situation. An example is provided in Scale Factor and
+      Symmetric Plane. OFFX, OFFY,
+  - name: OFFX
+    type: F
+    width: 10
+    default: '0.0'
+  - name: OFFY
+    type: F
+    width: 10
+    default: '0.0'
+  - name: OFFZ
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Translational move of the target curve. This is useful when multiple target curves (e.g. holes) and formed curves
+      are far away from each other. Input values of OFFX, OFFY and OFFZ helps establish one-to-one correspondence between
+      each target curve and formed curve. OFFX.EQ.-10000.0: offset values are automatically calculated. Card Set for *INTERFACE_BLANKSIZE_SYMMETRIC_PLANE.
+      Symmetric Plane Card.'
+- card: '1'
+  fields:
+  - name: X0
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Y0
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Z0
+    type: F
+    width: 10
+    default: '0.0'
+  - name: V1
+    type: F
+    width: 10
+    default: '1.0'
+  - name: V2
+    type: F
+    width: 10
+    default: '0.0'
+  - name: V3
+    type: F
+    width: 10
+    default: '0.0'
+related:
+- '*CONTROL_ADAPTIVE'
+- '*CONTROL_FORMING_ON'
+- '*CONTROL_FORMING_ONESTEP'
+- '*CONTROL_FORMING_UNFLANG'
+- '*CONTROL_FORMING_UNFLANGING'
+- '*DEFINE_CURVE_TRIM_3D'
+- '*DEFINE_TAR'
+- '*DEFINE_TARGET_BOUNDARY'
+- '*ELEMENT_SHELL'
+- '*END'
+- '*INTERFACE_BLANK'
+- '*INTERFACE_BLANKSIZE_DEVELOPMENT'
+- '*INTERFACE_BLANKSIZE_INITIAL_ADAPTIVE'
+- '*INTERFACE_BLANKSIZE_INITIAL_TRIM'
+- '*INTERFACE_BLANKSIZE_SCALE_FACTOR'
+- '*INTERFACE_BLANKSIZE_SYMMETRIC_PLANE'
+- '*NODE'
+notes: ''

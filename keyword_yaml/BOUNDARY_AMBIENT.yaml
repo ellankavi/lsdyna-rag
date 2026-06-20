@@ -1,0 +1,68 @@
+keyword: '*BOUNDARY_AMBIENT'
+category: BOUNDARY
+pages:
+- 643
+- 645
+purpose: This command defines ALE "ambient" type element formulations (see Remarks 1, 2 and 5).
+cards:
+- card: '1'
+  fields:
+  - name: SETID
+    type: I
+    width: 10
+    default: none
+    desc: The ambient element set ID for which the thermodynamic state is being defined. The element set can be *SET_SOLID
+      for a 3D ALE model, *SET_SHELL for a 2D ALE model or *SET_BEAM for a 1D ALE model.
+  - name: MMG
+    type: I
+    width: 10
+    default: none
+    desc: ALE multi-material group ID.
+  - name: AMBTYP
+    type: I
+    width: 10
+    default: none
+    desc: 'Ambient element type: EQ.4: Pressure inflow/outflow (see Remarks 1 and 2) EQ.5: Receptor for blast load (See *LOAD_BLAST_EN-
+      HANCED)'
+  - name: SIDR
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag controlling the use of this keyword during dynamic relaxation: EQ.0: the keyword is applied during the normal
+      analysis phase'
+- card: '1'
+  fields:
+  - name: LCID1
+    type: I
+    width: 10
+    default: Rem 1
+    desc: A load curve ID for internal energy per unit reference volume (see Remark 4 and the *EOS section for details). If
+      *EOS_IDEAL_- GAS is being used, this ID refers to a temperature load curve ID.
+  - name: LCID2
+    type: I
+    width: 10
+    default: Rem 1
+    desc: Load curve ID for relative volume, vr= (vv0 ⁄ = ρ0 ρ ⁄ ). (See Remark 3 and the *EOS section for details).
+remarks: 1. Ambient Elements. The term "ambient" refers to a medium that has a predetermined thermodynamic state throughout
+  the simulation. All "ambient" elements will have their thermodynamic state reset back to this predetermined state every
+  cycle. If this state is defined using the *EOS card, then this predetermined thermodynamic state is constant throughout
+  the simulation. If it is defined with the load curves of Card 2 for AMBTYP = 4, its thermodynamic state will vary according
+  to these defined load curves. The first and last abscissa values in these curves are the birth and death times of this keyword
+  for AMBTYP = 4. "Ambient" elements are sometimes also referred to as "reservoir" elements as they may be used to simulate
+  semi-infinite region. 2. Thermodynamic State. In general, a thermodynamic state of a non-reacting and no-phase-change material
+  may be defined by 2 thermodynamic variables. By defining (a) an internal energy per unit reference volume load curve (or
+  a temperature load curve if using *EOS_IDEAL_GAS) and (b) a relative volume load curve, the pressure as a function of time
+  for this ambient part ID can be computed directly using the equation of state (*EOS_...). 3. Reference Specific Volume.
+  A reference specific volume, v0 = 1 ρ0 ⁄ , is the inverse of a reference density, ρ0. The reference density is defined as
+  the density at which the material is under a reference or nominal state. Refer to the *EOS section for a more complete explanation.
+  4. Internal Energy. The internal energy per unit reference volume may be defined as eipv0 = CvT v0 . The specific internal
+  energy (or internal energy per unit mass) is defined as CνT. 5. Related Cards. This card does not require AET to be defined
+  under *SECTION_SOLID or SECTION_ALE2D or SECTION_ALE1D card.
+related:
+- '*EOS_IDEAL_GAS'
+- '*LOAD_BLAST_EN'
+- '*SECTION_SOLID'
+- '*SET_BEAM'
+- '*SET_SHELL'
+- '*SET_SOLID'
+notes: ''

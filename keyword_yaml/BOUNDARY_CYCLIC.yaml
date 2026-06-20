@@ -1,0 +1,60 @@
+keyword: '*BOUNDARY_CYCLIC'
+category: BOUNDARY
+pages:
+- 653
+- 655
+purpose: Define nodes in boundary planes for cyclic symmetry. These boundary conditions can be used to model a segment of
+  an object that has rotational symmetry such as an impeller (see Figure 5-1). The segment boundary, denoted as a side 1 and
+  side 2, may be curved or planar. In this section, a paired list of points is defined on the sides that are to be joined.
+cards:
+- card: '1'
+  fields:
+  - name: XC
+    type: F
+    width: 10
+    default: none
+    desc: x-component axis vector of axis of rotation
+  - name: YC
+    type: F
+    width: 10
+    default: none
+    desc: y-component axis vector of axis of rotation
+  - name: ZC
+    type: F
+    width: 10
+    default: none
+    desc: z-component axis vector of axis of rotation
+  - name: NSID1
+    type: I
+    width: 10
+    default: none
+    desc: Node set ID for first boundary (side 1, see Figure 5-1).
+  - name: NSID2
+    type: I
+    width: 10
+    default: none
+    desc: Node set ID for second boundary (side 2, see Figure 5-1). Each node in this set is constrained to its corresponding
+      node in the first node set. Node sets NSID1 and NSID2 must contain the same number of nodal points. The shape of the
+      two surfaces formed by the two node sets need not be planar, but the shapes should match.
+  - name: IGLOBAL
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for repeating symmetry: EQ.0: Axisymmetric cyclic symmetry (default) EQ.1: Repeating symmetry in planes normal
+      to global X EQ.2: Repeating symmetry in planes normal to global Y EQ.3: Repeating symmetry in planes normal to global
+      Z'
+  - name: ISORT
+    type: I
+    width: 10
+    default: '0'
+    desc: Set to 1 for automatic sorting of nodes in node sets. See Remark 2.
+remarks: 1. Node Sets. Each node set should generally be boundaries of the model. Side 1 Side 1 Side 2 Side 2 Conformable
+  Interface Segment Figure 5-1. With axisymmetric cyclic symmetry, only one segment is modeled. 2. Node Sorting. Prior to
+  version 970, it was assumed that the nodes are correctly ordered within each set, that is, the nth node in NSID1 is equivalent
+  to the nth node in NSID2. In version 970 and later versions, if the ISORT flag is active, the nodes in NSID2 are automatically
+  sorted to achieve equivalence, so the nodes can be picked by the quickest available method. However, for axisymmetric cyclic
+  symmetry (IGLOBAL = 0), it is assumed that the axis passes through the origin, i.e., only globally defined axes of rotation
+  are possible.
+related:
+- '*BOUNDARY'
+notes: ''

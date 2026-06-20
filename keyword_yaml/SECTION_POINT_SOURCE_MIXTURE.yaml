@@ -1,0 +1,154 @@
+keyword: '*SECTION_POINT_SOURCE_MIXTURE'
+category: SECTION
+pages:
+- 3095
+- 3100
+purpose: This command provides (a) an element formulation for a solid ALE part of the type similar to ELFORM = 11 of *SECTION_SOLID,
+  and (b) the inlet gas injection boundary condition for multiple-gas mixture in-flow using a set of point source(s). It also
+  provides the inflator orifice geometry information. This must be used in combination with the *MAT_GAS_MIXTURE and/or *INITIAL_GAS_MIXTURE
+  card (see Remark 1).
+cards:
+- card: '1'
+  fields:
+  - name: SECID
+    type: I/A
+    width: 10
+    default: none
+    desc: Section ID. A unique number or label must be specified.
+  - name: LCIDT
+    type: I
+    width: 10
+    default: none
+    desc: Inflator gas mixture average stagnation temperature load curve ID (all gases of the mixture are assumed to have
+      the same average temperature).
+  - name: Not Used
+    type: null
+    width: 10
+  - name: LCIDVEL
+    type: I
+    width: 10
+    default: '0'
+    desc: User-defined inflator gas mixture average velocity load curve ID. If LCIDVEL = 0 or blank, LSDYNA will estimate
+      the inlet gas velocity.
+  - name: NIDLC1
+    type: I
+    width: 10
+    default: none
+  - name: NIDLC2
+    type: I
+    width: 10
+    default: none
+  - name: NIDLC3
+    type: I
+    width: 10
+    default: none
+  - name: IDIR
+    type: I
+    width: 10
+    default: '0'
+    desc: 'A flag for constraining the nodal velocity of the nodes of the ALE element containing a point source. EQ.0: ALE
+      nodes behind the point source (relative position of nodes based on the vector direction of flow of point source) will
+      have zero velocity (default). EQ.1: all ALE nodes will have velocity distributed based on energy conservation. This
+      option seems to be more robust in airbag modeling (see Remark 5). LCMDn The mass flow rate load curve ID of the nth
+      gas in the mixture. See Remark 3.'
+- card: '2'
+  fields:
+  - name: LCMD1
+    type: I
+    width: 10
+    default: none
+  - name: LCMD2
+    type: I
+    width: 10
+    default: none
+  - name: LCMD3
+    type: I
+    width: 10
+    default: none
+  - name: LCMD4
+    type: I
+    width: 10
+    default: none
+  - name: LCMD5
+    type: I
+    width: 10
+    default: none
+  - name: LCMD6
+    type: I
+    width: 10
+    default: none
+  - name: LCMD7
+    type: I
+    width: 10
+    default: none
+  - name: LCMD8
+    type: I
+    width: 10
+    default: none
+- card: '3'
+  fields:
+  - name: NODEID
+    type: I
+    width: 10
+    default: none
+    desc: The node ID(s) defining the point sources (see Remark 7).
+  - name: VECID
+    type: I
+    width: 10
+    default: none
+    desc: The vector ID defining the direction of flow at each point source.
+  - name: ORIFA
+    type: F
+    width: 10
+    default: '0.0'
+    desc: The orifice area at each point source.
+remarks: '1. Keyword Applications. This command is used to define a part that acts as the ideal gas mixture injection source.
+  The associated ALE material (gas mixture) may not be present at time zero but can be introduced (injected) into an existing
+  ALE domain. For airbag applications, the input from control volume analysis, inlet mass flow rate, ṁ(t), and, inlet stagnation
+  gas temperature, T̅̅̅gas(t) may be used as direct input for ALE analysis. If available, the user may input a load curve
+  for the gas mixture average inlet velocity. If not, LS-DYNA will estimate the inlet gas velocity. 2. Local Coordinate System.
+  In a car crash model, the inflator housing may get displaced during the impact. The 3 node IDs defines the local reference
+  coordinate system to which the point sources are attached. These 3 reference nodes may be located on a rigid body which
+  can translate and rotate as the inflator moves during the impact. This allows for the point sources to move in time. These
+  reference nodes may be used as the point sources themselves. 3. Mass Flow Rate. The gas mixture is assumed to have a uniform
+  temperature (T̅̅̅ ≈Ti) and inlet velocity. However, the species in the mixture may each have a different inlet mass flow
+  rate. 4. Model. A brief review of the concept used is presented. The total energy, et, is the sum of internal (ei) and kinetic
+  (V2 2 ⁄ ) energies (per unit mass). eT= ei+ V2 2 CVTstag= CVT+ V2 2 Tstag= T+ V2 2CV The distinction between stagnation
+  and static temperatures is shown above. CV is the constant-volume heat capacity. The gas mixture average internal energy
+  per unit mass in terms of mixture species contribution is ei= C̅VT̅̅̅ = ∑( ρi ρmixture ) CViTi i = [∑( ρi ρmixture ) CVi
+  i ] T̅̅̅ C̅V= [∑( ρi ρmixture ) CVi i ] Since we approximate T̅̅̅ ≈Ti, then gas mixture average static temperature is related
+  to the mixture average internal energy per unit mass as following T̅̅̅ = ei [∑( ρi ρmixture)CVi i ] Note that the "i" subscript
+  under "e" denotes "internal" energy, while the other "i" subscripts denote the "ith" species in the gas mixture. The total
+  mixture pressure is the sum of the partial pressures of the individual species. p̅ = ∑pi i The ideal gas EOS applies to
+  each individual species (by default) Pi= ρi(CPi−CVi)Ti 5. Energy Conservation. Generally, conservation of both momentum
+  and kinetic (KE) at the same time is impossible. Typically, internal energy (IE) is conserved and KE may not be. This may
+  result in some KE loss (hence, total energy loss). For many analyses this is tolerable, but for an airbag, a reduction of
+  the inflating potential of the inflator gas may result. In *MAT_GAS_MIXTURE computation, any kinetic energy not accounted
+  for during advection is stored in the internal energy. Therefore, no kinetic energy is lost, and the total energy of the
+  element is conserved over the advection step. This simple, ad hoc approach is not rigorously derived for the whole system
+  based on first principles. Therefore, it is not guaranteed to apply universally to all scenarios. The user must validate
+  the model with data. 6. EOS. Since ideal gas is assumed, there is no need to define the EOS for the gases in the mixture.
+  7. Point Source Location. In general, it is best to locate a point source near the center of an ALE element. Associated
+  with each point source is an area and a vector indicating flow direction. Each point source should occupy one ALE element
+  by itself, and there should be at least two empty ALE elements between any two point sources. A point source should be located
+  at least three elements away from the free surface of an ALE mesh for stability. Example 1: Consider a tank test model without
+  coupling which consists of: -a background mesh with air (PID 1 = gas 1) initially inside that mesh (tank space), and -the
+  inflator gas mixture (PID 2 consisting of inflator gases 2, 3, and 4). The mixture is represented by one AMMGID and the
+  air by another AMMGID. The tank internal space is simply modeled with an Eulerian mesh of the same volume. The tank itself
+  is not modeled thus no coupling is required. The inflator gases fill up this space mixing with the air initially inside
+  the tank. The background air (gas 1) is included in the gas mixture definition in this case because that air will participate
+  in the mixing process. Only include in the mixture those gases that actually undergo mixing (gases 1, 2, 3 and 4). Note
+  that for an airbag model, the "outside" air should not be included in the mixture (it should be defined independently) since
+  it does not participate in the mixing inside the airbag. This is shown in the next example. The nodes define the center
+  of the orifices, and the vectors define the directions of flow at these orifices. $...|....1....|....2....|....3....|....4....|....5....|....6....|....7....|....8'
+related:
+- '*ALE_MULTI'
+- '*DEFINE_VECTOR'
+- '*EOS_IDEAL_GAS'
+- '*INITIAL_GAS_MIXTURE'
+- '*INTIAL_GAS_MIXTURE'
+- '*MAT_GAS_MIXTURE'
+- '*MAT_NULL'
+- '*PART'
+- '*SECTION_SOLID'
+notes: ''

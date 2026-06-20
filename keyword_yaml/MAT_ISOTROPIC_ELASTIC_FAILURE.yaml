@@ -1,0 +1,71 @@
+keyword: '*MAT_ISOTROPIC_ELASTIC_FAILURE'
+category: MAT
+pages:
+- 242
+- 243
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density G Shear modulus
+  - name: G
+    type: F
+    width: 10
+    default: none
+  - name: SIGY
+    type: F
+    width: 10
+    default: none
+    desc: Yield stress
+  - name: ETAN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Plastic hardening modulus
+  - name: BULK
+    type: F
+    width: 10
+    default: none
+    desc: Bulk modulus
+- card: '2'
+  fields:
+  - name: EPF
+    type: F
+    width: 10
+    default: none
+    desc: Plastic failure strain
+  - name: PRF
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Failure pressure (≤ 0.0)
+  - name: REM
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Element erosion option: EQ.0.0: failed element eroded after failure. NE.0.0: element is kept, no removal except
+      by Δt below.'
+  - name: TREM
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Δt for element removal: EQ.0.0: Δt is not considered (default). GT.0.0: element eroded if element time step size
+      falls below Δt.'
+remarks: When the effective plastic strain reaches the failure strain or when the pressure reaches the failure pressure, the
+  element loses its ability to carry tension and the deviatoric stresses are set to zero, causing the material to behave like
+  a fluid. If Δt for element removal is defined, the element removal option is ignored. The element erosion option based on
+  Δt must be used cautiously with the contact options. Nodes to surface contact is recommended with all nodes of the eroded
+  brick elements included in the node list. As the elements are eroded the mass remains and continues to interact with the
+  master surface.
+related:
+- '*PART'
+notes: ''

@@ -1,0 +1,152 @@
+keyword: '*MAT_CONSTRAINED_SPR3'
+category: MAT
+pages:
+- 1667
+- 1672
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: FN
+    type: F
+    width: 10
+    desc: Rivet strength in tension (pull-out)
+  - name: FT
+    type: F
+    width: 10
+    desc: Rivet strength in pure shear
+  - name: DN
+    type: F
+    width: 10
+    desc: Failure displacement in normal direction
+  - name: DT
+    type: F
+    width: 10
+    desc: Failure displacement in tangential direction
+  - name: XIN
+    type: F
+    width: 10
+    desc: Fraction of failure displacement at maximum normal force
+  - name: XIT
+    type: F
+    width: 10
+    desc: Fraction of failure displacement at maximum tangential force
+- card: '2'
+  fields:
+  - name: ALPHA1
+    type: F
+    width: 10
+    desc: Scaling factor α1. Function ID if MODEL > 10.
+  - name: ALPHA2
+    type: F
+    width: 10
+    desc: Dimensionless parameter scaling the effective displacement
+  - name: ALPHA3
+    type: F
+    width: 10
+    desc: 'Dimensionless parameter scaling the effective displacement. The sign of ALPHA3 can be used to choose the normal
+      update procedure: GT.0: incremental update (default) LT.0: total update (recommended)'
+  - name: EXPN
+    type: F
+    width: 10
+    desc: Exponent value for load function in normal direction.
+  - name: EXPT
+    type: F
+    width: 10
+    desc: Exponent value for load function in tangential direction.
+- card: '3'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: MODEL
+    type: F
+    width: 10
+    desc: 'Material behavior and damage model (see Remarks of *CONSTRAINED_INTERPOLATION_SPOTWELD). EQ.1: SPR3 (default) EQ.2:
+      SPR4 EQ.11: same as 1 with selected material parameters as functions EQ.12: same as 2 with selected material parameters
+      as functions EQ.21: same as 11 with slight modification EQ.22: same as 12 with slight modification SPR3 cards. This
+      card is included if the SPR3 keyword option is used.'
+- card: '4'
+  fields:
+  - name: STIFF
+    type: F
+    width: 10
+    desc: Elastic stiffness. Function ID if MODEL > 10 .
+  - name: RN
+    type: F
+    width: 10
+    desc: Tensile strength factor, Rn. Function ID if MODEL > 10.
+  - name: RS
+    type: F
+    width: 10
+    desc: Shear strength factor, Rs. Function ID if MODEL > 10.
+  - name: ALPHA1
+    type: F
+    width: 10
+    desc: Scaling factor α1. Function ID if MODEL > 10.
+  - name: BETA1
+    type: F
+    width: 10
+    desc: Exponent for plastic potential β1. Function ID if MODEL > 10.
+  - name: LCF
+    type: F
+    width: 10
+    desc: Load curve or table ID. Load curve ID describing force as a function of plastic displacement, that is, F0(u̅pl).
+      Table ID describing force as a function of mode mixity (table values) and plastic displacement (curves), that is, F0(u̅pl,
+      κ).
+  - name: LCUPF
+    type: F
+    width: 10
+    desc: Load curve ID describing plastic initiation displacement as a function of mode mixity, that is, u̅0 pl(κ). Only
+      for MODEL = 1, 11, or 21.
+  - name: LCUPR
+    type: F
+    width: 10
+    desc: Load curve ID describing plastic rupture displacement as a function of mode mixity, that is, u̅f pl(κ). Only for
+      MODEL = 1, 11, or 21.
+- card: 5a
+  fields:
+  - name: STIFF2
+    type: F
+    width: 10
+    desc: Elastic shear stiffness
+  - name: STIFF3
+    type: F
+    width: 10
+    desc: Elastic bending stiffness
+  - name: STIFF4
+    type: F
+    width: 10
+    desc: Elastic torsional stiffness
+  - name: LCDEXP
+    type: F
+    width: 10
+    desc: Load curve for damage exponent as a function of mode mixity
+  - name: GAMMA
+    type: F
+    width: 10
+    desc: Scaling factor, γ1
+  - name: SROPT
+    type: F
+    width: 10
+    desc: 'Shear rotation option that defines local kinematics system: EQ.0: pure shear does not create normal component (default).
+      EQ.1: pure shear creates normal component.'
+related:
+- '*CONSTRAINED_INTERPOLATION_SPOTWELD'
+- '*CONSTRAINED_SPR2'
+- '*MAT_CONSTRAINED_SPR2'
+- '*PART'
+notes: ''

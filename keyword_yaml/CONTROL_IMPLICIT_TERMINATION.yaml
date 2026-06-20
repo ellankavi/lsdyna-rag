@@ -1,0 +1,53 @@
+keyword: '*CONTROL_IMPLICIT_TERMINATION'
+category: CONTROL
+pages:
+- 1523
+- 1524
+purpose: Specify termination criteria for implicit transient simulations.
+cards:
+- card: '1'
+  fields:
+  - name: DELTAU
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Terminate based on relative total displacement in the Euclidean norm. GT.0.0: terminate when displacement in the
+      Euclidean norm for last time step relative to the total displacement in the Euclidean norm is less than DELTAU.'
+  - name: DELTA1
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Terminate based on relative total displacement in the max norm. GT.0.0: terminate when displacement in the max
+      norm for last time step relative to the total displacement in the max norm is less than DELTAU.'
+  - name: KETOL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Terminate based on kinetic energy GT.0.0: terminate when kinetic energy drops below KETOL for NSTEP consecutive
+      implicit time steps.'
+  - name: IETOL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Terminate based on internal energy GT.0.0: terminate when internal energy drops below IETOL for NSTEP consecutive
+      implicit time steps.'
+  - name: TETOL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Terminate based on total energy GT.0.0: terminate when total energy drops below TETOL for NSTEP consecutive implicit
+      time steps.'
+  - name: NSTEP
+    type: I
+    width: 10
+    default: '3'
+    desc: Number of steps used in the early termination tests for kinetic, internal, and total energy.
+  - name: ABSTOL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Terminate based on absolute total displacement in the Euclidean norm. GT.0.0: terminate when displacement in the
+      Euclidean norm for last time step is less than ABSTOL.'
+remarks: For some implicit applications it is useful to terminate when there is no change in displacement or low energy. This
+  keyword provides the ability to specify such a stopping criteria to terminate the simulation prior to ENDTIM.
+notes: ''

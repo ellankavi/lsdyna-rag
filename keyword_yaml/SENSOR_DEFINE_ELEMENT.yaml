@@ -1,0 +1,68 @@
+keyword: '*SENSOR_DEFINE_ELEMENT'
+category: SENSOR
+pages:
+- 3162
+- 3164
+purpose: Define a strain gage type element sensor that checks the stress, strain, or resultant force of an element or element
+  set.
+cards:
+- card: '1'
+  fields:
+  - name: SENSID
+    type: I
+    width: 10
+    desc: Sensor ID
+  - name: ETYPE
+    type: A
+    width: 10
+    desc: 'Element type. Available options include: EQ.BEAM: Beam element EQ.SHELL: Shell element EQ.SOLID: Solid element
+      EQ.DISC-ELE: Discrete element EQ.SEATBELT: Seatbelt element EQ.TSHELL: Thick shell element'
+  - name: ELEMID
+    type: I
+    width: 10
+    desc: Element ID or element set ID when the SET keyword option is active. In the case of the SET keyword option, a positive
+      ELEMID requires all elements in set ELEMID to meet the switch condition to switch the status of related *SENSOR_SWITCH.
+      If ELEMID is negative, the status of related *SENSOR_SWITCH will be changed if at least one of elements in set "-ELEMID"
+      meets the switch condition.
+  - name: COMP
+    type: A
+    width: 10
+    desc: 'Component type. The definition of component, and its related coordinate system, is consistent with that of elout.
+      Leave blank for discrete elements. Available options for elements other than discrete element include: EQ.XX: x-normal
+      component for shells and solids EQ.YY: y-normal component for shells and solids EQ.ZZ: z-normal component for shells
+      and solids EQ.XY: xy-shear component for shells and solids EQ.YZ: yz-shear component for shells and solids EQ.ZX: zx-shear
+      component for shells and solids EQ.AXIAL: Axial EQ.SHEARS: Local s-direction EQ.SHEART: Local t-direction'
+  - name: CTYPE
+    type: A
+    width: 10
+    desc: 'Sensor type: EQ.STRAIN: Strain component for shells and solids EQ.STRESS: Stress component for shells and solids
+      EQ.FORCE: Force resultants for beams, seatbelt, or translational discrete element; moment resultant for rotational discrete
+      element EQ.MOMENT: Moment resultants for beams EQ.DLEN: Change in length for discrete or seatbelt element EQ.FAIL: Failure
+      of element, sensor value = 1 when element fails, = 0 otherwise.'
+  - name: LAYER
+    type: A/I
+    width: 10
+    desc: 'Layer of integration point in shell or thick shell element. Options include: EQ.BOT: Component at lower surface
+      meaning the integration point with the smallest through-the-thickness local coordinate EQ.TOP: Component at upper surface
+      meaning the integration point with the largest through-the-thickness local coordinate When CTYPE = STRESS, LAYER could
+      be an integer i to monitor the stress of the ith integration point. SF, PWR Optional parameters, scale factor and power,
+      for users to adjust the resultant sensor value. The resultant sensor value is [SF × (Original Value)]PWR'
+  - name: SF
+    type: R
+    width: 10
+  - name: PWR
+    type: R
+    width: 10
+- card: '2'
+  fields:
+  - name: SETOPT
+    type: A
+    width: 10
+    desc: 'Option to process set of data when SET option is specified. More details can be found in *SENSOR_DEFINE_NODE_SET.
+      When SETOPT is defined, a single value will be reported and only positive ELEMID is allowed. The single reported value
+      could be: EQ.AVG: The average value of the dataset EQ.MAX: The maximum value of the dataset EQ.MIN: The minimum value
+      of the dataset EQ.SUM: The sum of the dataset'
+related:
+- '*SENSOR_DEFINE_NODE_SET'
+- '*SENSOR_SWITCH'
+notes: ''

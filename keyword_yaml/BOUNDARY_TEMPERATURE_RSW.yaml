@@ -1,0 +1,130 @@
+keyword: '*BOUNDARY_TEMPERATURE_RSW'
+category: BOUNDARY
+pages:
+- 739
+- 742
+purpose: Define temperature boundary conditions within an ellipsoidal region of the solid or shell structure. Temperatures
+  are prescribed to nodes found in a region defined by this keyword. The boundary condition is tailored to represent the so-called
+  weld nuggets evolving during resistive spot welding (RSW) processes. It is applicable for a thermal or coupled thermal/structural
+  analysis.
+cards:
+- card: '1'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    default: none
+    desc: Node Set ID; see *SET_NODE_OPTION.
+  - name: OPTION
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Option for heat affected zone around the weld nugget: EQ.0: no heat affected zone EQ.1: ellipsoidal region considered'
+  - name: NID1
+    type: I
+    width: 10
+    default: none
+    desc: Node defining the tail of the orientation vector (axis of rotation of the ellipsoidal region) and the base for positioning
+      of the nugget. See Remarks 1 and 2.
+  - name: NID2
+    type: I
+    width: 10
+    default: none
+    desc: Node defining the head of the orientation vector (axis of rotation of the ellipsoidal region). See Remarks 1 and
+      2.
+  - name: TDEATH
+    type: F
+    width: 10
+    default: '1020'
+    desc: Deactivation time for temperature boundary condition. At this point in time the temperature constraint is removed.
+  - name: TBIRTH
+    type: F
+    width: 10
+    default: '0.'
+    desc: Activation time for temperature boundary condition. Before this point in time the temperature constraint is ignored.
+  - name: LOC
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Application of surface for thermal shell elements; see parameter, THSHEL, in the *CONTROL_SHELL input: EQ.-1: lower
+      surface of thermal shell element EQ.0: middle surface of thermal shell element EQ.1: upper surface of thermal shell
+      element'
+- card: '2'
+  fields:
+  - name: DIST
+    type: F
+    width: 10
+    default: '0.'
+    desc: Position of center of nugget on the axis of rotation. Parameter defines the distance to NID1 along the orientation
+      vector. See Remark 1.
+  - name: H1
+    type: F
+    width: 10
+    default: '0.'
+    desc: Half width h1 of nugget in the lower half, meaning in direction to NID1. See Remark 2.
+  - name: H2
+    type: F
+    width: 10
+    default: '0.'
+    desc: Half width h2 of nugget in the upper half, meaning in direction to NID2. See Remark 2. R Radius rweld of the nugget
+      in surface normal to orientation vector. See Remark 2.
+  - name: R
+    type: F
+    width: 10
+    default: '0.'
+  - name: TEMPC
+    type: F
+    width: 10
+    default: '0.'
+    desc: Temperature multiplier at the center of the nugget. See Remark 3.
+  - name: TEMPB
+    type: F
+    width: 10
+    default: '0.'
+    desc: Temperature multiplier at the boundary of the nugget. See Remark 3.
+  - name: LCIDT
+    type: I
+    width: 10
+    default: none
+- card: '3'
+  fields:
+  - name: HZ1
+    type: R
+    width: 10
+    default: '0.'
+    desc: Half width hz1 of heat affected zone in the lower half, meaning in direction to NID1. Only active for OPTION = 1.
+      See Remark 4.
+  - name: HZ2
+    type: F
+    width: 10
+    default: '0.'
+    desc: Half width hz2 of heat affected zone in the upper half, meaning in direction to NID1. Only active for OPTION = 1.
+      See Remark 4.
+  - name: RZ
+    type: F
+    width: 10
+    default: '0.'
+    desc: Radius rhaz of the heat affected zone in surface normal to orientation vector. See Remark 4.
+  - name: TEMPZB
+    type: R
+    width: 10
+    default: '0.'
+remarks: 1. Positioning. The position of the center of the nugget is defined starting from a base node (NID1). It is then
+  translated by a distance DIST along the orientation vector v of the nugget. Vector v points from NID1 to NID2. See Figure
+  5-8. 2. Geometry of the Nugget. Orientation vector v defines the axis of rotational symmetry for the ellipsoidal region,
+  which reflects the weld nugget. The radius around this axis is defined by rweld. The nugget consists of two half ellipsoids
+  of possibly different height. The lower half, i.e. the half between NID1 rweld v h1 h2 NID1 NID2 DIST Figure 5-8. Example
+  of geometry for OPTION = 0 and the center, has a height of h1, wheras the upper half has a height of h2. See Figure 5-8.
+  3. Prescribing Temperature Values. Temperatures at the boundary and the center of the nugget can be prescribed. In between
+  a quadratic interpolation is used. For this temperature boundary condition activation and deactivation times can be defined
+  and a load curve allows defining the temperatures as function of time within this time span. The abscissa of the load curve
+  is expected to be normalized to range between 0. (activation) and 1. (deactivation). 4. Heat affected Zone. With parameter
+  OPTION = 1 the boundary condition expands on a heat affected zone that has the same general shape definition as the weld
+  nugget described in Remark 2. The dimensions are here given by rhaz, hz1, and hz2. See Figure 5-9. The temperature values
+  at the boundary of the heat affected zone can be prescribed. A linear interpolation is used between the boundary temperatures
+  of the nugget and the boundary temperature of the heat affected zone to define the temperatures inside this zone. Figure
+  5-9. Example of geometry with OPTION = 1 (heat affected zone) DIST NID1 NID2 rweld rhaz h1 h2 hz1 hz2 v
+related:
+- '*CONTROL_SHELL'
+- '*SET_NODE_OPTION'
+notes: ''

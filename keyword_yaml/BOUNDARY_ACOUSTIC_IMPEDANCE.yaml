@@ -1,0 +1,39 @@
+keyword: '*BOUNDARY_ACOUSTIC_IMPEDANCE'
+category: BOUNDARY
+pages:
+- 634
+- 634
+purpose: Define a segment set to prescribe the acoustic impedance of acoustic volume element (type 8 and type 14 solid elements)
+  faces.
+cards:
+- card: '1'
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    default: none
+    desc: Segment set ID, see *SET_SEGMENT
+  - name: ZEE
+    type: F
+    width: 10
+    default: none
+    desc: Value of the acoustic impedance ρc
+remarks: 1. Stability of Solutions. The effect of the boundary impedance on the acoustic cavity response is incorporated in
+  the forcing vector. Solutions are conditionally stable; low values of impedance relative to the impedance of the *MAT_-
+  ACOUSTIC elements cause instabilities. Reducing the factor of safety on the time step extends the range of applicability;
+  however, it is recommended that pressure release conditions be handled by leaving the boundary free rather than by providing
+  a relatively low boundary acoustic impedance value. If the boundary impedance value is less than 25 percent of the *MAT_ACOUSTIC
+  impedance, LS-DYNA displays a warning. A value less than 1 percent of the *MAT_ACOUSTIC impedance is considered to be an
+  error. 2. Nonreflecting Entrant Boundary Condition. A nonreflecting entrant boundary condition is assumed when on the same
+  segments both *LOAD_- SEGMENT sets pressures and *BOUNDARY_ACOUSTIC_IMPEDANCE is defined. The pressures in the LOAD_SEGMENT_SET
+  definition are treated as incoming incident pressure. Pressure waves within the *MAT_ACOUSTIC domain striking this boundary
+  will exit the model. In contrast, a *LOAD_SEG- MENT_SET on *MAT_ACOUSTIC volume faces in the absence of *BOUND- ARY_ACOUSTIC_IMPEDANCE
+  acts as a time-dependent, total pressure constraint. Pressure waves within the *MAT_ACOUSTIC domain striking this boundary
+  will be reflected back into the model.
+related:
+- '*BOUND'
+- '*BOUNDARY'
+- '*LOAD_SEG'
+- '*MAT_ACOUSTIC'
+- '*SET_SEGMENT'
+notes: ''

@@ -1,0 +1,53 @@
+keyword: '*DEFINE_FABRIC_ASSEMBLIES'
+category: DEFINE
+pages:
+- 2049
+- 2050
+purpose: Define lists of part sets to properly treat fabric bending between parts.
+cards:
+- card: '1'
+  fields:
+  - name: SPID1
+    type: I
+    width: 10
+    default: '0'
+  - name: SPID2
+    type: I
+    width: 10
+    default: '0'
+  - name: SPID3
+    type: I
+    width: 10
+    default: '0'
+  - name: SPID4
+    type: I
+    width: 10
+    default: '0'
+  - name: SPID5
+    type: I
+    width: 10
+    default: '0'
+  - name: SPID6
+    type: I
+    width: 10
+    default: '0'
+  - name: SPID7
+    type: I
+    width: 10
+    default: '0'
+  - name: SPID8
+    type: I
+    width: 10
+    default: '0'
+remarks: The materials *MAT_FABRIC and *MAT_FABRIC_MAP are equipped with an optional coating feature to model the fabric's
+  bending resistance. See the related parameters ECOAT, SCOAT and TCOAT on these material model manual entries. The default
+  behavior for these coatings, which this keyword changes, excludes T- interesections, and, furthermore requires that all
+  fabric elements must have a consistently oriented normal vector. In Figure 16-38, the left connection of fabric elements
+  is permitted by the default functionality while the right one is not. However, with using this keyword the proper bending
+  treatment for the right connectivity can be activated by adding the following input to the deck 1 2 1 2 3 Figure 16-38.
+  Bending in fabric, intended use of *DEFINE_FABRIC_ASSEM- BLIES. The numbers indicate the parts the elements belong to.
+related:
+- '*DEFINE_FABRIC_ASSEM'
+- '*MAT_FABRIC_MAP'
+- '*SET_PART_LIST'
+notes: ''

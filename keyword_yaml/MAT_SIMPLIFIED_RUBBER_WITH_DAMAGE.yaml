@@ -1,0 +1,103 @@
+keyword: '*MAT_SIMPLIFIED_RUBBER_WITH_DAMAGE'
+category: MAT
+pages:
+- 1205
+- 1208
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A8
+    width: 10
+    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: K
+    type: F
+    width: 10
+  - name: MU
+    type: F
+    width: 10
+    desc: Damping coefficient. G Shear modulus for frequency independent damping. Frequency independent damping is based of
+      a spring and slider in series. The critical stress for the slider mechanism is SIGF defined below. For the best results,
+      the value of G should be 250-1000 times greater than SIGF.
+  - name: G
+    type: F
+    width: 10
+  - name: SIGF
+    type: F
+    width: 10
+    desc: Limit stress for frequency independent, frictional, damping.
+- card: '2'
+  fields:
+  - name: SGL
+    type: F
+    width: 10
+    desc: Specimen gauge length
+  - name: SW
+    type: F
+    width: 10
+    desc: Specimen width
+  - name: ST
+    type: F
+    width: 10
+    desc: Specimen thickness LC/TBID Load curve ID or table ID, see *DEFINE_TABLE, defining the force versus actual change
+      in the gauge length. If SGL, SW, and ST are set to unity (1.0), then curve LC is also engineering stress versus engineering
+      strain. If the table definition is used, a family of curves is defined for discrete strain rates. The curves should
+      cover the complete range of expected response, including both compressive (negative values) and tensile (positive values)
+      regimes.
+  - name: LC / TBID
+    type: F
+    width: 10
+  - name: TENSION
+    type: F
+    width: 10
+    desc: 'Parameter that controls how the rate effects are treated. Applicable to the table definition. EQ.-1.0: rate effects
+      are considered during tension and compression loading, but not during unloading, EQ.0.0: rate effects are considered
+      for compressive loading only, EQ.1.0: rate effects are treated identically in tension and compression.'
+  - name: RTYPE
+    type: F
+    width: 10
+    desc: 'Strain rate type if a table is defined: EQ.0.0: true strain rate, EQ.1.0: engineering strain rate'
+  - name: AVGOPT
+    type: F
+    width: 10
+    desc: 'Averaging option determine strain rate to reduce numerical noise. EQ.0.0: simple average of twelve time steps,
+      EQ.1.0: running 12 point average.'
+- card: '3'
+  fields:
+  - name: LCUNLD
+    type: F
+    width: 10
+    desc: Load curve, see *DEFINE_CURVE, defining the force versus actual change in the gauge length during unloading. The
+      unload curve should cover exactly the same range as LC (or as the first curve of table TBID) and its end points should
+      have identical values, i.e., the combination of LC (or as the first curve of table TBID) and LCUNLD describes a complete
+      cycle of loading and unloading.
+  - name: REF
+    type: F
+    width: 10
+    desc: 'Use reference geometry to initialize the stress tensor. The reference geometry is defined by the keyword:*INITIAL_FOAM_-
+      REFERENCE_GEOMETRY (see there for more details). EQ.0.0: off, EQ.1.0: on.'
+  - name: STOL
+    type: F
+    width: 10
+    desc: Tolerance in stability check, see remark 2.
+remarks: 1. The LOG_LOG_INTERPOLATION option interpolates the strain rate effect in the table TBID using log-log interpolation.
+  2. Bad choice of curves for the stress-strain response may lead to an unstable model, and there is an option to check this
+  to a certain tolerance level, see dimensionless parameter STOL. The check is done by examining the eigenvalues of the tangent
+  modulus at selected stretch points and a warning message is issued if an eigenvalue is less than –STOL × BULK, where BULK
+  indicates the bulk modulus of the material. For STOL < 0 the check is disabled, otherwise it should be chosen with care,
+  a too small value may detect instabilities that are insignificant in practice. To avoid significant instabilities it is
+  recommended to use smooth curves, at best the curves should be continuously differentiable, in fact for the incompressible
+  case, a sufficient condition for stability is that the stress-stretch curve S(λ) can be written as S(λ) = H(λ) − H( 1 √λ
+  ) λ√λ where H(λ) is a function with H(1) = 0 and H′(λ) > 0.
+related:
+- '*DEFINE_CURVE'
+- '*DEFINE_TABLE'
+- '*INITIAL_FOAM'
+- '*MAT_181'
+- '*MAT_SIMPLIFIED_RUBBER_WITH_DAMAGE'
+notes: ''

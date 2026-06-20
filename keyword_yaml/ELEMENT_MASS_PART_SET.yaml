@@ -1,0 +1,49 @@
+keyword: '*ELEMENT_MASS_PART_SET'
+category: ELEMENT
+pages:
+- 2292
+- 2293
+purpose: Define additional non-structural mass to be distributed by an area (shell) / volume (solid) or mass weighted distribution
+  to all nodes of a given part, or part set, ID. As an option, the total mass can be defined and the additional non-structural
+  mass is computed. This option applies to all part IDs defined by shell, tshell and solid elements.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 8
+    default: none
+    desc: Part or part set ID if the SET option is active. A unique number must be used.
+  - name: ADDMASS
+    type: F
+    width: 8
+    default: '0.'
+    desc: Added translational mass to be distributed to the nodes of the part ID or part set ID. Set to zero if FINMASS is
+      nonzero. Since the additional mass is not included in the time step calculation of the elements in the PID or SID, ADDMASS
+      must be greater than zero if FINMASS is zero. Multiple applications of mass using the SET option are treated by the
+      additional masses being summed. For multiple mass applications to the same PID (<BLANK> option), only the last definition
+      is used.
+  - name: FINMASS
+    type: F
+    width: 16
+    default: '0.'
+    desc: Final translational mass of the part ID or part set ID. The total mass of the PID or SID is computed and subtracted
+      from the final mass of the part or part set to obtain the added translational mass, which must exceed zero. Set FINMASS
+      to zero if ADDMASS is nonzero. FINMASS is available in the R3 release of version 971.
+  - name: LCID
+    type: I
+    width: 8
+    default: '0'
+    desc: Optional load curve ID to scale the added mass at time = 0. This curve defines the scale factor as a function versus
+      time. The curve must start at unity at t= 0. This option applies to deformable bodies only.
+  - name: MWD
+    type: I
+    width: 8
+    default: '0'
+    desc: 'Optional flag for mass-weighted distribution, valid for SET option only: EQ.0: non-structural mass is distributed
+      by area (shell) / volume (solid) weighted distribution, EQ.1: non-structural mass is distributed by mass weighted, area
+      × density × thickness (shell) / volume × density (solid), distribution. Mixed uses with MWD for the same part should
+      be avoided.'
+related:
+- '*ELEMENT_MASS'
+notes: ''

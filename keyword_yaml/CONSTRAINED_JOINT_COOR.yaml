@@ -1,0 +1,217 @@
+keyword: '*CONSTRAINED_JOINT_COOR'
+category: CONSTRAINED
+pages:
+- 867
+- 875
+purpose: Define a joint between two rigid bodies; see Figures 10-14 through 10-27 of the *CONSTRAINED_JOINT section. The connection
+  coordinates are given instead of the nodal point IDs required in the previous section, *CONSTRAINED_JOINT_{OPTION}. Nodes
+  are automatically generated for each coordinate and are constrained to the rigid body. Where coincident nodes are expected
+  in the initial configuration, only one connection coordinate is needed since the connection coordinate for the second node,
+  if given, is ignored. The created nodal IDs are chosen to exceed the maximum user ID. The coordinates of the joint nodes
+  are specified on Cards 2 - 7. The input which follows
+cards:
+- card: '1'
+  fields:
+  - name: RBID_A
+    type: I
+    width: 10
+    desc: Part ID of rigid body A. See Remark 2.
+  - name: RBID_B
+    type: I
+    width: 10
+    desc: Part ID of rigid body B. See Remark 2.
+  - name: RPS
+    type: F
+    width: 10
+    desc: Relative penalty stiffness (default = 1.0). See Remark 1.
+  - name: DAMP
+    type: F
+    width: 10
+    desc: 'Damping scale factor on default damping value. (Revolute and Spherical Joints): EQ.0.0: default is set to 1.0,
+      GT.0.0 and LE.0.01: no damping is used.'
+  - name: TMASS
+    type: F
+    width: 10
+    desc: Lumped translational mass. The mass is equally split between the first points defined for rigid bodies A and B.
+      See Remark 3.
+  - name: RMASS
+    type: F
+    width: 10
+    desc: Lumped rotational inertia. The inertia is equally split between the first points defined for rigid bodies A and
+      B. See Remark 3.
+- card: '2'
+  fields:
+  - name: X1
+    type: F
+    width: 10
+  - name: Y1
+    type: F
+    width: 10
+  - name: Z1
+    type: F
+    width: 10
+- card: '3'
+  fields:
+  - name: X2
+    type: F
+    width: 10
+  - name: Y2
+    type: F
+    width: 10
+  - name: Z2
+    type: F
+    width: 10
+- card: '4'
+  fields:
+  - name: X3
+    type: F
+    width: 10
+  - name: Y3
+    type: F
+    width: 10
+  - name: Z3
+    type: F
+    width: 10
+- card: '5'
+  fields:
+  - name: X4
+    type: F
+    width: 10
+  - name: Y4
+    type: F
+    width: 10
+  - name: Z4
+    type: F
+    width: 10
+- card: '6'
+  fields:
+  - name: X5
+    type: F
+    width: 10
+  - name: Y5
+    type: F
+    width: 10
+  - name: Z5
+    type: F
+    width: 10
+- card: '7'
+  fields:
+  - name: X6
+    type: F
+    width: 10
+  - name: Y6
+    type: F
+    width: 10
+  - name: Z6
+    type: F
+    width: 10
+- card: '8'
+  fields:
+  - name: PARM
+    type: F
+    width: 10
+    default: none
+    desc: 'Parameter, which is a function of joint type:'
+  - name: LCID
+    type: I
+    width: 10
+    default: '0'
+    desc: Define load curve ID for MOTOR joints.
+  - name: TYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Define integer flag for MOTOR joints as follows: EQ.0: translational/rotational velocity EQ.1: translational/rotational
+      acceleration EQ.2: translational/rotational displacement'
+  - name: R1
+    type: F
+    width: 10
+    default: see_below
+    desc: Radius, R1, for the gear and pulley joint type. If left undefined, nodal points 5 and 6 are assumed to be on the
+      outer radius. R1 is the moment arm that goes into calculating the joint reaction forces. The ratio R2 R1 ⁄ gives the
+      transmitted moments, but not the forces. The force is moment divided by distance R1. Local Card. Additional card for
+      LOCAL keyword option.
+- card: '9'
+  fields:
+  - name: RAID
+    type: I
+    width: 10
+    default: '0'
+    desc: Rigid body or accelerometer ID. The force resultants are output in the local system of the rigid body or accelerometer.
+  - name: LST
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for local system type: EQ.0: rigid body EQ.1: accelerometer'
+- card: '10'
+  fields:
+  - name: CID
+    type: I
+    width: 10
+    default: global
+    desc: 'Coordinate ID for resultants in the failure criteria. EQ.0: global coordinate system'
+  - name: TFAIL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Time for joint failure. EQ.0.0: joint never fails.'
+  - name: COUPL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Coupling between the force and moment failure criteria: LE.0.0: failure criteria are identical to that of spotwelds.
+      GT.0.0: the force and moment results are considered independently. See the remarks in *CONSTRAINED_- JOINT_{OPTION}.'
+- card: '11'
+  fields:
+  - name: NXX
+    type: F
+    width: 10
+    default: '0.'
+    desc: 'Axial force resultant NXXF at failure. EQ.0.0: failure due to this component is not considered.'
+  - name: NYY
+    type: F
+    width: 10
+    default: '0.'
+    desc: 'Force resultant NYYF at failure. EQ.0.0: failure due to this component is not considered.'
+  - name: NZZ
+    type: F
+    width: 10
+    default: '0.'
+    desc: 'Force resultant NZZF at failure. EQ.0.0: failure due to this component is not considered.'
+  - name: MXX
+    type: F
+    width: 10
+    default: '0.'
+    desc: 'Torsional moment resultant MXXF at failure. EQ.0.0: failure due to this component is not considered.'
+  - name: MYY
+    type: F
+    width: 10
+    default: '0.'
+    desc: 'Moment resultant MYYF at failure. EQ.0.0: failure due to this component is not considered.'
+  - name: MZZ
+    type: F
+    width: 10
+    default: '0.'
+    desc: 'Moment resultant MZZF at failure. EQ.0.0: failure due to this component is not considered.'
+remarks: 1. Penalty Method. When the penalty method is used (see *CONTROL_RIGID), at each time step, the relative penalty
+  stiffness is multiplied by a function dependent on the step size to give the maximum stiffness that will not destroy the
+  stability of the solution. LS-DYNA's explicit time integrator can become unstable when the penalty stiffness is too large.
+  If instabilities occur, the recommended way to eliminate these problems is to decrease the time step or reduce the scale
+  factor on the penalties. 2. Joint Nodes. The coordinates specified in this formulation are used to generate up to six nodes
+  and assign them to the appropriate rigid body for updating. RBID_A updates coordinates 1, 3, and 5, while RBID_B updates
+  coordinates 2, 4, and 6. There is no method for LS-DYNA to detect when the wrong bodies are assigned, and therefore the
+  user has to make sure that the ordering of RBID_A and RBID_B is correct. For some joints, such as the spherical joint, the
+  coordinate points are the same and the ordering does not matter. However, for others, such as the rack and pinion, the ordering
+  is critical. 3. Mass and Inertia. Unless the rigid bodies are massless, or nearly massless, there is usually no need to
+  add mass or inertia to the rigid bodies, and TMASS and RMASS may be safely set to zero. Specifying values that are larger
+  than necessary may perturb the motion of the bodies and result in significant errors. Since the masses and inertias are
+  included in the mass calculations in the output, the values should be set to zero if the masses and inertia tensors are
+  to be used outside of LS-DYNA.
+related:
+- '*CONSTRAINED_JOINT_COOR_CONSTANT_VELOCITY'
+- '*CONSTRAINED_JOINT_COOR_CYLINDRICAL'
+- '*CONSTRAINED_JOINT_COOR_ROTATIONAL_MOTOR'
+- '*CONSTRAINED_JOINT_COOR_TRANSLATIONAL'
+- '*CONSTRAINED_JOINT_COOR_TYPE'
+- '*CONTROL_RIGID'
+notes: ''

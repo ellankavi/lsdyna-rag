@@ -1,0 +1,43 @@
+keyword: '*BOUNDARY_ACOUSTIC_COUPLING'
+category: BOUNDARY
+pages:
+- 631
+- 633
+purpose: This keyword provides fluid-structure coupling when the fluid is modeled with *MAT_ACOUSTIC and solid formulation
+  8 or 14, and the nodes of the fluid at the fluid-structure interface are not merged/shared with nodes of the structure.
+  If acoustic fluid exists on one side of a structural surface and the nodes of the fluid and structure are merged/shared
+  at the interface, this keyword is not required. Coupling between an acoustic fluid and a structural surface occurs automatically
+  when nodes are shared at the interface.
+cards:
+- card: '1'
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    default: none
+    desc: Segment set ID, see *SET_SEGMENT. This set defines the structural segments being coupled to the acoustic elements.
+remarks: '1. Stability Condition. For the stability of the acoustic-structure coupling, the following condition must be satisfied:
+  2ρaD ρsts < 5 , where ρa is the density of the acoustic medium, D is the total thickness of the acoustic elements adjacent
+  to the structural element, ρs is the density, and ts is the thickness of the structural shell element. If the structural
+  element is a solid or thick shell element, then ts should be half the thickness of the element. If coupling is on both sides
+  of the structural elements, then ts should also be half the thickness of the structural element. 2. Mismatched Coupling
+  and Orientation. In mismatched coupling, free fluid faces are considered for coupling with the structural segments if they
+  are near one another and if they face each other. Faces and segments that differ in orientation by more than 45 degrees
+  are excluded. In regions of high curvature, the surfaces, therefore, need to be more similar than when the surfaces are
+  flat. If a fluid face couples with any structural segment, then all four integration points on the fluid face must couple
+  with some structural segment. Fluid faces may not be partially coupled. Structural segments are allowed to be partially
+  coupled. 3. Mismatched Coupling Output Files. The mismatched coupling process dumps two LS-DYNA files that can be imported
+  into LS-PrePost for review of the results of the coupling process. The file bac_str_coupling.dyn contains shell elements
+  where structural segments have coupled with the fluid and mass elements at structural integration points with coupling.
+  When the messag file indicates that some structural segments have partial coupling, this file can be used to check the unconnected
+  segment integration points. The file bac_flu_coupling.dyn contains shell elements where free fluid faces have coupled with
+  the structural segments and mass elements at free fluid face integration points with coupling. These files are only for
+  visualization of the coupling and serve no other purpose. 4. Mismatched Coupling Excludes *MAT_ACOUSTIC. The free surface
+  given on *MAT_090 is excluded from the mismatched coupling logic. If there are multiple fluid regions with different free
+  surfaces, then those regions should be given different material IDs.'
+related:
+- '*BOUNDARY'
+- '*MAT_090'
+- '*MAT_ACOUSTIC'
+- '*SET_SEGMENT'
+notes: ''

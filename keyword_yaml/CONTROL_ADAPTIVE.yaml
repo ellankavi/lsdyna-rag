@@ -1,0 +1,271 @@
+keyword: '*CONTROL_ADAPTIVE'
+category: CONTROL
+pages:
+- 1175
+- 1197
+purpose: Activate adaptive meshing for applications, such as sheet metal forming or bulk metal forming. The field ADPOPT in
+  *PART identifies the part(s) whose mesh to be adapted, and to some existent the type of adaptivity applied. The field ADPOPT
+  in this keyword, *CONTROL_ADAPTIVE, (not to be confused with ADPOPT in *PART) also helps determine the type of mesh adaptivity
+  to perform.
+cards:
+- card: 1a
+  fields:
+  - name: ADPFREQ ADPTOL
+    type: F
+    width: 10
+    default: none
+  - name: ADPOPT
+    type: F
+    width: 10
+    default: '1020'
+    desc: Adaptive options. ADPOPT 1, 2 and 4 refer to h-adaptivity for shells.
+  - name: MAXLVL
+    type: I
+    width: 10
+    default: '1'
+    desc: Maximum number of refinement levels. Values of 1, 2, 3, 4, ... allow a maximum of 1, 4, 16, 64, ... shells, respectively,
+      to be created for each original shell. The refinement level can be overridden by
+  - name: TBIRTH
+    type: I
+    width: 10
+    default: '3'
+  - name: TDEATH
+    type: F
+    width: 10
+    default: '0.0'
+  - name: LCADP
+    type: F
+    width: 10
+    default: '1020'
+  - name: IOFLAG
+    type: I
+    width: 10
+    default: '0'
+  - name: null
+    type: I
+    width: 10
+    default: '0'
+- card: 1b
+  fields:
+  - name: ADPFREQ
+    type: F
+    width: 10
+    default: none
+    desc: Time interval between adaptive refinements; see Figures 12-1 and 12-2.
+  - name: ADPOPT
+    type: I
+    width: 10
+    default: '1'
+    desc: Adaptive options. ADPOPT 1, 2 and 4 refer to h-adaptivity for shells.
+  - name: TBIRTH
+    type: F
+    width: 10
+    default: '0.0'
+  - name: TDEATH
+    type: F
+    width: 10
+    default: '1020'
+  - name: LCADP
+    type: I
+    width: 10
+    default: '0'
+- card: 1c
+  fields:
+  - name: ADPFREQ ADPTOL
+    type: F
+    width: 10
+    default: none
+  - name: ADPOPT
+    type: F
+    width: 10
+    default: '1020'
+    desc: Adaptive options. ADPOPT 1, 2 and 4 refer to h-adaptivity for shells.
+  - name: MAXLVL
+    type: I
+    width: 10
+    default: '1'
+    desc: Maximum number of refinement levels. Values of 1, 2, 3, 4, ... allow a maximum of 1, 4, 16, 64, ... shells, respectively,
+      to be created for each original shell. The refinement level can be overridden by
+  - name: TBIRTH
+    type: I
+    width: 10
+    default: '3'
+  - name: TDEATH
+    type: F
+    width: 10
+    default: '0.0'
+  - name: LCADP
+    type: F
+    width: 10
+    default: '1020'
+  - name: null
+    type: I
+    width: 10
+    default: '0'
+- card: 2a
+  fields:
+  - name: ADPSIZE
+    type: F
+    width: 10
+    default: inactive
+  - name: ADPASS
+    type: I
+    width: 10
+    default: '0'
+  - name: IREFLG
+    type: I
+    width: 10
+    default: '0'
+  - name: ADPENE
+    type: F
+    width: 10
+    default: '0.0'
+  - name: ADPTH
+    type: F
+    width: 10
+    default: inactive
+  - name: MEMORY
+    type: I
+    width: 10
+    default: inactive
+  - name: ORIENT
+    type: I
+    width: 10
+    default: '0'
+  - name: MAXEL
+    type: I
+    width: 10
+    default: inactive
+- card: 2b
+  fields:
+  - name: ADPENE
+    type: F
+    width: 10
+    default: '0.0'
+  - name: MEMORY
+    type: I
+    width: 10
+    default: inactive
+- card: 2c
+  fields:
+  - name: ADPSIZE
+    type: F
+    width: 10
+    default: inactive
+  - name: ADPASS
+    type: I
+    width: 10
+    default: '0'
+  - name: MEMORY
+    type: I
+    width: 10
+    default: inactive
+  - name: MAXEL
+    type: I
+    width: 10
+    default: inactive
+- card: 3a
+  fields:
+  - name: IADPN90
+    type: I
+    width: 10
+    default: '0'
+  - name: IADPGH
+    type: I
+    width: 10
+    default: '0'
+  - name: NCFREQ
+    type: I
+    width: 10
+    default: none
+  - name: IADPCL
+    type: I
+    width: 10
+    default: '1'
+  - name: ADPCTL
+    type: F
+    width: 10
+    default: none
+  - name: CBIRTH
+    type: F
+    width: 10
+    default: '0.0'
+  - name: CDEATH
+    type: F
+    width: 10
+    default: '1020'
+  - name: LCLVL
+    type: F
+    width: 10
+- card: 3b
+  optional: true
+  fields:
+  - name: Type
+    type: Default
+    width: 10
+    default: This card is optional.  It is read if ADPOPT = 1 or 2.
+  - name: null
+    type: This card is optional.  It is read if ADPOPT = 1 or 2.
+    width: 10
+- card: 4a
+  fields:
+  - name: D3TRACE
+    type: I
+    width: 10
+    default: '0'
+  - name: IFSAND
+    type: I
+    width: 10
+    default: '0'
+- card: 4b
+  fields:
+  - name: ADPERR D3TRACE
+    type: I
+    width: 10
+    default: '0'
+  - name: null
+    type: I
+    width: 10
+    default: '0'
+- card: 4c
+  fields:
+  - name: D3TRACE
+    type: I
+    width: 10
+    default: '0'
+- card: 4d
+  fields:
+  - name: CNLA
+    type: F
+    width: 10
+    default: '110.0'
+  - name: MMM2D
+    type: I
+    width: 10
+    default: '0'
+  - name: D3TRACE
+    type: I
+    width: 10
+    default: '0'
+- card: '5'
+  fields:
+  - name: INMEMRY
+    type: I
+    width: 10
+    default: '0'
+related:
+- '*BOUNDARY_OPTION'
+- '*CONSTRAINED_ADAPTIVITY'
+- '*CONTACT'
+- '*CONTROL_ADAPTIVE_CURVE'
+- '*CONTROL_FORMING_TRIMMING'
+- '*CONTROL_REMESHING'
+- '*DEFINE_BOX_ADAPTIVE'
+- '*DEFINE_BOX_NODES_ADAPTIVE'
+- '*DEFINE_CURVE_BOX_ADAPTIVITY'
+- '*DEFINE_CURVE_TRIM'
+- '*DEFINE_SET_ADAPTIVE'
+- '*ELEMENT_SHELL_THICKNESS'
+- '*NODE'
+- '*PART'
+notes: ''

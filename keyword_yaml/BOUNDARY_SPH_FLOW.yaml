@@ -1,0 +1,75 @@
+keyword: '*BOUNDARY_SPH_FLOW'
+category: BOUNDARY
+pages:
+- 731
+- 733
+purpose: Define a flow of particles. This option applies to continuum domains modeled with SPH elements.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    default: none
+  - name: STYP
+    type: I
+    width: 10
+    default: none
+    desc: 'Set type: EQ.1: part set ID, see *SET_PART, EQ.2: part ID, see *PART, EQ.3: node set ID, see *SET_NODE.'
+  - name: DOF
+    type: I
+    width: 10
+    default: none
+    desc: 'Applicable degrees-of-freedom: EQ.1: x-translational degree-of-freedom, EQ.2: y-translational degree-of-freedom,
+      EQ.3: z-translational degree-of-freedom, EQ.4: translational motion in direction given by VID. Movement on plane normal
+      to the vector is permitted.'
+  - name: VAD
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Velocity / Acceleration / Displacement flag applied to SPH elements before activation: EQ.0: velocity, EQ.1: acceleration,
+      EQ.2: displacement.'
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID to describe motion value as a function of time; see *DEFINE_CURVE.
+  - name: SF
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Load curve scale factor.
+  - name: DEATH
+    type: F
+    width: 10
+    default: '1020'
+    desc: 'Time imposed motion / constraint is removed: EQ.0.0: default set to 1020.'
+  - name: BIRTH
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Time imposed motion / constraint is activated.
+- card: '2'
+  fields:
+  - name: NODE
+    type: I
+    width: 10
+    default: none
+    desc: Node fixed in space which determines the boundary between activated particles and deactivated particles.
+  - name: VID
+    type: I
+    width: 10
+    default: '0'
+    desc: Vector ID for DOF value of 4; see *DEFINE_VECTOR.
+remarks: Initially, the user defines the set of particles that are representing the flow of particles during the simulation.
+  At time t = 0, all the particles are deactivated which means that no particle approximation is calculated. The boundary
+  of activation is a plane boundary Node vector VID activated particle SPH Flow deactivated particle Figure 5-7. Vector VID
+  determines the orientation of the SPH flow determined by the NODE and normal to the vector VID. The particles are activated
+  when they reached the boundary. When they are activated, particle approximation begins.
+related:
+- '*DEFINE_CURVE'
+- '*DEFINE_VECTOR'
+- '*PART'
+- '*SET_NODE'
+- '*SET_PART'
+notes: ''

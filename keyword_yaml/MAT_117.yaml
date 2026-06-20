@@ -1,0 +1,146 @@
+keyword: '*MAT_117'
+category: MAT
+pages:
+- 782
+- 784
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+- card: '2'
+  fields:
+  - name: C11
+    type: F
+    width: 10
+  - name: C12
+    type: F
+    width: 10
+  - name: C22
+    type: F
+    width: 10
+  - name: C13
+    type: F
+    width: 10
+  - name: C23
+    type: F
+    width: 10
+  - name: C33
+    type: F
+    width: 10
+  - name: C14
+    type: F
+    width: 10
+  - name: C24
+    type: F
+    width: 10
+- card: '3'
+  fields:
+  - name: C34
+    type: F
+    width: 10
+  - name: C44
+    type: F
+    width: 10
+  - name: C15
+    type: F
+    width: 10
+  - name: C25
+    type: F
+    width: 10
+  - name: C35
+    type: F
+    width: 10
+  - name: C45
+    type: F
+    width: 10
+  - name: C55
+    type: F
+    width: 10
+  - name: C16
+    type: F
+    width: 10
+- card: '4'
+  fields:
+  - name: C26
+    type: F
+    width: 10
+  - name: C36
+    type: F
+    width: 10
+  - name: C46
+    type: F
+    width: 10
+  - name: C56
+    type: F
+    width: 10
+  - name: C66
+    type: F
+    width: 10
+  - name: AOPT
+    type: F
+    width: 10
+    desc: 'Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description): EQ.0.0: Locally orthotropic
+      with material axes determined by element nodes as shown in Figure M2-1. Nodes 1, 2, and 4 of an element are identical
+      to the nodes used for the definition of a coordinate system as by *DEFINE_- COORDINATE_NODES and then rotated about
+      the shell element normal by an angle BETA. EQ.2.0: Globally orthotropic with material axes determined by vectors defined
+      below, as with *DEFINE_COORDI-'
+- card: '5'
+  fields:
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+- card: '6'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+  - name: V2
+    type: F
+    width: 10
+  - name: V3
+    type: F
+    width: 10
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+  - name: BETA
+    type: F
+    width: 10
+    desc: Μaterial angle in degrees for AOPT = 0 and 3. BETA may be overridden on the element card; see *ELEMENT_SHELL_BETA.
+remarks: 'The calculation of the force, Nij, and moment, Mij, stress resultants is given in terms of the membrane strains,
+  εi 0, and shell curvatures, κi, as: ⎣ ⎢⎢⎢⎢⎢⎢⎢⎡Nx Ny Nxy Mx My Mxy⎦ ⎥⎥⎥⎥⎥⎥⎥⎤ = ⎣ ⎢⎢⎢⎢⎢⎢⎡C11 C12 C13 C14 C15 C16 C21 C22 C23
+  C24 C25 C26 C31 C32 C33 C34 C35 C36 C41 C42 C43 C44 C45 C46 C51 C52 C53 C54 C55 C56 C61 C62 C63 C64 C65 C66⎦ ⎥⎥⎥⎥⎥⎥⎤ ⎣ ⎢⎢⎢⎢⎢⎢⎡εx
+  0 εy 0 εz 0 κx κy κz⎦ ⎥⎥⎥⎥⎥⎥⎤ where Cij= Cji. In this model this symmetric matrix is transformed into the element local
+  system and the coefficients are stored as element history variables. In *MAT_- COMPOSITE_DIRECT, the resultants are already
+  assumed to be given in the element local system which reduces the storage since the 21 coefficients are not stored as history
+  variables as part of the element data. The shell thickness is built into the coefficient matrix and, consequently, within
+  the part ID, which references this material ID. The thickness must be uniform.'
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_SHELL_BETA'
+- '*MAT'
+- '*PART'
+notes: ''

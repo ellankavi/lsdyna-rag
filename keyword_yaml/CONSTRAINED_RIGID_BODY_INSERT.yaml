@@ -1,0 +1,77 @@
+keyword: '*CONSTRAINED_RIGID_BODY_INSERT'
+category: CONSTRAINED
+pages:
+- 951
+- 952
+purpose: This keyword is for modeling die inserts. One rigid body, called the slave rigid body, is constrained to move with
+  another rigid body, called the master rigid body, in all directions except for one.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    default: none
+    desc: Insert ID
+  - name: PIDM
+    type: I
+    width: 10
+    default: none
+    desc: Master (die) rigid body part ID, see *PART.
+  - name: PIDS
+    type: I
+    width: 10
+    default: none
+    desc: Slave (die insert) rigid body part ID, see *PART.
+  - name: COORDID
+    type: I
+    width: 10
+    default: none
+    desc: Coordinate System ID.
+  - name: IDIR
+    type: I
+    width: 10
+    default: '3'
+    desc: The direction the insert moves independently of the die. If unspecified, it defaults to the local z direction, IDIR
+      = 3.
+- card: '2'
+  fields:
+  - name: MFLAG
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Motion flag. EQ.0: Relative motion is unconstrained. EQ.1: The displacement of the insert relative to the die is
+      imposed. EQ.2: The velocity of the insert relative to the die is imposed. EQ.3: The acceleration of the insert relative
+      to the die is imposed.'
+  - name: MCID
+    type: I
+    width: 10
+    default: '0'
+    desc: Curve defining the motion of the die insert relative to the die.
+  - name: DEATHM
+    type: F
+    width: 10
+    default: see_below
+    desc: Death time of the imposed motion. If it is equal to 0.0, the motion is imposed for the entire analysis.
+- card: '3'
+  fields:
+  - name: PARTB
+    type: I
+    width: 10
+    default: '0'
+    desc: Part ID for a discrete beam connected between the insert and die.
+  - name: DEATHB
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Death time for the discrete beam specified by PARTB.
+remarks: 1. Time Integrators. This capability is supported by both the implicit and explicit time integrators; however, the
+  joint death time DEATHM feature works only for explicit integration with the penalty method. 2. Joint Reaction Forces. The
+  translational joint constraining the die and the die insert are automatically generated. The joint reaction forces will
+  appear in the jntforc output file. 3. Translational Degree of Freedom. The translational motor constraining the remaining
+  translational degree of freedom is also automatically generated, and its reaction forces also appear in the jntforc output
+  file. 4. Discrete Beam. The automatically generated beam has its data written to the d3plot file, and all of the optional
+  appropriate output files.
+related:
+- '*PART'
+notes: ''

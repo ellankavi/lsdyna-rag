@@ -1,0 +1,101 @@
+keyword: '*DEFINE_ADAPTIVE_SOLID_TO_DES'
+category: DEFINE
+pages:
+- 1852
+- 1855
+purpose: 'Adaptively transform a Lagrangian solid part or part set to DES (Discrete Element Sphere) particles (elements) when
+  the Lagrangian solid elements comprising those parts fail. One or more DES particles will be generated for each failed element
+  as debris. The DES particles replacing the failed element inherit the properties of the failed solid element including mass
+  and kinematical state. The available options include: <BLANK> ID ID Card. Additional card for the ID keyword option. Optional
+  1 2 3 4 5 6 7 8 Variable DID HEADING Type I A70 Default none none'
+cards:
+- card: '1'
+  fields:
+  - name: IPID
+    type: I
+    width: 10
+    default: none
+    desc: ID of the solid part or part set to transform
+  - name: ITYPE
+    type: I
+    width: 10
+    default: none
+    desc: 'IPID type: EQ.0: Part ID NE.1: Part set ID'
+  - name: NQ
+    type: I
+    width: 10
+    default: none
+    desc: 'Adaptive option for hexahedral elements. For tetrahedral and pentahedral elements, see Remark 1. EQ.1: Adapt one
+      solid element to one discrete element EQ.2: Adapt one solid element to 8 discrete elements EQ.3: Adapt one solid element
+      to 27 discrete elements'
+  - name: IPDES
+    type: I
+    width: 10
+    default: none
+    desc: Part ID for newly generated discrete elements. See Remark 2.
+  - name: ISDES
+    type: I
+    width: 10
+    default: none
+    desc: Section ID for discrete elements. See Remark 2.
+  - name: RSF
+    type: F
+    width: 10
+    default: '1.0'
+    desc: DES radius scale down factor, which is the ratio of the radius of the generated DES to the calculated radius based
+      on volume consistency.
+  - name: OUTDES
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Allow user output generated discrete element nodes and DES properties to a keyword file. EQ.0: No output (default).
+      EQ.1: Write data under filename desvfill.inc.'
+  - name: IBOND
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Allow user define bonds between DES generated from the same solid element. EQ.0: No bonds (default). EQ.1: Bonds
+      generated, need to define Card 2.'
+- card: '2'
+  fields:
+  - name: PBN
+    type: F
+    width: 10
+    default: none
+    desc: Parallel-bond modulus [Pa]. See Remark 3.
+  - name: PBS
+    type: F
+    width: 10
+    default: none
+    desc: Parallel-bond stiffness ratio. Shear stiffness/normal stiffness. See Remark 3.
+  - name: PBN_S
+    type: F
+    width: 10
+    default: none
+    desc: Parallel-bond maximum normal stress. A zero value defines an infinite maximum normal stress.
+  - name: PBS_S
+    type: F
+    width: 10
+    default: none
+    desc: Parallel-bond maximum shear stress. A zero value defines an infinite maximum shear stress.
+  - name: SFA
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Bond radius multiplier. Default is 1.0.
+  - name: ALPHA
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Numerical damping
+remarks: 1. DES Element to Solid Element Ratio. The DES particles are evenly distributed within the solid element. For hexahedral
+  elements the number of the generated DES particles is NQ × NQ × NQ. For pentahedral elements, the number of generated DES
+  particles is 1, 6, and 18 for NQ = 1, 2, and 3, respectively. For tetrahedral elements, the number of generated DES particles
+  is 1, 4, and 10 for NQ = 1, 2, and 3, respectively. See Figure 16-1. 2. Part ID. The part ID for newly generated DES particles
+  can be either a new part ID or the ID of an existing DES part. 3. Bond Forces. The normal force between two bonded discrete
+  elements with radii r1 and r2 is calculated as ∆fn = PBN (r1 + r2) × A × ∆un , where A= πreff 2 reff = min(r1, r2) × SFA
+  The shear force is calculated as Figure 16-1. Left to right, illustration of conversion from solid to DES for NQ = 2 of
+  hexahedron, pentahedron, and tetrahedron elements. ∆fs = PBS × PBN (r1 + r2) × A × ∆us .
+related:
+- '*DEFINE'
+notes: ''

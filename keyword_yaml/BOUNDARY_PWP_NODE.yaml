@@ -1,0 +1,122 @@
+keyword: '*BOUNDARY_PWP_NODE'
+category: BOUNDARY
+pages:
+- 705
+- 709
+purpose: Define pressure boundary conditions for pore water, such as at soil surface. The TABLE/TABLE_SET option applies to
+  a whole part/part set, while the other options apply to specified nodes.
+cards:
+- card: 1a
+  fields:
+  - name: NID
+    type: I
+    width: 10
+    default: none
+    desc: Node ID (option = NODE) or node set ID (option = SET)
+  - name: LC
+    type: F
+    width: 10
+    default: none
+    desc: 'Load curve or function giving pore water pressure head (length units) as a function of time (see Remark 4). EQ.0:
+      Constant pressure head assumed equal to CMULT.'
+  - name: CMULT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Factor on curve or constant pressure head if LC = 0
+  - name: LCDR
+    type: I
+    width: 10
+    default: none
+    desc: 'Load curve or function giving pore water pressure head during dynamic relaxation. EQ.0: During dynamic relaxation,
+      use first pressure head value on LC.'
+  - name: TBIRTH
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Time at which boundary condition becomes active
+  - name: TDEATH
+    type: F
+    width: 10
+    default: '1020'
+    desc: Time at which boundary condition becomes inactive This card is included if the keyword option is NODE or SET.
+- card: 1b
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part ID (option = TABLE) or part set ID (option = TABLE_SET)
+  - name: TBIRTH
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Time at which boundary condition becomes active
+  - name: TDEATH
+    type: F
+    width: 10
+    default: '1020'
+    desc: Time at which boundary condition becomes inactive This card is included if the keyword option is NODE or SET.
+- card: 2a
+  fields:
+  - name: IPHRE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Phreatic behavior option: EQ.0: Default behavior EQ.1: For phreatic behavior (water can be removed by the boundary
+      condition but not added, e.g. at a sloping free surface). See Remark 6.'
+  - name: ITOTEX
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for type of pressure boundary condition (see Remark 7): EQ.0: Total head EQ.1: Excess head EQ.2: Hydraulic
+      head'
+  - name: IDRFLAG
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Active flag: EQ.0: Active only in transient analysis EQ.1: Active only in dynamic relaxation EQ.2: Active in all
+      analysis phases'
+- card: 2b
+  fields:
+  - name: ITOTEX
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for type of pressure boundary condition (see Remark 7): EQ.0: Total head EQ.1: Excess head EQ.2: Hydraulic
+      head'
+  - name: TABLE
+    type: I
+    width: 10
+    default: '0'
+    desc: Table ID for TABLE/TABLE_SET option only. See Remark 5.
+remarks: '1. Pressure Dimensions. Pressure is given as pressure head, i.e. pressure/ρg. 2. Drained Parts. NODE and SET options
+  do not affect the pore pressure in Drained parts (the pore pressure for these is set on a part basis and overrides any nodal
+  boundary conditions). The TABLE and TABLE_SET options should be used only with Drained parts. 3. Nodal Boundary Conditions.
+  *BOUNDARY_PWP_NODE or SET overrides pressure head from *BOUNDARY_PWP_TABLE or TABLE_SET at nodes where both are present.
+  4. Input Arguments for LC Function. If LC is a *DEFINE_FUNCTION, the input arguments are (time, x, y, z, x0, y0, z0), where
+  x, y, and z are the current coordinates and x0, y0, and z0 are the initial coordinates of the node. 5. TABLE and TABLE_SET
+  Options. The table consists of a list of times in ascending order, followed immediately by curves of z-coordinate versus
+  pore pressure head. Each curve represents the pore water pressure head distribution with z-coordinate at the corresponding
+  time. There must be the same number of curves as time values, arranged immediately after the *DEFINE_- TABLE and in the
+  correct order to correspond to the time values. Each curve should be arranged in ascending order of z-coordinate – they
+  look upsidedown on the page. The z-coordinate is the x-axis of the curve, the pore water pressure head (in length units)
+  is the y-axis. Each curve should have the same z-coordinates (x-values) and use the same value of LCINT. Ensure that the
+  range of z-coordinates in the curve exceeds by at least 5% the range of zcoordinates of the nodes belonging to the parts
+  to which the boundary condition is applied. 6. IPHRE. "Phreatic" means that water can be removed by the boundary condition
+  but not added. The boundary condition enforces that the pressure head be less than or equal to the stated value. This condition
+  occurs when the free surface of the soil is sloping so that any water emerging from the soil runs away down the slope. 7.
+  ITOTEX. Descriptions for the different types of pressure conditions are as follows: a) For ITOTEX = 0, the value from the
+  curve or table is total head. This may be used with any pore pressure analysis type. b) For ITOTEX = 1, the value from the
+  curve or table is excess head. Total head will be determined by adding the hydrostatic head. This option cannot be used
+  with drained analysis, which sets excess head to zero. c) For ITOTEX = 2, the value from the curve or table is hydraulic
+  head, to which excess head may be added due to volume change in the soil if the analysis type is not drained. d) For ITOTEX
+  = 4, the curve value is the z-coordinate of the water surface; pore pressure head at any node in this boundary condition
+  is given by, zsurface −znode This option allows a single boundary condition to be used for nodes at any depth, provided
+  that the pressure distribution is hydrostatic below the given surface. This option is not available for the TABLE and TABLE_SET
+  options.'
+related:
+- '*BOUNDARY_PWP_NODE'
+- '*BOUNDARY_PWP_TABLE'
+- '*DEFINE_FUNCTION'
+notes: ''

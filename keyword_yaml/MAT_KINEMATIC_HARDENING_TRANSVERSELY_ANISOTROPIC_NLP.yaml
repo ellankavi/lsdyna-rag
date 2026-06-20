@@ -1,0 +1,134 @@
+keyword: '*MAT_KINEMATIC_HARDENING_TRANSVERSELY_ANISOTROPIC_NLP'
+category: MAT
+pages:
+- 855
+- 861
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density E Young's Modulus
+  - name: E
+    type: F
+    width: 10
+    default: none
+  - name: PR
+    type: F
+    width: 10
+    default: none
+    desc: Poisson's ratio
+  - name: RBAR
+    type: F
+    width: 10
+    default: none
+    desc: Plastic anisotropic parameter r̅ (Lankford coefficient), also commonly referred to as "r-bar value" in sheet metal
+      forming literature. For shell elements, r̅ = R00 = R45 = R90 is assumed in the plane of the shell.
+  - name: HLCID
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID (see *DEFINE_CURVE) giving true strain as a function true stress. This curve is used in conjunction
+      with OPT below and should not be referenced or used in other keywords. Using this parameter is not recommended.
+  - name: OPT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Error calculation flag. The default value of "0" is recommended. EQ.2: LS-DYNA will perform error calculation based
+      on the true stress-strain curve from uniaxial tension, specified by HLCID. The corrections will be made to the cyclic
+      load curve, both in the loading and unloading portions. Since, in some cases where loading is more complex, the accumulated
+      plastic strain could be large (say more than 30%), the input uniaxial stress-strain curve must have enough strain range
+      to cover the maximum expected plastic strain. Note this variable must be set to a value of "2" if HLCID is specified
+      and a stress-strain curve is used.'
+- card: '2'
+  fields:
+  - name: CB
+    type: F
+    width: 10
+    default: none
+    desc: The uppercase B defined in Yoshida & Uemori's equations.
+  - name: Y
+    type: F
+    width: 10
+    default: none
+  - name: SC1
+    type: F
+    width: 10
+    default: none
+    desc: max(α̅∗) < B−Y otherwise
+  - name: K
+    type: F
+    width: 10
+    default: none
+  - name: RSAT
+    type: F
+    width: 10
+    default: none
+    desc: Hardening parameter, Rsat, appearing in Yoshida & Uemori's equations.
+  - name: SB
+    type: F
+    width: 10
+    default: none
+    desc: The lowercase b appearing in Yoshida & Uemori's equations. H Anisotropic parameter associated with work-hardening
+      stagnation.
+  - name: H
+    type: F
+    width: 10
+    default: none
+  - name: SC2
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'The lowercase c1 defined in the Yoshida and Uemori''s equations. Note the equation below from the paper: c= ⎩{{⎨
+      {{⎧c1 c2 max(α̅∗) < B−Y otherwise'
+- card: '3'
+  fields:
+  - name: EA
+    type: F
+    width: 10
+    default: none
+    desc: Variable controlling the change of Young's modulus, EA in the following equations.
+  - name: COE
+    type: F
+    width: 10
+    default: none
+    desc: Variable controlling the change of Young's modulus, ζ in the following equations.
+  - name: IOPT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Modified kinematic hardening rule flag: EQ.0: Original Yoshida & Uemori formulation, EQ.1: Modified formulation.
+      Define C1, C2 below.'
+  - name: C1
+    type: F
+    width: 10
+    default: none
+  - name: C2
+    type: F
+    width: 10
+    default: none
+  - name: IFLD
+    type: I
+    width: 10
+    default: none
+    desc: 'ID of a load curve defining Forming Limit Diagram (FLD) under linear strain paths. In the load curve, abscissas
+      represent minor strains while ordinates represent major strains. Define only when the option NLP is used. The Yoshida
+      & Uemori Kinematic Hardening Model: The two-surface model from Yoshida and Uemori is indicated by the following equations
+      where the variable descriptions are indicated in Figure M125-1 [2]: α∗= α−β α∗= c[(a Y) (σ−α) −√a α∗ α∗] ε̅p a= B+ R−Y'
+related:
+- '*DATABASE_EXTENT_BINARY'
+- '*DEFINE_CURVE'
+- '*MAT_036'
+- '*MAT_037'
+- '*MAT_226'
+- '*MAT_KINEMATIC_HARDENING_TRANSVERSELY_ANISOTROPIC'
+- '*PART'
+notes: ''

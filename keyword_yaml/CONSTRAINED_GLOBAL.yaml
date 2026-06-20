@@ -1,0 +1,55 @@
+keyword: '*CONSTRAINED_GLOBAL'
+category: CONSTRAINED
+pages:
+- 831
+- 832
+purpose: Define a global boundary constraint plane. This card implements the trivial constraint equation; namely, constrained
+  degrees of freedom are held fixed in time.
+cards:
+- card: '1'
+  fields:
+  - name: TC
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Translational Constraint: EQ.0: no translational constraints EQ.1: constrained x translation EQ.2: constrained
+      y translation EQ.3: constrained z translation EQ.4: constrained x and y translations EQ.5: constrained y and z translations
+      EQ.6: constrained x and z translations EQ.7: constrained x, y, and z translations'
+  - name: RC
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Rotational Constraint: EQ.0: no rotational constraints EQ.1: constrained x-rotation EQ.2: constrained y-rotation
+      EQ.3: constrained z-rotation EQ.4: constrained x and y rotations EQ.5: constrained y and z rotations EQ.6: constrained
+      z and x rotations EQ.7: constrained x, y, and z rotations'
+  - name: DIR
+    type: I
+    width: 10
+    default: none
+    desc: 'Direction of normal for constraint plane: EQ.1: global x EQ.2: global y EQ.3: global z X Global x-coordinate of
+      a point on the constraint plane Y Global y-coordinate of a point on the constraint plane Z Global z-coordinate of a
+      point on the constraint plane'
+  - name: X
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Y
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Z
+    type: F
+    width: 10
+    default: '0.0'
+  - name: TOL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: User-defined tolerance in length units. If non-zero, the internal mesh-size dependent tolerance gets replaced by
+      this value.
+remarks: Nodes within a mesh-size-dependent tolerance are constrained on a global plane. This option is recommended for use
+  with r-method adaptive remeshing where nodal constraints are lost during the remeshing phase. See *CONSTRAINED_LOCAL for
+  specifying constraints to nodes lying on a local plane.
+related:
+- '*CONSTRAINED_LOCAL'
+notes: ''

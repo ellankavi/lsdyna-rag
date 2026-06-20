@@ -1,0 +1,146 @@
+keyword: '*EM_RANDLES_BATMAC'
+category: EM
+pages:
+- 295
+- 301
+purpose: define the distributed Randles circuit parameters for a Randles cell when using the batmac model. The batmac model
+  is a macro battery model where solid elements are retained for the solid mechanics and thermal solve and where each conducting
+  node will have its own Randles circuit associated to it. Must be used with *EM_MAT_006 or *EM_MAT_005.
+cards:
+- card: '1'
+  fields:
+  - name: RDLID
+    type: I
+    width: 10
+    default: none
+    desc: ID of the Randles Cell
+  - name: RDLTYPE RDLAREA
+    type: I
+    width: 10
+    default: none
+  - name: PSID
+    type: I
+    width: 10
+    default: none
+    desc: Part Set ID of all the parts composing the cell
+  - name: null
+    type: I
+    width: 10
+    default: none
+- card: '2'
+  fields:
+  - name: Q
+    type: F
+    width: 10
+    default: none
+  - name: CQ
+    type: F
+    width: 10
+    default: none
+    desc: SOC conversion factor (%/s), known to be equal to 1/36 in S.I units.
+  - name: SOCINIT
+    type: F
+    width: 10
+    default: none
+    desc: Initial state of charge of the cell.
+  - name: SOCTOU
+    type: F
+    width: 10
+    default: none
+    desc: 'Equilibrium voltage (OCV): GE.0.0: constant value LT.0.0: |SOCTOU| is a load curve ID defining equilibrium voltage
+      (OCV) as a function of the state of charge (SOC). R0CHA/ R10CHA/'
+- card: '3'
+  fields:
+  - name: R0CHA
+    type: F
+    width: 10
+    default: none
+  - name: R0DIS
+    type: F
+    width: 10
+    default: none
+  - name: R10CHA
+    type: F
+    width: 10
+    default: none
+  - name: R10DIS
+    type: F
+    width: 10
+    default: none
+  - name: C10CHA
+    type: F
+    width: 10
+    default: none
+    desc: 'r0/r10/c10 when the current flows in the charge direction: GE.0.0: constant value LT.0.0: absolute value is a define
+      function or table ID. See Remark 4 for the accepted define function arguments. For a define table, the circuit parameters
+      can be made function of the SOC and temperature. R0DIS/ R10DIS/'
+  - name: C10DIS
+    type: F
+    width: 10
+    default: none
+    desc: 'r0/r10/c10 when the current flows in the discharge direction: GE.0.0: constant value. LT.0.0: absolute value is
+      a define function or table ID. See 3.100 (EM) LS-DYNA Version 980'
+- card: '4'
+  fields:
+  - name: TEMP
+    type: F
+    width: 10
+    default: '0.'
+    desc: Constant temperature value used for the Randles circuit parameters in case there is no coupling with the thermal
+      solver (FRTHER = 0)
+  - name: FRTHER
+    type: I
+    width: 10
+    default: '0'
+    desc: 'From Thermal : EQ.0: The temperature used in the Randles circuit parameters is TEMP EQ.1: The temperature used
+      in the Randles circuit parameter is the temperature from the thermal solver.'
+  - name: R0TOTH
+    type: I
+    width: 10
+    default: '0'
+    desc: 'r0 to thermal: EQ.0: The joule heating in the resistance r0 is not added to the thermal solver EQ.1: The joule
+      heating in the resistance r0 is added to the thermal solver'
+  - name: DUDT
+    type: F
+    width: 10
+    default: none
+    desc: If negative integer, load curve ID of the reversible heat as a function of SOC.
+  - name: TEMPU
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Temperature unit: EQ.0: The temperature is in Celsius'
+- card: '5'
+  fields:
+  - name: USESOCS
+    type: I
+    width: 10
+    default: none
+    desc: 'Use SOC shift (See Remark 2): EQ.0: Don''t use the added SOCshift EQ.1: Use the added SOCshift'
+  - name: TAU
+    type: F
+    width: 10
+    default: none
+    desc: Damping time in the SOCshift equation.
+  - name: FLCID
+    type: I
+    width: 10
+    default: none
+    desc: Load curve giving f(i) where i is the total current in the unit cell
+remarks: '1. Model combinations. The batmac model cannot be mixed with the solid or thick shell Randles models. It can however
+  be used in conjunction with the meshless model. 2. Accounting for Diffusion Limitations. Sometimes, an extra term called
+  SOCshift (or SocS) can be added at high rate discharges to account for diffusion limitations. The SOCshift is added to SOC
+  for the calculation of the OCV u(SOC + SOCshift) and r0(SOC + SOCshift). SOCshift satisfies the following equation: d(SOCshift)
+  dt + SOCshift τ = f(i(t)) τ with SOCshift(t= 0) = 0. 3. User defined ECMs. Randles circuits are based on the finite element
+  Robin boundary condition, acting similarly to a convection boundary condition for the heat equation. As such, the circuit
+  equation is decomposed into a term that will enter the left-hand-side of the stiffness matrix and a term that will be added
+  to the right-hand-side. Changing the definition of those terms allows the user to replace the Randles circuits by any type
+  of Equivalent Circuit model (ECM). This is the purpose of RDLTYPE=-1 where the term entering the l.h.s is defined by a negative
+  integer referring to a *DEFINE_FUNCTION ID in R0CHA (unit consistency: Resistance) while a negative integer in R0DIS, associated
+  to a *DEFINE_FUNCTION will give the term entering in the r.h.s (unit consistency : current). 4. DEFINE FUNCTION. Variables
+  available in EM_RANDLES keywords for a *DEFINE_FUNCTION: 3.102 (EM) LS-DYNA Version 980'
+related:
+- '*DEFINE_FUNCTION'
+- '*EM_MAT_005'
+- '*EM_MAT_006'
+notes: ''

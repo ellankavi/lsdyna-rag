@@ -1,0 +1,49 @@
+keyword: '*DEFINE_STAGED_CONSTRUCTION_PART'
+category: DEFINE
+pages:
+- 2178
+- 2179
+purpose: Staged construction. This keyword offers a simple way to define parts that are removed (e.g., during excavation),
+  added (e.g., new construction) and used temporarily (e.g., props) during the analysis. Available for solid, shell, and beam
+  element parts.
+cards:
+- card: '1'
+  fields:
+  - name: PID/PSID
+    type: I
+    width: 10
+    default: none
+  - name: STGA
+    type: I
+    width: 10
+    default: none
+    desc: Construction stage at which part is added. See Remark 1.
+  - name: STGR
+    type: I
+    width: 10
+    default: none
+    desc: Construction stage at which part is removed. See Remark 1.
+remarks: '1. Adding and Removing Stages. Used with *DEFINE_CONSTRUCTION_- STAGES (defines the meaning of stages STGA and STGR)
+  and *CONTROL_- STAGED_CONSTRUCTION. If STGA = 0, the part is present at the start of the analysis. If STGR = 0, the part
+  is still present at the end of the analysis. Examples: a) Soil that is excavated would have STGA = 0 but STGR > 0 b) New
+  construction would have STGA > 0 and STGR = 0 c) Temporary works would have STGA > 0, STGR > STGA. 2. Construction Models.
+  This is a convenience feature that reduces the amount of input data needed for many typical construction models. Internally,
+  LS-DYNA automatically creates *LOAD_REMOVE_PART, *LOAD_GRAVITY_PART and *LOAD_STIFFEN_PART referencing the same PID and
+  using the default gravity and pre-construction stiffness factors from *CONTROL_STAGED_- CONSTRUCTION. If the same PID is
+  also referenced in the input file by any of the three types of *LOAD cards mentioned above, the load curves entered on the
+  *LOAD cards will override the STGA, STGR inputs on *DEFINE_- STAGED_CONSTRUCTION_PART. 3. Use of Ramp Time. Ramp time ATR
+  on *DEFINE_CONSTRUCTION_STAGES is intended to reduce dynamic effects that would occur if loading or stresses were changed
+  suddenly. It applies to gravity loading during addition and removal of parts, i.e. *LOAD_GRAVITY_PART automatically gets
+  ramped up to its full value during the first ATR of the stage when a part is added (STGA), and ramped down to zero during
+  the first ATR of the stage when a part is removed (STGR). For the stiffness, strength and stresses, ATR applies during removal
+  of a part but not during addition. Starting from R11, when a part is added, the stiffness jumps immediately to its full
+  value at the start of STGA. This behavior is different from versions R10 and previous, where ATR was also applied to stiffness
+  during part addition. The disadvantage of the R10 behavior was that significant deformations could occur before the part
+  reached its full stiffness.'
+related:
+- '*CONTROL_STAGED'
+- '*DEFINE_CONSTRUCTION_STAGES'
+- '*LOAD_GRAVITY_PART'
+- '*LOAD_REMOVE_PART'
+- '*LOAD_STIFFEN_PART'
+notes: ''

@@ -1,0 +1,85 @@
+keyword: '*DEFINE_CONTACT_EXCLUSION'
+category: DEFINE
+pages:
+- 1897
+- 1898
+purpose: Exclude tied nodes from being treated in specific contact interfaces. This keyword is currently only available in
+  the MPP version.
+cards:
+- card: '1'
+  fields:
+  - name: EID
+    type: I
+    width: 10
+    desc: Exclusion ID
+  - name: TITLE
+    type: A70
+    width: 10
+    desc: Exclusion Title
+  - name: null
+    type: ID Card 1.  This card sets the contact interface IDs of up to 7 tied interfaces.
+    width: 10
+- card: '2'
+  repeat: true
+  fields:
+  - name: TARGET
+    type: I
+    width: 10
+    desc: 'Contact interface from which tied nodes are to be excluded. This must be the ID of a SINGLE_SURFACE, NODE_TO_SURFACE,
+      or SURFACE_TO_SURFACE contact with SOFT ≠ 2. Ci The IDs of TIED contacts: 7 on the first card and 8 per additional card
+      for as many cards as necessary. Any node which is a slave node in one of these interfaces, and is in fact tied, will
+      not be processed (as a slave node) in the TARGET interface.'
+  - name: C1
+    type: I
+    width: 10
+  - name: C2
+    type: I
+    width: 10
+  - name: C3
+    type: I
+    width: 10
+  - name: C4
+    type: I
+    width: 10
+  - name: C5
+    type: I
+    width: 10
+  - name: C6
+    type: I
+    width: 10
+  - name: C7
+    type: I
+    width: 10
+- card: '3'
+  fields:
+  - name: C8
+    type: I
+    width: 10
+  - name: C9
+    type: I
+    width: 10
+  - name: C10
+    type: I
+    width: 10
+  - name: C11
+    type: I
+    width: 10
+  - name: C12
+    type: I
+    width: 10
+  - name: C13
+    type: I
+    width: 10
+  - name: C14
+    type: I
+    width: 10
+  - name: C15
+    type: I
+    width: 10
+remarks: 1. Contact Forces on Excluded Nodes. If a node is excluded from the Target by this mechanism, contact forces may
+  still be applied to the node due to any slave or master nodes impacting the contact segments of which it is a part (no contact
+  SEGMENTS are deleted, only contact NODES). 2. SURFACE_TO_SURFACE and SINGLE_SURFACE Targets. If you intend to exclude tied
+  slave nodes completely from other contacts in the model, this keyword can be used to do so for NODES_TO_SURFACE and ONE_WAY_-
+  SURFACE_TO_SURFACE contacts only. For (TWO_WAY) SURFACE_TO_- SURFACE and SINGLE_SURFACE contacts, such slave nodes should
+  be excluded from the contact definitions if so desired.
+notes: ''

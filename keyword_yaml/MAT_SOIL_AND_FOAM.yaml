@@ -1,0 +1,146 @@
+keyword: '*MAT_SOIL_AND_FOAM'
+category: MAT
+pages:
+- 213
+- 216
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density G Shear modulus
+  - name: G
+    type: F
+    width: 10
+  - name: KUN
+    type: F
+    width: 10
+    desc: Bulk modulus for unloading used for VCR = 0.0
+  - name: A0
+    type: F
+    width: 10
+    desc: Yield function constant for plastic yield function below
+  - name: A1
+    type: F
+    width: 10
+    desc: Yield function constant for plastic yield function below
+  - name: A2
+    type: F
+    width: 10
+    desc: Yield function constant for plastic yield function below
+  - name: PC
+    type: F
+    width: 10
+    desc: Pressure cutoff for tensile fracture (< 0)
+- card: '2'
+  fields:
+  - name: VCR
+    type: F
+    width: 10
+    desc: 'Volumetric crushing option: EQ.0.0: on EQ.1.0: loading and unloading paths are the same'
+  - name: REF
+    type: F
+    width: 10
+    desc: 'Use reference geometry to initialize the pressure. The reference geometry is defined by the keyword: *INITIAL_FOAM_REFER-
+      ENCE_GEOMETRY. This option does not initialize the deviatoric stress state. EQ.0.0: off EQ.1.0: on'
+  - name: LCID
+    type: F
+    width: 10
+    desc: Load curve ID for compressive pressure (ordinate) as a function of volumetric strain (abscissa). If LCID is defined,
+      then the curve is used instead of the input for EPSi and Pi. It makes no difference whether the values of volumetric
+      strain in the curve are input as positive or negative since internally, a negative sign is applied to the absolute value
+      of each abscissa entry. If LCID refers to a table, the response is extended to being temperature
+- card: '3'
+  fields:
+  - name: EPS1
+    type: F
+    width: 10
+  - name: EPS2
+    type: F
+    width: 10
+  - name: EPS3
+    type: F
+    width: 10
+  - name: EPS4
+    type: F
+    width: 10
+  - name: EPS5
+    type: F
+    width: 10
+  - name: EPS6
+    type: F
+    width: 10
+  - name: EPS7
+    type: F
+    width: 10
+  - name: EPS8
+    type: F
+    width: 10
+- card: '4'
+  fields:
+  - name: EPS9
+    type: F
+    width: 10
+  - name: EPS10
+    type: F
+    width: 10
+- card: '5'
+  fields:
+  - name: P1
+    type: F
+    width: 10
+  - name: P2
+    type: F
+    width: 10
+  - name: P3
+    type: F
+    width: 10
+  - name: P4
+    type: F
+    width: 10
+  - name: P5
+    type: F
+    width: 10
+  - name: P6
+    type: F
+    width: 10
+  - name: P7
+    type: F
+    width: 10
+  - name: P8
+    type: F
+    width: 10
+- card: '6'
+  fields:
+  - name: P9
+    type: F
+    width: 10
+  - name: P10
+    type: F
+    width: 10
+remarks: '1. Variable Definitions. Pressure is positive in compression. Volumetric strain is given by the natural log of the
+  relative volume and is negative in compression. Relative volume is a ratio of the current volume to the initial volume at
+  the start of the calculation. The tabulated data should be given in order of increasing compression. If the pressure drops
+  below the cutoff value specified, it is reset to that value. For a detailed description we refer to Kreig [1972]. The bulk
+  unloading modulus is used if the volumetric crushing option is on (VCR = 0). In thiscase the aterial''s response follows
+  the black arrows. Loading and unloading (along the grey arows) follows the input curve when the volumetric crushing option
+  is off (VCR = 1.0) Volumetric Strain, Pressure Cutoff Value Pressure ln V V0 ⎛ ⎜ ⎝ ⎛ ⎜ ⎝ tension compression Figure M5-1.
+  Pressure as a function of volumetric strain curve for soil and crushable foam model. The volumetric strain is given by the
+  natural logarithm of the relative volume, V. 2. Yield Strength. The deviatoric perfectly plastic yield function, φ, is described
+  in terms of the second invariant J2, J2 = 1 2 sijsij , pressure, p, and constants a0, a1, and a2 as: φ= J2 −[a0 + a1p+ a2p2]
+  . On the yield surface J2 = 1 3 σy 2 where σy is the uniaxial yield stress, that is, σy= [3(a0 + a1p+ a2p2)] 1 2 ⁄ . There
+  is no strain hardening on this surface. To eliminate the pressure dependence of the yield strength, set: a1 = a2 = 0 and
+  a0 = 1 3 σy 2 . This approach is useful when a von Mises type elastic-plastic model is desired for use with the tabulated
+  volumetric data. 3. Equivalent Plastic Strain. The history variable labeled as "plastic strain" by LS-PrePost is actually
+  plastic volumetric strain. Note that when VCR = 1.0, plastic volumetric strain is zero.'
+related:
+- '*INITIAL_FOAM_REFER'
+- '*MAT_SOIL_AND_FOAM'
+- '*PART'
+notes: ''

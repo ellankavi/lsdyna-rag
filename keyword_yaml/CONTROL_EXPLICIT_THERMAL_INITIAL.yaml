@@ -1,0 +1,30 @@
+keyword: '*CONTROL_EXPLICIT_THERMAL_INITIAL'
+category: CONTROL
+pages:
+- 1261
+- 1261
+purpose: Initialize the temperature centered in beams, shells or solids involved in an explicit finite volume thermal analysis.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    default: none
+    desc: 'Flag to determine if ID is an element or set ID: GT.0: ID is a set LT.0: |ID| is an element'
+  - name: IDTYP
+    type: F
+    width: 10
+    default: none
+    desc: 'Type of ID: EQ.1: solid EQ.2: shell EQ.3: beam EQ.4: thick shell'
+  - name: TEMPINI
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Initial temperature (see Remark 1)
+remarks: 1. Material with *EOS. The volumetric enthalpy is the sum of the pressure and volumetric internal energy (as defined
+  in *EOS). If the material has an equation of state, the enthalpy should not be initialized by the temperature but by the
+  initial volumetric internal energy and pressure set in *EOS.
+related:
+- '*EOS'
+notes: ''

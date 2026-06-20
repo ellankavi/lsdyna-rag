@@ -1,0 +1,105 @@
+keyword: '*INITIAL_STRAIN_SOLID_NURBS_PATCH'
+category: INITIAL
+pages:
+- 2598
+- 2599
+purpose: Initialize strain at integration points for isogeometric solid elements. These strain tensors are used for post-processing
+  only. There is no interpolation with this option and the strains are defined in the global Cartesian coordinate system.
+  Card Sets. Define as many NURBs solid elements in this section as desired, one set of cards per element. The input is assumed
+  to terminate when a new keyword ("*") card is detected.
+cards:
+- card: '1'
+  fields:
+  - name: EID
+    type: I
+    width: 10
+    default: none
+    desc: NURBS element ID
+  - name: NIP
+    type: I
+    width: 10
+    default: none
+    desc: Number of integration points being output
+  - name: LARGE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Large format flag: EQ.0: off EQ.1: on. Each strain field is twice as long for higher precision. R Parametric r-coordinate
+      of location of in-plane integration point (with respect to NURBS patch definition) S Parametric s-coordinate of location
+      of in-plane integration point (with respect to NURBS patch definition) T Parametric t-coordinate of location of in-plane
+      integration point (with respect to NURBS patch definition) EPSij Define the ij strain component. The strains are defined
+      in the GLOBAL Cartesian system.'
+- card: '2'
+  fields:
+  - name: R
+    type: F
+    width: 10
+    default: none
+  - name: S
+    type: F
+    width: 10
+    default: none
+  - name: T
+    type: F
+    width: 10
+    default: none
+- card: '3'
+  fields:
+  - name: EPSXX
+    type: F
+    width: 10
+  - name: EPSYY
+    type: F
+    width: 10
+  - name: EPSZZ
+    type: F
+    width: 10
+  - name: EPSXY
+    type: F
+    width: 10
+  - name: EPSYZ
+    type: F
+    width: 10
+  - name: EPSZX
+    type: F
+    width: 10
+  - name: null
+    type: Strain Cards for LARGE = 1.
+    width: 10
+  - name: null
+    type: For each NIP integration points, define a pair of cards below.
+    width: 10
+- card: '2'
+  fields:
+  - name: R
+    type: F
+    width: 10
+  - name: S
+    type: F
+    width: 10
+  - name: T
+    type: F
+    width: 10
+  - name: EPSXX
+    type: F
+    width: 10
+  - name: EPSYY
+    type: F
+    width: 10
+- card: '3'
+  fields:
+  - name: EPSZZ
+    type: F
+    width: 10
+  - name: EPSXY
+    type: F
+    width: 10
+  - name: EPSYZ
+    type: F
+    width: 10
+  - name: EPSZX
+    type: F
+    width: 10
+related:
+- '*INITIAL'
+notes: ''

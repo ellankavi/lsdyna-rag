@@ -1,0 +1,49 @@
+keyword: '*CONTROL_ENERGY'
+category: CONTROL
+pages:
+- 1255
+- 1256
+purpose: Provide controls for energy dissipation options.
+cards:
+- card: '1'
+  fields:
+  - name: HGEN
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Hourglass energy calculation option. This option requires significant additional storage and increases cost by
+      ten percent: EQ.1: hourglass energy is not computed (default). EQ.2: hourglass energy is computed and included in the
+      energy balance. The hourglass energies are reported in the ASCII files glstat and matsum, see *DATABASE_OPTION. For
+      implicit, or if the DRCPSID is active on *CONTROL_SHELL, the drilling energy is included here.'
+  - name: RWEN
+    type: I
+    width: 10
+    default: '2'
+    desc: 'Rigidwall energy (a.k.a. stonewall energy) dissipation option: EQ.1: energy dissipation is not computed. EQ.2:
+      energy dissipation is computed and included in the energy balance (default). The rigidwall energy dissipation is reported
+      in the ASCII file glstat; see *DATABASE_OPTION.'
+  - name: SLNTEN
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Sliding interface energy dissipation option (This parameter is always set to 2 if contact is active. The option
+      SLNTEN = 1 is not available.): EQ.1: energy dissipation is not computed. EQ.2: energy dissipation is computed and included
+      in the energy balance. The sliding interface energy is reported in'
+  - name: RYLEN
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Rayleigh energy dissipation option (damping energy dissipation): EQ.1: energy dissipation is not computed (default).
+      EQ.2: energy dissipation is computed and included in the energy balance. The damping energy is reported in'
+  - name: IRGEN
+    type: I
+    width: 10
+    default: '2'
+    desc: 'Initial reference geometry energy option (included in internal energy, resulting from *INITIAL_FOAM_REFERENCE_GEOME-
+      TRY): EQ.1: initial reference geometry energy is not computed. EQ.2: initial reference geometry energy is computed and
+      included in the energy balance as part of the internal energy (default).'
+related:
+- '*CONTROL_SHELL'
+- '*DATABASE_OPTION'
+- '*INITIAL_FOAM_REFERENCE_GEOME'
+notes: ''

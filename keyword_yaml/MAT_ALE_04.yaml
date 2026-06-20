@@ -1,0 +1,116 @@
+keyword: '*MAT_ALE_04'
+category: MAT
+pages:
+- 1811
+- 1813
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A8
+    width: 10
+    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: PC
+    type: F
+    width: 10
+    desc: Pressure cutoff (≤ 0.0)
+  - name: MULO
+    type: F
+    width: 10
+    desc: 'Dynamic viscosity: GE.0.0: if MUHI = 0.0 or is not defined, then this is the traditional constant dynamic viscosity
+      coefficient, μ. Otherwise if MUHI > 0.0, then MULO and MUHI are the lower and upper dynamic viscosity limit values.
+      LT.0.0: -MULO is a load curve ID defining dynamic viscosity as a function of equivalent strain rate.'
+  - name: MUHI
+    type: F
+    width: 10
+    desc: Upper dynamic viscosity limit (default = 0.0) if MULO > 0. This is defined only if RK and RN are defined for the
+      variable viscosity case.
+  - name: RK
+    type: F
+    width: 10
+    desc: Variable dynamic viscosity multiplier (see Remark 6 of MAT_- ALE_VISCOUS). The viscosity is computed as μ(ε̇′̅̅̅̅̅)
+      = RK × ε̇′̅̅̅̅̅(RN−1), where the equivalent deviatoric strain rate is ε′̇̅̅̅̅̅ = √2 3 [ε̇11 ′ 2 + ε̇22 ′ 2 + ε̇33 ′
+      2 + 2(ε̇12 ′ 2 + ε̇23 ′ 2 + ε̇31 ′ 2)] .
+  - name: RN
+    type: F
+    width: 10
+    desc: Variable dynamic viscosity exponent (see RK)
+- card: '2'
+  fields:
+  - name: LCI
+    type: F
+    width: 10
+    desc: Characteristic length, lci, of the internal turbulent domain C0 - C6 Internal flow mixing length polynomial coefficients.
+      The oneparameter turbulent mixing length is computed as lm = lci ⎣ ⎢⎡C0 + C1 (1 −y lci ) + ⋯+ C6 (1 −y lci ) ⎦ ⎥⎤
+  - name: C0
+    type: F
+    width: 10
+  - name: C1
+    type: F
+    width: 10
+  - name: C2
+    type: F
+    width: 10
+  - name: C3
+    type: F
+    width: 10
+  - name: C4
+    type: F
+    width: 10
+  - name: C5
+    type: F
+    width: 10
+  - name: C6
+    type: F
+    width: 10
+- card: '3'
+  fields:
+  - name: LCX
+    type: F
+    width: 10
+    desc: Characteristic length, lcx, of the external turbulent domain D0 - D2 External flow mixing length polynomial coefficients.
+      If y≤lcx, then the mixing length is computed as lm= [D0 + D1y+ D2y2]. E0 - E2 External flow mixing length polynomial
+      coefficients. If y> lcx, then the mixing length is computed as lm= [E0 + E1y+ E2y2].
+  - name: D0
+    type: F
+    width: 10
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: E0
+    type: F
+    width: 10
+  - name: E1
+    type: F
+    width: 10
+  - name: E2
+    type: F
+    width: 10
+remarks: 1. Deviatoric Viscous Stress. The null material must be used with an equation of-state. Pressure cutoff is negative
+  in tension. A (deviatoric) viscous stress of the form σ′ij= με̇ij ′ [ N m2] ≈[ N m2 s] [1 s] is computed for nonzero μ where
+  ε̇ij ′ is the deviatoric strain rate. μ is the dynamic viscosity with unit of [Pa × s]. 2. Hourglass Control Issues. The
+  null material has no shear stiffness and hourglass control must be used with care. In some applications, the default hourglass
+  coefficient might lead to significant energy losses. In general for fluid(s), the hourglass coefficient QM should be small
+  (in the range 10-4 to 10-6 for the standard default IHQ choice). 3. Null Material Properties. The null material has no yield
+  strength and behaves in a fluid-like manner. 4. Numerical Cavitation. The pressure cut-off, PC, must be defined to allow
+  for a material to "numerically" cavitate. In other words, when a material undergoes dilatation above certain magnitude,
+  it should no longer be able to resist this dilatation. Since dilatation stress or pressure is negative, setting PC limit
+  to a very small negative number would allow for the material to cavitate once the pressure in the material goes below this
+  negative value. 5. Issues with Small Value of Viscosity Exponent. If the viscosity exponent is less than 1.0 (RN < 1.0)
+  then RN −1.0 < 0.0. In this case, at very low equivalent strain rate, the viscosity can be artificially very high. MULO
+  is then used as the viscosity value. 6. Turbulent Viscosity. Turbulence is treated simply by considering its effects on
+  viscosity. Total effective viscosity is the sum of the laminar and turbulent viscosities, μeff = μl+ μt where μeff is the
+  effective viscosity, and μt is the turbulent viscosity. The turbulent viscosity is computed based on the Prandtl's Mixing
+  Length Model, μt= ρlm 2 |∇v| .
+related:
+- '*MAT_ALE_MIXING_LENGTH'
+- '*MAT_ALE_VISCOUS'
+notes: ''

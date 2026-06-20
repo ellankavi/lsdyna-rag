@@ -1,0 +1,217 @@
+keyword: '*MAT_NONLINEAR_ORTHOTROPIC'
+category: MAT
+pages:
+- 429
+- 433
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density.
+  - name: EA
+    type: F
+    width: 10
+    default: none
+    desc: Ea, Young's modulus in a-direction.
+  - name: EB
+    type: F
+    width: 10
+    default: none
+    desc: Eb, Young's modulus in b-direction.
+  - name: EC
+    type: F
+    width: 10
+    default: none
+    desc: Ec, Young's modulus in c-direction.
+  - name: PRBA
+    type: F
+    width: 10
+    default: none
+    desc: νba, Poisson's ratio ba.
+  - name: PRCA
+    type: F
+    width: 10
+    default: none
+    desc: νba, Poisson's ratio ca.
+  - name: PRCB
+    type: F
+    width: 10
+    default: none
+    desc: νcb, Poisson's ratio cb.
+- card: '2'
+  fields:
+  - name: GAB
+    type: F
+    width: 10
+    default: none
+    desc: Gab, shear modulus ab.
+  - name: GBC
+    type: F
+    width: 10
+    default: none
+    desc: Gbc, shear modulus bc.
+  - name: GCA
+    type: F
+    width: 10
+    default: none
+    desc: Gca, shear modulus ca.
+  - name: DT
+    type: F
+    width: 10
+    default: '0'
+    desc: Temperature increment for isotropic stress initialization. This option can be used during dynamic relaxation.
+  - name: TRAMP
+    type: F
+    width: 10
+    default: '0'
+    desc: Time to ramp up to the final temperature.
+  - name: ALPHA
+    type: F
+    width: 10
+    default: '0'
+    desc: Thermal expansion coefficient.
+- card: '3'
+  fields:
+  - name: LCIDA
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional load curve ID defining the nominal stress versus strain along a-axis. Strain is defined as λa−1 where λa
+      is the stretch ratio along the a-axis.
+  - name: LCIDB
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional load curve ID defining the nominal stress versus strain along b-axis. Strain is defined as λb−1 where λb
+      is the stretch ratio along the b-axis.
+  - name: EFAIL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Failure strain, λ−1.
+  - name: DTFAIL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Time step for automatic element erosion
+  - name: CDAMP
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Damping coefficient.
+  - name: AOPT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description): EQ.0.0: Locally orthotropic
+      with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES, and then, for shells
+      only, rotated about the shell element normal by an angle BETA.'
+  - name: MACF
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Material axes change flag: EQ.1: No change, default, EQ.2: Switch material axes a and b, EQ.3: Switch material
+      axes a and c, EQ.4: Switch material axes b and c.'
+  - name: ATRACK
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Material a-axis tracking flag (shell elements only): EQ.0: a-axis rotates with element (default) EQ.1: a-axis also
+      tracks deformation XP, YP, ZP Define coordinates of point p for AOPT = 1 and 4. A1, A2, A3 (a1, a2, a3) define components
+      of vector a for AOPT = 2. D1, D2, D3 (d1, d2, d3) define components of vector d for AOPT = 2.'
+- card: '4'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+  - name: YP
+    type: F
+    width: 10
+  - name: ZP
+    type: F
+    width: 10
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+- card: '5'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+  - name: V2
+    type: F
+    width: 10
+  - name: V3
+    type: F
+    width: 10
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+  - name: BETA
+    type: F
+    width: 10
+    desc: Material angle in degrees for AOPT = 0 (shells only) and AOPT = 3. BETA may be overridden on the element card, see
+      *ELEMENT_SHELL_BETA and *ELEMENT_SOLID_ORTHO..
+- card: '6'
+  fields:
+  - name: LCIDC
+    type: F
+    width: 10
+    default: optional optional optional optional
+    desc: Load curve ID defining the nominal stress versus strain along caxis. Strain is defined as λc−1 where λc is the stretch
+      ratio along the c-axis.
+  - name: LCIDAB
+    type: F
+    width: 10
+    desc: Load curve ID defining the nominal ab shear stress versus abstrain in the ab-plane. Strain is defined as the sin(γab)
+      where γab is the shear angle.
+  - name: LCIDBC
+    type: F
+    width: 10
+    desc: Load curve ID defining the nominal bc shear stress versus bcstrain in the bc-plane. Strain is defined as the sin(γbc)where
+      γbc is the shear angle.
+  - name: LCIDCA
+    type: F
+    width: 10
+    desc: Load curve ID defining the nominal ca shear stress versus castrain in the ca-plane. Strain is defined as the sin(γca)
+      where γca is the shear angle.
+remarks: 1. The ATRACK Field. The initial material directions are set using AOPT and the related data. By default, the material
+  directions in shell elements are updated each cycle based on the rotation of the 1-2 edge, or else the rotation of all edges
+  if the invariant node numbering option is set on *CONTROL_ACCURACY. When ATRACK=1, an optional scheme is used in which the
+  a-direction of the material tracks element deformation as well as rotation. For more information, see Remark 2 of *MAT_COMPOSITE_DAMAGE.
+  2. Computing Stresses. The stress versus stretch curves LCIDA, LCIDB, LCIDC, LCIDAB, LCIDBC, and LCIDCA are only used to
+  obtain the slope (stiffness) to fill up the |C| matrix and are not used directly to compute the stresses. The stresses are
+  computed using the |C| matrix and the Green-St Venant strain tensor.
+related:
+- '*CONTROL_ACCURACY'
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_SHELL_BETA'
+- '*ELEMENT_SOLID_ORTHO'
+- '*MAT_COMPOSITE_DAMAGE'
+- '*MAT_NONLINEAR_ORTHOTROPIC'
+- '*PART'
+notes: ''

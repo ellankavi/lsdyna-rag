@@ -1,0 +1,86 @@
+keyword: '*DEFINE_REGION'
+category: DEFINE
+pages:
+- 2140
+- 2144
+purpose: Define a volume of space, optionally in a local coordinate system.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    desc: Region ID
+  - name: TITLE
+    type: A70
+    width: 10
+    desc: Title for this region
+- card: '2'
+  fields:
+  - name: TYPE
+    type: I
+    width: 10
+    desc: 'Region type: EQ.0: Box EQ.1: Sphere or spherical shell EQ.2: Cylinder or cylindrical shell, infinite or finite
+      in length EQ.3: Ellipsoid'
+  - name: CID
+    type: I
+    width: 10
+    desc: Optional local coordinate system ID. If given, all the following input parameters will be interpreted in this coordinate
+      system. Rectangular Prism. Use when TYPE = 0.
+- card: 3a
+  fields:
+  - name: XMN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Lower x limit of box
+  - name: XMX
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Upper x limit of box
+  - name: YMN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Lower y limit of box
+  - name: YMX
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Upper y limit of box
+  - name: ZMN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Lower z limit of box
+  - name: ZMX
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Upper z limit of box
+- card: 3b
+  fields:
+  - name: XC1
+    type: R
+    width: 10
+    default: '0.0'
+  - name: YC1
+    type: R
+    width: 10
+    default: '0.0'
+  - name: ZC1
+    type: R
+    width: 10
+    default: '0.0'
+  - name: RMIN1
+    type: R
+    width: 10
+    default: '0.0'
+  - name: RMAX1
+    type: R
+    width: 10
+    default: '0.0'
+related:
+- '*DEFINE'
+notes: ''

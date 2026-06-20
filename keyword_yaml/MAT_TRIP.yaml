@@ -1,0 +1,131 @@
+keyword: '*MAT_TRIP'
+category: MAT
+pages:
+- 765
+- 768
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density E Young's modulus
+  - name: E
+    type: F
+    width: 10
+  - name: PR
+    type: F
+    width: 10
+    desc: Poisson's ratio
+  - name: CP
+    type: F
+    width: 10
+    desc: 'Adiabatic temperature calculation option: EQ.0.0: Adiabatic temperature calculation is disabled. GT.0.0: CP is
+      the specific heat Cp. Adiabatic temperature'
+  - name: T0
+    type: F
+    width: 10
+    desc: Initial temperature T0 of the material if adiabatic temperature calculation is enabled.
+  - name: TREF
+    type: F
+    width: 10
+    desc: Reference temperature for output of the yield stress as history variable 1.
+  - name: TA0
+    type: F
+    width: 10
+    desc: Reference temperature TA0, the absolute zero for the used temperature scale. For example, TA0 is -273.15 if the
+      Celsius scale is used and 0.0 if the Kelvin scale is used. A Martensite rate equation parameter A; see Remarks below.
+      B Martensite rate equation parameter B; see Remarks below. C Martensite rate equation parameter C; see Remarks below.
+      D Martensite rate equation parameter D; see Remarks below. P Martensite rate equation parameter p; see Remarks below.
+      Q Martensite rate equation parameter Q; see Remarks below.
+- card: '2'
+  fields:
+  - name: A
+    type: F
+    width: 10
+  - name: B
+    type: F
+    width: 10
+  - name: C
+    type: F
+    width: 10
+  - name: D
+    type: F
+    width: 10
+  - name: P
+    type: F
+    width: 10
+  - name: Q
+    type: F
+    width: 10
+  - name: E0MART
+    type: F
+    width: 10
+    desc: Martensite rate equation parameter E0(mart); see Remarks below.
+  - name: VM0
+    type: F
+    width: 10
+    desc: 'The initial volume fraction of martensite 0.0 < Vm0 < 1.0 may be initialised using two different methods: GT.0.0:
+      Vm0 is set to VM0. LT.0.0: Can be used only when there are initial plastic strains εp present, such as when using *INITIAL_STRESS_-
+      SHELL. The absolute value of VM0 is then the load curve ID for a function f that sets Vm0 = f(εp). The function f must
+      be a monotonically nondecreasing function of εp.'
+- card: '3'
+  fields:
+  - name: AHS
+    type: F
+    width: 10
+    desc: Hardening law parameter AHS; see Remarks below.
+  - name: BHS
+    type: F
+    width: 10
+    desc: Hardening law parameter BHS; see Remarks below. M Hardening law parameter m; see Remarks below. N Hardening law
+      parameter n; see Remarks below.
+  - name: M
+    type: F
+    width: 10
+  - name: N
+    type: F
+    width: 10
+  - name: EPS0
+    type: F
+    width: 10
+    desc: Hardening law parameter ε0; see Remarks below.
+  - name: HMART
+    type: F
+    width: 10
+    desc: Hardening law parameter ΔHγ→α′; see Remarks below.
+  - name: K1
+    type: F
+    width: 10
+    desc: Hardening law parameter K1; see Remarks below.
+  - name: K2
+    type: F
+    width: 10
+    desc: Hardening law parameter K2; see Remarks below.
+remarks: 'Here a short description is given of the TRIP-material model. The material model uses the von Mises yield surface
+  in combination with isotropic hardening. The hardening is temperature dependent. Therefore, this material model must be
+  run either in a coupled thermo-mechanical solution, using prescribed temperatures or using the adiabatic temperature calculation
+  option. Setting the parameter CP to the specific heat, Cp, of the material activates the adiabatic temperature calculation
+  that calculates the temperature rate from the equation Ṫ = ∑ σijDij p ρCp i,j , where σ: Dp (the numerator) is the plastically
+  dissipated heat. Using the Kelvin scale is recommended, even though other scales may be used without problems. The hardening
+  behavior is described by the following equations. The Martensite rate equation is ∂Vm ∂ε̅p= ⎩{{{⎨ {{{⎧ A0 ε< E0(mart) B
+  AVm p(1 −Vm Vm ) B+1 B[1 −tanh(C + D × T)] 2 exp ( Q T−TA0 ) ε̅p≥E0(mart) where ε̅p is the effective plastic strain and
+  T is the temperature. The martensite fraction is integrated from the above rate equation: Vm= ∫∂Vm ∂ε̅p ε 0 dε̅p . It always
+  holds that 0.0 < Vm < 1.0. The initial martensite content is Vm0 and must be greater than zero and less than 1.0. Note that
+  Vm0 is not used during a restart or when initializing the Vm0 history variable using *INITIAL_STRESS_SHELL. The yield stress
+  is: σy= {BHS−(BHS−AHS)exp(−m[ε̅p+ ε0]n)}(K1 + K2T) + ΔHγ→α′Vm . The parameters p and B should fulfill the following condition
+  1 + B B < p . If the condition is not fulfilled, then the martensite rate will approach infinity as Vm approaches zero.
+  Setting the parameter ε0 larger than zero (typical range 0.001 - 0.02) is recommended. Apart from the effective true strain
+  a few additional history variables are output; see below. Output History Variables: Variable Description 1 Yield stress
+  of material at temperature TREF. Useful to evaluate the strength of the material after e.g., a simulated forming operation.
+  2 Volume fraction martensite, Vm 3 CP.EQ.0.0: not used CP.GT.0.0: temperature from adiabatic temperature calculation'
+related:
+- '*INITIAL_STRESS_SHELL'
+- '*MAT_TRIP'
+- '*PART'
+notes: ''

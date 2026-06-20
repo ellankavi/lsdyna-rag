@@ -1,0 +1,50 @@
+keyword: '*MAT_SPRING_GENERAL_NONLINEAR'
+category: MAT
+pages:
+- 1829
+- 1831
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A8
+    width: 10
+    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+  - name: LCDL
+    type: I
+    width: 10
+    desc: Load curve identification describing force/torque as a function of displacement/rotation relationship for loading;
+      see Figure MS6-1.
+  - name: LCDU
+    type: I
+    width: 10
+    desc: Load curve identification describing force/torque as a function of displacement/rotation relationship for unloading;
+      see Figure MS6-1.
+  - name: BETA
+    type: F
+    width: 10
+    desc: 'Hardening parameter, β: EQ.0.0: tensile and compressive yield with strain softening (negative or zero slope allowed
+      in the force as a function of displacement load curves). TYI and CYI are not implemented for this option. NE.0.0: kinematic
+      hardening without strain softening EQ.1.0: isotropic hardening without strain softening'
+  - name: TYI
+    type: F
+    width: 10
+    desc: Initial yield force in tension ( > 0)
+  - name: CYI
+    type: F
+    width: 10
+    desc: Initial yield force in compression ( < 0)
+remarks: 1. Load Curves. Load curve points are in the format (displacement, force) or (rotation, moment). The points must
+  be in order starting with the most nega- tive (compressive) displacement or rotation and ending with the most positive (tensile)
+  value. The curves need not be symmetrical. The displacement origin of the "unloading" curve is arbitrary, since it will
+  be shifted as necessary as the element extends and contracts. On reverse yielding the "loading" curve will also be shifted
+  along the displacement re or. rotation axis. 2. Initial Tensile and Compressive Yield Forces. The initial tensile and compressive
+  yield forces (TYI and CYI) define a range within which the element remains elastic (meaning the "loading" curve is used
+  for both loading and unloading). If at any time the force in the element exceeds this range, the element is deemed to have
+  yielded, and at all subsequent times the "unloading" curve is used for unloading. 3. Rotational Displacement. Rotational
+  displacement is measured in radians. Figure MS6-1. General Nonlinear material for discrete elements
+related:
+- '*ELEMENT_DISCRETE'
+- '*MAT_SPRING_GENERAL_NONLINEAR'
+notes: ''

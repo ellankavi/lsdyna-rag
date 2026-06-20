@@ -1,0 +1,132 @@
+keyword: '*MAT_116'
+category: MAT
+pages:
+- 779
+- 781
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: EA
+    type: F
+    width: 10
+    desc: Ea, Young's modulus in the a-direction
+  - name: EB
+    type: F
+    width: 10
+    desc: Eb, Young's modulus in the b-direction
+  - name: EC
+    type: F
+    width: 10
+    desc: Ec, Young's modulus in the c-direction
+  - name: PRBA
+    type: F
+    width: 10
+    desc: νba, Poisson's ratio ba
+  - name: PRCA
+    type: F
+    width: 10
+    desc: νca, Poisson's ratio ca
+  - name: PRCB
+    type: F
+    width: 10
+    desc: νcb, Poisson's ratio cb
+- card: '2'
+  fields:
+  - name: GAB
+    type: F
+    width: 10
+    desc: Gab, shear modulus ab
+  - name: GBC
+    type: F
+    width: 10
+    desc: Gbc, shear modulus bc
+  - name: GCA
+    type: F
+    width: 10
+    desc: Gca, shear modulus ca
+  - name: AOPT
+    type: F
+    width: 10
+    desc: 'Material axes option, see Figure M2-1: EQ.0.0: Locally orthotropic with material axes determined by element nodes
+      as shown in Figure M2-1. Nodes 1, 2, and 4 of an element are identical to the nodes used for the definition of a coordinate
+      system as by *DEFINE_- COORDINATE_NODES, and then rotated about the shell element normal by an angle BETA. EQ.2.0: Globally
+      orthotropic with material axes determined by vectors defined below, as with *DEFINE_COORDI- NATE_VECTOR. EQ.3.0: Locally
+      orthotropic material axes determined by rotating the material axes about the element normal by an angle, BETA, from
+      a line in the plane of the element defined by the cross product of the vector, v, with the element normal. LT.0.0: The
+      absolute value of AOPT is a coordinate system ID number (CID on *DEFINE_COORDINATE_NODES, *DEFINE_COORDINATE_SYSTEM
+      or *DEFINE_CO- ORDINATE_VECTOR).'
+- card: '3'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+  - name: YP
+    type: F
+    width: 10
+  - name: ZP
+    type: F
+    width: 10
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+- card: '4'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+  - name: V2
+    type: F
+    width: 10
+  - name: V3
+    type: F
+    width: 10
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+  - name: BETA
+    type: F
+    width: 10
+    desc: Material angle in degrees for AOPT = 0 and 3. It may be overridden on the element card; see *ELEMENT_SHELL_BETA.
+remarks: 'This material law is based on standard composite lay-up theory. The implementation, [Jones 1975], allows the calculation
+  of the force, N, and moment, M, stress resultants from: ⎩{⎨ {⎧Nx Ny Nxy⎭}⎬ }⎫ = ⎣ ⎢⎡A11 A12 A16 A21 A22 A26 A16 A26 A66⎦
+  ⎥⎤ ⎩{{⎨ {{⎧εx 0 εy 0 εz 0⎭}}⎬ }}⎫ + ⎣ ⎢⎡B11 B12 B16 B21 B22 B26 B16 B26 B66⎦ ⎥⎤ ⎩{⎨ {⎧κx κy κz⎭}⎬ }⎫ ⎩{⎨ {⎧Mx My Mxy⎭}⎬
+  }⎫ = ⎣ ⎢⎡B11 B12 B16 B21 B22 B26 B16 B26 B66⎦ ⎥⎤ ⎩{{⎨ {{⎧εx 0 εy 0 εz 0⎭}}⎬ }}⎫ + ⎣ ⎢⎡D11 D12 D16 D21 D22 D26 D16 D26 D66⎦
+  ⎥⎤ ⎩{⎨ {⎧κx κy κz⎭}⎬ }⎫ where Aij is the extensional stiffness, Dijis the bending stiffness, and Bij is the coupling stiffness
+  which is a null matrix for symmetric lay-ups. The mid-surface strains and curvatures are denoted by εij 0 and κij, respectively.
+  Since these stiffness matrices are symmetric, 18 terms are needed per shell element in addition to the shell resultants
+  which are integrated in time. This is considerably less storage than would typically be required with through thickness
+  integration which requires a minimum of eight history variables per integration point. For instance, if 100 layers are used,
+  800 history variables would be stored. Not only is memory much less for this model, but the CPU time required is also considerably
+  reduced.'
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_SHELL_BETA'
+- '*INTEGRATION_SHELL'
+- '*MAT_COMPOSITE_LAYUP'
+- '*PART'
+- '*SECTION_SHELL'
+notes: ''

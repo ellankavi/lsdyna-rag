@@ -1,0 +1,87 @@
+keyword: '*MAT_VISCOELASTIC_FABRIC'
+category: MAT
+pages:
+- 914
+- 917
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    desc: Material identification. A unique number must be specified.
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density.
+  - name: BULK
+    type: F
+    width: 10
+    desc: Elastic constant bulk modulus. If the bulk behavior is viscoelastic, then this modulus is used in determining the
+      contact interface stiffness only.
+  - name: CSE
+    type: F
+    width: 10
+    desc: 'Compressive stress flag (default = 0.0): EQ.0.0: Don''t eliminate compressive stresses. EQ.1.0: Eliminate compressive
+      stresses.'
+- card: '2'
+  fields:
+  - name: LCID
+    type: F
+    width: 10
+    desc: Load curve ID if constants, Gi, and βi are determined using a least squares fit. See Figure M134-1.
+  - name: NT
+    type: I
+    width: 10
+    desc: Number of terms in shear fit. If zero, the default is 6. Currently, the maximum number is set to 6.
+  - name: BSTART
+    type: F
+    width: 10
+    desc: In the fit, β1 is set to zero, β2 is set to BSTART, β3 is 10 times β2, β4 is 10 times β3, and so on. If zero, BSTART
+      = 0.01.
+  - name: TRAMP
+    type: F
+    width: 10
+    desc: Optional ramp time for loading.
+  - name: LCIDK
+    type: F
+    width: 10
+    desc: Load curve ID for bulk behavior if constants, Ki and βκi are determined using a least squares fit. See Figure M134-1.
+  - name: NTK
+    type: I
+    width: 10
+    desc: Number of terms desired in bulk fit. If zero, the default is 6. Currently, the maximum number is set to 6.
+  - name: BSTARTK TRAMPK
+    type: F
+    width: 10
+  - name: null
+    type: F
+    width: 10
+- card: '3'
+  fields:
+  - name: Gi
+    type: F
+    width: 10
+  - name: BETAi
+    type: F
+    width: 10
+  - name: Ki
+    type: F
+    width: 10
+  - name: BETAKi
+    type: F
+    width: 10
+remarks: 'Rate effects are taken into accounted through linear viscoelasticity through a convolution integral of the form:
+  σij= ∫gijkl t 0 (t−τ) ∂εkl ∂τdτ , where gijkl(t−τ) is the relaxation function. If we wish to include only simple rate effects
+  for the deviatoric stresses, the relaxation function is represented by six terms from the Prony series: g(t) = ∑Gm N m=1
+  e−βmt . We characterize this function by the input shear moduli, Gi, and decay constants, βi. An arbitrary number of terms,
+  up to 6, may be used when applying the viscoelastic model. For volumetric relaxation, the relaxation function is also represented
+  by the Prony series in terms of bulk moduli: k(t) = ∑Km N m=1 e−βκmt . For an example of a stress relaxation curve see Figure
+  M134-1. This curve defines stress as a function of time where time is defined on a logarithmic scale. For best results,
+  the points defined in the load curve should be equally spaced on the logarithmic scale. Furthermore, the load curve should
+  be smooth and defined in the positive quadrant. If nonphysical values are determined by least squares fit, LS-DYNA will
+  terminate with an error message after the initialization phase is completed. If the ramp time for loading is included, then
+  the relaxation which occurs during the loading phase is taken into account. This effect may or may not be important. 10n
+  10n+1 10n+2 10n+3 σ∕ε0 optional ramp time for loading TRAMP time Figure M134-1. Stress Relaxation Curve'
+notes: ''

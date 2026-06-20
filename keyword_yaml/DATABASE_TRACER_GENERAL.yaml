@@ -1,0 +1,105 @@
+keyword: '*DATABASE_TRACER_GENERAL'
+category: DATABASE
+pages:
+- 1838
+- 1841
+purpose: 'Output histories for any solids, beams, shells, or thick shells in which the tracer, which is a node, is located.
+  The histories are saved into a binary file: trcrgal_binout. These histories include positions, velocities, and stress components.
+  The data structure is identical to the one output by *DATABASE_TRACER_ALE into traleh file. Except for the positions and
+  element ID specifying where the tracer is, the output can be controlled with the VARLOC and VAREPL fields.'
+cards:
+- card: '1'
+  fields:
+  - name: NODE
+    type: I
+    width: 10
+    default: '0'
+    desc: Node ID that locates the tracer (see Remark 1)
+  - name: ELEM
+    type: I
+    width: 10
+    default: '0'
+    desc: 'LT.0: data are not output for ELEM if tracer is located inside'
+  - name: TYPM
+    type: I
+    width: 10
+    default: '0'
+    desc: 'ELEM type: EQ.1: solid EQ.2: beam EQ.3: shell EQ.4: tshell'
+  - name: MOVE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag to define how the tracer moves (see Remark 1): EQ.0: the tracer does not move with ELEM EQ.1: the tracer velocity
+      is interpolated from ELEM nodal velocities EQ.2: the tracer position is interpolated from ELEM nodal positions'
+  - name: SET
+    type: I
+    width: 10
+    default: '0'
+    desc: Element set for which the data are output by the tracer (see Remark 2)
+  - name: TYPS
+    type: I
+    width: 10
+    default: '0'
+    desc: 'SET type: EQ.0: part EQ.1: solid EQ.2: beam EQ.3: shell EQ.4: tshell'
+- card: '2'
+  repeat: true
+  fields:
+  - name: DT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Time interval between outputs (see Remark 3)
+  - name: TBEG
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Time to start the output
+  - name: TEND
+    type: F
+    width: 10
+    default: '1020'
+    desc: Time to stop the output
+  - name: FID
+    type: I
+    width: 10
+    default: '0'
+    desc: ID to be appended to trcrgal_binout (see Remark 3)
+- card: '3'
+  fields:
+  - name: VARLOC
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Variable location in trcrgal_binout to be replaced with the variable specified in the VAREPL field: EQ.4: x-velocity
+      EQ.5: y-velocity EQ.6: z-velocity EQ.7: xx-stress EQ.8: yy-stress EQ.9: zz-stress EQ.10: xy-stress EQ.11: yz-stress
+      EQ.12: zx-stress EQ.13: plastic strain EQ.14: nodal mass EQ.15: undefined GE.16 and LE.30: other auxiliary variables'
+  - name: VAREPL
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Data to be output to the trcrgal_binout file instead of the variable located at VARLOC. The interpretation of VAREPL
+      is enumerated in the following list: EQ.1: x-acceleration EQ.2: y- acceleration EQ.3: z- acceleration EQ.4: nodal temperature
+      EQ.5: density EQ.6: compression ratio EQ.7: pressure'
+remarks: '1. NODE, ELEM and MOVE. A node represents the tracer. The initial location of the tracer is given by the nodal coordinates
+  of the node defined in *NODE like for any node. If NODE = 0 and ELEM is defined, a node is added at the center of the element
+  ELEM. If NODE is defined and ELEM = 0, the closest element to the tracer found during the initialization is used for ELEM.
+  NODE and ELEM cannot both be zero. At least one of them should be provided to position the tracer. If MOVE > 0, the tracer
+  will move with ELEM, even if NODE is not in ELEM. 2. ELEM and SET. If SET > 0, data will be output for the element in which
+  the tracer is located if the element belongs to the set (if TYPS = 0, it will be the elements in the parts in SET). If SET
+  = 0 and ELEM > 0, the elements of the same type (TYPM) as ELEM will be the output focus. If SET = 0 and ELEM ≤ 0, data will
+  be output for any solid, beam, shell and thick shell. 3. DT and FID. DT is the time interval between data outputs to the
+  file trcrgal_binout. If DT = 0.0 and *DATABASE_TRHIST is defined, the time step in this keyword will be used for DT. If
+  DT = 0.0, data will be output every computational cycle. If there are several *DATABASE_TRACER_GENERAL keywords with different
+  DT values, outputs from tracers with identical time steps will be grouped in the same file with a unique ID added to the
+  end of trcrgen_binout. This ID can be provided by the user with FID. Two keywords with different DT but identical FID will
+  terminate the job with an error. 4. Post-Processing. The output of *DATABASE_TRACER_GENERATE is written to a file named
+  trcrgal_binout. To access the output in LS-PrePost: Post (or TAB 2) → Binout → trcrgal_binout → traleh → "Traleh Branch"
+  window contains a list of variables output for each tracer. 5. Binary to ASCII File Conversion. The variables in traleh
+  and trcrgal_binout are arranged in an identical order. Therefore, the traleh can be obtained from the trcrgal_binout file
+  by using the l2a program located at http://ftp.lstc.com/- user/lsda.'
+related:
+- '*DATABASE_TRACER_ALE'
+- '*DATABASE_TRACER_GENERATE'
+- '*DATABASE_TRHIST'
+- '*NODE'
+notes: ''

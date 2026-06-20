@@ -1,0 +1,284 @@
+keyword: '*MAT_PSEUDO_TENSOR'
+category: MAT
+pages:
+- 253
+- 260
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density G Shear modulus
+  - name: G
+    type: F
+    width: 10
+    default: none
+  - name: PR
+    type: F
+    width: 10
+    default: none
+    desc: Poisson's ratio
+- card: '2'
+  fields:
+  - name: SIGF
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Tensile cutoff (maximum principal stress for failure)
+  - name: A0
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Cohesion
+  - name: A1
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Pressure hardening coefficient
+  - name: A2
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Pressure hardening coefficient
+  - name: A0F
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Cohesion for failed material
+  - name: A1F
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Pressure hardening coefficient for failed material
+  - name: B1
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Damage scaling factor (or exponent in Mode II.C)
+  - name: PER
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Percent reinforcement
+- card: '3'
+  fields:
+  - name: ER
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Elastic modulus for reinforcement
+  - name: PRR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Poisson's ratio for reinforcement
+  - name: SIGY
+    type: F
+    width: 10
+    default: none
+    desc: Initial yield stress
+  - name: ETAN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Tangent modulus/plastic hardening modulus
+  - name: LCP
+    type: F
+    width: 10
+    default: none
+    desc: Load curve ID giving rate sensitivity for principal material; see *DEFINE_CURVE.
+  - name: LCR
+    type: F
+    width: 10
+    default: none
+    desc: Load curve ID giving rate sensitivity for reinforcement; see *DEFINE_CURVE.
+- card: '4'
+  fields:
+  - name: X1
+    type: F
+    width: 10
+    default: none
+  - name: X2
+    type: F
+    width: 10
+    default: none
+  - name: X3
+    type: F
+    width: 10
+    default: none
+  - name: X4
+    type: F
+    width: 10
+    default: none
+  - name: X5
+    type: F
+    width: 10
+    default: none
+  - name: X6
+    type: F
+    width: 10
+    default: none
+  - name: X7
+    type: F
+    width: 10
+    default: none
+  - name: X8
+    type: F
+    width: 10
+    default: none
+- card: '5'
+  fields:
+  - name: X9
+    type: F
+    width: 10
+    default: none
+  - name: X10
+    type: F
+    width: 10
+    default: none
+  - name: X11
+    type: F
+    width: 10
+    default: none
+  - name: X12
+    type: F
+    width: 10
+    default: none
+  - name: X13
+    type: F
+    width: 10
+    default: none
+  - name: X14
+    type: F
+    width: 10
+    default: none
+  - name: X15
+    type: F
+    width: 10
+    default: none
+  - name: X16
+    type: F
+    width: 10
+    default: none
+- card: '6'
+  fields:
+  - name: YS1
+    type: F
+    width: 10
+    default: none
+  - name: YS2
+    type: F
+    width: 10
+    default: none
+  - name: YS3
+    type: F
+    width: 10
+    default: none
+  - name: YS4
+    type: F
+    width: 10
+    default: none
+  - name: YS5
+    type: F
+    width: 10
+    default: none
+  - name: YS6
+    type: F
+    width: 10
+    default: none
+  - name: YS7
+    type: F
+    width: 10
+    default: none
+  - name: YS8
+    type: F
+    width: 10
+    default: none
+- card: '7'
+  fields:
+  - name: YS9
+    type: F
+    width: 10
+    default: none
+  - name: YS10
+    type: F
+    width: 10
+    default: none
+  - name: YS11
+    type: F
+    width: 10
+    default: none
+  - name: YS12
+    type: F
+    width: 10
+    default: none
+  - name: YS13
+    type: F
+    width: 10
+    default: none
+  - name: YS14
+    type: F
+    width: 10
+    default: none
+  - name: YS15
+    type: F
+    width: 10
+    default: none
+  - name: YS16
+    type: F
+    width: 10
+    default: none
+remarks: '1. Response Mode I (Tabulated Yield Stress as a Function of Pressure). This model is well suited for implementing
+  standard geologic models like the Mohr-Coulomb yield surface with a Tresca limit, as shown in Figure M16-1. Examples of
+  converting conventional triaxial compression data to this type of model are found in Desai and Siriwardane, 1984. Note that
+  under conventional triaxial compression conditions, the LS-DYNA input corresponds to an ordinate of σ1 −σ3 rather than the
+  more widely used (σ1 −σ3) 2 ⁄ , where σ1 is the maximum principal stress and σ3is the minimum principal stress. This material
+  combined with equation-of-state type 9 (saturated) has been used very successfully to model ground shocks and soil-structure
+  interactions at pressures up to 100 kbars (approximately 1.5 × 106 psi). To invoke Mode I of this model, set a0, a1, a2,
+  b1, a0f, and a1f to zero. The tabulated values of pressure should then be specified on Cards 4 and 5, and the corresponding
+  values of yield stress should be specified on Cards 6 and 7. The parameters relating to reinforcement properties, initial
+  yield stress, and tangent modulus are not used in this response mode and should be set to zero. Note that a1f is reset internally
+  to 1 3 ⁄ even though it is input as zero; this defines a failed material curve of slope 3p, where p denotes pressure (positive
+  in compression). In this case the yield strength is taken from the tabulated yield as a function of pressure curve until
+  the maximum principal stress (σ1) in the element exceeds the tensile cutoff σcut (input as variable SIGF). When σ1 > σcut
+  is detected, the yield strength is scaled back by a fraction of the distance between the two curves in each of the next
+  20 time steps so that after those 20 time steps, the yield strength is defined by the failure curve. The only way to inhibit
+  this feature is to set σcut (SIGF) arbitrarily large. Tresca Mohr-Coulomb Friction Angle Cohesion Pressure Figure M16-1.
+  Mohr-Coulomb surface with a Tresca Limit. 2. Response Mode II (Two Curve Model with Damage and Failure). This approach uses
+  two yield versus pressure curves of the form σy= a0 + p a1 + a2p The upper curve is best described as the maximum yield
+  strength curve and the lower curve is the failed material curve. There are a variety of ways of moving between the two curves
+  and each is discussed below. a) Mode II.A (Simple Tensile Failure). To use this mode, define a0, a1, a2, a0f, and a1f, set
+  b1 to zero, and leave Cards 4 through 7 blank. In this case the yield strength is taken from the maximum yield curve until
+  the maximum principal stress (σ1) in the element exceeds the tensile cutoff (σcut). When σ1 > σcut is detected, the yield
+  strength is scaled back by a fraction of the distance between the two curves in each of the next 20 time steps so that after
+  those 20 time steps, the yield strength is defined by the failure curve. b) Mode II.B (Tensile Failure plus Plastic Strain
+  Scaling). Define a0, a1, a2, a0f, and a1f, set b1 to zero, and use Cards 4 through 7 to define a scale factor, η, (Cards
+  6 and 7) as a function of effective plastic strain (Cards 4 and 5). LSDYNA evaluates η at the current effective plastic
+  strain and then calculates the yield stress as σyield = σfailed + η(σmax −σfailed) , where σmax and σfailed are found as
+  shown in Figure M16-2. This yield strength is then subject to scaling for tensile failure as described above. This type
+  of model describes a strain hardening or softening material, such as concrete. Pressure Yield Figure M16-2. Two-curve concrete
+  model with damage and failure c) Model II.C (Tensile Failure plus Damage Scaling). The change in yield stress as a function
+  of plastic strain arises from the physical mechanisms such as internal cracking, and the extent of this cracking is affected
+  by the hydrostatic pressure when the cracking occurs. This mechanism gives rise to the "confinement" effect on concrete
+  behavior. To account for this phenomenon, a "damage" function was defined and incorporated. This damage function is given
+  the form: λ= ∫(1 + p σcut ) −b1 dεp εp 0 . To use this model, define a0, a1, a2, a0f, a1f, and b1. Cards 4 through 7 now
+  give η as a function of λ. η scales the yield stress as σyield = σfailed + η(σmax −σfailed) before applying any tensile
+  failure criteria. 3. Mode II Concrete Model Options. Material Type 16 Mode II provides for the automatic internal generation
+  of a simple "generic" model from concrete. If A0 is negative, then SIGF is assumed to be the unconfined concrete compressive
+  strength, fc ′, and –A0 is assumed to be a conversion factor from LS-DYNA pressure units to psi. (For example, if the model
+  stress units are MPa, A0 should be set to –145.) In this case the parameter values generated internally are fc ′ = SIGF
+  σcut = 1.7 ⎝ ⎜⎛fc ′2 −A0⎠ ⎟⎞ 1 3 a0 = fc ′ 4 a1 = 1 3 a2 = 1 3fc′ a0f = 0 a1f = 0.385 Note that these a0f and a1f defaults
+  will be overridden by non-zero entries on'
+related:
+- '*DEFINE_CURVE'
+- '*MAT_PSEUDO_TENSOR'
+- '*PART'
+notes: ''

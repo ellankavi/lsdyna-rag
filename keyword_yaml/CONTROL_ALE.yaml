@@ -1,0 +1,152 @@
+keyword: '*CONTROL_ALE'
+category: CONTROL
+pages:
+- 1207
+- 1215
+purpose: Set global control parameters for the Arbitrary Lagrangian-Eulerian (ALE) and Eulerian calculations. This command
+  is required when solid element formulation 5, 6, 7, 11, or 12 is used. Parallel processing using SMP is not recommended
+  when using these element formulations, rather it is better to use MPP for good parallel processing performance. See *CONTROL_MPP_DECOMPOSITION_DISTRIBUTE_ALE_ELE-
+  MENTS.
+cards:
+- card: '1'
+  fields:
+  - name: DCT
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Flag to invoke alternate advection logic. Formerly flag to control default continuum treatment: NE.-1: Use default
+      advection logic. EQ.-1: Use alternate advection logic; generally recommended, especially for simulation of explosives
+      (see Remark 9).'
+  - name: NADV
+    type: I
+    width: 10
+    default: '0'
+    desc: Number of cycles between advections (almost always set to 1).
+  - name: METH
+    type: I
+    width: 10
+    default: '2'
+    desc: 'Advection method: EQ.1: Donor cell with Half Index Shift (HIS), first order accurate. EQ.2: Van Leer with HIS,
+      second order accurate (default). EQ.-2: Van Leer with HIS. Additionally, the monotonicity condition is relaxed during
+      advection process to better preserve'
+  - name: AFAC
+    type: F
+    width: 10
+    default: '0.0'
+  - name: BFAC
+    type: F
+    width: 10
+    default: '0.0'
+  - name: CFAC
+    type: F
+    width: 10
+    default: '0.0'
+  - name: DFAC
+    type: F
+    width: 10
+    default: '0.0'
+  - name: EFAC
+    type: F
+    width: 10
+    default: '0.0'
+- card: '2'
+  optional: true
+  fields:
+  - name: START
+    type: F
+    width: 10
+    default: '0.0'
+  - name: END
+    type: F
+    width: 10
+    default: '1020'
+  - name: AAFAC
+    type: F
+    width: 10
+    default: '1.0'
+  - name: VFACT
+    type: F
+    width: 10
+    default: 10-6
+  - name: PRIT
+    type: I
+    width: 10
+    default: '0'
+  - name: EBC
+    type: I
+    width: 10
+    default: '0'
+  - name: PREF
+    type: F
+    width: 10
+    default: '0.0'
+  - name: NSIDEBC
+    type: I
+    width: 10
+    default: none
+- card: '3'
+  optional: true
+  fields:
+  - name: NCPL
+    type: I
+    width: 10
+    default: '1'
+  - name: NBKT
+    type: I
+    width: 10
+    default: '50'
+  - name: IMASCL
+    type: I
+    width: 10
+    default: '0'
+  - name: CHECKR
+    type: F
+    width: 10
+    default: '0.0'
+  - name: BEAMIN MMGPREF PDIFMX DTMUFAC
+    type: F
+    width: 10
+    default: '0.0'
+  - name: null
+    type: I
+    width: 10
+    default: '0'
+  - name: null
+    type: F
+    width: 10
+    default: '0.0'
+  - name: null
+    type: F
+    width: 10
+    default: '0.0'
+- card: '4'
+  fields:
+  - name: OPTIMPP
+    type: I
+    width: 10
+    default: '0'
+  - name: IALEDR
+    type: I
+    width: 10
+    default: '0'
+  - name: BNDFLX
+    type: I
+    width: 10
+    default: '0'
+  - name: MINMAS
+    type: F
+    width: 10
+    default: 10-5
+related:
+- '*CONSTRAINED_LAGRANGE_IN_SOLID'
+- '*CONTROL_DYNAMIC_RELAXATION'
+- '*CONTROL_MPP_DECOMPOSITION_DISTRIBUTE_ALE_ELE'
+- '*CONTROL_TIMESTEP'
+- '*DEFINE_CURVE'
+- '*DEFINE_TABLE'
+- '*EOS_001'
+- '*EOS_IDEAL_GAS'
+- '*LOAD_SEGMENT'
+- '*MAT_HIGH_EXPLOSIVE_BURN'
+- '*SET_MULTI'
+notes: ''

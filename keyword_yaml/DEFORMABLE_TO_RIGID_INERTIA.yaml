@@ -1,0 +1,71 @@
+keyword: '*DEFORMABLE_TO_RIGID_INERTIA'
+category: DEFORMABLE_TO_RIGID
+pages:
+- 2229
+- 2230
+purpose: Inertial properties can be defined for the new rigid bodies that are created when the deformable parts are switched.
+  These can only be defined in the initial input if they are needed in a later restart. Unless these properties are defined,
+  LS-DYNA will recompute the new rigid body properties from the finite element mesh. The latter requires an accurate mesh
+  description. When rigid bodies are merged to a master rigid body, the inertial properties defined for the master rigid body
+  apply to all members of the merged set.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part ID, see *PART.
+- card: '2'
+  fields:
+  - name: XC
+    type: F
+    width: 10
+    desc: x-coordinate of center of mass
+  - name: YC
+    type: F
+    width: 10
+    desc: y-coordinate of center of mass
+  - name: ZC
+    type: F
+    width: 10
+    desc: z-coordinate of center of mass
+  - name: TM
+    type: F
+    width: 10
+    desc: Translational mass
+- card: '3'
+  fields:
+  - name: IXX
+    type: F
+    width: 10
+    default: none
+    desc: Ixx (the xx component of inertia tensor)
+  - name: IXY
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Iyy
+  - name: IXZ
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Ixz
+  - name: IYY
+    type: F
+    width: 10
+    default: none
+    desc: Iyy
+  - name: IYZ
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Iyz
+  - name: IZZ
+    type: F
+    width: 10
+    default: none
+    desc: Izz
+related:
+- '*PART'
+notes: ''

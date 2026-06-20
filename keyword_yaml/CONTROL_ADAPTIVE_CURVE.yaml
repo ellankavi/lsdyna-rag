@@ -1,0 +1,53 @@
+keyword: '*CONTROL_ADAPTIVE_CURVE'
+category: CONTROL
+pages:
+- 1198
+- 1205
+purpose: To refine the element mesh along a curve during or prior to a sheet metal forming simulation. All curves defined
+  by the keyword *DEFINE_CURVE_TRIM are used in the refinement. This option provides additional refinement to that generated
+  by *CONTROL_ADAPTIVE. Additionally, pre-mesh refinement along a curve with specific distance/range on both sides of the
+  curve can be modeled when this keyword is used together with *DEFINE_CURVE_TRIM_3D (by activating the field TCTOL). Lastly,
+  this keyword can be used to refine the mesh along a curve during trimming when used together with the keyword *ELEMENT_TRIM.
+  This feature only applies to shell elements and h-adaptivity.
+cards:
+- card: '1'
+  fields:
+  - name: IDSET
+    type: I
+    width: 10
+    desc: Set ID
+  - name: ITYPE
+    type: I
+    width: 10
+    desc: 'Set type: EQ.1: IDSET is shell set ID. EQ.2: IDSET is part set ID. N Refinement option: EQ.1: Refine until there
+      are no adaptive constraints remaining in the element mesh around the curve, subjected to the maximum refinement level
+      of 5. GT.1: Refine no more than N levels.'
+  - name: N
+    type: I
+    width: 10
+  - name: SMIN
+    type: F
+    width: 10
+    desc: If the element dimension is smaller than this value, do not refine.
+  - name: ITRIOPT
+    type: I
+    width: 10
+    desc: 'Option to refine an enclosed area of a trim curve. EQ.0: Refine the elements along the trim curve. EQ.1: Refine
+      the elements along the trim curve and enclosed by the trim curve. Under the keyword *DEFINE_CURVE_- TRIM_3D, the variable
+      TCTOL must be set to "2" and a seed node NSEED1 must be defined inside the curve loop. Adaptive mesh refinement along
+      a curve during the beginning of a simulation: The Figure 12-6 top right mesh refinement illustrates mesh adaptivity
+      along an enclosed curve as done by the partial input example below. Since the mesh refinement is controlled by either
+      the refinement level N or smallest element size SMIN, care should be taken so not too many elements are generated in
+      the model.'
+related:
+- '*CONTROL_ADAPTIVE'
+- '*CONTROL_CHECK_SHELL'
+- '*CONTROL_CURVE_TRIM_3D'
+- '*CONTROL_TERMINATION'
+- '*DEFINE_CURVE_TRIM_2D'
+- '*DEFINE_CURVE_TRIM_3D'
+- '*DEFINE_TRIM_SEED_POINT_COORDINATES'
+- '*ELEMENT_TRIM'
+- '*INCLUDE_TRIM'
+- '*INITIAL_STRESS_SHELL'
+notes: ''

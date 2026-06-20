@@ -1,0 +1,68 @@
+keyword: '*LOAD_SEGMENT_SET_ANGLE'
+category: LOAD
+pages:
+- 2879
+- 2880
+purpose: Apply a traction load over a segment set that is dependent on the orientation of a vector. An example application
+  is applying a pressure to a cylinder as a function of the crank angle in an automobile engine. The pressure and node numbering
+  convention follows Figure 29-11.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    default: none
+    desc: Loading ID
+  - name: IDSS
+    type: I
+    width: 10
+    default: none
+    desc: Segment set ID.
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: Load curve or function ID defining the traction as a function of the angle. If IOPTP, defined below, is 0, define
+      the abscissa between 0 and 2π radians or 0 and 360 degrees depending on IOPTD.
+  - name: SCALE
+    type: F
+    width: 10
+    default: '1.'
+    desc: Scale factor on value of the load curve or function.
+  - name: IOPTP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for periodicity of load curve LCID: EQ.0: Requires the load curve to be defined between 0 and 2π.'
+  - name: IOPTD
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for specifying angle units of the load curve LCID: EQ.0: Load curve or function argument is in radians. EQ.1:
+      Load curve or function argument is in degrees.'
+- card: '2'
+  fields:
+  - name: N1
+    type: I
+    width: 10
+    default: none
+    desc: α, initial angle
+  - name: N2
+    type: I
+    width: 10
+    default: none
+    desc: The node specifying the head of the rotating vector. See Figure 29-12.
+  - name: NA
+    type: I
+    width: 10
+    default: none
+    desc: The node specifying the head of the vector defining the axis of rotation. The node N1 specifies the tail. See Figure
+      29-12.
+  - name: NI
+    type: I
+    width: 10
+    default: none
+    desc: The node specifying the orientation of the vector at an angle of zero. If the initial angle is zero, NI should be
+      equal to N2. See Figure 29-12. x z y
+notes: ''

@@ -1,0 +1,51 @@
+keyword: '*DEFINE_SPOTWELD_FAILURE_RESULTANTS'
+category: DEFINE
+pages:
+- 2170
+- 2171
+purpose: 'Define failure criteria between part pairs for predicting spot weld failure. This table is implemented for solid
+  element spot welds, which are used with the tied, constraint based, contact option: *CONTACT_TIED_SURFACE_TO_SURFACE. Note
+  that other tied contact types cannot be used. The input in this section continues until then next "*" card is encountered.
+  Default values are used for any part ID pair that is not defined. Only one table can be defined. See *MAT_SPOTWELD where
+  this option is used whenever OPT = 7.'
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    default: '0'
+    desc: Identification number. Only one table is allowed.
+  - name: DSN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Default value of the normal static stress at failure.
+  - name: DSS
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Default value of the transverse static stress at failure.
+  - name: DLCIDSN
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID defining a scale factor for the normal stress as a function of strain rate. This factor multiplies
+      DSN to obtain the failure value at a given strain rate.
+  - name: DLCIDSS
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID defining a scale factor for static shear stress as a function of strain rate. This factor multiplies
+      DSS to obtain the failure value at a given strain rate.
+remarks: 'The stress based failure model, which was developed by Toyota Motor Corporation, is a function of the peak axial
+  and transverse shear stresses. The entire weld fails if the stresses are outside of the failure surface defined by: (σrr
+  σrrF) 2 + ( τ τF) 2 −1 = 0 where σrr F and τF are specified in the above table by part ID pairs. LS-DYNA automatically identifies
+  the part ID of the attached shell element for each node of the spot weld solid and checks for failure. If failure is detected
+  the solid element is deleted from the calculation. If the effects of strain rate are considered, then the failure criteria
+  becomes: [ σrr fdsn(ε̇p)σrrF] 2 + [ τ fdss(ε̇p)τF] 2 −1 = 0'
+related:
+- '*CONTACT_TIED_SURFACE_TO_SURFACE'
+- '*DEFINE'
+- '*MAT_SPOTWELD'
+notes: ''

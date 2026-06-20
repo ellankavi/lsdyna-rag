@@ -1,0 +1,140 @@
+keyword: '*INCLUDE_UNITCELL'
+category: INCLUDE
+pages:
+- 2536
+- 2540
+purpose: This card creates a unit cell model with periodic boundary conditions using *CONSTRAINED_MULTIPLE_GLOBAL.
+cards:
+- card: '1'
+  fields:
+  - name: FILENAME
+    type: C
+    width: 10
+    default: none
+    desc: Name of the file containing the information about the unit cell
+- card: '2'
+  fields:
+  - name: INPT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Type of input: EQ.0: Read *NODE information from the include file and add periodic boundary conditions to the include
+      file. EQ.1: Create a unit cell mesh with periodic boundary conditions, and output to the include file.'
+  - name: OUPT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Type of output: EQ.1: Create a new main keyword file where the keyword *INCLUDE_UNITCELL is replaced by *INCLUDE
+      with the include file name.'
+  - name: NEDOF
+    type: I
+    width: 10
+    default: '0'
+    desc: Number of extra nodal degrees of freedom (DOFs) for userdefined element. In the current implementation, the limit
+      of NEDOF is 15.
+- card: '3'
+  fields:
+  - name: DX
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Length of the unit cell in the x-direction
+  - name: DY
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Length of the unit cell in the y-direction
+  - name: DZ
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Length of the unit cell in the z-direction
+  - name: NEX
+    type: I
+    width: 10
+    default: '1'
+    desc: Number of elements along the x-direction
+  - name: NEY
+    type: I
+    width: 10
+    default: '1'
+    desc: Number of elements along the y-direction
+  - name: NEZ
+    type: I
+    width: 10
+    default: '1'
+    desc: Number of elements along the z-direction
+  - name: NNPE
+    type: I
+    width: 10
+    default: '8'
+    desc: Number of nodes per element. The current implementation supports only 4-node tetrahedron or 8-node hexahedron elements.
+  - name: TOL
+    type: F
+    width: 10
+    default: see_below
+    desc: Tolerance for searching for each pair of nodes in the periodic positions to create the periodic boundary conditions.
+      This tolerance may be needed because numerical errors in the mesh can cause the coordinates of the pairs of nodes to
+      not be exactly in the periodic positions. The default tolerance is computed based on the size of unit cell.
+- card: '4'
+  fields:
+  - name: NOFF
+    type: I
+    width: 10
+    default: none
+    desc: Offset of node IDs
+  - name: EOFF
+    type: I
+    width: 10
+    default: none
+    desc: Offset of element IDs
+  - name: PNM
+    type: I
+    width: 10
+    default: none
+    desc: Part ID
+- card: '5'
+  fields:
+  - name: CNX
+    type: I
+    width: 10
+    default: none
+    desc: Node ID of the 1st control point for the constraint in the x direction
+  - name: CNY
+    type: I
+    width: 10
+    default: none
+    desc: Node ID of the 2nd control point for the constraint in the y direction
+  - name: CNZ
+    type: I
+    width: 10
+    default: none
+    desc: Node ID of the 3rd control point for the constraint in the z direction
+- card: '6'
+  fields:
+  - name: ECNX
+    type: I
+    width: 10
+    default: none
+    desc: Node ID of extra control point for the constraint in x direction of 3 extra nodal DOFs
+  - name: ECNY
+    type: I
+    width: 10
+    default: none
+    desc: Node ID of extra control point for the constraint in y direction of 3 extra nodal DOFs
+  - name: ECNZ
+    type: I
+    width: 10
+    default: none
+    desc: Node ID of extra control point for the constraint in z direction of 3 extra nodal DOFs
+remarks: '1. Include File Field. If INPT = 0, the geometry and discretization information for the unit cell are from the include
+  file. In this case, the parameters set on Cards 3 and 4 are ignored. 2. Extra Degrees of Freedom. The extra degrees of freedom
+  (DOFs) specified by NEDOF > 0 are represented by extra nodes with regular x, y and z DOFs. When NEDOF = 7, for example,
+  the following chart shows the mapping from the extra DOFs to the regular ones of extra nodes: Extra Node # Extra DOFs Regular
+  DOFs 1 1 x 2 y 3 z 2 4 x 5 y 6 z 3 7 x In this case, 3 control points for x, y, and z directions, respectively, need to
+  be defined for each extra node.'
+related:
+- '*CONSTRAINED_MULTIPLE_GLOBAL'
+- '*INCLUDE'
+- '*NODE'
+notes: ''

@@ -1,0 +1,53 @@
+keyword: '*MAT_T01'
+category: MAT_THERMAL
+pages:
+- 1850
+- 1851
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: TMID
+    type: A8
+    width: 10
+    desc: Thermal material identification. A unique number or label not exceeding 8 characters must be specified.
+  - name: TRO
+    type: F
+    width: 10
+    desc: 'Thermal density: EQ.0.0: default to structural density'
+  - name: TGRLC
+    type: F
+    width: 10
+    desc: 'Thermal generation rate (see *DEFINE_CURVE): See Remark 2. GT.0: load curve ID defining thermal generation rate
+      as a function of time EQ.0: thermal generation rate is the constant multiplier, TGMULT. LT.0: |TGRLC| is a load curve
+      ID defining thermal generation rate as a function of temperature.'
+  - name: TGMULT
+    type: F
+    width: 10
+    desc: 'Thermal generation rate multiplier: EQ.0.0: no heat generation'
+  - name: TLAT
+    type: F
+    width: 10
+    desc: Phase change temperature
+  - name: HLAT
+    type: F
+    width: 10
+    desc: Latent heat
+- card: '2'
+  fields:
+  - name: HC
+    type: F
+    width: 10
+    desc: Specific heat
+  - name: TC
+    type: F
+    width: 10
+    desc: Thermal conductivity
+remarks: '1. *DEFINE_CURVE_FUNCTION is fully supported for *MAT_THERMAL_- ISOTROPIC (added in revision 113488). 2. TGRLC is
+  similar to the volumetric heat generation rate in *LOAD_HEAT_- GENERATION, which has units W/m^3 in the SI units system.
+  Example:'
+related:
+- '*DEFINE_CURVE_FUNCTION'
+- '*LOAD_HEAT'
+- '*MAT_THERMAL_ISOTROPIC'
+notes: ''

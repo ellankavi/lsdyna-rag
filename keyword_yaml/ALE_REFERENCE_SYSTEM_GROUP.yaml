@@ -1,0 +1,112 @@
+keyword: '*ALE_REFERENCE_SYSTEM_GROUP'
+category: ALE
+pages:
+- 573
+- 580
+purpose: Associate a geometric entity to a reference system type. A geometric entity may be any part, part set, node set,
+  or segment set of a model (or a collection of meshes). A reference system type refers to the possible transformation allowed
+  for a geometric entity (or mesh). This command defines the type of reference system or transformation that a geometric entity
+  undergoes. In other words, it prescribes how a specified mesh can translate, rotate, expand, contract, be fixed in space,
+  etc.
+cards:
+- card: '1'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    default: none
+    desc: Set ID
+  - name: STYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Set type: EQ.0: part set EQ.1: part EQ.2: node set EQ.3: segment set'
+  - name: PRTYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Reference system type (see Remark 1): EQ.0: Eulerian EQ.1: Lagrangian EQ.2: Normal ALE mesh smoothing EQ.3: Prescribed
+      motion following load curves; see *ALE_REF- ERENCE_SYSTEM_CURVE. EQ.4: Automatic mesh motion following mass weighted
+      average velocity in ALE mesh EQ.5: Automatic mesh motion following a local coordinate system defined by three user defined
+      nodes; see *ALE_- REFERENCE_SYSTEM_NODE. EQ.6: Switching in time between different reference system types; see *ALE_REFERENCE_SYSTEM_SWITCH.
+      EQ.7: Automatic mesh expansion in order to enclose up to twelve user defined nodes; see *ALE_REFERENCE_SYS- TEM_NODE.
+      EQ.8: Mesh smoothing option for shock waves, where the element grid contracts in the vicinity of the shock front: this
+      may be referred to as the Delayed-ALE option. It controls how much the mesh is to be moved during the remap step. This
+      option requires the definition of the 5th parameter Card 2, EFAC; see below for definition. EQ.9: Allowing the ALE mesh(es)
+      to: 1. Translate and/or rotate to follow a local Lagrangian reference coordinate system (whose *ALE_REF- ERENCE_SYSTEM_NODE
+      card ID is defined by the BCTRAN parameter) 2. Expand or contract to enclose a Lagrangian part set'
+  - name: PRID
+    type: I
+    width: 10
+    default: '0'
+    desc: 'A parameter giving additional information depending on the reference system (PRTYPE) choice: PRTYPE.EQ.3: PRID
+      defines a load curve group ID specifying an *ALE_REFERENCE_SYSTEM_CURVE card for mesh translation. This defines up to
+      12 curves which prescribe the motion of the system. PRTYPE.EQ.4: PRID defines a node set ID (*SET_NODE), for which a
+      mass average velocity is computed. This velocity controls the mesh motion. PRTYPE.EQ.5: PRID defines a node group ID
+      specifying an *ALE_REFERENCE_SYSTEM_NODE card, via which, three nodes forming a local coordinate system are defined.
+      PRTYPE.EQ.6: PRID defines a switch list ID specifying an'
+  - name: BCTRAN
+    type: I
+    width: 10
+    default: '0'
+  - name: BCEXP
+    type: I
+    width: 10
+    default: '0'
+  - name: BCROT
+    type: I
+    width: 10
+    default: '0'
+  - name: ICR/NID
+    type: I
+    width: 10
+    default: '0'
+- card: '2'
+  fields:
+  - name: XC
+    type: F
+    width: 10
+    default: '0.0'
+  - name: YC
+    type: F
+    width: 10
+    default: '0.0'
+  - name: ZC
+    type: F
+    width: 10
+    default: '0.0'
+  - name: EXPLIM
+    type: F
+    width: 10
+    default: ∞
+  - name: EFAC
+    type: F
+    width: 10
+    default: '0.0'
+  - name: FRCPAD
+    type: F
+    width: 10
+    default: '0.1'
+  - name: IEXPND
+    type: I
+    width: 10
+    default: '0'
+- card: '3'
+  fields:
+  - name: IPIDXCL
+    type: I
+    width: 10
+    default: '0'
+  - name: IPIDTYP
+    type: I
+    width: 10
+    default: '0'
+related:
+- '*ALE_REF'
+- '*ALE_REFER'
+- '*ALE_REFERENCE_SYS'
+- '*ALE_REFERENCE_SYSTEM_CURVE'
+- '*ALE_REFERENCE_SYSTEM_NODE'
+- '*ALE_REFERENCE_SYSTEM_SWITCH'
+- '*SET_NODE'
+notes: ''

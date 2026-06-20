@@ -1,0 +1,125 @@
+keyword: '*MAT_THERMAL_ISOTROPIC_PHASE_CHANGE'
+category: MAT_THERMAL
+pages:
+- 1876
+- 1878
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: TMID
+    type: A8
+    width: 10
+    desc: Thermal material identification. A unique number or label not exceeding 8 characters must be specified.
+  - name: TRO
+    type: F
+    width: 10
+    desc: 'Thermal density: EQ.0.0: default to structural density'
+  - name: TGRLC
+    type: F
+    width: 10
+    desc: 'Thermal generation rate curve ID (see *DEFINE_CURVE): GT.0: function of time EQ.0: use constant multiplier value,
+      TGMULT. LT.0: function of temperature'
+  - name: TGMULT
+    type: F
+    width: 10
+    desc: 'Thermal generation rate multiplier: EQ.0.0: no heat generation T1, ..., T8 Temperatures: T1, ..., T8 C1, ..., C8
+      Specific heat at T1, ..., T8 K1, ..., K8 Thermal conductivity at T1, ..., T8'
+- card: '2'
+  fields:
+  - name: T1
+    type: F
+    width: 10
+  - name: T2
+    type: F
+    width: 10
+  - name: T3
+    type: F
+    width: 10
+  - name: T4
+    type: F
+    width: 10
+  - name: T5
+    type: F
+    width: 10
+  - name: T6
+    type: F
+    width: 10
+  - name: T7
+    type: F
+    width: 10
+  - name: T8
+    type: F
+    width: 10
+- card: '3'
+  fields:
+  - name: C1
+    type: F
+    width: 10
+  - name: C2
+    type: F
+    width: 10
+  - name: C3
+    type: F
+    width: 10
+  - name: C4
+    type: F
+    width: 10
+  - name: C5
+    type: F
+    width: 10
+  - name: C6
+    type: F
+    width: 10
+  - name: C7
+    type: F
+    width: 10
+  - name: C8
+    type: F
+    width: 10
+- card: '4'
+  fields:
+  - name: K1
+    type: F
+    width: 10
+  - name: K2
+    type: F
+    width: 10
+  - name: K3
+    type: F
+    width: 10
+  - name: K4
+    type: F
+    width: 10
+  - name: K5
+    type: F
+    width: 10
+  - name: K6
+    type: F
+    width: 10
+  - name: K7
+    type: F
+    width: 10
+  - name: K8
+    type: F
+    width: 10
+- card: '5'
+  fields:
+  - name: SOLT
+    type: F
+    width: 10
+    desc: Solid temperature, TS (must be < TL)
+  - name: LIQT
+    type: F
+    width: 10
+    desc: Liquid temperature, TL (must be > TS)
+  - name: LH
+    type: F
+    width: 10
+    desc: Latent heat
+remarks: 'During phase change, meaning between the solid and liquid temperatures, the specific heat of the material will be
+  enhanced to account for the latent heat as follows: c(t) = m[1 −cos2π( T−TS TL−TS )] , TS< T< TL where m is a multiplier
+  such that the latent heat λ is given by: λ= ∫c(T)dT TL TS . Here c(T) is the specific heat.'
+related:
+- '*DEFINE_CURVE'
+notes: ''

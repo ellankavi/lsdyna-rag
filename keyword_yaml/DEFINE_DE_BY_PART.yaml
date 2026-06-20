@@ -1,0 +1,88 @@
+keyword: '*DEFINE_DE_BY_PART'
+category: DEFINE
+pages:
+- 2005
+- 2006
+purpose: To define control parameters for discrete element sphere by part ID. This card overrides the values set in *CONTROL_DISCRETE_ELEMENT.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part ID of DES nodes
+  - name: NDAMP
+    type: F
+    width: 10
+    default: '0.'
+    desc: Normal damping coefficient
+  - name: TDAMP
+    type: F
+    width: 10
+    default: '0.'
+    desc: Tangential damping coefficient
+  - name: FRICS
+    type: F
+    width: 10
+    default: '0.'
+    desc: 'Static coefficient of friction (see Remarks): EQ.0.0: 3 DOF NE.0.0: 6 DOF (consider rotational DOF)'
+  - name: FRICR
+    type: F
+    width: 10
+    default: '0.'
+    desc: Rolling friction coefficient
+  - name: NORMK
+    type: F
+    width: 10
+    default: '0.01'
+    desc: Optional scale factor of normal spring constant (Default = 0.01)
+  - name: SHEARK
+    type: F
+    width: 10
+    default: 2/7
+    desc: Optional ratio between SHEARK/NORMK (Default = 2/7)
+- card: '2'
+  fields:
+  - name: GAMMA
+    type: F
+    width: 10
+    default: '0.'
+    desc: Liquid surface tension
+  - name: VOL
+    type: F
+    width: 10
+    default: '0.'
+    desc: Volume fraction
+  - name: ANG
+    type: F
+    width: 10
+    default: '0.'
+    desc: Contact angle
+- card: '3'
+  fields:
+  - name: LNORM
+    type: I
+    width: 10
+    default: '0.'
+    desc: Load curve ID of a curve that defines normal stiffness as a function of norm penetration ratio
+  - name: LSHEAR
+    type: I
+    width: 10
+    default: '0.'
+    desc: Load curve ID of a curve that defines shear stiffness as a function of norm penetration ratio
+  - name: FRICD
+    type: F
+    width: 10
+    default: FRICS
+    desc: Dynamic coefficient of friction. By default, FRICD = FRICS. See Remarks.
+  - name: DC
+    type: F
+    width: 10
+    default: '0.'
+    desc: Exponential decay coefficient. See Remarks.
+remarks: The frictional coefficient is assumed to be dependent on the relative velocity vrelof the two DEM in contact μc=
+  FRICD + (FRICS −FRICD)e−DC×∣vrel∣.
+related:
+- '*CONTROL_DISCRETE_ELEMENT'
+notes: ''

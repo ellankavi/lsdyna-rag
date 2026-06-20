@@ -1,0 +1,158 @@
+keyword: '*ELEMENT_BEARING'
+category: ELEMENT
+pages:
+- 2252
+- 2255
+purpose: Define a bearing between two nodes. A description of this model can be found in Carney, Howard, Miller, and Benson
+  [2014].
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    default: '0'
+    desc: Bearing ID.
+  - name: ITYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Bearing type: EQ.1: ball bearing EQ.2: roller bearing'
+  - name: N1
+    type: I
+    width: 10
+    default: '0'
+    desc: Node on centerline of shaft (the shaft rotates).
+  - name: CID1
+    type: I
+    width: 10
+    default: '0'
+    desc: Coordinate ID on shaft. The local z-axis defines the axis of rotation.
+  - name: N2
+    type: I
+    width: 10
+    default: '0'
+    desc: Node on centerline of bearing (the bearing does not rotate). It should initially coincide with N1.
+  - name: CID2
+    type: I
+    width: 10
+    default: '0'
+    desc: Coordinate ID on bearing. The local z-axis defines the axis of rotation.
+  - name: NB
+    type: I
+    width: 10
+    default: '0'
+    desc: Number of balls or rollers.
+- card: '2'
+  fields:
+  - name: EBALL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Young's modulus for balls or rollers.
+  - name: PRBALL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Poisson's ratio for balls or rollers.
+  - name: ERACE
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Young's modulus for races.
+  - name: PRRACE
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Poisson's ratio for races.
+  - name: STRESL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Specified value of the bearing stress required to print a warning message that the value has been reached. If it
+      is 0.0, then no message is printed. D Diameter of balls or rollers.
+- card: '3'
+  fields:
+  - name: D
+    type: F
+    width: 10
+    default: '0.0'
+  - name: DI
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Bore inner diameter.
+  - name: DO
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Bore outer diameter.
+  - name: DM
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Pitch diameter. If DM is not specified, it is calculated as the average of DI and DO.
+- card: '4'
+  fields:
+  - name: A0
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Initial contact angle in degrees
+  - name: BI
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Inner groove radius to ball diameter ratio for ball bearings and the roller length for roller bearings..
+  - name: BO
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Outer race groove radius to ball diameter ratio. Unused for roller bearings.
+  - name: PD
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Total radial clearance between the ball bearings and races when no load is applied.
+- card: '5'
+  fields:
+  - name: IPFLAG
+    type: I
+    width: 10
+    default: '00'
+    desc: 'Preload flag EQ.0: no preload. EQ.1: displacement preload specified. EQ.2: force preload specified.'
+  - name: XTRAN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Displacement or force preload in the local x-direction.
+  - name: YTRAN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Displacement or force preload in the local y-direction.
+  - name: ZTRAN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Displacement or force preload in the local z-direction.
+  - name: XROT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Angle (in radians) or moment preload in local x-direction.
+  - name: YROT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Angle (in radians) or moment preload in local y-direction.
+remarks: 1. Exceeding Stress Limit Parameter. If the bearing stress limit parameter, STRESL, is exceeded, a message is written
+  to the messag and d3hsp files. When this value is exceeded, there is no change in element behaviors. 2. Simulation Precision.
+  Use of double precision for solution stability is strongly suggested. 3. Bearing Damping. A realistic level of bearing damping
+  (which can be included using *ELEMENT_DISCRETE and *MAT_DAMPER_VISCOUS) may be needed for solution stability. 4. Bearing
+  Forces. Bearing forces can be output in the brngout file, using *DATABASE_BEARING.
+related:
+- '*DATABASE_BEARING'
+- '*ELEMENT_DISCRETE'
+- '*MAT_DAMPER_VISCOUS'
+notes: ''

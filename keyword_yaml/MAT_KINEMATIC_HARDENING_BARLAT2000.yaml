@@ -1,0 +1,213 @@
+keyword: '*MAT_KINEMATIC_HARDENING_BARLAT2000'
+category: MAT
+pages:
+- 1488
+- 1493
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Mass density E Young's modulus, E
+  - name: E
+    type: F
+    width: 10
+    default: '0.0'
+  - name: PR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Poisson's ratio, 
+  - name: EA
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'EA, parameter controlling the change of Young''s modulus; see the remarks of *MAT_125. LT.0.0: |EA| is a curve
+      ID giving the change of Young''s modulus as a function of effective plastic strain.'
+  - name: COE
+    type: F
+    width: 10
+    default: '0.0'
+    desc: ζ, parameter controlling the change of Young's modulus; see the remarks of *MAT_125. M Flow potential exponent.
+      For face centered cubic (FCC) materials m= 8 is recommended and for body centered cubic (BCC) materials m= 6 may be
+      used.
+  - name: M
+    type: F
+    width: 10
+    default: none
+- card: '2'
+  fields:
+  - name: ALPHA1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: ALPHA2
+    type: F
+    width: 10
+    default: '0.0'
+  - name: ALPHA3
+    type: F
+    width: 10
+    default: '0.0'
+  - name: ALPHA4
+    type: F
+    width: 10
+    default: '0.0'
+  - name: ALPHA5
+    type: F
+    width: 10
+    default: '0.0'
+  - name: ALPHA6
+    type: F
+    width: 10
+    default: '0.0'
+  - name: ALPHA7
+    type: F
+    width: 10
+    default: '0.0'
+  - name: ALPHA8
+    type: F
+    width: 10
+    default: '0.0'
+- card: '3'
+  fields:
+  - name: Type
+    type: Default
+    width: 10
+- card: '4'
+  fields:
+  - name: Type
+    type: Default
+    width: 10
+- card: '5'
+  fields:
+  - name: CB
+    type: F
+    width: 10
+    default: none
+    desc: The uppercase B defined in Yoshida's equations. Y Anisotropic parameter associated with work-hardening stagnation,
+      defined in Yoshida's equations
+  - name: Y
+    type: F
+    width: 10
+    default: none
+  - name: SC1
+    type: F
+    width: 10
+    default: none
+    desc: 'The lowercase c2 defined in Yoshida & Uemori''s equations. Note the equation below from the paper: c= ⎩{{⎨ {{⎧c1
+      c2 max(α̅∗) < B−Y otherwise'
+  - name: K
+    type: F
+    width: 10
+    default: none
+  - name: RSAT
+    type: F
+    width: 10
+    default: none
+    desc: Hardening parameter as defined in Yoshida's equations
+  - name: SB
+    type: F
+    width: 10
+    default: none
+    desc: The lowercase b as defined in Yoshida's equations H Anisotropic parameter associated with work-hardening stagnation,
+      defined in Yoshida's equations
+  - name: H
+    type: F
+    width: 10
+    default: none
+  - name: SC2
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'The lowercase c1 defined in the Yoshida and Uemori''s equations. Note the equation below from the paper: c= ⎩{{⎨
+      {{⎧c1 c2 max(α̅∗) < B−Y otherwise'
+- card: '6'
+  fields:
+  - name: AOPT
+    type: I
+    width: 10
+    default: none
+    desc: Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description). Note AOPT may need to set to
+      0.0 for a simulation using the dynain file from a previous simulation.
+  - name: IOPT
+    type: I
+    width: 10
+    default: none
+    desc: 'Kinematic hardening rule flag: EQ.0: Original Yoshida formulation EQ.1: Modified formulation. Define C1, C2 below.
+      C1, C2 Constants used to modify R: R= RSAT × [(C1 + ε̅p)c2 −C1 c2]'
+  - name: C1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: C2
+    type: F
+    width: 10
+    default: '0.0'
+- card: '7'
+  fields:
+  - name: A1
+    type: F
+    width: 10
+    default: none
+  - name: A2
+    type: F
+    width: 10
+    default: none
+  - name: A3
+    type: F
+    width: 10
+    default: none
+- card: '8'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+    default: none
+  - name: V2
+    type: F
+    width: 10
+    default: none
+  - name: V3
+    type: F
+    width: 10
+    default: none
+  - name: D1
+    type: F
+    width: 10
+    default: none
+  - name: D2
+    type: F
+    width: 10
+    default: none
+  - name: D3
+    type: F
+    width: 10
+    default: none
+remarks: '1. Yield Surface. A total of eight parameters (1 to 8) are needed to describe the yield surface. The parameters
+  can be determined with tensile tests in three directions and one equal biaxial tension test. For detailed theoretical background
+  and material parameters of some typical FCC materials, see Remarks in *MAT_133 and Barlat et al. (2003) paper. 2. Yoshida
+  Model. For a more detailed description on the Yoshida model and parameters, see Remarks in *MAT_226 and *MAT_125. 3. AOPT.
+  For information on the variable AOPT, see Remarks in *MAT_226. 4. Convergence and Springback. To improve convergence, it
+  is recommended that *CONTROL_IMPLICIT_FORMING type ''1'' be used when conducting a springback simulation. Revisions: 1.
+  This material model is available starting in LS-DYNA R5 Revision 58432. 2. The variables EA, COE, SC1, and SC2 are available
+  starting in Revision 133318.'
+related:
+- '*CONTROL_IMPLICIT_FORMING'
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*MAT_125'
+- '*MAT_133'
+- '*MAT_226'
+- '*PART'
+notes: ''

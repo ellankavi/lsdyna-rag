@@ -1,0 +1,185 @@
+keyword: '*ALE_BURN_SWITCH_MMG'
+category: ALE
+pages:
+- 505
+- 509
+purpose: Change a volume fraction of an explosive modeled by an ALE multi-materialgroup (AMMGID) into the explosion product
+  (another ALE group). The reaction starts if some ignition conditions are met. These conditions and the reaction rate computing
+  the explosive fraction to be switched are specified by *DEFINE_FUNCTION functions. The functions take as many arguments
+  as there are fields specified on Card 4.
+cards:
+- card: '1'
+  fields:
+  - name: MMGFR
+    type: I
+    width: 10
+    default: none
+    desc: ALE multi-material-group (explosive) before the switch
+  - name: MMGTO NVARLINE
+    type: I
+    width: 10
+    default: none
+  - name: null
+    type: I
+    width: 10
+    default: '0'
+- card: '2'
+  fields:
+  - name: REACT
+    type: I
+    width: 10
+    default: '0'
+    desc: ID of the *DEFINE_FUNCTION function controlling the reaction rate. This function determines the explosive volume
+      fraction to be switched.
+- card: '3'
+  fields:
+  - name: IGNI
+    type: I
+    width: 10
+    default: '0'
+    desc: ID of the *DEFINE_FUNCTION function controlling the conditions of ignition
+  - name: IGNIV
+    type: I
+    width: 10
+    default: '0'
+    desc: ID of the *DEFINE_FUNCTION function computing the ignition front speed. See Remark 1.
+  - name: IGNIVF
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag that activates computing the ignition front as a material interface between MMGFR and MMGTO. This flag will
+      be automatically activated if both IGNI and IGNIVF are undefined (see Remark 2). EQ.0: Not activated EQ.1: Activated'
+- card: '4'
+  fields:
+  - name: VAR
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Variable rank in the following list (see Remark 3): EQ.1: xx-stress for MMGFR EQ.2: yy-stress for MMGFR EQ.3: zz-stress
+      for MMGFR EQ.4: xy-stress for MMGFR EQ.5: yz-stress for MMGFR EQ.6: zx-stress for MMGFR EQ.7: Plastic strain for MMGFR
+      EQ.8: Internal energy for MMGFR EQ.9: Bulk viscosity for MMGFR EQ.10: Volume from previous cycle for MMGFR GE.11 and
+      LE.20: Other auxiliary variables for MMGFR GE.21 and LE.40: Auxiliary variables for MMGTO (xxstress, ...) EQ.41: Mass
+      for MMGFR'
+  - name: VAR
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Variable rank in the following list (see Remark 3): EQ.1: xx-stress for MMGFR EQ.2: yy-stress for MMGFR EQ.3: zz-stress
+      for MMGFR EQ.4: xy-stress for MMGFR EQ.5: yz-stress for MMGFR EQ.6: zx-stress for MMGFR EQ.7: Plastic strain for MMGFR
+      EQ.8: Internal energy for MMGFR EQ.9: Bulk viscosity for MMGFR EQ.10: Volume from previous cycle for MMGFR GE.11 and
+      LE.20: Other auxiliary variables for MMGFR GE.21 and LE.40: Auxiliary variables for MMGTO (xxstress, ...) EQ.41: Mass
+      for MMGFR'
+  - name: VAR
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Variable rank in the following list (see Remark 3): EQ.1: xx-stress for MMGFR EQ.2: yy-stress for MMGFR EQ.3: zz-stress
+      for MMGFR EQ.4: xy-stress for MMGFR EQ.5: yz-stress for MMGFR EQ.6: zx-stress for MMGFR EQ.7: Plastic strain for MMGFR
+      EQ.8: Internal energy for MMGFR EQ.9: Bulk viscosity for MMGFR EQ.10: Volume from previous cycle for MMGFR GE.11 and
+      LE.20: Other auxiliary variables for MMGFR GE.21 and LE.40: Auxiliary variables for MMGTO (xxstress, ...) EQ.41: Mass
+      for MMGFR'
+  - name: VAR
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Variable rank in the following list (see Remark 3): EQ.1: xx-stress for MMGFR EQ.2: yy-stress for MMGFR EQ.3: zz-stress
+      for MMGFR EQ.4: xy-stress for MMGFR EQ.5: yz-stress for MMGFR EQ.6: zx-stress for MMGFR EQ.7: Plastic strain for MMGFR
+      EQ.8: Internal energy for MMGFR EQ.9: Bulk viscosity for MMGFR EQ.10: Volume from previous cycle for MMGFR GE.11 and
+      LE.20: Other auxiliary variables for MMGFR GE.21 and LE.40: Auxiliary variables for MMGTO (xxstress, ...) EQ.41: Mass
+      for MMGFR'
+  - name: VAR
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Variable rank in the following list (see Remark 3): EQ.1: xx-stress for MMGFR EQ.2: yy-stress for MMGFR EQ.3: zz-stress
+      for MMGFR EQ.4: xy-stress for MMGFR EQ.5: yz-stress for MMGFR EQ.6: zx-stress for MMGFR EQ.7: Plastic strain for MMGFR
+      EQ.8: Internal energy for MMGFR EQ.9: Bulk viscosity for MMGFR EQ.10: Volume from previous cycle for MMGFR GE.11 and
+      LE.20: Other auxiliary variables for MMGFR GE.21 and LE.40: Auxiliary variables for MMGTO (xxstress, ...) EQ.41: Mass
+      for MMGFR'
+  - name: VAR
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Variable rank in the following list (see Remark 3): EQ.1: xx-stress for MMGFR EQ.2: yy-stress for MMGFR EQ.3: zz-stress
+      for MMGFR EQ.4: xy-stress for MMGFR EQ.5: yz-stress for MMGFR EQ.6: zx-stress for MMGFR EQ.7: Plastic strain for MMGFR
+      EQ.8: Internal energy for MMGFR EQ.9: Bulk viscosity for MMGFR EQ.10: Volume from previous cycle for MMGFR GE.11 and
+      LE.20: Other auxiliary variables for MMGFR GE.21 and LE.40: Auxiliary variables for MMGTO (xxstress, ...) EQ.41: Mass
+      for MMGFR'
+  - name: VAR
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Variable rank in the following list (see Remark 3): EQ.1: xx-stress for MMGFR EQ.2: yy-stress for MMGFR EQ.3: zz-stress
+      for MMGFR EQ.4: xy-stress for MMGFR EQ.5: yz-stress for MMGFR EQ.6: zx-stress for MMGFR EQ.7: Plastic strain for MMGFR
+      EQ.8: Internal energy for MMGFR EQ.9: Bulk viscosity for MMGFR EQ.10: Volume from previous cycle for MMGFR GE.11 and
+      LE.20: Other auxiliary variables for MMGFR GE.21 and LE.40: Auxiliary variables for MMGTO (xxstress, ...) EQ.41: Mass
+      for MMGFR'
+  - name: VAR
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Variable rank in the following list (see Remark 3): EQ.1: xx-stress for MMGFR EQ.2: yy-stress for MMGFR EQ.3: zz-stress
+      for MMGFR EQ.4: xy-stress for MMGFR EQ.5: yz-stress for MMGFR EQ.6: zx-stress for MMGFR EQ.7: Plastic strain for MMGFR
+      EQ.8: Internal energy for MMGFR EQ.9: Bulk viscosity for MMGFR EQ.10: Volume from previous cycle for MMGFR GE.11 and
+      LE.20: Other auxiliary variables for MMGFR GE.21 and LE.40: Auxiliary variables for MMGTO (xxstress, ...) EQ.41: Mass
+      for MMGFR'
+- card: '5'
+  fields:
+  - name: PAR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: User define routines parameters
+  - name: PAR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: User define routines parameters
+  - name: PAR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: User define routines parameters
+  - name: PAR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: User define routines parameters
+  - name: PAR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: User define routines parameters
+  - name: PAR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: User define routines parameters
+  - name: PAR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: User define routines parameters
+  - name: PAR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: User define routines parameters
+remarks: 1. Nodal Lighting Times. Each ALE node has a lighting time. When reached for a given node i, the reaction in the
+  elements connected to this node can begin. The lighting time of another node (j) of an element connected to node i is computed
+  by dividing the distance from j to i by the ignition speed provided by IGNIV. The first nodes to be ignited can be selected
+  with *INITIAL_DETONA- TION. If the detonation point (located by (X, Y, Z) in *INITIAL_DETONA- TION) is close to a node,
+  this node becomes the first node to be ignited. If the detonation point is close to an element center, the nodes of this
+  element are first ignited. 2. Ignition Front. If IGNIVF = 1, the ignition front is a material interface between MMGFR and
+  MMGTO. Every node behind the front is ignited, that is, if a node in an element with MMGFR and MMGTO is on MMGTO side, its
+  lighting time is set to the current time to activate the reaction in the elements connected to this node. 3. Variable Specification.
+  The variables are presented to the function IDFUNC as floating point data. The order of the arguments appearing in the *DEFINE_-
+  FUNCTION should match the order of variable ranks VAR specified on Card 4 (for this keyword). For example, when there is
+  one card in format 4 containing "48, 49, 41, 42", then the time (48), the cycle (49), and the masses (41 & 42) should be
+  the first, second, third, and fourth arguments to the function defined on the *DEFINE_FUNCTION keyword. If there is a blank
+  column between 2 variable ranks, the list between these 2 ranks is specified. For example, if the card contains "1, ,6",
+  then the 6 stresses (1 through 6) are selected as arguments.
+related:
+- '*DEFINE_FUNCTION'
+- '*INITIAL_DETONA'
+notes: ''

@@ -1,0 +1,94 @@
+keyword: '*MAT_187L'
+category: MAT
+pages:
+- 1229
+- 1232
+purpose: 'This is a slimmed-down form of Material Type 187. In contrast to the original SAMP-1 the options here are limited
+  to rate independent or rate dependent flow in tension and compression as well as constant or variable plastic Poisson''s
+  ratio. Shear and biaxial test data are not incorporated. Damage and failure is not available here; *MAT_ADD_EROSION or *MAT_ADD_DAMAGE
+  can be included for damage and failure. But as in the original model, a viscoelastic extension can be activated. This model
+  is based on a complete re-coding of the plasticity algorithm. The efficiency was improved to the extent that the computing
+  times should be shorter. As compared to *MAT_SAMP-1, results should differ only slightly. The main difference is the formulation
+  for rate effects: the viscoplastic formulation ("VP = 1") for *MAT_SAMP-1 and the yield stress scaled using total strain
+  rate ("VP = 0") for *MAT_SAMP_LIGHT.'
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see*PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: EMOD
+    type: F
+    width: 10
+    desc: Young's modulus
+  - name: NUE
+    type: F
+    width: 10
+    desc: Poisson ratio
+  - name: LCEMOD
+    type: I
+    width: 10
+    desc: Load curve ID defining Young's modulus as function of effective strain rate
+  - name: BETA
+    type: F
+    width: 10
+    desc: 'Decay constant in viscoelastic law: σ̇(t) = −β× σ(t) + E(ε̇(t)) × ε̇(t) If LCEMOD > 0 is used, a non-zero value
+      for BETA is mandatory.'
+- card: '2'
+  fields:
+  - name: LCID-T
+    type: I
+    width: 10
+    default: none
+  - name: LCID-C
+    type: I
+    width: 10
+    default: '0'
+  - name: CTFLG
+    type: F
+    width: 10
+    default: '0'
+    desc: 'Curve treatment flag (for LCID-T, LCID-C, and LCID-P) EQ.0: Rediscretized curves are used (default). We recommend
+      using this option together with an appropriate value of LCINT for accurate resolution of the curves (see *DEFINE_CURVE
+      and *CONTROL_SOLUTION). EQ.1: Original curve values from the input are used.'
+  - name: NUEP
+    type: F
+    width: 10
+    default: none
+    desc: 'Plastic Poisson''s ratio: an estimated ratio of transversal to longitudinal plastic rate of deformation under uniaxial
+      loading should be given. Ignored if LCID-P is nonzero. LCID-P Load curve ID giving the plastic Poisson''s ratio as a
+      function of plastic strain during uniaxial tensile and uniaxial compressive testing. The plastic strain on the abscissa
+      is negative for compression and positive for tension. It is important to cover both tension and compression. If LCID-P
+      is given, NUEP is ignored.'
+  - name: LCID-P
+    type: I
+    width: 10
+    default: '0'
+  - name: RFILTF
+    type: F
+    width: 10
+    default: '0.95'
+    desc: Smoothing factor on the effective strain rate (default is 0.95). The filtered strain rate is used for the rate dependent
+      plastic flow (LCID-T being a table) as well as for the viscoelasticity (LCEMOD > 0). ε̇n avg = RFILTF × ε̇n−1 avg +
+      (1 −RFILTF) × ε̇n
+remarks: '1. Yield surfaces. In the case of one tensile load curve (or table) LCID-T, the yield surface is von Mises type
+  with associated (NUEP = 0.5) or non-associated (else) plastic flow. In the case LCID-T and LCID-C are both defined, a Drucker-
+  Prager type yield surface is used. The plastic flow direction again depends on the choice of NUEP/LCID-P. 2. Effective strain
+  rate. If tables are used for hardening, the rate dependence is defined by using an effective strain rate. To reduce the
+  noise from the elastic portion of that strain rate, an averaged value is used. This is governed by the filtering parameter
+  RFILTF as shown above. 3. History Variables. History Variable # Description 1 Filtered deviatoric strain rate for viscoelasticity
+  (LCEMOD > 0) 2 Volumetric plastic strain 3 Number of iterations 4 Current yield stress 5 Filtered total strain rate 7 Deviatoric
+  plastic strain'
+related:
+- '*CONTROL_SOLUTION'
+- '*DEFINE_CURVE'
+- '*MAT_ADD_DAMAGE'
+- '*MAT_ADD_EROSION'
+- '*MAT_SAMP_LIGHT'
+- '*PART'
+notes: ''

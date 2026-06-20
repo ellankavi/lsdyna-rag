@@ -1,0 +1,96 @@
+keyword: '*FREQUENCY_DOMAIN_MODE_LIST'
+category: FREQUENCY_DOMAIN
+pages:
+- 2420
+- 2423
+purpose: Define vibration modes to be used in modal superposition, modal acceleration or modal combination procedures for
+  mode-based frequency domain analysis (such as frequency response functions, steady state dynamics, random vibration analysis
+  and response spectrum analysis). When the keyword OPTION2 EXCLUDE is used, the modes defined in this keyword are excluded
+  from participating in the modal superposition, modal acceleration, or modal combination procedures.
+cards:
+- card: 1a
+  repeat: true
+  fields:
+  - name: MID1
+    type: I
+    width: 10
+  - name: MID2
+    type: I
+    width: 10
+  - name: MID3
+    type: I
+    width: 10
+  - name: MID4
+    type: I
+    width: 10
+  - name: MID5
+    type: I
+    width: 10
+  - name: MID6
+    type: I
+    width: 10
+  - name: MID7
+    type: I
+    width: 10
+  - name: MID8
+    type: I
+    width: 10
+- card: 1b
+  fields:
+  - name: M1BEG
+    type: I
+    width: 10
+  - name: M1END
+    type: I
+    width: 10
+  - name: M2BEG
+    type: I
+    width: 10
+  - name: M2END
+    type: I
+    width: 10
+  - name: M3BEG
+    type: I
+    width: 10
+  - name: M3END
+    type: I
+    width: 10
+  - name: M4BEG
+    type: I
+    width: 10
+  - name: M4END
+    type: I
+    width: 10
+- card: 1c
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    desc: Mode set identification (see *SET_MODE).
+- card: 1d
+  fields:
+  - name: NMSORT
+    type: I
+    width: 10
+    desc: Number of modes to be retained which have the largest load projection ratios.
+  - name: DSKIP
+    type: F
+    width: 10
+    desc: The threshold modal coefficient ratio. All modes with the ratio of its modal coefficient over the largest modal
+      coefficient less than this value will be skipped.
+- card: 1e
+  fields:
+  - name: DSKIP
+    type: F
+    width: 10
+    desc: The threshold modal coefficient ratio. All modes with the ratio of its modal coefficient over the largest modal
+      coefficient less than this value will be skipped.
+remarks: 1. Excluding Modes. This keyword can be used to remove the modes that add a much smaller contribution to the total
+  structural response than the other modes from the modal superposition, modal acceleration or modal combination procedures
+  of the mode-based frequency domain analysis. 2. Overriding Mode Lists. The mode list defined by this keyword overrides the
+  modes specified by MDMIN, MDMAX (or FNMIX, FNMAX) in the keywords *FREQUENCY_DOMAIN_FRF, *FREQUENCY_DOMAIN_SSD, etc.
+related:
+- '*FREQUENCY_DOMAIN_FRF'
+- '*FREQUENCY_DOMAIN_SSD'
+- '*SET_MODE'
+notes: ''

@@ -1,0 +1,57 @@
+keyword: '*BOUNDARY_SYMMETRY_FAILURE'
+category: BOUNDARY
+pages:
+- 736
+- 736
+purpose: Define a symmetry plane with a failure criterion. This option applies to continuum domains modeled with solid elements.
+cards:
+- card: '1'
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    default: none
+    desc: Segment set ID, see *SET_SEGMENT
+  - name: FS
+    type: F
+    width: 10
+    default: '0.'
+    desc: Tensile failure stress > 0.0. The average stress in the elements surrounding the boundary nodes in a direction perpendicular
+      to the boundary is used.
+  - name: VTX
+    type: F
+    width: 10
+    default: '0.'
+    desc: x-coordinate of tail of a normal vector originating on the wall (tail) and terminating in the body (head), that
+      is, vector points from the symmetry plane into the body.
+  - name: VTY
+    type: F
+    width: 10
+    default: '0.'
+    desc: y-coordinate of tail
+  - name: VTZ
+    type: F
+    width: 10
+    default: '0.'
+    desc: z-coordinate of tail
+  - name: VHX
+    type: F
+    width: 10
+    default: '0.'
+    desc: x-coordinate of head
+  - name: VHY
+    type: F
+    width: 10
+    default: '0.'
+    desc: y-coordinate of head
+  - name: VHZ
+    type: F
+    width: 10
+    default: '0.'
+    desc: z-coordinate of head
+remarks: A plane of symmetry is assumed for the nodes on the boundary at the tail of the vector given above. Only the motion
+  perpendicular to the symmetry plane is constrained. After failure the nodes are set free.
+related:
+- '*BOUNDARY'
+- '*SET_SEGMENT'
+notes: ''

@@ -1,0 +1,321 @@
+keyword: '*MAT_058'
+category: MAT
+pages:
+- 474
+- 490
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: EA
+    type: F
+    width: 10
+    desc: 'GT.0.0: Ea, Young''s modulus - longitudinal direction LT.0.0: Load Curve ID or Table ID = (-EA) (shells only)'
+  - name: EB
+    type: F
+    width: 10
+    desc: 'GT.0.0: Eb, Young''s modulus - transverse direction LT.0.0: Load Curve ID or Table ID = (-EB) (shells only)'
+  - name: EC
+    type: F
+    width: 10
+    desc: Ec, Young's modulus - normal direction (used only by thick shells). See Remark 6.
+  - name: PRBA
+    type: F
+    width: 10
+    desc: νba, Poisson's ratio ba
+  - name: TAU1
+    type: F
+    width: 10
+    desc: τ1, stress limit of the first slightly nonlinear part of the shear stress as a function of shear strain curve. The
+      values τ1 and γ1 are used to define a curve of shear stress as a function of shear strain. These values are input if
+      FS, defined in Card 3, is set to a value of -1.
+  - name: GAMMA1
+    type: F
+    width: 10
+    desc: γ1, strain limit of the first slightly nonlinear part of the shear stress as a function of engineering shear strain
+      curve
+- card: '2'
+  fields:
+  - name: GAB
+    type: F
+    width: 10
+    desc: 'GT.0.0: Gab, shear modulus in the ab-direction LT.0.0: Load Curve ID or Table ID = (-GAB) (shells only)'
+  - name: GBC
+    type: F
+    width: 10
+    desc: Gbc, shear modulus bc
+  - name: GCA
+    type: F
+    width: 10
+    desc: D = TSMD
+  - name: SLIMT1
+    type: F
+    width: 10
+    desc: Factor to determine the minimum stress limit after stress maximum (fiber tension)
+  - name: SLIMC1
+    type: F
+    width: 10
+    desc: Factor to determine the minimum stress limit after stress maximum (fiber compression)
+  - name: SLIMT2
+    type: F
+    width: 10
+    desc: Factor to determine the minimum stress limit after stress maximum (matrix tension)
+  - name: SLIMC2
+    type: F
+    width: 10
+    desc: Factor to determine the minimum stress limit after stress maximum (matrix compression)
+  - name: SLIMS
+    type: F
+    width: 10
+    desc: Factor to determine the minimum stress limit after stress maximum (shear)
+- card: '3'
+  fields:
+  - name: AOPT
+    type: F
+    width: 10
+    desc: 'Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description): EQ.0.0: Locally orthotropic
+      with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES, and then rotated about
+      the shell element normal by an angle BETA EQ.1.0: Locally orthotropic with material axes determined by a point in space
+      and the global location of the element center; this is the a-direction. This option is for solid'
+  - name: TSIZE
+    type: F
+    width: 10
+    desc: Time step for automatic element deletion
+  - name: ERODS
+    type: F
+    width: 10
+    desc: 'Maximum effective strain for element layer failure. A value of unity would equal 100% strain (see Remark 1). GT.0.0:
+      Fails when effective strain calculated assuming material is volume preserving exceeds ERODS (old way) LT.0.0: Fails
+      when effective strain calculated from the full strain tensor exceeds |ERODS|'
+  - name: SOFT
+    type: F
+    width: 10
+    desc: Softening reduction factor for strength in the crashfront (see Remark 3)
+  - name: FS
+    type: F
+    width: 10
+    desc: 'Failure surface type (see Remarks 4 and 5): EQ.1.0: Smooth failure surface with a quadratic criterion for both
+      the fiber (a) and transverse (b) directions. This option can be used with complete laminates and fabrics. EQ.0.0: Smooth
+      failure surface in the transverse (b) direction with a limiting value in the fiber (a) direction. This model is appropriate
+      for unidirectional (UD) layered composites only.'
+  - name: EPSF
+    type: F
+    width: 10
+    desc: Damage initiation transverse shear strain
+  - name: EPSR
+    type: F
+    width: 10
+    desc: Final rupture transverse shear strain
+  - name: TSMD
+    type: F
+    width: 10
+    desc: Transverse shear maximum damage; default = 0.90.
+- card: '4'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+  - name: YP
+    type: F
+    width: 10
+  - name: ZP
+    type: F
+    width: 10
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+  - name: PRCA
+    type: F
+    width: 10
+    desc: νca, Poisson's ratio ca (default = PRBA)
+  - name: PRCB
+    type: F
+    width: 10
+    desc: νcb, Poisson's ratio cb (default = PRBA)
+- card: '5'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+  - name: V2
+    type: F
+    width: 10
+  - name: V3
+    type: F
+    width: 10
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+  - name: BETA
+    type: F
+    width: 10
+    desc: Material angle in degrees for AOPT = 0 and AOPT = 3. BETA may be overridden on the element card; see *ELEMENT_-
+      SHELL_BETA.
+  - name: LCDFAIL
+    type: F
+    width: 10
+    desc: 'Load-Curve ID, that defines orientation dependent failure strains. The ordinate values in the load-curve define
+      the various failure strains, in the following order: 1. EF_11T: tensile failure strain in longitudinal a-direction 2.
+      EF_11C: compressive failure strain in longitudinal adirection 3. EF_22T: tensile failure strain in transverse b-direction
+      4. EF_22C: compressive failure strain in transverse bdirection 5. EF_12: in-plane shear failure strain in ab-plane 6.
+      EF_33T: tensile failure strain in transverse c-direction 7. EF_33C: compressive failure strain in transverse cdirection
+      8. EF_23: out-of plane shear failure strain in bc-plane 9. EF_31: out-of plane shear failure strain in ca-plane'
+- card: '6'
+  fields:
+  - name: E11C
+    type: F
+    width: 10
+    desc: Strain at longitudinal compressive strength, a-axis (positive)
+  - name: E11T
+    type: F
+    width: 10
+    desc: Strain at longitudinal tensile strength, a-axis
+  - name: E22C
+    type: F
+    width: 10
+    desc: Strain at transverse compressive strength, b-axis
+  - name: E22T
+    type: F
+    width: 10
+    desc: Strain at transverse tensile strength, b-axis
+  - name: GMS
+    type: F
+    width: 10
+    desc: Engineering shear strain at shear strength, ab-plane
+- card: '7'
+  fields:
+  - name: XC
+    type: F
+    width: 10
+    desc: Longitudinal compressive strength (positive value); see Remark 2.
+  - name: XT
+    type: F
+    width: 10
+    desc: Longitudinal tensile strength; see Remark 2.
+  - name: YC
+    type: F
+    width: 10
+    desc: Transverse compressive strength, b-axis (positive value); see Remark 2.
+  - name: YT
+    type: F
+    width: 10
+    desc: Transverse tensile strength, b-axis; see Remark 2.
+  - name: SC
+    type: F
+    width: 10
+    desc: Shear strength, ab-plane; see below Remark 2.
+- card: '9'
+  fields:
+  - name: LCXC
+    type: I
+    width: 10
+  - name: LCXT
+    type: I
+    width: 10
+  - name: LCYC
+    type: I
+    width: 10
+  - name: LCYT
+    type: I
+    width: 10
+  - name: LCSC
+    type: I
+    width: 10
+  - name: LCTAU
+    type: I
+    width: 10
+  - name: LCGAM
+    type: I
+    width: 10
+  - name: DT
+    type: F
+    width: 10
+- card: '10'
+  fields:
+  - name: LCE11C
+    type: I
+    width: 10
+  - name: LCE11T
+    type: I
+    width: 10
+  - name: LCE22C
+    type: I
+    width: 10
+  - name: LCE22T
+    type: I
+    width: 10
+  - name: LCGMS
+    type: I
+    width: 10
+  - name: LCEFS
+    type: I
+    width: 10
+- card: '11'
+  fields:
+  - name: LCZC
+    type: I
+    width: 10
+  - name: LCZT
+    type: I
+    width: 10
+  - name: LCSC23
+    type: I
+    width: 10
+  - name: LCSC31
+    type: I
+    width: 10
+  - name: LCTAU2
+    type: I
+    width: 10
+  - name: LCGAM2
+    type: I
+    width: 10
+  - name: LCTAU3
+    type: I
+    width: 10
+  - name: LCGAM3
+    type: I
+    width: 10
+- card: '12'
+  fields:
+  - name: LCE33C
+    type: I
+    width: 10
+  - name: LCE33T
+    type: I
+    width: 10
+  - name: LCGMS23 LCGMS31
+    type: I
+    width: 10
+  - name: null
+    type: I
+    width: 10
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT'
+- '*MAT_LAMINATED_COMPOSITE_FABRIC'
+- '*PART'
+notes: ''

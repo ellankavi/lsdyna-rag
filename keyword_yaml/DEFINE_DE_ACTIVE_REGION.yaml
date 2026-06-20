@@ -1,0 +1,45 @@
+keyword: '*DEFINE_DE_ACTIVE_REGION'
+category: DEFINE
+pages:
+- 2001
+- 2002
+purpose: To define an interested region for Discrete Elements (DE) for high efficiency collision pair searching. Any DE leaving
+  this domain will not be considered in the future DE searching and also disabled in the contact algorithm.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    default: none
+    desc: Set ID/Box ID/Node ID
+  - name: TYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Type for ID: EQ.0: Part set ID EQ.1: Box ID EQ.2: Node ID XM, YM, ZM For TYPE = 0 or 1, factor for region''s margin
+      on each direction based on region length. The static coordinates limits are determined either by the part set or box.
+      To provide a buffer zone, these factors, XM, YM, and ZM, can be used. The margin in each direction is calculated in
+      the following way:'
+  - name: XM/R
+    type: F
+    width: 10
+    default: '0.'
+  - name: YM
+    type: F
+    width: 10
+    default: '0.'
+  - name: ZM
+    type: F
+    width: 10
+    default: '0.'
+  - name: TBIRTH
+    type: F
+    width: 10
+    default: '0.'
+  - name: TDEATH
+    type: F
+    width: 10
+    default: '1020'
+    desc: Birth and death times for the active region when Node ID is used (TYPE = 2)
+notes: ''

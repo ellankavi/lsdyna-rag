@@ -1,0 +1,86 @@
+keyword: '*EM_DATABASE_FIELDLINE'
+category: EM
+pages:
+- 236
+- 238
+purpose: The EM solver uses a BEM method to calculate the EM fields between conductors. With this method, the magnetic field
+  in the air or vacuum between conductors is therefore not explicitly computed. However, in some cases, it may be interesting
+  to visualize some magnetic field lines for a better analysis. This keyword allows the output of field line data. It has
+  no influence on the results of the EM solve.
+cards:
+- card: '1'
+  fields:
+  - name: FLID
+    type: I
+    width: 10
+    default: none
+    desc: Field line set ID
+  - name: PSID
+    type: I
+    width: 10
+    default: none
+    desc: Point Set ID associated to the field line set (See *EM_POINT_SET). The coordinates given by the different points
+      will be the starting points of the field lines.
+  - name: DTOUT
+    type: F
+    width: 10
+    default: '0.'
+    desc: Time interval to print the output. If DTOUT is equal to 0.0, then the EM time step will be used.
+  - name: NPOINT
+    type: I
+    width: 10
+    default: '100'
+    desc: Number of points per field line. The points are regularly spaced.
+- card: '2'
+  fields:
+  - name: INTEG
+    type: I
+    width: 10
+    default: '2'
+    desc: 'Type of numerical integrator used to compute the field lines : EQ.1: RK4, Runge Kutta 4. See Remark 2. EQ.2: DOP853,
+      Dormand Prince 8(5,3). See Remark 2. H Value of the step size. In case of an integrator with adaptive step size, it
+      is the initial value of the step size.'
+  - name: H
+    type: F
+    width: 10
+    default: '0.'
+  - name: HMIN
+    type: F
+    width: 10
+    default: '0.'
+    desc: Minimal step size value. Only used in the case of an integrator with adaptive step size.
+  - name: HMAX
+    type: F
+    width: 10
+    default: 1E10
+    desc: Maximal step size value. Only used in the case of an integrator with adaptive step size.
+  - name: TOLABS
+    type: F
+    width: 10
+    default: 1E-3
+    desc: Absolute tolerance of the integrator. Only used in the case of an integrator with adaptive step size.
+  - name: TOLREL
+    type: F
+    width: 10
+    default: 1E-5
+    desc: Relative tolerance of the integrator. Only used in the case of an integrator with adaptive step size.
+- card: '3'
+  fields:
+  - name: BTYPE
+    type: I
+    width: 10
+    default: '2'
+    desc: 'Method to compute the magnetic field : EQ.1: Direct method (every contribution is computed by the Biot Savart Law
+      and summed up : very slow). EQ.2: Multipole method (approximation of the direct method using the multipole expansion).
+      EQ.3: Multicenter method (approximation of the direct method using a weighted subset of points only in order to compute
+      the magnetic field).'
+remarks: 1. File Names. The file name for this database is em_fieldLine_XX_YYY.dat where XX is the field line ID and YYY is
+  the point set ID defined in *EM_- POINT_SET. 2. Integrators. The Runge Kutta 4 integrator is an explicit iterative method
+  for solving ODEs. It is a fourth order method with a constant step size. The Dormand Prince 8(5,3) integrator is an explicit
+  iterative method for solving IDEs. Particularly, this integrator is an embedded Runge Kutta integrator of order 8 with an
+  adaptive step size. This integrator allows a step size control which is done though an error estimate at each step. The
+  Dormand Prince 8(5,3) is a Dormand Prince 8(6) for which the 6th order error estimator has been replaced by a 5th order
+  estimator with 3rd order correction in order to make the integrator more robust.
+related:
+- '*EM_POINT_SET'
+notes: ''

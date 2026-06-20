@@ -1,0 +1,142 @@
+keyword: '*SECTION_SOLID'
+category: SECTION
+pages:
+- 3124
+- 3142
+purpose: Define section properties for solid continuum and fluid elements.
+cards:
+- card: '1'
+  fields:
+  - name: SECID
+    type: I/A
+    width: 10
+    default: '1.01'
+    desc: Section ID. SECID is referenced on the *PART card. A unique number or label must be specified.
+  - name: ELFORM
+    type: I
+    width: 10
+    default: '1.01'
+    desc: 'Element formulation options. Remark 2 enumerates the element formulations available for implicit calculations:
+      EQ.-2: 8 point hexahedron intended for elements with poor aspect ratios, accurate formulation (see Remark 15) EQ.-1:
+      8 point hexahedron intended for elements with poor aspect ratios, efficient formulation (see Remark 15) EQ.0: 1 point
+      corotational for *MAT_MODIFIED_HONEY- COMB (see Remark 3) EQ.1: Constant stress solid element: default element type.
+      By specifying hourglass type 10 with this element, a Cosserat Point Element is invoked; see *CONTROL_HOURGLASS EQ.2:
+      8 point hexahedron (see Remark 4) EQ.3: Fully integrated quadratic 8 node element with nodal rotations EQ.4: S/R quadratic
+      tetrahedron element with nodal rotations EQ.5: 1 point ALE EQ.6: 1 point Eulerian EQ.7: 1 point Eulerian ambient'
+  - name: AET
+    type: I
+    width: 10
+    default: '1.01'
+    desc: 'Ambient element type (can be defined for ELFORM 7, 11 and 12): EQ.0: Non-ambient EQ.1: Temperature (not currently
+      available) EQ.2: Pressure and temperature (not currently available) EQ.3: Pressure outflow (obsolete) EQ.4: Pressure
+      inflow/outflow (default for ELFORM 7) EQ.5: Receptor for blast load (See *LOAD_BLAST_EN- HANCED. Available only for
+      ELFORM = 11.)'
+  - name: COHOFF
+    type: F
+    width: 10
+    default: '2'
+    desc: Applies to cohesive solid elements 20 and 22. COHOFF specifies the relative location of the cohesive layer. It must
+      be a number between -1 and 1. A value of -1 will place it on the bottom face of the cohesive element, while a value
+      of +1 will place it on the top face. This parameter is preferably used when the cohesive element is used for connecting
+      shells with different thicknesses. In this case the cohesive layer should not be located exactly
+- card: '3'
+  fields:
+  - name: NIP
+    type: I
+    width: 10
+    default: '0'
+  - name: NXDOF
+    type: I
+    width: 10
+    default: '0'
+  - name: IHGF
+    type: I
+    width: 10
+    default: '0'
+  - name: ITAJ
+    type: I
+    width: 10
+    default: '0'
+  - name: LMC
+    type: I
+    width: 10
+    default: '0'
+  - name: NHSV
+    type: I
+    width: 10
+    default: '0'
+- card: '4'
+  fields:
+  - name: XI
+    type: F
+    width: 10
+    default: none
+  - name: ETA
+    type: F
+    width: 10
+    default: None
+  - name: ZETA
+    type: F
+    width: 10
+    default: none
+  - name: WGT
+    type: F
+    width: 10
+    default: none
+- card: '5'
+  fields:
+  - name: P1
+    type: F
+    width: 10
+    default: '0.'
+  - name: P2
+    type: F
+    width: 10
+    default: '0.'
+  - name: P3
+    type: F
+    width: 10
+    default: '0.'
+  - name: P4
+    type: F
+    width: 10
+    default: '0.'
+  - name: P5
+    type: F
+    width: 10
+    default: '0.'
+  - name: P6
+    type: F
+    width: 10
+    default: '0.'
+  - name: P7
+    type: F
+    width: 10
+    default: '0.'
+  - name: P8
+    type: F
+    width: 10
+    default: '0.'
+related:
+- '*CONTACT_AUTOMATIC'
+- '*CONTROL_ADAPTIVE'
+- '*CONTROL_EFG'
+- '*CONTROL_HOURGLASS'
+- '*CONTROL_OUTPUT'
+- '*CONTROL_SOLID'
+- '*DAMPING_FREQUENCY'
+- '*DAMPING_PART_MASS'
+- '*DEFINE_ELEMENT_GENERALIZED_SOLID'
+- '*ELEMENT_SOLID'
+- '*LOAD_BLAST_EN'
+- '*MAT_001'
+- '*MAT_ADD_COHESIVE'
+- '*MAT_COHESIVE_TH'
+- '*MAT_ELASTIC'
+- '*MAT_MODIFIED_HONEY'
+- '*MAT_MODIFIED_HONEYCOMB'
+- '*MAT_USER_DE'
+- '*MAT_USER_DEFINED_MATERIAL_MODELS'
+- '*PART'
+- '*SECTION_SOLID_SPG'
+notes: ''

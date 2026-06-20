@@ -1,0 +1,70 @@
+keyword: '*DEFINE_SPH_INJECTION'
+category: DEFINE
+pages:
+- 2155
+- 2156
+purpose: Inject SPH elements from user defined grid points.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part ID of newly generated SPH elements.
+  - name: NSID
+    type: I
+    width: 10
+    default: none
+    desc: Node set ID. Nodes are used for initial injection position for the SPH elements.
+  - name: CID
+    type: I
+    width: 10
+    default: none
+    desc: 'Local coordinate system ID; see *DEFINE_COORDINATE_SYS- TEM for example. The local x and y-directions define the
+      injection plane, while the local z-direction defines the normal to the injection plane. A CID is always required. This
+      coordinate system is used for the definition of injection velocity (VX,VY,VZ) as well. VX, VY, VZ Velocity of the injected
+      particles: v= (VX, VY, VZ), defined in the local coordinate system from CID.'
+  - name: VX
+    type: F
+    width: 10
+    default: '0.0'
+  - name: VY
+    type: F
+    width: 10
+    default: '0.0'
+  - name: VZ
+    type: F
+    width: 10
+    default: '0.0'
+  - name: AREA
+    type: F
+    width: 10
+    default: '0.0'
+    desc: The area of initial injection surface. The density of injection flow comes from the material models; see *MAT definition.
+  - name: VMAG
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Injected particle velocity multiplier:'
+- card: '2'
+  fields:
+  - name: TBEG
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Birth time
+  - name: TEND
+    type: F
+    width: 10
+    default: '1020'
+    desc: Death time
+  - name: NID
+    type: I
+    width: 10
+    default: '0'
+    desc: An optional node ID. If defined, the center of the injection plane follows the motion of this node.
+related:
+- '*DEFINE_COORDINATE_SYS'
+- '*MAT'
+notes: ''

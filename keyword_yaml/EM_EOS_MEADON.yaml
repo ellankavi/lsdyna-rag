@@ -1,0 +1,78 @@
+keyword: '*EM_EOS_MEADON'
+category: EM
+pages:
+- 266
+- 268
+purpose: 'Define the parameters for a Meadon model, giving the electrical conductivity as a function of the temperature and
+  the density; see:'
+cards:
+- card: '1'
+  fields:
+  - name: EOSID
+    type: I
+    width: 10
+    default: none
+    desc: ID of the EM_EOS
+  - name: C1
+    type: F
+    width: 10
+    default: none
+    desc: C1 constant (BUS)
+  - name: C2
+    type: F
+    width: 10
+    default: none
+    desc: C2 constant (no units)
+  - name: C3
+    type: F
+    width: 10
+    default: none
+    desc: C3 constant (no units)
+  - name: TEMUNI
+    type: I
+    width: 10
+    default: none
+  - name: V0
+    type: F
+    width: 10
+    default: none
+    desc: Reference specific volume V0 (UUS).
+  - name: GAMMA
+    type: F
+    width: 10
+    default: none
+  - name: EXPON
+    type: I
+    width: 10
+    default: none
+    desc: Exponent in equations (7)
+- card: '2'
+  fields:
+  - name: LGTUNIT
+    type: F
+    width: 10
+    default: none
+    desc: Length units for UUS (relative to meter, i.e. = 1.e-3 if UUS in mm).
+  - name: TIMUNIT
+    type: F
+    width: 10
+    default: none
+    desc: 'Time units for UUS (relative to seconds). ADJUST: EQ.0: (default) the conductivity is given by the Burgess formula.
+      EQ.1: The conductivity is adjusted so that it is equal to the conductivity defined in the *EM_MAT card σmatat room temperature:
+      σ(θ) = σBurgess(θ) σmat σBurgess(θroom)'
+  - name: ADJUST
+    type: I
+    width: 10
+    default: none
+remarks: '1. The Meadon model is a simplified Burgess model with the solid phase equations only. The electrical resistivity
+  is given by: ηS= (C1 + C2θC3)fc( V V0 ) (6) where θ is the temperature, V is the specific volume, and V0 is the reference
+  specific volume (zero pressure, solid phase). In (6), the volume dependence is given by: fc( V V0 ) = ⎩{{{{{{⎨ {{{{{{⎧ (
+  V V0 ) 2γ−1 EXPON.EQ. −1 (most materials) ( V V0 ) 2γ+1 EXPON.EQ. +1 (tungsten) ( V V0 ) 2γ EXPON.EQ.0 (stainless steel)
+  1 VO.EQ. 0 (default value for V0 is zero) (7) (In this last case, only EOSID, C1, C2, C3, TEMUNIT, TIMUNIT and LGTUNIT need
+  to be defined) 3.70 (EM) LS-DYNA Version 980 with, γ = γ0 −(γ0 −1 2) (1 −V V0 ) (8) The following table reports some sets
+  of parameters given by Burgess in his paper: Parameter Cu Ag Au W Al(2024) SS(304) V0(cm3/gm) 0.112 0.0953 0.0518 0.0518
+  0.370 0.1265 γ0 2.00 2.55 3.29 1.55 2.13 2.00 C1 (BUS) -4.12e-5 -3.37e-5 -4.95e-5 -9.73e-5 -5.35e-5 0 C2 0.113 0.131 0.170
+  0.465 0.233 0.330 C3 1.145 1.191 1.178 1.226 1.210 0.4133 EXPON -1 -1 -1 +1 -1 0'
+related:
+- '*EM_MAT'
+notes: ''

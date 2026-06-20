@@ -1,0 +1,85 @@
+keyword: '*CONTROL_COARSEN'
+category: CONTROL
+pages:
+- 1220
+- 1221
+purpose: Adaptively de-refine (coarsen) a shell mesh by selectively merging four adjacent elements into one. Adaptive constraints
+  are added and removed as necessary.
+cards:
+- card: '1'
+  fields:
+  - name: ICOARSE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Coarsening flag: EQ.0: do not coarsen (default) EQ.1: coarsen mesh at beginning of simulation for forming model
+      EQ.2: coarsen mesh at beginning of simulation for crash model'
+  - name: ANGLE
+    type: F
+    width: 10
+    default: none
+    desc: Allowable angle change between neighboring elements. Adjacent elements which are flat to within ANGLE degrees are
+      merged. Suggested starting value is 8.0 degrees.
+  - name: NSEED
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Number of seed nodes (optional). EQ.0: use only automatic searching. GT.0: the number of seed nodes with which
+      to supplement the search algorithm. See Remark 2. NSEED must be an integer less than or equal to 8.'
+  - name: PSID
+    type: I
+    width: 10
+    default: '0'
+    desc: Part set ID. All the parts defined in this set will be prevented from been coarsened.
+  - name: SMAX
+    type: F
+    width: 10
+    default: '0'
+    desc: Maximum element size. For ICOARSE = 2, no elements larger than this size will be created. N1, ..., N8 Optional list
+      of seed node IDs for extra searching. If no seed nodes are specified, leave Card 2 blank.
+- card: '2'
+  fields:
+  - name: N1
+    type: I
+    width: 10
+    default: '0'
+  - name: N2
+    type: I
+    width: 10
+    default: '0'
+  - name: N3
+    type: I
+    width: 10
+    default: '0'
+  - name: N4
+    type: I
+    width: 10
+    default: '0'
+  - name: N5
+    type: I
+    width: 10
+    default: '0'
+  - name: N6
+    type: I
+    width: 10
+    default: '0'
+  - name: N7
+    type: I
+    width: 10
+    default: '0'
+  - name: N8
+    type: I
+    width: 10
+    default: '0'
+remarks: 1. Coarsened Mesh Input Deck. Coarsening is performed at the start of a simulation. The first plot state represents
+  the coarsened mesh. By setting the termination time to zero and including the keyword *INTERFACE_SPRING- BACK_LSDYNA, a
+  keyword input deck can be generated containing the coarsened mesh. 2. Seed Nodes. By default, an automatic search is performed
+  to identify elements for coarsening. In some meshes, isolated regions of refinement may be overlooked. Seed nodes can be
+  identified in these regions to assist the automatic search. Seed nodes identify the central node of a four-element group
+  which is coarsened into a single element if the angle criterion is satisfied. 3. Non-Coarsened Regions. The keyword *DEFINE_BOX_COARSEN
+  can be used to indicate regions of the mesh which are protected from coarsening.
+related:
+- '*CONTROL'
+- '*DEFINE_BOX_COARSEN'
+- '*INTERFACE_SPRING'
+notes: ''

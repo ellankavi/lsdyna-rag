@@ -1,0 +1,194 @@
+keyword: '*DEFINE_PRESSURE_TUBE'
+category: DEFINE
+pages:
+- 2129
+- 2137
+purpose: Define a gas filled tube for the simulation of interior pressure waves that result from changes in the tube cross
+  section area over time. The tube is defined by tubular beam elements, and the initial gas volume is determined by beam cross
+  section area and initial element lengths. Area changes are either given by beam contact penetration (only mortar contacts
+  currently supported) or by deformation of automatically generated shell/solid elements. The pressure calculation is not
+  coupled with the beam deformation and does not use any data from the material card. Pressure and tube area at the beam nodes
+  are output through *DATABASE_PRTUBE.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: '0'
+    desc: Part ID of tube. All connected beam elements in the part will model a tube. Only tubular beam elements are allowed,
+      that is, ELFORM = 1, 4, 5, and 11 with CST = 1 on *SECTION_BEAM. Initial tube cross sectional area is calculated using
+      the beam inner diameter TT1/TT2 fields in the *SECTION_BEAM keyword. If no inner diameter is given, the outer diameter
+      TS1/TS2 fields in the *SECTION_BEAM keyword is used. The beam elements may not contain junctions. Two different parts
+      on which *DEFINE_PRESSURE_TUBE is defined may not share nodes. For MPP all elements in the part will be on a single
+      processor.
+  - name: WS
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Speed of sound c0 in the gas
+  - name: PR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Initial gas pressure p0 inside tube
+  - name: MTD
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Solution method: EQ.0: Standard Galerkin FEM; see Remark 1.'
+  - name: TYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Tube element type: EQ.0: The tube is entirely simulated with beam elements. Cross section area is given from contact
+      penetration of the beam elements. The mechanical response in radial direction of the beam elements is governed by contact
+      stiffness. Only mortar contacts are supported. EQ.1: The tube is simulated by automatic generation of shell elements,
+      which are assigned the beam part ID and the beam material model. A new part ID is given to the beam elements, and those
+      are no longer part of the mechanical solution. Contacts and other properties associated with the old beam part ID will
+      now apply to the new shell part. Cross sectional area is given by the shell element nodes, and the mechanical response
+      is governed entirely by the shells. All contact definitions are supported. Constraints defined by *BOUNDARY_{SPC, PRESCRIBED_MOTION},'
+- card: '2'
+  fields:
+  - name: VISC
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Artificial viscosity multiplier (VISC > 0.0); see Remark 1. A smaller value gives more well resolved pulse at shorter
+      wavelengths but may lead to instabilities. For typical automotive crash applications (tube length ~2m, diameter ~5mm,
+      pressure pulse width ~5ms) the default value is recommended.
+  - name: CFL
+    type: F
+    width: 10
+    default: '0.9'
+    desc: Stability factor (CFL > 0.0); see Remark 1. A smaller value leads to increased stability at the expense of increased
+      computational cost. Figure 16-54. Automatically generated tubes using TYPE = 1, -1, 0, 2, and -2, from left to right.
+      The beam tube ends are connected with *CONSTRAINED_NODAL_- RIGID_BODY, which applies differently to the generated shell/solid
+      tubes, depending on the sign of TYPE.
+  - name: DAMP
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Linear damping (DAMP ≥ 0.0); see Remark 1. BNDi Left/right boundary condition (0 ≤ BNDi ≤ 1); see Remark 2. Special
+      cases are: EQ.0.0: Closed tube end, that is, zero velocity boundary condition EQ:0.5: Non-reflecting boundary condition
+      EQ:1.0: Open tube end, that is, constant pressure boundary condition Left/right tube end is automatically assigned to
+      the lowest/highest beam node number on the tube, respectively. CAVi Left/right cavity; see Remark 3. GT.0.0: Elements
+      near the end of the tube are replaced with a cavity. The integer part of CAVi determines the number of beam elements
+      that belong to the cavity. The remainder of CAVi determines the boundary condition on the interface between the tube
+      and the cavity. LT:0.0: The tube is extended with a cavity by adding new beam elements. The length of the added cavity
+      is given by L= int(|CAVi|) 100 ⁄ where int(x) truncates the decimal portion of x (leaving an integer). The remainder
+      of |CAVi| determines the boundary condition on the interface between the tube and the cavity.'
+  - name: BNDL
+    type: F
+    width: 10
+    default: '0.0'
+  - name: BNDR
+    type: F
+    width: 10
+    default: '0.0'
+  - name: CAVL
+    type: F
+    width: 10
+    default: '0.0'
+  - name: CAVR
+    type: F
+    width: 10
+    default: '0.0'
+- card: 3a
+  fields:
+  - name: NSHL
+    type: F
+    width: 10
+    default: '12.0'
+  - name: ELFORM
+    type: F
+    width: 10
+    default: '16.0'
+    desc: ELFORM for automatically generated shells/solids; see *SECTION_SHELL/SOLID.
+  - name: NIP
+    type: F
+    width: 10
+    default: '3.0'
+    desc: Number of through thickness integration points for automatically generated shells; see NIP in *SECTION_SHELL.
+  - name: SHRF
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Shear correction factor for automatically generated shells; see SHRF in *SECTION_SHELL.
+  - name: BPID
+    type: I
+    width: 10
+    default: optional
+    desc: Optional PID given to beam elements when automatically generating shells/solids.
+- card: 3b
+  fields:
+  - name: NSLD
+    type: F
+    width: 10
+    default: '12.0'
+  - name: ELFORM
+    type: F
+    width: 10
+    default: '1.0'
+    desc: ELFORM for automatically generated shells/solids; see *SECTION_SHELL/SOLID.
+  - name: NTHK
+    type: F
+    width: 10
+    default: '3.0'
+    desc: Number of solid elements in thickness of tube for automatically generated solids
+  - name: BPID
+    type: I
+    width: 10
+    default: optional
+    desc: Optional PID given to beam elements when automatically generating shells/solids.
+remarks: '1. Pressure Tube Model. The pressure tube is modeled with an acoustic approximation of the one-dimensional compressible
+  Euler equations for pipes with varying thickness: ∂ ∂t(ρA) + ∂ ∂x(ρuA) = 0 ∂ ∂t(ρuA) + ∂ ∂x(ρu2A+ pA) = p∂A ∂x ∂ ∂t(EA)
+  + ∂ ∂x(u(E+ p)A) = 0 where A= A(x, t) is the cross-sectional area and ρ, p, u, and E are density, pressure, velocity, and
+  energy per unit volume, respectively. The above system is closed under the constitutive relations E= ρe+ ρu2 2 , p= p(ρ,
+  e) , where e is the internal energy per unit mass. For an isentropic and isothermal flow, the pressure will be proportional
+  to the density, that is, p= c0 2ρ , and the energy equation can be dropped. This is a good approximation of the Euler equations
+  for acoustic flows where the state variables are smooth perturbations around a background state. For such flows no shocks
+  will develop over time but may be present from initial/boundary values or source terms. Assuming small perturbations, linearization
+  around (ρ0, p0, u0 = 0) gives the acoustic approximation ∂ ∂t(Aρ) + ρ0 ∂y ∂x= 0 ρ0 ∂y ∂t+ c0 2 ∂ ∂x(Aρ) = p∂A ∂x where y=
+  Au. Expressed in y and p we have ∂p ∂t+ ∂ln A ∂t p+ p0 A ∂y ∂x= 0 ∂y ∂t+ Ac0 2 p0 ∂p ∂x= 0 This linearized system is solved
+  using the standard Galerkin finite element method, using piecewise linear basis functions and artificial viscosity. Linear
+  damping is added to model energy losses from friction between the gas and the tube walls. With artificial viscosity and
+  linear damping, the system can be written as ∂p ∂t+ ∂ln A ∂t p+ p0 A ∂y ∂x= ε∂2p ∂x2 −DAMP × (p−p0) ∂y ∂t+ Ac0 2 p0 ∂p ∂x=
+  ε∂2y ∂x2 where the artificial viscosity is proportional to the maximum initial beam element length, that is, ε= VISC × c0
+  max i Δxi . Time integration is independent of the mechanical solver and uses a step size less than or equal to the global
+  time step, satisfying a CFL condition Δt< min i CFL × Δxi Δxi∣∂ln A ∂t ∣+ 3c0 . 2. Boundary Conditions. The boundary conditions
+  are (p−p0) = ±Zu , where the sign depends on whether it is the left or right boundary. The impedance is defined as Z= p0
+  c0 BNDi (1 −BNDi) . A closed end, BNDi = 0, thus corresponds to Z= 0 and u= 0, meaning a zerovelocity condition. An open
+  end, BNDi = 1, corresponds to Z= ∞ and p= p0, that is, a constant-pressure condition. For the intermediate case, we note
+  that if A is a constant, DAMP = 0, and ε= 0, then the acoustic equations become ∂p ∂t+ p0 ∂u ∂x= 0 ∂u ∂t+ c0 2 p0 ∂p ∂x=
+  0 which is equivalent to the acoustic wave equation ∂2p ∂t2 −c0 2 ∂2p ∂x2 = ( ∂ ∂t−c0 ∂ ∂x) ( ∂ ∂t+ c0 ∂ ∂x) p= 0 . Differentiation
+  of the boundary condition (and assuming that the wave equation holds on the boundary) gives ∂p ∂t= ±Z∂u ∂t= ± p0 c0 BNDi
+  (1 −BNDi) ∂u ∂t= ∓c0 BNDi (1 −BNDi) ∂p ∂x . Setting BNDi= 0.5 implies ∂p ∂t= ∓c0 ∂p ∂x , which is the left/right travelling
+  solution to the acoustic wave equation, that is, BNDi= 0.5 corresponds to Z= Z0 = p0/c0 and a non-reflecting boundary condition.
+  The boundary condition can also be seen as jump in cross-section area of the tube, meaning if we have two tubes with area
+  Al and Ar, then a wave (p, u) traveling from Al to Ar can be split into a reflected part (Rp, −Ru) and a transmitted part
+  (Tp, Tu), with reflectance/transmission coefficients R= Al−Ar Al+ Ar , T= 2Al Al+ Ar . Reflectance can also be expressed
+  with respect to impedance at the interface R= Z0 −Z Z0 + Z . Combining the expressions for the reflectance, the boundary
+  condition can thus be seen as an infinite extension of the original tube, with a jump from the tube area Ain at the boundary,
+  to an outside area Aout= BNDi (1 −BNDi) Ain . BNDi= 0.5 thus corresponds to Aout= Ain, BNDi= 0 gives Aout= 0, and BNDi=
+  1 gives Aout= ∞. 3. Cavities. Cavities close to the tube ends can be simulated in three ways: a) Altering tube thickness
+  with *ELEMENT_BEAM_THICKNESS. b) Setting CAVi > 0. For CAVi> 0, the original tube geometry will be intact and n= int(CAVi)
+  (the integer portion of CAVi) elements from the end will belong to a cavity, that is, a different cross-section area (that
+  can only be seen in binout/prtubeout). The cavity cross-section area is determined by the boundary condition, α = CAVi−n,
+  on the interface between the tube and the cavity. The n elements closest to the boundary will have the new area Acav = α
+  (1 −α) An+1 , where An+1 is the initial cross-section the area of element n+ 1 from the boundary. For example, for a tube
+  with initial cross-section area A= 10, CAVL = 50.8 means that the 50 elements closest to the left end will have the constant
+  cross-section area Acav = 0.8 (1 −0.8) 10 = 40 . c) Setting CAVi< 0. For CAVi< 0, a cavity of length L= int(|CAVi|)/100
+  is added at the end by creating new beam elements (at least 5 beam elements are used). These new beam elements will not
+  be converted to shells/solids regardless of TYPE; thus, they are not part of the mechanical solution. The cavity crosssection
+  area is calculated as above using the boundary condition, α = |CAVi| −int(|CAVi|). Note that when using CAVi, any cross-section
+  area updates for the cavity elements resulting from physical deformation will be overridden by the area Acav. Also, the
+  boundary conditions set by BNDi still holds at the outer ends of the (extended) tube.'
+related:
+- '*BOUNDARY'
+- '*CONSTRAINED_NODAL'
+- '*DATABASE_PRTUBE'
+- '*ELEMENT_BEAM_THICKNESS'
+- '*SECTION_BEAM'
+- '*SECTION_SHELL'
+notes: ''

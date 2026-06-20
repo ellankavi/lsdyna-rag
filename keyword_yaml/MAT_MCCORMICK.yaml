@@ -1,0 +1,82 @@
+keyword: '*MAT_MCCORMICK'
+category: MAT
+pages:
+- 1111
+- 1113
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density E Young's modulus
+  - name: E
+    type: F
+    width: 10
+  - name: PR
+    type: F
+    width: 10
+    desc: Poisson's ratio
+  - name: SIGY
+    type: F
+    width: 10
+    desc: Initial yield stress
+- card: '2'
+  fields:
+  - name: Q1
+    type: F
+    width: 10
+    desc: Isotropic hardening parameter, Q1
+  - name: C1
+    type: F
+    width: 10
+    desc: Isotropic hardening parameter, C1
+  - name: Q2
+    type: F
+    width: 10
+    desc: Isotropic hardening parameter, Q2
+  - name: C2
+    type: F
+    width: 10
+    desc: Isotropic hardening parameter, C2 S Dynamic strain aging parameter, S H Dynamic strain aging parameter, H
+- card: '3'
+  fields:
+  - name: S
+    type: F
+    width: 10
+  - name: H
+    type: F
+    width: 10
+  - name: OMEGA
+    type: F
+    width: 10
+    desc: Dynamic strain aging parameter, Ω
+  - name: TD
+    type: F
+    width: 10
+    desc: Dynamic strain aging parameter, td
+  - name: ALPHA
+    type: F
+    width: 10
+    desc: Dynamic strain aging parameter, α
+  - name: EPS0
+    type: F
+    width: 10
+    desc: Reference strain rate, ε̇0
+remarks: 'The uniaxial stress-strain curve is given in the following form: σ(εp, ε̇p) = σY(ta) + R(εp) + σv(ε̇p) . Viscous
+  stress σv is given by σv(ε̇p) = S × ln (1 + ε̇p ε̇o ) , where S represents the instantaneous strain rate sensitivity and
+  ε̇o is a reference strain rate. In the McCormick model the yield strength includes a dynamic strain aging (DSA) contribution.
+  The yield strength is defined as σY(ta) = σo+ S × H × [1 −exp {−(ta td ) α }] , where σo is the yield strength for vanishing
+  average waiting time ta, and H, α, and td are material constants linked to dynamic strain aging. The average waiting time
+  is defined by the evolution equation ṫa= 1 −ta ta,ss , where the quasi-steady state waiting time ta,ss is given as ta,ss=
+  Ω ε̇p . The strain hardening function R is defined by the extended Voce Law R(εp) = Q1[1 −exp(−C1εp)] + Q2[1 −exp(−C2εp)]
+  .'
+related:
+- '*MAT_MCCORMICK'
+- '*PART'
+notes: ''

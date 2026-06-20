@@ -1,0 +1,23 @@
+keyword: '*DATABASE_FATXML'
+category: DATABASE
+pages:
+- 1793
+- 1793
+purpose: 'Process FATXML data. FATXML is an open, standardized data format based on the Extensible Markup Language (XML) which
+  is developed by the German Research Association of Automotive Technology (Forschungsvereinigung Automobiltechnik - FAT).
+  It is designed for consistent data management in the overall CAE process chain. A comprehensive explanation of the FATXML
+  data format specification is given by Schulte-Frankenfeld and Deiters [2016]. LS-DYNA reads all lines between this keyword
+  and the next keyword recognized by the star (*) sign, processes the data with respect to the include file structure and
+  writes everything together in one output file called ''d3plot.xml''. Remarks: It is intended that a corresponding FE model
+  consists of one master file with several associated include files each containing a description by *DATABASE_FATXML data,
+  usually at the end of the file. The master file loads the include files via *INCLUDE_- TRANSFORM with potential offset values
+  for nodes, elements, parts, etc. (IDNOFF, IDEOFF, IDPOFF, ...). Finally, all data from different include files with different
+  offsets are collected and then summarized in ''d3plot.xml''. Since the resulting data format is public domain, Post-Processors
+  are able to read that data and correlate it with the associated CAE model. Example: ... *DATABASE_FATXML <?xml version="1.0"?>
+  <CAE_META_DATA> < PART_ID NAME="TestCase"> <PDM_DATA> ... <PDD_THICKNESS> < THICKNESS ID="123">1.0</THICKNESS > < THICKNESS
+  ID="124">1.1</THICKNESS > ... </PDD_THICKNESS > ... </PDM_DATA > </PART_ID > </CAE_META_DATA > *END'
+cards: []
+related:
+- '*END'
+- '*INCLUDE'
+notes: ''

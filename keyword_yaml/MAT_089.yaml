@@ -1,0 +1,117 @@
+keyword: '*MAT_089'
+category: MAT
+pages:
+- 645
+- 649
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density
+  - name: E
+    type: F
+    width: 10
+    default: none
+  - name: PR
+    type: F
+    width: 10
+    default: none
+    desc: Poisson's ratio C Strain rate parameter, C, (Cowper Symonds) P Strain rate parameter, P, (Cowper Symonds)
+- card: '2'
+  fields:
+  - name: C
+    type: F
+    width: 10
+    default: '0'
+  - name: P
+    type: F
+    width: 10
+    default: '0'
+  - name: LCSS
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID or Table ID Load Curve. When LCSS is a load curve ID, it is taken as defining effective stress as
+      a function of total effective strain. Tabular Data. The table ID defines for each strain rate value a load curve ID
+      giving the stress as a function effective strain for that rate. Logarithmically Defined Tables. If the first value in
+      the table is negative, LS-DYNA assumes that all the table values represent the natural logarithm of a strain rate. Since
+      the tables are internally discretized to equally space the table values, it makes good sense from an accuracy standpoint
+      that the table values represent the natural log of strain rate when the lowest strain rate and highest strain rate differ
+      by several orders of magnitude.
+  - name: LCSR
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID defining strain rate scaling effect on yield stress. If LCSR is negative, the load curve is evaluated
+      using a binary search for the correct interval for the strain rate. The binary search is slower than the default incremental
+      search, but in cases where large changes in the strain rate may occur over a single time step, it is more robust.
+- card: '3'
+  fields:
+  - name: EFTX
+    type: F
+    width: 10
+    default: '0'
+    desc: 'Failure flag: EQ.0.0: Failure determined by maximum tensile strain (default). EQ.1.0: Failure determined only by
+      tensile strain in local x direction. EQ.2.0: Failure determined only by tensile strain in local y direction.'
+  - name: DAMP
+    type: F
+    width: 10
+    default: '0'
+    desc: Stiffness-proportional damping ratio. Typical values are 10−3 or 10−4. If set too high, instabilities can result.
+  - name: RFAC
+    type: F
+    width: 10
+    default: '0'
+    desc: Filtering factor for strain rate effects. Must be between 0 (no filtering) and 1 (infinite filtering). The filter
+      is a simple low pass
+  - name: LCFAIL
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID giving variation of failure strain with strain rate. The points on the x-axis should be natural log
+      of strain rate, while the y-axis should be the true strain to failure. Typically, this is measured by a uniaxial tensile
+      test, and the strain values are converted to true strain.
+  - name: NUMINT
+    type: F
+    width: 10
+    default: '0'
+    desc: 'Number of integration points which must fail before the element is deleted. This option is available for shells
+      only. LT.0.0: |NUMINT| is percentage of integration points/layers which must fail before shell element fails.'
+remarks: '1. *MAT_089 Compared to *MAT_024. *MAT_089 is the same as *MAT_024 except for the following points: • Load curve
+  lookup for yield stress is based on equivalent uniaxial strain, not plastic strain (see Remarks 2 and 3). • Elastic stiffness
+  is initially equal to E but will be increased according to the slope of the stress-strain curve (see Remark 7). • Special
+  strain calculation is used for failure and damage (see Remark 2). • Failure strain depends on strain rate (see Remark 4).
+  2. Strain Calculation for Failure and Damage. The strain used for failure and damage calculation, εpm, is based on an approximation
+  of the greatest value of maximum principal strain encountered during the analysis: εpm = max i≤n (εH i+ εvm i ) , where
+  n= current time step index max i≤n(. . . ) = maximum value attained by the argument during the calculation εH= εx+ εy+ εz
+  3 εx, εy, εz= cumulative strain in the local x, y, or z direction εvm = √2 3 tr(ε′Tε′), the usual definition of equivalent
+  uniaxial strain ε′ = deviatoric strain tensor, where each εx, εy, and εz is cumulative 3. Yield Stress Load Curves. When
+  looking up yield stress from the load curve LCSS, the x-axis value is εvm. 4. Failure Strain Load Curves. εsr = dεpm dt
+  = strain rate for failure and damage calculation εF= LCFAIL(εsr) = Instantanous true strain to failure from look-up on the
+  curve LCFAIL 5. Damage. A damage approach is used to avoid sudden shocks when the failure strain is reached. Damage begins
+  when the "strain ratio," R, reaches 1.0, where R= ∫ dεpm εF . Damage is complete, and the element fails and is deleted,
+  when R= 1.1. The damage, D= ⎩{⎨ {⎧1.0 R< 1.0 10(1.1 −R) 1.0 < R< 1.1 , is a reduction factor applied to all stresses. For
+  example, when R = 1.05, then D= 0.5. 6. Strain Definitions. Unlike other LS-DYNA material models, both the input stress-strain
+  curve and the strain to failure are defined as total true strain, not plastic strain. The input can be defined from uniaxial
+  tensile tests; nominal stress and nominal strain from the tests must be converted to true stress and true strain. The elastic
+  component of strain must not be subtracted out. 7. Elastic Stiffness Scaling. The stress-strain curve is permitted to have
+  sections steeper (i.e. stiffer) than the elastic modulus. When these are encountered the elastic modulus is increased to
+  prevent spurious energy generation. The elastic stiffness is scaled by a factor fe, which is calculated as follows: fe=
+  max (1.0, smax 3G) where G= initial shear modulus Smax = maximum slope of stress-strain curve encountered during the analysis
+  8. Precision. Double precision is recommended when using this material model, especially if the strains become high. 9.
+  Shell Numbering. Invariant shell numbering is recommended when using this material model. See *CONTROL_ACCURACY.'
+related:
+- '*CONTROL_ACCURACY'
+- '*MAT_024'
+- '*MAT_PLASTICITY_POLYMER'
+- '*PART'
+notes: ''

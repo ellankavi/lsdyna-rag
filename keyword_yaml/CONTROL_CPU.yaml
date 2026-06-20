@@ -1,0 +1,25 @@
+keyword: '*CONTROL_CPU'
+category: CONTROL
+pages:
+- 1240
+- 1240
+purpose: Control CPU time.
+cards:
+- card: '1'
+  fields:
+  - name: CPUTIM
+    type: F
+    width: 10
+    desc: 'Seconds of CPU time: EQ.0.0: No CPU time limit set GT.0.0: Time limit for cumulative CPU of the entire simulation,
+      including all restarts. LT.0.0: Absolute value is the CPU time limit in seconds for the first run and for each subsequent
+      restart.'
+  - name: IGLST
+    type: I
+    width: 10
+    desc: 'Flag for outputting CPU and elapsed times in the glstat file: EQ.0: No EQ.1: Yes'
+remarks: The CPU limit is not checked until after the initialization stage of the calculation. Upon reaching the CPU limit,
+  the code will output a restart dump file and terminate. The CPU limit can also be specified on the LS-DYNA execution line
+  via "c=". The value specified on the execution line will override CPUTIM specified in this keyword.
+related:
+- '*CONTROL'
+notes: ''

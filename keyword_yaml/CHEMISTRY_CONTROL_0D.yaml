@@ -1,0 +1,86 @@
+keyword: '*CHEMISTRY_CONTROL_0D'
+category: CHEMISTRY
+pages:
+- 112
+- 113
+purpose: Performs a zero-dimensional isotropic chemistry calculation that operates standalone (does not call the CESE solver).
+  This is for ISOBARIC or ISOCHORIC cases.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    default: none
+    desc: Identifier for this 0D computation.
+  - name: COMPID
+    type: I
+    width: 10
+    default: none
+    desc: Chemical composition identifier of composition to use.
+  - name: SOLTYP
+    type: I
+    width: 10
+    default: none
+    desc: 'Type of 0D calculation: EQ.1: Isochoric EQ.2: Isobaric'
+  - name: PLOTDT
+    type: F
+    width: 10
+    default: '1.0e-6'
+    desc: Simulation time interval for output both to the screen and to the isocom.csv file. This file can be loaded into
+      LS-PREPOST for curve plotting using the x-y plot facility.
+  - name: CSP_SEL
+    type: I
+    width: 10
+    default: '0'
+    desc: 'CSP solver option: EQ.0: Do not use the CSP solver, and ignore the AMPL and YCUT parameters (default). GT.0: Use
+      the CSP solver, with the AMPL and YCUT parameters.'
+- card: '2'
+  fields:
+  - name: DT
+    type: F
+    width: 10
+    default: none
+    desc: Initial time step
+  - name: TLIMIT
+    type: F
+    width: 10
+    default: none
+    desc: Time limit for the simulation
+  - name: TIC
+    type: F
+    width: 10
+    default: none
+    desc: Initial temperature
+  - name: PIC
+    type: F
+    width: 10
+    default: none
+    desc: Initial pressure
+  - name: RIC
+    type: F
+    width: 10
+    default: none
+    desc: Initial density
+  - name: EIC
+    type: F
+    width: 10
+    default: none
+    desc: Initial internal energy
+- card: '3'
+  fields:
+  - name: AMPL
+    type: F
+    width: 10
+    default: none
+    desc: Relative accuracy for the mass fraction of a chemical species in the Chemkin input file.
+  - name: YCUT
+    type: F
+    width: 10
+    default: none
+    desc: Absolute accuracy for the mass fraction of a chemical species in the Chemkin input file.
+remarks: 1. If CSP_SEL.GT.0, then instead of using the full chemistry solver, the computational singular perturbation (CSP)
+  method solver is used.
+related:
+- '*CHEMISTRY'
+notes: ''

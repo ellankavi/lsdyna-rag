@@ -1,0 +1,164 @@
+keyword: '*FREQUENCY_DOMAIN_RESPONSE_SPECTRUM_DDAM'
+category: FREQUENCY_DOMAIN
+pages:
+- 2442
+- 2451
+purpose: Perform a response spectrum computation to obtain the peak response of a structure. This feature uses the modal superposition
+  method to evaluate the maximum response of a structure subjected to input response spectrum load, such as the acceleration
+  spectrum load in earthquake engineering. The DDAM option causes LSDYNA to perform a DDAM (Dynamic Design Analysis Method)
+  shock spectrum analysis, which is a U.S. Navy methodology for qualifying shipboard equipment and supporting structures subject
+  to dynamic loading caused by underwater explosions (UNDEX).
+cards:
+- card: '1'
+  fields:
+  - name: MDMIN
+    type: I
+    width: 10
+    default: '1'
+    desc: The first mode in modal superposition method (optional).
+  - name: MDMAX
+    type: I
+    width: 10
+    default: optional
+    desc: The last mode in modal superposition method (optional).
+  - name: FNMIN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: The minimum natural frequency in modal superposition method (optional).
+  - name: FNMAX
+    type: F
+    width: 10
+    default: optional
+    desc: The maximum natural frequency in modal superposition method (optional).
+  - name: RESTRT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Restart option: EQ.0: A new run including modal analysis, EQ.1: Restart with d3eigv family files created elsewhere.'
+  - name: MCOMB
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Method for combination of modes: EQ.0: SRSS method EQ.1: NRC Grouping method EQ.2: Complete Quadratic Combination
+      method (CQC) EQ.3: Double Sum method based on Rosenblueth-Elorduy'
+  - name: RELATV
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Type of nodal displacement, velocity and acceleration results: EQ.0: Relative values (with respect to the ground)
+      are provided. EQ.1: Absolute values are provided.'
+- card: '2'
+  fields:
+  - name: DAMPF
+    type: F
+    width: 10
+    default: none
+    desc: Modal damping ratio, ζ. If LCDAMP is defined, this field is ignored.
+  - name: LCDAMP
+    type: I
+    width: 10
+    default: '0'
+    desc: Load Curve ID for defining frequency dependent modal damping ratio ζ.
+  - name: LDTYP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Type of load curve for LCDAMP: EQ.0: Abscissa value defines frequency, EQ.1: Abscissa value defines mode number.'
+  - name: DMPMAS
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Mass proportional damping constant α, in Rayleigh damping.
+  - name: DMPSTF
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Stiffness proportional damping constant β, in Rayleigh damping.
+- card: 3b
+  fields:
+  - name: STD
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Design spectrum standard for shock load: EQ.1: NRL-1396, EQ.-1: Spectrum constants defined by user in Cards 4b.1
+      and 4b.2.'
+  - name: UNIT
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Unit system EQ.1: MKS (kg, m, s, N, Pa) EQ.2: GPA (kg, mm, ms, kN, GPa) EQ.3: MPA (ton, mm, s, N, MPa) EQ.4: BIN
+      (lb, in, s, lbf, psi) EQ.5 miu_MKS (gm, mm, ms, N, N/mm2) EQ.6: CGS (gm, cm, s, dyne, dyne/cm2)'
+  - name: AMIN
+    type: F
+    width: 10
+    default: '6'
+    desc: Minimum acceleration (in g - gravity acceleration)
+  - name: VID
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Direction of shock load EQ.1: x-direction EQ.2: y-direction EQ.3: z-direction LT.0: direction is given by vector
+      |"VID" |'
+  - name: XC
+    type: F
+    width: 10
+    default: none
+    desc: X-directional cosine of shock load (if VID is undefined)
+  - name: YC
+    type: F
+    width: 10
+    default: none
+    desc: Y-directional cosine of shock load (if VID is undefined)
+  - name: ZC
+    type: F
+    width: 10
+    default: none
+    desc: Z-directional cosine of shock load (if VID is undefined)
+  - name: EFFMAS
+    type: F
+    width: 10
+    default: '80'
+    desc: Minimum percentage requirement of total modal mass
+- card: 4a
+  fields:
+  - name: SHPTYP
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Ship type: EQ.1: Submarine EQ.2: Surface ship'
+  - name: MOUNT
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Mount type: EQ.1: Hull Mounted System EQ.2: Deck Mounted System EQ.3: Shell Plating Mounted System'
+  - name: MOVEMT
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Movement type: EQ.1: Vertical EQ.2: Athwartship EQ.3: Fore and Aft'
+  - name: MATTYP
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Material type: EQ.1: Elastic EQ.2: Elasto-plastic Acceleration Spectrum Coefficients Card. This card is included
+      for the DDAM keyword option if and only if STD = -1.'
+- card: '5'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    default: none
+related:
+- '*CONTROL_IMPLICIT_EIGENVALUE'
+- '*CONTROL_IMPLICIT_GENERAL'
+- '*CONTROL_TERMINATION'
+- '*DEFINE_TABLE'
+- '*FREQUENCY_DOMAIN_PATH'
+- '*NODE'
+- '*PART'
+- '*SET_MODE'
+- '*SET_NODE'
+- '*SET_PART'
+- '*SET_SEGMENT'
+notes: ''

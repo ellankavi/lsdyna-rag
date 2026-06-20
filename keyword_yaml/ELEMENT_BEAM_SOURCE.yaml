@@ -1,0 +1,60 @@
+keyword: '*ELEMENT_BEAM_SOURCE'
+category: ELEMENT
+pages:
+- 2250
+- 2251
+purpose: Define a nodal source for beam elements. This feature is implemented only for truss beam elements (*SECTION_BEAM,
+  ELFORM = 3) with material *MAT_001 or for discrete beam elements (ELFORM = 6) with material *MAT_071.
+cards:
+- card: '1'
+  fields:
+  - name: BSID
+    type: I
+    width: 8
+    default: none
+    desc: Beam Source ID. A unique number has to be used.
+  - name: BSNID
+    type: I
+    width: 8
+    default: none
+    desc: Source node ID.
+  - name: BSEID
+    type: I
+    width: 8
+    default: none
+    desc: Source element ID.
+  - name: NELE
+    type: I
+    width: 8
+    default: '0'
+    desc: Number of elements to be pulled out.
+  - name: LFED
+    type: F
+    width: 8
+    default: '0.0'
+    desc: Beam element fed length (typical element initial length).
+  - name: FPULL
+    type: F
+    width: 8
+    default: '0.0'
+    desc: 'Pull-out force. GT.0: Constant value, LT.0: Load curve ID = |FPULL| which defines pull-out force as a function
+      of time. Either *DEFINE_FUNCTION or *DEFINE_ CURVE_FUNCTION (with argument TIME) can be used.'
+  - name: LMIN
+    type: F
+    width: 8
+    default: '0.0'
+    desc: Minimum beam element length, see notes below. One to two tenth of the fed length LFED is usually a good choice.
+remarks: The source node BSNID can be defined by itself or it can be part of another structure. It is free to move in space
+  during the simulation process. Initially, the source node should have the same coordinates as one of the source element
+  (BSEID) nodes, but not having the same ID. If the pre-defined pull-out force FPULL is exceeded in the element next to the
+  source, beam material gets drawn out by increasing the length of the beam without increasing its axial force (equivalent
+  to ideal plastic flow at a given yield force). If more than the pre-defined length LFED is drawn out, a new beam element
+  is generated. A new beam element has an initial undeformed length of 1.1 × LMIN. The maximum number of elements, NELE, times
+  the fed length, LFED, defines the maximum cable length that can be pulled out from the source node.
+related:
+- '*DEFINE_FUNCTION'
+- '*ELEMENT'
+- '*MAT_001'
+- '*MAT_071'
+- '*SECTION_BEAM'
+notes: ''

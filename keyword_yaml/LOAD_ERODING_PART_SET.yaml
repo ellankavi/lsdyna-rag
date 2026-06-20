@@ -1,0 +1,91 @@
+keyword: '*LOAD_ERODING_PART_SET'
+category: LOAD
+pages:
+- 2826
+- 2827
+purpose: Apply a pressure load to the exposed surface composed of solid elements that may erode.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    default: none
+    desc: ID number.
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID defining pressure as a function of time; see *DEFINE_CURVE.
+  - name: SF
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Scale factor.
+  - name: AT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Arrival time.
+  - name: PSID
+    type: I
+    width: 10
+    default: none
+    desc: Part set ID; see *SET_PART.
+  - name: BOXID
+    type: I
+    width: 10
+    default: '0'
+    desc: Box ID; see *DEFINE_BOX. Any segment that would otherwise be loaded but whose centroid falls outside of this box
+      is not loaded.
+  - name: MEM
+    type: I
+    width: 10
+    default: '50'
+    desc: Extra memory, in percent, to be allocated above the initial memory for storing the new load segments exposed by
+      the erosion.
+- card: '2'
+  fields:
+  - name: IFLAG
+    type: I
+    width: 10
+    default: '0'
+    desc: Flag for choosing a subset of the exposed surface that is oriented towards a blast or other loading source. The
+      vector from the center of the element to the source location must be within an angle of BETA of the surface normal.
+      If IFLAG > 0, then the subset is chosen, otherwise if IFLAG = 0, the entire surface is loaded. X, Y, Z Optional source
+      location.
+  - name: X
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Y
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Z
+    type: F
+    width: 10
+    default: '0.0'
+  - name: BETA
+    type: F
+    width: 10
+    default: '90'
+    desc: Maximum permitted angle (in degrees) between the surface normal and the vector to the source. The exposed segment
+      is not loaded if the calculated angle is greater than BETA.
+remarks: '1. LCID. If LCID is input as: a) -1, then the Brode function is used to determine the pressure for the segments;
+  see *LOAD_BRODE. b) -2, then an empirical air blast function is used to determine the pressure for the segments; see *LOAD_BLAST.
+  2. Load Curve Multipliers. The load curve multipliers may be used to increase or decrease the pressure. The time value is
+  not scaled. 3. Activation Time. The activation time, AT, is the time during the solution that the pressure begins to act.
+  Until this time, the pressure is ignored. The function value of the load curves will be evaluated at the offset time given
+  by the difference of the solution time and AT, that is solution time −AT. 4. Requirements. For proper evolution of the loaded
+  surface, it is a requirement that DTMIN in *CONTROL_TERMINATION be greater than zero and ERODE in *CONTROL_TIMESTEP be set
+  to 1.'
+related:
+- '*CONTROL_TERMINATION'
+- '*CONTROL_TIMESTEP'
+- '*DEFINE_BOX'
+- '*DEFINE_CURVE'
+- '*LOAD_BLAST'
+- '*LOAD_BRODE'
+- '*SET_PART'
+notes: ''

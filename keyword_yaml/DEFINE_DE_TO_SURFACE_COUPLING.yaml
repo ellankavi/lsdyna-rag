@@ -1,0 +1,157 @@
+keyword: '*DEFINE_DE_TO_SURFACE_COUPLING'
+category: DEFINE
+pages:
+- 2026
+- 2029
+purpose: To define a non-tied coupling interface between discrete element spheres (DES) and a surface defined by shell part(s)
+  or solid part(s). This coupling is currently not implemented for tshell part(s).
+cards:
+- card: '1'
+  fields:
+  - name: SLAVE
+    type: I
+    width: 10
+    default: none
+    desc: Node set ID, node ID, part set ID or part ID defining DES on slave side. STYPE below indicates the ID type specified
+      by SLAVE.
+  - name: MASTER
+    type: I
+    width: 10
+    default: none
+    desc: Part set ID or part ID defining master surface. MTYPE below indicates the ID type specified by MASTER.
+  - name: STYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Slave type: EQ.0: Slave node set EQ.1: Slave node EQ.2: Slave part set EQ.3: Slave part'
+  - name: MTYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Master type: EQ.0: Part set EQ.1: Part'
+- card: '2'
+  fields:
+  - name: FRICS
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Friction coefficient
+  - name: FRICD
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Rolling friction coefficient
+  - name: DAMP
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Damping coefficient (unitless). If a discrete element sphere impacts a rigid surface with a velocity vimpact, the
+      rebound velocity is vrebound = (1 −DAMP)vimpact
+  - name: BSORT
+    type: I
+    width: 10
+    default: '100'
+    desc: 'Number of cycle between bucket sorts; default value is 100. For blast simulation with very high DEM particles velocity,
+      it is suggested to set BSORT = 20 or smaller. LT.0: |BSORT| is the minimum number of cycle between bucket'
+  - name: LCVX
+    type: I
+    width: 10
+    default: '0'
+  - name: LCVY
+    type: I
+    width: 10
+    default: '0'
+  - name: LCVZ
+    type: I
+    width: 10
+    default: '0'
+  - name: WEARC
+    type: F
+    width: 10
+    default: '0.'
+    desc: 'WEARC is the wear coefficient: GT.0: Archard''s Wear Law; see Remark 1. EQ.-1: Finnie Wear Law, additional card
+      is required EQ.-100: User defined wear model, additional card is required W1-W8 For WEARC = -1, W1 is the yield stress
+      of the target material. For WEARC = -100, Wi are user defined wear parameters.'
+- card: '3'
+  optional: true
+  fields:
+  - name: W1
+    type: F
+    width: 10
+    default: none
+  - name: W2
+    type: F
+    width: 10
+    default: none
+  - name: W3
+    type: F
+    width: 10
+    default: none
+  - name: W4
+    type: F
+    width: 10
+    default: none
+  - name: W5
+    type: F
+    width: 10
+    default: none
+  - name: W6
+    type: F
+    width: 10
+    default: none
+  - name: W7
+    type: F
+    width: 10
+    default: none
+  - name: W8
+    type: F
+    width: 10
+    default: none
+- card: '4'
+  fields:
+  - name: SFP
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Scale factor on contact stiffness. By default, SFP = 1.0. The contact stiffness is calculated as Kn= SFP × {K× r×
+      NormK if NormK > 0 |NormK| if NormK < 0
+  - name: SFT
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Scale factor for surface thickness (scales true thickness). This option applies only to contact with shell elements.
+      True thickness is the element thickness of the shell elements.
+  - name: CID_RCF
+    type: I
+    width: 10
+    default: '0'
+    desc: Coordinate system ID. Force resultants are output to the demforc file in a local system.
+  - name: BT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Birth time
+  - name: DT
+    type: F
+    width: 10
+    default: '1020'
+    desc: Death time
+remarks: '1. Archard''s Wear Law. If WEARC > 0, then the wear on the shell surface is calculated using Archard''s wear law
+  ḣ = WEARC × fn× vt A where, h= wear depth fn= normal contact force from DE vt= tangential sliding velocity of the DE on
+  shell A= area of contact segment The wear depth is output to the interface force file. 2. Finnie''s Wear Law. If WEARC =
+  -1, then the wear on the shell surface is calculated using Finnie''s wear law. The model of Finnie relates the rate of wear
+  to the rate of kinetic energy of particle impact on a surface as: Q = ⎩{{{⎨ {{{⎧mv2 8p(sin 2α−3 sin2 α) if tan α< 1 3 mv2
+  24pcos2 α if tan α> 1 3 where, Q is the volume of the material removed from surface, m is particle mass, α is the impact
+  angle, and p is the yield stress of the target material input in field W1.The wear depth is output to the interface force
+  file. 3. Interface Force File. *DATABASE_BINARY_DEMFOR controls the output interval of the coupling forces to the DEM interface
+  force file. This interface force file is activated by the command line option "dem=", for example, lsdyna i=inputfilename.k
+  ... dem=interfaceforce_filename The DEM interface force file can be read into LS-PrePost for plotting of coupling pressure
+  and forces on the master segments. 4. Coupling Force Output. *DATABASE_RCFORC controls the output interval of the coupling
+  forces to the ASCII demrcf file. This output file is analogous to the rcforc file for *CONTACT.'
+related:
+- '*CONTACT'
+- '*CONTROL'
+- '*DATABASE_BINARY_DEMFOR'
+- '*DATABASE_RCFORC'
+- '*DEFINE'
+notes: ''

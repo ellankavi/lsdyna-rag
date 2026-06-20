@@ -1,0 +1,92 @@
+keyword: '*CONTROL_DYNAMIC_RELAXATION'
+category: CONTROL
+pages:
+- 1247
+- 1252
+purpose: Initialize stresses and deformation in a model to simulate a preload. Examples of preload include load due to gravity,
+  load due to a constant angular velocity, and load due to torquing of a bolt. After the preloaded state is achieved by one
+  of the methods described below (see field IDRFLG), the time resets to zero and the normal phase of the solution automatically
+  begins from the preloaded state.
+cards:
+- card: '1'
+  fields:
+  - name: NRCYCK
+    type: I
+    width: 10
+    default: '250'
+    desc: Number of time steps between convergence checks for explicit dynamic relaxation.
+  - name: DRTOL
+    type: F
+    width: 10
+    default: '0.001'
+    desc: Convergence tolerance for explicit dynamic relaxation (default = 0.001). See Remark 1.
+  - name: DRFCTR
+    type: F
+    width: 10
+    default: '0.995'
+    desc: Dynamic relaxation factor for transient dynamic relaxation (default = .995). See Remark 1.
+  - name: DRTERM
+    type: F
+    width: 10
+    default: infinity TSSFAC
+    desc: Optional termination time for dynamic relaxation. Termination occurs at this time or when convergence is attained
+      (default = infinity). See Remarks 1 and 6.
+  - name: TSSFDR
+    type: F
+    width: 10
+    default: '0'
+    desc: Scale factor for computed time step during explicit dynamic relaxation. If zero, the value is set to TSSFAC defined
+      on *CONTROL_TIMESTEP. After converging, the scale factor is reset to TSSFAC.
+  - name: IRELAL
+    type: I
+    width: 10
+    default: '0.04'
+    desc: 'Automatic control for dynamic relaxation option based on algorithm of Papadrakakis [1981]: EQ.0: not active EQ.1:
+      active'
+  - name: EDTTL
+    type: F
+    width: 10
+    default: '0'
+    desc: Convergence tolerance on automatic control of dynamic relaxation.
+  - name: IDRFLG
+    type: I
+    width: 10
+    desc: 'Dynamic relaxation flag which controls how the preloaded state is computed: EQ.-999: dynamic relaxation not activated
+      even if specified on a load curve, see *DEFINE_CURVE. See Remark 3. 2. EQ.-3: dynamic relaxation is activated as with
+      IDRFLG = 1, but the convergence check is made based only on the part set specified by DRPSET. All parts are active during
+      the dynamic relaxation phase. EQ.-1: dynamic relaxation is activated, and time history output is produced during dynamic
+      relaxation; see Remarks 1 and 2. EQ.0: not active. See Remark 3. EQ.1: dynamic relaxation is activated. See Remark 1.
+      EQ.2: initialization to a prescribed geometry, see Remark 4, EQ.3: dynamic relaxation is activated as with IDRFLG =
+      1, but only for the part set specified by DRPSET; see Remark 5. EQ.5: initialize implicitly; see Remark 6. EQ.6: initialize
+      implicitly but only for the part set specified'
+- card: 2a
+  fields:
+  - name: DRPSET
+    type: I
+    width: 10
+    default: none
+    desc: Part set ID for IDRFLG = -3, 3 or 6.
+- card: 2b
+  fields:
+  - name: NC
+    type: I
+    width: 10
+    default: '100'
+    desc: Number of time steps for initializing geometry when IDRFLG = 2. This variable applies to IDRFLG = 2 whether polar
+      initialization is invoked or not.
+  - name: NP
+    type: I
+    width: 10
+    default: '0'
+    desc: Number of cards defining parts to be initialized using the polar initialization approach and the associated polar
+      coordinate system(s). Optional Polar Initialization Cards. When IDRFLG = 2 and NP > 0, include NP additional cards which
+      define the parts and polar coordinate systems used in polar initialization. This polar initialization interpolates from
+      the initial to final state using a polar coordinate system. The objective is to avoid creating spurious stresses in
+      parts subjected to large rigid body rotations and this option should not be used if that is not the case.
+related:
+- '*CONTROL_IM'
+- '*CONTROL_IMPLICIT_GENERAL'
+- '*CONTROL_TIMESTEP'
+- '*DATABASE_BINARY_D3DRLF'
+- '*DEFINE_CURVE'
+notes: ''

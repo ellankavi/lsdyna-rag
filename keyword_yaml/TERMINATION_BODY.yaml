@@ -1,0 +1,40 @@
+keyword: '*TERMINATION_BODY'
+category: TERMINATION
+pages:
+- 3246
+- 3246
+purpose: Terminate calculation based on rigid body displacements. For *TERMINA- TION_BODY the analysis terminates when the
+  center of mass displacement of the rigid body specified reaches either the maximum or minimum value (stops 1, 2 or 3) or
+  the displacement magnitude of the center of mass is exceeded (stop 4). If more than one condition is input, the analysis
+  stops when any of the conditions is satisfied. Termination by other means than *TERMINATION input is controlled by the *CONTROL_TERMINATION
+  control card. Note that this type of termination is not active during dynamic relaxation.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part ID of rigid body, see *PART_OPTION.
+  - name: STOP
+    type: I
+    width: 10
+    default: none
+    desc: 'Stop criterion: EQ.1: global x direction, EQ.2: global y direction, EQ.3: global z direction, EQ.4: stop if displacement
+      magnitude is exceeded.'
+  - name: MAXC
+    type: F
+    width: 10
+    default: '-'
+    desc: 'Maximum (most positive) displacement, options 1, 2, 3 and 4: EQ.0.0: MAXC set to 1.0e21.'
+  - name: MINC
+    type: F
+    width: 10
+    default: '-'
+    desc: 'Minimum (most negative) displacement, options 1, 2 and 3 above only: EQ.0.0: MINC set to -1.0e21.'
+related:
+- '*CONTROL_TERMINATION'
+- '*PART_OPTION'
+- '*TERMINA'
+- '*TERMINATION'
+notes: ''

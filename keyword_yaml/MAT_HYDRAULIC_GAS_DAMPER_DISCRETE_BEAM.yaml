@@ -1,0 +1,71 @@
+keyword: '*MAT_HYDRAULIC_GAS_DAMPER_DISCRETE_BEAM'
+category: MAT
+pages:
+- 539
+- 540
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label not must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density, see also volume in *SECTION_BEAM definition.
+  - name: CO
+    type: F
+    width: 10
+    desc: Length of gas column, C0 N Adiabatic constant, n
+  - name: N
+    type: F
+    width: 10
+  - name: P0
+    type: F
+    width: 10
+    desc: Initial gas pressure, P0
+  - name: PA
+    type: F
+    width: 10
+    desc: Atmospheric pressure, Pa
+  - name: AP
+    type: F
+    width: 10
+    desc: Piston cross sectional area, Ap
+  - name: KH
+    type: F
+    width: 10
+    desc: Hydraulic constant, K
+- card: '2'
+  fields:
+  - name: LCID
+    type: F
+    width: 10
+    desc: Load curve ID (see *DEFINE_CURVE) defining the orifice area, a0, as a function of element deflection S
+  - name: FR
+    type: F
+    width: 10
+    desc: Return factor on orifice force. This acts as a factor on the
+  - name: SCLF
+    type: F
+    width: 10
+    desc: Scale factor on force (default = 1.0).
+  - name: CLEAR
+    type: F
+    width: 10
+    desc: Clearance. If nonzero, no tensile force develops for positive displacements and negative forces develop only after
+      the clearance is closed.
+remarks: 'As the damper is compressed two actions contribute to the force which develops. First, the gas is adiabatically
+  compressed into a smaller volume. Secondly, oil is forced through an orifice. A profiled pin may occupy some of the cross-sectional
+  area of the orifice; thus, the orifice area available for the oil varies with the stroke. The force is assumed proportional
+  to the square of the velocity and inversely proportional to the available area. The equation for this element is: F= SCLF
+  × {Kh(V a0 ) 2 + [P0 ( C0 C0 + S) n −Pa] Ap} where S is the element deflection (positive in tension) and V is the relative
+  velocity across the element. Orifice Gas Profiled Pin Oil Figure M70-1. Schematic of Hydraulic/Gas damper.'
+related:
+- '*DEFINE_CURVE'
+- '*MAT_HYDRAULIC_GAS_DAMPER_DISCRETE_BEAM'
+- '*PART'
+- '*SECTION_BEAM'
+notes: ''

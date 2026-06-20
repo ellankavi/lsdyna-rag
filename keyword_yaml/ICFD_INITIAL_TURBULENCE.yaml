@@ -1,0 +1,30 @@
+keyword: '*ICFD_INITIAL_TURBULENCE'
+category: ICFD
+pages:
+- 439
+- 439
+purpose: When a RANS turbulent model is selected, it is possible to modify the default initial values of the turbulent quantities
+  using this keyword.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part ID for the volume elements or the surface elements where the values are initialized (see *ICFD_PART_VOL and
+      *ICFD_- PART). PID = 0 to assign the initial condition to all nodes at once. I Initial turbulent intensity. R Initial
+      turbulent viscosity to laminar viscosity ratio (r= μturb μ).
+  - name: I
+    type: F
+    width: 10
+    default: none
+  - name: R
+    type: F
+    width: 10
+    default: none
+remarks: 1. If no initial conditions have been assigned to a specific PID, the solver will automatically pick I = 0.05 (5%)
+  and R = 10000.
+related:
+- '*ICFD_PART_VOL'
+notes: ''

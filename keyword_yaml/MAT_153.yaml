@@ -1,0 +1,134 @@
+keyword: '*MAT_153'
+category: MAT
+pages:
+- 1025
+- 1033
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density, ρ E Young's modulus, E
+  - name: E
+    type: F
+    width: 10
+  - name: PR
+    type: F
+    width: 10
+    desc: Poisson's ratio, ν
+  - name: SIGY
+    type: F
+    width: 10
+    desc: Initial yield stress, σy0 (ignored if LCSS > 0)
+  - name: HARDI
+    type: F
+    width: 10
+    desc: Isotropic hardening modulus, H (ignored if LCSS > 0)
+  - name: BETA
+    type: F
+    width: 10
+    desc: Isotropic hardening parameter, β. Set β= 0 for linear isotropic hardening. (Ignored if LCSS > 0 or if HARDI = 0.)
+  - name: LCSS
+    type: I
+    width: 10
+    desc: Load curve ID defining effective stress as a function of effective plastic strain for isotropic hardening. The first
+      abscissa value must be zero corresponding to the initial yield stress. The first ordinate value is the initial yield
+      stress.
+- card: '2'
+  fields:
+  - name: HARDK1 GAMMA1
+    type: F
+    width: 10
+  - name: HARDK2 GAMMA2
+    type: F
+    width: 10
+  - name: SRC
+    type: F
+    width: 10
+    desc: Strain rate parameter, C, for Cowper Symonds strain rate model; see remarks below. If zero, rate effects are not
+      considered.
+  - name: SRP
+    type: F
+    width: 10
+    desc: Strain rate parameter, p, for Cowper Symonds strain rate model; see remarks below. If zero, rate effects are not
+      considered.
+  - name: HARDK3
+    type: F
+    width: 10
+  - name: GAMMA3
+    type: F
+    width: 10
+  - name: null
+    type: F
+    width: 10
+  - name: null
+    type: F
+    width: 10
+- card: '3'
+  fields:
+  - name: IDAM
+    type: I
+    width: 10
+    desc: 'Isotropic damage flag: EQ.0: Damage is inactivated. IDS, IDEP, EPSD, S, T, and DC are ignored. EQ.1: Damage is
+      activated.'
+  - name: IDS
+    type: I
+    width: 10
+    desc: 'Output stress flag: EQ.0: Undamaged stress, σ̃, is output. EQ.1: Damaged stress, σ̃(1 −D), is output.'
+  - name: IDEP
+    type: I
+    width: 10
+    desc: 'Damaged plastic strain: EQ.0: Plastic strain is accumulated, r= ∫ε̅̇pl. EQ.1: Damaged plastic strain is accumulated,
+      r= ∫(1 −D)ε̅̇pl.'
+  - name: EPSD
+    type: F
+    width: 10
+    desc: Damage threshold, rd. Damage accumulation begins when r> rd. S Damage material constant, S. Default = σy0 200 ⁄
+      . T Damage material constant, t. Default = 1.
+  - name: S
+    type: F
+    width: 10
+  - name: T
+    type: F
+    width: 10
+  - name: DC
+    type: F
+    width: 10
+    desc: Critical damage value, Dc. When damage value reaches the critical value, the element is deleted from calculation.
+      Default = 0.5.
+  - name: KHFLG
+    type: I
+    width: 10
+    desc: 'Kinematic hardening flag: EQ.0: Use kinematic hardening parameters HARDKj and GAMMAj (default). EQ.1: Kinematic
+      hardening parameters (Cj, γj) given by load curve LCKH. NKH data points used (with a maximum of 10). HARDKj and GAMMAj
+      fields are ignored. EQ.2: Fits NKH kinematic hardening parameters (Cj, γj) to uniaxial stress-strain data for a half-cycle,
+      that is, it fits'
+- card: 4a
+  fields:
+  - name: HARDK4 GAMMA4
+    type: F
+    width: 10
+  - name: null
+    type: F
+    width: 10
+- card: 4b
+  fields:
+  - name: LCKH
+    type: I
+    width: 10
+  - name: NKH
+    type: I
+    width: 10
+    desc: j=1 , to max stress as a function of max plastic strain data (εi p, σi) over N cycles, given by the load curve LCHK.
+      HARDKj and GAMMAj fields are ignored.
+related:
+- '*DATABASE_EXTENT_BINARY'
+- '*MAT_DAMAGE_3'
+- '*PART'
+notes: ''

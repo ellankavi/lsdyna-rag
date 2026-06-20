@@ -1,0 +1,77 @@
+keyword: '*CONTROL_THERMAL_FORMING'
+category: CONTROL
+pages:
+- 1671
+- 1680
+purpose: Simplify keyword input deck by defining key control parameters for hot stamping simulations. A hot stamping simulation
+  is in general a thermo-mechanicalcoupled analysis, which requires adding a set of thermal control keywords to fully define
+  the simulation job. However, for certain situations this keyword can simplify input by reducing the number of keywords required.
+cards:
+- card: '1'
+  fields:
+  - name: ITS
+    type: F
+    width: 10
+    default: none
+    desc: Initial thermal time step size
+  - name: PTYPE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Thermal problem type (see Remark 1 for determining the type of problem): EQ.0: Linear problem EQ.1: Nonlinear problem
+      with material properties evaluated at the temperature of the gauss point EQ.2: Nonlinear problem with material properties
+      evaluated at the average temperature of the element'
+  - name: TSF
+    type: F
+    width: 10
+    default: '1.'
+    desc: Thermal Speedup Factor. This factor multiplies all thermal parameters with units of time in the denominator (such
+      as thermal conductivity and convection heat transfer coefficients). It is used to artificially scale the problem in
+      time. For example, if the velocity of the stamping punch is artificially increased by 1000, then set TSF = 1000 to scale
+      the thermal parameters.
+  - name: THSHEL
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Thermal shell option: EQ.0: No temperature gradient is considered through the shell thickness. EQ.1: A temperature
+      gradient is calculated through the shell thickness.'
+  - name: ITHOFF
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for offsetting thermal contact surfaces for thick thermal shells: EQ.0: No offset; if thickness is not included
+      in the contact, the heat will be transferred between the mid-surfaces of the corresponding contact segments (shells).
+      EQ.1: Offsets are applied so that contact heat transfer is always between the outer surfaces of the contact segments
+      (shells).'
+  - name: SOLVER
+    type: I
+    width: 10
+    default: '3'
+    desc: 'Thermal analysis solver type (see *CONTROL_THERMAL_- SOLVER). For SMP only: EQ.1: Using solver 11 (enter -1 to
+      use the old ACTCOL solver) EQ.2: Nonsymmetric direct solver EQ.3: Diagonal scaled conjugate gradient iterative (default)
+      EQ.4: Incomplete choleski conjugate gradient iterative'
+  - name: FWORK
+    type: F
+    width: 10
+    default: '1.0'
+    desc: 'Fraction of mechanical work converted into heat EQ.0.0: Use default value 1.0.'
+remarks: '1. Problem Type. The thermal problem becomes nonlinear when any of the following applies: (1) the material properties
+  are temperature-dependent, (2) the thermal loads are temperature-dependent (for example, the convection coefficient is a
+  function of temperature), (3) radiation exists. 2. Heat Transfer at the Contact Interface between the Die and Blank. The
+  heat transfer coefficient h at the contact interface between the die and blank can be summarized as follows: h= ⎩{{⎨ {{⎧h0
+  hcond + hrad 0 0 ≤lgap ≤lmin lmin < lgap ≤lmax lgap > lmax Examples: The following input defines the thermal control parameters
+  for a hot stamping simulation using *CONTROL_THERMAL_FORMING:'
+related:
+- '*CONTACT_FORMING_ONE_WAY_SURFACE_TO_SURFACE_ID'
+- '*CONTACT_FORMING_ONE_WAY_SURFACE_TO_SURFACE_THERMAL_FRICTION_ID'
+- '*CONTACT_THERMAL_FORMING'
+- '*CONTROL_CONTACT'
+- '*CONTROL_SHELL'
+- '*CONTROL_SOLUTION'
+- '*CONTROL_THERMAL_FORM'
+- '*CONTROL_THERMAL_NONLINEAR'
+- '*CONTROL_THERMAL_SOLVER'
+- '*CONTROL_THERMAL_TIMESTEP'
+- '*DEFINE_CURVE'
+- '*DEFINE_FUNCTION'
+notes: ''

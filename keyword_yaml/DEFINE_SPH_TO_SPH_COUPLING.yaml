@@ -1,0 +1,81 @@
+keyword: '*DEFINE_SPH_TO_SPH_COUPLING'
+category: DEFINE
+pages:
+- 2161
+- 2163
+purpose: 'Define a penalty-based, node-to-node contact for particles of SPH parts. Note that this contact type is an alternative
+  to inter-part particle interaction by "particle approximation;" see the field CONT in *CONTROL_SPH and the INTERACTION option
+  of *SECTION_SPH. Card Sets: Each set consists of a Card 1 and may include an additional Card 2. Unless the card following
+  Card 1 contains an "&" in its first column, the optional card is not read. Provide as many sets as necessary. This input
+  terminates at the next keyword ("*") card.'
+cards:
+- card: '1'
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    default: none
+    desc: Slave part or part set ID.
+  - name: MSID
+    type: I
+    width: 10
+    default: none
+    desc: Master part or part set ID.
+  - name: SSTYP
+    type: I
+    width: 10
+    default: none
+    desc: 'Slave part type: EQ.0: Part set ID, EQ.1: Part ID.'
+  - name: MSTYP
+    type: I
+    width: 10
+    default: none
+    desc: 'Master part type: EQ.0: Part set ID, EQ.1: Part ID.'
+  - name: IBOX1
+    type: I
+    width: 10
+    default: none
+    desc: Box ID for slave parts; see Remark 1.
+  - name: IBOX2
+    type: I
+    width: 10
+    default: none
+    desc: Box ID for master parts; see Remark 1.
+  - name: PFACT
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Penalty scale factor; see Remark 2.
+  - name: SRAD
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Scale factor for nodes to nodes contact criteria; see Remark 3.
+- card: '2'
+  fields:
+  - name: DFACT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Penalty scale factor for contact damping coefficient; see Remark 4.
+  - name: ISOFT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Soft constraint option: EQ.0: Penalty formulation (default) EQ.1: Soft constraint formulation The soft constraint
+      may be necessary if the material constants of the parts in contact have a wide variation in the elastic bulk moduli.
+      In the soft constraint option, the interface stiffness is based on the nodal mass and the global time step size.'
+remarks: '1. Contact Particles. IBOX1 and IBOX2 are used to define the box IDs for the slave parts and the master parts respectively.
+  Only the particles inside the boxes are defined for the node to node contacts. 2. Impact Velocity. For High Velocity Impact
+  problems, a smaller value ranging from 0.01 to 10-4 for the PFACT field is recommended. A value ranging from 0.1 to 1 is
+  recommended for low velocity contact between two SPH parts. 3. Contact Detection. Contact between two SPH particles from
+  different parts is detected when the distance of two SPH particles I and J is less than SRAD × (hI+ hJ)/2.0. If SRAD < 0,
+  the contact distance is based on the nodal volumes instead of the smoothing lengths: SRAD × (√VI 3 + √VJ 3 )/2.0. 4. DFACT.
+  The default value, DFACT = 0.0, is recommended. For DFACT > 0.0, interaction between SPH parts includes a viscous effect,
+  providing some stickiness similar to the particle approximation invoked when CONT = 0 in *CON- TROL_SPH. At present, no
+  recommendation can be given for a value of DFACT other than the value should be less than 1.0. .'
+related:
+- '*CON'
+- '*CONTROL_SPH'
+- '*SECTION_SPH'
+notes: ''

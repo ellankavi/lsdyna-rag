@@ -1,0 +1,130 @@
+keyword: '*SET_NODE_GENERAL'
+category: SET
+pages:
+- 3197
+- 3203
+purpose: Define a nodal set with some identical or unique attributes.
+cards:
+- card: '1'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    default: none
+    desc: Set identification. All node sets should have a unique set ID.
+  - name: DA1
+    type: F
+    width: 10
+    default: '0.'
+    desc: First nodal attribute default value
+  - name: DA2
+    type: F
+    width: 10
+    default: '0.'
+    desc: Second nodal attribute default value
+  - name: DA3
+    type: F
+    width: 10
+    default: '0.'
+    desc: Third nodal attribute default value
+  - name: DA4
+    type: F
+    width: 10
+    default: '0.'
+    desc: Fourth nodal attribute default value
+  - name: SOLVER
+    type: A
+    width: 10
+    default: MECH
+    desc: Name of solver using this set (MECH, CESE, etc.)
+- card: 2b
+  fields:
+  - name: NID
+    type: I
+    width: 10
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+  - name: A4
+    type: F
+    width: 10
+- card: 2e
+  fields:
+  - name: OPTION
+    type: A
+    width: 10
+  - name: E1
+    type: I
+    width: 10
+  - name: E2
+    type: I
+    width: 10
+  - name: E3
+    type: I
+    width: 10
+  - name: E4
+    type: I
+    width: 10
+  - name: E5
+    type: I
+    width: 10
+  - name: E6
+    type: I
+    width: 10
+  - name: E7
+    type: I
+    width: 10
+remarks: '2 2 2 2 VARIABLE DESCRIPTION NID Nodal ID A1 First nodal attribute A2 Second nodal attribute VARIABLE DESCRIPTION
+  A3 Third nodal attribute A4 Fourth nodal attribute Node ID Range Cards. This Card 2 format applies to the LIST_GENERATE
+  keyword option. Set one pair of BNBEG and BNEND values per block of nodes. Include as many cards as needed. This input ends
+  at the next keyword ("*") card. Card 2c 1 2 3 4 5 6 7 8 Variable B1BEG B1END B2BEG B2END B3BEG B3END B4BEG B4END Type I
+  I I I I I I I VARIABLE DESCRIPTION BnBEG First node ID in block n. BnEND Last node ID in block n. All defined IDs between
+  and including BnBEG to BnEND are added to the set. These sets are generated after all input is read so that gaps in the
+  node numbering are not a problem. BnBEG and BnEND may simply be limits on the IDs and not nodal IDs. Node ID Range with
+  Increment Cards. This Card 2 format applies to the LIST_GEN- ERATE_INCREMENT keyword option. For each block of nodes add
+  one card to the deck. This input ends at the next keyword ("*") card. Card 2d 1 2 3 4 5 6 7 8 Variable BBEG BEND INCR Type
+  I I I VARIABLE DESCRIPTION BBEG First node ID in block. BEND Last node ID in block. INCR Node ID increment. Node IDs BBEG,
+  BBEG + INCR, BBEG + 2 × INCR, and so on through BEND are added to the set. Generalized Node ID Range Cards. This Card 2
+  format applies to the GENERAL keyword option. Include as many cards as needed. This input ends at the next keyword ("*")
+  card. Card 2e 1 2 3 4 5 6 7 8 Variable OPTION E1 E2 E3 E4 E5 E6 E7 Type A I I I I I I I VARIABLE DESCRIPTION OPTION Option
+  for GENERAL. See table below. E1, ..., E7 Specified entity. Each card must have the option specified. See table below. The
+  General Option: The "OPTION" column in the table below enumerates the allowed values for the "OPTION" variable in Card 2e
+  for the GENERAL option. Likewise, the variables E1, ..., E7 refer to the GENERAL option Card 2e. Each of the following operations
+  accept up to 7 arguments, but they may take fewer. Values of "En" left unspecified are ignored. OPTION DESCRIPTION ALL All
+  nodes will be included in the set. NODE Nodes E1, E2, E3, ... will be included. DNODE Nodes E1, E2, E3, ... previously added
+  will be excluded. PART Nodes of parts E1, E2, E3, ... will be included. DPART Nodes of parts E1, E2, E3, ... previously
+  added will be excluded. BOX Nodes inside boxes E1, E2, E3, ... will be included. (see *DEFINE_BOX) DBOX Nodes inside boxes
+  E1, E2, E3, ... previously added will be excluded. OPTION DESCRIPTION VOL Nodes inside contact volumes E1, E2, E3, ... will
+  be included. (see *DEFINE_CONTACT_VOLUME) DVOL Nodes inside contact volumes E1, E2, E3, ... previously added will be excluded.
+  BRANCH Nodes inside tree branches E1, E2, E3, ... will be included. (see *SET_PART_TREE) DBRANCH Nodes inside tree branches
+  E1, E2, E3, ... previously added will be excluded. SET_XXXX Include nodal points of element sets defined by SET_XXXX_LIST,
+  where XXXX could be SHELL, SOLID, BEAM, TSHELL and DISCRETE. SALECPT Nodes inside a box in a Structured ALE mesh. E1 here
+  is the SALE mesh ID (MSHID). E2, E3, E4, E5, E6, E7 correspond to XMIN, XMAX, YMIN, YMAX, ZMIN, ZMAX. They are the minimum
+  and the maximum nodal indices along each direction in S-ALE mesh. This option is only to be used for Structured ALE mesh
+  and should not be used in a mixed manner with other "_GENERAL" options. Please refer to *ALE_STRUCTURED_MESH_CONTROL_- POINTS
+  and *ALE_STRUCTURED_MESH_CONTROL for more details. SALEFAC Nodes that are on the face of a Structured ALE mesh. E1 gives
+  the S-ALE mesh ID (MSHID). E2, E3, E4, E5, E6, E7 correspond to -x, +x, -y, +y, -z, +z faces. Assigning 1, for instance,
+  to these 6 values would include all the surface segments at these faces in the segment set. This option is only to be used
+  for Structured ALE mesh and should not be used in a mixed manner with other "_GENERAL" options. Please refer to *ALE_STRUCTURED_MESH_CONTROL_-
+  POINTS and *ALE_STRUCTURED_MESH_CONTROL for more details. Remarks: 1. Nodal Attributes. Nodal attributes can be assigned
+  to pass data to other keywords. For example, for contact option, *CONTACT_TIEBREAK_- NODES_TO_SURFACE the attributes are:
+  DA1 = NFLF ⇒ Normal failure force, DA2 = NSFL ⇒ Shear failure force, DA3 = NNEN ⇒ Exponent for normal force, DA4 = NMES
+  ⇒ Exponent for shear force. 2. Overriding Nodal Attributes. The nodal attributes set in Card 1 can be overridden on a node
+  by node basis by using the COLUMN keyword option.'
+related:
+- '*ALE_STRUCTURED_MESH_CONTROL'
+- '*CONTACT_TIEBREAK'
+- '*DEFINE_BOX'
+- '*DEFINE_CONTACT_VOLUME'
+- '*INCLUDE_COMPENSATION_ORIGINAL_RIGID_TOOL'
+- '*INTERFACE_COMPENSATION_3D'
+- '*INTERFACE_COMPENSATION_NEW_LOCAL_SMOOTH'
+- '*SET_NODE_LIST_SMOOTH'
+- '*SET_PART_TREE'
+notes: ''

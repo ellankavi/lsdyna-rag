@@ -1,0 +1,156 @@
+keyword: '*CONTROL_SHELL'
+category: CONTROL
+pages:
+- 1626
+- 1639
+purpose: Provide controls for computing shell response.
+cards:
+- card: '1'
+  fields:
+  - name: WRPANG
+    type: F
+    width: 10
+    default: '20.'
+    desc: Shell element warpage angle in degrees. If a warpage greater than this angle is found, a warning message is printed.
+      Default is 20 degrees.
+  - name: ESORT
+    type: I
+    width: 10
+    default: '0'
+    desc: Sorting of triangular shell elements to automatically switch degenerate quadrilateral shell formulations to more
+      suitable
+  - name: IRNXX
+    type: I
+    width: 10
+    default: '-1'
+    desc: 'Shell normal update option. This option applies to the Hughes- Liu formulations (ELFORMs 1, 6, 7, and 11), the
+      BWC formulation (ELFORM 10), and if warping stiffness is turned on, the Belytschko-Tsay formulations (ELFORMs 2 and
+      25 with BWC = 1 and ELFORMs -16, 16, and 26 with the hourglass formulation set to 8). EQ.-2: unique nodal fibers which
+      are incrementally updated based on the nodal rotation at the location of the fiber EQ.-1: recomputed fiber directions
+      each cycle EQ.0: default set to -1 EQ.1: compute on restarts EQ.n: compute every n cycles (Hughes-Liu shells only)'
+  - name: ISTUPD
+    type: I
+    width: 10
+    default: '0'
+    desc: Shell thickness change option for deformable shells. For crash analysis, neglecting the elastic component of the
+      strains, ISTUPD = 4, may improve energy conservation and stability. The option specified with ISTUPD applies to all
+      shell parts unless the variable PSTUPD, and optionally the variable SIDT4TU, on
+  - name: THEORY
+    type: I
+    width: 10
+    default: '2'
+  - name: BWC
+    type: I
+    width: 10
+    default: '2'
+  - name: MITER
+    type: I
+    width: 10
+    default: '1'
+  - name: PROJ
+    type: I
+    width: 10
+    default: '0'
+- card: '2'
+  fields:
+  - name: ROTASCL
+    type: F
+    width: 10
+    default: '1.'
+  - name: INTGRD
+    type: I
+    width: 10
+    default: '0'
+  - name: LAMSHT
+    type: I
+    width: 10
+    default: '0'
+  - name: CSTYP6
+    type: I
+    width: 10
+    default: '1'
+  - name: THSHEL
+    type: I
+    width: 10
+    default: '0'
+- card: '3'
+  fields:
+  - name: PSTUPD
+    type: I
+    width: 10
+    default: '0'
+  - name: SIDT4TU
+    type: I
+    width: 10
+    default: '0'
+  - name: CNTCO
+    type: I
+    width: 10
+    default: '0'
+  - name: ITSFLG
+    type: I
+    width: 10
+    default: '0'
+  - name: IRQUAD
+    type: I
+    width: 10
+    default: '0'
+  - name: W-MODE STRETCH
+    type: F
+    width: 10
+    default: inactive inactive
+  - name: ICRQ
+    type: F
+    width: 10
+    default: '0'
+  - name: null
+    type: I
+    width: 10
+- card: '4'
+  fields:
+  - name: NFAIL1
+    type: I
+    width: 10
+    default: inactive inactive
+  - name: NFAIL4
+    type: I
+    width: 10
+    default: '0'
+  - name: PSNFAIL
+    type: I
+    width: 10
+    default: '0'
+  - name: KEEPCS
+    type: I
+    width: 10
+    default: '0'
+  - name: DELFR
+    type: I
+    width: 10
+    default: '0'
+  - name: DRCPSID DRCPRM INTPERR
+    type: I
+    width: 10
+    default: '1.0'
+  - name: null
+    type: F
+    width: 10
+- card: '5'
+  fields:
+  - name: DRCMTH
+    type: I
+    width: 10
+    default: '0'
+related:
+- '*CONTACT'
+- '*CONTROL_IMPLICIT_SOLVER'
+- '*DEFINE_FUNCTION'
+- '*ELEMENT_SHELL_OFFSET'
+- '*INITIAL_STRESS_SHELL'
+- '*INTEGRATION_SHELL'
+- '*MAT_COMPOSITE_DAMAGE'
+- '*MAT_ENHANCED_COMPOSITE_DAMAGE'
+- '*MAT_GENERAL_VIS'
+- '*PART_COMPOSITE'
+- '*SECTION_SHELL'
+notes: ''

@@ -1,0 +1,41 @@
+keyword: '*DEFINE_FORMING_CONTACT'
+category: DEFINE
+pages:
+- 2069
+- 2070
+purpose: This keyword works as a macro for the FORMING_(ONE_WAY)_SUR- FACE_TO_SURFACE keyword. It adds one contact definition
+  to the model per data card. Each data card consists of a reduced set of fields compared with the full *CONTACT keyword.
+  The omitted fields take their default values. A related keyword is *DEFINE_FORMING_CLAMP.
+cards:
+- card: '1'
+  fields:
+  - name: IPS
+    type: I
+    width: 10
+    default: none
+    desc: Part ID of a slave sliding member, typically a deformable sheet metal blank.
+  - name: IPM
+    type: I
+    width: 10
+    default: none
+    desc: Part ID of a master sliding member, typically a tool or die defined as a rigid body. Deformable blank PID 1 Clamp
+      PID 3 Clamp PID 2 Fixed net pad PID 4 Fixed net pad PID 5
+  - name: FS
+    type: F
+    width: 10
+    default: none
+    desc: Coulomb friction coefficient.
+  - name: ONEWAY
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Define FORMING contact type: EQ.0: The contact is FORMING_ONE_WAY_SURFACE_TO_- SURFACE. EQ.1: The contact is FORMING_SURFACE_TO_SURFACE.
+      Application example: A partial keyword example that defines contact between a deformable part and two pairs of clamps
+      is given below. In Figure 16-43, a blank (PID 1) is defined to have FORMING_SURFACE_TO_SURFACE contact with rigid body
+      clamps (PIDs 2, 3, 4, and 5) with coefficient of frictions for each interface as 0.125, 0.100, 0.125, and 0.100, respectively.
+      Only a total of four lines are needed to define four contact interfaces, as opposed to at least three cards for each
+      interface using the contact keywords.'
+related:
+- '*CONTACT'
+- '*DEFINE_FORMING_CLAMP'
+notes: ''

@@ -1,0 +1,65 @@
+keyword: '*DATABASE_TRACER'
+category: DATABASE
+pages:
+- 1832
+- 1834
+purpose: 'Tracer particles will save a history of either a material point or a spatial point into an ASCII file: trhist. This
+  history includes positions, velocities, and stress components. The option *DATABASE_TRHIST must be active. This option applies
+  to ALE, SPH and DEM (Discrete Element Method) problems.'
+cards:
+- card: '1'
+  fields:
+  - name: TIME
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Start time for tracer particle
+  - name: TRACK
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Tracking option: EQ.0: particle follows material (see Remark 5). EQ.1: particle is fixed in space. EQ.2: particle
+      follows the mesh X Initial x-coordinate Y Initial y-coordinate Z Initial z-coordinate'
+  - name: X
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Y
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Z
+    type: F
+    width: 10
+    default: '0.0'
+  - name: AMMGID
+    type: I
+    width: 10
+    default: '0'
+    desc: The AMMG ID (ALE multi-material group) of the material being tracked in a multi-material ALE element. See Remark
+      1.
+  - name: NID
+    type: I
+    width: 10
+    default: '0'
+    desc: An optional node ID defining the initial position of a tracer
+remarks: '1. Multi-Material Groups. ALE elements can contain multi-materials. Each material is referred to as an ALE multi-material
+  group or AMMG. Each AMMG has its list of history variables that can be output. For example, if a tracer is in a mixed element
+  consisting of 2 AMMGs, and the history variables of AMMG 1 are to be output or tracked, the AMMGID should be defined as
+  AMMGID = 1. If AMMGID = 0, a volume-fraction-weighted-averaged pressure will be reported instead. 2. NID Description. For
+  ALE, NID is a massless dummy node. Its location will be updated according to the motion of the ALE material. For the DE
+  option, NID is a discrete element node that defines the initial location of the tracer. The DE tracer continues to follow
+  that node if RADIUS < 0. On the other hand, the DE tracer''s location is updated according to the average motion of the
+  group of DE nodes inside the sphere defined by RADIUS when RADIUS > 0. 3. Tracer Particles in Ambient ALE Elements. Since
+  the auxiliary variables (6 stresses, plastic strain, internal energy, ...) for ambient elements are reset to their initial
+  values before and after advection and tracer data are stored in trhist during the advection cycle, tracers in ambient elements
+  show the initial stresses, not the current ones. 4. Discrete Elements. If the DE keyword option is used, tracer particles
+  will save a history of either a material point or a spatial point into an ASCII file: demtrh. This history includes positions,
+  velocities components, stress compo- nents, porosity, void ratio, and coordination number. The option *DATABASE_TRHIST must
+  be active. 5. Mapping. Lagrange (TRACK = 0) tracers with mapping (map = ) produce a keyword file tracers_final_positions.k,
+  containing the final positions of the tracer particles. This file should be included in the mapped simulation to correctly
+  locate the Lagrange tracers.'
+related:
+- '*DATABASE_TRHIST'
+- '*ELEMENT_DIS'
+notes: ''

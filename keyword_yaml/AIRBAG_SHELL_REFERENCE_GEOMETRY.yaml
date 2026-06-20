@@ -1,0 +1,78 @@
+keyword: '*AIRBAG_SHELL_REFERENCE_GEOMETRY'
+category: AIRBAG
+pages:
+- 497
+- 498
+purpose: Usually, the input in this section is not needed; however, sometimes it is convenient to use disjoint pre-cut airbag
+  parts to define the reference geometries. If the reference geometry is based only on nodal input, this is not possible since
+  in the assembled airbag the boundary nodes are merged between parts. By including the shell connectivity with the reference
+  geometry, the reference geometry can be based on the pre-cut airbag parts instead of the assembled airbag. The elements,
+  which are defined in this section, must have identical element ID's as those defined in the *ELEMENT_- SHELL input, but
+  the nodal ID's, which may be unique, are only used for the reference geometry. These nodes are defined in the *NODE section
+  but can be additionlly defined in *AIRBAG_REFERENCE_GEOMETRY. The element orientation and n1-n4 ordering must be identical
+  to the *ELEMENT_SHELL input. When the RDT option is active the time step size will be based on the reference geometry once
+  the solution time exceeds the birth time which can be defined by RGBRTH of *MAT_FABRIC.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    default: none
+    desc: Card ID SX, SY, SZ Scale factor in each direction
+  - name: SX
+    type: F
+    width: 10
+    default: '1.0'
+  - name: SY
+    type: F
+    width: 10
+    default: '1.0'
+  - name: SZ
+    type: F
+    width: 10
+    default: '1.0'
+  - name: NID
+    type: I
+    width: 10
+    default: See List
+    desc: Node ID for origin. Default is the first node ID defined in this keyword.
+- card: '2'
+  fields:
+  - name: EID
+    type: I
+    width: 10
+    default: none
+    desc: Element ID
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Optional part ID, see *PART, the part ID is not used in this section.
+  - name: N1
+    type: I
+    width: 10
+    default: none
+    desc: Nodal point 1
+  - name: N2
+    type: I
+    width: 10
+    default: none
+    desc: Nodal point 2
+  - name: N3
+    type: I
+    width: 10
+    default: none
+    desc: Nodal point 3
+  - name: N4
+    type: I
+    width: 10
+    default: none
+    desc: Nodal point 4
+related:
+- '*AIRBAG_REFERENCE_GEOMETRY'
+- '*ELEMENT_SHELL'
+- '*MAT_FABRIC'
+- '*NODE'
+- '*PART'
+notes: ''

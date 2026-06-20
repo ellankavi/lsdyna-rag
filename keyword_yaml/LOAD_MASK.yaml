@@ -1,0 +1,76 @@
+keyword: '*LOAD_MASK'
+category: LOAD
+pages:
+- 2836
+- 2837
+purpose: Apply a distributed pressure load over a three-dimensional shell part. The pressure is applied to a subset of elements
+  that are within a fixed global box and lie either outside or inside of a closed curve in space which is projected onto the
+  surface.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part ID (PID). This part must consist of three-dimensional shell elements. To use this option with solid elements
+      the surface of the solid elements must be covered with null shells. See *MAT_- NULL.
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: Curve ID defining the pressure time history, see *DEFINE_- CURVE.
+  - name: VID1
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Vector ID normal to the surface on which the applied pressure acts. Positive pressure acts in a direction that
+      is in the opposite direction. This vector may be used if the surface on which the pressure acts is relatively flat.
+      EQ.0: the pressure load depends on the orientation of the shell'
+  - name: 'OFF'
+    type: F
+    width: 10
+    default: '0.'
+    desc: Pressure loads will be discontinued if ∣VID1 ⋅nshell∣< OFF, where nshell is the normal vector to the shell element.
+  - name: BOXID
+    type: I
+    width: 10
+    default: see_below
+    desc: Only elements inside the box with part ID, PID, are considered. If no ID is given, all elements of PID, are included.
+      When the active list of elements is updated, elements outside the box will no longer have pressure applied, that is,
+      the current configuration is always used.
+  - name: LCIDM
+    type: I
+    width: 10
+    default: '0'
+    desc: Curve ID defining the mask. This curve defines (x, y) pairs of points in a local coordinate system defined by the
+      vector ID, VID2. Generally, the curve should form a closed loop, that is, the first point is identical to the last point,
+      and the curve should be flagged as a DATTYP = 1 curve in the *DEFINE_CURVE section. If no curve ID is given, all elements
+      of PID are included with the exception of those deleted by the box. The mask works like the trimming option; see DEFINE_CURVE_TRIM
+      and Figure 16-23.
+  - name: VID2
+    type: I
+    width: 10
+    default: none
+    desc: Vector ID used to project the masking curve onto the surface of part ID, PID. The origin of this vector determines
+      the origin of the local system that the coordinates of the PID are transformed into prior to determining the pressure
+      distribution in the local system. This vector must be defined if LCIDM is nonzero. See Figure 16-23.
+  - name: INOUT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for applying pressure to elements inside or outside of projected curve: EQ.0: elements whose center falls
+      inside the projected curve are considered. EQ.1: elements whose center falls outside the projected curve are considered.'
+- card: '2'
+  fields:
+  - name: ICYCLE
+    type: I
+    width: 10
+    default: '200'
+    desc: Number of time steps between updating the list of active elements. The list update can be quite expensive and should
+      be done at a reasonable interval. The default is not appropriate for all problems.
+related:
+- '*DEFINE_CURVE'
+- '*LOAD'
+- '*MAT'
+notes: ''

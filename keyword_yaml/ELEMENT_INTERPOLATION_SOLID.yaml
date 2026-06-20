@@ -1,0 +1,82 @@
+keyword: '*ELEMENT_INTERPOLATION_SOLID'
+category: ELEMENT
+pages:
+- 2274
+- 2276
+purpose: With the definition of interpolation solids, the stresses and other solution variables can be interpolated from the
+  generalized solid elements (see *ELEMENT_- GENERALIZED_SOLID and *DEFINE_ELEMENT_GENERALIZED_SOLID) permitting the solution
+  to be visualized using standard 8-noded solid elements with one integration point (one value of each solution variable per
+  interpolation solid). The definition of the interpolation solids is based on interpolation nodes (see *CONSTRAINED_NODE_INTERPOLATION).
+  The connection between these various keywords are illustrated in Figure 18-6.
+cards:
+- card: '1'
+  fields:
+  - name: EIDS
+    type: I
+    width: 10
+    default: none
+    desc: Element ID of the interpolation solid. This needs to coincide with a proper definition of an 8-noded solid element
+      (*ELEMENT_SOLID) using interpolation nodes (*CONSTRAINED_NODE_INTERPOLA- TION).
+  - name: EIDGS
+    type: I
+    width: 10
+    default: none
+    desc: Element ID of the master element defined in *ELEMENT_GENER- ALIZED_SOLID.
+  - name: NGP
+    type: I
+    width: 10
+    default: none
+    desc: Number of integration points of the master element. IPi Integration point number (1 to NGP) in the order how they
+      were defined in *DEFINE_ELEMENT_GENERALIZED_SOLID. Wi Interpolation weight of integration point i.
+- card: '2'
+  fields:
+  - name: IP1
+    type: I
+    width: 10
+    default: none
+  - name: W1
+    type: F
+    width: 10
+    default: none
+  - name: IP2
+    type: I
+    width: 10
+    default: none
+  - name: W2
+    type: F
+    width: 10
+    default: none
+  - name: IP3
+    type: I
+    width: 10
+    default: none
+  - name: W3
+    type: F
+    width: 10
+    default: none
+  - name: IP4
+    type: I
+    width: 10
+    default: none
+  - name: W4
+    type: F
+    width: 10
+    default: none
+remarks: '1. Interpolation. For each interpolation solid element, one single value (vIS) of a solution variable is interpolated
+  based on values at the integration points (vi) of the master element (*ELEMENT_GENERALIZED_SOLID) and the appropriate weighting
+  factors wi. The interpolation is computed as follows: vIS= ∑ wivi NGP i=1 2. Element Formulation. To use *ELEMENT_INTERPOLATION_SOLID,
+  ELFORM = 98 must be used in *SECTION_SOLID. Interpolation Node (*CONSTRAINED_NODE_INTERPOLATION) Interpolation Element (*ELEMENT_INTERPOLATION_SOLID)
+  Generalized-Solid Element (*ELEMENT_GENERALIZED_SOLID) Connectivity of Generalized-Solid Element Integration Point 10 12
+  16 17 18 15 1 2 4 6 3 7 8 9 14 13 5 11 r s I IV II III V VII VI VIII t 5 78 79 81 82 84 11 12 80 83 86 85 87 88 89 8 $---+--IP1---+----W1----+--IP2----+---W2----+--IP3----+---W3----+--IP4----+---W4
+  1 0.30 2 0.12 3 0.13 4 0.07 $---+--IP5---+----W5----+--IP6----+---W6----+--IP7----+---W7----+--IP8----+---W8 5 0.20 6 0.08
+  7 0.07 8 0.03'
+related:
+- '*CONSTRAINED_NODE_INTERPOLA'
+- '*CONSTRAINED_NODE_INTERPOLATION'
+- '*DEFINE_ELEMENT_GENERALIZED_SOLID'
+- '*ELEMENT_GENER'
+- '*ELEMENT_GENERALIZED_SOLID'
+- '*ELEMENT_SOLID'
+- '*PART'
+- '*SECTION_SOLID'
+notes: ''

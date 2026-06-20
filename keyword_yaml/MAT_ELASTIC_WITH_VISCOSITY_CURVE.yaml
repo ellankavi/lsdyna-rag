@@ -1,0 +1,77 @@
+keyword: '*MAT_ELASTIC_WITH_VISCOSITY_CURVE'
+category: MAT
+pages:
+- 500
+- 502
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: V0
+    type: F
+    width: 10
+    desc: Temperature independent dynamic viscosity coefficient, V0. If defined, the temperature dependent viscosity curve,
+      V_LC, is skipped; see type i and ii definitions for viscosity below. A Dynamic viscosity coefficient; see type i and
+      ii definitions below. B Dynamic viscosity coefficient; see type i and ii definitions below. C Dynamic viscosity coefficient;
+      see type i and ii definitions below.
+  - name: A
+    type: F
+    width: 10
+  - name: B
+    type: F
+    width: 10
+  - name: C
+    type: F
+    width: 10
+  - name: LCID
+    type: F
+    width: 10
+    desc: Load curve (see *DEFINE_CURVE) defining factor on dynamic viscosity as a function of temperature; see type iii.
+      (Optional).
+- card: '2'
+  fields:
+  - name: PR_LC
+    type: F
+    width: 10
+    desc: Load curve (see *DEFINE_CURVE) defining Poisson's ratio as a function of temperature.
+  - name: YM_LC
+    type: F
+    width: 10
+    desc: Load curve (see *DEFINE_CURVE) defining Young's modulus as a function of temperature.
+  - name: A_LC
+    type: F
+    width: 10
+    desc: Load curve (see *DEFINE_CURVE) defining the coefficient of thermal expansion as a function of temperature.
+  - name: V_LC
+    type: F
+    width: 10
+    desc: Load curve (see *DEFINE_CURVE) defining the dynamic viscosity as a function of temperature.
+  - name: V_LOG
+    type: F
+    width: 10
+    desc: 'Flag for the form of V_LC: EQ.1.0: The value specified in V_LC is the natural logarithm of the viscosity, ln V.
+      The value interpolated from the curve is then exponentiated to obtain the viscosity. The logarithmic form is useful
+      if the value of the viscosity changes by orders of magnitude over the temperature range of the data. EQ.0.0: The value
+      specified in V_LC is the viscosity.'
+remarks: 'Volumetric behavior is treated as linear elastic. The deviatoric strain rate is considered to be the sum of elastic
+  and viscous strain rates: ε̇total ′ = ε̇elastic ′ + ε̇viscous ′ = σ̇′ 2G+ σ′ 2v where G is the elastic shear modulus, v
+  is the viscosity coefficient, and bold indicates a tensor. The stress increment over one timestep dt is dσ′ = 2Gε̇total
+  ′ dt−G v dt σ′ The stress before the update is used for σ′. For shell elements the through-thickness strain rate is calculated
+  as follows. dσ33 = 0 = K(ε̇11 + ε̇22 + ε̇33)dt+ 2Gε′̇ 33dt−G υdtσ′33 where the subscript 33 denotes the through-thickness
+  direction and K is the elastic bulk modulus. This leads to: ε̇33 = −a(ε̇11 + ε̇22) + bp a= (K−2 3 G) (K+ 4 3 G) b= Gdt υ(K+
+  4 3 G) in which p is the pressure defined as the negative of the hydrostatic stress. The variation of viscosity with temperature
+  can be defined in any one of the 3 ways: i) Constant, V= V0. Do not define constants, A, B, and C, or the curve, V_LC. ii)
+  V= V0 × 10( A T−B+C) iii) Piecewise curve: define the variation of viscosity with temperature. NOTE: Viscosity is inactive
+  during dynamic relaxation.'
+related:
+- '*DEFINE_CURVE'
+- '*PART'
+notes: ''

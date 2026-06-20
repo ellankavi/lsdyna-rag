@@ -1,0 +1,113 @@
+keyword: '*DEFINE_SPOTWELD_RUPTURE_PARAMETER'
+category: DEFINE
+pages:
+- 2173
+- 2175
+purpose: 'Define a parameter by part ID for shell elements attached to spot weld beam elements using the constrained contact
+  option: *CONTACT_SPOTWELD. This table will not work with other contact types. Only one table is permitted in the problem
+  definition. Data, which is defined in this table, is used by the stress based spot weld failure model developed by Toyota
+  Motor Corporation. See *MAT_SPOTWELD where this option is activated by setting the parameter OPT to a value of 9. This spot
+  weld failure model is a development of Toyota Motor Corporation.'
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    desc: Part ID for the attached shell. C11-N2 Parameters for model, see Remarks below.
+- card: '2'
+  fields:
+  - name: C11
+    type: F
+    width: 10
+  - name: C12
+    type: F
+    width: 10
+  - name: C13
+    type: F
+    width: 10
+  - name: N11
+    type: F
+    width: 10
+  - name: N12
+    type: F
+    width: 10
+  - name: N13
+    type: F
+    width: 10
+  - name: SIG_PF
+    type: F
+    width: 10
+    desc: Nugget pull-out stress, σP
+- card: '3'
+  fields:
+  - name: C21
+    type: F
+    width: 10
+  - name: C22
+    type: F
+    width: 10
+  - name: C23
+    type: F
+    width: 10
+  - name: N2
+    type: F
+    width: 10
+  - name: SIG_NF
+    type: F
+    width: 10
+    desc: Nugget fracture stress, σF
+- card: '4'
+  fields:
+  - name: LCDPA
+    type: I
+    width: 10
+    default: '0'
+    desc: Curve ID defining dynamic scale factor of spot weld axial load rate for nugget pull-out mode.
+  - name: LCDPM
+    type: I
+    width: 10
+    default: '0'
+    desc: Curve ID defining dynamic scale factor of spot weld moment load rate for nugget pull-out mode.
+  - name: LCDPS
+    type: I
+    width: 10
+    default: '0'
+    desc: Curve ID defining dynamic scale factor of spot weld shear load rate for nugget pull-out mode.
+  - name: LCDNA
+    type: I
+    width: 10
+    default: '0'
+    desc: Curve ID defining dynamic scale factor of spot weld axial load rate for nugget fracture mode.
+  - name: LCDNM
+    type: I
+    width: 10
+    default: '0'
+    desc: Curve ID defining dynamic scale factor of spot weld moment load rate for nugget fracture mode.
+  - name: LCDNS
+    type: I
+    width: 10
+    default: '0'
+    desc: Curve ID defining dynamic scale factor of spot weld shear load rate for nugget fracture mode.
+  - name: NSMT
+    type: I
+    width: 10
+    default: '0'
+    desc: The number of time steps used for averaging the resultant rates for the dynamic scale factors.
+remarks: This failure model incorporates two failure functions, one for nugget pull-out and the other for nugget fracture.
+  The nugget pull-out failure function is Fp= C11× A DN11 + C12× M DN12 + C13 × S DN13 σP[1 + (ε̇p C) 1 p ⁄ ] , where A, M,
+  and S are the axial force, moment, and shear resultants respectively, D is the spot weld diameter, and the Cowper-Symonds
+  coefficients are from the attached shell material model. If the Cowper-Symonds coefficients aren't specified, the term within
+  the square brackets, [ ], is 1.0. The fracture failure function is Fn= √(C21 × A+ C22 × M)2 + 3(C23 × S)2 DN2σF[1 + (ε̇p
+  C) 1 p ⁄ ] . When the load curves for the rate effects are specified, the failure criteria are Fp= C11 × fdpa(Ȧ) × A DN11
+  + C12 × fdpa(Ṁ ) × M DN12 + C13 × fdpa(Ṡ) × S DN13 σP Fn= √[C21 × fdna(Ȧ) × A+ C22 × fdnm(Ṁ ) × M] 2 + 3[C23 × fdns(Ṡ) ×
+  S] 2 DN2σF where f is the appropriate load curve scale factor. The scale factor for each term is set to 1.0 for when no
+  load curve is specified. No extrapolation is performed if the rates fall outside of the range specified in the load curve
+  to avoid negative scale factors. A negative load curve ID designates that the curve abscissa is the log10 of the resultant
+  rate. This option is recommended when the curve data covers several orders of magnitude in the resultant rate. Note that
+  the load curve dynamic scaling replaces the Cowper-Symonds model for rate effects. Failure occurs when either of the failure
+  functions is greater than 1.0.
+related:
+- '*CONTACT_SPOTWELD'
+- '*MAT_SPOTWELD'
+notes: ''

@@ -1,0 +1,47 @@
+keyword: '*LOAD_HEAT_CONTROLLER'
+category: LOAD
+pages:
+- 2833
+- 2833
+purpose: Used to define a thermostat control function. The thermostat controls the heat generation within a material by monitoring
+  a remote nodal temperature. Control can be specified as on-off, proportional, integral, or proportional with integral.
+cards:
+- card: '1'
+  fields:
+  - name: NODE
+    type: I
+    width: 10
+    default: none
+    desc: Sensor is located at this node number.
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part ID assigned to the elements modeling the heater or cooler being controlled.
+  - name: LOAD
+    type: F
+    width: 10
+    default: none
+    desc: 'Heater output q0. [typical units: W/m3]'
+  - name: TSET
+    type: F
+    width: 10
+    default: none
+    desc: Controller set point temperature at the location identified by NODE.
+  - name: TYPE
+    type: I
+    width: 10
+    default: none
+    desc: 'Type of control function. EQ.1: on-off EQ.2: proportional + integral'
+  - name: GP
+    type: F
+    width: 10
+    default: none
+    desc: Proportional gain.
+  - name: GI
+    type: F
+    width: 10
+    default: none
+    desc: Integral gain.
+remarks: The thermostat control function is q̇′′′ = q̇0 ′′′ [GP(Tset −Tnode) + GI∫ (Tset −Tnode) t t=0 dt]
+notes: ''

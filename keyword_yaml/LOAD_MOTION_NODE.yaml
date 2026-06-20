@@ -1,0 +1,58 @@
+keyword: '*LOAD_MOTION_NODE'
+category: LOAD
+pages:
+- 2838
+- 2839
+purpose: Apply a concentrated nodal force or moment to a node based on the motion of another node.
+cards:
+- card: '1'
+  fields:
+  - name: NODE1
+    type: I
+    width: 10
+    default: none
+    desc: Node ID for the concentrated force.
+  - name: DOF1
+    type: I
+    width: 10
+    default: none
+    desc: 'Applicable degrees-of-freedom: EQ.1: x-direction of load action, EQ.2: y-direction of load action, EQ.3: z-direction
+      of load action, EQ.4: moment about the x-axis, EQ.5: moment about the y-axis, EQ.6: moment about the z-axis.'
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID (see *DEFINE_CURVE) or function ID (see *DEFINE_FUNCTION). The applied force is a function of the
+      applicable degree-of-freedom of NODE2.
+  - name: SF
+    type: F
+    width: 10
+    default: '1.'
+    desc: Load curve scale factor.
+  - name: CID1
+    type: I
+    width: 10
+    default: global
+    desc: Coordinate system ID (optional). See Remark 1.
+  - name: NODE2
+    type: I
+    width: 10
+    default: none
+    desc: Node ID for calculating the force.
+  - name: DOF2
+    type: I
+    width: 10
+    default: none
+    desc: 'Applicable degrees-of-freedom: EQ.1: x-coordinate EQ.2: y-coordinate, EQ.3: z-coordinate, EQ.4: x-translational
+      displacement, EQ.5: y-translational displacement, EQ.6: z-translational displacement, EQ.7: rotational displacement
+      about the x-axis, EQ.8: rotational displacement about the y-axis, EQ.9: rotational displacement about the z-axis. EQ.10:
+      x-translational velocity, EQ.11: y-translational velocity, EQ.12: z-translational velocity, EQ.13: rotational velocity
+      about the x-axis, EQ.14: rotational velocity about the y-axis, EQ.15: rotational velocity about the z-axis.'
+remarks: 1. Coordinate System. The global coordinate system is the default. The local coordinate system IDs are defined in
+  the *DEFINE_COORDINATE_SYSTEM section.
+related:
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_CURVE'
+- '*DEFINE_FUNCTION'
+- '*LOAD'
+notes: ''

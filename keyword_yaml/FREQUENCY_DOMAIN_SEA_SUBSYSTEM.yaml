@@ -1,0 +1,70 @@
+keyword: '*FREQUENCY_DOMAIN_SEA_SUBSYSTEM'
+category: FREQUENCY_DOMAIN
+pages:
+- 2457
+- 2462
+purpose: Define input power for a subsystem in SEA model.
+cards:
+- card: '1'
+  fields:
+  - name: FMIN
+    type: I
+    width: 10
+    default: none
+    desc: Minimum frequency for SEA output (cycles/time)
+  - name: FMAX
+    type: I
+    width: 10
+    default: '1'
+    desc: Maximum frequency for SEA output (cycles/time)
+  - name: NFREQ
+    type: I
+    width: 10
+    default: '1'
+    desc: Number of frequencies for SEA output (cycles/time)
+  - name: NFSPACE
+    type: F
+    width: 10
+    default: '0'
+  - name: LCFREQ
+    type: null
+    width: 10
+    desc: Load curve ID defining the frequencies for SEA output
+  - name: IREAD
+    type: null
+    width: 10
+    desc: 'Type of SEA run: EQ.0: run SEA analysis. EQ.1: read FEM keyword input deck and create SEA model.'
+- card: '2'
+  fields:
+  - name: SUBID
+    type: I
+    width: 10
+    default: none
+    desc: ID of subsystem
+  - name: SUBTYP
+    type: I
+    width: 10
+    default: none
+    desc: 'Type of subsystem: EQ.1: plate EQ.2: cavity EQ.3: beam'
+  - name: DENSITY
+    type: F
+    width: 10
+    default: none
+    desc: Mass density of subsystem E Young's modulus of subsystem
+  - name: E
+    type: F
+    width: 10
+    default: none
+  - name: PR
+    type: F
+    width: 10
+    default: none
+    desc: Poisson's ratio of subsystem
+  - name: OUTPUT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Include this subsystem in output: EQ.0: no EQ.1: yes'
+related:
+- '*FREQUENCY_DOMAIN'
+notes: ''

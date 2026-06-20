@@ -1,0 +1,57 @@
+keyword: '*ICFD_BOUNDARY_PRESCRIBED_VEL'
+category: ICFD
+pages:
+- 363
+- 364
+purpose: Impose the fluid velocity on the boundary.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: PID for a fluid surface.
+  - name: DOF
+    type: I
+    width: 10
+    default: none
+    desc: 'Applicable degrees of freedom: EQ.1: x- degree of freedom, EQ.2: y- degree of freedom, EQ.3: z degree of freedom,
+      EQ.4: Normal direction degree of freedom,'
+  - name: VAD
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Velocity flag: EQ.1: Linear velocity EQ.2: Angular velocity EQ.3: Parabolic velocity profile EQ.4: Activates synthetic
+      turbulent field on part. See *ICFD_- CONTROL_TURB_SYNTHESIS.'
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: 'Load curve ID used to describe motion value versus time, see *DEFINE_CURVE, *DEFINE_CURVE_FUNCTION, or *DEFINE_FUNCTION.
+      If a DEFINE_FUNCTION is used, the following parameters are allowed: f(x, y, z, vx, vy, vz, temp, pres, time).'
+  - name: SF
+    type: F
+    width: 10
+    default: '1.'
+    desc: Load curve scale factor. (default = 1.0)
+  - name: VID
+    type: I
+    width: 10
+    default: '0'
+    desc: Point ID for angular velocity application point, see *ICFD_DE- FINE_POINT.
+  - name: DEATH
+    type: F
+    width: 10
+    default: '1.E+28'
+    desc: 'Time at which the imposed motion/constraint is removed: EQ.0.0: default set to 1028'
+  - name: BIRTH
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Time at which the imposed motion/constraint is activated starting from the initial abscissa value of the curve
+related:
+- '*DEFINE_CURVE_FUNCTION'
+- '*DEFINE_FUNCTION'
+- '*ICFD_DE'
+notes: ''

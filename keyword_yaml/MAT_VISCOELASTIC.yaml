@@ -1,0 +1,43 @@
+keyword: '*MAT_VISCOELASTIC'
+category: MAT
+pages:
+- 217
+- 218
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: BULK
+    type: F
+    width: 10
+    desc: 'Elastic bulk modulus. LT.0.0: |BULK| is a load curve of bulk modulus as a function of temperature.'
+  - name: G0
+    type: F
+    width: 10
+    desc: 'Short-time shear modulus, G0; see the Remarks below. LT.0.0: |G0| is a load curve of short-time shear modulus as
+      a function of temperature.'
+  - name: GI
+    type: F
+    width: 10
+    desc: 'Long-time (infinite) shear modulus, G∞. LT.0.0: |GI| is a load curve of long-time shear modulus as a function of
+      temperature.'
+  - name: BETA
+    type: F
+    width: 10
+    desc: 'Decay constant. LT.0.0: |BETA| is a load curve of decay constant as a function of temperature.'
+remarks: 'The shear relaxation behavior is described by [Hermann and Peterson, 1968]: G(t) = G∞+ (G0 −G∞) exp(−βt) . A Jaumann
+  rate formulation is used: σ ∇ ij ′ = 2 ∫G(t−τ)D′ij(τ)dτ t 0 , where the prime denotes the deviatoric part of the stress
+  rate, σ ∇ ij, and the strain rate, Dij.'
+related:
+- '*MAT_GENERAL_VISCOELASTIC'
+- '*MAT_VISCOELASTIC'
+- '*PART'
+notes: ''

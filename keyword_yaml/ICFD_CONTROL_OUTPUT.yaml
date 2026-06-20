@@ -1,0 +1,49 @@
+keyword: '*ICFD_CONTROL_OUTPUT'
+category: ICFD
+pages:
+- 386
+- 387
+purpose: This keyword modifies default values for screen and file outputs related to this fluid solver only.
+cards:
+- card: '1'
+  fields:
+  - name: MSGL
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Message level. EQ.0: only time step information is output. EQ.1: first level solver information. EQ.2: full output
+      information with details about linear algebra and convergence steps. EQ.4: full output information is also copied to
+      the messag file.'
+  - name: OUTL
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Output the fluid results in other file formats apart from d3plot. EQ.0: only d3plot output EQ.2: output a file
+      with mesh statistics and the fluid results in OpenDX format. A directory named dx will be created in the work directory
+      where the output files will be written. EQ.6: output a file with mesh statistics and the fluid results in VTK format
+      readable by Paraview. A directory named vtk will be created in the work directory where the output files will be written.
+      EQ.7: output a file with mesh statistic and the fluid results in VTU format readable by Paraview. A directory named
+      vtk will be created in the work directory where the output files will be written. EQ.10: output a file with mesh statistic
+      and the fluid results in Fieldview ASCII format. . A directory named fv will be created in the work directory where
+      the output files will be written. Only available in 3D. EQ.11: output a file with mesh statistic and the fluid results
+      in Fieldview binary format. . A directory named fv will be created in the work directory where the output files will
+      be written. Only available in 3D.'
+  - name: DTOUT
+    type: F
+    width: 10
+    default: '0'
+    desc: Time interval to print the output when OUTL is different than 0.
+  - name: LSPPOUT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'EQ.1: outputs a file with the automatically created fluid volume mesh in a format compatible for LSPP.'
+  - name: ITOUT
+    type: I
+    width: 10
+    default: '0'
+    desc: Iteration interval to print the output, including the d3plot files when the steady state solver is selected (See
+      ICFD_CONTROL_- GENERAL). .
+related:
+- '*ICFD'
+notes: ''

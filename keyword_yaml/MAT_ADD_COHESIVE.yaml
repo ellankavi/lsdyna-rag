@@ -1,0 +1,57 @@
+keyword: '*MAT_ADD_COHESIVE'
+category: MAT
+pages:
+- 109
+- 111
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: Part ID for which the cohesive property applies.
+  - name: ROFLG
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Flag for whether density is specified per unit area or volume. EQ.0.0: Density specified per unit volume (default).
+      EQ.1.0: Density specified per unit area for controlling the mass of cohesive elements with an initial volume of zero.'
+  - name: INTFAIL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: The number of integration points required for the cohesive element to be deleted. If it is zero, the element will
+      not be deleted even if it satisfies the failure criterion. The value of INTFAIL may range from 1 to 4 with 1 the recommended
+      value.
+  - name: THICK
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Thickness of the adhesive layer. EQ.0.0: The actual thickness of the cohesive element is used. GT.0.0: User specified
+      thickness.'
+remarks: 'Cohesive elements possess 3 kinematic variables, namely, two relative displacements δ1, δ2 in tangential directions
+  and one relative displacement δ3 in normal direction. In a corresponding constitutive model, they are used to compute 3
+  associated traction stresses t1, t2, and t3. For example, in the elastic case (*MAT_COHESIVE_ELASTIC): ⎣ ⎢⎡t1 t2 t3⎦ ⎥⎤=
+  ⎣ ⎢⎡ET 0 0 0 ET 0 0 0 EN⎦ ⎥⎤ ⎣ ⎢⎡δ1 δ2 δ3⎦ ⎥⎤ . Hypoelastic three dimensional material models for standard solid elements,
+  however, are formulated with respect to 6 independent strain rates and 6 associated stress rates. For isotropic elasticity
+  (*MAT_ELASTIC): ⎣ ⎢⎢⎢⎢⎢⎢⎡σ̇xx σ̇yy σ̇zz σ̇xy σ̇yz σ̇zx⎦ ⎥⎥⎥⎥⎥⎥⎤ = E (1 + ν)(1 −2ν) ⎣ ⎢⎢⎢⎢⎢⎡1 −ν ν ν 0 0 0 ν 1 −ν ν 0 0 0
+  ν ν 1 −ν 0 0 0 0 0 0 1 −2ν 0 0 0 0 0 0 1 −2ν 0 0 0 0 0 0 1 −2ν⎦ ⎥⎥⎥⎥⎥⎤ ⎣ ⎢⎢⎢⎢⎢⎢⎡ε̇xx ε̇yy ε̇zz ε̇xy ε̇yz ε̇zx⎦ ⎥⎥⎥⎥⎥⎥⎤ .
+  To be able to use such three dimensional material models in a cohesive element environment, an assumption is necessary to
+  transform 3 relative displacements to 6 strain rates. Therefore, it is assumed that neither lateral expansion nor in-plane
+  shearing is possible for the cohesive element. Therefore, ⎣ ⎢⎡δ1 δ2 δ3⎦ ⎥⎤ → ⎣ ⎢⎢⎢⎢⎢⎢⎡ε̇xx ε̇yy ε̇zz ε̇xy ε̇yz ε̇zx⎦ ⎥⎥⎥⎥⎥⎥⎤
+  = ⎣ ⎢⎢⎢⎢⎢⎢⎡ 0 0 δ̇3/(t+ δ3) 0 δ̇2/(t+ δ3) δ̇1/(t+ δ3)⎦ ⎥⎥⎥⎥⎥⎥⎤ , where t is the initial thickness of the adhesive layer;
+  see parameter THICK. These strain rates are then used in a three dimensional constitutive model to obtain new Cauchy stresses,
+  where 3 components can finally be used for the cohesive element: ⎣ ⎢⎢⎢⎢⎢⎡ σxx σyy σzz σxy σyz σzx⎦ ⎥⎥⎥⎥⎥⎤ → ⎣ ⎢⎡t1 t2 t3⎦
+  ⎥⎤= ⎣ ⎢⎡ σzx σyz σzz⎦ ⎥⎤ . If this keyword is used in combination with a three dimensional material model, the output to
+  d3plot or elout is organized as with other material models for cohesive elements; see for example *MAT_184. Instead of the
+  usual six stress components, three traction stresses are written into those databases. The in-plane shear traction along
+  the 1-2 edge replaces the x component of stress, the orthogonal in-plane shear traction replaces the y component of stress,
+  and the traction in the normal direction replaces the z component of stress.'
+related:
+- '*MAT_184'
+- '*MAT_COHESIVE_ELASTIC'
+- '*MAT_ELASTIC'
+- '*SECTION_SOLID'
+notes: ''

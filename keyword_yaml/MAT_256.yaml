@@ -1,0 +1,88 @@
+keyword: '*MAT_256'
+category: MAT
+pages:
+- 1597
+- 1599
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density K Bulk modulus G Shear modulus
+  - name: K
+    type: F
+    width: 10
+  - name: G
+    type: F
+    width: 10
+  - name: MR
+    type: F
+    width: 10
+    desc: Kinematic hardening parameter, μR (see Remark 1)
+  - name: LL
+    type: F
+    width: 10
+    desc: Kinematic hardening parameter, λL (see Remark 1)
+  - name: NU0
+    type: F
+    width: 10
+    desc: Creep parameter, ν0 (see Remark 2) M Creep parameter, m (see Remark 2)
+  - name: M
+    type: F
+    width: 10
+- card: '2'
+  fields:
+  - name: ALPHA
+    type: F
+    width: 10
+    desc: Creep parameter, α (see Remark 2)
+  - name: H0
+    type: F
+    width: 10
+    desc: Isotropic hardening parameter, h0 (see Remark 3)
+  - name: SCV
+    type: F
+    width: 10
+    desc: Isotropic hardening parameter, scv (see Remark 3) B Isotropic hardening parameter, b (see Remark 3)
+  - name: B
+    type: F
+    width: 10
+  - name: ECV
+    type: F
+    width: 10
+    desc: Isotropic hardening parameter, ηcv (see Remark 3)
+  - name: G0
+    type: F
+    width: 10
+    desc: Isotropic hardening parameter, g0 (see Remark 3)
+  - name: S0
+    type: F
+    width: 10
+    desc: Isotropic hardening parameter, s0 (see Remark 3)
+remarks: '1. Kinematic Hardening. Kinematic hardening gives rise to the second hardening occurrence in the hardening-softening-hardening
+  sequence. The constants μR and λL enter the back stress, μB (where B is the left Cauchy-Green deformation tensor), through
+  the function μ according to: μ= μR( λL 3λp) L−1 (λp λL ) , (256.1) where λp= 1 √3 √tr(Bp) and Bp is the plastic part of
+  the left Cauchy-Green deformation tensor and L is the Langevin function defined by: L(X) = coth(X) −X−1 . 2. Creep. This
+  material model assumes plastic incompressibility. Nevertheless in order to account for the different behaviours in tension
+  and compression a Drucker-Prager law is included in the creep law according to: νp= ν0 ( τ̅ s+ απ) 1 m ⁄ , (256.2) where
+  νp is the equivalent plastic shear strain rate, τ̅ is the equivalent shear stress, s is the internal variable defined below
+  and −π is the hydrostatic stress. 3. Isotropic Hardening. Isotropic hardening gives rise to the first hardening occurrence
+  in the hardening-softening-hardening sequence. Two coupled internal variables are defined: the resistance to plastic flow,
+  s, and the local free volume, η. Their evolution equations are: ṡ = h0 [1 − s s̃(η)] νp (256.3) η̇ = g0 ( s scv −1) νp (256.4)
+  s̃(η) = scv[1 + b(ηcv−η)] (256.5) 4. Typical Material Parameters. Typical material parameters values are given in [1] for
+  Polycarbonate: Variable Value K 2.24 GPa G 0.857 GPA MR 11.0 MPa LL 1.45 NUO 0.0017 s-1 M 0.011 ALPHA 0.08 H0 2.75 GPa SCV
+  24.0 MPa B 825 ECV 0.001 G0 0.006 S0 20.0 MPa References: [1] Anand, L., Gurtin, M.E., 2003, "A theory of amorphous solids
+  undergoing large deformations, with application to polymeric glasses," International Journal of Solids and Structures, 40,
+  pp. 1465-1487. [2] Bonnaud, E.L., Faleskog, J., 2019, "Explicit, fully implicit and forward gradient numerical integration
+  of a hyperelasto-viscoplastic constitutive model for amorphous polymers undergoing finite deformation," Computational Mechanics,
+  64, pp.1389–1401.'
+related:
+- '*MAT_AMORPHOUS_SOLIDS_FINITE_STRAIN'
+- '*PART'
+notes: ''

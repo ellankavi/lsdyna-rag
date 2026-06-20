@@ -1,0 +1,47 @@
+keyword: '*ICFD_BOUNDARY_PRESCRIBED_TURBULENCE'
+category: ICFD
+pages:
+- 360
+- 362
+purpose: Optional keyword that allows the user to strongly impose the turbulence quantities when a RANS turbulence model is
+  selected. See ICFD_CONTROL_TURBU- LENCE. Mainly used to modify the default boundary conditions at the inlet.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: PID for a fluid surface.
+  - name: VTYPE
+    type: I
+    width: 10
+    default: none
+    desc: 'Variable type. EQ.1: kinetic turbulent energy EQ.2: turbulent dissipation rate EQ.3: specific dissipation rate
+      EQ.4: modified turbulent viscosity'
+  - name: IMP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Imposition method. EQ.0: Direct imposition through value specified by LCID EQ.1: Using turbulent Intensity specified
+      by LCID if VTYPE = 1. Using turbulence length scale specified by LCID if VTYPE = 2,3 and 4. EQ.2: Using turbulent viscosity
+      ratio specified by LCID. Only available for VTYPE = 2 and VTYPE = 3.'
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: 'Load curve ID to describe the variable value versus time, see *DEFINE_CURVE, *DEFINE_CURVE_FUNCTION or *DEFINE_-
+      FUNCTION. . If a DEFINE_FUNCTION is used, the following parameters are allowed: f(x, y, z, vx, vy, vz, temp, pres, time,
+      k, e, mut).'
+remarks: '1. At the inlet, the relationship between the turbulent kinetic energy k and the turbulence intensity I is given
+  by : k= 3 2 (Uavg 2I2) By default, the solver uses an inlet intensity of 0.05 (5%). 2. At the inlet, if specifying the turbulent
+  dissipation rate using a length scale, l, the following relationship will be used : ε= Cμ 3/4 k3/2 l By default, the solver
+  estimates a length scale based on the total height of the channel. Otherwise, if using the turbulent viscosity ratio r=
+  μt μ method: ε= ρCμ k2 μ r 3. At the inlet, if specifying the specific dissipation rate using a length scale, l, the following
+  relationship will be used : ω= Cμ −1/4 k1/2 l By default, the solver estimates a length scale based on the total height
+  of the channel. Otherwise, if using the turbulent viscosity ratio r= μt μ method: ω= ρk μ r 4. At the inlet, the relationship
+  between the modified turbulent viscosity ν̃ is given and the length scale, l is given by : ν̃ = 0.05√3 2 (Uavg l)'
+related:
+- '*DEFINE_CURVE_FUNCTION'
+- '*ICFD'
+notes: ''

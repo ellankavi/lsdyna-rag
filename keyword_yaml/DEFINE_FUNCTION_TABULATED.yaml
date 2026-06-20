@@ -1,0 +1,51 @@
+keyword: '*DEFINE_FUNCTION_TABULATED'
+category: DEFINE
+pages:
+- 2088
+- 2089
+purpose: Define a function of one variable using two columns of input data (in the manner of *DEFINE_CURVE) that can be referenced
+  by a limited number of keyword options or by other functions defined via *DEFINE_FUNCTION. This command must appear in the
+  keyword deck before the function it defines is used. The TITLE option is not allowed with *DEFINE_FUNCTION_TABULATED.
+cards:
+- card: '1'
+  fields:
+  - name: FID
+    type: I
+    width: 10
+    desc: Function ID. Functions, tables (see *DEFINE_TABLE), and load curves may not share common ID's. A unique number has
+      to be defined.
+  - name: HEADING
+    type: A70
+    width: 10
+    desc: An optional descriptive heading.
+- card: '2'
+  fields:
+  - name: FUNCTION
+    type: A80
+    width: 10
+    default: '0.0'
+    desc: 'Function name. A1, A2, ... Abscissa values. O1, O2, ... Ordinate (function) values. Example:'
+  - name: null
+    type: Point Cards.  Put one pair of points per card (2E20.0).  Add as many cards as necessary.
+    width: 10
+  - name: null
+    type: Input is terminated when a keyword ("*") card is found.
+    width: 10
+  - name: null
+    type: Cards 3
+    width: 10
+  - name: null
+    type: '1'
+    width: 10
+  - name: null
+    type: '2'
+    width: 10
+  - name: null
+    type: '3'
+    width: 10
+related:
+- '*BOUNDARY_PRESCRIBED_MOTION_SET'
+- '*DEFINE_CURVE'
+- '*DEFINE_FUNCTION'
+- '*DEFINE_TABLE'
+notes: ''

@@ -1,0 +1,167 @@
+keyword: '*MAT_011_LUND'
+category: MAT
+pages:
+- 237
+- 240
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: G0
+    type: F
+    width: 10
+    desc: Basic shear modulus
+  - name: SIGO
+    type: F
+    width: 10
+    desc: σo; see Remark 3 of *MAT_011.
+  - name: BETA
+    type: F
+    width: 10
+    desc: β; see Remark 3 of *MAT_011. N n; see Remark 3 of *MAT_011.
+  - name: N
+    type: F
+    width: 10
+  - name: GAMA
+    type: F
+    width: 10
+    desc: γi, initial plastic strain; see Remark 3 of *MAT_011.
+  - name: SIGM
+    type: F
+    width: 10
+    desc: σm; see Remark 3 of *MAT_011.
+- card: '2'
+  fields:
+  - name: B
+    type: F
+    width: 10
+  - name: BP
+    type: F
+    width: 10
+    desc: b′; see Remark 3 of *MAT_011. H h; see Remarks 2 and 3 of *MAT_011. F f; see Remark 3 of *MAT_011. A Atomic weight
+      (if = 0.0, RP must be defined). See Remark 2 of *MAT_011.
+  - name: H
+    type: F
+    width: 10
+  - name: F
+    type: F
+    width: 10
+  - name: A
+    type: F
+    width: 10
+  - name: TMO
+    type: F
+    width: 10
+    desc: Tmo; see Remark 2 of *MAT_011.
+  - name: GAMO
+    type: F
+    width: 10
+    desc: γo; see Remark 2 of *MAT_011.
+  - name: SA
+    type: F
+    width: 10
+    desc: a; see Remark 2 of *MAT_011.
+- card: '3'
+  fields:
+  - name: PC
+    type: F
+    width: 10
+    desc: Pressure cutoff (pcut) or -σf (default = -1030)
+  - name: SPALL
+    type: F
+    width: 10
+    desc: 'Spall type (see Remark 5 of *MAT_011): EQ.0.0: Default, set to "2.0" EQ.1.0: p ≥ PC EQ.2.0: If σmax ≥ -PC, element
+      spalls, and tension, p < 0, is never allowed. EQ.3.0: If p < PC element spalls, and tension, p < 0, is never allowed.'
+  - name: RP
+    type: F
+    width: 10
+    desc: R′. If R′ ≠0.0, A is not defined. See Remark 2 of *MAT_011.
+  - name: FLAG
+    type: F
+    width: 10
+    desc: 'Flag for cold compression energy fit (see Remarks 2 and 4 of *MAT_011): EQ.0.0: η coefficients (default) EQ.1.0:
+      μ coefficients'
+  - name: MMN
+    type: F
+    width: 10
+    desc: Optional μ or η minimum value (μmin or ηmin), depending on FLAG.
+  - name: MMX
+    type: F
+    width: 10
+    desc: Optional μ or η maximum value (μmax or ηmax), depending on FLAG. EC0, ..., EC9 Cold compression energy coefficients
+      (optional). See Remark 2 of *MAT_011.
+  - name: ECO
+    type: F
+    width: 10
+  - name: EC1
+    type: F
+    width: 10
+- card: '4'
+  fields:
+  - name: EC2
+    type: F
+    width: 10
+  - name: EC3
+    type: F
+    width: 10
+  - name: EC4
+    type: F
+    width: 10
+  - name: EC5
+    type: F
+    width: 10
+  - name: EC6
+    type: F
+    width: 10
+  - name: EC7
+    type: F
+    width: 10
+  - name: EC8
+    type: F
+    width: 10
+  - name: EC9
+    type: F
+    width: 10
+- card: '5'
+  fields:
+  - name: UK
+    type: F
+    width: 10
+    desc: Activation energy for rate dependent model
+  - name: C1
+    type: F
+    width: 10
+    desc: Exponent pre-factor in rate dependent model
+  - name: C2
+    type: F
+    width: 10
+    desc: Coefficient of drag term in rate dependent model
+  - name: YP
+    type: F
+    width: 10
+    desc: Peierls stress for rate dependent model
+  - name: YA
+    type: F
+    width: 10
+    desc: A thermal yield stress for rate dependent model
+  - name: YM
+    type: F
+    width: 10
+remarks: 'This model is similar in theory to the *MAT_STEINBERG above but with the addition of rate effects. When rate effects
+  are included, the yield stress is given by: σy= {YT(ε̇p, T) + YAf(εp)} G(p, T) G0 . There are two imposed limits on the
+  yield stress. The first condition is on the nonthermal yield stress: YAf(εp) = YA[1 + β(γi+ εp)]n≤Ymax and comes from the
+  limit of the first term in σy being small. In this case YAf(εp) reduces to σ0 ′ from the *MAT_011 material model (see Remark
+  3 of *MAT_011). The second limit is on the thermal part: YT≤YP .'
+related:
+- '*MAT_011'
+- '*MAT_STEINBERG_LUND'
+- '*PART'
+notes: ''

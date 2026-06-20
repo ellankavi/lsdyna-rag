@@ -1,0 +1,42 @@
+keyword: '*MESH_SIZE_SHAPE'
+category: MESH
+pages:
+- 479
+- 482
+purpose: 'Defines a local mesh size in specific zones corresponding to given geometrical shapes (box, sphere, cylinder and
+  polynomial). The solver will automatically apply the conditions specified during the generation of the volume mesh. This
+  zone does not need to be entirely defined in the volume mesh. In the polynomial case, it is recommended to define several
+  zones for a better mesh size control. Remeshing Control Card sets: Add as many remeshing control cards paired with a case
+  card as desired. The input of such pairs ends at the next keyword "*" card.'
+cards:
+- card: '1'
+  fields:
+  - name: SNAME
+    type: A
+    width: 10
+    default: none
+    desc: Shape name. Possibilities include "box", "cylinder", "pol" and "sphere"
+  - name: FORCE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Force to keep the mesh size criteria even after a remeshing is done. EQ.0: Off, mesh size shape will be lost if
+      a remeshing occurs EQ.1: On.'
+  - name: METHOD
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Specifies which method to use when defining the second card. EQ.0: Default, directly input the coordinates. EQ.1:
+      Define the coordinates via the introduction of ICFD_DE- FINE_POINT IDs. The biggest advantage of using this method is
+      that the ICFD_DEFINE_POINTs are allowed to move which allows the user to control how the mesh size area should evolve
+      function of time in cases where there is remeshing. BT/DT Birth and death time of the mesh size area in cases where
+      remeshing occurs.'
+  - name: BT
+    type: F
+    width: 10
+    default: '0.'
+  - name: DT
+    type: F
+    width: 10
+    default: 1.E12
+notes: ''

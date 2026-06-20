@@ -1,0 +1,90 @@
+keyword: '*MAT_ORIENTED_CRACK'
+category: MAT
+pages:
+- 261
+- 263
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density E Young's modulus
+  - name: E
+    type: F
+    width: 10
+    default: none
+  - name: PR
+    type: F
+    width: 10
+    default: none
+    desc: Poisson's ratio
+  - name: SIGY
+    type: F
+    width: 10
+    default: none
+    desc: Yield stress
+  - name: ETAN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Plastic hardening modulus
+  - name: FS
+    type: F
+    width: 10
+    default: none
+    desc: Fracture stress
+  - name: PRF
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Failure or cutoff pressure (≤ 0.0)
+- card: '2'
+  fields:
+  - name: SOFT
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Factor by which the fracture stress is reduced when a crack is coming from failed neighboring element. See remarks.
+  - name: CVELO
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Crack propagation velocity. See remarks.
+remarks: 'This is an isotropic elastic-plastic material which includes a failure model with an oriented crack. The von Mises
+  yield condition is given by: φ= J2 − σy 2 3 , where the second stress invariant, J2, is defined in terms of the deviatoric
+  stress components as J2 = 1 2 sijsij , and the yield stress, σy, is a function of the effective plastic strain, εeff p,
+  and the plastic hardening modulus, Ep: σy= σ0 + Epεeff p . The effective plastic strain is defined as: εeff p= ∫dεeff p
+  t 0 , where dεeff p= √2 3 dεij pdεij p and the plastic tangent modulus is defined in terms of the input tangent modulus,
+  Et, as Ep= EEt E−Et . Pressure in this model is found from evaluating an equation of state. A pressure cutoff can be defined
+  such that the pressure is not allowed to fall below the cutoff value. The oriented crack fracture model is based on a maximum
+  principal stress criterion. When the maximum principal stress exceeds the fracture stress, σf, the element fails on a plane
+  perpendicular to the direction of the maximum principal stress. The normal stress and the two shear stresses on that plane
+  are then reduced to zero. This stress reduction is done according to a delay function that reduces the stresses gradually
+  to zero over a small number of time steps. This delay function procedure is used to reduce the ringing that may otherwise
+  be introduced into the system by the sudden fracture. The number of steps for stress reduction is 20 by default (CVELO =
+  0.0) or it is internally computed if CVELO > 0.0 is given, that is: nsteps = int [ Le CVELO × Δt] , where Le is the characteristic
+  element length and Δt is the time step size. After a tensile fracture, the element will not support tensile stress on the
+  fracture plane, but in compression will support both normal and shear stresses. The orientation of this fracture surface
+  is tracked throughout the deformation and is updated to properly model finite deformation effects. If the maximum principal
+  stress subsequently exceeds the fracture stress in another direction, the element fails isotropically. In this case the
+  element completely loses its ability to support any shear stress or hydrostatic tension, and only compressive hydrostatic
+  stress states are possible. Thus, once isotropic failure has occurred, the material behaves like a fluid. This model is
+  applicable to elastic or elastoplastic materials under significant tensile or shear loading when fracture is expected. Potential
+  applications include brittle materials such as ceramics as well as porous materials such as concrete in cases where pressure
+  hardening effects are not significant. Crack propagation behavior to adjacent elements can be controlled using parameter
+  SOFT for thin, shell-like structures (for example, only 2 or 3 solids over thickness). Additionally, LS-DYNA must know where
+  the plane or solid element midplane is at each integration point for projection of crack plane on this element midplane.
+  Therefore, element numbering must be as shown in Figure M17-1. Currently, only solid element type 1 is supported with that
+  option. 8 1 2 3 4 5 6 7 Figure M17-1. Thin structure (2 elements over thickness) with cracks and necessary element numbering.'
+related:
+- '*MAT_ORIENTED_CRACK'
+- '*PART'
+notes: ''

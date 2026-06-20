@@ -1,0 +1,218 @@
+keyword: '*MAT_DISCRETE_BEAM_POINT_CONTACT'
+category: MAT
+pages:
+- 1317
+- 1322
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density
+  - name: STIFF
+    type: F
+    width: 10
+    default: none
+    desc: ∞ 0.0 0.0 1.0
+  - name: FRIC
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Friction coefficient (dimensionless)
+  - name: DAMP
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Damping factor (dimensionless), in the range 0 to 1. We suggest a value of 0.5.
+  - name: DMXPZ
+    type: F
+    width: 10
+    default: '1020'
+    desc: Displacement limit in positive local z-direction (uplift)
+  - name: LIMPZ
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Action when Node 2 passes DMXPZ: EQ.0: Element is deleted. EQ.1: Further displacement is resisted by stiffness
+      STIFF.'
+- card: '2'
+  fields:
+  - name: DMXPX
+    type: F
+    width: 10
+    default: '1020'
+    desc: Displacement limit in positive local x-direction
+  - name: DMXNX
+    type: F
+    width: 10
+    default: DMXPX DMXPX
+    desc: Displacement limit in negative local x-direction
+  - name: DMXPY
+    type: F
+    width: 10
+    default: DMXPY
+    desc: Displacement limit in positive local y-direction
+  - name: DMXNY
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Displacement limit in negative local y-direction
+  - name: LIMPX
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Action when Node 2 passes DMXPX: EQ.0: Element is deleted. EQ.1: Further displacement is resisted by stiffness
+      STIFF.'
+  - name: LIMNX
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Action when Node 2 passes DMXNX: EQ.0: Element is deleted. EQ.1: Further displacement is resisted by stiffness
+      STIFF.'
+  - name: LIMPY
+    type: F
+    width: 10
+    default: '0.0'
+    desc: 'Action when Node 2 passes DMXPY: EQ.0: Element is deleted. EQ.1: Further displacement is resisted by stiffness
+      STIFF.'
+  - name: LIMNY
+    type: F
+    width: 10
+    desc: 'Action when Node 2 passes DMXNY: EQ.0: Element is deleted. EQ.1: Further displacement is resisted by stiffness
+      STIFF.'
+- card: '3'
+  fields:
+  - name: KROTX
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Rotational stiffness about local x
+  - name: KROTY
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Rotational stiffness about local y
+  - name: KROTZ
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Rotational stiffness about local z
+  - name: TKROT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Time at which rotational stiffness becomes active
+  - name: FBONDH
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Force to break initial bond in plane of contact surface
+  - name: FBONDT
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Force to break initial bond in tension, normal to contact surface
+  - name: DBONDH
+    type: F
+    width: 10
+    default: '1020'
+    desc: Displacement over which bond force in the plane of the contact surface reduces from FBONDH to zero
+  - name: DBONDT
+    type: F
+    width: 10
+    default: '1020'
+    desc: Displacement over which bond force normal to the contact surface reduces from FBONDT to zero
+- card: '4'
+  fields:
+  - name: LCZ
+    type: I
+    width: 10
+    default: '0'
+    desc: Optional load curve
+  - name: DAMPZ
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Viscous damping coefficient in local z-direction (applied in addition to DAMP) (force/velocity units)
+  - name: STIFFH
+    type: F
+    width: 10
+    default: STIFF
+    desc: Elastic stiffness in local x- and y-directions
+  - name: FRMAX
+    type: F
+    width: 10
+    default: ∞
+    desc: Upper limit on friction force
+  - name: DAMPH
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Viscous damping coefficient in local x- and y-directions (applied in addition to DAMP) (force/velocity units).
+  - name: GAP0
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Initial gap in local z-direction (length units)
+  - name: AFAC
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Scale factor applied to all stiffnesses and forces
+remarks: '1. Model Description. This material model simulates contact between a point (Node 2 of the beam element) and an
+  imaginary flat surface which is fixed relative to Node 1. In these remarks we call the imaginary surface the "contact surface"
+  – this does not refer to *CONTACT. The local axes are determined by CID on *SECTION_BEAM. The imaginary surface is in the
+  local xy-plane passing through the initial coordinates of Node 2. The local z-axis points outwards from the surface. The
+  surface translates and rotates with Node 1. SCOOR must be set to -13. The elements may have nonzero length. When Node 2
+  moves in the negative local z-direction relative to Node 1 (penetration into the contact surface), the motion is resisted
+  by stiffness STIFF and the force generated is described here as the contact force. By default, uplift (Node 2 moving in
+  the positive local z-direction relative to Node 1) is not resisted. If uplift greater than DMXPZ occurs, either the element
+  is deleted (if LIMPZ = 0) or further uplift is resisted by STIFF (if LIMPZ = 1). Sliding on the surface (motion of Node
+  2 in the local x- and y-directions) is resisted by friction. The maximum friction force is given by FRIC times the contact
+  force, with an upper limit of FRMAX if that parameter is nonzero. When one of the displacement limits, DMXPX, DMXNX, DMXPY,
+  or DMXNY, is reached, the default behavior is for Node 2 to fall off the edge of the contact surface, and the element is
+  deleted (see Figure M205-1). Optionally, the input fields LIMPX, LIMNX, LIMPY, and LIMNY can be used to change the behavior
+  to "hard limits" using stiffness STIFF – these represent contact with a hard surface perpendicular to the surface on which
+  Node 2 slides. In that case, the limit distances, DMXPX, DMXNX, DMXPY, and DMXNY, represent the initial gap between the
+  point (Node 2) and the hard surface. Optionally, an initial bond strength can be defined. The bond forces are in addition
+  to any contact and friction forces. After breakage of the bond, contact and sliding can continue to occur. If LCZ is defined,
+  compressive loading in the contact direction follows LCZ while unload/reload is linear with stiffness STIFF. The value of
+  STIFF must not be less than the maximum slope of any segment of the curve LCZ. You can also define moment stiffnesses through
+  KROTX, KROTY and KROTZ. Optionally, these stiffnesses can be set to become active at a certain time (TKROT). If TKROT is
+  nonzero, the moment stiffness will be zero before that time and during any dynamic relaxation. If TKROT is left zero, the
+  moment stiffness will be active from the start of the analysis including during dynamic relaxation. Damping is applied to
+  the force normal to the surface, to the bond forces, and to any forces generated by "hard limits" (LIMPX etc.), but not
+  to sliding. Two damping methods are available: DAMP and DAMPZ/DAMPH. DAMP is recommended for general use where the exact
+  amount of damping is unimportant, and the requirement is simply to remove unwanted oscillations. DAMPZ and DAMPH are available
+  for cases where particular values of viscous damping coefficient are required. When LCZ is also defined and the response
+  is following the load curve (meaning not during unloading/reloading), the damping coefficient DAMPZ is scaled to the ratio
+  of the slope of LCZ to STIFF. The slope of LCZ is the gradient at the current point on the load curve. 2. *SECTION_BEAM
+  Input. Note on values for *SECTION_BEAM: a) Set ELFORM to 6 (discrete beam) Node 1 Node 2, sliding on plane Plane fixed
+  relative to Node 1 By default, the discrete element is deleted when Node 2 reaches one of the displacement limits. Node
+  1 Node 2, sliding on plane Plane fixed relative to Node 1 Alternatively, Node 2 can reach a hard limit at the edge of the
+  plane. Hard limit Figure M205-1. Illustration of the two different actions that can be applied to the element when Node
+  2 reaches the edge of the plane. The left schematic depicts the default behavior in which the element is deleted when Node
+  2 reaches the edge. The right image illustrates Node 2 reaching a hard limit. When it reaches this limit, a contact force
+  is applied. b) CID can be left blank if the contact surface is aligned in the global XY- plane, otherwise a coordinate system
+  should be referenced. c) SCOOR must be set to -13. 3. Output. Beam "axial" or "X" force is the force in the local x-direction.
+  "Shear-Y" or "Y" force is the force in the local y-direction. "Shear-Z" or "Z" force is the force in the local z-direction,
+  normal to the contact surface. Other output is written to the d3plot and d3thdt files in the places where post-processors
+  expect to find the stress and strain at the first integration point for integrated beams: Integration Point Post-Processing
+  Data Component Actual Meaning 1 Axial stress Displacement in the local x-direction 1 XY shear stress Displacement in the
+  local y-direction 1 ZX shear stress Displacement in the local z-direction 1 Plastic strain Minimum overlap, meaning the
+  minimum value so far during the analysis of the remaining displacement before Node 2 falls of the surface in the x- or y-directions
+  1 Axial strain Bond damage'
+related:
+- '*CONTACT'
+- '*MAT_DISCRETE_BEAM_POINT_CONTACT'
+- '*PART'
+- '*SECTION_BEAM'
+notes: ''

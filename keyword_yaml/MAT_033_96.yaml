@@ -1,0 +1,147 @@
+keyword: '*MAT_033_96'
+category: MAT
+pages:
+- 345
+- 349
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density E Young's modulus, E
+  - name: E
+    type: F
+    width: 10
+  - name: PR
+    type: F
+    width: 10
+    desc: Poisson's ratio,ν K k, strength coefficient or a in Voce (see remarks below)
+  - name: K
+    type: F
+    width: 10
+- card: '2'
+  fields:
+  - name: E0
+    type: F
+    width: 10
+    desc: ε0, strain corresponding to the initial yield or b in Voce (see remarks below) N n, hardening exponent for yield
+      strength or c in Voce
+  - name: N
+    type: F
+    width: 10
+  - name: ESR0
+    type: F
+    width: 10
+    desc: εSR0, in power law rate sensitivity M m, exponent for strain rate effects
+  - name: M
+    type: F
+    width: 10
+  - name: HARD
+    type: F
+    width: 10
+    desc: 'Hardening option: LT.0.0: Absolute value defines the load curve ID EQ.1.0: Power law EQ.2.0: Voce A Flow potential
+      exponent'
+  - name: A
+    type: F
+    width: 10
+- card: '3'
+  fields:
+  - name: C1
+    type: F
+    width: 10
+    desc: c1, see remarks below
+  - name: C2
+    type: F
+    width: 10
+    desc: c2, see remarks below
+  - name: C3
+    type: F
+    width: 10
+    desc: c3, see remarks below
+  - name: C4
+    type: F
+    width: 10
+    desc: c4, see remarks below
+  - name: AX
+    type: F
+    width: 10
+    desc: ax, see remarks below
+  - name: AY
+    type: F
+    width: 10
+    desc: ay, see remarks below
+  - name: AZ0
+    type: F
+    width: 10
+    desc: az0, see remarks below
+  - name: AZ1
+    type: F
+    width: 10
+    desc: az1, see remarks below
+- card: '4'
+  fields:
+  - name: AOPT
+    type: F
+    width: 10
+    desc: 'Material axes option: EQ.0.0: Locally orthotropic with material axes determined by element nodes 1, 2, and 4, as
+      with *DEFINE_COORDI- NATE_NODES, and then rotated about the shell element normal by an angle BETA EQ.2.0: Globally orthotropic
+      with material axes determined by vectors defined below, as with *DEFINE_COORDI-'
+  - name: BETA
+    type: F
+    width: 10
+    desc: Material angle in degrees for AOPT = 0 and 3. BETA may be overridden on the element card; see *ELEMENT_SHELL_BETA.
+- card: '5'
+  fields:
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+- card: '6'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+  - name: V2
+    type: F
+    width: 10
+  - name: V3
+    type: F
+    width: 10
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+remarks: 'The yield stress σy is defined three ways. The first, the Swift equation, is given in terms of the input constants
+  as: σy= k(ε0 + εp)n( ε̇ εSR0 ) m . The second, the Voce equation, is defined as: σy= a−be−cεp. The third option is to give
+  a load curve ID that defines the yield stress as a function of effective plastic strain. The yield function Φ is defined
+  as: Φ = α1|s1 −s2|a+ α2∣s2 −s3∣a+ α3∣s3 −s1∣a= 2σy a , Here si is a principle component of the deviatoric stress tensor.
+  In vector notation: s= Lσ , where L is given as L= ⎣ ⎢⎢⎢⎢⎢⎢⎢⎡ c2 + c3 3 −c3 3 −c2 3 0 −c3 3 c3 + c1 3 −c1 3 0 −c2 3 −c1
+  3 c1 + c2 3 0 0 0 0 c4⎦ ⎥⎥⎥⎥⎥⎥⎥⎤ A coordinate transformation relates the material frame to the principle directions of s
+  is used to obtain the αk coefficients consistent with the rotated principle axes: αk= αxp1k 2 + αyp2k 2 + αzp3k 2 αz= αz0cos2(2β)
+  + αz1sin2(2β) where pij are components of the transformation matrix. The angle β defines a measure of the rotation between
+  the frame of the principal value of s and the principal anisotropy axes.'
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_SHELL_BETA'
+- '*MAT_BARLAT_YLD96'
+- '*PART'
+notes: ''

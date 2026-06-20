@@ -1,0 +1,71 @@
+keyword: '*LOAD_SEGMENT_SET_NONUNIFORM'
+category: LOAD
+pages:
+- 2881
+- 2883
+purpose: Apply the traction load over one triangular or quadrilateral segment defined by three or four nodes. The pressure
+  and node numbering convention follows Figure 29-11.
+cards:
+- card: '1'
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    default: none
+    desc: Segment set ID.
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: 'Load curve ID (see *DEFINE_CURVE) or function ID (see *DEFINE_FUNCTION). The seven arguments for the function are
+      current time minus the birth time, the current x, y, and z coordinates, and the initial x, y, and z coordinates. LT.0:
+      Applies to 3, 4, 6 and 8-noded segment sets. With this option the load becomes a follower load, meaning that the direction
+      of the load is constant with respect to the local segment coordinate system. The local coordinate system for edge load,
+      see ELTYPE, is shown in Figure 29-13.'
+  - name: SF
+    type: F
+    width: 10
+    default: '1.'
+    desc: Load curve scale factor
+  - name: AT
+    type: F
+    width: 10
+    default: '0.'
+    desc: Arrival/birth time for pressure.
+  - name: DT
+    type: F
+    width: 10
+    default: '1016'
+    desc: Death time for pressure.
+  - name: ELTYPE
+    type: A
+    width: 10
+    default: see_below
+    desc: 'Optional edge loading type. If left blank, pressure on the segment will be applied. EQ.EF1: Distributed force per
+      unit length along edge 1, Figure 29-13. EQ.EF2: Distributed force per unit length along edge 2, Edge 1 Edge 2 Edge 4
+      Edge 3 x y z z z z x x x y y y'
+- card: '2'
+  fields:
+  - name: CID
+    type: I
+    width: 10
+    default: '0'
+    desc: Coordinate system ID V1, V2, V3 Vector direction cosines relative to the coordinate system CID defining the direction
+      of the traction loading. Note that for LCID < 0 this vector rotates with the geometry of the segment.
+  - name: V1
+    type: F
+    width: 10
+    default: none
+  - name: V2
+    type: F
+    width: 10
+    default: none
+  - name: V3
+    type: F
+    width: 10
+    default: none
+related:
+- '*DEFINE_CURVE'
+- '*DEFINE_FUNCTION'
+- '*LOAD'
+notes: ''

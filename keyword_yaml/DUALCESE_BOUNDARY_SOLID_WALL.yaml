@@ -1,0 +1,108 @@
+keyword: '*DUALCESE_BOUNDARY_SOLID_WALL'
+category: DUALCESE
+pages:
+- 151
+- 153
+purpose: Define a solid wall boundary condition (SBC) for the dual CESE compressible flow solver. This boundary condition
+  can be applied at a solid boundary that is the physical boundary for the flow field. For inviscid flow, this will be a slip
+  boundary condition; while for viscous flows, it is a no-slip boundary condition.
+cards:
+- card: 1b
+  fields:
+  - name: MSURF_S
+    type: I
+    width: 10
+    default: none
+    desc: Identifier of a set of mesh surface part IDs created with a *LSO_- ID_SET card, where each mesh surface part ID
+      in the set is referenced in *MESH_SURFACE_ELEMENT cards.
+  - name: LCID
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Load curve ID to define this solid wall boundary movement If OPTION2 = <BLANK>:'
+  - name: Vx
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Vy
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Vz
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Nx
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Ny
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Nz
+    type: F
+    width: 10
+    default: '0.0'
+- card: 1c
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    default: none
+    desc: Segment set ID created with *DUALCESE_SEGMENTSET.
+  - name: LCID
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Load curve ID to define this solid wall boundary movement If OPTION2 = <BLANK>:'
+  - name: Vx
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Vy
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Vz
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Nx
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Ny
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Nz
+    type: F
+    width: 10
+    default: '0.0'
+- card: '2'
+  fields:
+  - name: Nx
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Ny
+    type: F
+    width: 10
+    default: '0.0'
+  - name: Nz
+    type: F
+    width: 10
+    default: '0.0'
+remarks: 1. In this solid-wall condition (SBC), the boundary movement can only be in the tangential direction of the wall
+  and should not affect the fluid domain size and mesh during the calculation, otherwise an FSI or moving mesh solver should
+  be used. Also, this moving SBC only affects viscous flows (no-slip BC). 2. If LCID = 0 and Vx = Vy = Vz = 0.0 (default),
+  this will be a regular solid wall BC. 3. For rotating SBC, LCID > 0 must be used to define the rotating speed frequency
+  (Hz). Also, in the 2D case, (Nx, Ny, Nz) does not need to be defined because it is not needed.
+related:
+- '*DUALCESE_ELE2D'
+- '*DUALCESE_ELE3D'
+- '*DUALCESE_SEGMENTSET'
+- '*LSO'
+- '*MESH_SURFACE_ELEMENT'
+notes: ''

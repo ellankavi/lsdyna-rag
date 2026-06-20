@@ -1,0 +1,69 @@
+keyword: '*ICFD_MODEL_NONNEWT'
+category: ICFD
+pages:
+- 443
+- 446
+purpose: Specify a non-newtonian model or a viscosity law that can associated to a fluid material.
+cards:
+- card: '1'
+  fields:
+  - name: NNMOID
+    type: I
+    width: 10
+    default: none
+    desc: Non-Newtonian Model ID.
+  - name: NNID
+    type: I
+    width: 10
+    default: none
+    desc: 'Non-Newtonian fluid model type : EQ.1 : Power-Law model EQ.2 : Carreau model EQ.3 : Cross model EQ.4 : Herschel-Bulkley
+      model EQ.5 : Cross II model EQ.6 : Sutherland formula for temperature dependent viscosity EQ.7 : Power-Law for temperature
+      dependent viscosity EQ.8 : Viscosity defined by Load Curve ID or Function ID'
+- card: '2'
+  fields:
+  - name: K
+    type: F
+    width: 10
+    default: '0.0'
+  - name: N
+    type: F
+    width: 10
+    default: '0.0'
+  - name: MUMIN
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Minimum acceptable viscosity value if NNID = 1. Infinite Shear Viscosity if NNID = 2,5.Yielding viscosity if NNID
+      = 4.Not used if NNID = 3,6,7,8.
+  - name: LAMBDA
+    type: F
+    width: 10
+    default: 1.e30
+    desc: Maximum acceptable viscosity value if NNID = 1. Time constant if NNID = 2, 3, 5. Yield Stress Threshold if NNID
+      = 4.Sutherland constant if NNID = 6. Not used if NNID = 7,8.
+  - name: ALPHA
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Activation energy if NNID = 1, 2. Not used if NNID = 3,4,5,6,7,8.
+  - name: TALPHA
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Reference temperature if NNID = 2. Not used if NNID = 1,3,4,5,6,7,8
+remarks: '1. For the Non-Newtonian models, the viscosity is expressed as : a) POWER-LAW : μ= kγ̇n−1eαT0 T ⁄ μmin< μ< μmax
+  With k the consistency index, n the power law index, α the activation energy, T0 the initial temperature, T the temperature
+  at any given time t, μmin the minimum acceptable viscosity and μmax the maximum acceptable viscosity. b) CARREAU : μ= μ∞+
+  (μ0 −μ∞)[1 + (H(T)γ̇λ)2] (n−1) 2 ⁄ H(T) = exp[α( 1 T−T0 − 1 Tα−T0 )] With μ∞ the infinite shear viscosity, μ0 the zero shear
+  viscosity, n the power law index, λ a time constant, α the activation energy, T0 the initial temperature, T the temperature
+  at any given time t and Tα the reference temperature at which H(T) = 1. c) CROSS : μ= μ0 1 + (λγ̇)1−n With μ0 the zero shear
+  viscosity, n the power law index and λ a time constant. d) HERSCHEL-BULKLEY : μ= μ0 if (γ̇ < τ0 μ0 ⁄ ) μ= τ0 + k[γ̇n−(τ0
+  μ0 ⁄ )n] γ̇ With k the consistency index, τ0 the Yield stress threshold, μ0 the yielding viscosity and n the power law index.
+  e) CROSS II : μ= μ∞+ μ0 −μ∞ 1 + (λγ̇)n With μ0 the zero shear viscosity, μ∞ the infinite shear viscosity, n the power law
+  index and λ a time constant. 2. For the temperature dependent viscosity models, the viscosity is expressed as : a) SUTHERLAND''s
+  LAW : μ= μ0( T T0 )3/2 T0 + S T+ S With μ0 a reference viscosity, T0 the initial temperature (which therefore must not be
+  0.), T the temperature at any given time t and S Sutherland''s constant. b) POWER LAW : μ= μ0( T T0 )n With μ0 a reference
+  viscosity, T0 the initial temperature (which therefore must not be 0.), T the temperature at any given time t and n the
+  power law index. 3. For NNID = 8, a load curve function of time, a curve function or a function can be used. If it references
+  a DEFINE_FUNCTION, the following arguments are allowed f(x, y, z, vx, vy, vz, temp , pres, shear, time).'
+notes: ''

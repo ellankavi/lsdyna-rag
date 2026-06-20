@@ -1,0 +1,226 @@
+keyword: '*MAT_RHT'
+category: MAT
+pages:
+- 1709
+- 1717
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A8
+    width: 10
+    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: SHEAR
+    type: F
+    width: 10
+    desc: Elastic shear modulus
+  - name: ONEMPA
+    type: F
+    width: 10
+    desc: 'Unit conversion factor defining 1 MPa in the pressure units used. It can also be used for automatic generation
+      of material parameters for a given compressive strength (see remarks). EQ.0: defaults to 1.0 EQ.-1: parameters generated
+      in m, s and kg (Pa) EQ.-2: parameters generated in mm, s and tonne (MPa) EQ.-3: parameters generated in mm, ms and kg
+      (GPa) EQ.-4: parameters generated in in, s and dozens of slugs (psi) EQ.-5: parameters generated in mm, ms and g (MPa)
+      EQ.-6: parameters generated in cm, μs and g (Mbar) EQ.-7: parameters generated in mm, ms and mg (kPa)'
+  - name: EPSF
+    type: F
+    width: 10
+    desc: Eroding plastic strain (default is 2.0)
+  - name: B0
+    type: F
+    width: 10
+    desc: Parameter for polynomial EOS
+  - name: B1
+    type: F
+    width: 10
+    desc: Parameter for polynomial EOS
+  - name: T1
+    type: F
+    width: 10
+    desc: Parameter for polynomial EOS
+- card: '2'
+  fields:
+  - name: A
+    type: F
+    width: 10
+  - name: N
+    type: F
+    width: 10
+  - name: FC
+    type: F
+    width: 10
+    desc: Compressive strength FS* Relative shear strength FT* Relative tensile strength
+  - name: FS*
+    type: F
+    width: 10
+  - name: FT*
+    type: F
+    width: 10
+  - name: Q0
+    type: F
+    width: 10
+    desc: Lode angle dependence factor
+  - name: B
+    type: F
+    width: 10
+  - name: T2
+    type: F
+    width: 10
+    desc: Parameter for polynomial EOS
+- card: '3'
+  fields:
+  - name: E0C
+    type: F
+    width: 10
+    desc: Reference compressive strain rate
+  - name: E0T
+    type: F
+    width: 10
+    desc: Reference tensile strain rate
+  - name: EC
+    type: F
+    width: 10
+    desc: Break compressive strain rate
+  - name: ET
+    type: F
+    width: 10
+    desc: Break tensile strain rate
+  - name: BETAC
+    type: F
+    width: 10
+    desc: Compressive strain rate dependence exponent (optional)
+  - name: BETAT
+    type: F
+    width: 10
+    desc: Tensile strain rate dependence exponent (optional)
+  - name: PTF
+    type: F
+    width: 10
+    desc: Pressure influence on plastic flow in tension (default is 0.001)
+- card: '4'
+  fields:
+  - name: GC*
+    type: F
+    width: 10
+  - name: GT*
+    type: F
+    width: 10
+  - name: XI
+    type: F
+    width: 10
+    desc: Shear modulus reduction factor
+  - name: D1
+    type: F
+    width: 10
+    desc: Damage parameter
+  - name: D2
+    type: F
+    width: 10
+    desc: Damage parameter
+  - name: EPM
+    type: F
+    width: 10
+    desc: Minimum damaged residual strain
+  - name: AF
+    type: F
+    width: 10
+    desc: Residual surface parameter
+  - name: NF
+    type: F
+    width: 10
+    desc: Residual surface parameter
+- card: '5'
+  fields:
+  - name: GAMMA
+    type: F
+    width: 10
+    desc: Gruneisen gamma
+  - name: A1
+    type: F
+    width: 10
+    desc: Hugoniot polynomial coefficient
+  - name: A2
+    type: F
+    width: 10
+    desc: Hugoniot polynomial coefficient
+  - name: A3
+    type: F
+    width: 10
+    desc: Hugoniot polynomial coefficient
+  - name: PEL
+    type: F
+    width: 10
+    desc: Crush pressure
+  - name: PCO
+    type: F
+    width: 10
+    desc: Compaction pressure
+  - name: NP
+    type: F
+    width: 10
+    desc: Porosity exponent
+  - name: ALPHA0
+    type: F
+    width: 10
+remarks: 'In the RHT model, the shear and pressure part is coupled in which the pressure is described by the Mie-Gruneisen
+  form with a polynomial Hugoniot curve and a p-α compaction relation. For the compaction model, we define a history variable
+  representing the porosity α that is initialized to α0 > 1. This variable represents the current fraction of density between
+  the matrix material and the porous concrete and will decrease with increasing pressure, that is, the reference density is
+  expressed as αρ. The evolution of this variable is given as α(t) = max ⎝ ⎜⎛1, min ⎩{⎨ {⎧ α0, mins≤t ⎣ ⎢⎡1 + (α0 −1) ( pcomp
+  −p(s) pcomp −pel ) N ⎦ ⎥⎤ ⎭}⎬ }⎫ ⎠ ⎟⎞ , where p(t) indicates the pressure at time t. This expression also involves the initial
+  pore crush pressure pel, compaction pressure pcomp and porosity exponent N. For later use, we define the cap pressure, or
+  current pore crush pressure, as pc= pcomp −(pcomp −pel) ( α−1 α0 −1) 1 N ⁄ . The remainder of the pressure (EOS) model is
+  given in terms of the porous density ρ and specific internal energy e (with respect to the porous density). Depending on
+  user inputs, it is either governed by (B0 > 0) p(ρ, e) = 1 α{(B0 + B1η)αρe+ A1η+ A2η2 + A3η3 η> 0 B0αρe+ T1η+ T2η2 η< 0
+  or (B0 = 0) p(ρ, e) = Γρe+ 1 αpH(η) [1 −1 2 Γη] pH(η) = A1η+ A2η2 + A3η3 together with η(ρ) = αρ α0ρ0 −1 . For the shear
+  strength description we use p∗= p fc as the pressure normalized with the compressive strength parameter. We also use s to
+  denote the deviatoric stress tensor and ε̇p the plastic strain rate. The effective plastic strain is thus denoted εp and
+  can be viewed as such in the post processor of choice. For a given stress state and rate of loading, the elastic-plastic
+  yield surface for the RHT model is given by σy(p∗, s, ε̇p, εp ∗) = fcσy ∗(p∗, Fr(ε̇p, p∗), εp ∗)R3(θ, p∗) and is the composition
+  of two functions and the compressive strength parameter fc. The first describes the pressure dependence for principal stress
+  conditions σ1 < σ2 = σ3 and is expressed in terms of a failure surface and normalized plastic strain as σy ∗(p∗, Fr, εp
+  ∗) = σf ∗(p∗ γ, Fr) γ with γ= εp ∗+ (1 −εp ∗)FeFc . The failure surface is given as σf ∗(p∗, Fr) = ⎩{{{{{{{{{{{⎨ {{{{{{{{{{{⎧
+  A ⎣ ⎢⎡p∗−Fr 3 + (A Fr ) −1 n ⁄ ⎦ ⎥⎤ n Frfs ∗ Q1 + 3p∗(1 −fs ∗ Q1 ) Frfs ∗ Q1 −3p∗( 1 Q2 − fs ∗ Q1ft ∗) 0 3p∗≥Fr Fr> 3p∗≥0
+  0 > 3p∗> 3pt ∗ 3pt ∗> 3p∗ in which pt ∗ is the failure cut-off pressure pt ∗= FrQ2fs ∗ft ∗ 3(Q1ft ∗−Q2fs∗) , Fr is a dynamic
+  increment factor, and Q1 = R3 (π 6 , 0) Q2 = Q(p∗) In these expressions, ft ∗ and fs ∗ are the tensile and shear strength
+  of the concrete relative to the compressive strength fc and the Q values are introduced to account for the tensile and shear
+  meridian dependence. Further details are given in the following. To describe reduced strength on shear and tensile meridian
+  the factor R3(θ, p∗) = 2(1 −Q2)cosθ+ (2Q−1)√4(1 −Q2)cos2θ+ 5Q2 −4Q 4(1 −Q2)cos2θ+ (1 −2Q)2 is introduced, where θ is the
+  Lode angle given by the deviatoric stress tensor s as cos 3θ= 27 det(s) 2σ̅̅̅̅(s)3 σ̅̅̅̅(s) = √3 2 s: s The maximum reduction
+  in strength is given as a function of relative pressure Q= Q(p∗) = Q0 + Bp∗ . Finally, the strain rate dependence is given
+  by Fr(ε̇p, p∗) = ⎩{{{⎨ {{{⎧ Fr c 3p∗≥Fr c Fr c−3p∗−Fr c Frc+ Frtft ∗(Fr t−Fr c) Fr c> 3p∗≥−Fr tft ∗ Fr t −Fr tft ∗> 3p∗
+  in which Fr c t(ε̇p) = ⎩{{{⎨ {{{⎧ ⎝ ⎜⎜⎛ε̇p ε̇0 ct ⁄ ⎠ ⎟⎟⎞ βct ⁄ ε̇p ct ⁄ ≥ε̇p γc t√ε̇p 3 ε̇p> ε̇p ct ⁄ . The parameters
+  involved in these expressions are given as (fc is in MPa below) βc= 4 20 + 3fc βt= 2 20 + fc and γc/t is determined from
+  continuity requirements, but it is also possible to choose the rate parameters via inputs. The elastic strength parameter
+  used above is given by Fe(p∗) = ⎩{{{{⎨ {{{{⎧ gc ∗ 3p∗≥Fr cgc ∗ gc ∗− 3p∗−Fr cgc ∗ Frcgc∗+ Frtgt ∗ft ∗(gt ∗−gc ∗) Fr cgc
+  ∗> 3p∗≥−Fr tgt ∗ft ∗ gt ∗ −Fr tgt ∗ft ∗> 3p∗ while the cap of the yield surface is represented by Fc(p∗) = ⎩{{{⎨ {{{⎧ 0
+  p∗≥pc ∗ √1 −(p∗−pu∗ pc∗−pu∗) 2 pc ∗> p∗≥pu ∗ 1 pu ∗> p∗ where pc ∗= pc fc pu ∗= Fr cgc ∗ 3 + G∗εp fc The hardening behavior
+  is described linearly with respect to the plastic strain, where εp ∗= min ⎝ ⎜⎛εp εph, 1 ⎠ ⎟⎞ εp y= σy(p∗, s, ε̇p, εp ∗)(1
+  −FeFc) γ3G∗ here G∗= ξG where G is the shear modulus of the virgin material and ξ is a reduction factor representing the
+  hardening in the model. When hardening states reach the ultimate strength of the concrete on the failure surface, damage
+  is accumulated during further inelastic loading controlled by plastic strain. To this end, the plastic strain at failure
+  is given as εp f= ⎩{{{{⎨ {{{{⎧ D1[p∗−(1 −D)pt ∗]D2 p∗≥(1 −D)pt ∗+ ( εp m D1 ) 1 D2 ⁄ εp m (1 −D)pt ∗+ ( εp m D1 ) 1 D2 ⁄
+  > p∗ The damage parameter is accumulated with plastic strain according to D= ∫ dεp εp f εp εph and the resulting damage
+  surface is given as σd(p∗, s, ε̇p) = ⎩{{{⎨ {{{⎧σy(p∗, s, ε̇p, 1)(1 −D) + Dfcσr ∗(p∗) σy(p∗, s, ε̇p, 1) (1 −D−p∗ pt ∗) 0
+  ≤p∗ (1 −D)pt ∗≤p∗< 0 where σr ∗(p∗) = Af{p∗}nf . Plastic flow occurs in the direction of deviatoric stress, meaning ε̇p~s
+  , but for tension there is an option to set the parameter PFC to a number corresponding to the influence of plastic volumetric
+  strain. If λ≤1 is used to denote this parameter, then for the special case of λ= 1 ε̇p~s−pI . This was introduced to reduce
+  noise in tension that was observed on some test problems. A failure strain can be used to erode elements with severe deformation
+  which by default is set to 200%. For simplicity, automatic generation of material parameters is available using ONEMPA <
+  0; no other parameters are needed. If FC = 0 then the 35 MPa strength concrete in Riedel (2004) is generated in the units
+  specified by the value of ONEMPA. For FC > 0 FC then specifies the actual strength of the concrete in the units specified
+  by the value of ONEMPA. The other parameters are generated by interpolating between the 35 MPa and 140 MPa strength concretes
+  as presented in Riedel (2004). Any automatically generated parameter may be overridden by the user; one of these parameters
+  may be the initial porosity ALPHA0 of the concrete. For post-processing, the following history variables may be of interest:
+  History Variable Description 2 Internal energy per volume (ρe) 3 Porosity value (α) 4 Damage value (D) or as an alternative
+  use a material history list *DEFINE_MATERIAL_HISTORIES Properties Label Attributes Description Damage - - - - Damage value
+  D'
+related:
+- '*DEFINE_MATERIAL_HISTORIES'
+- '*MAT_RHT'
+notes: ''

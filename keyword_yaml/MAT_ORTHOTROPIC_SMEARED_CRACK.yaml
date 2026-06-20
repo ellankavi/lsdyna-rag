@@ -1,0 +1,166 @@
+keyword: '*MAT_ORTHOTROPIC_SMEARED_CRACK'
+category: MAT
+pages:
+- 894
+- 898
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density.
+  - name: EA
+    type: F
+    width: 10
+    desc: Young's modulus in a-direction, Ea
+  - name: EB
+    type: F
+    width: 10
+    desc: Young's modulus in b-direction, Eb
+  - name: EC
+    type: F
+    width: 10
+    desc: Young's modulus in c-direction, Ec
+  - name: PRBA
+    type: F
+    width: 10
+    desc: Poisson's ratio ba, νba
+  - name: PRCA
+    type: F
+    width: 10
+    desc: Poisson's ratio ca, νca
+  - name: PRCB
+    type: F
+    width: 10
+    desc: Poisson's ratio cb, νcb
+- card: '2'
+  fields:
+  - name: UINS
+    type: F
+    width: 10
+    desc: Ultimate interlaminar normal stress
+  - name: UISS
+    type: F
+    width: 10
+    desc: Ultimate interlaminar shear stress
+  - name: CERRMI
+    type: F
+    width: 10
+    desc: Critical energy release rate mode I
+  - name: CERRMII
+    type: F
+    width: 10
+    desc: Critical energy release rate mode II
+  - name: IND
+    type: I
+    width: 10
+    desc: 'Interlaminar normal direction: EQ.1.0: Along local a-axis EQ.2.0: Along local b-axis EQ.3.0: Along local c-axis'
+  - name: ISD
+    type: I
+    width: 10
+    desc: 'Interlaminar shear direction : EQ.4.0: Along local ab-axis EQ.5.0: Along local bc-axis EQ.6.0: Along local ca-axis'
+- card: '3'
+  fields:
+  - name: GAB
+    type: F
+    width: 10
+    desc: Shear modulus ab, Gab
+  - name: GBC
+    type: F
+    width: 10
+    desc: Shear modulus bc, Gbc
+  - name: GCA
+    type: F
+    width: 10
+    desc: Shear modulus ca, Gca
+  - name: AOPT
+    type: F
+    width: 10
+    desc: 'Material axes option (see Figure M2-1): EQ.0.0: Locally orthotropic with material axes determined by'
+- card: '4'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+  - name: YP
+    type: F
+    width: 10
+  - name: ZP
+    type: F
+    width: 10
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+  - name: MACF
+    type: I
+    width: 10
+    desc: 'Material axes change flag for brick elements: EQ.1: No change (default) EQ.2: Switch material axes a and b. EQ.3:
+      Switch material axes a and c. EQ.4: Switch material axes b and c. V1 V2 V3 Define components of vector v for AOPT =
+      3 and 4.'
+- card: '5'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+  - name: V2
+    type: F
+    width: 10
+  - name: V3
+    type: F
+    width: 10
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+  - name: BETA
+    type: F
+    width: 10
+    desc: Material angle in degrees for AOPT = 3. It may be overridden on the element card; see *ELEMENT_SOLID_ORTHO.
+  - name: REF
+    type: F
+    width: 10
+    desc: 'Use reference geometry to initialize the stress tensor. The reference geometry is defined by the keyword *INITIAL_FOAM_-
+      REFERENCE_GEOMETRY. EQ.0.0: Off EQ.1.0: On'
+remarks: 'This is an orthotropic material with optional delamination failure for brittle composites. The elastic formulation
+  is identical to the DYNA3D model that uses total strain formulation. The constitutive matrix C that relates to global components
+  of stress to the global components of strain is defined as: C = TTCLT where T is the transformation matrix between the local
+  material coordinate system and the global system and CLis the constitutive matrix defined in terms of the material constants
+  of the local orthogonal material axes a, b, and c (see DYNA3D use manual). Failure is described using linear softening stress
+  strain curves for the interlaminar normal and interlaminar shear directions. The current implementation for failure is essentially
+  two-dimensional. Damage can occur in the interlaminar normal direction and a single interlaminar shear direction. The orientation
+  of these directions with respect to the principal material directions must be specified by the user. Based on specified
+  values for the ultimate stress and the critical energy release rate bounding surfaces are defined as fn= σn−σ̅̅̅̅n(εn) fs=
+  σs−σ̅̅̅̅s(εs) where the subscripts n and s refer to the normal and shear component. If stresses exceed the bounding surfaces,
+  inelastic straining occurs. The ultimate strain is obtained by relating the crack growth energy and the dissipated energy.
+  For solid elements with a single integration point it can be derived to obtain εi,ult = 2GiA Vσi,ult with Gi as the critical
+  energy release rate, V as the element volume, A as the area perpendicular to the active normal direction and σi, ult as
+  the ultimate stress. For the normal component failure can only occur under tensile loading. For the shear component the
+  behavior is symmetric around zero. The resulting stress bounds are depicted in Figure M132-1. Unloading is modeled with
+  a Secant stiffness. τult τ -τult εs εn σn σn,ult Figure M132-1. Shows stress bounds for the active normal component (left)
+  and the archive shear component (right).'
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_SOLID_ORTHO'
+- '*INITIAL_FOAM'
+- '*PART'
+notes: ''

@@ -1,0 +1,129 @@
+keyword: '*ALE_REFERENCE_SYSTEM_SWITCH'
+category: ALE
+pages:
+- 583
+- 584
+purpose: Time-dependent switching between the reference system types for ALE geometric entities. Multiple switches can occur
+  during the simulation. See PRTYPE in *ALE_REFERENCE_SYSTEM_GROUP. This command is required only when PRTYPE = 6 in *ALE_REFERENCE_SYSTEM_GROUP.
+  See Example 2 in the *ALE_- REFERENCE_SYSTEM_GROUP.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    default: none
+    desc: Switch list ID; see *ALE_REFERENCE_SYSTEM_GROUP. T1, ..., T7 Times for switching reference system type. By default,
+      the reference system TYPE1 occurs between time = 0.0 and time = T1, and TYPE2 occurs between time = T1 and time = T2,
+      etc. TYPE1, ...,
+- card: '2'
+  fields:
+  - name: T1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: T2
+    type: F
+    width: 10
+    default: '0.0'
+  - name: T3
+    type: F
+    width: 10
+    default: '0.0'
+  - name: T4
+    type: F
+    width: 10
+    default: '0.0'
+  - name: T5
+    type: F
+    width: 10
+    default: '0.0'
+  - name: T6
+    type: F
+    width: 10
+    default: '0.0'
+  - name: T7
+    type: F
+    width: 10
+    default: '0.0'
+- card: '3'
+  fields:
+  - name: TYPE1
+    type: I
+    width: 10
+    default: '0'
+  - name: TYPE2
+    type: I
+    width: 10
+    default: '0'
+  - name: TYPE3
+    type: I
+    width: 10
+    default: '0'
+  - name: TYPE4
+    type: I
+    width: 10
+    default: '0'
+  - name: TYPE5
+    type: I
+    width: 10
+    default: '0'
+  - name: TYPE6
+    type: I
+    width: 10
+    default: '0'
+  - name: TYPE7
+    type: I
+    width: 10
+    default: '0'
+  - name: TYPE8
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Reference system types (also see PRTYPE under *ALE_REFER- ENCE_SYSTEM_GROUP): EQ.0: Eulerian EQ.1: Lagrangian EQ.2:
+      Normal ALE mesh smoothing EQ.3: Prescribed motion following load curves; see *ALE_REF- ERENCE_SYSTEM_CURVE. EQ.4: Automatic
+      mesh motion following mass weighted average velocity in ALE mesh EQ.5: Automatic mesh motion following a local coordinate
+      system defined by three user defined nodes; see *ALE_- REFERENCE_SYSEM_NODE. ID1, ..., ID8 The corresponding PRID parameters
+      supporting each PRTYPE used during the simulation.'
+- card: '4'
+  fields:
+  - name: ID1
+    type: I
+    width: 10
+    default: none
+  - name: ID2
+    type: I
+    width: 10
+    default: none
+  - name: ID3
+    type: I
+    width: 10
+    default: none
+  - name: ID4
+    type: I
+    width: 10
+    default: none
+  - name: ID5
+    type: I
+    width: 10
+    default: none
+  - name: ID6
+    type: I
+    width: 10
+    default: none
+  - name: ID7
+    type: I
+    width: 10
+    default: none
+  - name: ID8
+    type: I
+    width: 10
+    default: none
+remarks: 1. Switching Time. The beginning time is assumed to be t = 0.0, and the starting PRTYPE is TYPE1. So at T1, the 1st
+  switching time, PRTYPE is switched from TYPE1 to TYPE2, and so forth. This option can be complex in nature, so it is seldom
+  applied.
+related:
+- '*ALE_REF'
+- '*ALE_REFER'
+- '*ALE_REFERENCE_SYSTEM_GROUP'
+notes: ''

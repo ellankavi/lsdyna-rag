@@ -1,0 +1,86 @@
+keyword: '*DEFINE_FRICTION'
+category: DEFINE
+pages:
+- 2073
+- 2075
+purpose: 'Define friction coefficients between parts for use with the contact options: SINGLE_SURFACE AIRBAG_SINGLE_SURFACE
+  AUTOMATIC_GENERAL AUTOMATIC_SINGLE_SURFACE AUTOMATIC_SINGLE_SURFACE_MORTAR AUTOMATIC_NODES_TO_SURFACE AUTOMATIC_SURFACE_TO_SURFACE
+  AUTOMATIC_SURFACE_TO_SURFACE_MORTAR AUTOMATIC_ONE_WAY_SURFACE_TO_SURFACE ERODING_SINGLE_SURFACE The input ends at the next
+  keyword ("*"). Default friction values are used for any part ID pair that is not defined.'
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    default: none
+    desc: Identification number. Only one table is allowed.
+  - name: FS_D
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Default value of the static coefficient of friction. The frictional coefficient is assumed to depend on the relative
+      velocity vrel of the surfaces in contact, μc= FD + (FS −FD)e−DC∣vrel∣. Default values are used when part pair are undefined.
+      For mortar contact μc= FS, that is, dynamic effects are ignored.
+  - name: FD_D
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Default value of the dynamic coefficient of friction. The frictional coefficient is assumed to depend on the relative
+      velocity vrel of the surfaces in contact, μc= FD + (FS −FD)e−DC∣vrel∣. Default values are used when part pair are undefined.
+      For mortar contact μc= FS, that is, dynamic effects are ignored.
+  - name: DC_D
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Default value of the exponential decay coefficient. The frictional coefficient is assumed to be depend on the relative
+      velocity vrel of the surfaces in contact, μc= FD + (FS −FD)e−DC∣vrel∣. Default values are used when part pair are undefined.
+      For mortar contact μc= FS, that is, dynamic effects are ignored.
+  - name: VC_D
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Default value of the coefficient for viscous friction. This is necessary to limit the friction force to a maximum.
+      A limiting force is computed Flim = VC × Acont , where Acont is the area of the segment contacted by the node in
+  - name: ICNEP
+    type: I
+    width: 10
+    default: '0'
+    desc: Flag to check for non-existing parts, or part sets, (PIDi, PIDj) on
+- card: '2'
+  fields:
+  - name: PIDi
+    type: I
+    width: 10
+    default: none
+  - name: PIDj
+    type: I
+    width: 10
+    default: none
+  - name: FSij
+    type: F
+    width: 10
+    default: '0.0'
+  - name: FDij
+    type: F
+    width: 10
+    default: '0.0'
+  - name: DCij
+    type: F
+    width: 10
+    default: '0.0'
+  - name: VCij
+    type: F
+    width: 10
+    default: '0.0'
+  - name: PTYPEi
+    type: A
+    width: 10
+  - name: PTYPEj
+    type: A
+    width: 10
+related:
+- '*CONTACT'
+- '*PART_CONTACT'
+- '*SET_PART'
+notes: ''

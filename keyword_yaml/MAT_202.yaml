@@ -1,0 +1,93 @@
+keyword: '*MAT_202'
+category: MAT
+pages:
+- 1307
+- 1309
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density
+  - name: E
+    type: F
+    width: 10
+    default: none
+  - name: PR
+    type: F
+    width: 10
+    default: none
+    desc: Poisson's ratio
+  - name: SIGY
+    type: F
+    width: 10
+    default: none
+    desc: Initial yield stress, σy0
+- card: '2'
+  fields:
+  - name: LC_E
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional load curve ID giving Young's modulus as a function of temperature (overrides E and factors from EC3)
+  - name: LC_PR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional load curve ID giving Poisson's ratio as a function of temperature (overrides PR)
+  - name: LC_AL
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional load curve ID giving alpha as a function of temperature (over-rides thermal expansion data from EC3)
+  - name: TBL_SS
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional table ID containing stress-strain curves at different temperatures (overrides curves from EC3)
+  - name: LC_FS
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Optional load curve ID giving failure strain as a function of temperature
+- card: '3'
+  fields:
+  - name: Type
+    type: Default
+    width: 10
+    default: VARIABLE
+remarks: '1. Eurocode 3 and Required Input. By default, only E, PR and SIGY must be defined. The Young''s Modulus, E, will
+  be scaled by a factor which is a function of temperature as specified in EC3. The factor is 1.0 at low temperature. Eurocode
+  3 (EC3) Section 3.2 specifies the stress-strain behaviour of carbon steels at temperatures between 20°C and 1200°C. The
+  stress-strain curves given in EC3 are scaled within the material model such that the maximum stress at low temperatures
+  is SIGY (see Figure below). By default, the thermal expansion coefficient as a function of temperature will be as specified
+  in EC3 Section 3.4.1.1. 2. Optional Input. LC_E, LC_PR and LC_AL are optional; they should have temperature on the x-axis
+  and the material property on the y-axis, with the points in order of increasing temperature. If defined (that is, nonzero),
+  they over-ride E, PR, and the relationships from EC3. However, a reasonable value for E should always be included, since
+  these values will be used for purposes such as contact stiffness calculation. TBL_SS is also optional. It overrides SIGY
+  and the stress-strain relationships from EC3. If present, TBL_SS must be the ID of a *DEFINE_TABLE. The field VALUE on the
+  *DEFINE_TABLE should contain the temperature at which each stress-strain curve is applicable; the temperatures should be
+  in ascending order. The curves that follow the temperature values have plastic strain on the xaxis and yield stress on the
+  y-axis as per other LS-DYNA elasto-plastic material models. As with all instances of *DEFINE TABLE, the curves containing
+  the stress-strain data must immediately follow the *DEFINE_TABLE input data and must be in the correct order (that is, the
+  same order as the temperatures). 3. Temperature. Temperature can be defined by any of the *LOAD_THERMAL methods. The temperature
+  does not have to start at zero: the initial temperature will be taken as a reference temperature for each element, so non-zero
+  initial temperatures will not cause thermal shock effects. 4. Extra History Variables. Temperature is output by this material
+  model as Extra History Variable 1. This can be useful for checking the input in cases where temperature varies across the
+  different integration points, as is the case with *LOAD_THERMAL_VARIABLE_BEAM Figure M202-1. Stress-Strain Curves at various
+  temperatures 0.02 0.00 0.04 0.06 0.08 0.10 0.12 0.14 0.20 0.18 0.16 0.0 0.2 0.4 0.6 0.8 1.0 1.2 T ≤ 100°C T = 200°C T =
+  300°C T = 400°C T = 600°C T = 700°C T = 800°C T = 900°C T = 1200°C T = 500°C T = 1100°C T = 1000°C Nominal Strain Stress/SIGY'
+related:
+- '*DEFINE_TABLE'
+- '*LOAD_THERMAL_VARIABLE_BEAM'
+- '*MAT_STEEL_EC3'
+- '*PART'
+notes: ''

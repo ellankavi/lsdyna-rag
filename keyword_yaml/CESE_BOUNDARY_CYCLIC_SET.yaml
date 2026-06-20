@@ -1,0 +1,153 @@
+keyword: '*CESE_BOUNDARY_CYCLIC_SET'
+category: CESE
+pages:
+- 39
+- 42
+purpose: Define a cyclic (periodic) boundary condition for CESE compressible flows. This cyclic boundary condition (CBC) can
+  be used on periodic boundary surfaces.
+cards:
+- card: 1a
+  fields:
+  - name: null
+    type: I
+    width: 10
+    default: none
+  - name: null
+    type: I
+    width: 10
+    default: none
+  - name: null
+    type: I
+    width: 10
+    default: '0'
+- card: 1b
+  fields:
+  - name: MSRF_S1 MSRF_S2 CYCTYP
+    type: I
+    width: 10
+    default: none
+  - name: null
+    type: I
+    width: 10
+    default: none
+  - name: null
+    type: I
+    width: 10
+    default: '0'
+- card: 1c
+  fields:
+  - name: SSID1
+    type: I
+    width: 10
+    default: none
+  - name: SSID2
+    type: I
+    width: 10
+    default: none
+  - name: CYCTYP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Relationship between the two cyclic boundary condition surfaces: EQ.0: none assumed (default) EQ.1: The first surface
+      is rotated about an axis to match the second surface. EQ.2: The faces of the first surface are translated in a given
+      direction to obtain the corresponding faces on the second surface. SSID1 & SSID2 A pair of segment set IDs NDi, NPi
+      Node IDs defining a pair of segments: ND1, ND2, ND3, ND4 define the first segment, while NP1, NP2, NP3, NP4 define the
+      second segment. This pair of segments must match either through a geometric translation or rotation. AXIS[Z,Y,Z]1 A
+      point on the axis of rotation for CYCTYP.EQ.1. DIR[X,Y,Z] The direction which together with AXIS[X,Y,Z]1 defines the
+      axis of rotation for CYCTYP.EQ.1.'
+- card: 1d
+  fields:
+  - name: ND1
+    type: I
+    width: 10
+    default: none
+  - name: ND2
+    type: I
+    width: 10
+    default: none
+  - name: ND3
+    type: I
+    width: 10
+    default: none
+  - name: ND4
+    type: I
+    width: 10
+    default: none
+  - name: NP1
+    type: I
+    width: 10
+    default: none
+  - name: NP2
+    type: I
+    width: 10
+    default: none
+  - name: NP3
+    type: I
+    width: 10
+    default: none
+  - name: NP4
+    type: I
+    width: 10
+    default: none
+- card: 2a
+  fields:
+  - name: AXISX1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: AXISY1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: AXISZ1
+    type: F
+    width: 10
+    default: '0.0'
+  - name: DIRX
+    type: F
+    width: 10
+    default: none
+  - name: DIRY
+    type: F
+    width: 10
+    default: none
+  - name: DIRZ
+    type: F
+    width: 10
+    default: none
+  - name: ROTANG
+    type: F
+    width: 10
+    default: none
+    desc: The angle of rotation (in degrees) that transforms the centroid of each face on the first surface to the centroid
+      of the corresponding face on the second surface (for CYCTYP.EQ.1). TRANS[X,Y,Z] The translation direction that enables
+      the identification of the segment in the second surface that matches a segment in the first surface (for CYCTYP.EQ.2).
+- card: 2b
+  fields:
+  - name: TRANSX
+    type: F
+    width: 10
+    default: none
+  - name: TRANSY
+    type: F
+    width: 10
+    default: none
+  - name: TRANSZ
+    type: F
+    width: 10
+    default: none
+remarks: 1. For the MSURF, MSURF_SET, or SET options with CYCTYP.EQ.0, the code examines the geometry of two faces of the
+  two surfaces in order to determine if the surfaces are approximately parallel (CYCTYP.EQ.2), or related through a rotation
+  (CYCTYP.EQ.1). The geometric parameters required are then computed. 2. For the MSURF option, there must be the same number
+  of mesh surface elements in each mesh surface part, and the mesh surface elements in each mesh surface part are then internally
+  ordered in order to match pairwise between the two mesh surface parts. 3. For the MSURF_SET option, there must be the same
+  number of mesh surface elements in each mesh surface part set, and the mesh surface elements in each mesh surface part set
+  are then internally ordered in order to match pairwise between the two mesh surface part sets. 4. For the SET option, there
+  must be the same number of segments in each set, and the segments in each set are then internally ordered in order to match
+  pairwise between the two sets.
+related:
+- '*CESE_BOUNDARY_SOLID_WALL'
+- '*ELEMENT_SOLID'
+- '*LSO_ID_SET'
+- '*MESH_SURFACE_ELEMENT'
+notes: ''

@@ -1,0 +1,118 @@
+keyword: '*MAT_023'
+category: MAT
+pages:
+- 292
+- 297
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: AOPT
+    type: F
+    width: 10
+    desc: 'Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description): EQ.0.0: locally orthotropic
+      with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES, and then, for shells
+      only, rotated about the shell element normal by an angle, BETA. EQ.1.0: locally orthotropic with material axes determined
+      by a point in space and the global location of the element center; this is the a-direction. This option is for solid
+      elements only. EQ.2.0: globally orthotropic with material axes determined by vectors defined below, as with *DEFINE_COORDI-
+      NATE_VECTOR. EQ.3.0: locally orthotropic material axes determined by rotating the material axes about the element normal
+      by an angle, BETA, from a line in the plane of the element defined by the cross product of the vector, v, with the element
+      normal. EQ.4.0: locally orthotropic in cylindrical coordinate system with the material axes determined by a vector,
+      v, and an originating point, p, which define the centerline axis. This option is for solid elements only. LT.0.0: the
+      absolute value of AOPT is a coordinate system ID number (CID on *DEFINE_COORDINATE_NODES, *DEFINE_COORDINATE_SYSTEM
+      or *DEFINE_CO- ORDINATE_VECTOR). Available in R3 version of 971 and later.'
+  - name: REF
+    type: F
+    width: 10
+    desc: 'Use reference geometry to initialize the stress tensor. The reference geometry is defined by the keyword: *INITIAL_-
+      FOAM_REFERENCE_GEOMETRY (see description of this keyword for more details). EQ.0.0: off EQ.1.0: on'
+  - name: MACF
+    type: I
+    width: 10
+    desc: 'Material axes change flag for brick elements: EQ.1: no change, default'
+  - name: IHYPO
+    type: F
+    width: 10
+    desc: 'Option to switch between two different elastic approaches (only available for solid elements): EQ.0.0: hyperelastic
+      formulation, default EQ.1.0: hypoelastic formulation (allows stress initialization through *INITIAL_STRESS_SOLID)'
+- card: '2'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+  - name: YP
+    type: F
+    width: 10
+  - name: ZP
+    type: F
+    width: 10
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+- card: '3'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+  - name: V2
+    type: F
+    width: 10
+  - name: V3
+    type: F
+    width: 10
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+  - name: BETA
+    type: F
+    width: 10
+    desc: Material angle in degrees for AOPT = 0 (shells only) and AOPT = 3. It may be overridden on the element card; see
+      *ELEMENT_SHELL_BETA or *ELEMENT_SOLID_ORTHO. First Temperature Card. Define one set of constants on two cards using
+      Cards 4.1 and 4.2 for each temperature point. Up to 48 points (96 cards) can be defined. The next keyword ("*") card
+      terminates the input.
+remarks: 'In the implementation for three-dimensional continua a total Lagrangian formulation is used. In this approach the
+  material law that relates second Piola-Kirchhoff stress S to the Green-St. Venant strain E is S= C: E= TTClT: E where T
+  is the transformation matrix [Cook 1974]. T= ⎣ ⎢⎢⎢⎢⎢⎢⎢⎡ l1 2 m1 2 n1 2 l1m1 m1n1 n1l1 l2 2 m2 2 n2 2 l2m2 m2n2 n2l2 l3 2
+  m3 2 m3 2 l3m3 m3n3 n3l3 2l1l2 2m1m2 2n1n2 (l1m2 + l2m1) (m1n2 + m2n1) (n1l2 + n2l1) 2l2l3 2m2m3 2n2n3 (l2m3 + l3m2) (m2n3
+  + m3n2) (n2l3 + n3l2) 2l3l1 2m3m1 2n3n1 (l3m1 + l1m3) (m3n1 + m1n3) (n3l1 + n1l3)⎦ ⎥⎥⎥⎥⎥⎥⎥⎤ li, mi, ni are the direction
+  cosines xi ′ = lix1 + mix2 + nix3 for i= 1, 2, 3 and xi ′ denotes the material axes. The temperature dependent constitutive
+  matrix Cl is defined in terms of the material axes as Cl −1 = ⎣ ⎢⎢⎢⎢⎢⎢⎢⎢⎢⎢⎢⎢⎢⎢⎢⎢⎡ 1 E11(T) −υ21(T) E22(T) −υ31(T) E33(T)
+  0 0 0 −υ12(T) E11(T) 1 E22(T) −υ32(T) E33(T) 0 0 0 −υ13(T) E11(T) −υ23(T) E22(T) 1 E33(T) 0 0 0 0 0 0 1 G12(T) 0 0 0 0 0
+  0 1 G23(T) 0 0 0 0 0 0 1 G31(T) ⎦ ⎥⎥⎥⎥⎥⎥⎥⎥⎥⎥⎥⎥⎥⎥⎥⎥⎤ where the subscripts denote the material axes, υij= υxi ′xj ′ and Eii=
+  Exi ′ Since Cl is symmetric υ12 E11 = υ21 E22 , ... The vector of Green-St. Venant strain components is ET = ⌊E11, E22,
+  E33, E12, E23, E31⌋ which include the local thermal strains which are integrated in time: εaa n+1 = εaa n+ αa(T n+1 2) [Tn+1
+  −Tn] εbb n+1 = εbb n+ αb(T n+1 2) [Tn+1 −Tn] εcc n+1 = εcc n+ αc(T n+1 2) [Tn+1 −Tn] where T is temperature. After computing
+  Sij we then obtain the Cauchy stress: σij= ρ ρ0 ∂xi ∂Xk ∂xj ∂Xl Skl This model will predict realistic behavior for finite
+  displacement and rotations as long as the strains are small. For shell elements, the stresses are integrated in time and
+  are updated in the corotational coordinate system. In this procedure the local material axes are assumed to remain orthogonal
+  in the deformed configuration. This assumption is valid if the strains remain small.'
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_SHELL_BETA'
+- '*ELEMENT_SOLID_ORTHO'
+- '*INITIAL_STRESS_SOLID'
+- '*PART'
+notes: ''

@@ -1,0 +1,87 @@
+keyword: '*SET_PART_LIST_GENERATE'
+category: SET
+pages:
+- 3207
+- 3210
+purpose: Define a set of parts with optional attributes. For the COLUMN option, see *AIRBAG or *CONSTRAINED_RIGID_BODY_STOPPERS.
+cards:
+- card: '1'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    default: none
+    desc: Set ID. All part sets should have a unique set ID.
+  - name: DA1
+    type: F
+    width: 10
+    default: '0.'
+    desc: First attribute default value; see Remark 1.
+  - name: DA2
+    type: F
+    width: 10
+    default: '0.'
+    desc: Second attribute default value
+  - name: DA3
+    type: F
+    width: 10
+    default: '0.'
+    desc: Third attribute default value
+  - name: DA4
+    type: F
+    width: 10
+    default: '0.'
+    desc: Fourth attribute default value
+  - name: SOLVER
+    type: A
+    width: 10
+    default: MECH
+    desc: Name of solver using this set (MECH, CESE, etc.). See Remark 3.
+- card: 2c
+  fields:
+  - name: B1BEG
+    type: I
+    width: 10
+  - name: B1END
+    type: I
+    width: 10
+  - name: B2BEG
+    type: I
+    width: 10
+  - name: B2END
+    type: I
+    width: 10
+  - name: B3BEG
+    type: I
+    width: 10
+  - name: B3END
+    type: I
+    width: 10
+  - name: B4BEG
+    type: I
+    width: 10
+  - name: B4END
+    type: I
+    width: 10
+remarks: '2 2 2 2 VARIABLE DESCRIPTION PID Part ID A1 First part attribute A2 Second part attribute A3 Third part attribute
+  A4 Fourth part attribute Part ID Range Cards. This Card 2 format applies to the GENERATE keyword option. Set one pair of
+  BNBEG and BNEND values per block of part IDs. Include as many cards as needed. This input ends at the next keyword ("*")
+  card. Card 2c 1 2 3 4 5 6 7 8 Variable B1BEG B1END B2BEG B2END B3BEG B3END B4BEG B4END Type I I I I I I I I VARIABLE DESCRIPTION
+  B[N]BEG First part ID in block N. VARIABLE DESCRIPTION B[N]END Last part ID in block N. All defined ID''s between and including
+  B[N]BEG to B[N]END are added to the set. These sets are generated after all input is read so that gaps in the part numbering
+  are not a problem. B[N]BEG and B[N]END may simply be limits on the ID''s and not part ID''s. Part ID Range with Increment
+  Cards. This Card 2 format applies to the LIST_GEN- ERATE_INCREMENT keyword option. For each block of parts add one card
+  to the deck. This input ends at the next keyword ("*") card. Card 2d 1 2 3 4 5 6 7 8 Variable BBEG BEND INCR Type I I I
+  VARIABLE DESCRIPTION BBEG First part ID in block. BEND Last part ID in block. INCR Part ID increment. Part IDs BBEG, BBEG+INCR,
+  BBEG + 2 × INCR, and so on through BEND are added to the set. Remarks: 1. Part Attributes. Part attributes can be assigned
+  for some input types. For example, for airbags a time delay, DA1 = T1, can be defined before pressure begins to act along
+  with a time delay, DA2 = T2, before full pressure is applied (default T2 = T1). For *CONSTRAINED_RIGID_BODY_STOPPERS one
+  attribute can be defined: DA1 as the closure distance which activates the stopper constraint. 2. Individual Part Attributes.
+  The default part attributes can be overridden on the part cards with the COLUMN keyword option; otherwise, A1 = DA1, etc.
+  3. Solvers. This field is used by a non-mechanics solver to create a set defined on that solver''s mesh. By default, the
+  set refers to the mechanics mesh.'
+related:
+- '*AIRBAG'
+- '*CONSTRAINED_RIGID_BODY_STOPPERS'
+- '*SET'
+notes: ''

@@ -1,0 +1,98 @@
+keyword: '*DATABASE_EXTENT_D3PART'
+category: DATABASE
+pages:
+- 1783
+- 1785
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: NEIPH
+    type: I
+    width: 10
+    default: '0'
+    desc: Number of additional integration point history variables written to the binary database for solid elements. The
+      integration point data is written in the same order that it is stored in memory; each material model has its own history
+      variables that are stored. For
+  - name: NEIPS
+    type: I
+    width: 10
+    default: '0'
+    desc: Number of additional integration point history variables written to the binary database for both shell and thick
+      shell elements for each integration point; see NEIPH above.
+  - name: MAXINT
+    type: I
+    width: 10
+    default: '3'
+    desc: Number of shell integration points written to the binary database; see also *INTEGRATION_SHELL. See Remark 1.
+  - name: STRFLG
+    type: I
+    width: 10
+    default: '0'
+    desc: Set to 1 to dump strain tensors for solid, shell and thick shell elements for plotting by LS-PrePost and ASCII file
+      elout. For shell and thick shell elements two tensors are written, one at the innermost and one at the outermost integration
+      point. For solid elements a single strain tensor is written.
+  - name: SIGFLG
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Flag for including the stress tensor for shells: EQ.1: include (default), EQ.2: exclude.'
+  - name: EPSFLG
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Flag for including the effective plastic strains for shells: EQ.1: include (default), EQ.2: exclude.'
+  - name: RLTFLG
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Flag for including stress resultants for shells: EQ.1: include (default), EQ.2: exclude.'
+  - name: ENGFLG
+    type: I
+    width: 10
+    default: '1'
+    desc: 'Flag for including shell internal energy density and shell thickness: EQ.1: include (default), EQ.2: exclude.'
+- card: '2'
+  fields:
+  - name: IEVERP
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Every plot state for the d3part database is written to a separate file. This option will limit the database to
+      1000 states: EQ.0: more than one state can be on each plot file, EQ.1: one state only on each plot file.'
+  - name: SHGE
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for including shell hourglass energy density: EQ.1: off (default), no hourglass energy written, EQ.2: on.'
+  - name: STSSZ
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag for including shell element time step, mass, or added mass: EQ.1: off (default), EQ.2: output time step size,
+      EQ.3: output mass, added mass, or time step size. See Remark 2 below.'
+- card: '3'
+  fields:
+  - name: NINTSLD
+    type: I
+    width: 10
+    default: '1'
+    desc: Number of solid element integration points written. The default value is 1. For solids with multiple integration
+      points NINTSLD may be set to 8. Currently, no other values for NINTSLD are allowed. For solids with multiple integration
+      points, an average value is output if NINTSLD is set to 1.
+remarks: 1. MAXINT. If the default value of 3 is used, then results are output for the outermost (top) and innermost (bottom)
+  integration points together with results for the neutral axis. If MAXINT is set to 3 and the element has 1 integration point,
+  then all three results will be the same. If a value other than 3 is used, then results for the first MAXINT integration
+  points in the element will be output. Note that if the element has an even number of integration points and MAXINT is not
+  set to 3, then you will not get mid-surface results. If MAXINT is set to a negative number, MAXINT integration points are
+  output for each in-plane integration point location and no averaging is used. This can greatly increase the size of the
+  binary d3part database. 2. Mass Scaling. If mass scaling is active, the output of the time step size reveals little information
+  about the calculation. If global mass scaling is used for a constant time step, the total element mass is output; however,
+  if the mass is increased so that a minimum time step size is maintained (DT2MS is negative), the added mass is output. Also,
+  see the control card *CONTROL_TIMESTEP.
+related:
+- '*CONTROL_TIMESTEP'
+- '*DATABASE_BINARY_D3PART'
+- '*DATABASE_EXTENT_BINARY'
+- '*INTEGRATION_SHELL'
+notes: ''

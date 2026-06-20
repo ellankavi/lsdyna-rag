@@ -1,0 +1,64 @@
+keyword: '*EOS_TENSOR_PORE_COLLAPSE'
+category: EOS
+pages:
+- 50
+- 52
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: EOSID
+    type: A
+    width: 10
+    desc: Equation of state ID. A unique number or label must be specified (see *PART).
+  - name: NLD
+    type: F
+    width: 10
+    desc: Virgin loading load curve ID
+  - name: NCR
+    type: F
+    width: 10
+    desc: Completely crushed load curve ID
+  - name: MU1
+    type: F
+    width: 10
+    desc: Excess Compression required before any pores can collapse
+  - name: MU2
+    type: F
+    width: 10
+    desc: Excess Compression point where the Virgin Loading Curve and the Completely Crushed Curve intersect
+  - name: IE0
+    type: F
+    width: 10
+    desc: Initial Internal Energy
+  - name: EC0
+    type: F
+    width: 10
+    desc: Initial Excess Compression
+remarks: 'The pore collapse model described in the TENSOR manual [23] is no longer valid and has been replaced by a much simpler
+  method. This is due in part to the lack of experimental data required for the more complex model. It is desired to have
+  a close approximation of the TENSOR model in the LS-DYNA code to enable a quality link between them. The TENSOR model defines
+  two curves, the virgin loading curve and the completely crushed curve, as shown in Figure EOS11-1, as well as the excess
+  compression point required for pore collapse to begin, μ1, and the excess compression point required to completely crush
+  the material, μ2. From this data and the maximum excess compression the material has attained, umax, the pressure for any
+  excess compression, μ, can be determined. Unloading occurs along the virgin loading curve until the excess compression surpasses
+  μ1. After that, the unloading follows a path between the completely crushed curve and the virgin loading curve. Reloading
+  will follow this curve back up to the virgin loading curve. Once the excess compression exceeds μ2, then all unloading will
+  follow the completely crushed curve. For unloading between μ1 and μ2 a partially crushed curve is determined by: ppc(μ)
+  = pcc [(1 + μB)(1 + μ) 1 + μmax −1] ⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞ μa , where μB= Pcc −1(Pmax) and the subscripts "pc" and "cc" refer to the
+  partially crushed and completely crushed states, respectively. This is more readily understood in terms of the relative
+  volume, V. V= 1 1 + μ Ppc(V) = Pcc ( VB Vmin V) This representation suggests that for a fixed Vmin = 1 μmax + 1 1.0 .8 .6
+  .4 .2 0 Completely crushed curve 0 μ1 μ2 Virgin loading curve .04 .08 .12 .16 .20 Partially crushed curve Excess Compression
+  Pressure (GPa) Figure EOS11-1. Pressure versus compaction curve the partially crushed curve will separate linearly from
+  the completely crushed curve as V increases to account for pore recovery in the material. The bulk modulus K is determined
+  to be the slope of the current curve times one plus the excess compression K= ∂P ∂μ(1 + μ) . The slope ∂P ∂μ for the partially
+  crushed curve is obtained by differentiation as: ∂ppc ∂μ= ∂pcc ∂x∣ x=(1+μb)(1+μ) 1+μmax −1 ( 1 + μb 1 + μmax ) . Simplifying,
+  K= ∂Pcc ∂μa ∣ μa (1 + μa) , where μa= (1 + μB)(1 + μ) (1 + μmax) −1 . The bulk sound speed is determined from the slope
+  of the completely crushed curve at the current pressure to avoid instabilities in the time step. The virgin loading and
+  completely crushed curves are modeled with monotonic cubicsplines. An optimized vector interpolation scheme is then used
+  to evaluate the cubicsplines. The bulk modulus and sound speed are derived from a linear interpolation on the derivatives
+  of the cubic-splines.'
+related:
+- '*EOS'
+- '*PART'
+notes: ''

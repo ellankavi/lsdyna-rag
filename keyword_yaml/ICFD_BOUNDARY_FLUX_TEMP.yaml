@@ -1,0 +1,40 @@
+keyword: '*ICFD_BOUNDARY_FLUX_TEMP'
+category: ICFD
+pages:
+- 347
+- 347
+purpose: Impose a heat flux on the boundary expressed as q= −k∇T
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    default: none
+    desc: PID for a fluid surface.
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: 'Load curve ID to describe the temperature flux value versus time, see *DEFINE_CURVE, *DEFINE_CURVE_FUNCTION or
+      *DEFINE_FUNCTION. . If a DEFINE_FUNCTION is used, the following parameters are allowed: f(x, y, z, vx, vy, vz, temp,
+      pres, time).'
+  - name: SF
+    type: F
+    width: 10
+    default: '1.'
+    desc: Load curve scale factor. (default = 1.0)
+  - name: DEATH
+    type: F
+    width: 10
+    default: '1.E+28'
+    desc: 'Time at which the imposed motion/constraint is removed: EQ.0.0: default set to 10e28'
+  - name: BIRTH
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Time at which the imposed pressure is activated starting from the initial abscissa value of the curve
+related:
+- '*DEFINE_CURVE_FUNCTION'
+- '*DEFINE_FUNCTION'
+notes: ''

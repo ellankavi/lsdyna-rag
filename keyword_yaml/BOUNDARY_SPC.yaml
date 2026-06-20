@@ -1,0 +1,71 @@
+keyword: '*BOUNDARY_SPC'
+category: BOUNDARY
+pages:
+- 725
+- 727
+purpose: Define nodal single point constraints. Do not use this option in r-adaptive problems since the nodal point ID's change
+  during the adaptive step. If possible use CONSTRAINED_GLOBAL instead.
+cards:
+- card: '1'
+  fields:
+  - name: NID/NSID
+    type: I
+    width: 10
+    default: none
+  - name: CID
+    type: I
+    width: 10
+    default: '0'
+    desc: Coordinate system ID, see *DEFINE_COORDINATE_SYSTEM.
+  - name: DOFX
+    type: I
+    width: 10
+    default: '0'
+    desc: Insert 1 for translational constraint in local x-direction.
+  - name: DOFY
+    type: I
+    width: 10
+    default: '0'
+    desc: Insert 1 for translational constraint in local y-direction.
+  - name: DOFZ
+    type: I
+    width: 10
+    default: '0'
+    desc: Insert 1 for translational constraint in local z-direction.
+  - name: DOFRX
+    type: I
+    width: 10
+    default: '0'
+    desc: Insert 1 for rotational constraint about local x-axis.
+  - name: DOFRY
+    type: I
+    width: 10
+    default: '0'
+    desc: Insert 1 for rotational constraint about local y-axis.
+  - name: DOFRZ
+    type: I
+    width: 10
+    default: '0'
+    desc: Insert 1 for rotational constraint about local z-axis.
+- card: '2'
+  fields:
+  - name: BIRTH
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Activation time for SPC constraint. The birth time is ignored during dynamic relaxation.
+  - name: DEATH
+    type: F
+    width: 10
+    default: '1020'
+    desc: Deactivation time for the SPC constraint. The death time is ignored during dynamic relaxation.
+remarks: Constraints are applied if for each DOFij field set to 1. A value of zero means no constraint. No attempt should
+  be made to apply SPCs to nodes belonging to rigid bodies (see *MAT_RIGID for application of rigid body constraints). $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $$$$ *BOUNDARY_SPC_NODE $ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ $ $ Make boundary
+  constraints for nodes 6 and 542. $
+related:
+- '*BOUNDARY_SPC_NODE'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*MAT_RIGID'
+- '*SET_NODE'
+notes: ''

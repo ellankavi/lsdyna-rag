@@ -1,0 +1,42 @@
+keyword: '*INTERFACE_SPRINGBACK_LSDYNA'
+category: Restart Input Data
+pages:
+- 3317
+- 3318
+purpose: Define a material subset for output to a stress initialization file dynain. The dynain file contains keyword commands
+  that can be included in a subsequent input deck to initialize deformation, stress, and strain in parts. This file can be
+  used, for example, to do an implicit springback analysis after an explicit forming analysis.
+cards:
+- card: '1'
+  fields:
+  - name: PSID
+    type: I
+    width: 10
+    desc: Part set ID for springback, see *SET_PART.
+  - name: NSHV
+    type: I
+    width: 10
+    desc: Number of shell or solid history variables (beyond the six stresses and effective plastic strain) to be initialized
+      in the interface file. For solids, one additional state variable (initial volume) is also written. If NSHV is nonzero,
+      the element formulations, calculational units, and constitutive models should not change between runs. If NHSV exceeds
+      the number of integration point history variables required by the constitutive model, only the number required is written;
+      therefore, if in doubt, set NHSV to a large number.
+- card: '2'
+  fields:
+  - name: NID
+    type: I
+    width: 10
+    default: none
+    desc: Node ID
+  - name: TC
+    type: F
+    width: 10
+    default: '0.'
+  - name: RC
+    type: F
+    width: 10
+    default: '0.'
+related:
+- '*INTERFACE_SPRINGBACK'
+- '*SET_PART'
+notes: ''

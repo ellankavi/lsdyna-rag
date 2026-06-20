@@ -1,0 +1,69 @@
+keyword: '*EM_CONTROL_TIMESTEP'
+category: EM
+pages:
+- 230
+- 231
+purpose: Controls the EM time step and its evolution.
+cards:
+- card: '1'
+  fields:
+  - name: TSTYPE
+    type: I
+    width: 10
+    default: none
+    desc: 'Time step type: EQ.1: constant time step given in DTCONST EQ.2: time step as a function of time given by a load
+      curve specified in LCID EQ.3: automatic time step computation, depending on the solver type. This time step is then
+      multiplied by FACTOR'
+  - name: DTCONST
+    type: F
+    width: 10
+    default: none
+    desc: Constant value for the time step for TSTYPE = 1
+  - name: LCID
+    type: I
+    width: 10
+    default: none
+    desc: Load curve ID giving the time step as a function of time for TSTYPE = 2
+  - name: FACTOR
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Multiplicative factor applied to the time step for TSTYPE = 3
+  - name: TSMIN
+    type: F
+    width: 10
+    default: none
+    desc: Minimum time step. When TSMIN is defined, the EM time step cannot drop below TSMIN. A negative value will refer
+      to a time dependent load curve.
+  - name: TSMAX
+    type: F
+    width: 10
+    default: none
+    desc: Maximum time step. When TSMAX is defined, the EM time step cannot increase beyond TSMAX. A negative value will refer
+      to a time dependent load curve.
+  - name: RLCSF
+    type: I
+    width: 10
+    default: '25'
+    desc: RLC Circuit time step scale factor. See Remark 2.
+  - name: MECATS
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Mechanical time step handling in cases where the EM solver time step becomes smaller (see Remark 3): EQ.0: Default.
+      The EM time step will go below the solid'
+remarks: '1. Eddy Current Solver Automatic Time Step. For an eddy current solver, the automatic time step is based on the
+  diffusion equation for the magnetic field: σ∂A⃗ ∂t+ ∇⃗⃗⃗× 1 μ∇⃗⃗⃗× A⃗+ σ∇⃗⃗⃗φ= ȷ⃗S . It is computed as the minimal elemental
+  diffusion time step over the elements. For a given element, the elemental diffusion time step is given as dte= le 2 (2D)
+  ⁄ , where: • D is the diffusion coefficient D= 1 (μ0σe) ⁄ , • σe is the element electrical conductivity, • μ0 is the permeability
+  of free space, • le is the minimal edge length of the element (minimal size of the element). 2. Automatic Time Step with
+  RLC Circuit. When an automatic time step is defined and an RLC circuit is present, the EM solver will perform an additional
+  check and calculate an approximation of the first current period based on a 0-D circuit solve. It will then limit the timestep
+  by a factor Tperiod (4 × RLCSF ⁄ ). The default value of RLCSF ensures that 25 EM timesteps will be calculated for the first
+  quarter period. 3. MECATS. In general, we recommend avoiding scenarios where the EM time step becomes smaller than the solid
+  mechanics time step which are often the result of ill-defined input decks and parameters. This can, however, happen in cases
+  where conducting elements have high deformations and an automatic EM time step is selected in which case you can choose
+  between the two MECATS options.'
+related:
+- '*EM'
+notes: ''

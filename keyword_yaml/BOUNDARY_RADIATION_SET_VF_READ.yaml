@@ -1,0 +1,68 @@
+keyword: '*BOUNDARY_RADIATION_SET_VF_READ'
+category: BOUNDARY
+pages:
+- 721
+- 723
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    default: none
+    desc: SSID specifies the ID for a set of segments that comprise a portion of, or possibly, the entire enclosure. See *SET_SEGMENT.
+  - name: TYPE
+    type: I
+    width: 10
+    default: '2'
+    desc: 'Radiation type: EQ.2: Radiation within an enclosure'
+  - name: RAD_GRP
+    type: I
+    width: 10
+    default: '0'
+    desc: Radiation enclosure group ID. The segment sets from all radiation enclosure definitions with the same group ID are
+      augmented to form a single enclosure definition. If RAD_GRP is not specified or set to zero, then the segments are placed
+      in group zero. All segments defined by the SEGMENT option are placed in set zero.
+  - name: FILE_NO
+    type: I
+    width: 10
+    default: '0'
+    desc: File number for view factor file. FILE_NO is added to "viewfl_" to form the name of the file containing the view
+      factors. For example, if FILE_NO is specified as 22, then the view factors are read from viewfl_22. For radiation enclosure
+      group zero FILE_- NO is ignored, and view factors are read from viewfl. The same file may be used for different radiation
+      enclosure group definitions.
+  - name: BLOCK
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag indicating if this surface blocks the view between any other 2 surfaces. EQ.0: No blocking (default) EQ.1:
+      Blocking'
+  - name: NINT
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Number of integration points for view factor calculation EQ.0: LS-DYNA determines the number of integration points
+      based on the segment size and separation distance GE.11: Not allowed'
+- card: '2'
+  fields:
+  - name: SELCID
+    type: I
+    width: 10
+    default: none
+    desc: 'Load curve ID for surface emissivity, see *DEFINE_CURVE GT.0: Function of time EQ.0: Use constant multiplier value,
+      SEMULT LT.0: Function of temperature. |SELCID| is a load curve ID.'
+  - name: SEMULT
+    type: F
+    width: 10
+    default: '0.'
+    desc: Curve multiplier for surface emissivity
+remarks: Multiple enclosures can be modeled when using view factors. Consider the following example input. The order of segments
+  in the view factor file follows the order the sets are assigned to the boundary radiation definition. $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $$$$ *BOUNDARY_RADIATION_SET $ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ $ $ Make
+  boundary enclosure radiation groups 8 and 9. $
+related:
+- '*BOUNDARY_RADIATION_SET_VF_READ'
+- '*DEFINE_CURVE'
+- '*SET_SEGMENT'
+notes: ''

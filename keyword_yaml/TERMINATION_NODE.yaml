@@ -1,0 +1,38 @@
+keyword: '*TERMINATION_NODE'
+category: TERMINATION
+pages:
+- 3251
+- 3251
+purpose: Terminate calculation based on nodal point coordinates. The analysis terminates for *TERMINATION_NODE when the current
+  position of the node specified reaches either the maximum or minimum value (stops 1, 2 or 3), or picks up force from any
+  contact surface (stops 4). Termination by other means than *TERMINATION is controlled by the *CONTROL_TERMINATION control
+  card. Note that this type of termination is not active during dynamic relaxation.
+cards:
+- card: '1'
+  fields:
+  - name: NID
+    type: I
+    width: 10
+    default: none
+    desc: Node ID, see *NODE_OPTION.
+  - name: STOP
+    type: I
+    width: 10
+    default: none
+    desc: 'Stop criterion: EQ.1: global x-direction, EQ.2: global y-direction, EQ.3: global z-direction, EQ.4: stop if node
+      touches contact surface.'
+  - name: MAXC
+    type: F
+    width: 10
+    default: see_below
+    desc: Maximum (most positive) coordinate (options 1, 2 and 3) above only.
+  - name: MINC
+    type: F
+    width: 10
+    default: see_below
+    desc: Minimum (most negative) coordinate (options 1, 2 and 3) above only.
+related:
+- '*CONTROL_TERMINATION'
+- '*NODE_OPTION'
+- '*TERMINATION'
+notes: ''

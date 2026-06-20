@@ -1,0 +1,41 @@
+keyword: '*ICFD_CONTROL_MESH'
+category: ICFD
+pages:
+- 382
+- 383
+purpose: This keyword modifies default values for the automatic volume mesh generation.
+cards:
+- card: '1'
+  fields:
+  - name: MGSF
+    type: F
+    width: 10
+    default: '1.41'
+    desc: 'Mesh Growth Scale Factor : Specifies the maximum mesh size that the volume mesher is allowed to use when generating
+      the volume mesh based on the mesh surface element sizes defined in *MESH_SURFACE_ELEMENT.'
+  - name: MSTRAT 2DSTRUC
+    type: I
+    width: 10
+    default: '0'
+  - name: NRMSH
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag to turn off any remeshing : EQ.0: Remeshing possible EQ.1: Remeshing impossible'
+  - name: null
+    type: I
+    width: 10
+    default: '0'
+remarks: 1. For MGSF, values between 1 and 2 are allowed. Values closer to 1 will result in a finer volume mesh (1 means the
+  volume mesh is not allowed to be coarser than the element size from the closest surface meshes) and values closer to 2 will
+  result in a coarser volume mesh (2 means the volume can use elements as much as twice as coarse as those from the closest
+  surface mesh). MGSF has a fixed value of 1 in 2D. 2. If the user knows in advance that no remeshing will occur during the
+  analysis, then setting NRMSH to 1may be useful as it will free space used to back up the mesh and consequently lower memory
+  consumption. 3. The Default Mesh generation strategy (based on Delaunay criteria) yields a linear interpolation of the mesh
+  size between two surfaces facing each other whereas the octree based generation strategy allows for elements' sizes to remain
+  close to the element surface mesh size over a longer distance. This can be useful in configurations where two surface meshes
+  facing each other have very distinct sizes in order to create a smoother transition.
+related:
+- '*ICFD'
+- '*MESH_SURFACE_ELEMENT'
+notes: ''

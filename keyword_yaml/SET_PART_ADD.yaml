@@ -1,0 +1,50 @@
+keyword: '*SET_PART_ADD'
+category: SET
+pages:
+- 3211
+- 3212
+purpose: Define a part set by combining part sets.
+cards:
+- card: '1'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    default: none
+    desc: Set ID. All part sets should have a unique set ID.
+  - name: DA1
+    type: F
+    width: 10
+    default: '0.0'
+    desc: First attribute default value
+  - name: DA2
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Second attribute default value
+  - name: DA3
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Third attribute default value
+  - name: DA4
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Fourth attribute default value
+  - name: SOLVER
+    type: A
+    width: 10
+    default: MECH
+    desc: Name of solver using this set (MECH, CESE, etc.)
+remarks: '1. Part Attributes. Part attributes can be assigned for some input types. For example, for airbags a time delay,
+  DA1 = T1, can be defined before pressure begins to act along with a time delay, DA2 = T2, before full pressure is applied,
+  (default T2 = T1). For the constraint option, *CONSTRAINED_RIGID_BODY_- STOPPERS one attribute can be defined: DA1, the
+  closure distance which activates the stopper constraint. 2. Overriding Part Attributes. The default values for the part
+  attributes are given in the contributing *SET_PART_{OPTION} commands. Nonzero values of DA1, DA2, DA3, or DA4 in *SET_PART_ADD
+  will override the respective default values. 3. Solver. This field is used by a non-mechanics solver to create a set defined
+  on that solver''s mesh. By default, the set refers to the mechanics mesh.'
+related:
+- '*CONSTRAINED_RIGID_BODY'
+- '*SET_PART'
+notes: ''

@@ -1,0 +1,196 @@
+keyword: '*MAT_266'
+category: MAT
+pages:
+- 1673
+- 1680
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    desc: Material identification. A unique number must be specified.
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density. F Fiber dispersion parameter governs the extent to which the fiber dispersion extends to the third
+      dimension. F = 0 and F = 1 apply to 2D splay with the normal to the membrane being in the β and the γ-directions, respectively
+      (see Figure M266-1). F = 0.5 applies to 3D splay with transverse isotropy. Splay will be orthotropic wheneverF ≠0.5.
+      This parameter is ignored if INIT = 1.
+  - name: F
+    type: F
+    width: 10
+  - name: SIGMA
+    type: F
+    width: 10
+    desc: The parameter SIGMA governs the extent of dispersion, such that as SIGMA goes to zero, the material symmetry reduces
+      to pure transverse isotropy. Conversely, as SIGMA becomes large, the material symmetry becomes isotropic in the plane.
+      This parameter is ignored if INIT = 1.
+  - name: MU
+    type: F
+    width: 10
+    desc: 'MU is the isotropic shear modulus that models elastin. MU should be chosen such that the following relation is
+      satisfied: 0.5 (3KAPPA −2MU) (3KAPPA + MU) ⁄ < 0.5. Instability can occur for implicit simulations if this quotient
+      is close to 0.5. A modest approach is a quotient between 0.495 and 0.497.'
+  - name: KAPPA
+    type: F
+    width: 10
+    desc: Bulk modulus for the hydrostatic pressure.
+  - name: ACT
+    type: I
+    width: 10
+    desc: ACT = 1 indicates that an active model will be used that acts in the mean fiber-direction. The active model, like
+      the passive model, will be dispersed by SIGMA and F, or if INIT = 1, with the *INITIAL_FIELD_SOLID keyword.
+  - name: INIT
+    type: I
+    width: 10
+    desc: INIT = 1 indicates that the anisotropy eigenvalues will be given by *INITIAL_FIELD_SOLID variables in the global
+      coordinate system (see Remark 1).
+- card: '2'
+  fields:
+  - name: FID
+    type: I
+    width: 10
+    desc: 'The passive fiber model number. There are two passive models available: FID = 1 or FID = 2. They are described
+      in Remark 2.'
+  - name: ORTH
+    type: I
+    width: 10
+    desc: ORTH specifies the number (1 or 2) of fibers used. When ORTH = 2 two fiber families are used and arranges symmetrically
+      THETA degrees from the mean fiber direction and lying in the tissue plane. C1-C3 Passive fiber model parameters.
+  - name: C1
+    type: F
+    width: 10
+  - name: C2
+    type: F
+    width: 10
+  - name: C3
+    type: F
+    width: 10
+  - name: THETA
+    type: F
+    width: 10
+    desc: The angle between the mean fiber direction and the fiber families. The parameter is active only if ORTH = 2 and
+      is particularly important in vascular tissues (e.g. arteries)
+  - name: NHMOD
+    type: F
+    width: 10
+    desc: 'Neo-Hooke model flag EQ.0.0: original implementation (modified Neo-Hooke) EQ.1.0: standard Neo-Hooke model (as
+      in umat45 of dyn21.f) ACT1 -'
+- card: '3'
+  fields:
+  - name: ACT1
+    type: F
+    width: 10
+  - name: ACT2
+    type: F
+    width: 10
+  - name: ACT3
+    type: F
+    width: 10
+  - name: ACT4
+    type: F
+    width: 10
+  - name: ACT5
+    type: F
+    width: 10
+  - name: ACT6
+    type: F
+    width: 10
+  - name: ACT7
+    type: F
+    width: 10
+  - name: ACT8
+    type: F
+    width: 10
+- card: '4'
+  fields:
+  - name: ACT9
+    type: F
+    width: 10
+  - name: ACT10
+    type: F
+    width: 10
+    desc: Active fiber model parameters. Note that ACT10 is an input for a time dependent load curve that overrides some of
+      the ACTx values. See section 2 below.
+- card: '5'
+  fields:
+  - name: AOPT
+    type: I
+    width: 10
+    desc: 'Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description): EQ.0.0: locally orthotropic
+      with material axes determined by'
+  - name: BETA
+    type: F
+    width: 10
+    desc: 'Material angle in degrees for AOPT = 3, may be overridden on the element card *ELEMANT_SOLID_ORTHO. XP - ZP XP,
+      YP and ZP define the coordinates of point P for AOPT = 1 and AOPT = 4. A1 - A3 A1, A2 and A3 define the components of
+      vector A for AOPT = 2. D1 - D3 D1, D2 and D3 define components of vector D for AOPT = 2. V1 - V3 V1, V2 and V3 define
+      components of vector V for AOPT = 3 and AOPT = 4. Details of the passive model can be found in Freed et al. (2005) and
+      Einstein et al. (2005). The stress in the reference configuration consists of a deviatoric matrix term, a hydrostatic
+      pressure term, and either one (ORTHO = 1) or two (ORTH = 2) fiber terms: S= κJ(J−1)C−1 + μJ−2 3 ⁄ DEV[1 4 (I−C̅−2)]
+      + J−2 3 ⁄ ∑[σi(λi) + εi(λi)]DEV[Ki] n i=1'
+  - name: XP
+    type: F
+    width: 10
+  - name: YP
+    type: F
+    width: 10
+  - name: ZP
+    type: F
+    width: 10
+  - name: A1
+    type: F
+    width: 10
+  - name: A2
+    type: F
+    width: 10
+  - name: A3
+    type: F
+    width: 10
+- card: '6'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+  - name: V2
+    type: F
+    width: 10
+  - name: V3
+    type: F
+    width: 10
+  - name: D1
+    type: F
+    width: 10
+  - name: D2
+    type: F
+    width: 10
+  - name: D3
+    type: F
+    width: 10
+remarks: '1. Passive fiber models. Currently there are two models available. a) If FID = 1 a crimped fiber model is used.
+  It is solely developed for collagen fibers. Given H0 and R0 compute: L0 = √(2π)2 + (H0)2, Λ = L0 H0 and Es= EfH0 H0 + (1
+  + 37 6π2 + 2 L0 2 π2) (L0 −H0) . Now if the fiber stretches λ< Λ the fiber stress is given by: σ= ξEs(λ−1) where ξ= 6π2(Λ2
+  + (4π2 −1)λ2)λ Λ(3H0 2(Λ2 −λ2)(3Λ2 + (8π2 −3)λ2) + 8π2(10Λ2 + (3π2 −10)λ2)) and if λ> Λ the fiber stress equals: σ= Es(λ−1)
+  + Ef(λ−Λ). In Figure M266-1 the fiber stress is rendered with H0 = 27.5, R0 = 2 and the transition point becomes Λ = 1.1.
+  b) The second fiber model available (FID = 2) is a simpler but more useful model for the general fiber reinforced rubber.
+  The fiber stress is simply given by: σ= C1 [e C2 2 (λ2−1) −1]. The difference between the two fiber models is given in Figure
+  M266-2. The active model for myofibers (ACT = 1) is defined in Guccione et al. (1993) and is given by: σ= Tmax Ca0 2 Ca0
+  2 + ECa50 2 C(t) where ECa50 2 = (Ca0)max √eB(lr√2(λ−1)+1−l0)−1 and B is a constant, (Ca0)max is the maximum peak intracellular
+  calcium concentration, l0 is the sarcomere length at which no active tension develops and lr is the stress free sarcomere
+  length. The function C(t) is defined in one of two ways. First it can be given as: C(t) = 1 2 (1 −cosω(t)) where 0 0.5 1
+  1.5 2 2.5 3 0.98 1 1.02 1.04 1.06 1.08 1.1 1.12 1.14 1.16 MPa Stretch Crimped Model Exp Model Figure M266-2. both the Crimped
+  and the Exponential fiber models visualized. Here Λ = 1.1 is the transition point in the crimped model. ω= ⎩{{{⎨ {{{⎧πt
+  t0 0 ≤t< t0 πt−t0 + tr tr t0 ≤t< t0 + tr 0 t0 + tr≤t and tr= mlRλ+ b. Secondly, it can also be given as a load curve. If
+  a load curve should be used its index must be given in ACT10. Note that all variables that correspond to ω are neglected
+  if a load curve is used. The active parameters on'
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMANT_SOLID_ORTHO'
+- '*INITIAL_FIELD_SOLID'
+- '*MAT_TISSUE_DISPERSED'
+notes: ''

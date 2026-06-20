@@ -1,0 +1,148 @@
+keyword: '*MAT_TABULATED_JOHNSON_COOK_GYS'
+category: MAT
+pages:
+- 1421
+- 1424
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A8
+    width: 10
+    default: none
+    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+  - name: RO
+    type: F
+    width: 10
+    default: none
+    desc: Mass density.
+  - name: E
+    type: F
+    width: 10
+    default: none
+  - name: PR
+    type: F
+    width: 10
+    default: none
+    desc: Poisson's ratio.
+  - name: CP
+    type: F
+    width: 10
+    default: none
+    desc: Specific heat.
+  - name: TR
+    type: F
+    width: 10
+    default: '0.0'
+    desc: Room temperature.
+  - name: BETA
+    type: F
+    width: 10
+    default: '1.0'
+    desc: Fraction of plastic work converted into heat.
+  - name: NUMINT
+    type: F
+    width: 10
+    default: '1.0'
+    desc: 'Number of integration points which must fail before the element is deleted. EQ.-200: Turns off erosion for solids.
+      Not recommended unless used in conjunction with *CONSTRAINED_- TIED_NODES_FAILURE.'
+- card: '2'
+  fields:
+  - name: LCK1
+    type: I
+    width: 10
+    default: '0'
+    desc: Table ID defining for each plastic strain rate value a load curve ID giving the (isothermal) effective stress versus
+      effective plastic strain for that rate.
+  - name: LCKT
+    type: I
+    width: 10
+    default: '0'
+    desc: Table ID defining for each temperature value a load curve ID giving the (quasi-static) effective stress versus effective
+      plastic strain for that temperature.
+  - name: LCF
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID or Table ID. The load curve ID defines plastic failure strain as a function of triaxiality. The table
+      ID defines for each Lode parameter a load curve ID giving the plastic failure strain versus triaxiality for that Lode
+      parameter. (Table option only for solids and not yet generally supported).
+  - name: LCG
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID defining plastic failure strain as a function of plastic strain rate.
+  - name: LCH
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID defining plastic failure strain as a function of temperature
+  - name: LCI
+    type: I
+    width: 10
+    default: '0'
+    desc: Load curve ID or Table ID. The load curve ID defines plastic failure strain as a function of element size. The table
+      ID defines for each triaxiality a load curve ID giving the plastic failure strain versus element size for that triaxiality.
+- card: '3'
+  fields:
+  - name: LCCR
+    type: I
+    width: 10
+    default: '0'
+    desc: Table ID. The curves in this table define compressive yield stress as a function of plastic strain or effective
+      plastic strain (see IFLAG). The table ID defines for each plastic strain rate value or effective plastic strain rate
+      value a load curve ID giving the (isothermal) compressive yield stress versus plastic strain or effective plastic strain
+      for that rate.
+  - name: LCCT
+    type: I
+    width: 10
+    default: '0'
+    desc: Table ID defining for each temperature value a load curve ID giving the (quasi-static) compressive yield stress
+      versus strain for that temperature. The curves in this table define compressive yield stress as a function of plastic
+      strain or effective plastic strain (see IFLAG).
+  - name: LCSR
+    type: I
+    width: 10
+    default: '0'
+    desc: Table ID. The load curves define shear yield stress in function of plastic strain or effective plastic strain (see
+      IFLAG).The table ID defines for each plastic strain rate value or effective plastic strain rate value a load curve ID
+      giving the (isothermal) shear yield stress versus plastic strain or effective plastic strain for that rate.
+  - name: LCST
+    type: I
+    width: 10
+    default: '0'
+    desc: Table ID defining for each temperature value a load curve ID giving the (quasi-static) shear yield stress versus
+      strain for that temperature. The load curves define shear yield stress as a function of plastic strain or effective
+      plastic strain (see IFLAG).
+  - name: IFLAG
+    type: I
+    width: 10
+    default: '0'
+    desc: 'Flag to specify abscissa for LCCR, LCCT, LCSR, LCST: EQ.0: Compressive and shear yields are given in a function
+      of plastic strain as defined in the remarks (default). EQ.1: Compressive and shear yields are given in function of effective
+      plastic strain.'
+  - name: SFIEPM
+    type: F
+    width: 10
+    default: '1'
+    desc: Scale factor on the initial estimate of the plastic multiplier.
+  - name: NITER
+    type: I
+    width: 10
+    default: '100'
+    desc: Number of secant iterations to be performed.
+remarks: 'If IFLAG = 0 the compressive and shear curves are defined as follows: σc(εpc, ε̇pc), εpc= εc−σc E, ε̇pc= ∂εpc ∂t
+  σs(γps, γ̇ps), γps= γs−σs G, γ̇ps= ∂γps ∂t and two new history variables (#16 plastic strain in compression and #17 plastic
+  strain in shear) are stored in addition to those history variables already stored in MAT_224. If IFLAG = 1 the compressive
+  and shear curves are defined as follows: σc(λ̇, λ), σs(λ̇, λ), Wṗ = σeffλ̇ History variables may be post-processed through
+  additional variables. The number of additional variables for solids written to the d3plot and d3thdt databases is input
+  by the optional *DATABASE_EXTENT_BINARY card as variable NEIPH. The relevant additional variables of this material model
+  are tabulated below: LS-PrePost history variable # Solid elements 5 plastic strain rate 8 plastic failure strain 9 triaxiality
+  10 Lode parameter 11 plastic work 12 damage 13 element size 14 temperature 16 plastic strain in compression 17 plastic strain
+  in shear'
+related:
+- '*CONSTRAINED'
+- '*DATABASE_EXTENT_BINARY'
+- '*MAT_TABULATED_JOHNSON_COOK_GYS'
+notes: ''

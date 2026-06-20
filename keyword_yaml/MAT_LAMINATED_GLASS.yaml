@@ -1,0 +1,94 @@
+keyword: '*MAT_LAMINATED_GLASS'
+category: MAT
+pages:
+- 339
+- 340
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: A
+    width: 10
+    desc: Material identification. A unique number or label must be specified (see *PART).
+  - name: RO
+    type: F
+    width: 10
+    desc: Mass density
+  - name: EG
+    type: F
+    width: 10
+    desc: Young's modulus for glass
+  - name: PRG
+    type: F
+    width: 10
+    desc: Poisson's ratio for glass
+  - name: SYG
+    type: F
+    width: 10
+    desc: Yield stress for glass
+  - name: ETG
+    type: F
+    width: 10
+    desc: Plastic hardening modulus for glass
+  - name: EFG
+    type: F
+    width: 10
+    desc: Plastic strain at failure for glass
+  - name: EP
+    type: F
+    width: 10
+    desc: Young's modulus for polymer
+- card: '2'
+  fields:
+  - name: PRP
+    type: F
+    width: 10
+    desc: Poisson's ratio for polymer
+  - name: SYP
+    type: F
+    width: 10
+    desc: Yield stress for polymer
+  - name: ETP
+    type: F
+    width: 10
+    desc: 'Plastic hardening modulus for polymer F1, ..., FN Integration point material: EQ.0.0: glass (default) EQ.1.0: polymer
+      A user-defined integration rule must be specified; see *INTEGRA- TION_SHELL. See Remarks below.'
+- card: '3'
+  fields:
+  - name: F1
+    type: F
+    width: 10
+  - name: F2
+    type: F
+    width: 10
+  - name: F3
+    type: F
+    width: 10
+  - name: F4
+    type: F
+    width: 10
+  - name: F5
+    type: F
+    width: 10
+  - name: F6
+    type: F
+    width: 10
+  - name: F7
+    type: F
+    width: 10
+  - name: F8
+    type: F
+    width: 10
+remarks: Isotropic hardening for both materials is assumed. The material to which the glass is bonded is assumed to stretch
+  plastically without failure. A user defined integration rule specifies the thickness of the layers making up the glass.
+  Fi defines whether the integration point is glass (0.0) or polymer (1.0). The material definition, Fi, must be given for
+  the same number of integration points (NIPTS) as specified in the rule. A maximum of 32 layers is allowed. If the recommended
+  user defined rule is not defined, the default integration rules are used. The location of the integration points in the
+  default rules are defined in the *SECTION_SHELL keyword description.
+related:
+- '*INTEGRA'
+- '*MAT_LAMINATED_GLASS'
+- '*PART'
+- '*SECTION_SHELL'
+notes: ''
