@@ -23,6 +23,10 @@ from format_deck import format_deck
 EXAMPLES = Path("examples")
 OUT_VALIDATE = Path("data/fixtures/validate_golden.jsonl")
 OUT_FORMAT = Path("data/fixtures/format_golden")
+# Second pass: Python's format applied to the once-formatted output. Python's
+# format is NOT idempotent, so this captures the real expected second-pass
+# output for the ports to match (a fidelity check on already-formatted input).
+OUT_FORMAT2 = Path("data/fixtures/format2_golden")
 
 # Treat these as decks; skip anything else (READMEs, etc.).
 DECK_EXTS = {".k", ".key", ".inc", ".i", ".rk", ".dyn", ".kx"}
@@ -80,6 +84,12 @@ def main() -> None:
                 outp.parent.mkdir(parents=True, exist_ok=True)
                 with open(outp, "w", encoding="utf-8", newline="") as f:
                     f.write(text)
+                # Second pass: format the once-formatted file again.
+                text2 = format_deck(str(outp), kb)
+                outp2 = OUT_FORMAT2 / rel
+                outp2.parent.mkdir(parents=True, exist_ok=True)
+                with open(outp2, "w", encoding="utf-8", newline="") as f:
+                    f.write(text2)
                 n_fmt += 1
             except Exception as e:
                 print(f"  format FAILED {rel}: {e}")
