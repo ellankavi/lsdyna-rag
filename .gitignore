@@ -28,10 +28,19 @@ secrets/
 
 # Rust build artifacts
 rust/target/
+rust/*/target/
+# fastembed downloads the ~80 MB ONNX model here — don't commit it
+.fastembed_cache/
+**/.fastembed_cache/
 
 # Go build artifacts
 go/bin/
 *.exe
+# fastembed-go downloads the ONNX model here
+model_cache/
+**/model_cache/
+# seeded ONNX model for the Go port (~90 MB, regenerable from rust cache / HF)
+go/dyna_rag/model/
 
 # Generated data export (regenerable from python/ pipeline)
 data/vectors.bin
