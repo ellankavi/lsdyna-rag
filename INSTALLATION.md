@@ -1,18 +1,17 @@
-# Installation — dyna_rag (Rust & Go ports)
+# Installation — dyna_rag (Rust)
 
-How to build and run the standalone LS-DYNA keyword RAG tool. Two independent
-implementations live in this repo; build whichever you want (or both):
+How to build and run the standalone LS-DYNA keyword RAG tool. The implementation
+lives in `rust/dyna_rag/`. It is self-contained: no Python, no ChromaDB at
+runtime. The Python files at the repo root are the **build-time** pipeline
+(PDF → YAML) and are not needed to run the compiled tool.
 
-- `rust/dyna_rag/` — Rust port
-- `go/dyna_rag/`  — Go port
+> A Go port existed during evaluation and was retired in favor of Rust (cleaner
+> single-binary packaging, no cgo/onnxruntime-DLL dependency). See `BENCHMARK.md`
+> for the comparison that informed the choice.
 
-Both are self-contained: no Python, no ChromaDB at runtime. The Python files at
-the repo root are the **build-time** pipeline (PDF → YAML) and are not needed to
-run either compiled tool.
-
-> **Status:** retrieval (`build`, `search`) and deck tooling (`validate`,
-> `format`) are implemented and tested in both languages. The LLM features
-> (`explain`/`generate`) are not built yet.
+> **Status:** retrieval (`build`, `search`), deck tooling (`validate`,
+> `format`), and the grounded LLM commands (`explain`, `generate`) are
+> implemented and tested in both languages.
 
 ---
 
@@ -77,80 +76,43 @@ cargo test    # golden tests vs the Python reference output
 
 ---
 
-## Go
+## LLM features: `explain` and `generate`
 
-Go's ONNX support needs the onnxruntime **shared library** plus the model files
-placed on disk (there is no auto-download in the Go port).
+These call an LLM, configured via environment variables (or `--provider` /
+`--model` flags). No vendor SDKs are bundled — the tool speaks each provider's
+HTTP API directly.
 
-### 1. Install Go and onnxruntime
+| Env var | Meaning |
+|---|---|
+| `DYNARAG_PROVIDER` | `anthropic` \| `openai` \| `google` \| `ollama` \| `custom` (default `anthropic`) |
+| `DYNARAG_MODEL` | model id; defaults per provider (see below) |
+| `DYNARAG_API_KEY` | API key (not needed for `ollama`) |
+| `DYNARAG_BASE_URL` | optional endpoint override (e.g. Ollama host, or a `custom` OpenAI-compatible server) |
 
-```bash
-# Go: https://go.dev/dl/  (or `brew install go` on macOS)
-go version
+Default models: anthropic `claude-sonnet-4-6`, openai `gpt-4o`,
+google `gemini-2.5-flash`, ollama `llama3.1`. `custom` reuses the OpenAI
+protocol against any OpenAI-compatible `DYNARAG_BASE_URL` (Groq, Together, vLLM,
+LM Studio, llama.cpp, …).
 
-# onnxruntime shared library (required at runtime)
-brew install onnxruntime           # macOS
-# Linux: install libonnxruntime via your package manager or from
-#        https://github.com/microsoft/onnxruntime/releases
-```
-
-### 2. Provide the model files
-
-The Go port loads the model from `go/dyna_rag/model/` (gitignored, ~90 MB). On a
-fresh clone this directory won't exist. Two ways to populate it:
-
-**Option A — reuse the Rust download (easiest if you built Rust):**
+Both commands need the vector store (`build` first). Run from `rust/dyna_rag/`:
 
 ```bash
-# after running the Rust `build` once, copy the 5 files it downloaded:
-SNAP=$(find ../../rust/dyna_rag/.fastembed_cache -type d -name 'snapshots' -exec sh -c 'ls -d "$1"/*' _ {} \; | head -1)
-mkdir -p model
-for f in model.onnx tokenizer.json config.json tokenizer_config.json special_tokens_map.json; do
-  cp -L "$SNAP/$f" "model/$f"
-done
+# Local Ollama (no API key) — matches the locked-down-laptop use case
+export DYNARAG_PROVIDER=ollama          # ollama serve must be running
+cargo run --release -- explain ../../examples/<deck>.k "what material model is used and why?"
+
+# A cloud provider
+export DYNARAG_PROVIDER=anthropic
+export DYNARAG_API_KEY=sk-ant-...
+cargo run --release -- explain ../../examples/<deck>.k "explain the contact setup"
+cargo run --release -- generate "a steel cube under gravity with a fixed base"
+
+# Inspect the assembled prompt without calling any API (no key needed):
+cargo run --release -- explain ../../examples/<deck>.k "..." --show-prompt
 ```
 
-**Option B — download from HuggingFace** (`Qdrant/all-MiniLM-L6-v2-onnx`): place
-`model.onnx`, `tokenizer.json`, `config.json`, `tokenizer_config.json`, and
-`special_tokens_map.json` into `go/dyna_rag/model/`.
-
-### 3. Build
-
-```bash
-cd go/dyna_rag
-go mod tidy
-go build -o bin/dyna_rag .      # binary -> bin/dyna_rag
-```
-
-If onnxruntime isn't found at runtime, point to it explicitly:
-
-```bash
-export ONNXRUNTIME_LIB_PATH="$(brew --prefix onnxruntime)/lib/libonnxruntime.dylib"
-```
-
-### 4. Build the vector store
-
-```bash
-go run . build         # -> ../../data/vectors.bin (+ vectors.meta.json)
-```
-
-### 5. Use it
-
-```bash
-go run . search "elastic plastic strain rate" -k 5
-go run . search "anisotropic shell" --category MAT
-go run . validate ../../examples/<deck>.k
-go run . format   ../../examples/<deck>.k             # to stdout
-go run . format   ../../examples/<deck>.k --in-place
-```
-
-### 6. Run the tests (optional)
-
-```bash
-go test ./...    # golden tests vs the Python reference output
-```
-
----
+Flags: `--provider`, `--model`, `--max-tokens` (explain 2048, generate 8192),
+`--show-prompt`, `--data`, `--yaml-dir`.
 
 ## Notes & troubleshooting
 
