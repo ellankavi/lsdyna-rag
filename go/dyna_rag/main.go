@@ -168,9 +168,120 @@ func cmdSearch(args []string) error {
 	return nil
 }
 
+// splitFlags separates flag tokens (and their values) from positional args, so
+// flags work in any position (Go's flag package otherwise stops at the first
+// positional). valueFlags lists flags that consume a following value.
+func splitFlags(args []string, valueFlags map[string]bool) (flagArgs, positional []string) {
+	for i := 0; i < len(args); i++ {
+		a := args[i]
+		if strings.HasPrefix(a, "-") {
+			flagArgs = append(flagArgs, a)
+			if !strings.Contains(a, "=") && valueFlags[a] && i+1 < len(args) {
+				flagArgs = append(flagArgs, args[i+1])
+				i++
+			}
+		} else {
+			positional = append(positional, a)
+		}
+	}
+	return
+}
+
+func cmdValidate(args []string) error {
+	flagArgs, decks := splitFlags(args, map[string]bool{"--yaml-dir": true})
+	fs := flag.NewFlagSet("validate", flag.ExitOnError)
+	yamlDir := fs.String("yaml-dir", "../../keyword_yaml", "directory of *.yaml keyword files")
+	_ = fs.Parse(flagArgs)
+	if len(decks) == 0 {
+		return fmt.Errorf("usage: dyna_rag validate <deck>... [--yaml-dir D]")
+	}
+
+	bar := strings.Repeat("=", 78)
+	totalErr, totalWarn := 0, 0
+	for _, p := range decks {
+		if _, err := os.Stat(p); err != nil {
+			fmt.Fprintf(os.Stderr, "  (missing: %s)\n", p)
+			continue
+		}
+		fmt.Printf("\n%s\nDECK: %s\n%s\n", bar, p, bar)
+		d, err := LoadDeck(p, *yamlDir)
+		if err != nil {
+			return err
+		}
+		issues := d.Validate()
+		nChecked := 0
+		for _, b := range d.Blocks {
+			if !skipSet[b.Keyword] {
+				nChecked++
+			}
+		}
+		errs, warns := 0, 0
+		for _, is := range issues {
+			if is.Severity == "error" {
+				errs++
+			} else {
+				warns++
+			}
+			fmt.Println(is.display())
+		}
+		fmt.Printf("\n  checked %d block(s)  ->  %d error(s), %d warning(s)\n", nChecked, errs, warns)
+		totalErr += errs
+		totalWarn += warns
+	}
+	fmt.Printf("\n%s\nTOTAL: %d error(s), %d warning(s)\n", bar, totalErr, totalWarn)
+	if totalErr > 0 {
+		os.Exit(1)
+	}
+	return nil
+}
+
+func cmdFormat(args []string) error {
+	flagArgs, pos := splitFlags(args, map[string]bool{"-o": true, "--output": true, "--yaml-dir": true})
+	fs := flag.NewFlagSet("format", flag.ExitOnError)
+	var output string
+	fs.StringVar(&output, "o", "", "write to this path instead of stdout")
+	fs.StringVar(&output, "output", "", "write to this path instead of stdout")
+	inPlace := fs.Bool("in-place", false, "rewrite the input file (original -> <path>.bak)")
+	yamlDir := fs.String("yaml-dir", "../../keyword_yaml", "directory of *.yaml keyword files")
+	_ = fs.Parse(flagArgs)
+	if len(pos) == 0 {
+		return fmt.Errorf("usage: dyna_rag format <deck> [-o out] [--in-place]")
+	}
+	deckPath := pos[0]
+	if _, err := os.Stat(deckPath); err != nil {
+		return fmt.Errorf("missing: %s", deckPath)
+	}
+	text, err := formatDeck(deckPath, *yamlDir)
+	if err != nil {
+		return err
+	}
+	switch {
+	case *inPlace:
+		src, err := os.ReadFile(deckPath)
+		if err != nil {
+			return err
+		}
+		if err := os.WriteFile(deckPath+".bak", src, 0o644); err != nil {
+			return err
+		}
+		if err := os.WriteFile(deckPath, []byte(text), 0o644); err != nil {
+			return err
+		}
+		fmt.Fprintf(os.Stderr, "rewrote %s (original -> %s.bak)\n", deckPath, deckPath)
+	case output != "":
+		if err := os.WriteFile(output, []byte(text), 0o644); err != nil {
+			return err
+		}
+		fmt.Fprintf(os.Stderr, "wrote %s\n", output)
+	default:
+		fmt.Print(text)
+	}
+	return nil
+}
+
 func main() {
 	if len(os.Args) < 2 {
-		fmt.Fprintln(os.Stderr, "usage: dyna_rag <build|search> ...")
+		fmt.Fprintln(os.Stderr, "usage: dyna_rag <build|search|validate|format> ...")
 		os.Exit(2)
 	}
 	var err error
@@ -179,8 +290,12 @@ func main() {
 		err = cmdBuild(os.Args[2:])
 	case "search":
 		err = cmdSearch(os.Args[2:])
+	case "validate":
+		err = cmdValidate(os.Args[2:])
+	case "format":
+		err = cmdFormat(os.Args[2:])
 	default:
-		fmt.Fprintf(os.Stderr, "unknown command %q (want build|search)\n", os.Args[1])
+		fmt.Fprintf(os.Stderr, "unknown command %q (want build|search|validate|format)\n", os.Args[1])
 		os.Exit(2)
 	}
 	if err != nil {
