@@ -12,21 +12,30 @@ from pathlib import Path
 
 from model_index_ref import build_index
 
+# (relative path, base dir) — most decks live under examples/; the synthetic
+# include fixture lives under data/fixtures/include_test/ and exercises the
+# milestone-C offset math + transform parse + missing-file warning.
 DECKS = [
-    "mat_spring.belted-dummy.k",
-    "Contact_Overview/mesh.k",
-    "Contact_Overview/main.k",
+    ("mat_spring.belted-dummy.k", "examples"),
+    ("Contact_Overview/mesh.k", "examples"),
+    ("Contact_Overview/main.k", "examples"),          # plain *INCLUDE resolution
+    ("include_test/master.k", "data/fixtures"),       # *INCLUDE_TRANSFORM offsets
 ]
 OUT = Path("data/fixtures/model_index_golden.json")
 
 
 def main() -> None:
     out = []
-    for rel in DECKS:
-        idx = build_index(str(Path("examples") / rel))
+    for rel, base in DECKS:
+        idx = build_index(str(Path(base) / rel))
         out.append({
             "deck": rel,
+            "base": base,
             "counts": idx["counts"],
+            "includes": idx["includes"],
+            "warnings": idx["warnings"],
+            "bbox": idx["bbox"],
+            "part_elements": idx["part_elements"],
             "parts": idx["parts"],
             "materials": idx["materials"],
             "sections": idx["sections"],
