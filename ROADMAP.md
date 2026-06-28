@@ -68,13 +68,17 @@ insights" below. Suggested increments:
   referenced entity type, flag-aware) so B/C are mostly data entry, user-extensible.
 
 ### LLM behaviour
-- **Prompt guardrail (anti-guessing).** Make chat grounding say "not in the model
-  index" instead of estimating when a value isn't available (small; the node-count
-  guess motivated this).
-- **Milestone E — LLM tool-calling.** Expose index/graph lookups as functions the
-  model calls (`list_parts`, `get_material`, `count_elements`, `affected_by`…).
-  Provider-specific. **Best done after the reference graph exists** — the graph is
-  what the tools query.
+- **Prompt guardrail (anti-guessing) — DONE (committed/awaiting per your note).**
+  Chat grounding now states the index is exact and forbids extrapolating absent
+  values.
+- **Milestone E — tool-calling — DONE (awaiting compile/live test).** `/ask`
+  runs an Anthropic tool-use loop over deterministic tools (`tools.rs`:
+  get_counts/list_parts/get_part/get_material/get_section/get_bounding_box/
+  get_mass/list_includes). Handlers unit-tested (`tests_phase5.rs`). See
+  `MILESTONE_E_HANDOFF.md`.
+  - **E follow-up:** OpenAI/GitHub-Copilot tool adapter (your backup deployment)
+    — same schema + handlers, ~one new `openai_tools_chat` + spec wrapper.
+  - Later: add graph lookups (`affected_by`, `uses`) as tools once the graph exists.
 
 ### Phase 5 — packaging + licensing (final)
 - **Thin (unblocks dogfooding on the company laptop):** release binary for the
