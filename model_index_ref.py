@@ -225,6 +225,277 @@ def _elem_pid(line: str, idpoff: int):
     return add_offset(pid, idpoff)
 
 
+# ---------------------------------------------------------------------------
+# D2: connectivity + geometry + mass
+# ---------------------------------------------------------------------------
+
+def _parse_node_full(line: str):
+    """(nid, x, y, z) from a *NODE line, or None."""
+    if line.strip() == "":
+        return None
+    if "," in line:
+        p = [t.strip() for t in line.split(",")]
+        if len(p) < 4:
+            return None
+        try:
+            return p[0], float(p[1]), float(p[2]), float(p[3])
+        except ValueError:
+            return None
+    nid = line[0:8].strip()
+    try:
+        return nid, float(line[8:24]), float(line[24:40]), float(line[40:56])
+    except ValueError:
+        return None
+
+
+def _parse_elem_conn(line, idnoff, idpoff, nnodes=8):
+    """(pid, [node_ids]) from an *ELEMENT_ line, offsets applied. None if the
+    line isn't an element card (blank EID = continuation line for >8-node solids)."""
+    if line.strip() == "":
+        return None
+    if "," in line:
+        p = [t.strip() for t in line.split(",")]
+        if len(p) < 3 or p[0] == "":
+            return None
+        pid = p[1]
+        nodes = [n for n in p[2:2 + nnodes] if n and n != "0"]
+    else:
+        if line[0:8].strip() == "":   # continuation line (midside nodes) — skip
+            return None
+        pid = line[8:16].strip()
+        nodes = []
+        for k in range(2, 2 + nnodes):
+            n = line[k * 8:(k + 1) * 8].strip()
+            if n and n != "0":
+                nodes.append(n)
+    if pid == "":
+        return None
+    nodes = [add_offset(n, idnoff) for n in nodes]
+    return add_offset(pid, idpoff), nodes
+
+
+# --- vector / shape geometry (pure, smoke-tested on unit shapes) ---
+
+def _sub(a, b):
+    return (a[0] - b[0], a[1] - b[1], a[2] - b[2])
+
+
+def _cross(a, b):
+    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+
+
+def _dot(a, b):
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+
+
+def _norm(a):
+    return (a[0] ** 2 + a[1] ** 2 + a[2] ** 2) ** 0.5
+
+
+def _tri_area(a, b, c):
+    return 0.5 * _norm(_cross(_sub(b, a), _sub(c, a)))
+
+
+def shell_area(pts):
+    """Area of a 3- or 4-node shell (quad split into two triangles)."""
+    if len(pts) == 3:
+        return _tri_area(*pts)
+    if len(pts) >= 4:
+        return _tri_area(pts[0], pts[1], pts[2]) + _tri_area(pts[0], pts[2], pts[3])
+    return 0.0
+
+
+def _tet_vol(a, b, c, d):
+    return abs(_dot(_sub(b, a), _cross(_sub(c, a), _sub(d, a)))) / 6.0
+
+
+def solid_volume(pts):
+    """Volume of a solid element. Pads to 8 corners (LS-DYNA stores tets/wedges
+    as collapsed hexes) and sums a fixed 6-tet decomposition sharing diagonal
+    0-6; collapsed tets vanish, so tet/penta/pyramid reduce correctly."""
+    if len(pts) < 4:
+        return 0.0
+    p = list(pts[:8])
+    while len(p) < 8:
+        p.append(p[-1])
+    tets = [(0, 1, 2, 6), (0, 2, 3, 6), (0, 3, 7, 6), (0, 7, 4, 6), (0, 4, 5, 6), (0, 5, 1, 6)]
+    # signed sum then abs (consistent decomposition)
+    total = 0.0
+    for i, j, k, l in tets:
+        total += _dot(_sub(p[j], p[i]), _cross(_sub(p[k], p[i]), _sub(p[l], p[i]))) / 6.0
+    return abs(total)
+
+
+def _f(props, key):
+    """Parse a numeric prop (handles LS-DYNA compact floats like 7.83-6), or None."""
+    v = props.get(key)
+    if not v:
+        return None
+    try:
+        return float(v)
+    except ValueError:
+        # compact float: mantissa with sign-exponent and no 'E' (e.g. 7.83-6)
+        import re as _re
+        m = _re.match(r"^([+-]?\d*\.?\d+)([+-]\d+)$", v)
+        if m:
+            try:
+                return float(f"{m.group(1)}e{m.group(2)}")
+            except ValueError:
+                return None
+        return None
+
+
+def _beam_area(props):
+    """Cross-section area for a *SECTION_BEAM (approximate, CST-dependent), or
+    None if it can't be determined. A (resultant beams) used directly when present."""
+    a = _f(props, "A")
+    if a:
+        return a
+    cst = _f(props, "CST") or 0.0
+    ts1 = _f(props, "TS1")
+    tt1 = _f(props, "TT1")
+    if int(cst) == 1:  # tubular: TS=outer dia, TT=inner dia (blank inner = solid rod)
+        if ts1 is None:
+            return None
+        import math
+        inner = tt1 or 0.0
+        return math.pi / 4.0 * (ts1 ** 2 - inner ** 2)
+    if ts1 is None or tt1 is None:  # rectangular needs both width and height
+        return None
+    return ts1 * tt1
+
+
+def _collect_elements(scoped_blocks):
+    """node_map {nid->(x,y,z)} and a flat element list. Offsets applied."""
+    node_map = {}
+    elements = []
+    for blk, off in scoped_blocks:
+        kw = blk.keyword
+        idn, idp = off["IDNOFF"], off["IDPOFF"]
+        dl = _data_lines(blk)
+        if kw == "*NODE":
+            for line in dl:
+                r = _parse_node_full(line)
+                if r:
+                    nid, x, y, z = r
+                    node_map[add_offset(nid, idn)] = (x, y, z)
+        elif kw == "*ELEMENT_MASS":
+            for line in dl:
+                if line.strip() == "":
+                    continue
+                if "," in line:
+                    p = [t.strip() for t in line.split(",")]
+                    if len(p) < 3:
+                        continue
+                    mass, pid = p[2], (p[3] if len(p) > 3 else "")
+                else:
+                    mass, pid = line[16:32].strip(), line[32:40].strip()
+                try:
+                    m = float(mass)
+                except ValueError:
+                    continue
+                elements.append({"kind": kw, "pid": add_offset(pid, idp) if pid else "",
+                                 "nodes": [], "thic": None, "lumped": m})
+        elif kw == "*ELEMENT_SHELL_THICKNESS":
+            i = 0
+            while i < len(dl):
+                conn = _parse_elem_conn(dl[i], idn, idp)
+                if conn is None:
+                    i += 1
+                    continue
+                pid, nodes = conn
+                thic = None
+                if i + 1 < len(dl):
+                    vals = []
+                    for k in range(4):
+                        s = dl[i + 1][k * 8:(k + 1) * 8].strip()
+                        try:
+                            vals.append(float(s))
+                        except ValueError:
+                            pass
+                    if vals:
+                        thic = sum(vals) / len(vals)
+                elements.append({"kind": "*ELEMENT_SHELL", "pid": pid, "nodes": nodes, "thic": thic})
+                i += 2
+        elif kw.startswith("*ELEMENT_"):
+            nn = 3 if kw == "*ELEMENT_BEAM" else 8
+            for line in dl:
+                conn = _parse_elem_conn(line, idn, idp, nnodes=nn)
+                if conn:
+                    pid, nodes = conn
+                    if kw == "*ELEMENT_BEAM":
+                        nodes = nodes[:2]   # n3 is orientation, not geometry
+                    elements.append({"kind": kw, "pid": pid, "nodes": nodes, "thic": None})
+    return node_map, elements
+
+
+def _build_geometry(scoped_blocks, parts, sections, materials):
+    """Per-part node counts + estimated mass + totals (D2). Mass:
+    shell=area*thickness*RO, solid=volume*RO, beam=length*A*RO, *ELEMENT_MASS
+    lumped. Structural elements missing the data to compute mass are flagged
+    'unsupported'; non-structural kinds contribute node counts only."""
+    node_map, elements = _collect_elements(scoped_blocks)
+    part_sec = {p["pid"]: p["secid"] for p in parts}
+    part_mat = {p["pid"]: p["mid"] for p in parts}
+    sec_props = {s["sid"]: s["props"] for s in sections}
+    mat_props = {m["mid"]: m["props"] for m in materials}
+    structural = {"*ELEMENT_SHELL", "*ELEMENT_SOLID", "*ELEMENT_BEAM"}
+
+    def coords(nodes):
+        return [node_map[n] for n in nodes if n in node_map]
+
+    part_geo = {}
+    total_mass = 0.0
+    unsupported = 0
+    for e in elements:
+        pid, kind = e["pid"], e["kind"]
+        g = part_geo.setdefault(pid, {"node_ids": set(), "mass": 0.0, "unsupported": 0})
+        for n in e["nodes"]:
+            g["node_ids"].add(n)
+        m = None
+        if kind == "*ELEMENT_MASS":
+            m = e["lumped"]
+        elif kind == "*ELEMENT_SHELL":
+            pts = coords(e["nodes"])
+            ro = _f(mat_props.get(part_mat.get(pid), {}), "RO")
+            thic = e["thic"]
+            if thic is None:
+                thic = _f(sec_props.get(part_sec.get(pid), {}), "T1")
+            if len(pts) >= 3 and thic and ro:
+                m = shell_area(pts) * thic * ro
+        elif kind == "*ELEMENT_SOLID":
+            pts = coords(e["nodes"])
+            ro = _f(mat_props.get(part_mat.get(pid), {}), "RO")
+            if len(pts) >= 4 and ro:
+                m = solid_volume(pts) * ro
+        elif kind == "*ELEMENT_BEAM":
+            pts = coords(e["nodes"])
+            ro = _f(mat_props.get(part_mat.get(pid), {}), "RO")
+            area = _beam_area(sec_props.get(part_sec.get(pid), {}))
+            if len(pts) >= 2 and area and ro:
+                m = _norm(_sub(pts[1], pts[0])) * area * ro
+        if m is None:
+            if kind in structural:
+                g["unsupported"] += 1
+                unsupported += 1
+        else:
+            g["mass"] += m
+            total_mass += m
+
+    parts_out = {}
+    for pid, g in part_geo.items():
+        parts_out[pid] = {
+            "nodes": len(g["node_ids"]),
+            "mass": g["mass"],
+            "unsupported": g["unsupported"],
+        }
+    return {
+        "total_mass": total_mass,
+        "unsupported_elements": unsupported,
+        "parts": parts_out,
+    }
+
+
 def _is_include(kw: str) -> bool:
     """A model-data include we resolve. *INCLUDE_PATH(_RELATIVE) sets search
     dirs (handled separately); the rest pull in deck content."""
@@ -417,6 +688,8 @@ def build_index(path: str) -> dict:
         if node["kind"] == "transform" and node.get("tranid"):
             node["transform"] = transforms.get(node["tranid"], [])
 
+    geometry = _build_geometry(scoped_blocks, parts, sections, materials)
+
     bbox_out = None
     if bbox is not None:
         bbox_out = {
@@ -434,6 +707,7 @@ def build_index(path: str) -> dict:
         "sections": sections,
         "bbox": bbox_out,
         "part_elements": part_elements,
+        "geometry": geometry,
         "counts": {
             "parts": len(parts),
             "materials": len(materials),
@@ -476,13 +750,23 @@ def summary_text(idx: dict) -> str:
             out.append(f"  ! {w}")
     sec_type = {s["sid"]: s["type"] for s in idx["sections"]}
     mat_type = {m["mid"]: m["type"] for m in idx["materials"]}
+    geo = idx.get("geometry", {})
+    gparts = geo.get("parts", {})
+    if geo:
+        unsup = geo.get("unsupported_elements", 0)
+        note = f" ({unsup} elements unsupported)" if unsup else ""
+        out.append(f"\nestimated total mass: {geo.get('total_mass', 0.0):.6g}{note}")
     pe = idx.get("part_elements", {})
-    out.append("\nparts (pid | section | material | #elem | heading):")
+    out.append("\nparts (pid | section | material | #elem | #nodes | mass | heading):")
     for p in idx["parts"]:
         nelem = sum(pe.get(p["pid"], {}).values())
+        g = gparts.get(p["pid"], {})
+        nnodes = g.get("nodes", 0)
+        mass = g.get("mass", 0.0)
         out.append(
             f"  {p['pid']:>8} | sec {p['secid']} ({sec_type.get(p['secid'],'?')}) "
-            f"| mat {p['mid']} ({mat_type.get(p['mid'],'?')}) | {nelem:>6} | {p['heading']}")
+            f"| mat {p['mid']} ({mat_type.get(p['mid'],'?')}) | {nelem:>6} | {nnodes:>6} "
+            f"| {mass:.4g} | {p['heading']}")
     return "\n".join(out)
 
 

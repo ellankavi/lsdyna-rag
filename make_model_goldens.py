@@ -36,6 +36,7 @@ def main() -> None:
             "warnings": idx["warnings"],
             "bbox": idx["bbox"],
             "part_elements": idx["part_elements"],
+            "geometry": idx["geometry"],
             "parts": idx["parts"],
             "materials": idx["materials"],
             "sections": idx["sections"],

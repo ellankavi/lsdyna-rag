@@ -28,7 +28,12 @@ Verify with `cargo build --release && cargo test` in `rust/dyna_rag`, then commi
 - **Task #40 — card-2 extraction:** section `T1`, fuller `*MAT_` props.
 - **Milestone D1 — geometry:** `*NODE` bounding box (raw coords) + per-part
   element counts (IDPOFF-applied); `/bbox`, `#elem` in `/summary` and `/part`.
-  See `MILESTONE_D_HANDOFF.md`.
+  See `MILESTONE_D_HANDOFF.md`. **[C+D1 confirmed green + committed.]**
+- **Milestone D2 — connectivity + mass:** element→node connectivity, exact
+  per-part node count (closes the node-count gap), estimated mass (shell/solid/
+  beam/lumped, honoring nodal shell thickness, graceful "unsupported"); `/mass`,
+  node count + mass in `/part` and `/summary`. Geometry formulas smoke-tested on
+  unit shapes. See `MILESTONE_D2_HANDOFF.md`. **[awaiting compile]**
 - **REPL UX:** `rustyline` — history, arrow-keys, Tab-completion of slash-commands
   + filename completion for `/load`/`/save`, List-mode completion. New dep
   `rustyline = 14` (MIT — **log for Phase 5 license audit**).
@@ -38,12 +43,10 @@ Verify with `cargo build --release && cargo test` in `rust/dyna_rag`, then commi
 ## 🔲 Open work (backlog)
 
 ### Model / geometry
-- **D2 — mass estimation.** solids = volume·ρ, shells = area·T1·ρ, beams =
-  length·A·ρ. Needs per-element node connectivity (not yet stored) + section T1 +
-  material RO (both already extracted). Deferred from D1.
-- **Per-part node sets / exact node count.** Dedup node IDs over a part's
-  elements. Closes the "how many nodes in part N" gap (LLM currently *guesses*
-  this). **Subsumed by Reference-graph Graph-A below.**
+- **D2 — DONE (awaiting compile).** Connectivity + exact per-part node count +
+  estimated mass. See "Done this session".
+- **D2 follow-up — memory.** Intern node/part IDs as u64 to cut RAM on
+  yaris-scale decks (~5–10×). Isolated optimization, no result change.
 - **Bbox transforms.** Optionally apply `*DEFINE_TRANSFORMATION` to node coords
   for true assembled extent (D1 uses raw coords on purpose).
 
