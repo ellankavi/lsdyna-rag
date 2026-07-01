@@ -6,7 +6,7 @@ Channel
 *CONTROL_TIMESTEP
  0.0000000 0.7000000
 *DATABASE_BINARY_D3PLOT
-                                                                       0.0002000
+ 0.0002000
 *CONTROL_HOURGLASS
          1    0.0001
 *CONTROL_ALE

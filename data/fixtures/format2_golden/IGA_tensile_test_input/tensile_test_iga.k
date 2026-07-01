@@ -178,10 +178,10 @@ $# nintsld   pkp_sen      sclp     hydro     msscl     therm    intout    nodout
                                                                                 
 *DATABASE_BINARY_D3PLOT 
 $#      dt      lcdt      beam     npltc    psetid
-                                                                         &dtplot
+   &dtplot
 *DATABASE_SECFORC 
 $#      dt    binary      lcur     ioopt
-    &dtbin         3         1
+    &dtbin         3                   1 
 *DATABASE_BNDOUT
 $#      dt    binary      lcur     ioopt   option1   option2   option3   option4
     &dtbin

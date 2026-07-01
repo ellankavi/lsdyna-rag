@@ -67,18 +67,22 @@ def parse_keyfile(path: str) -> List[KeywordBlock]:
 
 
 @functools.lru_cache(maxsize=2048)
-def find_yaml(keyword: str, yaml_dir: str) -> str | None:
-    """Resolve a *KEYWORD reference to a YAML file path, or None.
+def find_yaml_kind(keyword: str, yaml_dir: str) -> tuple[str | None, str]:
+    """Resolve a *KEYWORD to (yaml_path, match_kind).
 
-    Lookup order:
-      1. Exact name (CONTROL_THERMAL_TIMESTEP.yaml)
-      2. Singular/plural toggle of the last token
-         (DEFINE_COORDINATE_NODE ↔ DEFINE_COORDINATE_NODES)
-      3. Progressively shorter underscore prefixes, each with singular/plural
-         (CONTROL_THERMAL → CONTROL — covers variants the parser didn't expand)
+    match_kind is one of:
+      "exact"  — the keyword's own YAML exists (CONTROL_THERMAL_TIMESTEP.yaml)
+      "plural" — matched only after a singular/plural toggle of the last token
+                 (DEFINE_COORDINATE_NODE ↔ DEFINE_COORDINATE_NODES; also absorbs
+                 deck-side typos like *PARTS → *PART)
+      "prefix" — matched only by dropping trailing underscore segments
+                 (CONTROL_THERMAL → CONTROL; a coarse fallback for un-expanded
+                 option variants)
+      "none"   — no YAML found
 
-    Results are cached so repeated calls across many decks hit the filesystem
-    only once per (keyword, yaml_dir) pair.
+    Resolution stays lenient (RAG/formatter still work on messy decks); callers
+    that care about strictness (e.g. the validator) can warn when the kind is not
+    "exact". Cached per (keyword, yaml_dir).
     """
     name = keyword.lstrip("*").upper()
 
@@ -86,20 +90,33 @@ def find_yaml(keyword: str, yaml_dir: str) -> str | None:
         p = os.path.join(yaml_dir, f"{stem}.yaml")
         return p if os.path.exists(p) else None
 
-    # Singular/plural toggle covers common deck-side typos and version drift.
-    for stem in (name, name + "S" if not name.endswith("S") else name[:-1]):
-        hit = _try(stem)
-        if hit:
-            return hit
+    # 1. Exact.
+    hit = _try(name)
+    if hit:
+        return hit, "exact"
 
+    # 2. Singular/plural toggle of the last token.
+    alt = name + "S" if not name.endswith("S") else name[:-1]
+    hit = _try(alt)
+    if hit:
+        return hit, "plural"
+
+    # 3. Progressively shorter underscore prefixes, each with singular/plural.
     parts = name.split("_")
     while len(parts) > 1:
         parts.pop()
         stem = "_".join(parts)
         hit = _try(stem) or _try(stem + "S" if not stem.endswith("S") else stem[:-1])
         if hit:
-            return hit
-    return None
+            return hit, "prefix"
+    return None, "none"
+
+
+def find_yaml(keyword: str, yaml_dir: str) -> str | None:
+    """Resolve a *KEYWORD to a YAML path (or None). Thin wrapper over
+    :func:`find_yaml_kind` that discards the match kind — preserves the original
+    signature used across the codebase."""
+    return find_yaml_kind(keyword, yaml_dir)[0]
 
 
 # ---------------------------------------------------------------------------

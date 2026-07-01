@@ -35,11 +35,11 @@ $
 $
 *DATABASE_BINARY_D3PLOT
 $       dt      lcdt
-                                                                             0.1
+       0.1
 $
 *DATABASE_BINARY_D3THDT
 $       dt      lcdt
-                                                                             0.1
+       0.1
 $
 *DATABASE_ELOUT
 $       dt

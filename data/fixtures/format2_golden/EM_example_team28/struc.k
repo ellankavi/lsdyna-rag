@@ -13,7 +13,7 @@ $#  dt2msf   dt2mslc     imscl    unused    unused     rmscl
      0.000         0         0         0         0     0.000 
 *DATABASE_BINARY_D3PLOT
 $#      dt      lcdt      beam     npltc    psetid
-                                                                        &dt_plot
+&dt_plot        
 *LOAD_BODY_z
 $#    lcid        sf    lciddr        xc        yc        zc       cid
          1         1        

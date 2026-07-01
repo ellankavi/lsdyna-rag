@@ -72,7 +72,7 @@ $   cmpflg    ieverp    beamip
 *DATABASE_BINARY_D3PLOT
 $        f         i
 $  dt/cycl      lcdt
-                                                                       0.0100E-3
+ 0.0100E-3
 *DATABASE_HISTORY_NODE
 $        i         i         i         i         i         i         i         i
 $      id1       id2       id3       id4       id5       id6       id7       id8

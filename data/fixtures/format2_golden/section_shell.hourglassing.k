@@ -37,11 +37,11 @@ $
 $
 *DATABASE_BINARY_D3PLOT
 $       dt      lcdt
-                                                                             1.0
+       1.0
 $
 *DATABASE_BINARY_D3THDT
 $       dt      lcdt
-                                                                          999999
+    999999
 $
 *DATABASE_GLSTAT
 $       dt

@@ -49,7 +49,7 @@ $    npopt    neecho    nrefup    iaccop     opifs    ipnint    ikedit
 *DATABASE_BINARY_D3PLOT
 $        f         i
 $  dt/cycl      lcdt
-                                                                       2.000E-01
+ 2.000E-01
 *DATABASE_EXTENT_BINARY
 $        i         i         i         i         i         i         i         i
 $    neiph     neips    maxint    strflg    sigflg    epsflg    rltflg    engflg
@@ -60,7 +60,7 @@ $   cmpflg    ieverp    beamip
 *DATABASE_BINARY_D3THDT
 $        f         i
 $  dt/cycl      lcdt
-                                                                       12.00E+00
+ 12.00E+00
 *DATABASE_HISTORY_NODE
 $        i         i         i         i         i         i         i         i
 $      id1       id2       id3       id4       id5       id6       id7       id8
@@ -102,10 +102,10 @@ $        f         f         f         f         f         f         f         f
 $      mid        ro         e        pr         n    couple         m     alias
          2  7.83e-06      69.0     0.300
 $        f         f         f
-$      cmo     con1       con2
+$      cmo      con1      con2
 
 $        f         f         f         f         f         f
-$   lco/a1        a2        a3        v1        v2        3
+$   lco/a1        a2        a3        v1        v2         3
 
 *SECTION_SHELL
 $        i         i         f         f         f         f         i
@@ -3421,7 +3421,7 @@ $     nsid    nsidex     boxid
          1         0         0
 $        f         f         f         f         f         f         f
 $       xt        yt        zt        xh        yh        zh      fric
-     0.000     0.000     0.000   0.00000   1.00000   0.00000     0.000
+     0.000     0.000     0.000   0.00000   1.00000   0.00000     0.000 
 *SET_NODE_LIST
 $        i         f         f         f         f
 $      sid       da1       da2       da3       da4

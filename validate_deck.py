@@ -156,11 +156,26 @@ def validate_blocks(blocks: list[KeywordBlock], kb: KnowledgeBase) -> list[Issue
     (*KEYWORD/*END/*TITLE/*COMMENT), looks up each remaining keyword in
     `kb`, and runs ``validate_block`` per block.
     """
+    from parse_keyfile import find_yaml_kind
+
     issues: list[Issue] = []
     for blk in blocks:
         if blk.keyword in SKIP:
             continue
         data = kb.get(blk.keyword)
+        # Flag keywords that only resolved via a singular/plural toggle
+        # (e.g. *PARTS → *PART) — the reliable typo signal. Prefix-shortening
+        # matches are deliberately NOT warned: they are mostly legitimate
+        # option-suffixed keywords (*..._ID / _TITLE / _SET / _GENERATE) that the
+        # KB doesn't store as separate files, so warning on them is noisy and
+        # mislabels valid keywords. Resolution itself stays lenient.
+        path, kind = find_yaml_kind(blk.keyword, kb.yaml_dir)
+        if data and kind == "plural":
+            resolved = os.path.splitext(os.path.basename(path))[0] if path else "?"
+            issues.append(Issue(
+                "warn", blk.line_number, blk.keyword,
+                f"keyword not found exactly; resolved to *{resolved} "
+                f"via singular/plural toggle — possible typo"))
         issues.extend(validate_block(blk, data))
     return issues
 

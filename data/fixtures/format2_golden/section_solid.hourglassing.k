@@ -38,7 +38,7 @@ $
 $
 *DATABASE_BINARY_D3PLOT
 $       dt      lcdt
-                                                                             0.5
+       0.5
 $
 *DATABASE_EXTENT_BINARY
 $    neiph     neips    maxint    strflg    sigflg    epsflg    rltflg    engflg
@@ -48,7 +48,7 @@ $   cmpflg    ieverp    beamip
 $
 *DATABASE_BINARY_D3THDT
 $       dt      lcdt
-                                                                          999999
+    999999
 $      
 *DATABASE_GLSTAT
 $       dt

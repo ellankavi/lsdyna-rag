@@ -59,7 +59,7 @@ $
 $ Setup fluid properties
 $
 *DUALCESE_PART
-$      pid       mid     eosid FSI-type MOVMSHALG 
+$      pid       mid     eosid  FSI-type MOVMSHALG
          1         3
 *DUALCESE_EOS_CAV_HOMOG_EQUILIB
 $    eosid   rho_gas   rho_lqd    aa_gas    aa_lqd   vis_gas   vis_lqd  psat_gas

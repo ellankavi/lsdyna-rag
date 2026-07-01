@@ -19,21 +19,21 @@ $
 *DEFINE_CURVE
 $     lcid      sidr       sfa       sfo      offa      offo    dattyp
          1
-$                 a1                  o1
+$       a1        o1
                  0.0                 1.0
 $           1000000.0                 1.0
                 10.0                 1.0
 *DEFINE_CURVE
 $     lcid      sidr       sfa       sfo      offa      offo    dattyp
          2
-$                 a1                  o1
+$       a1        o1
                  0.0                 0.0
 $           1000000.0                 0.0
                 10.0                 0.0
 *DEFINE_CURVE
 $     lcid      sidr       sfa       sfo      offa      offo    dattyp
        101
-$                 a1                  o1
+$       a1        o1
                  0.0                 1.0
            1000000.0                 1.0
 $
@@ -48,7 +48,7 @@ $  dt/cycl      lcdt      beam     npltc
 $  0.4e-3                  0
 *DATABASE_BINARY_D3DUMP
 $  dt/cycl      lcdt      beam     npltc
-                                                                           30000
+  30000
 $
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 $

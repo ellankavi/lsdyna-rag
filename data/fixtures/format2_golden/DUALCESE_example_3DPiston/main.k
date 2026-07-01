@@ -22,7 +22,7 @@ $  dt/cycl      lcdt      beam     npltc
     5.0e-5                   0
 *DATABASE_BINARY_D3DUMP
 $  dt/cycl      lcdt      beam     npltc
-                                                                         1000000
+   1000000
 $
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 $

@@ -3332,7 +3332,7 @@ $#     pid     secid       mid     eosid      hgid      grav    adpopt      tmid
 $#   title
 Solid
 $#     pid     secid       mid     eosid      hgid      grav    adpopt      tmid
-  30132234         3         1
+  30132234         3         1                                                                   
 $
 $---+----1----+----2----+----3----+----4----+----5----+----6----+----7----+----8
 $

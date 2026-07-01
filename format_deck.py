@@ -60,6 +60,49 @@ def _card_types(card: dict) -> list[str]:
     return [(f.get("type") or "").upper() for f in (card.get("fields") or [])]
 
 
+# Mesh-style keywords pack EID/PID/N1..N8 (or NID/X/Y/Z) onto ONE physical line,
+# but their YAML schema splits them across multiple cards — so the card-by-card
+# formatter can't realign them (a 10-token *ELEMENT_SOLID line matches neither the
+# 2-field nor the 8-field card). These keywords use a flat per-field width vector
+# instead, mirroring the parser's WIDTH_OVERRIDES. Short lists extend by repeating
+# the last width (e.g. *ELEMENT_SOLID: all I8 for however many node IDs).
+_MESH_BASE = {
+    "*NODE":             [8, 16, 16, 16, 8, 8],
+    "*ELEMENT_BEAM":     [8],
+    "*ELEMENT_SHELL":    [8],
+    "*ELEMENT_SOLID":    [8],
+    "*ELEMENT_TSHELL":   [8],
+    "*ELEMENT_DISCRETE": [8, 8, 8, 8, 8, 16, 8, 8],
+    "*ELEMENT_MASS":     [8, 8, 16, 8],
+    "*ELEMENT_INERTIA":  [8, 8, 16, 16, 16, 8],
+    "*ELEMENT_SPH":      [8, 8, 16],
+    "*ELEMENT_SEATBELT": [8],
+    "*ELEMENT_PLOTEL":   [8],
+}
+
+
+def _mesh_widths(kw: str, line: str) -> list[int] | None:
+    """Flat field widths for a mesh-style data line, or None if `kw` isn't one.
+    Sized to cover the line (max of token count and 8-col slice count) so the
+    slice-mode idempotency check in _realign_data sees the whole line."""
+    kw = kw.upper()
+    if kw == "*NODE":
+        return list(_MESH_BASE["*NODE"])
+    if kw.startswith("*ELEMENT_"):
+        base = list(_MESH_BASE.get(kw, [8]))   # unlisted *ELEMENT_ variants → all I8
+        # Size to cover the FULL line (incl. trailing padding) so the slice-mode
+        # idempotency check in _realign_data sees the whole line and preserves an
+        # already-valid 8-col line — even when EID/PID run together with no space
+        # (whitespace-tokenising such a line would corrupt it).
+        ntok = len(line.split())
+        nslice = (len(line) + 7) // 8
+        n = max(ntok, nslice, len(base))
+        if len(base) < n:
+            base = base + [base[-1]] * (n - len(base))
+        return base[:n]
+    return None
+
+
 def _realign_data(line: str, widths: list[int], types: list[str]) -> str:
     """Right-align whitespace-separated tokens in a data line to `widths`.
 
@@ -87,11 +130,22 @@ def _realign_data(line: str, widths: list[int], types: list[str]) -> str:
         return line
     if any("C" in t for t in types):
         return line
+    # Wide alphanumeric fields (A80 filename / TITLE / HEADING, A16 …) hold free
+    # text spanning the whole field. Right-justifying that text would shove a
+    # filename or heading to column 80. Leave such lines verbatim. (Short A-codes
+    # like A10 element-type strings are still formatted.)
+    if any(t.startswith("A") and w >= 16 for t, w in zip(types, widths)):
+        return line
 
-    # Try slice mode. Pad to total width so short lines slice cleanly.
+    # Try slice mode. Pad to total width so short lines slice cleanly. Measure
+    # against the content width (trailing whitespace is fixed-width pad): an
+    # already-right-justified value with trailing blanks, or a sparse field with
+    # trailing blanks, must be recognised as well-formed and preserved rather
+    # than tokenised (which would collapse sparse positioning).
     total = sum(widths)
-    if len(line) <= total:
-        padded = line.ljust(total)
+    core = line.rstrip()
+    if len(core) <= total:
+        padded = core.ljust(total)
         pos = 0
         slice_ok = True
         for w in widths:
@@ -121,23 +175,66 @@ def _realign_data(line: str, widths: list[int], types: list[str]) -> str:
     return "".join(tok.rjust(w) for tok, w in zip(tokens, widths))
 
 
-def _realign_header(line: str, widths: list[int]) -> str:
-    """Right-align labels in `line` (a ``$# ...`` comment) to `widths`.
+# A token that is purely a number (int/float, optional sign/exponent). Ruler
+# labels are field *names* (pid, n1, qr/irid) — never bare numbers. A comment
+# whose tokens are all numeric is a commented-out DATA line, not a ruler, and
+# must not be realigned even if its token count happens to match a card.
+_NUMERIC_TOKEN = re.compile(r"^[+-]?(\d+\.?\d*|\.\d+)([eEdD][+-]?\d+)?$")
 
-    The first label is rendered as ``"$#" + label.rjust(widths[0] - 2)`` so it
-    ends at the same column as the first data field. Subsequent labels are
-    right-justified in their own widths. Extra labels (more than `widths`
-    has slots for) fall back to ``DEFAULT_WIDTH`` rather than being dropped.
+
+def _labels_are_rulerish(labels: list[str]) -> bool:
+    """True if `labels` look like column headers rather than commented data."""
+    if not labels:
+        return False
+    return not all(_NUMERIC_TOKEN.match(t) for t in labels)
+
+
+_MARKER_RE = re.compile(r"^\$+#?")
+
+
+def _comment_marker(stripped: str) -> str:
+    """The leading comment marker of a ``$`` line: the run of ``$`` plus an
+    optional trailing ``#`` (so ``$``, ``$#``, ``$$$$``, ``$$$#`` all normalise)."""
+    m = _MARKER_RE.match(stripped)
+    return m.group(0) if m else "$"
+
+
+def _norm_label(s: str) -> str:
+    return s.strip().lower()
+
+
+def _labels_match_fields(labels: list[str], card: dict) -> bool:
+    """True if `labels` are this card's column ruler: enough of them equal the
+    card's field names. Real pre-processor rulers reproduce the manual field
+    names (pid, secid, qr/irid, n1 …); banners ($$$$ ...), prose, and
+    commented-out data do not. Threshold is lenient (>= half) to tolerate the
+    odd renamed label while still rejecting non-rulers."""
+    names = {_norm_label(f.get("name") or "") for f in (card.get("fields") or [])}
+    names.discard("")
+    if not names:
+        return False
+    hits = sum(1 for lb in labels if _norm_label(lb) in names)
+    return hits * 2 >= len(labels)  # at least half the labels are real field names
+
+
+def _realign_header(line: str, widths: list[int], marker: str = "$#") -> str:
+    """Right-align labels in `line` (a ``$``/``$#`` ruler comment) to `widths`.
+
+    The original comment marker (``$#`` or plain ``$``) is preserved. The first
+    label ends at the same column as the first data field; subsequent labels are
+    right-justified in their own widths. Extra labels (more than `widths` has
+    slots for) fall back to ``DEFAULT_WIDTH`` rather than being dropped.
     """
     body = line.lstrip()
-    if not body.startswith("$#"):
+    if not body.startswith("$"):
         return line
-    labels = body[2:].split()
+    labels = body[len(marker):].split()
     if not labels:
         return line
+    first_w = widths[0] if widths else DEFAULT_WIDTH
     parts: list[str] = []
-    w0 = max(0, widths[0] - 2) if widths else max(0, DEFAULT_WIDTH - 2)
-    parts.append("$#" + labels[0].rjust(w0))
+    w0 = max(0, first_w - len(marker))
+    parts.append(marker + labels[0].rjust(w0))
     for i, label in enumerate(labels[1:], start=1):
         w = widths[i] if i < len(widths) else DEFAULT_WIDTH
         parts.append(label.rjust(w))
@@ -153,7 +250,8 @@ def _match_card(labels: list[str], cards: list[dict], start: int) -> int | None:
     return None
 
 
-def format_deck(path: str, kb: KnowledgeBase) -> str:
+def format_deck(path: str, kb: KnowledgeBase,
+                warnings: list | None = None) -> str:
     """Return the deck text with all ``$#`` column-headers re-aligned and
     numeric data lines right-justified to the schema field widths.
 
@@ -161,7 +259,14 @@ def format_deck(path: str, kb: KnowledgeBase) -> str:
     matters because pre-processors often emit no ``$#`` for free-text cards
     (e.g. ``*PART``'s HEADING line, ``*INCLUDE``'s filename), so a positional
     counter would put the header on the wrong card. Free-text data lines are
-    detected via field type (any 'C') and left untouched."""
+    detected via field type (any 'C') and left untouched.
+
+    If a ``warnings`` list is supplied, every data line the formatter could not
+    confidently handle is appended as ``(line_no, reason, text)`` — non-
+    destructively (the line is still emitted unchanged). Warned cases:
+      - a data line with more tokens than its card has fields ("not understood
+        — does not match card <keyword>");
+      - any emitted line wider than 80 columns ("exceeds 80 columns")."""
     with open(path, "r", encoding="utf-8", errors="replace", newline="") as f:
         raw_text = f.read()
     # Preserve the original line terminator (LF vs CRLF) so we don't silently
@@ -176,13 +281,19 @@ def format_deck(path: str, kb: KnowledgeBase) -> str:
     out: list[str] = []
     cards: list[dict] = []
     active: dict | None = None
+    cur_kw: str = ""
     next_search = 0
 
-    for raw in lines:
+    def warn(idx: int, reason: str, text: str):
+        if warnings is not None:
+            warnings.append((idx + 1, reason, text.rstrip("\r\n")))
+
+    for idx, raw in enumerate(lines):
         stripped = raw.lstrip()
 
         if stripped.startswith("*"):
             kw = stripped.split()[0].upper()
+            cur_kw = kw
             data = kb.get(kw)
             cards = (data or {}).get("cards") or []
             active = cards[0] if cards else None
@@ -191,12 +302,15 @@ def format_deck(path: str, kb: KnowledgeBase) -> str:
             continue
 
         if stripped.startswith("$#"):
+            # LEGACY ``$#`` ruler path — kept byte-identical to the original so the
+            # port-parity goldens are untouched. Matches a card by label COUNT and
+            # advances the active-card pointer used by the data-line formatter.
             labels = stripped[2:].split()
             match = _match_card(labels, cards, next_search) if labels else None
             if match is not None:
                 widths = _card_header_widths(cards[match])
                 if widths:
-                    out.append(_realign_header(raw, widths))
+                    out.append(_realign_header(raw, widths, "$#"))
                     active = cards[match]
                     next_search = match + 1
                     continue
@@ -204,14 +318,56 @@ def format_deck(path: str, kb: KnowledgeBase) -> str:
             continue
 
         if stripped.startswith("$"):
+            # NEW: plain ``$`` (or ``$$$$``) ruler alignment. A ruler is a comment
+            # whose tokens ARE this card's field names (pid, secid, n1 …). This is
+            # STRICTLY ADDITIVE and side-effect-free: it only re-aligns the ruler
+            # label text and never touches ``active``/``next_search``, so DATA lines
+            # (incl. free-text titles and sparse fields) format exactly as before.
+            # Banners ($$$$ ...), prose, and commented-out data fail the name match
+            # and pass through verbatim.
+            marker = _comment_marker(stripped)
+            labels = stripped[len(marker):].split()
+            if labels and _labels_are_rulerish(labels):
+                match = _match_card(labels, cards, next_search)
+                if match is not None and _labels_match_fields(labels, cards[match]):
+                    widths = _card_header_widths(cards[match])
+                    if widths:
+                        out.append(_realign_header(raw, widths, marker))
+                        # A NAME-MATCHED ruler identifies which card the data below
+                        # belongs to — use it to select the active card. This is the
+                        # LS-DYNA column semantics and fixes cases where cards[0] is a
+                        # different card (e.g. *DATABASE_BINARY_* card 0 = FNAME/A80,
+                        # but the data is the dt/cycl card named by this ruler). Safe
+                        # because name-matching is strict, wide A-text fields are
+                        # guarded in _realign_data, and slice-mode preserves already-
+                        # aligned/sparse lines.
+                        active = cards[match]
+                        next_search = match + 1
+                        continue
             out.append(raw)
             continue
 
-        # Data line — reformat against whatever card is currently active.
-        if active is not None:
-            out.append(_realign_data(raw, _card_widths(active), _card_types(active)))
+        # Data line. Mesh-style keywords (*NODE/*ELEMENT_*) use a flat per-field
+        # width vector (their data spans one line but multiple YAML cards);
+        # everything else reformats against the active card.
+        mesh = _mesh_widths(cur_kw, raw) if cur_kw else None
+        if mesh is not None:
+            formatted = _realign_data(raw, mesh, ["I"] * len(mesh))
+        elif active is not None:
+            formatted = _realign_data(raw, _card_widths(active), _card_types(active))
         else:
-            out.append(raw)
+            formatted = raw
+        out.append(formatted)
+        # The one reliable "this line is wrong" signal the formatter can give
+        # without full multi-card tracking: an LS-DYNA card must fit in 80
+        # columns. A wider line is malformed (bad widths, fused fields, a mesh
+        # line written too wide) and is flagged for inspection. Generic
+        # "line not understood" flagging needs per-card tracking of which card a
+        # data line belongs to (flag-value semantics) — out of scope here.
+        # Measure content width only — trailing whitespace is fixed-width pad,
+        # not data, so it must not trip the 80-column check.
+        if len(formatted.rstrip()) > 80:
+            warn(idx, "exceeds 80 columns — inspect (bad field widths?)", formatted)
 
     return eol.join(out) + eol
 
@@ -230,7 +386,13 @@ def main():
         sys.exit(2)
 
     kb = KnowledgeBase(yaml_dir=args.yaml_dir)
-    text = format_deck(args.path, kb)
+    warnings: list = []
+    text = format_deck(args.path, kb, warnings=warnings)
+    if warnings:
+        print(f"⚠ {len(warnings)} line(s) need inspection:", file=sys.stderr)
+        for lineno, reason, txt in warnings:
+            print(f"  line {lineno}: {reason}", file=sys.stderr)
+            print(f"    {txt}", file=sys.stderr)
 
     if args.in_place:
         shutil.copyfile(args.path, args.path + ".bak")

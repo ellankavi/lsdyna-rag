@@ -86,10 +86,10 @@ $
 $---+----1----+----2----+----3----+----4----+----5----+----6----+----7----+----8
 *DATABASE_BINARY_D3PLOT
 $  DT/CYCL      LCDT    NOBEAM
-                                                                       0.526E+00
+ 0.526E+00
 *DATABASE_BINARY_RUNRSF
 $  DT/CYCL      LCDT    NOBEAM
-                                                                       0.500E+04
+ 0.500E+04
 *DATABASE_EXTENT_BINARY
 $    NEIPH     NEIPS    MAXINT    STRFLG    SIGFLG    EPSFLG    RLTFLG    ENGFLG
                                        1
@@ -108,7 +108,7 @@ $      SID       DA1       DA2       DA3       DA4
 $     PID1      PID2      PID3      PID4      PID5      PID6      PID7      PID8
          1
 *PART
-$HEADING
+$  HEADING
  PART PID =        1 PART NAME :TEST    
 $      PID     SECID       MID     EOSID      HGID      GRAV    ADPOPT
          1         1         1

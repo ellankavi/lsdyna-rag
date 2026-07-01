@@ -33,7 +33,7 @@ $
 $
 *DATABASE_BINARY_D3PLOT
 $       dt
-                                                                             1.0
+       1.0
 $
 $*DATABASE_EXTENT_BINARY
 $    neiph     neips    maxint    strflg    sigflg    epsflg    rltflg    engflg
@@ -43,7 +43,7 @@ $                   1
 $
 *DATABASE_BINARY_D3THDT
 $       dt
-                                                                        999999.9
+  999999.9
 $
 *DATABASE_GLSTAT
 $       dt

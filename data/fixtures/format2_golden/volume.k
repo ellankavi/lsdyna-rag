@@ -16,7 +16,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 *DATABASE_HISTORY_SHELL
        340
 *DATABASE_BINARY_D3PLOT
-                                                                       1.000E-04
+ 1.000E-04
 *DATABASE_ABSTAT
  1.000E-06
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$

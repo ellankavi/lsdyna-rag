@@ -26,11 +26,11 @@ $    npopt    neecho    nrefup    iaccop     opifs    ipnint    ikedit
 $
 *DATABASE_BINARY_D3PLOT
 $       dt      lcdt
-                                                                         0.00001
+   0.00001
 $
 *DATABASE_BINARY_D3THDT
 $       dt      lcdt
-                                                                       5.000E-07
+ 5.000E-07
 $
 *DATABASE_EXTENT_BINARY
 $    neiph     neips    maxint    strflg    sigflg    epsflg    rltflg    engflg

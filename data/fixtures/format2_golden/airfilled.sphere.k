@@ -36,7 +36,7 @@ airfilled.sphere
 *DATABASE_BINARY_D3PLOT
  0.0200000                   0
 *DATABASE_BINARY_D3THDT
-                                                                       10.000000
+ 10.000000
 *DATABASE_EXTENT_BINARY
          0         0         0         0         0         0         0         0
          0         0         0         0         0         0

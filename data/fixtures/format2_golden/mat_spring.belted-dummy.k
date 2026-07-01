@@ -33,7 +33,7 @@ $
 $
 *DATABASE_BINARY_D3PLOT
 $  dt/cycl      lcdt
-                                                                       2.500E-03
+ 2.500E-03
 $
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 $
@@ -6067,7 +6067,7 @@ $
 $$$$  Discrete Elements
 $
 *ELEMENT_DISCRETE    
-$    eid     pid      n1      n2     vid               s      pf          offset
+$    eid     pid      n1      n2     vid               s      pf  offset
        1     101       1     129       1  0.00000000E+00       1
        2     102       1     129       2  0.00000000E+00       1
        3     103       1     129       3  0.00000000E+00       1

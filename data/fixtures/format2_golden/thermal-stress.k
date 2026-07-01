@@ -17,7 +17,7 @@ thermal expansion of a block
 *CONTROL_TERMINATION
         3.
 *DATABASE_BINARY_D3PLOT
-                                                                             .01
+       .01
 *database_glstat
        .03
 $

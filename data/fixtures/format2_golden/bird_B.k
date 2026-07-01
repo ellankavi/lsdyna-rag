@@ -8,7 +8,7 @@ Bird
          1
          4         5
 *CONSTRAINED_LAGRANGE_IN_SOLID
-         3         1         1         0         2         4         2         1
+         3         1         1         0         2         4         2         1 
 
 
 *CONTROL_ALE
@@ -21,7 +21,7 @@ Bird
 *CONTROL_ENERGY
          2         2         1         1
 *DATABASE_BINARY_D3PLOT
-                                                                       0.0200000
+ 0.0200000 
 *DATABASE_GLSTAT
  0.0010000
 *DATABASE_MATSUM

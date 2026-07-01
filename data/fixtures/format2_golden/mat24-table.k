@@ -56,7 +56,7 @@ mat24-table.k
 *DATABASE_BINARY_D3PLOT
  4.00000-7                   0
 *DATABASE_BINARY_D3THDT
-                                                                       10000.000
+ 10000.000
 *DATABASE_EXTENT_BINARY
         10        10         0         1         0         0         0         0
          0         0         0         0         0         0

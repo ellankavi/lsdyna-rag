@@ -8,6 +8,9 @@ Goal: a compiled, closed-source, single-binary LS-DYNA assistant (Rust) that
 runs where Claude isn't permitted (company laptop / ollama), grounded in the
 per-keyword YAML KB + a structured index of the user's actual deck.
 
+> ▶ **NEXT SESSION: read this file first.** Everything below "Done" is green,
+> tested, and committed as of 2026-06-29. Pick up at "Open work / Next up".
+
 ---
 
 ## ✅ Done and committed
@@ -17,34 +20,54 @@ per-keyword YAML KB + a structured index of the user's actual deck.
   layer (`validate`/`format`, byte-exact), provider-agnostic streaming LLM
   (`explain`/`generate`; ollama/openai/anthropic/google/custom).
 - **Phase 4 (Rust):** `chat` REPL with memory, `/edit` + `/save`, `bench`.
-- **Model index milestone B:** parts / materials / sections / counts (single
-  file), `/summary /parts /part /materials /mat`.
+- **Model index B:** parts / materials / sections / counts (single file).
+- **Milestone C — includes:** `*INCLUDE` / `*INCLUDE_TRANSFORM` (IDxOFF offsets +
+  `*DEFINE_TRANSFORMATION`), include tree, warn+continue on missing. `+ Task #40`
+  card-2 extraction (section `T1`, fuller `*MAT_`). `MILESTONE_C_HANDOFF.md`.
+- **Milestone D1 — geometry:** `*NODE` bbox (raw coords) + per-part element counts
+  (IDPOFF-applied). `MILESTONE_D_HANDOFF.md`.
+- **Milestone D2 — connectivity + mass:** element→node connectivity, exact per-part
+  node count (closed the node-count-guessing gap), estimated mass (shell/solid/
+  beam/lumped, honors nodal shell thickness, graceful "unsupported"). Geometry
+  smoke-tested on unit shapes. `MILESTONE_D2_HANDOFF.md`.
+- **Anti-guessing guardrail:** chat grounding states the index is exact; forbids
+  extrapolating absent values (the "35 nodes" guess).
+- **Milestone E — tool-calling:** `/ask` runs an Anthropic tool-use loop over
+  deterministic tools (`tools.rs`: get_counts / list_parts / get_part /
+  get_material / get_section / get_bounding_box / get_mass / list_includes);
+  handlers unit-tested offline (`tests_phase5.rs`). `MILESTONE_E_HANDOFF.md`.
+- **REPL UX:** `rustyline` history / arrow-keys / Tab-completion (commands, `/query`
+  topics, `/load` paths), List-mode. New dep `rustyline = 14` (MIT — log for Phase 5).
+- **Command consolidation:** deck inspection folded into one deterministic
+  `/query [summary|parts|part <id>|materials|mat <id>|sections|includes|bbox|mass]`
+  (no LLM, offline). `/ask` = natural-language layer over the same data.
 
-## 🟡 Done this session — AWAITING USER COMPILE/COMMIT (2026-06-28)
-Verify with `cargo build --release && cargo test` in `rust/dyna_rag`, then commit.
-- **Milestone C — includes:** resolve `*INCLUDE` / `*INCLUDE_TRANSFORM` (IDxOFF
-  offsets + `*DEFINE_TRANSFORMATION`), include tree, `/includes`, warn+continue
-  on missing files. See `MILESTONE_C_HANDOFF.md`.
-- **Task #40 — card-2 extraction:** section `T1`, fuller `*MAT_` props.
-- **Milestone D1 — geometry:** `*NODE` bounding box (raw coords) + per-part
-  element counts (IDPOFF-applied); `/bbox`, `#elem` in `/summary` and `/part`.
-  See `MILESTONE_D_HANDOFF.md`. **[C+D1 confirmed green + committed.]**
-- **Milestone D2 — connectivity + mass:** element→node connectivity, exact
-  per-part node count (closes the node-count gap), estimated mass (shell/solid/
-  beam/lumped, honoring nodal shell thickness, graceful "unsupported"); `/mass`,
-  node count + mass in `/part` and `/summary`. Geometry formulas smoke-tested on
-  unit shapes. See `MILESTONE_D2_HANDOFF.md`. **[awaiting compile]**
-- **REPL UX:** `rustyline` — history, arrow-keys, Tab-completion of slash-commands
-  + filename completion for `/load`/`/save`, List-mode completion. New dep
-  `rustyline = 14` (MIT — **log for Phase 5 license audit**).
+Current chat commands: `/load /query /ask /search /validate /format /edit /save
+/generate /provider /llm-model /clear /status /help /quit`.
 
 ---
 
 ## 🔲 Open work (backlog)
 
+### 🐞 Known bug — generation truncates silently (noticed 2026-06-29)
+When asked to "create a simple solid mesh of a sphere", the model streamed node/
+element enumeration and **stopped mid-token** (`... n8=` then prompt returned).
+Cause: **max_tokens cutoff** (chat default is 2048; `main.rs` Command::Chat), made
+worse by the model narrating every node/element longhand. Not a crash, not the
+mesh code.
+
+**Required fix (user, 2026-06-29): the user MUST be told when output was cut off by
+the token limit — never end/return to the prompt silently.** Detect
+`stop_reason == "length"` (Anthropic) / `finish_reason == "length"` (OpenAI) /
+ollama `done_reason`, and on truncation print a clear notice (e.g.
+"⚠ response truncated at the token limit — raise --max-tokens or ask to continue").
+Applies to the streaming `ask`/`generate` paths AND the `/ask` tool loop.
+- Plumb `stop_reason` out of the SSE readers in `llm.rs` (currently discarded).
+Also worth doing: (a) raise the chat `max_tokens` default; (b) steer generation to
+emit compact `*NODE`/`*ELEMENT_SOLID` blocks (or a parametric loop) rather than
+narrating each entity. Repro: `chat` → ask for a sphere solid mesh.
+
 ### Model / geometry
-- **D2 — DONE (awaiting compile).** Connectivity + exact per-part node count +
-  estimated mass. See "Done this session".
 - **D2 follow-up — memory.** Intern node/part IDs as u64 to cut RAM on
   yaris-scale decks (~5–10×). Isolated optimization, no result change.
 - **Bbox transforms.** Optionally apply `*DEFINE_TRANSFORMATION` to node coords
@@ -68,17 +91,97 @@ insights" below. Suggested increments:
   referenced entity type, flag-aware) so B/C are mostly data entry, user-extensible.
 
 ### LLM behaviour
-- **Prompt guardrail (anti-guessing) — DONE (committed/awaiting per your note).**
-  Chat grounding now states the index is exact and forbids extrapolating absent
-  values.
-- **Milestone E — tool-calling — DONE (awaiting compile/live test).** `/ask`
-  runs an Anthropic tool-use loop over deterministic tools (`tools.rs`:
-  get_counts/list_parts/get_part/get_material/get_section/get_bounding_box/
-  get_mass/list_includes). Handlers unit-tested (`tests_phase5.rs`). See
+- Guardrail + Milestone E are **done & committed** (see top). Remaining:
+- **E follow-up — OpenAI/GitHub-Copilot tool adapter (your backup deployment).**
+  Same tool registry + handlers; add `openai_tools_chat` + a spec wrapper
+  (`{"type":"function","function":{...}}`), route `/ask` by provider. Recipe in
   `MILESTONE_E_HANDOFF.md`.
-  - **E follow-up:** OpenAI/GitHub-Copilot tool adapter (your backup deployment)
-    — same schema + handlers, ~one new `openai_tools_chat` + spec wrapper.
-  - Later: add graph lookups (`affected_by`, `uses`) as tools once the graph exists.
+- Later: add graph lookups (`affected_by`, `uses`) as tools once the graph exists.
+- **Live `/ask` test still pending** — needs an Anthropic key (couldn't run from
+  the assistant sandbox). Worth a quick manual check.
+
+### `/generate` writes to file + deterministic mesh generation (2026-06-29)
+Root cause of the "generation breaks mid-way / dumps cards on screen" problem:
+**`/generate` only streams text to stdout — it cannot write files** (unlike
+`/edit`/`/save`). So the model has nowhere to put the keyfile but the screen, and
+the token limit truncates it. Prompting ("don't show the contents") can't fix this
+— it's the only output channel the command has.
+- **Fix 1 — `/generate` writes to a file — DONE (awaiting compile).** New form
+  `/generate <outfile> <spec>`: shows only the model's plan, writes the complete
+  deck (split out of the fenced block) to `<outfile>` (backup if it exists), warns
+  if the block wasn't closed (truncation) or `*END` is missing, then **loads the
+  file as the current deck** so `/edit`/`/save`/`/validate`/`/query` work on it.
+  This also closes the "no way to create a deck from scratch" gap. (chat.rs:
+  `generate_to_file`, `split_generated`, `GENERATE_SYSTEM`.) The standalone CLI
+  `dyna_rag generate` still streams to stdout (fine for `> file.k` redirection).
+  NOTE: still bounded by `max_tokens` (8192) — big meshes still truncate; that's
+  Fix 2's job.
+- **Fix 2 (the real one) — deterministic mesh/geometry generation.** Don't make
+  the LLM emit `*NODE`/`*ELEMENT_*` cards at all; it's the wrong tool (slow,
+  token-limited, error-prone, truncates as mesh grows). Instead: LLM reasons +
+  picks parameters → a Rust routine expands the mesh deterministically and writes
+  the `.k`. Expose as a built-in command (e.g. `/mesh sphere r=100 dx=30
+  out=solid_sphere.k`) and/or a `generate_mesh` tool the `/ask` model can call.
+  Matches "deterministic first, LLM second"; removes truncation for meshes.
+
+### 🐞 Formatter can't reflow mesh cards; generation widths unchecked (2026-06-29)
+Generated `*ELEMENT_SOLID` came out at ~9-char columns (92-col lines > LS-DYNA's
+80). Diagnosis:
+- **Source:** the LLM emitted wrong widths in `/generate`; we write its text
+  verbatim. The YAML schema is correct (EID/PID/N1–N8 all I8 = 80).
+- **`/format` can't fix it:** `format.rs` is **card-by-card** and matches a data
+  line to ONE card by field count (`realign_data` bails when
+  `tokens.len() > widths.len()`). `*ELEMENT_SOLID` packs 10 fields (EID+PID+N1–N8)
+  on one physical line, but the YAML splits it into two cards (2 + 8). 10 tokens
+  match neither → line returned unchanged. So the formatter no-ops on ALL
+  `*NODE`/`*ELEMENT_*` data (correct or not).
+- **Why tests didn't catch it:** phase-2 goldens assert Rust formatter == Python
+  formatter byte-exact over already-valid `examples/` decks (port parity), NOT
+  correction of malformed input; generation output has no correctness test.
+Fixes:
+1. **Deterministic mesh generator** (Fix 2 above) — correct columns by construction. [OPEN]
+2. **Mesh-aware formatter — DONE (awaiting compile).** `format_deck.py` +
+   `format.rs` now flatten `*NODE`/`*ELEMENT_*` data lines to per-field fixed
+   widths (`_mesh_widths`/`mesh_widths`, mirroring `WIDTH_OVERRIDES`), sized to the
+   full line so the slice-mode idempotency check preserves already-valid lines
+   (incl. EID/PID running together with no space — a naive split would corrupt
+   them). Verified **no change** on all ~111 example decks ≤1 MB (so format
+   goldens are untouched) and repairs the malformed sphere. New test
+   `format_repairs_malformed_mesh` (fixture `data/fixtures/format_malformed/`).
+   Backup `format_deck_bak01.py`.
+   ALSO: chat `/format` now **writes back + reloads** (backup kept) instead of
+   printing — that was the other half of why the file "stayed wrong" (it never saved).
+3. **Auto-validate after `/generate`:** run validate / mesh-aware format on the
+   written file; warn on any line > 80 cols so a bad deck never lands silently. [OPEN]
+
+### Frozen + extensible KB — user overlays (idea, 2026-06-29)
+Ship the ~2,248-YAML knowledge base **frozen and invisible** to the user (embedded
+in the binary, not loose files — closed-source intent), while still letting the
+user **extend** any keyword. Mechanism: a user-writable overlay dir (e.g.
+`~/.dyna_rag/kb_user/` or configurable) holding per-keyword files named
+`<keyword>_user.yaml` (e.g. `NODE_user.yaml` for `*NODE`). At load, the resolver
+**merges base (frozen) + user overlay** for that keyword.
+
+Design decisions to settle when we build it:
+- **Embedding the base KB.** `include_bytes!`/`rust-embed`/a packed blob baked at
+  build time so there are no loose YAMLs to read or tamper with. (Pairs with
+  Phase 5 packaging; also lets us drop the on-disk `keyword_yaml/` at runtime.)
+- **Merge semantics — the key fork.** Safe default: overlays may **add**
+  `notes`, `remarks`, `related`, examples (annotations) but the **card/field
+  schema stays authoritative** (frozen), so the deterministic validator/extractor/
+  mass code can't be silently broken by an overlay. Optionally allow explicit
+  field overrides (to let an expert fix a parser quirk like the fused
+  `BEAMDF SHELLDF SOLIDDF` names) — but gate/flag those so it's clear the schema
+  was user-modified. Decide: annotations-only vs. full override-with-precedence.
+- **Which consumers honor overlays.** (a) vector retrieval — fold user notes into
+  the embedding text so they're searchable; (b) `keyword_digest` in LLM prompts;
+  (c) validator/extractor schema — only if field overrides are allowed.
+- **Discoverability** (KB is invisible). Need: a way to resolve a `*KEYWORD` to its
+  canonical filename, and a command to scaffold an empty `<keyword>_user.yaml`
+  stub for editing (e.g. `dyna_rag kb-edit *NODE`).
+- **Bonus:** this permanently fixes the "`notes:` wiped on every parser regen"
+  quirk (see Known parser quirks) — user content lives in separate overlay files
+  the parser never touches.
 
 ### Phase 5 — packaging + licensing (final)
 - **Thin (unblocks dogfooding on the company laptop):** release binary for the
@@ -99,8 +202,11 @@ insights" below. Suggested increments:
 ---
 
 ## Verification debt
-- ❓ Confirm `cargo build`/`cargo test` green for Milestone C + D1 batch, then
-  commit (user runs git). Build already pulled `rustyline` (Cargo.lock changed).
+- All Rust through Milestone E + command consolidation is **compiled, tested
+  green, committed** (committed under the old `/show` name).
+- ⏳ The `/show` → `/query` **rename is edited but not yet rebuilt/committed** —
+  build + commit next.
+- Only functional check left: a **live `/ask`** run with an Anthropic key.
 
 ## Design insights to preserve (so we don't relitigate)
 - **Sets are the connective tissue** — loads/BCs/contacts reference `*SET_*`, not
@@ -113,10 +219,13 @@ insights" below. Suggested increments:
 - **Deterministic first, LLM second** — graph/index produce facts; the LLM only
   phrases them. Keeps answers trustworthy.
 
-## Suggested priority (proposed — to confirm)
-1. Land C + D1 (compile/test/commit) — clears verification debt.
-2. Prompt guardrail — tiny, immediately makes the tool more trustworthy.
-3. Reference-graph **Graph-A** — also delivers the exact node count; proves set
-   resolution that B/C/E all depend on.
-4. Then branch by goal: graph B/C (impact analysis) vs thin Phase 5 (dogfood) vs
-   D2 mass. Milestone E after the graph.
+## Next up (when you return — agreed order)
+1. **(quick)** Live-test `/ask` with an Anthropic key; eyeball the `[tool: …]` calls.
+2. **Generation-truncation bug** (see 🐞 above) — likely a small max_tokens / prompt
+   fix; high annoyance-to-effort ratio, good warm-up task.
+3. Then pick the next big rock (your call):
+   - **OpenAI/GitHub-Copilot tool adapter** — unblocks the real laptop deployment.
+   - **Reference/dependency graph (Graph-A → B/C/D)** — the impact-analysis vision.
+   - **Thin Phase 5** — package a runnable binary to start dogfooding.
+   Earlier lean: graph after E; but Copilot adapter is the shortest path to using
+   it where it matters. Decide based on whether you want to *deploy* or *deepen*.

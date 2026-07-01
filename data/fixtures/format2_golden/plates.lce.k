@@ -35,7 +35,7 @@ $   cmpflg    ieverp    beamip
 *DATABASE_BINARY_D3PLOT
 $        f         i
 $  dt/cycl      lcdt
-                                                                       0.0200E-3
+ 0.0200E-3
 *CONTROL_ENERGY
 $        i         i         i         i
 $     hgen      rwen    slnten     rylen

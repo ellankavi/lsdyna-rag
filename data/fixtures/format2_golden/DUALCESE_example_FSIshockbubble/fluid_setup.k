@@ -8,7 +8,7 @@ $    icese      igeom   iframe MixSelect
 $     Euler      Axis     fixed two-phase
 *DUALCESE_CONTROL_TIMESTEP
 $     iddt       cfl     dtint
-         1       0.5     1.e-7
+         1       0.5     1.e-7               
 *DUALCESE_CONTROL_LIMITER
 $    idlmt      alfa      beta      epsr
          2        2.       1.0        .0

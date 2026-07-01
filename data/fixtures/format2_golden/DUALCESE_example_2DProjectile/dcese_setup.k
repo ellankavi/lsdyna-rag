@@ -8,7 +8,7 @@ $    ieqns     igeom iframeref
 $        NS        2D     fixed
 *DUALCESE_CONTROL_TIMESTEP
 $     iddt       cfl     dtint
-         2       0.5    0.1e-6
+         2       0.5    0.1e-6               
 *DUALCESE_CONTROL_LIMITER
 $    idlmt      alfa      beta      epsr
          0       2.0       1.0      0.01
@@ -45,7 +45,7 @@ $
 $ Setup fluid properties
 $
 *DUALCESE_PART
-$      pid       mid     eosid  FSI-type MOVMSHALG 
+$      pid       mid     eosid  FSI-type MOVMSHALG
          1         7         5       IBM
 $*DUALCESE_MAT_GAS
 *DUALCESE_MAT_001

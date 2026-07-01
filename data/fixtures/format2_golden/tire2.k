@@ -43,7 +43,7 @@ $#      dt    binary
   0.001000
 *DATABASE_BINARY_D3PLOT
 $#      dt      lcdt      beam     npltc     
-                                                                        0.100000
+  0.100000
 *DATABASE_HISTORY_NODE
 $#     id1       id2       id3       id4       id5       id6       id7       id8
    1000982

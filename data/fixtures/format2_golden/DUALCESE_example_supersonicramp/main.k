@@ -20,10 +20,10 @@ $
 $#      dt      lcdt      beam     npltc    psetid
  2.0000E-5         0         0         0         0
 $#   ioopt
-                                                                               0
+         0
 *DATABASE_BINARY_D3DUMP
 $  dt/cycl      lcdt      beam     npltc
-                                                                           10000
+     10000
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 $
 *DUALCESE_MODEL

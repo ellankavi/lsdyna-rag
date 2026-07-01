@@ -1473,7 +1473,7 @@ component analysis run1
      576       1     802     803     809     808     838     839     845     844
 *INTERFACE_COMPONENT_SEGMENT
 $** INTERFACE:   surf1     
-         1
+       1
 *SET_SEGMENT
          1
        335       345       510       480

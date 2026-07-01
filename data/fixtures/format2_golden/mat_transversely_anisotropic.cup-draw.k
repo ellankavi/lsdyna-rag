@@ -54,7 +54,7 @@ $
 $
 *DATABASE_BINARY_D3PLOT
 $       dt       lcdt 
-                                                                           0.002
+     0.002
 $
 *DATABASE_EXTENT_BINARY
 $    neiph     neips    maxint    strflg    sigflg    epsflg    rltflg    engflg
@@ -326,7 +326,7 @@ $     ssid      msid     sstyp     mstyp    sboxid    mboxid       spr       mpr
          3         2         0         0
 $
 $       fs        fd        dc        vc       vdc    penchk        bt        dt
-     0.000     0.000       0.0       0.0       5.0         0       0.0  30.0E-03
+     0.000     0.000       0.0       0.0       5.0         0       0.0  30.0E-03  
 $
 $      sfs       sfm       sst       mst      sfst      sfmt       fsf       vsf
        1.0       1.0      0.80      1.00       1.0       1.0       1.0       1.0
@@ -334,13 +334,13 @@ $
 $
 *CONTACT_ONE_WAY_SURFACE_TO_SURFACE
          5         4         0         0
-     0.000     0.000       0.0       0.0       5.0         0       0.0  30.0E-03
+     0.000     0.000       0.0       0.0       5.0         0       0.0  30.0E-03  
        1.0       1.0      0.80      1.00       1.0       1.0       1.0       1.0
 $
 $
 *CONTACT_ONE_WAY_SURFACE_TO_SURFACE
          7         6         0         0
-     0.000     0.000       0.0       0.0       5.0         0       0.0  30.0E-03
+     0.000     0.000       0.0       0.0       5.0         0       0.0  30.0E-03  
        1.0       1.0      0.80      1.00       1.0       1.0       1.0       1.0
 $
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$

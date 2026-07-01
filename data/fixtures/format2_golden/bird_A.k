@@ -8,7 +8,7 @@ Bird
 *CONTROL_ENERGY
          2         2         1         1
 *DATABASE_BINARY_D3PLOT
-                                                                       0.0200000
+ 0.0200000
 *DATABASE_GLSTAT
  0.0010000
 *DATABASE_MATSUM

@@ -10,7 +10,7 @@ Soft Ring Impacting Rigid Wall (SF=0.01)
 *DATABASE_BINARY_D3PLOT
  5.00000-4                   0
 *DATABASE_BINARY_D3THDT
-                                                                       1.00000-4
+ 1.00000-4
 *DATABASE_NODOUT
  1.00000-4
 *DATABASE_GLSTAT

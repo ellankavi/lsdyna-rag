@@ -100,7 +100,7 @@ $#   sfric     dfric       edc       vfc        th     th_sf    pen_sf
 $#  ignore    frceng   skiprwg    outseg   spotstp   spotdel   spothin
          2                             1         2         1          
 $#    isym    nserod    rwgaps    rwgdth     rwksf      icov    swradf    ithoff
-         1       1.0
+                             1                 1.0                              
 $#  shledg    pstiff    ithcnt    tdcnof     ftall    unused    shltrw      
                                                                      
 *CONTROL_RIGID
@@ -231,7 +231,7 @@ $#      dt    binary      lcur     ioopt
       0.25                             1
 *DATABASE_BINARY_D3PLOT
 $#      dt      lcdt      beam     npltc    psetid      
-                                                                            0.25
+      0.25                                        
 $#   ioopt
           
 $

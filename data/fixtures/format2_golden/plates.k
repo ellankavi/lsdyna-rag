@@ -47,12 +47,12 @@ $
 *DATABASE_BINARY_D3PLOT
 $        f         i
 $  dt/cycl      lcdt
-                                                                             0.2
+       0.2
 $
 *DATABASE_BINARY_D3THDT
 $        f         i
 $  dt/cycl      lcdt
-                                                                           99999
+     99999
 $
 *DATABASE_GLSTAT
 $        f         i

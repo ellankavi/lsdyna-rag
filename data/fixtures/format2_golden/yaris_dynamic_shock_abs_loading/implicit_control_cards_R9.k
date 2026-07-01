@@ -71,7 +71,7 @@ $
 *DATABASE_BINARY_D3PLOT
     1.0E-1         0         0         0         0
 *DATABASE_BINARY_D3DUMP
-                                                                              30
+        30
 *DATABASE_EXTENT_BINARY
          0         0         0         0         1         1         1         1
          0         1         0         0         0         0         0         0

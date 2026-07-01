@@ -22,7 +22,7 @@ $   endtim    endcyc     dtmin    endneg    endmas
 $
 *DATABASE_BINARY_D3PLOT
 $       dt      lcdt
-                                                                       5.000E-04
+ 5.000E-04
 $
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 $
@@ -47,7 +47,7 @@ $
 $      cmo      con1      con2
       -1.0       1.0    100111
 $
-$   lco/a1        a2        a3        v1        v2       v3
+$   lco/a1        a2        a3        v1        v2        v3
        1.0
 $
 *DEFINE_COORDINATE_VECTOR

@@ -4,7 +4,7 @@ coarse.inc
 *CONTROL_TERMINATION
      100.0
 *DATABASE_BINARY_D3PLOT
-                                                                             1.0
+       1.0 
 *DATABASE_GLSTAT
        0.1
 *INITIAL_DETONATION
