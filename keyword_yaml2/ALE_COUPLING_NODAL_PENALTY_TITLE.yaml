@@ -1,0 +1,140 @@
+keyword: '*ALE_COUPLING_NODAL_PENALTY_TITLE'
+source: pydyna+manual
+purpose: This command provides a penalty coupling mechanism between ALE materials (master) and non-ALE
+  nodes (slave). The slave nodes may belong to Lagrangian solid, shell, beam, thick shell, or discrete
+  (*ELEMENT_DISCRETE_SPHERE) elements. In contrast to *ALE_COUPLING_NODAL_CONSTRAINT, EFG, SPG, and SPH
+  nodes are supported. This keyword is incompatible with parts that use *SECTION_ALE2D or *SECTION_ALE1D,
+  meaning it requires a 3D ALE formulation.
+cards:
+- card: '1'
+  fields:
+  - name: COUPID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Coupling (card) ID number (I10). If not defined, LSDYNA will assign an internal coupling ID
+      based on the order of appearance in the input deck.
+  - name: TITLE
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: A description of this coupling definition (A70).
+- card: '2'
+  fields:
+  - name: STRSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: 'Set ID defining a part, part set or segment set ID of structure (see *PART, *SET_PART or *SET_SEGMENT).
+      The structure may include Lagrangian elements, EFG, SPG, or SPH. '
+  - name: ALESID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: 'Master set ID defining a part or part set ID of the ALE or master solid elements (see *PART
+      or *SET_PART) '
+  - name: STRSTY
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: 'Slave set type of "SLAVE"
+
+      EQ.0: Part set ID (PSID).
+
+      EQ.1: Part ID (PID).
+
+      EQ.2: Segment set ID (SSID).
+
+      EQ 3: Node set ID (NSID)'
+  - name: ALESTY
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Master set type of "MASTER"
+
+      EQ.0: Part set ID (PSID).
+
+      EQ.1: Part ID (PID).'
+  - name: '-'
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: '-. '
+  - name: MCOUP
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: "Multi-material option\nEQ.0: Couple with all multi-material groups, \nEQ.-n: refers to a set\
+      \ ID of an ALE multi-material groups defined in *SET_MULTI-MATERIAL_GROUP card in which its set\
+      \ ID=n. "
+- card: '3'
+  fields:
+  - name: START
+    type: F
+    width: 10
+    position: 0
+    default: '0'
+    desc: ' Start time for coupling. '
+  - name: END
+    type: F
+    width: 10
+    position: 10
+    default: 1.0E10
+    desc: 'End time for coupling. '
+  - name: PFORM
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "Penalty stiffness formulations:\nEQ.0:\tMass based penalty stiffness\nEQ.1 : Bulk modulus based\
+      \ penalty stiffness\namespace\nQ.2 : Penalty stiffness is determined by the user - provided load\
+      \ curve between penetration and penalty pressure."
+  - name: PFAC
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Penalty stiffness factor (PFORM = 0 or 1) for scaling the estimated stiffness of the interacting
+      (coupling) system or load curve ID (PFORM = 2).
+  - name: ' '
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: ' '
+  - name: FRCMIN
+    type: F
+    width: 10
+    position: 50
+    default: '0.5'
+    desc: 'Only to be used with nonzero MCOUP. Minimum volume fraction of the fluid materials included
+      in the list of AMMGs to activate coupling. Default value is 0.5. Reducing FRCMIN (typically, between
+      0.1 and 0.3) would turn on coupling earlier to prevent leakage in hypervelocity impact cases. '
+remarks: When MCOUP is a negative integer, say for example MCOUP = -123, then an ALE multi-material set-ID
+  (AMMSID) of 123 must exist. This is an ID defined by a *SET_- MULTI-MATERIAL_GROUP_LIST card.
+related:
+- '*ALE_COUPLING_NODAL_CONSTRAINT'
+- '*ELEMENT_DISCRETE_SPHERE'
+- '*PART'
+- '*SECTION_ALE1D'
+- '*SECTION_ALE2D'
+- '*SET_MUL'
+- '*SET_MULTI'
+- '*SET_PART'
+- '*SET_SEGMENT'

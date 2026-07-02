@@ -1,0 +1,60 @@
+keyword: '*LOAD_THERMAL_CONSTANT'
+source: pydyna+manual
+purpose: To define nodal temperatures that thermally load the structure. Nodal temperatures defined by
+  the *LOAD_THERMAL_OPTION method are all applied in a structural only analysis. They are ignored in a
+  thermal only or coupled thermal/structural analysis, see *CONTROL_THERMAL_OPTION. All the *LOAD_THERMAL
+  options cannot be used in conjunction with each other. Only those of the same thermal load type, as
+  defined below in column 2, may be used together.
+cards:
+- card: '1'
+  fields:
+  - name: NSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: 'Node set ID containing nodes for initial temperature, see *SET_NODE:
+
+      EQ.0: all nodes are included.'
+    link: '*SET_NODE'
+  - name: NSIDEX
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Node set ID containing nodes that are exempted from the imposed temperature (optional).
+    link: '*SET_NODE'
+  - name: BOXID
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: All nodes in box which belong to NSID are initialized. Others are excluded (optional).
+    link: '*DEFINE_BOX'
+- card: '2'
+  fields:
+  - name: T
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Temperature.
+  - name: TE
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Temperature of exempted nodes (optional).
+remarks: ''
+related:
+- '*CONTROL_THERMAL_OPTION'
+- '*DEFINE_BOX'
+- '*LOAD_THERMAL_CONSTANT_NODE'
+- '*LOAD_THERMAL_ELEMENT'
+- '*LOAD_THERMAL_LOAD_CURVE'
+- '*LOAD_THERMAL_OPTION'
+- '*LOAD_THERMAL_TOPAZ'
+- '*LOAD_THERMAL_VARIABLE_ELEMENT'
+- '*LOAD_THERMAL_VARIABLE_NODE'
+- '*LOAD_THERMAL_VARIABLE_SHELL'
+- '*SET_NODE'

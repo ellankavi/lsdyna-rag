@@ -1,0 +1,79 @@
+keyword: '*CONSTRAINED_GENERALIZED_WELD_COMBINED'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: WID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Optional weld ID
+- card: '2'
+  fields:
+  - name: NSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Node set ID, see *SET_NODE.
+    link: '*SET_NODE'
+  - name: CID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Coordinate system ID for output of data in local system, see *DEFINE_COORDINATE_OPTION. CID
+      is not required for spotwelds if the nodes are not coincident.
+    link: '*DEFINE_COORDINATE_SYSTEM'
+  - name: FILTER
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: 'Number of force vectors saved for filtering. This option can eliminate spurious failures due
+      to numerical force spikes; however, memory requirements are significant since 6 force components
+      are stored with each vector.
+
+      LE.1: no filtering,
+
+      EQ.n: simple average of force components divided by n or the maximum number of force vectors that
+      are stored for the time window option below.'
+  - name: WINDOW
+    type: F
+    width: 10
+    position: 30
+    default: '0'
+    desc: 'Time window for filtering. This option requires the specification of the maximum number of
+      steps which can occur within the filtering time window. If the time step decreases too far, then
+      the filtering time window will be ignored and the simple average is used.
+
+      EQ.0: time window is not used.'
+  - name: NPR
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: NFW, number of individual nodal pairs (only cross fillet or combined general weld.)
+  - name: NPRT
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Print option in file RBDOUT.
+
+      EQ.0: default from control card is used (default),
+
+      EQ.1: data is printed,
+
+      EQ.2: data is not printed.'
+remarks: ''
+related:
+- '*DEFINE_COORDINATE_OPTION'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*SET_NODE'

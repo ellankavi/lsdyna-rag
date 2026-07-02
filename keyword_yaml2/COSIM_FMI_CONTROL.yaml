@@ -1,0 +1,54 @@
+keyword: '*COSIM_FMI_CONTROL'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: APPID
+    type: A
+    width: 20
+    position: 0
+    default: none
+    desc: FMU identification. Each FMU must have a unique APPID
+  - name: OPT
+    type: A
+    width: 10
+    position: 20
+    default: G
+    options:
+    - G
+    - C
+    desc: "LS-DYNA's role (see Remark 1):\nEQ.G:\tGeneration mode.LS - DYNA will generate a new FMU.\n\
+      EQ.C : Co - simulation mode.LS - DYNA will co - simulate with an existing FMU."
+  - name: MODE
+    type: A
+    width: 10
+    position: 30
+    default: P
+    options:
+    - P
+    - S
+    desc: "LS-DYNA's mode\nEQ.P:\tLS - DYNA is Primary,and another software is secondary.\nEQ.S : LS -\
+      \ DYNA is Secondary,and another software is primary.."
+  - name: FMI
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: 'FMI1.0 or FMI2.0
+
+      EQ.1: the generated or co - simulated FMU is based on FMI1.0 standard.
+
+      EQ.0 or 2 : the generated or co - simulated FMU is based on FMI2.0 standard.If the FMI option is
+      left blank, the default FMU 2 will be used.'
+- card: '2'
+  fields:
+  - name: SETTING
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: Settings for the generating or using the FMU. Up to 80 characters per line. Multiple lines are
+      allowed for each setting and multiple settings can be defined for each FMU
+remarks: ''
+related: []

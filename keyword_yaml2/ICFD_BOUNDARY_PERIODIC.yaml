@@ -1,0 +1,68 @@
+keyword: '*ICFD_BOUNDARY_PERIODIC'
+source: pydyna+manual
+purpose: Allows the user to impose various kind of constraints between two fluid surfaces.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: PID for a fluid surface
+  - name: PTYPE
+    type: I
+    width: 10
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: "Boundary type:\nEQ.1:\tPeriodic rotation boundary condition.\nEQ.2 : Periodic reflective boundary\
+      \ condition.\nEQ.3 : Sliding mesh boundary condition\n."
+  - name: PID2
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: PID for the second surface mesh. The boundary condition defined in PTYPE will applied between
+      PID and PID2. See Remark 1.
+  - name: PDLCID
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Optional load curve ID to describe the pressure drop value versus time between PID and PID2.
+    link: '*DEFINE_CURVE'
+  - name: AXE
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: "If PTYPE=1 :\t\nEQ.1:\tRotation around X - Axis.\nEQ.2 : Rotation around Y - Axis.\nEQ.3 :\
+      \ Rotation around Z - Axis.\nIf PTYPE = 3 :\nEQ.0 : The contact distance between two faces of PID\
+      \ and PID2 is based on the characteristic local element size.\nEQ.1 : The contact distance between\
+      \ two faces of PID and PID2 is based on the characteristic local element size scaled by a factor\
+      \ given by ANGLE.\nEQ.2 : The contact distance between two faces of PID and PID2 is based on the\
+      \ length given by ANGLE."
+  - name: PTID
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Origin point ID for PTYPE=1 and PTYPE=2 (See *ICFD_DEFINE_POINT).
+  - name: ANGLE
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Rotation angle for PTYPE=1. Characterizes contact distance for PTYPE=3 and axe different then
+      0.
+remarks: 1. Selection of master PID. When the two meshes are of different densities, it is recommended
+  to select the finer mesh as PID and the coarser as PID2.
+related:
+- '*DEFINE_CURVE'
+- '*DEFINE_FUNCTION'
+- '*ICFD_DE'
+- '*ICFD_DEFINE_POINT'

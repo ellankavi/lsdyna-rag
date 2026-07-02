@@ -1,0 +1,233 @@
+keyword: '*BATTERY_ECHEM_CONTROL_SOLVER'
+source: pydyna+manual
+purpose: Set general purpose control variables for a BATTERY simulation.
+cards:
+- card: '1'
+  fields:
+  - name: IMODEL
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "Sets the battery model.\nEQ.1:\tA single insertion model\nEQ.2 : Dual insertion model"
+  - name: IGEOM
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: "Sets the geometric dimension:\nEQ.1:\t1D Electrochemical model\nEQ.11 : 1D Aging and Thermal\
+      \ Runaway model\nEQ.101 : 1D ECTM model\nEQ.111 : 1D ECTM with A & T model"
+  - name: NCYCLE
+    type: I
+    width: 10
+    position: 20
+    default: '1'
+    desc: The number of cycles to run. Default is 1 cycle
+  - name: AGING
+    type: I
+    width: 10
+    position: 30
+    default: '1'
+    desc: Aging model. 1 for ON, and 0 for OFF
+  - name: TRA
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: Thermal runaway model. 1for ON, and 0 for OFF.
+  - name: GAS
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: Gas generation model (scheduled)
+  - name: ESOLID
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: 'The concentration of the electrode particle model
+
+      EQ.0: Superposition method.
+
+      EQ.1 : Full equation method.'
+  - name: '-'
+    type: I
+    width: 10
+    position: 70
+    default: none
+- card: '2'
+  fields:
+  - name: IRUN
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "Battery simulation cycle termination criterion\nEQ.1:\tThe current cycle runs for a given time\n\
+      EQ.2 : The current cycle runs until the cell voltage reaches VCUT"
+  - name: LCUR
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: "Running current.\nEQ.0:\tConstant current.\nEQ.1 : Variable current"
+  - name: CURV
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Current value to run
+  - name: CTIME
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Running time for the cycle
+  - name: VCUT
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: A voltage to terminate
+- card: '3'
+  fields:
+  - name: MWS
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: 'Molecular weight of the SEI '
+  - name: DENS
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Density of the SEI
+  - name: BRUGS
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: The Brugmann constant of the SEI
+  - name: EPSS
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Initial SEI porosity
+  - name: CSEIO
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Initial SEI concentration, [mol/m3]
+  - name: TSEIO
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Initial thickness of the SEI layer
+- card: '4'
+  fields:
+  - name: ECDO
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: The exchange current density for the SEI reaction
+  - name: KFS
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: The reaction rate constant for the SEI reaction
+  - name: CECO
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Initial concentration of EC (Ethylene Carbonate)
+  - name: ECDF
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Diffusion coefficient of EC
+- card: '5'
+  fields:
+  - name: HOFELN
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Formation enthalpy of electrolyte, [KJ/mol]
+  - name: HOFLI
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Formation enthalpy of Li+, [KJ/mol]
+  - name: HOFSEI
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Formation enthalpy of the SEI layer, [KJ/mol]
+  - name: HOFC2H4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Formation enthalpy of ethylene, [KJ/mol]
+- card: '6'
+  fields:
+  - name: AFI
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Frequency factor for the reaction
+  - name: EAT
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Activation energy for the reaction
+  - name: HOFLC
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Formation enthalpy of LC (Li2CO3)
+  - name: HOFCO2
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Formation enthalpy of CO2
+  - name: HOFO2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Formation enthalpy of O2
+- card: '7'
+  fields:
+  - name: FILE1
+    type: A
+    width: 80
+    position: 0
+    default: none
+- card: '8'
+  fields:
+  - name: FILE2
+    type: A
+    width: 80
+    position: 0
+    default: none
+remarks: 1. Default simulation for the Battery model is galvanostatic charge/discharge mode. A potentiostatic
+  mode is simulated by running the galvanostatic mode until the desired cell potential is achieved via
+  iteration of the cell current density. Currently, this is not working. 2. When the number of cycles
+  is more than 1, one "Card 2" must be included for each of the cycles. 3. When LCUR is equal to 1, the
+  value of CURV will be the initial current to run.
+related: []

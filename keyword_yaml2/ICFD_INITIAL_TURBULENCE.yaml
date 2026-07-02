@@ -1,0 +1,49 @@
+keyword: '*ICFD_INITIAL_TURBULENCE'
+source: pydyna+manual
+purpose: When a RANS turbulent model is selected, it is possible to modify the default initial values
+  of the turbulent quantities using this keyword.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID for the volume elements or the surface elements where the values are initialized (see
+      *ICFD_PART_VOL and *ICFD_PART).PID = 0 to assign the initial condition to all nodes at once.
+  - name: I
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Initial turbulent intensity.
+  - name: R
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Initial turbulent viscosity to laminar viscosity ratio.
+  - name: K
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: 'Initial kinetic energy. When defined, it replaces the choice of I. A negative integer will
+      point to a *DEFINE_FUNCTION ID. The following parameters are allowed : f(x,y,z), allowing to define
+      initial profiles function of coordinates'
+  - name: EW
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: 'Initial turbulent specific dissipation rate or dissipation rate depending on the choice of
+      turbulence model. When defined, it replaces the choice of R. A negative integer will point to a
+      *DEFINE_FUNCTION ID. The following parameters are allowed : f(x,y,z), allowing to define initial
+      profiles function of coordinates'
+remarks: 1. If no initial conditions have been assigned to a specific PID, the solver will automatically
+  pick I = 0.05 (5%) and R = 10000.
+related:
+- '*DEFINE_FUNCTION'
+- '*ICFD_PART'
+- '*ICFD_PART_VOL'

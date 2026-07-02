@@ -11,7 +11,7 @@ $       NS        2D     fixed
 $#    iddt       cfl     dtint
          2       0.9   1.0E-12
 *DUALCESE_CONTROL_LIMITER
-$#   idlmt      alfa      beta      epsr
+$#   idlmt      alfa     beta       epsr
          0       1.0       1.0     .0001
 $
 *DUALCESE_INCLUDE_MODEL
@@ -59,8 +59,8 @@ $
 $ Handle output of flow variables
 $
 *DUALCESE_D3PLOT
-   density
-  pressure
-  velocity
+density
+pressure
+velocity
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 *END

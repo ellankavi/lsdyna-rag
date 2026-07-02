@@ -1,0 +1,120 @@
+keyword: '*BOUNDARY_RADIATION_SET'
+source: pydyna+manual
+purpose: Apply a radiation boundary condition on a SEGMENT_SET to transfer heat between the segment set
+  and the environment. Include the following 2 cards for each set. Setting TYPE = 1 on Card 1 below indicates
+  that the segment transfers energy to the environment.
+cards:
+- card: '1'
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Segment set ID, see also *SET_SEGMENT.
+    link: '*SET_SEGMENT'
+  - name: TYPE
+    type: I
+    width: 10
+    position: 10
+    default: '1'
+    desc: 'Radiation type:
+
+      EQ.1: radiation boundary to environment'
+  - name: ''
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: not used
+  - name: ''
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: not used
+  - name: ''
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: not used
+  - name: ''
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: not used
+  - name: PSEROD
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Part set ID for updating boundary segments exposed to the environment as solid elements erode
+    link: '*SET_PART'
+- card: '2'
+  fields:
+  - name: RFLCID
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: 'Load curve ID for radiation factor f, see *DEFINE_CURVE.
+
+      GT.0: function versus time,
+
+      EQ.0: use constant multiplier value, RFMULT (default),
+
+      LT.0: function versus temperature.'
+  - name: RFMULT
+    type: F
+    width: 10
+    position: 10
+    default: '1.0'
+    desc: Curve multiplier for f, see *DEFINE_CURVE.
+  - name: TILCID
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: 'Load curve ID for T-infinity versus time, see *DEFINE_CURVE.
+
+      EQ.0: use constant multiplier, TIMULT (default).'
+  - name: TIMULT
+    type: F
+    width: 10
+    position: 30
+    default: '1.0'
+    desc: Curve multiplier for T-infinity.
+  - name: LOC
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '-1'
+    - '1'
+    desc: "Application of surface for thermal shell elements, see paramter, TSHELL, in the *CONTROL_SHELL\
+      \ input: \nEQ.-1: lower surface of thermal shell element, \nEQ. 1: upper surface of thermal shell\
+      \ element"
+remarks: 1. Radiation Boundary Condition. A radiation boundary condition is calculated using q̇′′ = σεF(Tsurface
+  4 −T∞ 4 ) = f(Tsurface 4 −T∞ 4 ) , where f is the radiation heat transfer coefficient. If f is a function
+  of temperature, f is evaluated at the surface temperature, Tsurface. 2. FLCID Function Arguments. If
+  FLCID references a *DEFINE_FUNCTION, the radiation heat transfer coefficient can be a function of the
+  segment centroid coordinates, the segment centroid velocity components, the segment centroid temperature,
+  the environment temperature (T∞), and the solution time, that is, "f(x, y, z, vx, vy, vz, temp, tinf,
+  time)." 3. TLCID Function Arguments. If TLCID references a *DEFINE_FUNCTION, the environment temperature
+  can be a function of the segment centroid coorodinates, the segment centroid velocity components, and
+  the solution time, that is, "f(x, y, z, vx, vy, vz, time)." 4. Erosion. When radiation is applied to
+  a segment set associated with solid elements that erode, the radiation condition on a deleted segment
+  will not by default be transferred to newly exposed segments but ceases to exist. By specifying a part
+  set through the parameter PSEROD, any such new segment, that is attached to an element in this part
+  set, will inherit this boundary condition, using the same data as prescribed for all original segments.
+related:
+- '*BOUNDARY'
+- '*CONTROL_SHELL'
+- '*DEFINE_CURVE'
+- '*DEFINE_FUNCTION'
+- '*SET_PART'
+- '*SET_SEGMENT'

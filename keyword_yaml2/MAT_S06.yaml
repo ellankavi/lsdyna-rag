@@ -1,0 +1,68 @@
+keyword: '*MAT_S06'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: LCDL
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: 'Load curve or table ID giving force/torque as a function of displacement/rotation (curve) or
+      as a function of velocity and displacement/rotation (table) for loading; '
+    link: '*DEFINE_CURVE'
+  - name: LCDU
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Load curve or table ID giving force/torque as a function of displacement/rotation (curve) or
+      as a function of velocity and displacement/rotation (table) for unloading
+    link: '*DEFINE_CURVE'
+  - name: BETA
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: 'Hardening parameter:
+
+      EQ.0.0: tensile and compressive yield with strain softening (negative or zero slope allowed in the
+      force versus disp. load curves),
+
+      NE.0.0: kinematic hardening without strain softening,
+
+      EQ.1.0: isotropic hardening without strain softening.'
+  - name: TYI
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Initial yield force in tension ( > 0).
+  - name: CYI
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Initial yield force in compression ( < 0).
+remarks: 1. Load Curves. Load curve points are in the format (displacement, force) or (rotation, moment).
+  The points must be in order starting with the most nega- tive (compressive) displacement or rotation
+  and ending with the most positive (tensile) value. The curves need not be symmetrical. The displacement
+  origin of the "unloading" curve is arbitrary, since it will be shifted as necessary as the element extends
+  and contracts. On reverse yielding the "loading" curve will also be shifted along the displacement re
+  or. rotation axis. 2. Initial Tensile and Compressive Yield Forces. The initial tensile and compressive
+  yield forces (TYI and CYI) define a range within which the element remains elastic (meaning the "loading"
+  curve is used for both loading and unloading). If at any time the force in the element exceeds this
+  range, the element is deemed to have yielded, and at all subsequent times the "unloading" curve is used
+  for unloading. 3. Rotational Displacement. Rotational displacement is measured in radians. Figure MS6-1.
+  General Nonlinear material for discrete elements
+related:
+- '*DEFINE_CURVE'
+- '*ELEMENT_DISCRETE'
+- '*MAT_SPRING_GENERAL_NONLINEAR'

@@ -1,0 +1,254 @@
+keyword: '*DEFINE_SPH_ACTIVE_REGION'
+source: pydyna+manual
+purpose: The purpose of this keyword is to increase the efficiency of the SPH method's neighborhood search
+  algorithm by specifying an active region. All SPH elements located outside of the active region are
+  deactivated. This card supports active regions consisting of the volume bounded by two closed surfaces
+  (boxes, centered cylinders, and centered spheres are currently supported). Once the SPH particle is
+  deactivated, it will stay inactive.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Part Set ID/Part ID.
+  - name: TYPE
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "EQ.0: Part set\n\tEQ.1: Part."
+  - name: STYPE
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Type of the region.\n\tEQ.0: Rectangular box\n\tEQ.1: Cylinder\n\tEQ.2: Sphere."
+  - name: CYCLE
+    type: I
+    width: 10
+    position: 30
+    default: '1'
+    desc: Number of cycles between each check.
+  - name: NID
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Referential nodal ID, SPH box will move with this node.
+    link: '*NODE'
+  - name: ICID
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Local coordinate system ID.
+    link: '*DEFINE_COORDINATE_SYSTEM'
+  - name: IBUFF
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Buffer zone flag, only used when STYPE = 0:
+
+      EQ.0: particles on the edge of the outer box don''t get any special treatment.
+
+      EQ.1 : particles on the edge of the outer box are frozen in space and act as neighbors for active
+      particles inside the box.
+
+      This option is mainly used for fluid simulations to prevent the fluid from spilling out of the activation
+      box..'
+- card: '2'
+  fields:
+  - name: XIMIN
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Minimum x, coordinate of the inner box.
+  - name: YIMIN
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Minimum y coordinate of the inner box.
+  - name: ZIMIN
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Minimum z coordinate of the inner box.
+  - name: XIMAX
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Maximum x coordinates of the inner box.
+  - name: YIMAX
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Maximum y coordinates of the inner box.
+  - name: ZIMAX
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Maximum z coordinates of the inner box.
+- card: '3'
+  fields:
+  - name: XOMIN
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Minimum x, coordinate of the outer box.
+  - name: YOMIN
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Minimum y coordinate of the outer box.
+  - name: ZOMIN
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Minimum z coordinate of the outer box.
+  - name: XOMAX
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Maximum x coordinates of the outer box.
+  - name: YOMAX
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Maximum y coordinates of the outer box.
+  - name: ZOMAX
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Maximum z coordinates of the outer box.
+- card: '4'
+  fields:
+  - name: X0
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Coordinates of the cylinder center. This point also serves as the tail for the vector specifying
+      the direction of the cylinders axis.
+  - name: Y0
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Coordinates of the cylinder center. This point also serves as the tail for the vector specifying
+      the direction of the cylinders axis.
+  - name: Z0
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Coordinates of the cylinder center. This point also serves as the tail for the vector specifying
+      the direction of the cylinders axis.
+  - name: XH
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Coordinates for the head of the cylinders axial direction vector.
+  - name: YH
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Coordinates for the head of the cylinders axial direction vector.
+  - name: ZH
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Coordinates for the head of the cylinders axial direction vector.
+- card: '5'
+  fields:
+  - name: RMIN
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Radius of the interior cylinder.
+  - name: ZMIN
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Length of the interior cylinder.
+  - name: RMAX
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Radius of the outer cylinder.
+  - name: ZMAX
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Length of the outer cylinder.
+- card: '6'
+  fields:
+  - name: X0
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: The spheres center.
+  - name: Y0
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: The spheres center.
+  - name: Z0
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: The spheres center.
+- card: '7'
+  fields:
+  - name: RMIN
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Radius of the interior sphere.
+  - name: RMAX
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Radius of the outer sphere.
+remarks: ''
+related:
+- '*DEFINE'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*NODE'

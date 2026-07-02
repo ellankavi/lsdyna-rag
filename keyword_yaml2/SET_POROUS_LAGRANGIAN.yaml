@@ -1,0 +1,177 @@
+keyword: '*SET_POROUS_LAGRANGIAN'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: EIDBEG
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: EIDBEG is a set of thick porous elements.
+  - name: EIDEND
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: EIDEND is a set of thin porous elements.
+  - name: LOCAL
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag to activate an element coordinate system:\n EQ.0:The forces are applied in the global\
+      \ directions.\nEQ.1:The forces are applied in a local system attached to the element. The system\
+      \ is consistent with DIREC=1 and CTYPE=12 in *CONSTRAINED_LAGRANGE_IN_SOLID.\nFor CTYPE=11, LOCAL\
+      \ is always 1 and the -axis is aligned with the element normal while the -axis passes through the\
+      \ element center and the first node in the element connectivity\n(*ELEMENT_BEAM in 2D or *ELEMENT_SHELL\
+      \ in 3D)"
+  - name: VECCID1
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: "*DEFINE_VECTOR IDs to define a specific coordinate system. VECID1 and VECID2 give the x- and\
+      \ y-direction respectively.\n The z-vector is a cross product of VECID1 and VECID2. If this latter\
+      \ is not\n\torthogonal to VECID1, its direction will be corrected with a cross-\tproduct of z- and\
+      \ x-vectors. The vectors are stored as isoparametric."
+    link: '*DEFINE_VECTOR'
+  - name: VECCID2
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: "*DEFINE_VECTOR IDs to define a specific coordinate system. VECID1 and VECID2 give the x- and\
+      \ y-direction respectively.\n The z-vector is a cross product of VECID1 and VECID2. If this latter\
+      \ is not\n\torthogonal to VECID1, its direction will be corrected with a cross-\tproduct of z- and\
+      \ x-vectors. The vectors are stored as isoparametric."
+    link: '*DEFINE_VECTOR'
+  - name: USERDEF
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+- card: '2'
+  fields:
+  - name: Axx
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Viscous matrix for the porous flow Ergun equation.
+  - name: Axy
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Viscous matrix for the porous flow Ergun equation.
+  - name: Axz
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Viscous matrix for the porous flow Ergun equation.
+  - name: Bxx
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Inertial matrix for the porous flow Ergun equation.
+  - name: Bxy
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Inertial matrix for the porous flow Ergun equation.
+  - name: Bxz
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Inertial matrix for the porous flow Ergun equation.
+- card: '3'
+  fields:
+  - name: Ayx
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Viscous matrix for the porous flow Ergun equation.
+  - name: Ayy
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Viscous matrix for the porous flow Ergun equation.
+  - name: Ayz
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Viscous matrix for the porous flow Ergun equation.
+  - name: Byx
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Inertial matrix for the porous flow Ergun equation.
+  - name: Byy
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Inertial matrix for the porous flow Ergun equation.
+  - name: Byz
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Inertial matrix for the porous flow Ergun equation.
+- card: '4'
+  fields:
+  - name: Azx
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Viscous matrix for the porous flow Ergun equation.
+  - name: Azy
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Viscous matrix for the porous flow Ergun equation.
+  - name: Azz
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Viscous matrix for the porous flow Ergun equation.
+  - name: Bzx
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Inertial matrix for the porous flow Ergun equation.
+  - name: Bzy
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Inertial matrix for the porous flow Ergun equation.
+  - name: Bzz
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Inertial matrix for the porous flow Ergun equation.
+remarks: ''
+related:
+- '*CONSTRAINED_LAGRANGE_IN_SOLID'
+- '*DEFINE_VECTOR'
+- '*ELEMENT_BEAM'
+- '*ELEMENT_SHELL'

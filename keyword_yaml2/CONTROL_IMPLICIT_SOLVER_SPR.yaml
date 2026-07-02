@@ -1,0 +1,301 @@
+keyword: '*CONTROL_IMPLICIT_SOLVER_SPR'
+source: pydyna+manual
+purpose: These optional cards apply to implicit calculations. The linear equation solver performs the
+  CPU-intensive stiffness matrix inversion (see also *CONTROL_IMPLIC- IT_GENERAL). The DYN option allows
+  setting controls specifically for the dynamic relaxation phase. The SPR option allows setting controls
+  specifically for the springback phase.
+cards:
+- card: '1'
+  fields:
+  - name: LSOLVR
+    type: I
+    width: 10
+    position: 0
+    default: '2'
+    options:
+    - '2'
+    - '22'
+    - '23'
+    - '24'
+    - '25'
+    - '26'
+    - '30'
+    - '90'
+    - '6'
+    desc: "Linear equation solver method (see Remarks below).\n\tEQ.2:\tParallel multi-frontal sparse\
+      \ solver (default)\n\tEQ.22:\titerative, CG with diagonal preconditioner\n\tEQ.23:\titerative, CG\
+      \ with SGS preconditioner\n\tEQ.24:\titerative, CG with SSOR preconditioner\n\tEQ.25:\titerative,\
+      \ CG with modified ILDLTD preconditioner\n\tEQ.26:\titerative, CG with modified ILDLTO preconditioner\
+      \ that requires extra storage\n\tEQ.30 Parallel direct/hybrid solver MUMPS \nEQ.90:\tUser Supplied\
+      \ Linear Equation Solver SMP only:\n\tEQ.6:\tBCSLIB-EXT, direct, sparse, double precision"
+  - name: LPRINT
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Linear solver print flag controls screen and message file output (see Remarks below).\n\tEQ.0:\t\
+      no printing\n\tEQ.1:\toutput summary statistics on memory, cpu requirements\n\tEQ.2:\tmore statistics\n\
+      \tEQ.3:\teven more statistics and debug checking\n\tDuring execution, use the interactive command\
+      \ \"<ctrl-c>lprint\" to toggle this print flag between 0 and 1."
+  - name: NEGEV
+    type: I
+    width: 10
+    position: 20
+    default: '2'
+    options:
+    - '2'
+    - '1'
+    desc: "Negative eigenvalue flag.  Selects procedure when negative eigenvalues are detected during\
+      \ stiffness matrix inversion (see Remarks below).\n\tEQ.1:\tstop, or retry step if auto step control\
+      \ is active\n\tEQ.2:\tprint warning message, try to continue (default)"
+  - name: ORDER
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '4'
+    desc: "Ordering option (see Remarks below)\n\tEQ.0:\tMethod set automatically by LS-DYNA\n\tEQ.1:\t\
+      MMD, Multiple Minimum Degree.\n\tEQ.2:\tMetis\n\tEQ.4:\tLSGpart."
+  - name: DRCM
+    type: I
+    width: 10
+    position: 40
+    default: '4'
+    options:
+    - '4'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Drilling rotation constraint method for shells (see Remarks below).\n\tEQ.1:\tadd drilling\
+      \ stiffness (old Version 970 method)\n\tEQ.2:\tsame as 4 below\n\tEQ.3:\tadd no drilling stiffness\n\
+      \tEQ.4:\tadd drilling stiffness (improved method) (default)."
+  - name: DRCPRM
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: "Drilling rotation constraint parameter for shells. This parameter scales the drilling stiffness.\
+      \  \nFor the old method (DRCM = 1) the default value of DRCPRM is 1.0 for linear analysis, \n100.0\
+      \ for nonlinear implicit analysis, and either 1.E-12 or 1.E-8 for eigenvalue analysis depending\
+      \ on the shell element type.  \nFor eigenvalue analysis, the input value for DRCPRM is ignored.\
+      \  For the improved method (default, DRCM = 4), \nthe default value of DRCPRM is as described above\
+      \ for the old method except default DRCPRM is 1.0 for nonlinear implicit analysis."
+  - name: AUTOSPC
+    type: I
+    width: 10
+    position: 60
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    desc: "Automatic Constraint Scan flag\n\tEQ.1:\tscan the assembled stiffness matrix looking for unconstrained,\
+      \ unattached degrees of freedom. \n Generate additional constraints as necessary to avoid negative\
+      \ eigenvalues.\n\tEQ.2:\tdo not add constraints."
+  - name: AUTOTOL
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: "AUTOSPC tolerance.  The test for singularity is the ratio of the smallest singular value and\
+      \ the largest singular value.  \nIf this ratio is less than AUTOTOL, then the triple of columns\
+      \ is declared singular and a constraint is generated.  \nDefault values in single and double precision\
+      \ are 1e-4 and 10e-8, respectively."
+- card: '2'
+  fields:
+  - name: LCPACK
+    type: I
+    width: 10
+    position: 0
+    default: '2'
+    options:
+    - '2'
+    - '3'
+    desc: "Matrix assembly package:\n\tEQ.2:\tDefault.\n\tEQ.3:\tSame as 2, but incorporates a non-symmetric\
+      \ linear solver; see Remarks below"
+  - name: MTXDMP
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: "Matrix and right-hand-side dumping.  LS-DYNA has the option of dumping the globally assembled\
+      \ stiffness matrix and right-hand-side vectors files in Harwell-Boeing sparse matrix format. \n\
+      \ Such output may be useful for comparing to other linear equation solution packages.\n\tEQ.0:\t\
+      No dumping\n\tGT.0:\tDump all matrices and right-hand-side vectors every MTXDMP time steps.  \n\
+      Output is written as ASCII text and the involved filenames are of the following form:\tK_xxxx_yyy.mtx.rb\n\
+      \t\tThis file contains the stiffness matrix at step xxxx, iteration yyy.\t\tM_xxxx_yyy.mtx.rb\n\t\
+      \tThis file contains the mass matrix at step xxxx, iteration yyy.  Only for eigenvalue analysis.\t\
+      \tW_xxxx_yyy.mtx.rb\n\t\tThis file contains the damping matrix at step xxxx, iteration yyy.  Only\
+      \ for simulations with damping. K_xxxx_yyy_zzz.rhs.rb\n\t\tThis file contains the right hand side\
+      \ at step xxxx, iteration yyy, where yyyis the iteration at which a stiffness matrix is formed;\
+      \ and zzz is the cumulative iteration number for the step. \n The values of yyy and zzz don’t always\
+      \ coincide because the stiffness matrix is not necessarily reformed every iteration. Node_Data_xxxx_yyy\n\
+      \t\tThis file maps stiffness matrix to nodes and provides nodal coordinates.\n\t\tLT.0:\tLike positive\
+      \ values of MTXDMP but dumped data is binary.\n\t\tEQ.|9999|:\tSimulation is terminated after dumping\
+      \ matrices and right hand side prior to factorization"
+  - name: IPARM1
+    type: I
+    width: 10
+    position: 20
+    default: '500'
+    desc: For 22 <= LSOLVR <= 26 only, maximum number of iterations.  Default is 500
+  - name: RPARM1
+    type: F
+    width: 10
+    position: 30
+    default: '10.0e-10'
+    desc: For 22 <= LSOLVR <= 26 only, absolute tolerance for convergence.  Default is 10e-10.
+  - name: RPARM2
+    type: F
+    width: 10
+    position: 40
+    default: '10.0e-4'
+    desc: For 22 <= LSOLVR <= 26 only, relative tolerance for convergence.  Default is 10e-4.
+  - name: '-'
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: not used
+  - name: '-'
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: not used
+  - name: RPARM5
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: For LSOLVR = 30 only, compression tolerance used to compute a low - rank factorization with
+      the MUMPS solver.Default is 0.0.
+- card: '3'
+  fields:
+  - name: EMXDMP
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: "Flag for dumping elemental stiffness and mass matrices:\n\tEQ.0:\tNo dumping\n\tGT.0:\tDump\
+      \ all elemental matrices every EMXDMP time steps. \n Output is written as ASCII text and the involved\
+      \ filenames are of the following form: ElmStfMtx_xxxx_yyy\n\t\tThis file contains the elemental\
+      \ stiffness matrix at step xxxx, iteration yyy. ElmMssMtx_xxxx_yyy\n\t\tThis file contains the elemental\
+      \ mass matrix at step xxxx, iteration yyy.\n\t\tLT.0:\tLike positive values of MTXDMP but dumped\
+      \ data is binary.\n\t\tEQ.|9999|:\tSimulation is terminated after dumping matrices and right hand\
+      \ side prior to factorization"
+  - name: RDCMEM
+    type: F
+    width: 10
+    position: 10
+    default: '0.85'
+    desc: "Starting with LS-DYNA R11, the memory for linear algebra has been moved from static memory\
+      \ allocation to dynamic memory allocation.\n  For implicit applications we have found that some\
+      \ operating systems are not “robust” when queried about how much dynamic memory is free.\n  This\
+      \ factor caps the amount of dynamic memory requested for linear algebra applications to RDCMEM times\
+      \ the amount that the operating system declares available. \n 0.85 seems to work well for most systems.\
+      \ If you are using a workstation and starting up other applications while running LS-DYNA, you may\
+      \ need to use a number like 0.50"
+  - name: ABSMEM
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: 'Absolute upper bound for the dynamic memory allocated for factorization. The allocated memory
+      will be bounded above by the min⁡(RDCME ×NWORDS ,ABSMEM ) where NWORDS is the number of available
+      words as determined by the operating system. If the predicted amount of required memory is less
+      than this value, then less memory than this bound may be allocated.  '
+remarks: '1. Direct versus Iterative Solvers. The linear solver is used to compute the inverse of the
+  global stiffness matrix, which is a costly procedure both in memory and CPU time. Direct solvers apply
+  Gaussian elimination, while iterative solvers successively improve "guesses" at the correct solution.
+  Iterative solvers require far less memory than direct solvers, but may suffer from convergence problems.
+  Generally, iterative solvers are poor for automotive applications, but can be superior for large brick
+  element models, such as solid models in civil engineering. 2. MUMPS Solver. Starting with R11.1, we
+  have coupled the external sparse linear solver MUMPS with LS-DYNA. MUMPS can be used either as a direct
+  solver (similar to LSOLVR = 2) with RPARM5 = 0 or as a hybrid direct-iterative solver when RPARM5 >
+  0. When RPARM5 > 0, an approximate factorization is computed using RPARM5 as a compression threshold
+  used for Block Low- Rank approximations. The approximate factorization is then used as a preconditioner
+  inside a Conjugate Gradient solver; IPARM1, RPARM1, and RPARM2 are used to drive the Conjugate Gradient
+  solver as described above. Using MUMPS as the linear solver in LS-DYNA is a new feature which should
+  only be used in conjunction with LSTC Implicit Staff. MUMPS is the property of CERFACS, CNRS, ENS Lyon,
+  INP Toulouse, Inria, Mumps Technologies, and University of Bordeaux. [1] P. R. Amestoy, I. S. Duff,
+  J. Koster and J.-Y. L''Excellent, A fully asynchronous multifrontal solver using distributed dynamic
+  scheduling, SIAM Journal on Matrix Analysis and Applications, Vol 23, No 1, pp 15-41 (2001). [2] P.
+  R. Amestoy, A. Buttari, J.-Y. L''Excellent and T. Mary, Performance and scalability of the block low-rank
+  multifrontal factorization on multicore architectures, ACM Transactions on Mathematical Software, Vol
+  45, Issue 1, pp 2:1-2:26 (2019). 3. User Supplied Solver. Starting with R11, we have added a capability
+  for a user supplied solver. Users can follow the template in the file UserLE.F90 to supply their own
+  linear equation solver. Some examples are available in the usermat delivery and are available from LSTC
+  Technical Support. 4. Solver Print Flag. Select printing of the timing and storage information (LPRINT
+  = 1) if you are comparing performance of linear equation solvers, or if you are running out of memory
+  for large models. Minimum memory requirements for in-core and out-of-core solution are printed. This
+  flag can also be toggled using sense switch "<ctrl-c> lprint". For best performance, increase available
+  memory using "memory= " on the command line until an IN-CORE solution is indicated. When using solver
+  option 6, LPRINT = 2 and 3 will cause increased printed output of statistics and performance information.
+  5. Negative Eigenvalues. Negative eigenvalues result from underconstrained models (rigid body modes),
+  severely deformed elements, or non-physical material properties. The NEGEV flag allows control to be
+  passed directly to the automatic time step controller when negative eigenvalues are detected. Otherwise,
+  significant numerical roundoff error is likely to occur during factorization, and equilibrium iterations
+  may fail (see *CONTROL_IMPLICIT_AUTO). 6. Reordering Cost. The system of linear equations is reordered
+  to optimize the sparsity of the factorization when using direct methods. Metis is an ordering method
+  from University of Minnesota which is very effective for larger problems and for 3D solid problems,
+  but also very expensive. MMD is inexpensive, but may not produce an optimum reordering, leading to higher
+  cost during numeric factorization. MMD is usually best for smaller problems (less than 100,000 degrees
+  of freedom). Reordering cost is included in the symbolic factorization phase of the linear solver (LSPRINT
+  ≥ 1). For large models, if this cost exceeds 20% of the numeric factorization cost, it may be more efficient
+  to select the MMD method. Note that the values of LPRINT and ORDER also affect the eigensolution software.
+  That is LPRINT and ORDER from this keyword card is applicable to eigensolution. As of R11 an ordering
+  method that scales in both memory and time is being developed. It should be used for Large MPP Implicit
+  applications with 8 or more processes. Since it is still being developed, it is best not to use this
+  ordering method unless Metis is not working for your application due to its serial nature and you are
+  in contact with LSTC developers. Please refer to *CONTROL_IMPLICIT_ORDERING for additional parameters
+  for order methods. 7. Drilling Degree of Freedom. To avoid a singular stiffness matrix for the implicit
+  analysis of flat shell topologies, some constraint on the drilling degree of freedom is needed. The
+  default method of applying this constraint, DRCM = 4, adds the consistent force vector for consistency
+  and improved convergence as compared to the old method, DRCM = 1. In explicit analysis, an unconstrained
+  drilling degree of freedom is usually not a concern since a stiffness matrix is not used. However, special
+  situations may arise in which the user wishes to include additional resisting rotational force in the
+  drilling degree of freedom for improved robustness and/or accuracy. To activate the consistent drilling
+  constraint in explicit analysis, use the input variables DRCPSID and DRCPRM for *CONTROL_SHELL. 8. Nonsymmetric
+  Matrix Solver. Certain features may break the symmetry of the stiffness matrix. Unless LCPACK is set
+  to 3, these contributions are suppressed or symmetrized by the default symmetric linear solver. However,
+  when LCPACK is set to 3, a more general linear solver lifting the symmetry requirement is used. The
+  solver for nonsymmetric matrices is more computationally expensive. For eigenvalue analysis, LCPACK
+  = 3 is only implemented in SMP. For static and dynamic implicit analyses, LCPACK = 3 is implemented
+  for both SMP and MPP. Keywords for which the nonsymmetric contribution is included when LCPACK = 3 are
+  listed below. If none of these features are included in the model, setting LCPACK = 3 offers no benefit
+  but will nevertheless incur additional computational cost. *CONTACT_..._MORTAR: The mortar contact accounts
+  for frictional non-symmetry in the resulting tangent stiffness matrix; the effects on convergence characteristics
+  have not yet shown to be significant. *LOAD_SEGMENT_NONUNIFORM: The nonsymmetric contribution may be
+  significant for the follower load option, LCID < 0. *LOAD_SEGMENT_SET_NONUNIFORM: The nonsymmetric contribution
+  may be significant for the follower load option, LCID < 0. *MAT_FABRIC_MAP: This stress map fabric model
+  accounts for non-symmetry in the material tangent modulus, representing the non-linear Poisson effect
+  due to complex interaction of yarns. *SECTION_SHELL, *SECTION_SOLID: Solid element formulation 2, -1,
+  -2 and user defined resultant elements (ELFORM = 101, 102, 103, 104, 105 with NIP = 0) support the assembly
+  and solution of nonsymmetric element matrices. *SECTION_BEAM: Belytschko-Schwer beam (ELFORM = 2) nonsymmetric
+  geometric stiffness contribution is supported. 9. Constraints. Explicit treats all the constraints in
+  sequence, which introduces the limitation of applying several constraints on the same DOF. Implicit
+  (with LCPACK), on the other hand, treats all constraints simultaneously, which precludes (circumvents)
+  the limitation on applying multiple constraints on the same nodes or DOFs, as long as they are not in
+  conflict.'
+related:
+- '*CONTACT'
+- '*CONTROL_IMPLIC'
+- '*CONTROL_IMPLICIT_AUTO'
+- '*CONTROL_IMPLICIT_ORDERING'
+- '*CONTROL_SHELL'
+- '*LOAD_SEGMENT_NONUNIFORM'
+- '*LOAD_SEGMENT_SET_NONUNIFORM'
+- '*MAT_FABRIC_MAP'
+- '*MTXDUMP'
+- '*SECTION_BEAM'
+- '*SECTION_SHELL'
+- '*SECTION_SOLID'

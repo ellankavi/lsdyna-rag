@@ -1,0 +1,29 @@
+keyword: '*CONTROL_CPU'
+source: pydyna+manual
+purpose: Control CPU time.
+cards:
+- card: '1'
+  fields:
+  - name: CPUTIM
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: 'Seconds of cpu time:
+
+      EQ:0.0 no cpu time limit set'
+  - name: IGLST
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag for outputting CPU and elapsed times in the glstat file:\nEQ.0:\tno\nEQ.1 : yes"
+remarks: The CPU limit is not checked until after the initialization stage of the calculation. Upon reaching
+  the CPU limit, the code will output a restart dump file and terminate. The CPU limit can also be specified
+  on the LS-DYNA execution line via "c=". The value specified on the execution line will override CPUTIM
+  specified in this keyword.
+related:
+- '*CONTROL'

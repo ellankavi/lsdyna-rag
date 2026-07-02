@@ -1,0 +1,162 @@
+keyword: '*CONTROL_REMESHING_EFG'
+source: pydyna+manual
+purpose: Provide control over the adaptive remeshing of solids. See also *CONTROL_- ADAPTIVE and the variable
+  ADPOPT in *PART.
+cards:
+- card: '1'
+  fields:
+  - name: RMIN
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Minimum edge length for the surface mesh surrounding the parts which should be remeshed.
+  - name: RMAX
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Maximum edge length for the surface mesh surrounding the parts which should be remeshed.
+  - name: VF_LOSS
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: ' Volume fraction loss required in a type 10/13 tetrahedral elements to trigger a remesh.  For
+      the type 13 solid elements, the pressures are computed at the nodal points; therefore, it is possible
+      for overall volume to be conserved but for individual tetrahedrons to experience a significant volume
+      loss or gain.  The volume loss can lead to numerical problems.  Recommended values for VF_‌LOSS
+      in the range of 0.10 to 0.30 may be reasonable.'
+  - name: MFRAC
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Mass ratio gain during mass scaling required for triggering a remesh. For a one percent increase
+      in mass, set MFRAC=0.01.
+  - name: DT_MIN
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Time-step size required for triggering a remesh. This option is checked before mass scaling
+      is applied and the time step size reset.
+  - name: ICURV
+    type: I
+    width: 10
+    position: 50
+    default: '4'
+    desc: Define number of element along the radius in the adaptivity.
+  - name: IADP10
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: Not used.
+  - name: SEFANG
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: Define angular mesh size in 3-D axisymmetric remeshing.
+- card: '2'
+  fields:
+  - name: IVT
+    type: I
+    width: 10
+    position: 0
+    default: '1'
+    options:
+    - '1'
+    - '-1'
+    - '2'
+    - '-2'
+    desc: "Internal variable transfer in adaptive EFG \nEQ.1: Moving Least square approximation with Kronecker-delta\
+      \ property \nEQ.-1: Moving Least square approximation without Kronecker-delta property. \nEQ.2:\
+      \ Partition of unity approximation with Kronecker-delta property. \nEQ.-2: Partition of unity approximation\
+      \ without Kronecker-delta property."
+  - name: IAT
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Interactive adaptivity \nEQ. 0: No interactive adaptivity. \nEQ. 1: Interactive adaptivity\
+      \ combined with predefined adaptivity. \nEQ. 2: Purely interactive adaptivity. The time interval\
+      \ between two successive adaptive steps is bounded by ADPFREQ.\nEQ. 3: Purely interactive adaptivity."
+  - name: IAAT
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Interactive adaptivity adjustable tolerance \nEQ. 0: The tolerance to trigger interactive adaptivity\
+      \ is not adjusted.\nEQ. 1: The tolerance is adjusted in run-time to avoid over-activation."
+  - name: '-'
+    type: I
+    width: 10
+    position: 30
+    default: none
+  - name: MM
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: "Interactive adaptive remeshing with monotonic resizing:\nEQ.1:\tthe adaptive remeshing cannot\
+      \ coarsen a mesh.The current implementation only supports IAT = 1, 2, 3 and IER = 0."
+- card: '3'
+  fields:
+  - name: IAT1
+    type: F
+    width: 10
+    position: 0
+    default: '1.0E+20'
+    desc: Define the tolerance of shear distortion indicator for interactive adaptivity. (0.1~0.5 is recommended)
+  - name: IAT2
+    type: F
+    width: 10
+    position: 10
+    default: '1.0E+20'
+    desc: Define the tolerance of unbalanced nodal distribution indicator for interactive adaptivity.
+      (RMAX/RMIN is recommended)
+  - name: IAT3
+    type: F
+    width: 10
+    position: 20
+    default: '1.0E+20'
+    desc: Define the tolerance of volumetric change indicator for interactive adaptivity.
+remarks: 1. Edge Length. The value of RMIN and RMAX should be of the same order. The value of RMAX can
+  be set to 2-5 times greater than RMIN. RMIN and RMAX may be superceded in specific regions of the part
+  being adapted; see the variables PID, BRMIN, and BRMAX in *DEFINE_BOX_ADAPTIVE. 2. Interactive Adaptivity.
+  Interactive adaptivity is only supported for the adaptive 4-noded mesh-free (EFG) solid formulation
+  (ELFORM = 42 in *SEC- TION_SOLID_EFG). When interactive adaptivity is invoked (IAT > 0), even if none
+  of the tolerances IAT1, IAT2, and IAT3 for the three respective indicators (shear strain, edge length
+  ratio, normalized volume change) are exceeded, remeshing will still be triggered if any of the three
+  indicators over a single explicit time step changes by more than 50%, that is, if |[value]n−[value]n−1|
+  |[value]n−1| > 0.5 where [value]n denotes value of indicator in nth (current) time step and [value]n−1
+  denotes value of indicator in previous time step. This condition is checked only if [value]n−1 is nonzero.
+  3. ICURV. ICURV represents a number of elements and applies only when ADPENE > 0 in *CONTROL_ADAPTIVE.
+  The "desired element size" at each point on slave contact surface is computed based on the tooling radius
+  of curvature (see the description of ADPENE in *CONTROL_ADAPTIVE), so that ICURV elements would be used
+  to resolve a hypothetical 90 degree arc at the tooling radius of curvature. The value of ICURV is (internally)
+  limited to be >=2 and <=12. The final adapted element size is adjusted as necessary to fall within the
+  size range set forth by RMIN and RMAX. 4. IVT. IVT defines different remapping schemes for the adaptive
+  4-noded meshfree (EFG) solid formulation (ELFORM = 42 in *SECTION_SOLID_EFG). The finite element approximation
+  (IVT = -3) is the most efficient one in terms of computational cost. The moving least square approximation
+  (IVT = 1 or -1) can significantly reduce the remapping error when there are many adaptive steps and
+  the solution fields have local features, such as a high gradient. But this option has a high CPU and
+  memory cost. The partition of unity approximation (IVT = 2 or -2) is slightly more accurate than the
+  finite element approximation (IVT = -3).
+related:
+- '*CONTROL_ADAPTIVE'
+- '*CONTROL_REMESH'
+- '*DEFINE_BOX_ADAPTIVE'
+- '*PART'
+- '*SEC'
+- '*SECTION_SOLID_EFG'

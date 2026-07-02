@@ -1,0 +1,122 @@
+keyword: '*MAT_BILKHU/DUBOIS_FOAM'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: YM
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Young's modulus.
+  - name: LCPY
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Load curve ID giving pressure for plastic yielding versus volumetric strain.
+    link: '*DEFINE_CURVE'
+  - name: LCUYS
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Load curve ID giving unixial yield stress versus volumetric strain.
+    link: '*DEFINE_CURVE'
+  - name: VC
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Viscous damping coefficient (0.05 < recommended value < 0.50).
+  - name: PC
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Pressure cutoff. If zero, the default is set to one-tenth of p0 , the yield pressure corresponding
+      to a volumetric strain of zero.
+  - name: VPC
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Variable pressure cutoff as a fraction of pressure yield value. If non-zero this will override
+      the pressure cutoff value PC.
+- card: '2'
+  fields:
+  - name: TSC
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Tension cutoff for uniaxial tensile stress. Default is zero.
+  - name: VTSC
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Variable tension cutoff as a fraction of the uniaxial compressive yield strength, if non-zero
+      this will override the tension cutoff value TC.
+  - name: LCRATE
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Load curve ID giving a scale factor for the previous yield curves, dependent upon the volumetric
+      plastic strain.
+    link: '*DEFINE_CURVE'
+  - name: PR
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Poisson coefficient, which applies to both elastic and plastic deformations.
+  - name: KCON
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: 'Stiffness coefficient for contact interface stiffness. If undefined one-third
+
+      of Young''s modulus, YM, is used. KCON is also considered in the element
+
+      time step calculation; therefore, large values may reduce the element
+
+      time step size.'
+  - name: ISFLG
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag for tensile response (active only if negative abscissa are present in load curve LCUYS)
+
+      EQ.0: load curve abscissa in tensile region correspond to volumetric strain
+
+      EQ.1: load curve abscissa in tensile region correspond to effective strain.'
+  - name: NCYCLE
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Number of cycles to determine the average volumetric strain rate. NCYCLE is 1 by default (no
+      smoothing) and cannot exceed 100.
+remarks: ''
+related:
+- '*DEFINE_CURVE'

@@ -1,0 +1,220 @@
+keyword: '*MAT_277'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number or label must be specified.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: K1
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Parameter K1 for Kamal model.
+  - name: K2
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Parameter K2 for Kamal model.
+  - name: C1
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Parameter C1 for Kamal model.
+  - name: C2
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Parameter C2 for Kamal model.
+  - name: M
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Exponent m for Kamal model.
+  - name: N
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Exponent n for Kamal model.
+- card: '2'
+  fields:
+  - name: CHEXP1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Quadratic parameter 𝛾2 for chemical shrinkage.
+  - name: CHEXP2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Linear parameter 𝛾1 for chemical shrinkage.
+  - name: CHEXP3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Constant parameter 𝛾0 for chemical shrinkage.
+  - name: LCCHEXP
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: "|LCCHEXP| is Load curve ID to define the coefficient for chemical shrinkage \U0001D6FE(\U0001D6FC\
+      )\n\tas a function of the state of cure \U0001D6FC. If set, parameters CHEXP1,\n\tCHEXP2 and CHEXP3\
+      \ are ignored."
+  - name: LCTHEXP
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: "|LCTHEXP| is Load curve ID or table ID defining the coefficient of\n\tthermal expansion \U0001D6FD\
+      (\U0001D6FC, \U0001D447) as a function of cure \U0001D6FC and temperature \U0001D447.\n\tIf referring\
+      \ to a load curve, parameter \U0001D6FD(\U0001D447) is a function of\n\ttemperature \U0001D447."
+  - name: R
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Gas constant 𝑅 for Kamal model.
+  - name: TREFEXP
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Reference temperature 𝑇0 for secant form of thermal expansion. See Remarks below.
+  - name: DOCREFEXP
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: "Reference degree of cure \U0001D6FC0 for sequential form of chemical\texpansion. See Remarks\
+      \ below."
+- card: '3'
+  fields:
+  - name: WLFTREF
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Reference temperature for WLF shift function.
+  - name: WLFA
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Parameter A for WLF shift function.
+  - name: WLFB
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Parameter B for WLF shift function.
+  - name: LCG0
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Load curve ID defining the instantaneous shear modulus G0 as a function of state of cure.
+    link: '*DEFINE_CURVE'
+  - name: LCK0
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Load curve ID defining the instantaneous bulk modulus K0 as a function of state of cure.
+    link: '*DEFINE_CURVE'
+  - name: IDOC
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Initial degree of cure.
+  - name: INCR
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Switch between incremental and total stress formulation.\n\tEQ.0: total form: (DEFAULT)\n\t\
+      EQ.1: incremental form: (recommended)."
+  - name: QCURE
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: 'Heat generation factor, relating the heat generated in one time step with the increment of
+      the degree of cure in that step '
+- card: '4'
+  fields:
+  - name: GI
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Shear relaxation modulus for the ith term for fully cured material.
+  - name: BETAGI
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Shear decay constant for the ith term for fully cured material.
+  - name: KI
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Bulk relaxation modulus for the ith term for fully cured material.
+  - name: BETAKI
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Bulk decay constant for the ith term for fully cured material.
+remarks: '1. Material Formulation. Within this material formulation an internal variable α has been included
+  to represent the degree of cure for the adhesive. The evolution equation for this variable is given
+  by the Kamal model and reads dα dt = (k1 exp (−c1 RT) + k2 exp (−c2 RT) αm) (1 −α)n . The chemical reaction
+  of the curing process results in a shrinkage of the material. The coefficient of the chemical shrinkage
+  γ(α) can either be given by a load curve or by using the quadratic expression γ(α) = γ2α2 + γ1α+ γ0
+  . For positive values of the parameter LCCHEXP, a differential form is used to compute the chemical
+  strains: dεch = γ(α)dα . Otherwise a secant form defines the strains: εch = γ(α)(α−α0) −γ(αI)(αI−α0)
+  . Consequently, the definition of γ(α) as quadratic expression goes along the secant formulation. Analogously,
+  the thermal strains are either defined in a secant or differential form, depending on the reference
+  temperature, T0. For non-negative values of T0, the secant form is used, otherwise the differential
+  form is applied. In both cases the coefficient of thermal expansion can be given as table depending
+  on degree of cure and temperature. Finally, the Cauchy stress, σij, is related to the strain rate by
+  σij(t) = ∫gijkl(t−τ) ∂εkl(τ) ∂τ dτ t 0 . The relaxation functions gijkl(t−τ) are represented in this
+  material formulation by up to 16 terms (not including the instantaneous modulus G0) of the Prony series:
+  g(t, α) = G0(α) −∑Gi(α) i + ∑Gi(α) i e−βit . For the sake of simplicity, a constant ratio Gi(α) G0(α)
+  ⁄ for all degrees of cure is assumed. Consequently, it suffices to define one term G0(α) as a function
+  of the degree of cure and further coefficients for the fully cured state of the adhesive: g(t, α) =
+  G0(α) ⎝ ⎜⎜⎛1 −∑Gi,α=1.0 G0,α=1.0 i (1 −e−βit) ⎠ ⎟⎟⎞ . 2. Temperature Effect on the Stress Relaxation.
+  A possible temperature effect on the stress relaxation (see Remark 1) is accounted for by the Williams-
+  Landel-Ferry (WLF) shift function or the Arrhenius shift function. For details on this function, please
+  see material formulation 76, *MAT_GENERAL_VIS- COELASTIC. If all three values (WLFTREF, WLFA, and WLFB)
+  are nonzero, the WLF function is used; the Arrhenius function is used if WLFB is zero; and no scaling
+  is applied if all three values are zero.'
+related:
+- '*DEFINE_CURVE'
+- '*MAT_ADHESIVE_CURING_VISCOELASTIC'
+- '*MAT_GENERAL_VIS'
+- '*PART'

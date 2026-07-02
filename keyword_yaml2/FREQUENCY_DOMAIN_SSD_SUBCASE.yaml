@@ -1,0 +1,305 @@
+keyword: '*FREQUENCY_DOMAIN_SSD_SUBCASE'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MDMIN
+    type: I
+    width: 10
+    position: 0
+    default: '1'
+    desc: The first mode in modal superposition method (optional).
+  - name: MDMAX
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: The last mode in modal superposition method (optional).
+  - name: FNMIN
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: The minimum natural frequency in modal superposition method(optional).
+  - name: FNMAX
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: The maximum natural frequency in modal superposition method(optional).
+  - name: RESTMD
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Restart option.\n    EQ.0: A new modal analysis is performed,\n    EQ.1: Restart with d3eigv,\n\
+      \    EQ.2: Restart with \"modeshp\" binary scratch file."
+  - name: RESTDP
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Restart option.\n    EQ.0: A new run without dumpssd,\n    EQ.1: Restart with dumpssd."
+  - name: LCFLAG
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Load Curve definition flag.\n  EQ.0: load curves are given as amplitude / phase angle,\n  EQ.1:\
+      \ load curves are given as real / imaginary components."
+  - name: RELATV
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag for displacement, velocity and acceleration results:\n EQ.0: absolute values are requested,\n\
+      \ EQ.1: relative values are requested (for VAD = 2, 3 and 4 only)."
+- card: '2'
+  fields:
+  - name: DAMPF
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Modal damping coefficient, ζ.
+  - name: LCDAM
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Load Curve ID defining mode dependent modal damping coefficient ζ.
+    link: '*DEFINE_CURVE'
+  - name: LCTYP
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: "Type of load curve defining modal damping coefficient\n    EQ.0: Abscissa value defines frequency,\n\
+      \    EQ.1: Abscissa value defines mode number."
+  - name: DMPMAS
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Mass proportional damping constant α, in Rayleigh damping..
+  - name: DMPSTF
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Stiffness proportional damping constant β, in Rayleigh damping.
+  - name: DMPFLG
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Damping flag:\n EQ.0: use modal damping coefficient ζ,defined by DAMPF, or LCDAM, or Rayleigh\
+      \ damping defined by DMPMAS and DMPSTF in this card.\n EQ.1: use damping defined by *DAMPING_PART_MASS\
+      \ and *DAMPING_PART_STIFFNESS."
+- card: '3'
+  fields:
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: ' '
+  - name: ISTRESS
+    type: I
+    width: 10
+    position: 10
+    default: none
+  - name: MEMORY
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Memory flag:\n EQ.0: modal superposition will be performed in-core. This is helpful to speed\
+      \ up the simulation.\n EQ.1: modal superposition will be performed out-of-core. This is needed for\
+      \ some large scale problems which require huge memory (beyond the memory available)."
+  - name: NERP
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: Number of ERP panels
+  - name: STRTYP
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Stress used in fatigue analysis:\n EQ.0: Von Mises stress,\n EQ.1: Maximum principal stress,\n\
+      \ EQ.2: Maximum shear stress."
+  - name: NOUT
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: Part, part set, segment set, or node set ID for response output (use with acoustic computation).
+      See NOTYP below.
+  - name: NOTYP
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '-2'
+    desc: "Type of NOUT:\n    EQ.0: part set ID (not implemented),\n    EQ.1: part ID (not implemented),\n\
+      \    EQ.2: segment set ID,\n    EQ.3: node set ID\n    EQ.-2: segment set ID which mismatches with\
+      \ acoustic boundary nodes. Mapping of velocity or acceleration to the acoustic boundary nodes is\
+      \ performed."
+  - name: NOVA
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Response output type:\n    EQ.0: velocity,\n    EQ.1: acceleration."
+- card: '4'
+  fields:
+  - name: CASEID
+    type: A
+    width: 10
+    position: 0
+    default: none
+    desc: 'Identification string to be used as the case ID '
+  - name: TITLE
+    type: A
+    width: 60
+    position: 10
+    default: none
+    desc: A description of the current loading case (can be blank).
+  - name: NLOAD
+    type: I
+    width: 10
+    position: 70
+    default: '1'
+    desc: Number of loads for this loading case
+- card: '5'
+  fields:
+  - name: NID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Node, Node set,Segment set ID for excitation input.See NTYP below.
+  - name: NTYP
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Type of NID:\n    EQ.0: node ID,\n    EQ.1: node set ID,\n    EQ.2: segment set ID."
+  - name: DOF
+    type: I
+    width: 10
+    position: 20
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    desc: "Applicable degrees-of-freedom for excitation input(ignored if VAD=1).\n    EQ. 1: x-translational\
+      \ degree-of-freedom x-rotational degree-of-freedom (for torque excitation, VAD=8),\n    EQ. 2: y-translational\
+      \ degree-of-freedom or y-rotational degree-of-freedom (for torque excitation, VAD=8),\n    EQ. 3:\
+      \ z-translational degree-of-freedom or z-rotational degree-of-freedom (for torque excitation, VAD=8),\n\
+      \    EQ. 4: translational movement in direction given by vector VID or rotational movement with\
+      \ axis given by vector VID (for torque excitation, VAD=8)."
+  - name: VAD
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    - '9'
+    - '10'
+    - '11'
+    - '12'
+    - '13'
+    - '14'
+    desc: "Excitation input type:\n    EQ.0: nodal force,\n    EQ.1: pressure\n    EQ.2: base velocity,\n\
+      \    EQ.3: base acceleration,\n    EQ.4: base displacement,\n    EQ.5: enforced velocity by large\
+      \ mass method (see remark 10),\n    EQ.6: enforced acceleration by large mass method (see remark\
+      \ 10),\n    EQ.7: enforced displacement by large mass method (see remark 10).\n    EQ.8: torque.\n\
+      \    EQ.9: base angular velocity,\n    EQ.10: base angular acceleration,\n    EQ.11: base angular\
+      \ displacement.\n    EQ.12: enforced velocity (for DIRECT type keyword options only)\n    EQ.13:\
+      \ enforced acceleration (for DIRECT type keyword options only)\n    EQ.14: enforced displacement\
+      \ (for DIRECT type keyword options only)"
+  - name: LC1
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Load Curve ID defining amplitude (LCFLAG=0) or real (in-phase) part (LCFLAG=1) of load as a
+      function of frequency
+    link: '*DEFINE_CURVE'
+  - name: LC2
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Load Curve ID defining phase angle (LCFLAG=0) or imaginary (out-phase) part (LCFLAG=1) of load
+      as a function of frequency.
+    link: '*DEFINE_CURVE'
+  - name: SF
+    type: F
+    width: 10
+    position: 60
+    default: '0'
+    desc: Scale factor for the load.
+  - name: VID
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    desc: Vector ID for DOF=4 for excitation input, see *DEFINE_VECTOR.
+    link: '*DEFINE_VECTOR'
+remarks: ''
+related:
+- '*DAMPING_PART_MASS'
+- '*DAMPING_PART_STIFFNESS'
+- '*DEFINE_CURVE'
+- '*DEFINE_VECTOR'

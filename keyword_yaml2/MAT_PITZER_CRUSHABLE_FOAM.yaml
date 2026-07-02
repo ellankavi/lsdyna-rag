@@ -1,0 +1,90 @@
+keyword: '*MAT_PITZER_CRUSHABLE_FOAM'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification.  A unique number has to be chosen.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: K
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Bulk modulus.
+  - name: G
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Shear modulus.
+  - name: PR
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Poisson's ratio.
+  - name: TY
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Tension yield.
+  - name: SRTV
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Young's modulus (E).
+- card: '2'
+  fields:
+  - name: LCPY
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Load curve ID giving pressure versus volumetric strain, see Figure 20.24 in user's manual.
+    link: '*DEFINE_CURVE'
+  - name: LCUYS
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Load curve ID giving uniaxial stress versus volumetric strain, see Figure 20.24 in user's manual.
+    link: '*DEFINE_CURVE'
+  - name: LCSR
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Load curve ID giving strain rate scale factor versus volumetric strain rate.
+    link: '*DEFINE_CURVE'
+  - name: VC
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Viscous damping coefficient (.05<recommended value<.50).
+  - name: DFLG
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: "Density flag: \nEQ.0.0: use initial density \nEQ.1.0: use current density (larger step size\
+      \ with less mass scaling)."
+remarks: 'The logarithmic volumetric strain is defined in terms of the relative volume, V, as: γ= −ln(V)
+  . When defining the curves, the stress and strain pairs should be positive values starting with a volumetric
+  strain value of zero.'
+related:
+- '*DEFINE_CURVE'
+- '*PART'

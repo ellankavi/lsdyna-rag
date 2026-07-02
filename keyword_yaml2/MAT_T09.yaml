@@ -1,0 +1,213 @@
+keyword: '*MAT_T09'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: TMID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Thermal conductivity at T1al material identification, a unique number has to be used.
+  - name: TRO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: "Thermal density: \nEQ 0.0 structural density(default)."
+  - name: TGRLC
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: "Thermal generation rate (see *DEFINE_‌CURVE): See Remark 2.\nGT.0:\tload curve ID defining\
+      \ thermal generation rate as a function of time\nEQ.0 : thermal generation rate is the constant\
+      \ multiplier, TGMULT.\nLT.0 : | TGRLC | is a load curve ID defining thermal generation rate as a\
+      \ function of temperature."
+    link: '*DEFINE_CURVE'
+  - name: TGMULT
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: 'Thermal generation rate multiplier:
+
+      EQ.0.0: no heat generation.'
+- card: '2'
+  fields:
+  - name: T1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Temperature T1.
+  - name: T2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Temperature T2.
+  - name: T3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Temperature T3.
+  - name: T4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Temperature T4.
+  - name: T5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Temperature T5.
+  - name: T6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Temperature T6.
+  - name: T7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Temperature T7.
+  - name: T8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Temperature T8.
+- card: '3'
+  fields:
+  - name: C1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Heat capacity at T1.
+  - name: C2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Heat capacity at T2.
+  - name: C3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Heat capacity at T3.
+  - name: C4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Heat capacity at T4.
+  - name: C5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Heat capacity at T5.
+  - name: C6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Heat capacity at T6.
+  - name: C7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Heat capacity at T7.
+  - name: C8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Heat capacity at T8.
+- card: '4'
+  fields:
+  - name: K1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Thermal conductivity at T1.
+  - name: K2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Thermal conductivity at T2.
+  - name: K3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Thermal conductivity at T3.
+  - name: K4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Thermal conductivity at T4.
+  - name: K5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Thermal conductivity at T5.
+  - name: K6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Thermal conductivity at T6.
+  - name: K7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Thermal conductivity at T7.
+  - name: K8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Thermal conductivity at T8.
+- card: '5'
+  fields:
+  - name: SOLT
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Solidus temperature, Ts (must be < TL).
+  - name: LIQT
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Liquidus temperature, T L (must be > TS).
+  - name: LH
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Latent heat.
+remarks: 'During phase change, meaning between the solid and liquid temperatures, the specific heat of
+  the material will be enhanced to account for the latent heat as follows: c(t) = m[1 −cos2π( T−TS TL−TS
+  )] , TS< T< TL where m is a multiplier such that the latent heat λ is given by: λ= ∫c(T)dT TL TS . Here
+  c(T) is the specific heat.'
+related:
+- '*DEFINE_'
+- '*DEFINE_CURVE'

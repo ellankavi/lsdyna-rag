@@ -1,0 +1,55 @@
+keyword: '*CONTROL_REFERENCE_CONFIGURAION_ITER'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MAXITER
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: The maximum number of iterations in the iterative method
+  - name: TARGET
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: 'File containing all nodes of the target geometry '
+- card: '2'
+  fields:
+  - name: METHOD
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "Iterative method\n   EQ.0 : Sellier’s method\n   EQ.1 : Rausch’s method\nEQ.3:Rausch’s method\
+      \ with an additional line search."
+  - name: STEP
+    type: F
+    width: 10
+    position: 10
+    default: '1.0'
+    desc: The step size used in the iterations to update the current approximate reference geometry for
+      Sellier’s method. It must be > 0.
+  - name: TOL
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: 'The tolerance used to determining convergence of the iterative method.This is given in the
+      unit of length '
+- card: '3'
+  fields:
+  - name: ITER
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: Base name of files containing initial guess of the approximate stress free reference geometry
+      as well as algorithmic parameters. This is used to start, or restart, the iterative method. It is
+      optional, but if ITER is not supplied, TARGET is used as an initial guess. The file name of the
+      initial guess is ITER.guess and it has the same format as the TARGET file, while the file name for
+      algorithmic data is ITER.algo and uses an internal format
+remarks: ''
+related: []

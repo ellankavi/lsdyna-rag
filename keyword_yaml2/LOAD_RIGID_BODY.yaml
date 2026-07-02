@@ -1,0 +1,114 @@
+keyword: '*LOAD_RIGID_BODY'
+source: pydyna+manual
+purpose: Apply a concentrated nodal force to a rigid body. The force is applied at the center of mass
+  or a moment is applied around a global axis. As an option, local axes can be defined for force or moment
+  directions.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID of the rigid body.
+    link: '*PART'
+  - name: DOF
+    type: I
+    width: 10
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    desc: 'Applicable degrees-of-freedom:
+
+      EQ.1: x-direction of load action,
+
+      EQ.2: y-direction of load action,
+
+      EQ.3: z-direction of load action,
+
+      EQ.4: follower force,
+
+      EQ.5: moment about the x-axis,
+
+      EQ.6: moment about the y-axis,
+
+      EQ.7: moment about the z-axis,
+
+      EQ.8: follower moment.'
+  - name: LCID
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: 'Load curve ID, see *DEFINE_CURVE.
+
+      GT.0: force as a function of time,
+
+      LT.0: force as a function of the absolute value of the rigid body displacement.'
+  - name: SF
+    type: F
+    width: 10
+    position: 30
+    default: '1.0'
+    desc: Load curve scale factor.
+  - name: CID
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: Coordinate system ID (optional).
+    link: '*DEFINE_COORDINATE_SYSTEM'
+  - name: M1
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: Node 1 ID. Only necessary if DOF EQ.4 or EQ.8.
+    link: '*NODE'
+  - name: M2
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: Node 2 ID. Only necessary if DOF EQ.4 or EQ.8.
+    link: '*NODE'
+  - name: M3
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    desc: Node 3 ID. Only necessary if DOF EQ.4 or EQ.8.
+    link: '*NODE'
+remarks: '1. Coordinate System. The global coordinate system is the default. The local coordinate system
+  ID''s are defined in the *DEFINE_COORDINATE_SYSTEM section. This local axis is fixed in inertial space,
+  i.e., it does not move with the rigid body. 2. Follower Force and Moments. Nodes M1, M2, and M3 must
+  be defined for a follower force or moment. The follower force acts normal to the plane defined by these
+  nodes as depicted in Figure 29-9. The positive t-direction is found by the cross product t= v× w where
+  v and w are vectors as shown. The follower force is applied at the center of mass. A positive follower
+  moment puts a counterclockwise torque about the t-axis. An alternative way to define the force direction
+  is by setting M3 to any non-positive value, in which case the follower force is in the M1 to M2 direction.
+  3. Force Function. When LCID defines a function, the function has seven arguments: time, the 3 current
+  coordinates for the center of mass, and the 3 reference coordinates. A function that applies a force
+  proportional to the distance from the initial coordinates would be f(t,x,y,z,x0,y0,z0)= -10.*sqrt (
+  (x-x0)*(x-x0)+(y-y0)*(y-y0)+(z-z0)*(z-z0) ). Example: $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $$$$ *LOAD_RIGID_BODY $ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $ From a sheet metal forming example. A blank is hit by a punch, a binder is $ used to hold the blank
+  on its sides. The rigid holder (part 27) is held $ against the blank using a load applied to the cg
+  of the holder. $ $ The direction of the load is in the y-direction (dof=2) but is scaled $ by sf = -1
+  so that the load is in the correct direction. The load $ is defined by load curve 12. $'
+related:
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_CURVE'
+- '*DEFINE_FUNCTION'
+- '*NODE'
+- '*PART'
+- '*PART_OPTION'

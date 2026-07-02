@@ -1,0 +1,63 @@
+keyword: '*SET_SHELL_LIST_GENERATE_INCREMENT_COLLECT'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Shell element set ID. All shell sets should have a unique set ID.
+  - name: DA1
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: First attribute default value is 0.0.
+  - name: DA2
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Second attribute default value is 0.0.
+  - name: DA3
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Third attribute default value is 0.0.
+  - name: DA4
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Fourth attribute default value is 0.0.
+- card: '2'
+  fields:
+  - name: BBEG
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: First shell element ID in block.
+    link: '*ELEMENT_SHELL'
+  - name: BEND
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Last shell element ID in block.
+    link: '*ELEMENT_SHELL'
+  - name: INCR
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Shell element ID increment. Shell element IDs BBEG, BBEG + INCR, BBEG + 2*INCR, and so on through
+      BEND are added to the set.
+remarks: ''
+related:
+- '*ELEMENT_SHELL'
+- '*INCR'

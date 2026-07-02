@@ -1,0 +1,108 @@
+keyword: '*MAT_DESHPANDE_FLECK_FOAM'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification, a unique number has to be chosen.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: E
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Young's modulus.
+  - name: PR
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Poisson's ratio.
+  - name: ALPHA
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Controls shape of yield surface.
+  - name: GAMMA
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: See remarks.
+- card: '2'
+  fields:
+  - name: EPSD
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Densification strain.
+  - name: ALPHA2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: See remarks.
+  - name: BETA
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: See remarks.
+  - name: SIGP
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: See remarks.
+  - name: DERFI
+    type: F
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Type of derivation used in material subroutine
+
+      EQ.0: Numerical derivation.
+
+      EQ.1: Analytical derivation.'
+  - name: CFAIL
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Tensile volumetric strain at failure.  Default is no failure due to tensile volumetric strain..
+  - name: PFAIL
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Maximum principal stress at failure.  Must be sustained NUM ( > 0) timesteps to fail element.  Default
+      is no failure due to maximum principal stress
+  - name: NUM
+    type: I
+    width: 10
+    position: 50
+    default: '1000'
+    desc: Number of timesteps at or above PFAIL to trigger element failure
+remarks: 'The yield stress function, Φ, is defined by: Φ = σ̂ −σy . The equivalent stress, σ̂, is given
+  by: σ̂ 2 = σVM 2 + α2σm 2 1 + (α 3) 2 , where, σVM, is the von Mises effective stress: σVM= √2 3 σdev:
+  σdev . In this equation σm and σdev are the mean and deviatoric stress: σdev = σ −σmI . The yield stress,
+  σy, can be expressed as: σy= σp+ γε̂ εD + α2ln ⎣ ⎢⎡ 1 1 −( ε̂ εD) β ⎦ ⎥⎤ . Here, σp, α2, γ, and β are
+  material parameters. The densification strain εD is defined as: εD= −ln ( ρf ρf0 ) , where ρf is the
+  foam density and ρf0 is the density of the virgin material.'
+related:
+- '*PART'

@@ -1,0 +1,137 @@
+keyword: '*CONTROL_IMPLICIT_EIGENVALUES'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: NEIG
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: 'Number of eigenvalues to extract. This must be specified. The other parameters below are optional.
+
+      LT.0: curve ID = (-NEIG) used for intermittent eigenvalue analysis'
+  - name: CENTER
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Center frequency. This option finds the nearest NEIG eigenvalues located about this value.
+  - name: LFLAG
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Left end point finite flag.\nEQ.0: left end point is -infinity \nEQ.1: left end point is LFTEND."
+  - name: LFTEND
+    type: F
+    width: 10
+    position: 30
+    default: -1E29
+    desc: Left end point of interval. Only used when LFLAG = 1.
+  - name: RFLAG
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Right end point finite flag: \nEQ.0: right end point is +infinity \nEQ.1: right end point is\
+      \ RHTEND."
+  - name: RHTEND
+    type: F
+    width: 10
+    position: 50
+    default: +1E29
+    desc: Right end point of interval. Only used when RFLAG = 1.
+  - name: EIGMTH
+    type: I
+    width: 10
+    position: 60
+    default: '2'
+    options:
+    - '2'
+    - '3'
+    - '5'
+    - '6'
+    - '101'
+    - '102'
+    - '111'
+    desc: "Eigenvalue extraction method: \nEQ.2: Block Shift and Invert Lanczos (default).\nEQ.3: Lanczos\
+      \ with [M] = [I](for debug only).\nEQ.5: Same as 3 but include Dynamic Terms.\nEQ.6:\tSame as 2\
+      \ but include Dynamic Terms\nEQ.101:\tMCMS.  See Remark 4.\nEQ.102:\tLOBPCG.See Remark 5.\nEQ.111\
+      \ : Sectoral Symmetry.See Remark 10"
+  - name: SHFSCL
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: Shift scale.
+- card: '2'
+  fields:
+  - name: ISOLID
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: If nonzero, reset all solid element formulations to ISOLID for the implicit computations.  Can
+      be used for all implicit computations not just eigenvalue computations..
+  - name: IBEAM
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: If nonzero, reset all beam element formulations to IBEAM for the implicit computations.  Can
+      be used for all implicit computations not just eigenvalue computations.
+  - name: ISHELL
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: If nonzero, reset all shell element formulations to ISHELL for the implicit computations.  Can
+      be used for all implicit computations not just eigenvalue computations.
+  - name: ITSHELL
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: If nonzero, reset all thick shell element formulations to ITSHELL for the implicit computations.  Can
+      be used for all implicit computations not just eigenvalue computations.
+  - name: MSTRES
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag for computing the stresses for the eigenmodes:
+
+      EQ.0: Do not compute the stresses.
+
+      EQ.1: Compute the stresses.'
+  - name: EVDUMP
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: 'Flag for writing eigenvalues and eigenvectors to file Eigen_Vectors(SMP only):
+
+      EQ.0: Do not write eigenvalues and eigenvectors.
+
+      GT.0: Write eigenvalues and eigenvectors using an ASCII format.
+
+      LT.0: Write eigenvalues and eigenvectors using a binary format.'
+  - name: MSTRSCL
+    type: F
+    width: 10
+    position: 60
+    default: '0.001'
+    desc: Scaling for computing the velocity based on the mode shape for the stress computation.
+remarks: ''
+related: []

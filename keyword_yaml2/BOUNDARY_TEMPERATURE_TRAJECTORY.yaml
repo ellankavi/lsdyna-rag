@@ -1,0 +1,240 @@
+keyword: '*BOUNDARY_TEMPERATURE_TRAJECTORY'
+source: pydyna+manual
+purpose: Apply a temperature boundary condition on nodes enclosed in either a cylindrical or rectangular
+  prism volume moving along a trajectory. The center of the volume moves along the trajectory defined
+  by a nodal path at a prescribed velocity. This keyword applies only to solid elements.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID or part set ID to what the temperature boundary condition will be applied on.
+  - name: PYPE
+    type: I
+    width: 10
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    desc: "PID type:\n\tEQ.1:\tpart ID.\n\tEQ.2: part set ID."
+  - name: NSID1
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "Node set defining the path of the moving volume.  The moving volume travels along the path\
+      \ at speed SPD1.\n  The nodes are traversed according to their order in the node set.  See Remark\
+      \ 1."
+    link: '*SET_NODE'
+  - name: SPD1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: "Speed of the moving volume on the trajectory:\n\tGT.0.0:\tConstant speed\n\tLT.0.0:\t is a\
+      \ load curve ID defining the speed as a function of time."
+  - name: NSID2
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: "Node or segment set that specifies the orientation of the moving volume's center axis.\n\t\
+      GT.0:\tNSID2 together with SPD2 define a curve in the same way that NSID1 and SPD1 define a curve.\n\
+      \ Orientation of the moving volume's center axis is defined as a vector pointing from the current\
+      \ position on NSID2 to the current position on NSID1.\n\tEQ.0:\tThe moving volume's center axis\
+      \ is oriented as  input on Card?4.\n\tLT.0:\t specifies a segment set.  The moving volume's center\
+      \ axis is aligned with normals to segments in this set.\n  To ensure that the axis orientation can\
+      \ be unambiguously determined at each point of the nodal path,\n LS-DYNA requires that each pair\
+      \ of consecutive nodes in NSID1 must both be in at least one segment of.\n  When the center of the\
+      \ moving volume is.\non a node that is part of more than one segment in |NSID2|, the direction is\
+      \ determined by averaging the adjacent segment normals."
+  - name: SPD2
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: "Speed of reference point in NSID2 (ignored unless NSID2 > 0)\n\tGT.0:\tconstant speed\n\tLT.0:\t\
+      \ |SPD2| is a load curve ID defining the speed as a function of time.."
+  - name: '-'
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Unused
+  - name: RELVEL
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    desc: "Defines if SPD1 and SPD2 are relative or absolute speeds in thermo-mechanical coupled analysis.\n\
+      \tEQ.0:\tabsolute speeds\n\tEQ.1:\trelative speeds with respect to underlying structures."
+- card: '2'
+  fields:
+  - name: IFORM
+    type: I
+    width: 10
+    position: 0
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    desc: "Geometric description of the moving volume:\n\tEQ.1:\tcylindrical volume\n\tEQ.2:\trectangular\
+      \ prism volume."
+  - name: LCID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: "Load curve ID for temperature as a function of time\n\tEQ.0:\ttemperature is a constant defined\
+      \ by the value TMULT."
+    link: '*DEFINE_CURVE'
+  - name: TMULT
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Curve multiplier for temperature.
+  - name: LCROT
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Load curve defining the rotation angle (in degrees) of the moving volume around the trajectory
+      as a function of time.  See Remark 2.
+    link: '*DEFINE_CURVE'
+  - name: LCMOV
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Load curve defining the offset of the moving volume along its center axis as a function of time.  See
+      Remark 2.
+    link: '*DEFINE_CURVE'
+  - name: LCLAT
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Load curve defining the lateral offset of the moving volume as a function of time.  See Remark
+      2.
+    link: '*DEFINE_CURVE'
+  - name: '-'
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Unused
+  - name: '-'
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Unused
+- card: '3'
+  fields:
+  - name: P1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: "Parameters defining the moving volume's geometry.\n The meaning of each parameter depends on\
+      \ field IFORM.  See Remark 3 for details."
+  - name: P2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: "Parameters defining the moving volume's geometry.\n The meaning of each parameter depends on\
+      \ field IFORM.  See Remark 3 for details."
+  - name: P3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: "Parameters defining the moving volume's geometry.\n The meaning of each parameter depends on\
+      \ field IFORM.  See Remark 3 for details."
+  - name: P4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: "Parameters defining the moving volume's geometry.\n The meaning of each parameter depends on\
+      \ field IFORM.  See Remark 3 for details."
+  - name: P5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: "Parameters defining the moving volume's geometry.\n The meaning of each parameter depends on\
+      \ field IFORM.  See Remark 3 for details."
+  - name: P6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: "Parameters defining the moving volume's geometry.\n The meaning of each parameter depends on\
+      \ field IFORM.  See Remark 3 for details."
+  - name: P7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: "Parameters defining the moving volume's geometry.\n The meaning of each parameter depends on\
+      \ field IFORM.  See Remark 3 for details."
+  - name: P8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: "Parameters defining the moving volume's geometry.\n The meaning of each parameter depends on\
+      \ field IFORM.  See Remark 3 for details."
+- card: '4'
+  fields:
+  - name: TX
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Orientation vector of the moving volume's center axis in global coordinates (NSID2 = 0 only).
+  - name: TY
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Orientation vector of the moving volume's center axis in global coordinates (NSID2 = 0 only).
+  - name: TZ
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Orientation vector of the moving volume's center axis in global coordinates (NSID2 = 0 only).
+remarks: 1. Volume Motion. If NSID1 consists of nodes belonging to a certain part, the moving volume will
+  follow the motion of the part. By setting field RELVEL to 1 the velocity of the moving volume can be
+  defined relative to the motion of the nodes in NSID1. 2. Volume Orientation. There is a natural local
+  coordinate system (r, s, t) associated with the motion of the moving volume. The relative velocity vector
+  on the trajectory of the moving volume defines the "forward" direction r. The orientation vector aligned
+  with the moving volume's center axis is denoted by t. s is defined as s= t× r by the right-handed rule
+  and denotes the lateral direction. The position and orientation of the moving volume can be adjusted
+  by rotating and translating the local coordinate system. Note that the system is always first rotated
+  around the vector r by a value given by the load curve LCROT, resulting in a new local coordinate system
+  (r, s′, t′). Then, the system is translated in directions t′ and s′ according to values specified by
+  LCMOV and LCLAT, respectively. 3. Volume Geometry. The moving volume can be either a cylinder or rectangular
+  prism, depending on the values defined in field IFORM (see Figure 5-10). a) Cylinder (IFORM = 1 or IFORM
+  = -1). P1 denotes the radius of the cylinder and P2 denotes the height of the cylinder. In the case
+  that IFORM = -1, P1 and P2 are load curves that define the cylinder radius and height as functions of
+  time. b) Rectangular Prism (IFORM = 2 or IFORM = -2). P1 denotes half the length of the rectangular
+  prism, P2 denotes half width of the rectangular prism, and P3 denotes the height of the rectangular
+  prism. In the case that IFORM = -2, P1, P2 and P3 are load curves that define the prism's half length,
+  half width and heig ht as functions of time. t r t t IFORM=±1 IFORM=±2 IFORM=±3 r r s s s P1 P2 P1 P2
+  P3 P2 P1 Figure 5-10. Definition of the geometry parameters c) Radially Oriented Cylinder (IFORM = 3
+  or IFORM = -3). P1 denotes the radius of the cylinder and P2 denotes the height of the cylinder. In
+  the case that IFORM = -3, P1 and P2 are load curves that define the cylinder radius and height as functions
+  of time. This cylinder differs from that defined by IFORM = ±1 in that the orientation vector, t, is
+  along a radial direction instead of the length of the cylinder.
+related:
+- '*DEFINE_CURVE'
+- '*SET_NODE'

@@ -1,0 +1,88 @@
+keyword: '*ELEMENT_SEATBELT'
+source: pydyna+manual
+purpose: Define a seat belt element.
+cards:
+- card: '1'
+  fields:
+  - name: EID
+    type: I
+    width: 8
+    position: 0
+    default: none
+    desc: Element ID. A unique number has to be used.
+  - name: PID
+    type: I
+    width: 8
+    position: 8
+    default: none
+    desc: Part ID
+    link: '*PART'
+  - name: N1
+    type: I
+    width: 8
+    position: 16
+    default: none
+    desc: Node 1 ID
+    link: '*NODE'
+  - name: N2
+    type: I
+    width: 8
+    position: 24
+    default: none
+    desc: Node 2 ID
+    link: '*NODE'
+  - name: SBRID
+    type: I
+    width: 8
+    position: 32
+    default: none
+    desc: Retractor ID, see *ELEMENT_SEATBELT_RETRACTOR.
+  - name: SLEN
+    type: F
+    width: 16
+    position: 40
+    default: '0.0'
+    desc: Initial slack length
+  - name: N3
+    type: I
+    width: 8
+    position: 56
+    default: none
+    desc: Node 3 ID
+    link: '*NODE'
+  - name: N4
+    type: I
+    width: 8
+    position: 64
+    default: none
+    desc: Node 4 ID
+    link: '*NODE'
+remarks: '1. Unstretched Length. The unstretched length, l, of the belt is given as l= √(x1 −x2)2 + (y1
+  −y2)2 + (z1 −z2)2 + SLEN , where (x1, y1, z1) and (x2, y2, z2) are the positions of the nodes defining
+  the seatbelt element and SLEN is the slack length. All seatbelt elements must have an unstretched length
+  greater than LMIN, where LMIN is a minimum length field defined on *MAT_SEATBELT. However, when a seatbelt
+  element is either initially connected to a slipring or is a mouth element for a retractor (see *ELEMENT_SEATBELT_SLIPRING
+  and *ELEMENT_SEATBELT_RETRACTOR), l must be greater than 1.6 × LMIN. Also, if a seatbelt element has
+  the potential of going through a slipring or retractor at some time during the simulation, it must have
+  an unstretched length of at least 1.1 × LMIN. 2. Retractor. The retractor ID should be defined only
+  if the element is initially inside a retractor, see *ELEMENT_SEATBELT_RETRACTOR. 3. Forces. Belt elements
+  are single degree of freedom elements connecting two nodes. When the strain in an element is positive
+  (that is, the current length is slipring retractor SRE14 SRE13 SRE12 SRE11 SRE21 SRE22 SRE23 SRE24 SN5
+  SN1 RN5 RE4 RE3 RE2 RE1 RN2 RN3 RN4 RN1 Top view: SN2 SN4 SN3 Figure 18-16. Definition of seatbelt shell
+  elements. The ordering of the nodes and elements are important for seatbelt shells. See the input descriptions
+  for SECTION_SHELL, ELEMENT_SEATBELT_RETRACTOR and ELEMENT_- SEATBELT_SLIPRING. greater than the unstretched
+  length), a tension force is calculated from the material characteristics and is applied along the current
+  axis of the element to oppose further stretching. 4. Shell Elements. Seatbelt shell elements are included
+  as a feature as of version 971 and must be used with caution. The seatbelt shells distribute the loading
+  on the surface of the dummy more realistically than the two node belt elements. For the seatbelt shells
+  to work with sliprings and retractors it is necessary to use a logically regular mesh of quadrilateral
+  elements. A seatbelt defined by a part ID must not be disjoint. 5. Material ID. 1D and 2D seatbelt elements
+  may not share the same material ID.'
+related:
+- '*ELEMENT_BEAM'
+- '*ELEMENT_SEATBELT_RETRACTOR'
+- '*ELEMENT_SEATBELT_SLIPRING'
+- '*MAT_SEATBELT'
+- '*NODE'
+- '*PART'
+- '*SECTION_SHELL'

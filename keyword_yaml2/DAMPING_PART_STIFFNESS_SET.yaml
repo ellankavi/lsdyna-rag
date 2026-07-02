@@ -1,0 +1,30 @@
+keyword: '*DAMPING_PART_STIFFNESS_SET'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: PSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part Set ID, see *PART SET.
+    link: '*SET_PART'
+  - name: COEF
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: "Rayleigh damping coefficient.  Two methods are now available:\nLT.0.0:\tRayleigh damping coefficient\
+      \ in units of time, set based on a given frequencyand applied uniformly to each element in the specified\
+      \ part or part set.This method is typically used for implicit dynamic analysis.See remarks below.\n\
+      EQ.0.0 : Inactive.\nGT.0.0 : Unitless damping coefficient for stiffness weighted damping.This non\
+      \ - classical method is typically used for explicit analyses as it does not require assembly of\
+      \ a stiffness matrix.Values between 0.01 and 0.25 are recommended.Higher values are strongly discouraged,and\
+      \ values less than 0.01 may have little effect.The damping coefficient is uniquely calculated internally\
+      \ for each element of the part ID."
+remarks: ''
+related:
+- '*PART'
+- '*SET_PART'

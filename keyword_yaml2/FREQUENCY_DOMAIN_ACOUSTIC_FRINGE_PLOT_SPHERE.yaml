@@ -1,0 +1,91 @@
+keyword: '*FREQUENCY_DOMAIN_ACOUSTIC_FRINGE_PLOT_SPHERE'
+source: pydyna+manual
+purpose: Define field points for acoustic pressure computation by the BEM acoustic solver and save the
+  results to D3ACP binary database.
+cards:
+- card: '1'
+  fields:
+  - name: CENTER
+    type: I
+    width: 10
+    position: 0
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: "Flag for defining the center point for the sphere.\n\tEQ.1: mass center of the original structure.\n\
+      \tEQ.2: geometry center of the original structure.\n\tEQ.3: defined by (x, y, z).."
+  - name: R
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Radius of the sphere..
+  - name: DENSITY
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "Parameter to define how coarse or dense the created sphere mesh is. It is a\n\tnumber between\
+      \ 3 and 39, where \"3\" gives you 24 elements while \"39\"\n\tgives you 8664 elements."
+  - name: X
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: x-coordinate of the center.
+  - name: Y
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: y-coordinate of the center.
+  - name: Z
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: z-coordinate of the center.
+  - name: HALF1
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '-1'
+    - '2'
+    - '-2'
+    - '3'
+    - '-3'
+    desc: "Create a half sphere by trimming the defined sphere (see Remark 3 and Figure 0-1). Note that\
+      \ (x_0,y_0,z_0 ) below is the center of the sphere.\nEQ.0:\tA full sphere is created, no trimming\n\
+      EQ.1 : Keep x≥x_0\nEQ. - 1 : Keep x≤x_0\nEQ.2 : Keep y≥y_0\nEQ. - 2 : Keep y≤y_0\nEQ.3 : Keep z≥z_0\n\
+      EQ. - 3 : Keep z≤z_0"
+  - name: HALF2
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '-1'
+    - '2'
+    - '-2'
+    - '3'
+    - '-3'
+    desc: "Create a quarter sphere by trimming the half sphere defined with HALF1 (see Remark 3 and Figure\
+      \ 0-1):\nEQ.0:\tNo second trimming\nEQ.1 : Keep x≥x_0\nEQ. - 1 : Keep x≤x_0\nEQ.2 : Keep y≥y_0\n\
+      EQ. - 2 : Keep y≤y_0\nEQ.3 : Keep z≥z_0\nEQ. - 3 : Keep z≤z_0"
+remarks: 1. LS-PrePost. The acoustic pressure results at those field points are saved in D3ACP binary
+  database and are accessible by LS-PrePost. With the FCOMP tool in LS-PrePost, the fringe plot of the
+  results (real part acoustic pressure, imaginary part acoustic pressure, magnitude of acoustic pressure
+  and Sound Pressure Level) can be generated. 2. Field Points. The field points defined by this keyword
+  are separate from the field points defined in Card 2 of *FREQUENCY_DOMAIN_ACOUSTIC_BEM. The acoustic
+  pressure results for the latter are only saved in ASCII database Press_Pa, Press_dB, etc. (in a tabular
+  format that can be plotted in LS-PrePost by using the XYPlot tool).
+related:
+- '*FREQUENCY_DOMAIN_ACOUSTIC_BEM'

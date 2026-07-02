@@ -1,0 +1,272 @@
+keyword: '*SET_SEGMENT_GENERAL_COLLECT'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Segment set ID. All segment sets should have a unique set ID.
+  - name: DA1
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: First segment attribute default value is 0.0.
+  - name: DA2
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Second segment attribute default value is 0.0.
+  - name: DA3
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Third segment attribute default value is 0.0.
+  - name: DA4
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Fourth segment attribute default value is 0.0.
+  - name: SOLVER
+    type: A
+    width: 10
+    position: 50
+    default: MECH
+    options:
+    - MECH
+    - CESE
+    - ICFD
+    desc: "EQ.MECH: mechanics.\n EQ.CESE: CE/SE compressible fluid flow solver.\nEQ.ICFD: Incompressible\
+      \ fluid flow solver."
+  - name: ITS
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: "Define coupling type across different scales in two-scale co-simulation. See *INCLUDE_COSIM\
+      \ in Manual Volume IV: Multiscale Solvers.\nEQ.1:\tTie - contact coupling.\nEQ.2 : Solid - in -\
+      \ shell immersed coupling"
+  - name: '-'
+    type: I
+    width: 10
+    position: 70
+    default: none
+- card: '2'
+  fields:
+  - name: OPTION
+    type: A
+    width: 10
+    position: 0
+    default: ALL
+    options:
+    - ALL
+    - BOX
+    - BOX_SHELL
+    - BOX_SLDIO
+    - BOX_SOLID
+    - PART
+    - PART_IO
+    - PSLDFi
+    - SEG
+    - VOL
+    - VOL_SHELL
+    - VOL_SLDIO
+    - VOL_SOLID
+    - SET_SHELL
+    - SET_SOLID
+    - SET_SLDIO
+    - SET_SLDFi
+    - SET_TSHELL
+    - SET_TSHIO
+    - SHELL
+    - DBOX
+    - DBOX_SHELL
+    - DBOX_SOLID
+    - DPART
+    - DSEG
+    - DVOL
+    - DVOL_SHELL
+    - DVOL_SOLID
+    - SALECPT
+    - SALEFAC
+    desc: "ALL\nAll exterior segments will be included in the set.\nBOX\t\nGenerate segments inside boxes\
+      \ having IDs E1, E2, and E3 with attributes having values E4, E5, E6, and E7.  For shell elements\
+      \ one segment per shell is generated. For solid elements only those segments wrapping the solid\
+      \ part and pointing outward from the part will be generated.\nBOX_SHELL\nGenerate segments inside\
+      \ boxes having IDs E1, E2, and E3 with attributes having values E4, E5, E6, and E7.  The segments\
+      \ are only generated for shell elements.  One segment per shell is generated.\nBOX_SLDIO\nGenerate\
+      \ segments inside boxes having IDs E1, E2, and E3 with attributes having values E4, E5, E6, and\
+      \ E7.  Both exterior segments and inter-element segments are generated.\nBOX_SOLID\nGenerate segments\
+      \ inside boxes having IDs E1, E2, and E3 with attributes having values E4, E5, E6, and E7.  The\
+      \ segments are only generated for exterior solid elements\nPART\t\nGenerate segments of parts E1,\
+      \ E2, and E3 with attributes E4, E5, E6, and E7.  For shell elements one segment per shell is generated.\
+      \  For solid elements only those segments wrapping the solid part and pointing outward from the\
+      \ part will be generated.  PART could refer to beam parts when defining 2D segments for traction\
+      \ application.\nPART_IO\nGenerate segments from parts E1, E2, E3 with attributes E4, E5, E6, and\
+      \ E7.  Same as the PART option above except that inter-element segments inside parts will be generated\
+      \ as well.  This option is sometimes useful for single surface contact of solid elements to prevent\
+      \ negative volumes.\nPSLDFi\tGenerate segments from the i’th face of solid parts E1, E2, E3 with\
+      \ attributes E4, E5, E6, and E7.  See table below for face definition.\nSEG\t\nCreate segment with\
+      \ node IDs E1, E2, E3, and E4.\nVOL\tGenerate segments inside contact volume IDs E1, E2, and E3\
+      \ with attributes having values E4, E5, E6, and E7.  See BOX option for other details.\nVOL_SHELL\n\
+      Generate segments for shells inside contact volume IDs E1, E2, and E3 with attributes having values\
+      \ E4, E5, E6, and E7\nVOL_SLDIO\nGenerate segments for solid elements inside contact volume IDs\
+      \ E1, E2, and E3 with attributes E4, E5, E6, and E7.  See BOX_SLDIO for other details.\nVOL_SOLID\n\
+      Generate segments for solid elements inside contact volume IDs E1, E2, and E3 with attributes E4,\
+      \ E5, E6, and E7.  See BOX_SOLID for other details.\nSET_SHELL\nGenerate segments for shell elements\
+      \ in SET_SHELL_LIST with IDs E1, E2, and E3 with attributes E4, E5, E6, and E7.\nSET_SOLID\nGenerate\
+      \ segments for solid elements in SET_SOLID_LIST with IDs E1, E2, and E3 with attributes E4, E5,\
+      \ E6, and E7.\nSET_SLDIO\nGenerate segments for solid elements in SET_SOLID_LIST with IDs E1, E2,\
+      \ and E3 with attributes E4, E5, E6, and E7.  Both exterior & interior segments are generated.\n\
+      SET_SLDFi\nGenerate segments from the ith face of solid elements in SET_SOLID_LIST with IDs E1,\
+      \ E2, and E3 with attributes E4, E5, E6, and E7.  See table below for face definition.\nSET_TSHELL\n\
+      Generate segments for thick shell elements in SET_TSHELL_LIST with IDs of E1, E2, and E3 with attributes\
+      \ E4, E5, E6, and E7.  Only exterior segments are generated.\nSET_TSHIO\nGenerate segments for thick\
+      \ shell elements in SET_TSHELL_LIST with IDs of E1, E2, and E3 with attributes E5, E5, E6, and E7.\
+      \  Both exterior & interior segments are generated.\nSHELL Generate segments for shell elements\
+      \ with IDs of E1, E2, and E3 with attributes E4, E5, E6, and E7.\nDBOX\tSegments inside boxes with\
+      \ IDs E1, ? E7 will be excluded.\nDBOX_SHELL\nShell related segments inside boxes of IDs E1, ? E7\
+      \ will be excluded.\nDBOX_SOLID\nSolid related segments inside boxes of IDs E1, ? E7 will be excluded.\n\
+      DPART\tSegments of parts with IDs E1, ? E7 will be excluded.\nDSEG\tSegment with node IDs  E1, E2,\
+      \ E3, and E4 will be deleted.\nDVOL\tSegments inside contact volumes having IDs E1, ? E7 will be\
+      \ excluded.\nDVOL_SHELL\nShell related segments inside contact volumes having IDs E1, ? E7 will\
+      \ be excluded.\nDVOL_SOLID\nSolid related segments inside contact volumes having IDs E1, ? E7 will\
+      \ be excluded.\nSALECPT\tSegments inside a box in Structured ALE mesh. E1 here is the S-ALE mesh\
+      \ ID (MSHID).  E2, E3, E4, E5, E6, E7 correspond to XMIN, XMAX, YMIN, YMAX, ZMIN, ZMAX.  They are\
+      \ the minimum and the maximum nodal indices along each direction in S-ALE mesh.  This option is\
+      \ only to be used for Structured ALE mesh and should not be used in a mixed manner with other “_GENERAL?options.\
+      \   \nPlease refer to *ALE_STRUCTURED_MESH_CONTROL_POINTS and *ALE_STRUCTURED_MESH_CONTROL for more\
+      \ details.  \nSALEFAC\tSegments on the face of Structured ALE mesh. E1 here is the S-ALE mesh ID\
+      \ (MSHID).  E2, E3, E4, E5, E6, E7 correspond to -X, +X, -Y, +Y, -Z, +Z faces.  Assigning 1 to these\
+      \ 6 values would include all the surface segments at these faces in the segment set.  This option\
+      \ is only to be used for Structured ALE mesh and should not be used in a mixed manner with other\
+      \ “_GENERAL?options.\nPlease refer to *ALE_STRUCTURED_MESH_CONTROL_POINTS and *ALE_STRUCTURED_MESH_CONTROL\
+      \ for more details"
+  - name: E1
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: 'OPTION.EQ.DBOX: Segment inside box E1 will be excluded from the current set,
+
+      OPTION.EQ.DBOX_SHELL: Shell related segments inside box E1 will be excluded from the current set,
+
+      OPTION.EQ.DBOX_SOLID: Solid related segments inside box E1 previously added will be excluded from
+      the current set,OPTION.EQ.DPART: Segments of part E1 previously added will be excluded from the
+      current set,
+
+      OPTION.EQ.DSEG: Segments with node ID''s E1, E2, E3, and E4 previously added will be deleted. The
+      numbering sequence is irrelevant,
+
+      OPTION.EQ.SEG: Create segment with node ID''s E1, E2, E3, and E4.'
+  - name: E2
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: 'OPTION.EQ.DBOX: Segment inside box E2 will be excluded from the current set,
+
+      OPTION.EQ.DBOX_SHELL: Shell related segments inside box E2 will be excluded from the current set,
+
+      OPTION.EQ.DBOX_SOLID: Solid related segments inside box E2 previously added will be excluded from
+      the current set,OPTION.EQ.DPART: Segments of part E2 previously added will be excluded from the
+      current set,
+
+      OPTION.EQ.DSEG: Segments with node ID''s E1, E2, E3, and E4 previously added will be deleted. The
+      numbering sequence is irrelevant,
+
+      OPTION.EQ.SEG: Create segment with node ID''s E1, E2, E3, and E4.'
+  - name: E3
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: 'OPTION.EQ.DBOX: Segment inside box E3 will be excluded from the current set,
+
+      OPTION.EQ.DBOX_SHELL: Shell related segments inside box E3 will be excluded from the current set,
+
+      OPTION.EQ.DBOX_SOLID: Solid related segments inside box E3 previously added will be excluded from
+      the current set,OPTION.EQ.DPART: Segments of part E3 previously added will be excluded from the
+      current set,
+
+      OPTION.EQ.DSEG: Segments with node ID''s E1, E2, E3, and E4 previously added will be deleted. The
+      numbering sequence is irrelevant,
+
+      OPTION.EQ.SEG: Create segment with node ID''s E1, E2, E3, and E4.'
+  - name: E4
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: 'OPTION.EQ.DBOX: Segment inside box E4 will be excluded from the current set,
+
+      OPTION.EQ.DBOX_SHELL: Shell related segments inside box E4 will be excluded from the current set,
+
+      OPTION.EQ.DBOX_SOLID: Solid related segments inside box E4 previously added will be excluded from
+      the current set,OPTION.EQ.DPART: Segments of part E4 previously added will be excluded from the
+      current set,
+
+      OPTION.EQ.DSEG: Segments with node ID''s E1, E2, E3, and E4 previously added will be deleted. The
+      numbering sequence is irrelevant,
+
+      OPTION.EQ.SEG: Create segment with node ID''s E1, E2, E3, and E4.'
+  - name: E5
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: 'OPTION.EQ.DBOX: Segment inside box E5 will be excluded from the current set,
+
+      OPTION.EQ.DBOX_SHELL: Shell related segments inside box E5 will be excluded from the current set,
+
+      OPTION.EQ.DBOX_SOLID: Solid related segments inside box E5 previously added will be excluded from
+      the current set,OPTION.EQ.DPART: Segments of part E5 previously added will be excluded from the
+      current set,
+
+      OPTION.EQ.DSEG: Not used,
+
+      OPTION.EQ.SEG: Not used.'
+  - name: E6
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: 'OPTION.EQ.DBOX: Segment inside box E6 will be excluded from the current set,
+
+      OPTION.EQ.DBOX_SHELL: Shell related segments inside box E6 will be excluded from the current set,
+
+      OPTION.EQ.DBOX_SOLID: Solid related segments inside box E6 previously added will be excluded from
+      the current set,OPTION.EQ.DPART: Segments of part E6 previously added will be excluded from the
+      current set,
+
+      OPTION.EQ.DSEG: Not used,
+
+      OPTION.EQ.SEG: Not used.'
+  - name: E7
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: 'OPTION.EQ.DBOX: Segment inside box E7 will be excluded from the current set,
+
+      OPTION.EQ.DBOX_SHELL: Shell related segments inside box E7 will be excluded from the current set,
+
+      OPTION.EQ.DBOX_SOLID: Solid related segments inside box E7 previously added will be excluded from
+      the current set,OPTION.EQ.DPART: Segments of part E7 previously added will be excluded from the
+      current set,
+
+      OPTION.EQ.DSEG: Not used,
+
+      OPTION.EQ.SEG: Not used.'
+remarks: ''
+related:
+- '*ALE_STRUCTURED_MESH_CONTROL'
+- '*ALE_STRUCTURED_MESH_CONTROL_POINTS'
+- '*INCLUDE_COSIM'

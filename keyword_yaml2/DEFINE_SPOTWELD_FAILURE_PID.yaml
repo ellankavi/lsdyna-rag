@@ -1,0 +1,125 @@
+keyword: '*DEFINE_SPOTWELD_FAILURE_PID'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Identification number of data set, input as FVAL on *MAT_SPOTWELD.
+  - name: TFLAG
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Thickness flag for nominal stress calculation\n\tEQ.0:\tUse minimum sheet thickness\n\tEQ.1:\t\
+      Use average sheet thickness\n\tEQ.2\tUse maximum sheet thickness\t\n\t\tEQ.3:\tUse sum of sheet\
+      \ thicknesses."
+  - name: DC1
+    type: F
+    width: 10
+    position: 20
+    default: '1.183'
+    desc: Dynamic coefficient C1.
+  - name: DC2
+    type: F
+    width: 10
+    position: 30
+    default: '0.002963'
+    desc: Dynamic coefficient C2.
+  - name: DC3
+    type: F
+    width: 10
+    position: 40
+    default: '0.0458'
+    desc: Dynamic coefficient C3.
+  - name: DC4
+    type: F
+    width: 10
+    position: 50
+    default: '0.1'
+    desc: Dynamic coefficient C4.
+  - name: EXN
+    type: F
+    width: 10
+    position: 60
+    default: '2.0'
+    desc: Exponent on the normal term.
+  - name: EXS
+    type: F
+    width: 10
+    position: 70
+    default: '2.0'
+    desc: Exponent on the shear term.
+- card: '2'
+  fields:
+  - name: NAVG
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Number of points in the time average of the load rates.
+  - name: D_SN
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Reference value of the static normal strength.
+  - name: D_SS
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Reference value of the static shear strength.
+  - name: R_SULT
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Reference ultimate strength .
+  - name: TSCALE
+    type: F
+    width: 10
+    position: 40
+    default: '1.0'
+    desc: Scale factor for thickness used in nominal stress calculations.
+- card: '3'
+  fields:
+  - name: PID1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID of welded shell part.
+    link: '*PART'
+  - name: PID2
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Part ID of part welded to PID1.
+    link: '*PART'
+  - name: SN
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Static normal strength of material MID.
+  - name: SS
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Static shear strength of material MID.
+remarks: ''
+related:
+- '*MAT_SPOTWELD'
+- '*PART'

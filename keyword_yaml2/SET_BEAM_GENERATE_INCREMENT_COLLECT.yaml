@@ -1,0 +1,39 @@
+keyword: '*SET_BEAM_GENERATE_INCREMENT_COLLECT'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Beam element set ID.
+- card: '2'
+  fields:
+  - name: BBEG
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: First beam element ID in block.
+    link: '*ELEMENT_BEAM'
+  - name: BEND
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Last beam element ID in block.
+    link: '*ELEMENT_BEAM'
+  - name: INCR
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Beam ID increment. Beam IDs BBEG, BBEG + INCR, BBEG + 2*INCR, and so on through BEND are added
+      to the set.
+remarks: ''
+related:
+- '*ELEMENT_BEAM'
+- '*INCR'

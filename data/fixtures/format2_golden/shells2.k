@@ -51,7 +51,7 @@ shells2.k (user integration rule)
 *DATABASE_BINARY_D3PLOT
  3.00000-3                   0
 *DATABASE_BINARY_D3THDT
- 3.e-3 
+     3.e-3
 *DATABASE_EXTENT_BINARY
          0         0         5         1         0         0         0         0
          0         0         0         0         2         2

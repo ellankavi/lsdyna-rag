@@ -1,0 +1,70 @@
+keyword: '*DATABASE_FREQUENCY_BINARY_D3SSD'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: BINARY
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '90'
+    - '91'
+    desc: 'Flag for writing the binary plot file.
+
+      EQ.0: Off
+
+      EQ.1: write the binary plot file
+
+      EQ.2: write the complex variable binary plot file.
+
+      EQ.90: write only real part of frequency response.
+
+      EQ.91: write only imaginary part of frequency response.'
+- card: '2'
+  fields:
+  - name: FMIN
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Minimum frequency for output (cycles/time).
+  - name: FMAX
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Maximum frequency for output (cycles/time).
+  - name: NFREQ
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: Number of frequencies for output.
+  - name: FSPACE
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Frequency spacing option for output:\nEQ.0: linear,\nEQ.1: logarithmic,\nEQ.2: biased.\nEQ.3:\t\
+      Eigenfrequencies only"
+  - name: LCFREQ
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: Load Curve ID defining the frequencies for output.
+    link: '*DEFINE_CURVE'
+remarks: ''
+related:
+- '*DEFINE_CURVE'

@@ -1,0 +1,55 @@
+keyword: '*CONSTRAINED_NODE_TO_NURBS_PATCH_SET'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: PATCHID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Patch ID.
+  - name: NSID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Nodal set ID
+    link: '*SET_NODE'
+  - name: CON
+    type: A
+    width: 10
+    position: 20
+    default: '000000'
+    desc: 'Constraint parameter for extra node(s) of NSID.  Its definition is same as that of CON2 when
+      CM0=-1 as described in MAT_RIGID.  For example ‘1110’ means constrained z-translation, x-rotation
+      and y-rotation.   '
+  - name: CID
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Coordinate system ID for constraint
+    link: '*DEFINE_COORDINATE_SYSTEM'
+  - name: SF
+    type: F
+    width: 10
+    position: 40
+    default: '1.0'
+    desc: Penalty force scale factor for the penalty-based constraint
+  - name: DBFLG
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Discrete beam flag. If CON = 0 and displacement boundary conditions are applied to nodes specified\
+      \ in NSID, then this flag must be set to 1.\n When DBFLG = 1, discrete beam elements are created\
+      \ to connect nodes in NSID to the patch."
+remarks: ''
+related:
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*SET_NODE'

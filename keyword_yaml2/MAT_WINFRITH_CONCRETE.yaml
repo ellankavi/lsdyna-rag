@@ -1,0 +1,242 @@
+keyword: '*MAT_WINFRITH_CONCRETE'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: TM
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Tangent modulus (concrete).
+  - name: PR
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Poisson's ratio.
+  - name: UCS
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Uniaxial compressive strength.
+  - name: UTS
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Uniaxial tensile strength.
+  - name: FE
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: 'Depends on value of RATE below:
+
+      RATE.EQ.0.: Fracture energy (energy per unit area dissipated in opening crack).
+
+      RATE.EQ 1.: Crack width at which crack-normal tensile stress goes to zero.'
+  - name: ASIZE
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Aggregate size (radius).
+- card: '2'
+  fields:
+  - name: E
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Young's modulus of rebar.
+  - name: YS
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Yield stress of rebar.
+  - name: EH
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Hardening modulus of rebar.
+  - name: UELONG
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Ultimate elongation before rebar fails.
+  - name: RATE
+    type: F
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Rate effects:
+
+      EQ.0.0: Strain rate effects are included (default),
+
+      EQ.1.0: Strain rate effects are turned off.Crack widths are stored as extra history variables 30,
+      31, 32.
+
+      EQ.2.0:Like RATE=1 but includes improved crack algorithm (recommended).  Crack widths are stored
+      as extra history variables 3, 4, 5.'
+  - name: CONM
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: 'GT.0: Factor to convert model mass units to kg,
+
+      EQ.-1.: Mass, length, time units in model are lbf*sec 2 /in, inch, sec,
+
+      EQ -2.: Mass, length, time units in model are g, cm, microsec,
+
+      EQ.-3.: Mass, length, time units in model are g, mm, msec,
+
+      EQ.-4.: Mass, length, time units in model are metric ton, mm, sec,
+
+      EQ.-5.: Mass, length, time units in model are kg, mm, msec.'
+  - name: CONL
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: If CONM.GT.0, factor to convert model length units to meters; otherwise CONL is ignored.
+  - name: CONT
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: If CONM.GT.0, factor to convert model time units to seconds; otherwise CONT is ignored.
+- card: '3'
+  fields:
+  - name: EPS1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: 'First value of volumetric strain-pressure curve (natural logarithmic values).
+
+      A maximum of 8 values are allowed. The tabulated values must competely cover the expected values
+      in the analysis.
+
+      If the first value is not for a volumetric strain value of zero then the point (0.0,0.0) will be
+      automatically generated and up to a further nine additional values may be defined.'
+  - name: EPS2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Second value of volumetric strain-pressure curve (natural logarithmic values).
+  - name: EPS3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Third value of volumetric strain-pressure curve (natural logarithmic values).
+  - name: EPS4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Fourth value of volumetric strain-pressure curve (natural logarithmic values).
+  - name: EPS5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Fifth value of volumetric strain-pressure curve (natural logarithmic values).
+  - name: EPS6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Sixth value of volumetric strain-pressure curve (natural logarithmic values).
+  - name: EPS7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Seventh value of volumetric strain-pressure curve (natural logarithmic values).
+  - name: EPS8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Eight value of volumetric strain-pressure curve (natural logarithmic values).
+- card: '4'
+  fields:
+  - name: P1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Pressures corresponding to first volumetric strain value.
+  - name: P2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Pressures corresponding to second volumetric strain value.
+  - name: P3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Pressures corresponding to third volumetric strain value.
+  - name: P4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Pressures corresponding to fourth volumetric strain value.
+  - name: P5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Pressures corresponding to fifth volumetric strain value.
+  - name: P6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Pressures corresponding to sixth volumetric strain value.
+  - name: P7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Pressures corresponding to seventh volumetric strain value.
+  - name: P8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Pressures corresponding to eight volumetric strain value.
+remarks: ''
+related:
+- '*DATABASE_BINARY'
+- '*MAT_WINFRITH_CONCRETE_REIN'
+- '*PART'
+- '*SECTION_SOLID'

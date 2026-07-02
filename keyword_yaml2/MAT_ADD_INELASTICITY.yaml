@@ -1,0 +1,313 @@
+keyword: '*MAT_ADD_INELASTICITY'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification for which this erosion definition applies. A unique number or label
+      must be specified.
+    link: '*MAT'
+  - name: NIELINKS
+    type: I
+    width: 10
+    position: 10
+    default: '1'
+    desc: Number of links/networks/phases specified by the user, An additional link may be added internally
+      if the weights below do not sum up to unity.
+  - name: UNUSED
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: -.
+  - name: G
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Characteristic shear modulus, used for some of the inelasticity models. This should reflect
+      the elastic stiffness for the material without any inelasticity effects. For instance, if *MAT_ELASTIC
+      is used, set G=E/2(1+ν) ..
+  - name: K
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Characteristic bulk modulus, used for some of the inelasticity models. This should reflect the
+      elastic stiffness for the material without any inelasticity effects. For instance, if *MAT_ELASTIC
+      is used, set K=E/3(1-2ν) ..
+  - name: AOPT
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: "Material axes option, see AOPT on *MAT_002 for a detailed description. \n\tEQ.0.0:\tLocally\
+      \ orthotropic with material axes determined by element nodes.For shells only, the material axes\
+      \ are then rotated about the normal vector to the surface of the shell by the angle BETA.\nEQ.1.0\
+      \ : Locally orthotropic with material axes determined by a point, P, in spaceand the global location\
+      \ of the element center.This option is for solid elements only.\nEQ.2.0 : Globally orthotropic with\
+      \ material axes determined by vectors defined below\nEQ.3.0 : Locally orthotropic material axes\
+      \ determined by a vector v and the normal vector to the plane of the element.The plane of a solid\
+      \ element is the midsurface between the inner surface and outer surface defined by the first four\
+      \ nodes and the last four nodes of the connectivity of the element, respectively.Thus, for solid\
+      \ elements, AOPT = 3 is only available for hexahedrons.a is determined by taking the cross product\
+      \ of v with the normal vector, b is determined by taking the cross product of the normal vector\
+      \ with a,and c is the normal vector.Then aand b are rotated about c by an angle BETA.BETA may be\
+      \ set in the keyword input for the element or in the input for this keyword.Note that for solids,\
+      \ the material axes may be switched depending on the choice of MACF.The switch may occur before\
+      \ or after applying BETA depending on the value of MACF.\nEQ.4.0 : Locally orthotropic in cylindrical\
+      \ coordinate system with the material axes determined by a vector, v,and an originating point, P,\
+      \ defining the centerline axis.This option is for solid elements only.\nLT.0.0 : The absolute value\
+      \ of AOPT is a coordinate system ID."
+  - name: MACF
+    type: F
+    width: 10
+    position: 60
+    default: '1'
+    desc: "Material axes change flag for solid elements:\nEQ. - 4:\tSwitch material axes b and c before\
+      \ BETA rotation\nEQ. - 3 : Switch material axes a and c before BETA rotation\nEQ. - 2 : Switch material\
+      \ axes a and b before BETA rotation\nEQ.1 : No change, default\nEQ.2 : Switch material axes a and\
+      \ b after BETA rotation\nEQ.3 : Switch material axes a and c after BETA rotation\nEQ.4 : Switch\
+      \ material axes b and c after BETA rotation"
+  - name: BETA
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Material angle in degrees for AOPT = 0 (shells only) and AOPT = 3 (all element types). This
+      angle may be overriden on the element card; see *ELEMENT_‌SHELL_‌BETA and *ELEMENT_‌SOLID_‌ORTHO.
+- card: '2'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Define coordinates of point for AOPT = 1 and 4, see MAT_002.
+  - name: YP
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Define coordinates of point for AOPT = 1 and 4, see MAT_002.
+  - name: ZP
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Define coordinates of point for AOPT = 1 and 4, see MAT_002.
+  - name: A1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Define components of vector for AOPT = 2, see MAT_002.
+  - name: A2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Define components of vector for AOPT = 2, see MAT_002.
+  - name: A3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Define components of vector for AOPT = 2, see MAT_002.
+- card: '3'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Define components of vector for AOPT = 3 and 4, see MAT_002.
+  - name: V2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Define components of vector for AOPT = 3 and 4, see MAT_002.
+  - name: V3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Define components of vector for AOPT = 3 and 4, see MAT_002.
+  - name: D1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Define components of vector for AOPT = 3 and 4, see MAT_002
+  - name: D2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Define components of vector for AOPT = 3 and 4, see MAT_002.
+  - name: D3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Define components of vector for AOPT = 3 and 4, see MAT_002.
+- card: '4'
+  fields:
+  - name: NIELAWS
+    type: I
+    width: 10
+    position: 0
+    default: '1'
+    desc: Number of inelasticity laws that apply to this material model at this link, each contributing
+      in its own way to the total inelastic strain (rate).
+  - name: WEIGHT
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Weight of this link/network/phase, used when computing total stress.
+- card: '5'
+  fields:
+  - name: LAW
+    type: I
+    width: 10
+    position: 0
+    default: '3'
+    options:
+    - '3'
+    - '5'
+    - '6'
+    desc: "Inelasticity law, one of laws listed below must be chosen\n\tLAW.EQ.3: Isotropic hardening\
+      \ plasticity.\n\tLAW.EQ.5: Creep.\nLAW.EQ.6: Viscoelasticity"
+  - name: MODEL
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: "Model definition with choice dependent on the specified law above. A valid combination of law\
+      \ and model must be chosen.\nFor isotropic hardening plasticity(LAW = 3), choices areEQ.1:\tLinear\
+      \ hardening\nEQ.2 : Hardening from curve / table\nFor creep(LAW = 5), choices are\nEQ.1 : Norton\
+      \ incremental formulation\nEQ.2 : Norton total formulation\nEQ.3 : Norton - Bailey formulation\n\
+      EQ.4 : Bergström - Boyce formulation\nFor viscoelasticity(LAW = 6), choices are\nEQ.1 : Bulk and\
+      \ shear decay, with optional temperature shifts, hypoelastic version\nEQ.2 : Bulk and shear decay,\
+      \ with optional temperature shifts, hyperelastic version #1\nEQ.3:\tBulk and shear decay, with optional\
+      \ temperature shifts, hyperelastic version #2\nEQ.4:\tNorton - Bailey formulation\nEQ.5 : Bergström\
+      \ - Boyce formulation"
+- card: '6'
+  fields:
+  - name: P1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Virgin yield stress.
+  - name: P2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Hardening.
+  - name: UNUSED
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: -.
+  - name: '-'
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: -.
+  - name: '-'
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: -.
+  - name: '-'
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: -.
+  - name: '-'
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: -.
+  - name: '-'
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: -.
+remarks: 'General The resulting stress from an integration point with inelasticities is the sum of the
+  stress σI from each link, weighed by its weight, wI (see WEIGHT above). A link in this context can also
+  be referred to as a network or a phase, depending on the physical interpretation, and we use the subscript
+  I to refer to a specific one. So, the stress, σ, is in the end given by σ= ∑ wIσI NIELINKS(+1) I=1 .
+  The data for the links are specified by the user, except for a possible last one which is internally
+  created if the weights do not sum to unity (whence the +1 in the number of terms in the sum above).
+  This last link will get its stress σNIELINKS+1 only from the material model without any inelasticities,
+  and its weight will be wNIELINKS+1 = 1 −∑ wI NIELINKS I=1 , that is, just enough for the total weight
+  to sum to 1. The stress for each link will be treated next, for which we drop the subscript I for the
+  sake of clarity, and emphasize that this first part will only treat creep and plasticity, since viscoelasticity
+  is somewhat different and explained on its own at the end of this section. A single link/network/phase
+  Infinitesimal description The inelasticity feature assumes that the strain or strain rate is somehow
+  decomposed into an elastic and inelastic part. This decomposition is in general not trivial and depends
+  upon the underlying material model, but to make things simple we can begin by restricting ourselves
+  to a small deformation context. In this case the decomposition is additive, so ε= εe+ εi , where ε is
+  the total (given) strain, εe is the elastic strain, and εi is the inelastic strain. A material model
+  then amounts to determining the stress for the elastic strain, which can be written as ... 1 2 3 Elastoplastic
+  contribution Viscoelastic contribution NIELINKS An extra link is added if the weights do not sum to
+  unity. Figure 2-3. Schematic view of how inelasticity is added to the model. σ= σ(εe) = σ(ε−εi). The
+  material model used as a basis for this feature, that is, the model indicated by parameter MID above,
+  here acts as the function σ(∗). If no inelasticity is added to the model, εi= 0 and the stress will
+  be given by σ(ε). It is simply a plain evaluation of the material model in the absence of this keyword.
+  For linear elasticity, for instance, the function would be given by Hooke''s law σ(ε) = Cε , where C
+  is the Hooke elasticity tensor. Needless to say, the material model itself can deal with inelasticities
+  of various kinds, such as plasticity, creep, thermal expansion and viscoelasticity, so the variable
+  εi is restricted to the inelasticities specifically defined here and thus added to whatever is used
+  in the material model. For the sake of generality, we allow the inelastic strain to come from many sources
+  and be combined: εi= εi 1 + εi 2 + εi 3 + ⋯ . Here each superscript on the right-hand side refers to
+  a specific combination of LAW and MODEL (excluding viscoelastic laws). Large strain formulation For
+  incrementally updated material models, using hypoelasticity with an objective rate of stress, the exposition
+  above is generalized to large deformations by applying the appropriate time derivative to strains and
+  stresses: ε→D, εe→De, εi→Di, σ→σ∇, ... Here D is the rate of deformation tensor, and ∇ indicates an
+  objective time derivative. For now, we restrict the evolution of inelastic strain to be based on a von
+  Mises stress potential: Di j= ε̇i j∂σ̅̅̅̅ ∂σ , where σ̅̅̅̅ = √3 2 s: s (s= σ−1 3 σ: I) is the von Mises
+  effective stress, and ε̇i j is the rate of effective inelastic strain for the MODEL and LAW corresponding
+  to superscript j. The constitutive law is thus written as σ∇= σ∇(De) = σ∇(D−Di) . For hyperelastic materials
+  the role of De is replaced by the elastic deformation gradient, Fe, and instead of a constitutive law
+  for the rate of stress, the total stress is given as σ= σ(Fe) . The evolution of the elastic deformation
+  gradient is taken as Ḟe= (L−Li)Fe , where L= ∂v ∂x is the spatial velocity gradient and Li is the inelastic
+  part. For simplicity, we assume zero plastic spin for all involved features, thus Wi= 0 and Li= Di.
+  From here, we will give the evolution law of the effective inelastic strain for the available contributions.
+  Isotropic hardening (LAW = 3) The current yield stress is defined as σY= { σ0 + Hεp MODEL = 1 c(εp,
+  ε̇p) MODEL = 2 , where the inelastic strain is represented by the plastic strain, εp, and c is the curve
+  or table used to evaluate the yield stress. The evolution of plastic strain is given by the KKT condition
+  σ̅̅̅̅ −σY≤0, ε̇p≥0, (σ̅̅̅̅ −σY)ε̇p= 0 . In other words, it is the classical von Mises plasticity available
+  in many standard plasticity models; see, for instance, *MAT_PIECEWISE_LINEAR_PLASTICITY (*MAT_- 024).
+  As an example, materials 1 and 2 below are equivalent.'
+related:
+- '*DEFINE_MATERIAL_HISTORIES'
+- '*ELEMENT_'
+- '*MAT'
+- '*MAT_002'
+- '*MAT_076'
+- '*MAT_115'
+- '*MAT_188'
+- '*MAT_ELASTIC'
+- '*MAT_GENERAL_HYPERE'
+- '*MAT_GENERAL_VISCOELASTIC'
+- '*MAT_PIECEWISE_LINEAR_PLASTICITY'
+- '*MAT_THERMO_ELASTO'
+- '*MAT_UNIFIED_CREEP'
+- '*PART'

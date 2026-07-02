@@ -1,0 +1,58 @@
+keyword: '*CONTROL_FORMING_MAXID'
+source: pydyna+manual
+purpose: This card sets the node and element ID numbers for an adaptive sheet blank. The new node and
+  element number of the adaptive mesh will start at the values specified on this card, typically greater
+  than the last node and element number of all tools and blanks in the model. This keyword is often used
+  in multi-stage sheet metal forming simulation. The *INCLUDE_AUTO_OFFSET keyword is related.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID of the sheet blank, as in *PART.
+    link: '*PART'
+  - name: MAXIDN
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Node ID number from which adaptive node ID numbers will be created
+  - name: MAXIDE
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Element ID number from which adaptive element ID numbers will be created.
+  - name: '-'
+    type: I
+    width: 10
+    position: 30
+    default: none
+  - name: I2DYNAIN
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: 'Setting I2DYNAIN to 1 will cause this keyword to be output to a dynain file with the updated
+      maximum node and element IDs. This output simplifies post-processing for multi-step processes since
+      it ensures that element and node IDs generated in subsequent steps are larger than those in previous
+      steps. By default, this keyword is not output to a dynain file. '
+remarks: In a multi-stage automatic line die simulation the adaptivity feature may generate node and element
+  IDs that collide with those of the tools used in the later stages of the process. Before the calculation
+  begins, the set of IDs used by the tools is known. By setting MAXIDN to a value greater than the largest
+  tool node ID and MAXIDE to a value greater than the largest tool element ID, it is guaranteed that refinement
+  during the early stages will not lead to conflicts with tool IDs in the later stages. The following
+  example shows this feature applied in a 2D trimming simulation. Nodes and elements ID numbers generated
+  from an adaptive trim simulation will be larger than the specified ID numbers of 5921980 and 8790292,
+  respectively, for a sheet blank with part ID of 4. sim_trimming.dynain ⋮
+related:
+- '*CONTROL_ADAPTIVE_CURVE'
+- '*CONTROL_CHECK_SHELL'
+- '*DEFINE_CURVE_TRIM_NEW'
+- '*DEFINE_VECTOR'
+- '*END'
+- '*INCLUDE_AUTO_OFFSET'
+- '*PART'

@@ -1,0 +1,47 @@
+keyword: '*IGA_TIED_EDGE_TO_EDGE'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Apply coupling to entities referenced by the ID field along topologically connected edges. The
+      next field, TYPE, specifies the type of entity to which ID refers because entities of different
+      kinds, such as parts and part sets, are not uniquely numbered.  Currently (as of June 2020), Currently,
+      no types requiring an ID are supported. This field is reserved for future enhancements
+  - name: TYPE
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: "Type of ID:\nEQ.0:\tInclude all topological connections in the model.No ID required"
+  - name: FORM
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: "Coupling formulation:\nEQ.0:\tPenalty - based tied contact"
+  - name: SFD
+    type: F
+    width: 10
+    position: 30
+    default: '1.0'
+    desc: Scaling factor for displacement penalty stiffness
+  - name: SFR
+    type: F
+    width: 10
+    position: 40
+    default: '1.0'
+    desc: Scaling factor for rotational penalty stiffness
+  - name: SFT
+    type: F
+    width: 10
+    position: 50
+    default: '1.0'
+    desc: Scaling factor for thin constraint penalty stiffness (rotation free elements)
+remarks: ''
+related: []

@@ -1,0 +1,143 @@
+keyword: '*INITIAL_VELOCITY'
+source: pydyna+manual
+purpose: Define initial nodal point velocities using nodal set ID's. This may also be used for sets in
+  which some nodes have other velocities. See NSIDEX below.
+cards:
+- card: '1'
+  fields:
+  - name: NSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: 'Nodal set ID, see *SET_NODE, containing nodes for initial velocity:
+
+      EQ.0: all nodes are included.'
+    link: '*SET_NODE'
+  - name: NSIDEX
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Nodal set ID, see *SET_NODE, containing nodes that are exempted from the imposed velocities
+      and may have other initial velocities.
+    link: '*SET_NODE'
+  - name: BOXID
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: 'All nodes in the box which belong to NSID are initialized. Nodes outside the box are not initalized.
+      Exempted nodes are initialized to velocities defined by VXE, VYE, and VZE below regardless of their
+      location relative to the box.
+
+      Note VXE,VYE and VZE will only be shown once a value is input for NSIDEX.'
+    link: '*DEFINE_BOX'
+  - name: IRIGID
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: "Option to overwrite rigid body velocities defined on *PART_INERTIA and *CONSTRAINED_NODAL_RIGID_BODY_INERTIA\
+      \ cards. \nGE.1: part set ID, containing ID of parts to overwrite. Centre of gravity of part must\
+      \ lie within box BOXID. If BOXID is not defined then all parts defined in the set are overwritten.\
+      \ \nEQ.-1: Overwrite velocities for all *PART_INERTIA's and *CONSTRAINED_NODAL_RIGID_BODY_INERTIA\
+      \ 's with a centre of gravity within box BOXID. If BOXID is not defined then all are overwritten.\
+      \ \nEQ.-2: Overwrite velocities for all *PART_INERTIA's and *CONSTRAINED_NODAL_RIGID_BODY_INERTIA's."
+  - name: ICID
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: Local coordinate system ID. The initial velocity is specified in the local coordinate system
+      if ICID is greater than zero.
+    link: '*DEFINE_COORDINATE_SYSTEM'
+- card: '2'
+  fields:
+  - name: VX
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Initial velocity in x-direction.
+  - name: VY
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Initial velocity in y-direction.
+  - name: VZ
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Initial velocity in z-direction.
+  - name: VXR
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Initial rotational velocity about the x-axis.
+  - name: VYR
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Initial rotational velocity about the y-axis.
+  - name: VZR
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Initial rotational velocity about the z-axis.
+- card: '3'
+  fields:
+  - name: VXE
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Initial velocity in x-direction of exempted nodes.
+  - name: VYE
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Initial velocity in y-direction of exempted nodes.
+  - name: VZE
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Initial velocity in z-direction of exempted nodes.
+  - name: VXRE
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Initial rotational velocity in x-direction of exempted nodes.
+  - name: VYRE
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Initial rotational velocity in y-direction of exempted nodes.
+  - name: VZRE
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Initial rotational velocity in z-direction of exempted nodes.
+remarks: ''
+related:
+- '*CONSTRAINED_NODAL_RIGID_BODY_INERTIA'
+- '*DEFINE_BOX'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_SOLID_TET4'
+- '*INCLUDE_TRANSFORM'
+- '*INITIAL_VELOCITY_GENERATION'
+- '*INITIAL_VELOCITY_RIGID_BODY'
+- '*PART_IN'
+- '*PART_INERTIA'
+- '*SET_NODE'
+- '*SET_NODES'

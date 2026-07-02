@@ -1,0 +1,515 @@
+keyword: '*AIRBAG_ALE'
+source: pydyna+manual
+purpose: The input in this section provides a simplified approach to defining the deployment of the airbag
+  using the ALE capabilities with an option to switch from the initial ALE method to control volume (CV)
+  method (*AIRBAG_HYBRID) at a chosen time. An enclosed airbag (and possibly the airbag canister/compartment
+  and/or a simple representation of the inflator) shell structure interacts with the inflator gas(es).
+  This definition provides a single fluid to structure coupling for the airbag-gas interaction during
+  deployment in which the CV input data may be used directly.
+cards:
+- card: '1'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Set ID.  This set ID contains the Lagrangian elements (segments) which make up the airbag and
+      possibly the airbag canister/compartment and/or a simple representation of the inflator.
+  - name: SIDTYP
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Set type:
+
+      EQ.0: Segment set
+
+      EQ.1: Part set'
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 20
+    default: none
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 30
+    default: none
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 40
+    default: none
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 50
+    default: none
+  - name: MWD
+    type: F
+    width: 10
+    position: 60
+    default: '0'
+    desc: Mass weighted damping factor, D. Used during the CV phase
+  - name: SPSF
+    type: F
+    width: 10
+    position: 70
+    default: '0'
+    desc: Stagnation pressure scale factor, 0≤γ≤1.  SPSF is needed during the CV phase.
+- card: '2'
+  fields:
+  - name: ATMOST
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Atmospheric ambient temperature.  See Remark 2
+  - name: ATMOSP
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Atmospheric ambient pressure.  See Remark 2
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 20
+    default: none
+  - name: GC
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Universal molar gas constant
+  - name: CC
+    type: F
+    width: 10
+    position: 40
+    default: '1.0'
+    desc: "Conversion constant. EQ.0:\tSet to 1.0"
+  - name: TNKVOL
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: "Tank volume from the inflator tank test or inflator canister volume. \nLCVEL = 0 and TNKFINP\
+      \ is defined:\nTNKVOL is the defined tank.  Inlet gas velocity is estimated by LS-DYNA method (testing).\n\
+      \tLCVEL = 0 and TNKFINP is not defined:\nTNKVOL is the estimated inflator canister volume inlet\
+      \ gas velocity is estimated automatically by the Lian-Bhalsod-Olovssonmethod.\n\tLCVEL ≠ 0:\nThis\
+      \ must be left blank"
+  - name: TNKFINP
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Tank final pressure from the inflator tank test data. Only define this parameter for option
+      1 of TNKVOL definition above.  See Remark 10
+- card: '3'
+  fields:
+  - name: NQUAD
+    type: I
+    width: 10
+    position: 0
+    default: '4'
+    desc: "Number of (quadrature) coupling points for coupling Lagrangian parts to ALE master solid parts.\
+      \  \nIf NQUAD = n, then nxn coupling points will be parametrically distributed over the surface\
+      \ of each Lagrangian segment."
+  - name: CTYPE
+    type: I
+    width: 10
+    position: 10
+    default: '4'
+    desc: "Coupling type (see Remark 12):\nEQ.4:\tPenalty coupling with coupling in the normal direction\
+      \ under compression only(default).\nEQ.6 : Penalty coupling in which coupling is under both tension\
+      \ and compression in the normal direction for the unfolded regionand under only compression in the\
+      \ normal direction for folded region."
+  - name: PFAC
+    type: F
+    width: 10
+    position: 20
+    default: '0.1'
+    desc: "Penalty factor.  PFAC is a scale factor for scaling the estimated stiffness of the interacting\
+      \ (coupling) system.  It is used to compute the coupling forces to be distributed on lagrangian\
+      \ and ALE parts.  See Remark 13.\nGT.0:\tFraction of estimated critical stiffness.\nLT.0:\t-PFAC\
+      \ is a load curve ID.  The curve defines the relative coupling pressure (y-axis) as a function of\
+      \ the tolerable fluid penetration distance (x-axis)"
+  - name: FRIC
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Coupling coefficient of friction.
+  - name: FRCMIN
+    type: F
+    width: 10
+    position: 40
+    default: '0.3'
+    desc: Minimum fluid volume fraction in an ALE element to activate coupling.
+  - name: NORMTYP
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Penalty coupling spring direction:\nEQ.0:\tNormal vectors are interpolated from nodal normals\n\
+      EQ.1:\tNormal vectors are interpolated from segment normals."
+  - name: ILEAK
+    type: I
+    width: 10
+    position: 60
+    default: '2'
+    desc: Leakage control flag. Default = 2 (with energy compensation)
+  - name: PLEAK
+    type: F
+    width: 10
+    position: 70
+    default: '0.1'
+    desc: Leakage control penalty factor (default = 0.1)
+- card: '4'
+  fields:
+  - name: IVSETID
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Set ID defining the venting hole surface(s).  See Remark 4
+  - name: IVTYPE
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Type of IVSET:
+
+      EQ.0: Part Set
+
+      EQ.1: Part ID
+
+      EQ.2: Segment Set'
+  - name: IBLOCK
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: "Flag for considering blockage effects for porosity and vents (see Remark 5):\nEQ.0:\tno (blockage\
+      \ is NOT considered, default).\nEQ.1:\tyes (blockage is considered)"
+  - name: VNTCOF
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Vent Coefficient for scaling the flow.  See Remark 6
+- card: '5'
+  fields:
+  - name: NX/IDA
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "NX is the number of ALE elements to be generated in the x-direction.\n IDA is the Part ID of\
+      \ the initial air mesh"
+  - name: NY/IDG
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: "NY is the number of ALE elements to be generated in the y-direction\n IDG is the Part ID of\
+      \ the initial air mesh"
+  - name: NZ
+    type: I
+    width: 10
+    position: 20
+    default: '1'
+    desc: 'NZ is the number of ALE elements to be generated in the z-direction
+
+      Leave blank to activate'
+  - name: MOVERN
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: "ALE mesh automatic motion option.\nEQ.0:\tALE mesh is fixed in space.\nGT.0:\tNode group ID.\
+      \  See *ALE_REFERENCE_SYSTEM_NODE ALE mesh can be moved with PRTYP = 5,\n mesh motion follows a\
+      \ coordinate system defined by 3 reference nodes.  See Remark 7"
+  - name: ZOOM
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: "ALE mesh automatic expansion option:\nEQ.0:\tDo not expand ALE mesh\nEQ.1:\tExpand/contract\
+      \ ALE mesh by keeping all airbag parts contained within the ALE mesh (equivalent to PRTYP = 9).\
+      \  See Remark 8."
+- card: '6'
+  fields:
+  - name: X0
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Coordinates of origin for ALE mesh generation, if NZ != 0
+  - name: Y0
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Coordinates of origin for ALE mesh generation, if NZ != 0
+  - name: Z0
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Coordinates of origin for ALE mesh generation, if NZ != 0
+  - name: X1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Coordinates of point 1 for ALE mesh generation, if NZ != 0
+  - name: Y1
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Coordinates of point 1 for ALE mesh generation, if NZ != 0
+  - name: Z1
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Coordinates of point 1 for ALE mesh generation, if NZ != 0
+- card: '7'
+  fields:
+  - name: X2
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Coordinates of point 2 for ALE mesh generation, if NZ != 0
+  - name: Y2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Coordinates of point 2 for ALE mesh generation, if NZ != 0
+  - name: Z2
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Coordinates of point 2 for ALE mesh generation, if NZ != 0
+  - name: X3
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Coordinates of point 3 for ALE mesh generation, if NZ != 0
+  - name: Y3
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Coordinates of point 3 for ALE mesh generation, if NZ != 0
+  - name: Z3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Coordinates of point 3 for ALE mesh generation, if NZ != 0
+- card: '8'
+  fields:
+  - name: SWTIME
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Time to switch from ALE bag to control volume (AIRBAG_HYBRID). EQ:0.0 switch to control volume
+      will take place at time equal 0.0. If this field is not defined (blnak) switch time will be set
+      to 1.0e16.
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 10
+    default: none
+  - name: HG
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Hourglass coefficient for ALE fluid mesh
+  - name: NAIR
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: Number of air components.  For example, this equals 2 when air contains 80% of N2 and 20% of
+      O2.  If air is defined as a single gas, then NAIR = 1
+  - name: NGAS
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: Number of inflator gas components
+  - name: NORIF
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: Number of point sources or orifices.  This determines the number of point source cards to be
+      read
+  - name: LCVEL
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: "Load curve ID for inlet velocity (see also TNKVOL & TNKFINP of Card 2 above).  \nThis is the\
+      \ same estimated velocity curve used in *SECTION_POINT_SOURCE_MIXTURE card."
+    link: '*DEFINE_CURVE'
+  - name: LCT
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Load curve ID for inlet gas temperature (see *AIRBAG_HYBRID)
+    link: '*DEFINE_CURVE'
+- card: '9'
+  fields:
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 0
+    default: none
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 10
+    default: none
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 20
+    default: none
+  - name: MWAIR
+    type: F
+    width: 10
+    position: 30
+    default: '0'
+    desc: Molecular weight of air component
+  - name: INITM
+    type: F
+    width: 10
+    position: 40
+    default: '0'
+    desc: Initial Mass Fraction of air component(s)
+  - name: AIRA
+    type: F
+    width: 10
+    position: 50
+    default: '0'
+    desc: First Coefficient of molar heat capacity at constant pressure
+  - name: AIRB
+    type: F
+    width: 10
+    position: 60
+    default: '0'
+    desc: Second Coefficient of molar heat capacity at constant pressure
+  - name: AIRC
+    type: F
+    width: 10
+    position: 70
+    default: '0'
+    desc: Third Coefficient of molar heat capacity at constant pressure
+- card: '10'
+  fields:
+  - name: LCMF
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Load curve ID for mass flow rate
+    link: '*DEFINE_CURVE'
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 10
+    default: none
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 20
+    default: none
+  - name: MWGAS
+    type: F
+    width: 10
+    position: 30
+    default: '0'
+    desc: Molecular weight of inflator gas components
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 40
+    default: none
+  - name: GASA
+    type: F
+    width: 10
+    position: 50
+    default: '0'
+    desc: First Coefficient of molar heat capacity at constant pressure
+  - name: GASB
+    type: F
+    width: 10
+    position: 60
+    default: '0'
+    desc: Second Coefficient of molar heat capacity at constant pressure
+  - name: GASC
+    type: F
+    width: 10
+    position: 70
+    default: '0'
+    desc: Third Coefficient of molar heat capacity at constant pressure
+- card: '11'
+  fields:
+  - name: NODEID
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Node ID defining the point source
+    link: '*NODE'
+  - name: VECID
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Vector Id defining the direction of flow at the point source
+    link: '*DEFINE_VECTOR'
+  - name: ORIFARE
+    type: F
+    width: 10
+    position: 20
+    default: '0'
+    desc: Orifice area at the point source
+remarks: ''
+related:
+- '*AIRBAG_HYBRID'
+- '*ALE_REFERENCE_SYS'
+- '*ALE_REFERENCE_SYSTEM_GROUP'
+- '*ALE_REFERENCE_SYSTEM_NODE'
+- '*CONSTRAINED_LAGRANGE_IN_SOLID'
+- '*DEFINE_CURVE'
+- '*DEFINE_VECTOR'
+- '*MAT_FABRIC'
+- '*NODE'
+- '*PART'
+- '*SECTION_POINT_SOURCE_MIXTURE'
+- '*SET_PART_LIST'
+- '*SET_SEGMENT_TITLE'

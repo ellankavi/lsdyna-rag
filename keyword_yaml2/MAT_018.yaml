@@ -1,0 +1,102 @@
+keyword: '*MAT_018'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: E
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Young's modulus.
+  - name: PR
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Poisson's ratio.
+  - name: K
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Strength coefficient.
+  - name: N
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Hardening exponent.
+  - name: SRC
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: 'Strain rate parameter, C.
+
+      EQ.0: rate effects are ignored.'
+  - name: SRP
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: 'Strain rate parameter, P.
+
+      EQ.0: rate effects are ignored.'
+- card: '2'
+  fields:
+  - name: SIGY
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: 'Optional input parameter for defining the initial yield stress. The strain to yield is calculated
+      as described in keyword manual page 75 (volume two).
+
+      LT.0.02: epsilon-yp = SIGY
+
+      GE.0.02: Please see keyword manual page 75 (volume two).'
+  - name: VP
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: 'Formulation for rate effects:
+
+      EQ.0.0: Scale yield stress (default),
+
+      EQ.1.0: Viscoplastic formulation.'
+  - name: EPSF
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Plastic failure strain for element deletion.
+remarks: 'Elastoplastic behavior with isotropic hardening is provided by this model. The yield stress,
+  σy, is a function of plastic strain and obeys the equation: σy= kεn= k(εyp+ ε̅p) n , where εyp is the
+  elastic strain to yield and ε̅pis the effective plastic strain (logarithmic). If SIGY is set to zero,
+  the strain to yield is found by solving for the intersection of the linearly elastic loading equation
+  with the strain hardening equation: σ= Eε σ= kεn which gives the elastic strain at yield as: εyp= (E
+  k) [ 1 n−1] . If SIGY is nonzero and greater than 0.02 then: εyp= ( σy k) [1 n] . Strain rate is accounted
+  for using the Cowper and Symonds model which scales the yield stress with the factor 1 + (ε̇ C) 1 p
+  ⁄ . where ε̇ is the strain rate. A fully viscoplastic formulation is optional which incorporates the
+  Cowper and Symonds formulation within the yield surface. An additional cost is incurred but the improvement
+  is results can be dramatic.'
+related:
+- '*PART'

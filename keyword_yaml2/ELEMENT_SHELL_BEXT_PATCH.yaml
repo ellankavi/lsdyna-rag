@@ -1,0 +1,394 @@
+keyword: '*ELEMENT_SHELL_BEXT_PATCH'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: EPID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: 'Extraction patch element ID. A unique number has to be chosen. '
+  - name: PID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Part ID. See *PART.
+  - name: NEL
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "Number of B\x13ezier elements in the patch."
+- card: '2'
+  fields:
+  - name: WFL
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "Flag for weighting factors of the control points.\n\tWFL = 0 : All weights at the control points\
+      \ are set to 1 and no optional\tcards D are allowed.\n\tWFL != 0 : The weights at the control points\
+      \ are de\fned in optional cards\n\tD which must be de\fned after cards C.. "
+  - name: FORM
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '4'
+    desc: "Shell formulation to be used.\n\tFORM = 0 : Shear deformable shell theory with rotational DOFs.\n\
+      \tFORM = 1 : Shear deformable shell theory without rotational DOFs.\n\tFORM = 2 : Thin shell theory\
+      \ without rotational DOFs.\n\tFORM = 4 : Combination of FORM = 0 and FORM = 1. "
+  - name: INT
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "In-plane numerical integration rule.\n\tINT = 0 : Uniformly reduced Gauss integration, NIP\
+      \ = PR \x02 PS. Note\n\tthat the number of integration points may change from element\n\tto element\
+      \ depending on local element degree.\n\tINT = 1 : Full Gauss integration, NIP = (PR + 1) \x02 (PS\
+      \ + 1). Note that\n\tthe number of integration points may change from element to\n\telement depending\
+      \ on local element degree. "
+  - name: NISR
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: "Number of (automatically created) interpolation shell elements in the local r-direction of\
+      \ each B\x13ezier element for visualization (post processing) and contact."
+  - name: NISS
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: "Number of (automatically created) interpolation shell elements in the local s-direction of\
+      \ each B\x13ezier element for visualization (post processing) and contact."
+  - name: IMASS
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Option for lumping of mass matrix.\n\tIMASS = 0 : Row sum.\n\tIMASS = 1 : Diagonal weighting."
+  - name: NL
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: "Number of trimming loops\n\tNL = 0 : No trimming loops (i.e., untrimmed U-spline).\n\tNL >\
+      \ 0 : Trimmed U-spline with NL trimming loops."
+- card: '3'
+  fields:
+  - name: SHPE
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "The B\x13ezier element shape\n\tSHPE = 0 : Quadrilateral B\x13ezier element.\n\tSHPE = 1 :\
+      \ Triangular B\x13ezier element."
+  - name: PR
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: "The B\x13ezier element degree in the local r-direction."
+  - name: PS
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "The B\x13ezier element degree in the local s-direction."
+  - name: BDRY
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: "A boolean indicating if the B\x13ezier is on the patch boundary."
+  - name: TRM
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: "A boolean indicating if the B\x13ezier element is trimmed."
+  - name: SMTH
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: A boolean indicating whether smoothness information will be specifed for the element.
+- card: '4'
+  fields:
+  - name: B1
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: "The B\x13ezier element (format A) borders which touch the patch boundary."
+  - name: B2
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: "The B\x13ezier element (format A) borders which touch the patch boundary.. "
+  - name: B3
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: "The B\x13ezier element (format A) borders which touch the patch boundary. "
+  - name: B4
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: "The B\x13ezier element (format A) borders which touch the patch boundary.. "
+  - name: B5
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: "The B\x13ezier element (format A) borders which touch the patch boundary.. "
+  - name: B6
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: "The B\x13ezier element (format A) borders which touch the patch boundary. "
+  - name: B7
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: "The B\x13ezier element (format A) borders which touch the patch boundary. "
+  - name: B8
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    desc: "The B\x13ezier element (format A) borders which touch the patch boundary. "
+- card: '5'
+  fields:
+  - name: S1
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: "The smoothness levels on each side of a B\x13ezier element (format A).. "
+  - name: S2
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: "The smoothness levels on each side of a B\x13ezier element (format A).. "
+  - name: S3
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: "The smoothness levels on each side of a B\x13ezier element (format A). "
+  - name: S4
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: "The smoothness levels on each side of a B\x13ezier element (format A).. "
+  - name: S5
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: "The smoothness levels on each side of a B\x13ezier element (format A).. "
+  - name: S6
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: "The smoothness levels on each side of a B\x13ezier element (format A). "
+  - name: S7
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: "The smoothness levels on each side of a B\x13ezier element (format A). "
+  - name: S8
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    desc: "The smoothness levels on each side of a B\x13ezier element (format A). "
+- card: '6'
+  fields:
+  - name: N1
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: "Control points i (de\fned via *NODE) which de\fne the B\x13ezier element (format\tA).. "
+    link: '*NODE'
+  - name: N2
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: "Control points i (de\fned via *NODE) which de\fne the B\x13ezier element (format\tA). "
+    link: '*NODE'
+  - name: N3
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: "Control points i (de\fned via *NODE) which de\fne the B\x13ezier element (format\tA) "
+    link: '*NODE'
+  - name: N4
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: "Control points i (de\fned via *NODE) which de\fne the B\x13ezier element (format\tA). "
+    link: '*NODE'
+  - name: N5
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: "Control points i (de\fned via *NODE) which de\fne the B\x13ezier element (format\tA). "
+    link: '*NODE'
+  - name: N6
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: "Control points i (de\fned via *NODE) which de\fne the B\x13ezier element (format\tA) "
+    link: '*NODE'
+  - name: N7
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: "Control points i (de\fned via *NODE) which de\fne the B\x13ezier element (format\tA) "
+    link: '*NODE'
+  - name: N8
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    desc: "Control points i (de\fned via *NODE) which de\fne the B\x13ezier element (format\tA) "
+    link: '*NODE'
+- card: '7'
+  fields:
+  - name: W1
+    type: F
+    width: 10
+    position: 0
+    default: '0'
+    desc: 'Weighting factor of control point i. '
+  - name: W2
+    type: F
+    width: 10
+    position: 10
+    default: '0'
+    desc: 'Weighting factor of control point i. '
+  - name: W3
+    type: F
+    width: 10
+    position: 20
+    default: '0'
+    desc: 'Weighting factor of control point i '
+  - name: W4
+    type: F
+    width: 10
+    position: 30
+    default: '0'
+    desc: 'Weighting factor of control point i. '
+  - name: W5
+    type: F
+    width: 10
+    position: 40
+    default: '0'
+    desc: 'Weighting factor of control point i. '
+  - name: W6
+    type: F
+    width: 10
+    position: 50
+    default: '0'
+    desc: 'Weighting factor of control point i '
+  - name: W7
+    type: F
+    width: 10
+    position: 60
+    default: '0'
+    desc: 'Weighting factor of control point i '
+  - name: W8
+    type: F
+    width: 10
+    position: 70
+    default: '0'
+    desc: 'Weighting factor of control point i '
+- card: '8'
+  fields:
+  - name: O1
+    type: F
+    width: 10
+    position: 0
+    default: '0'
+    desc: "The extraction operator values for a B\x13ezier element. "
+  - name: O2
+    type: F
+    width: 10
+    position: 10
+    default: '0'
+    desc: "The extraction operator values for a B\x13ezier element. "
+  - name: O3
+    type: F
+    width: 10
+    position: 20
+    default: '0'
+    desc: "The extraction operator values for a B\x13ezier element "
+  - name: O4
+    type: F
+    width: 10
+    position: 30
+    default: '0'
+    desc: "The extraction operator values for a B\x13ezier element. "
+  - name: O5
+    type: F
+    width: 10
+    position: 40
+    default: '0'
+    desc: "The extraction operator values for a B\x13ezier element. "
+  - name: O6
+    type: F
+    width: 10
+    position: 50
+    default: '0'
+    desc: "The extraction operator values for a B\x13ezier element "
+  - name: O7
+    type: F
+    width: 10
+    position: 60
+    default: '0'
+    desc: "The extraction operator values for a B\x13ezier element "
+  - name: O8
+    type: F
+    width: 10
+    position: 70
+    default: '0'
+    desc: "The extraction operator values for a B\x13ezier element "
+remarks: ''
+related:
+- '*NODE'
+- '*PART'

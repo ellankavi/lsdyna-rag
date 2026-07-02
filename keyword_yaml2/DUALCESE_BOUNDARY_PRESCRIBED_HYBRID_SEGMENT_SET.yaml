@@ -1,0 +1,202 @@
+keyword: '*DUALCESE_BOUNDARY_PRESCRIBED_HYBRID_SEGMENT_SET'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Segment set ID created with *DUALCESE_SEGMENTSET
+  - name: IDCOMP
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: For inflow boundaries in problems involving chemical reacting flows, the chemical mixture of
+      the fluid entering the domain is defined with a *CHEMISTRY_‌COMPOSITION card with this ID [Not yet
+      available
+  - name: DIRX
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: If this vector is non-zero, then it is used as the prescribed flow direction
+  - name: DIRY
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: If this vector is non-zero, then it is used as the prescribed flow direction
+  - name: DIRZ
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: If this vector is non-zero, then it is used as the prescribed flow direction
+- card: '2'
+  fields:
+  - name: LC_Z1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "Load curve ID or function ID to describe the volume fraction of material 1 as a function of\
+      \ time or a function of position, velocity, temperature, pressure, and time, f(x, y, z, vx, vy,\
+      \ vz, temp, pres, time), respectively.\nEQ.0:\tThe volume fraction is a constant with value SF_?Z1.\n\
+      EQ. - 1 : The volume fraction is computed by the solver."
+  - name: LC_RA
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: "Load curve or function ID to describe the mass fraction of reactant (material  ) with respect\
+      \ to the explosive mixture (material 2) as a function of time or a function of position, velocity,\
+      \ temperature, pressure, and time, f(x, y, z, vx, vy, vz, temp, pres, time), respectively.\nEQ.0:\t\
+      The mass fraction is a constant with value SF_RA. \nEQ.-1:\tThe mass fraction is computed by the\
+      \ solver."
+  - name: LC_U
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "Load curve or defined function ID to describe the  -component of the velocity as a function\
+      \ of time or a function of position, velocity, temperature, pressure, and time, f(x, y, z, vx, vy,\
+      \ vz, temp, pres, time), respectively.\nEQ.0:\tThe x-component of velocity is a constant with value\
+      \ SF_U. \nEQ.-1:The x-component of velocity is computed by the solver"
+  - name: LC_V
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: "Load curve or defined function ID to describe the  -component of the velocity as a function\
+      \ of time or a function of position, velocity, temperature, pressure, and time, f(x, y, z, vx, vy,\
+      \ vz, temp, pres, time), respectively.EQ.0:The y-component of velocity is a constant with value\
+      \ SF_V. \n\nEQ. - 1:\tThe  y - component of velocity is computed by the solver."
+  - name: LC_W
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: "Load curve or defined function ID to describe the  -component of the velocity as a function\
+      \ of time or a function of position, velocity, temperature, pressure, and time, f(x, y, z, vx, vy,\
+      \ vz, temp, pres, time), respectively.\nEQ.0:\tThe  z-component of velocity is a constant with value\
+      \ SF_W. \nEQ.-1:The  z-component of velocity is computed by the solver."
+  - name: LC_D1
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: "Load curve or defined function ID to describe the density of the first multiphase material\
+      \ as a function of time or a function of position, velocity, temperature, pressure, and time, f(x,\
+      \ y, z, vx, vy, vz, temp, pres, time), respectively.\nEQ.0:\tThe density of the first multiphase\
+      \ material is a constant with value SF_D1\nEQ.-1:The density of the first multiphase material is\
+      \ computed by the solver."
+  - name: LC_DA
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: "Load curve or defined function ID to describe the density of the reactant (material  ) as a\
+      \ function of time or a function of position, velocity, temperature, pressure, and time, f(x, y,\
+      \ z, vx, vy, vz, temp, pres, time), respectively.\nEQ.0:\tThe density of the reactant is a constant\
+      \ with value SF_DA. \nEQ.-1:\tThe density of the reactant is computed by the solver"
+  - name: LC_DB
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: "Load curve or defined function ID to describe the density of the product (material  ) as a\
+      \ function of time or a function of position, velocity, temperature, pressure, and time, f(x, y,\
+      \ z, vx, vy, vz, temp, pres, time), respectively.\nEQ.0:\tThe density of the product is a constant\
+      \ with value SF_DB. \nEQ.-1:\tThe density of the product is computed by the solver"
+- card: '3'
+  fields:
+  - name: LC_P
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: "Load curve or defined function ID to describe the pressure as a function of time or a function\
+      \ of position, velocity, temperature, pressure, and time, f(x, y, z, vx, vy, vz, temp, pres, time),\
+      \ respectively.\nEQ.0:\tThe pressure is a constant with value SF_P\nEQ.-1:\tThe pressure is computed\
+      \ by the solver"
+  - name: LC_T
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: "Load curve or defined function ID to describe the temperature as a function of time or a function\
+      \ of position, velocity, temperature, pressure, and time, f(x, y, z, vx, vy, vz, temp, pres, time),\
+      \ respectively.\nEQ.0:\tThe temperature is a constant with value SF_T. \nEQ.-1:\tThe temperature\
+      \ is computed by the solver"
+- card: '4'
+  fields:
+  - name: SF_Z1
+    type: F
+    width: 10
+    position: 0
+    default: '1.0'
+    desc: Scale factor for LC_Z1
+  - name: SF_RA
+    type: F
+    width: 10
+    position: 10
+    default: '1.0'
+    desc: Scale factor for LC_RA
+  - name: SF_U
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: Scale factor for LC_U
+  - name: SF_V
+    type: F
+    width: 10
+    position: 30
+    default: '1.0'
+    desc: Scale factor for LC_V
+  - name: SF_W
+    type: F
+    width: 10
+    position: 40
+    default: '1.0'
+    desc: Scale factor for LC_W
+  - name: SF_D1
+    type: F
+    width: 10
+    position: 50
+    default: '1.0'
+    desc: Scale factor for LC_D1
+  - name: SF_DA
+    type: F
+    width: 10
+    position: 60
+    default: '1.0'
+    desc: Scale factor for LC_DA
+  - name: SF_DB
+    type: F
+    width: 10
+    position: 70
+    default: '1.0'
+    desc: Scale factor for LC_DB
+- card: '5'
+  fields:
+  - name: LC_P
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Scale factor for LC_P
+  - name: LC_T
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Scale factor for LC_T
+remarks: ''
+related:
+- '*CHEMISTRY_'
+- '*DUALCESE_SEGMENTSET'

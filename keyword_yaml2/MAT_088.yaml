@@ -1,0 +1,236 @@
+keyword: '*MAT_088'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: SIGA
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Dislocation interactions with long-range barriers (force/area).
+  - name: SIGI
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Dislocation interactions with interstitial atoms (force/area).
+  - name: SIGS
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Dislocation interactions with solute atoms (force/area).
+  - name: SIG0
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Initial value of  SIGA at zero plastic strain (force/area). NOT USED.
+  - name: BULK
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Bulk modulus defined for shell elements only. Do not input for solid elements.
+- card: '2'
+  fields:
+  - name: HF0
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Dislocation generation material constant (force/area).
+  - name: HF1
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Dislocation generation material constant (force/area).
+  - name: HF2
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Dislocation generation material constant (force/area).
+  - name: SIGS0
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Saturation threshold stress at 0  Kelvin (force/area).
+  - name: EDOTS0
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Reference strain-rate (1/time).
+  - name: BURG
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Magnitude of Burgers vector (interatomic slip distance).
+  - name: CAPA
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Material constant, A.
+  - name: BOLTZ
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Boltzmann's constant ,k (energy/degree).
+- card: '3'
+  fields:
+  - name: SM0
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: G0, shear modulus at zero degrees Kelvin (force/area).
+  - name: SM1
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: b1 , shear modulus constant (force/area).
+  - name: SM2
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: b2 , shear modulus constant (degree).
+  - name: EDOT0
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Reference strain-rate (1/time).
+  - name: GO
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: g0 , normalized activation energy for a .dislocation/dislocation interaction.
+  - name: PINV
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: 1/p, material constant.
+  - name: QINV
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: 1/q, material constant.
+  - name: EDOTI
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Reference strain-rate (1/time).
+- card: '4'
+  fields:
+  - name: G0I
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: g0,i, normalized activation energy for a dislocation/interstitial interaction.
+  - name: PINVI
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: 1/pi, material constant.
+  - name: QINVI
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: 1/qi, material constant.
+  - name: EDOTS
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Reference strain-rate (1/time).
+  - name: G0S
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: g0,snormalized activation energy for a dislocation/solute interaction.
+  - name: PINVS
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: 1/ps, material constant.
+  - name: QINVS
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: 1/qs, material constant.
+- card: '5'
+  fields:
+  - name: RHOCPR
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Product of density and specific heat.
+  - name: TEMPRF
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Initial element temperature in degrees K.
+  - name: ALPHA
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Material constant (typical value is between 0 and 2).
+  - name: EPS0
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Factor to normalize strain rate in the calculation of Teta-0. Use 1, 1/1000, 1/1000000 for the
+      time units of seconds, milliseconds, microseconds, respectively.
+remarks: 'The flow stress σ is given by: σ= σ̂a+ G G0 [sthσ̂ + sth,iσ̂i+ sth,sσ̂s] . The first product
+  in the equation for σ contains a micro-structure evolution variable, σ̂. which is multiplied by a constant-structure
+  deformation variable sth: sth. σ̂ is the Mechanical Threshold Stress (MTS) and is a function of absolute
+  temperature, T, and the plastic strain-rates, ε̇p. The evolution equation for σ̂ is a differential hardening
+  law representing dislocation-dislocation interactions: ∂ ∂εp≡Θo ⎣ ⎢⎢⎢⎡ 1 − tanh (ασ̂ σ̂εs ) tanh(α)
+  ⎦ ⎥⎥⎥⎤ . The term ∂σ̂ ∂εp represents the hardening due to dislocation generation while the stress ratio,
+  σ̂ σ̂εs, represents softening due to dislocation recovery. The threshold stress at zero strain-hardening,
+  σ̂εs, is called the saturation threshold stress. Θo is given as: Θo= ao+ a1ln (ε̇p ε0 ) + a2√ε̇p ε0
+  which contains the material constants, ao, a1, and a2. The constant, σ̂εs, is given as: σ̂εs = σ̂εso
+  ( ε̇p ε̇εso ) kT/Gb3A which contains the input constants: σ̂εso, ε̇εso, b, A, and k. The shear modulus,
+  G, appearing in these equations is assumed to be a function of temperature and is given by the correlation.
+  G= G0 −b1 (eb2 T ⁄ −1) ⁄ which contains the constants: G0, b1, and b2. For thermal-activation controlled
+  deformation sth is evaluated using an Arrhenius rate equation of the form: sth = ⎩{{{⎨ {{{⎧ 1 − ⎣ ⎢⎢⎢⎡kTln
+  (ε̇0 ε̇p) Gb3g0 ⎦ ⎥⎥⎥⎤ 1 q ⎭}}}⎬ }}}⎫ 1 p . The absolute temperature is given as: T= Tref + E ρcp ,
+  where E is the internal energy density per unit initial volume.'
+related:
+- '*PART'

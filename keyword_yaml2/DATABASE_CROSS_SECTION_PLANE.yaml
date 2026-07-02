@@ -1,0 +1,136 @@
+keyword: '*DATABASE_CROSS_SECTION_PLANE'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: CSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Optional ID for cross section. If not specified cross section ID is taken to be the cross section
+      order in the input deck.
+  - name: TITLE
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: Crowss section descriptor. It is suggested that unique descriptions be used.
+- card: '2'
+  fields:
+  - name: PSID
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Part set ID. If zero all parts are included.
+    link: '*SET_PART'
+  - name: XCT
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: x-coordinate of tail of any outward drawn normal vector, N, originating on wall (tail) and terminating
+      in space (head), (see Figure 9.1 in user's manual).
+  - name: YCT
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: y-coordinate of tail of normal vector, N.
+  - name: ZCT
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: z-coordinate of tail of normal vector, N.
+  - name: XCH
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: x-coordinate of head of normal vector, N.
+  - name: YCH
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: y-coordinate of head of normal vector, N.
+  - name: ZCH
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: z-coordinate of head of normal vector, N.
+  - name: RADIUS
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: "Optional radius.  \nEQ.0.0:\tNot used.\nGT.0.0 : A circular cut plane will be created that\
+      \ is centered at(XCT ,YCT ,ZCT) with radius = RADIUS and has a normal vector originating at(XCT\
+      \ ,YCT ,ZCT) and pointing towards(XCH ,YCH ,ZCH).\nLT.0.0 : The radius will be the absolute value\
+      \ of RADIUS and XCT and XCH will be nodes IDs.The node with ID XCT is the center of the circular\
+      \ cut plane.The normal vector of the plane is the vector pointing from the node with ID XCT to the\
+      \ node with ID XCH.YCT, ZCT, YCH,and ZCH are ignored.\nIf RADIUS != 0.0, the variables XHEV, YHEV,\
+      \ ZHEV, LENL,and LENM, which are specified on Card 1a.2, will be ignored."
+- card: '3'
+  fields:
+  - name: XHEV
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: x-coordinate of head of edge vector, L.
+  - name: YHEV
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: y-coordinate of head of edge vector, L.
+  - name: ZHEV
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: z-coordinate of head of edge vector, L.
+  - name: LENL
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Length of edge a, in L direction (default is set to infinity).
+  - name: LENM
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Length of edge b, in M direction (default is set to infinity).
+  - name: ID
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Rigid body or accelerometer ID. The force resultants are output in the updated local system
+      of the rigid body or accelerometer.
+  - name: ITYPE
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Flag that specifies whether ID above pertains to a rigid body, an accelerometer, or a coordinate
+      system:
+
+      EQ. 0: rigid body (default),
+
+      EQ. 1: accelerometer,
+
+      EQ. 2: coordinate ID.'
+remarks: ''
+related:
+- '*SET_PART'

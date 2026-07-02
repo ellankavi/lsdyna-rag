@@ -1,0 +1,241 @@
+keyword: '*MAT_198'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification number, must be unique.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: GMOD
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Elastic shear modulus.
+  - name: RNU
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Poisson's ratio.
+  - name: RKF
+    type: F
+    width: 10
+    position: 40
+    default: '1.0'
+    desc: Failture surface shape parameter.
+  - name: PHI
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Angle of friction (radians).
+  - name: CVAL
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Cohesion value.
+  - name: PSI
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Dilation angle (radians).
+- card: '2'
+  fields:
+  - name: STR_LIM
+    type: F
+    width: 10
+    position: 0
+    default: '0.005'
+    desc: Minimum shear strength of material is given by STR_LIM*CVAL.
+  - name: NPLANES
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Number of jointed planes (maximum 3).
+  - name: ELASTIC
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: Flag = 1 for elastic behaviour only.
+  - name: LCCPDR
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: Loadcurve for extra cohesion for parent material (dynamic relaxation).
+  - name: LCCPT
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: Loadcurve for extra cohesion for parent material (transient).
+  - name: LCCJDR
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: Loadcurve for extra cohesion for joints (dynamic relaxation).
+  - name: LCCJT
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: Loadcurve for extra cohesion for joints (transient).
+  - name: LCSFAC
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    desc: Loadcurve giving factor on strength vs time.
+- card: '3'
+  fields:
+  - name: GMODDP
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Depth at which shear modulus (GMOD) is correct.
+  - name: PHIDP
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Depth at which angle of friction (PHI) is correct.
+  - name: CVALDP
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Depth at which cohesion value (CVAL) is correct.
+  - name: PSIDP
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Depth at which dilation angle (PSI) is correct.
+  - name: GMODGR
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Gradient at which shear modulus (GMOD) increases with depth.
+  - name: PHIGR
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Gradient at which friction angle (PHI) increases with depth.
+  - name: CVALGR
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Gradient at which cohesion value (CVAL) increases with depth.
+  - name: PSIGR
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Gradient at which dilation angle (PSI) increases with depth.
+- card: '4'
+  fields:
+  - name: DIP
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Angle of the plane in degrees below the horizontal.
+  - name: STRIKE
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Plan view angle (degrees) of downhill vector drawn on the plane.
+  - name: CPLANE
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Cohesion for shear behaviour on plane.
+  - name: FRPLANE
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Friction angle for shear behaviour on plane (degrees).
+  - name: TPLANE
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Tensile strength across plane (generally zero or very small).
+  - name: SHRMAX
+    type: F
+    width: 10
+    position: 50
+    default: 1.e20
+    desc: Max shear stress on plane (upper limit, independent of compression).
+  - name: LOCAL
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: "EQ=0: DIP and DIPANG are with respect to the global axes. \nEQ=1: DIP and DIPANG are with respect\
+      \ to the local element axes."
+remarks: '1. The joint plane orientations are defined by the angle of a "downhill vector" drawn on the
+  plane, i.e. the vector is oriented within the plane to obtain the maximum possible downhill angle. DIP
+  is the angle of this line below the horizontal. DIPANG is the plan-view angle of the line (pointing
+  down hill) measured clockwise from the global Y-axis about the global Z-axis. 2. The joint planes rotate
+  with the rigid body motion of the elements, irrespective of whether their initial definitions are in
+  the global or local axis system. 3. The full facilities of the modified Drucker Prager model for the
+  matrix material can be used – see description of Material type 193. Alternatively, to speed up the calculation,
+  the ELASTIC flag can be set to 1, in which case the yield surface will not be considered and only RO,
+  GMOD, RNU, GMODDP, GMODGR and the joint planes will be used. 4. This material type requires that the
+  model is oriented such that the z-axis is defined in the upward direction. The key parameters are defined
+  such that may vary with depth (i.e. the z-axis) 5. The shape factor for a typical soil would be 0.8,
+  but should not be pushed further than 0.75. 6. If STR_LIM is set to less than 0.005, the value is reset
+  to 0.005. 7. A correction has been introduced into the Drucker Prager model, such that the yield surface
+  never infringes the Mohr-Coulomb criterion. This means that the model does not give the same results
+  as a "pure" Drucker Prager model. 8. The load curves LCCPDR, LCCPT, LCCJDR, LCCJT allow additional cohesion
+  to be specified as a function of time. The cohesion is additional to that specified in the material
+  parameters. This is intended for use during the initial stages of an analysis to allow application of
+  gravity or other loads without cracking or yielding, and for the cracking or yielding then to be introduced
+  in a controlled manner. This is done by specifying extra cohesion that exceeds the expected stresses
+  initially, then declining to zero. If no curves are specified, no extra cohesion is applied. 9. The
+  load curve for factor on strength applies simultaneously to the cohesion and tan (friction angle) of
+  parent material and all joints. This feature is intended for reducing the strength of the material gradually,
+  to explore factors of safety. If no curve is present, a constant factor of 1 is assumed. Values much
+  greater than 1.0 may cause problems with stability. 10. Extra variables for plotting. By setting NEIPH
+  on *DATABASE_EXTENT_BI- NARY to 15, the following variables can be plotted in D3PLOT and T/HIS: Extra
+  Variable 1: mobilized strength fraction for base material Extra Variable 2: rk0 for base material Extra
+  Variable 3: rlamda for base material Extra Variable 4: crack opening strain for plane 1 Extra Variable
+  5: crack opening strain for plane 2 Extra Variable 6: crack opening strain for plane 3 Extra Variable
+  7: crack accumulated engineering shear strain for plane 1 Extra Variable 8: crack accumulated engineering
+  shear strain for plane 2 Extra Variable 9: crack accumulated engineering shear strain for plane 3 Extra
+  Variable 10: current shear utilization for plane 1 Extra Variable 11: current shear utilization for
+  plane 2 Extra Variable 12: current shear utilization for plane 3 Extra Variable 13: maximum shear utilization
+  to date for plane 1 Extra Variable 14: maximum shear utilization to date for plane 2 Extra Variable
+  15: maximum shear utilization to date for plane 3 11. Joint planes would generally be defined in the
+  global axis system if they are taken from survey data. However, the material model can also be used
+  to represent masonry, in which case the weak planes represent the cement and lie parallel to the local
+  element axes.'
+related:
+- '*CVAL'
+- '*DATABASE_EXTENT_BI'
+- '*MAT_173'
+- '*MAT_MOHR_COULOMB'

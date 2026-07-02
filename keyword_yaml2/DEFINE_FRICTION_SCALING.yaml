@@ -1,0 +1,61 @@
+keyword: '*DEFINE_FRICTION_SCALING'
+source: pydyna+manual
+purpose: Define scale factors for contact friction for the inner and outer surfaces of shell contact segments.
+  This option is currently only available for contact interfaces that have SOFT set to 2 on optional card
+  A of the *CONTACT input data. Include as many of Card 1 as desired. The next keyword ("*") card terminates
+  this input. Default friction values are used for any part ID pair that is not defined.
+cards:
+- card: '1'
+  fields:
+  - name: FSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Friction scaling ID number.  Each friction scaling definition should have a unique ID which
+      is used for output messages only.
+  - name: CID
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Contact ID.  Optional input to limit friction scaling to one contact interface with this ID
+      number.
+    link: '*DEFINE_CURVE'
+  - name: PSID
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: Part set ID.  Optional input to limit friction scaling to parts in the set
+    link: '*SET_PART'
+  - name: SCALE1
+    type: F
+    width: 10
+    position: 30
+    default: '1.0'
+    desc: Friction scale factor for the inner surface of shell segments
+  - name: SCALEO
+    type: F
+    width: 10
+    position: 40
+    default: '1.0'
+    desc: Friction scale factor for the outer surface of shell segments
+remarks: Some materials, such as fabrics, have friction coefficients on one side that differ from the
+  other side. To enable the contact friction to mimic this behavior, separate scale factors can be defined
+  for the inner and outer surface of contact segments that are attached to thin shell elements. The inner
+  and outer surfaces are defined by using the right hand rule with node numbering of the segments. Segment
+  node numbering is consistent with shell element numbering if the contact surface is defined by part
+  or part set. When modeling an airbag, the inner and outer surface may not be consistent with element
+  or segment numbering, but will depend on how the airbag is defined. When an airbag is defined using
+  the particle method (see *AIRBAG_PARTICLE), then the SCALEO parameter will scale the friction on the
+  inner surface of the bag, and SCALEI will scale the outer surface. When defined by control volumes (see
+  *AIRBAG), the SCALEI parameter will scale friction on the inner surface of the bag and SCALEO the scale
+  the outer surface. This option is compatible with all other options to define the friction coefficients
+  as the scale factors are applied after the Coulomb coefficient, μc, has been calculated.
+related:
+- '*AIRBAG_PARTICLE'
+- '*CONTACT'
+- '*DEFINE_CURVE'
+- '*DEFINE_FRICTION'
+- '*SET_PART'

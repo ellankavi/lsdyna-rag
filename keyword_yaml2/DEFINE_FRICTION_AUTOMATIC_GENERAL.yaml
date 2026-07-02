@@ -1,0 +1,112 @@
+keyword: '*DEFINE_FRICTION_AUTOMATIC_GENERAL'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Identification number. Only one table is allowed
+  - name: FS_D
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Default value of the static coefficient of friction. The frictional coefficient is assumed to
+      be dependent on the relative V of the surface in the contact. Default values are used when part
+      pair are undefined
+  - name: FD_D
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Default value of the dynamic coefficient of friction. The frictional coefficient is assumed
+      to be dependent on the relative velocity V of the surfaces in contact. Default values are used when
+      part pair are undefined
+  - name: DC_D
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Default value of the exponential decay coefficient. The frictional coefficient is assumed to
+      be dependent on the relative velocity V of the surfaces in contact. Default values are used when
+      part pair are undefined
+  - name: VC_D
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Default value of the coefficient for viscous friction. This is necessary to limit the friction
+      force to a maximum. A limiting force is computed F=VC*Acont. Acont being the area of the segment
+      contacted by the node in contact. The suggested value for VC is to use the yield stress in shear
+      VC=sigma/SQRT(3.0). Where sigma is the yield stress of the contacted material.Default values are
+      used when part pair are undefined
+  - name: ICNEP
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag to check for non-existing parts, or part sets (PIDi, PIDj) on Card 2.\nEQ.0:\tExistence\
+      \ of parts or part sets is checked,and an error occurs when any is missing(default).\nEQ.1 : Existence\
+      \ of parts or part sets is checked and lines with non - existent parts will be ignored.."
+- card: '2'
+  fields:
+  - name: PID_I
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID I.
+    link: '*PART'
+  - name: PID_J
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Part ID J.
+    link: '*PART'
+  - name: FS_IJ
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Static coefficient of friction between parts I and J.
+  - name: FD_IJ
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Dynamic coefficient of friction between parts I and J.
+  - name: DC_IJ
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Exponential decay coefficient between parts I and J.
+  - name: VC_IJ
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Viscous friction between parts I and J.
+  - name: PTYPEI
+    type: A
+    width: 10
+    position: 60
+    default: none
+    desc: EQ:"PSET" when PTYPEI or PTYPEJ refers to a set_part.
+  - name: PTYPEJ
+    type: A
+    width: 10
+    position: 70
+    default: none
+    desc: EQ:"PSET" when PTYPEI or PTYPEJ refers to a set_part.
+remarks: ''
+related:
+- '*PART'

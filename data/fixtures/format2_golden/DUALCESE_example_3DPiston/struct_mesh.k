@@ -1,6 +1,6 @@
 *KEYWORD
 *TITLE
-$#   title
+$# title
 LS-DYNA keyword deck by LS-PrePost
 *BOUNDARY_SPC_SET_BIRTH_DEATH
 $#    nsid       cid      dofx      dofy      dofz     dofrx     dofry     dofrz
@@ -13,7 +13,7 @@ $#    nsid       cid      dofx      dofy      dofz     dofrx     dofry     dofrz
 $#   birth     death
      0.000     0.000
 *SET_NODE_LIST_TITLE
-NODESET(SPC)         2
+NODESET(SPC) 2
 $#     sid       da1       da2       da3       da4    solver
          2     0.000     0.000     0.000 0.000MECH
 $#    nid1      nid2      nid3      nid4      nid5      nid6      nid7      nid8

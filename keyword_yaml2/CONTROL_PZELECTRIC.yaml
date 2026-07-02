@@ -1,0 +1,62 @@
+keyword: '*CONTROL_PZELECTRIC'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: SOLVER
+    type: I
+    width: 10
+    position: 0
+    default: '11'
+    options:
+    - '11'
+    - '12'
+    desc: "Piezoelectric solver type:\nEQ.11:\tDirect solver\nEQ.12 : Diagonal scaling conjugate gradient\
+      \ iterative, recommended for MPP for better scalability"
+  - name: MSGITR
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Output iteration message level for SOLVER = 12:\nEQ.0:\tNo output(default)\nEQ.1 : Summary\
+      \ information"
+  - name: MAXITR
+    type: I
+    width: 10
+    position: 20
+    default: '500'
+    desc: "Maximum number of iterations for SOLVER = 12.\nEQ.0:\tUse default value 100."
+  - name: ABSTOL
+    type: F
+    width: 10
+    position: 30
+    default: '1.0E-20'
+    desc: "Absolute convergence tolerance, for SOLVER =12.\nEQ.0.0:\tUse default value 10 - 20."
+  - name: RELTOL
+    type: I
+    width: 10
+    position: 40
+    default: 1E-10
+    desc: "Relative convergence tolerance, for SOLVER = 12.\nEQ.0.0:\tUse default value 10 - 10."
+  - name: NDTRFK
+    type: I
+    width: 10
+    position: 50
+    default: '1'
+    desc: "Reform the dielectric stiffness matrix for every NDTRFK time steps. \nLT.0:\tCurve |NDTRFK\
+      \ | defines the stiffness reformation time step as a function of time."
+  - name: EPZMSG
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: "Flag to determine if electric flux and electric field at the element center of piezoelectric\
+      \ material is output to d3plot:\nEQ.0:\tNo electric flux or electric field output to d3plot\nEQ.1\
+      \ : x, y,and z strain slots in d3plot store the electric flux along the x, y,and z directions, respectively.xy,\
+      \ yz,and zx strain slots in d3plot store the electric field along the x, y,and z directions, respectively"
+remarks: ''
+related: []

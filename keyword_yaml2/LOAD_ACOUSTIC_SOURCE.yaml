@@ -1,0 +1,79 @@
+keyword: '*LOAD_ACOUSTIC_SOURCE'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: NID/SSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: 'Node ID of the acoustic point source for SRCTYP = 1 and 5.
+
+      Segment set ID of structural faces on the external fluid-structure boundary exposed to the acoustic
+      wave source for SRCTYP = 11 and 12'
+  - name: SRCTYP
+    type: I
+    width: 10
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '5'
+    - '11'
+    - '12'
+    desc: "Acoustic source type:\nEQ.1:\tHarmonic nodal point source.DATA1, DATA2,and LCID define the\
+      \ harmonic nodal source strength Q;\n the phase angle of the nodal source strengthand frequency\
+      \ variation for a point source at node NID.\nEQ.5 : Transient nodal point source.DATA1 and LCID\
+      \ define the transient nodal source strength(Q) and temporal variation for a point source at node\
+      \ NID.\nEQ.11 : Harmonic plane wave : DATA1 and LCID define the magnitude and frequency variation\
+      \ for a harmonic plane wave with direction cosines given in\n DATA2, DATA3,and DATA4.SSID is the\
+      \ segment set ID of the external structural(coupled) surface.\nEQ.12 : Harmonic spherical wave.DATA1,\
+      \ DATA5,and LCID define the magnitude, reference radiusand frequency variation for\n a harmonic\
+      \ spherical wave centered at coordinates x_0, y_0,and z_0 specified with DATA2, DATA3,and DATA4.SSID\
+      \ is the segment set ID of the external structural(coupled) surface\n."
+  - name: LCID
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Load curve ID of curve specifying the variation of the load with frequency or time. If LCID
+      is undefined, then the loading is constant.
+    link: '*DEFINE_CURVE'
+  - name: DATA1
+    type: F
+    width: 10
+    position: 30
+    default: '1.0'
+    desc: "SRCTYP.EQ.1:\tMagnitude of the harmonic nodal source strength\nSRCTYP.EQ.5:\tMagnitude of the\
+      \ transient nodal source strength\nSRCTYP.EQ.11:\tPressure of the harmonic plane wave\nSRCTYP.EQ.12:\t\
+      Pressure of the harmonic spherical wave."
+  - name: DATA2
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: "SRCTYP.EQ.1:\tPhase angle of the nodal source strength in radians\nSRCTYP.EQ.11:\tDirection\
+      \ cosine\nSRCTYP.EQ.12:\tx coordinate of center of spherical wave."
+  - name: DATA3
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: "SRCTYP.EQ.11:\tDirection cosine\nSRCTYP.EQ.12:\ty coordinate of center of spherical wave."
+  - name: DATA4
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: "SRCTYP.EQ.11:\tDirection cosine\nSRCTYP.EQ.12:\tz coordinate of center of spherical wave."
+  - name: DATA5
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: For SRCTYP = 12, reference radius, where the pressure equals .
+remarks: ''
+related:
+- '*DEFINE_CURVE'

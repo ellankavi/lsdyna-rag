@@ -1,0 +1,147 @@
+keyword: '*DEFINE_CURVE_TRIM'
+source: pydyna+manual
+purpose: 'Define curves and controls for sheet blank trimming in sheet metal forming. This keyword can
+  also be used to define mesh adaptivity along a curve within a band prior to the start of a simulation,
+  using the variable TCTOL in this keyword and *CONTROL_ADAPTIVE_CURVE. NOTE: The option NEW was replaced
+  by 2D starting in Revision 115518.'
+cards:
+- card: '1'
+  fields:
+  - name: TCID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: ID number for trim curve. A unique number has to be defined.
+  - name: TCTYPE
+    type: I
+    width: 10
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    desc: 'Trim curve type:
+
+      EQ.1: digitized curve provided,
+
+      EQ.2: IGES trim curve.'
+  - name: '-'
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: .
+  - name: '-'
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: 'ID of vector (*DEFINE_VECTOR) giving direction of projection for trim curve.
+
+      EQ. 0: default vector (0,0,1) is used. Curve is defined in the global xy plane, and projected onto
+      mesh in global z-direction to define trim line.'
+  - name: TCTOL
+    type: F
+    width: 10
+    position: 40
+    default: '0.25'
+    desc: Tolerance limiting size of small elements created during trimming (default = 0.25)
+- card: '2'
+  fields:
+  - name: CX
+    type: F
+    width: 20
+    position: 0
+    default: '0.0'
+    desc: x-coordinate of trim curve Defined if and only if TCTYPE=1.
+  - name: CY
+    type: F
+    width: 20
+    position: 20
+    default: '0.0'
+    desc: y-coordinate of trim curve Defined if and only if TCTYPE=1.
+- card: '3'
+  fields:
+  - name: FILENAME
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: Name of IGES database containing trim curve(s). Defined if and only if TCTYPE=2.
+remarks: 1. IGES Trim Curve. Only IGES entities 110 and 106 are supported when using TCTYPE = 2. The eZ-Setup
+  for trimming function ensures correct IGES files are written for a trimming simulation. 2. Trim Curve
+  Requirements. Enclosed trimming curves (same start and end points) are required for all options. Also,
+  for each enclosed trimming curve, only one curve segment is acceptable for the option 3D; while several
+  curve segments are acceptable with the option 2D. Curves can be manipulated through the Merge and break
+  features in LS-PrePost4.0, found under Curve/Merge (always select piecewise under Merge) and break.
+  For 3D trimming, trim curves need to be sufficiently close to the part. Trim curves can be processed
+  using curve projection onto the mesh in LS-PrePost. This feature is accessible under GeoTol/Project/Closest
+  Proj/Project to Element/By Part. Using a double precision LS-DYNA executable may also help in this situation.
+  For the option 2D, Revision 68643 and later releases enable trimming of a part where trim lines go beyond
+  the part boundary. This is illustrated in Figure 16-29. 3. Order of Trimming. This keyword in combination
+  with *ELEMENT_TRIM trims the requested parts before a job starts (pre-trimming). This combination can
+  also handle an adaptive mesh. If the keyword *ELEMENT_TRIM is not included, the parts are trimmed after
+  the job is terminated (post-trimming). 4. TCTOL. The trimming tolerance TCTOL limits the size of the
+  smallest element created during trimming. A value of 0.0 places no limit on element size. A value of
+  0.5 restricts new elements to be at least half of the size of the parent element. A value of 1.0 allows
+  no new elements to be generated, only repositioning of existing nodes to lie on the trim curve. A negative
+  tolerance value activates "simple" trimming, where entire elements are removed, leaving a jagged edge.
+  5. Mesh Refinement along the Trim Curve for Shell Elements. When large elements are along the trim curve,
+  the blank mesh can be pre-adapted along the trim curve before trimming by adding the keyword *CONTROL_ADAP-
+  TIVE_CURVE for a better quality trim edge. Care should be taken when using this keyword since an excessive
+  number of elements can be created when setting the fields. Note that this keyword can only be used for
+  shell elements. The variable TCTOL can be used to control the mesh refinement along a curve when used
+  together with *CONTROL_ADAPTIVE_CURVE. In this scenario, it is the distance of the entire refinement
+  width. The mesh will be refined in the beginning of the simulation. This method offers greater control
+  on the number of elements to be generated during mesh refinement. A detailed description and example
+  are provided under the manual section under *CONTROL_- ADAPTIVE_CURVE. Sometimes it is helpful to conduct
+  a check of the trimmed mesh along the edge in the same trimming input deck using the keyword *CONTROL_CHECK_-
+  SHELL. This is especially useful for the next continued process simulation. For detailed usage, see
+  that manual page. 6. Seed Nodes. A seed node is used to define which side of the drawn panel will be
+  kept after trimming. With the frequent application of adaptive remeshing, the seed node for trimming
+  is often unknown until the draw forming is complete. When NSEEDi is negative, an extra node unrelated
+  to the blank and tools can be used as the seed node, enabling simulating a trimming process independent
+  of the previous process simulation results. The extra node can be defined using keyword *NODE. If the
+  seed node is too far away from the blank, it will be projected onto the blank and the new position will
+  be used as the seed node. Typically, this node can be selected from the stationary tool in its home
+  position. Selecting a seed node is quite easy in Trimming process of LS-PrePost4.0 eZSetup for metal
+  forming application. A partial keyword input example for the trimming of a double-attached NUMISHEET2002
+  fender outer with the option 2D is listed below, where a 2D trimming is performed with IGES file doubletrim.iges
+  in the global Z-axis, with two nodes of negative ID 43356 and 18764 assigned to the variables NSEED1
+  and NSEED2, respectively. The two seed nodes are defined off the stationary lower post and do not necessarily
+  need to be a part of the post as shown in Figure 16-25. The drawn panels in the wire frame are shown
+  in Figure 16-26, along with the thickness/thinning contour (Figure 16-27). In Figure 16-28, the drawn
+  panels are trimmed and separated. 0.000
+related:
+- '*CONTROL_ADAP'
+- '*CONTROL_ADAPTIVE_CURVE'
+- '*CONTROL_CHECK_SHELL'
+- '*CONTROL_FORMING_TRIMMING_SOLID_REFINEMENT'
+- '*CONTROL_FORMING_TRIM_MERGE'
+- '*CONTROL_OUTPUT'
+- '*CONTROL_SHELL'
+- '*CONTROL_TERMINATION'
+- '*DATABASE_BINARY_D3PLOT'
+- '*DATABASE_EXTENT_BINARY'
+- '*DATABASE_XXX'
+- '*DEFINE_CURVE_TRIM_2D'
+- '*DEFINE_CURVE_TRIM_3D'
+- '*DEFINE_TRIM_SEED_POINT_COORDINATES'
+- '*DEFINE_VECTOR'
+- '*ELEMENT_TRIM'
+- '*END'
+- '*INCLUDE_TRIM'
+- '*INITIAL_STRAIN_SHELL'
+- '*INITIAL_STRESS_SHELL'
+- '*INTER'
+- '*INTERFACE_COMPENSATION_3D'
+- '*INTERFACE_SPRINGBACK_LSDYNA'
+- '*MAT_3'
+- '*MAT_PIECEWISE_LINEAR_PLASTICITY'
+- '*NODE'
+- '*PARAMETER_EXPRESSION'
+- '*PART'
+- '*SECTION_S'
+- '*SECTION_SHELL'
+- '*SET_PART_LIST'

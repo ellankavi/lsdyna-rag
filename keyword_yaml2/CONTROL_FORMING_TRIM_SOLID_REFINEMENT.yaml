@@ -1,0 +1,32 @@
+keyword: '*CONTROL_FORMING_TRIM_SOLID_REFINEMENT'
+source: pydyna+manual
+purpose: Activate adaptive refinement along the trim curve for trimming a multilayered sandwiched part.
+cards:
+- card: '1'
+  fields:
+  - name: IREFINE
+    type: I
+    width: 10
+    position: 0
+    default: '1'
+    desc: "A flag to activate the adaptive trimming of a multi-layer sandwiched part. Currently setting\
+      \ this to either 0 or 1 will turn on the adaptive trimming.\nEQ.1:\tActivate the adaptive trimming."
+  - name: ILEVEL
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Adaptive refinement level.  Currently setting this variable to any integer other than 0 will\
+      \ refine the mesh one level down along the trim curve.\nEQ.0:\tno refinement\nEQ.1 : refine one\
+      \ level down."
+remarks: ''
+related:
+- '*CONTROL_FORMING_TRIMMING'
+- '*DEFINE_CURVE_TRIM_NEW'
+- '*DEFINE_TRIM_SEED_POINT_COORDINATES'
+- '*DEFINE_VECTOR_TITLE'
+- '*INCLUDE_TRIM'
+- '*SET_PART_LIST'

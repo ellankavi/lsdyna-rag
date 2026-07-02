@@ -1,0 +1,285 @@
+keyword: '*RIGIDWALL_GEOMETRIC_CYLINDER_DEFORM_MOTION_DISPLAY'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Optional Rigidwall ID.
+  - name: TITLE
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: Ridigwall id descriptor. It is suggested that unique descriptions be used.
+- card: '2'
+  fields:
+  - name: NSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "Node set ID containing tracked nodes, see *SET_NODE_OPTION.\n EQ.0: all nodes are tracked with\
+      \ respects to the rigid wall."
+    link: '*SET_NODE'
+  - name: NSIDEX
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Node set ID containing nodes that exempted as tracked nodes, see *SET_NODE_OPTION.
+    link: '*SET_NODE'
+  - name: BOXID
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: If defined, only nodes in box are included as tracked nodes for the rigid wall.
+    link: '*DEFINE_BOX'
+  - name: BIRTH
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Birth time of rigid wall.  The time values of the load curves that control the motion of the
+      wall are offset by the birth time.
+  - name: DEATH
+    type: F
+    width: 10
+    position: 40
+    default: '1.0E+20'
+    desc: Death time of rigid wall.  At this time the wall is deleted from the calculation
+- card: '3'
+  fields:
+  - name: XT
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: x-coordinate of tail of any outward drawn normal vector, n, originating on wall (tail) and terminating
+      in space (head).
+  - name: YT
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: y-coordinate of tail of normal vector n.
+  - name: ZT
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: z-coordinate of tail of normal vector n.
+  - name: XH
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: x-coordinate of head of normal vector n.
+  - name: YH
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: y-coordinate of head of normal vector n.
+  - name: ZH
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: z-coordinate of head of normal vector n.
+  - name: FRIC
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: 'Coulomb friction coefficient, except as noted below:
+
+      EQ.0.0: Frictionless sliding when in contact,
+
+      EQ.1.0: No sliding when in contact'
+- card: '4'
+  fields:
+  - name: RADCYL
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Radius of cylinder.
+  - name: LENCYL
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Length of cylinder. Only if a value larger than zero is specified is a finite length is assumed.
+  - name: NSEGS
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Number of subsections
+- card: '5'
+  fields:
+  - name: VL
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Distance from the Cylinder base
+  - name: HEIGHT
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Section height
+- card: '6'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Coordinates of a point in the local xz-plane, see Remark 1.
+  - name: YP
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Coordinates of a point in the local xz-plane, see Remark 1.
+  - name: ZP
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Coordinates of a point in the local xz-plane, see Remark 1.
+  - name: NL
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Number of auto-generated elements in the longitudinal direction. If DISPLAY option is not used,
+      NL will be ignored. See Remark 2.
+  - name: NARC
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Number of auto-generated elements in the circumferential direction. If DISPLAY option is not
+      used, NARC will be ignored.
+  - name: NR
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Number of auto-generated elements in the radius direction. If DISPLAY option is not used, NR
+      will be ignored.
+- card: '7'
+  fields:
+  - name: LCIDR
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Curve ID to describe the change of the radius over time.
+    link: '*DEFINE_CURVE'
+  - name: LCIDA
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Curve ID to describe the change of the rotation in radians about the local x-axis over time.
+    link: '*DEFINE_CURVE'
+  - name: LCIDB
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "Curve ID to describe the change of the bending curvature over time. Bending occurs \nin the\
+      \ local xz-plane with the center of the bending lying on the negative side of the local x-axis."
+    link: '*DEFINE_CURVE'
+  - name: LCIDG
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Curve ID to describe the change of the rotation in radians about the local z-axis over time.
+    link: '*DEFINE_CURVE'
+- card: '8'
+  fields:
+  - name: LCID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Stonewall motion curve number, see *DEFINE_CURVE.
+    link: '*DEFINE_CURVE'
+  - name: OPT
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Type of motion:
+
+      EQ.0: velocity specified,
+
+      EQ.1: displacement specified.'
+  - name: VX
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: x-direction cosine of velocity/displacement vector.
+  - name: VY
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: y-direction cosine of velocity/displacement vector.
+  - name: VZ
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: z-direction cosine of velocity/displacement vector.
+- card: '9'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Unique part ID for moving geometric rigid wall.  If zero, a part ID will be set that is larger
+      than the maximum of all user defined part IDs.
+    link: '*PART'
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: '1.0E-09'
+    desc: Density of rigid wall.
+  - name: E
+    type: F
+    width: 10
+    position: 20
+    default: '1.0E-04'
+    desc: Youngs modulus.
+  - name: PR
+    type: F
+    width: 10
+    position: 30
+    default: '0.30'
+    desc: Poissons ratio.
+remarks: ''
+related:
+- '*DEFINE_BOX'
+- '*DEFINE_CURVE'
+- '*PART'
+- '*SET_NODE'
+- '*SET_NODE_OPTION'

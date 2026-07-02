@@ -1,0 +1,192 @@
+keyword: '*BOUNDARY_PRESCRIBED_MOTION_EDGE_UVW'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: TYPEID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: parametric edge ID (EID in *IGA_EDGE_UVW)
+  - name: DOF
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '-4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    - '-8'
+    - '9'
+    - '-9'
+    - '10'
+    - '-10'
+    - '11'
+    - '-11'
+    - '12'
+    desc: 'Applicable degrees-of-freedom:
+
+      EQ.0: Not valid, please use any of the other available options,
+
+      EQ.1: x-translational DOF,
+
+      EQ.2: y-translational DOF,
+
+      EQ.3: z-translational DOF,
+
+      EQ.4: translational motion only in direction given by the VID. Movement on plane normal to the vector
+      is permitted,
+
+      EQ.-4: Same as 4, except translation on the plane normal to the vector is NOT permitted,
+
+      EQ.5: x-rotational DOF,
+
+      EQ.6: y-rotational DOF,
+
+      EQ.7: z-rotational DOF,
+
+      EQ.8: rotational motion about an axis which is passing through the center-of-gravity of the node,
+      node set, or rigid body and is parallel to vector VID.  Rotation about the normal axes is permitted,
+
+      EQ.-8:rotational motion about an axis which is passing through the center-of-gravity of the node
+      or node set and is parallel to vector VID.  Rotation about the normal axes is not permitted.  This
+      option does not apply to rigid bodies.,
+
+      EQ.9: y/z DOF for node rotating about the x-axis at location (OFFSET1,OFFSET2) in the yz-plane,
+      point (y,z). Radial motion is NOT permitted,
+
+      EQ.-9: Same as 9, except radial motion is permitted,
+
+      EQ.10: z/x DOF for node rotating about the y-axis at location (OFFSET1,OFFSET2) in the zx-plane,
+      point(z,x). Radial motion is NOT permitted,
+
+      EQ.-10:Same as  10, except radial motion is permitted,
+
+      EQ.11: x/y DOF for node rotating about the z-axis at location (OFFSET1,OFFSET2) in the xy-plane,
+      point (x,y). Radial motion is NOT permitted,
+
+      EQ.-11: Same as 11, except radial motion is permitted.
+
+      EQ.12: Translational motion in direction given by the normals to the segments. Applicable to SET_SEGMENT
+      option only'
+  - name: VAD
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    desc: "Velocity/Acceleration/Displacement flag:\nEQ.0: velocity(rigid bodies and nodes),\nEQ.1: acceleration(nodes\
+      \ only),\nEQ.2: displacement(rigid bodies and nodes).\nEQ.3: velocity versus displacement(rigid\
+      \ bodies), \nEQ.4: relative displacement(rigid bodies only)"
+  - name: LCID
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: 'Curve ID or function ID to describe motion value as a function of time; see *DEFINE_CURVE,
+      *DEFINE_CURVE_FUNCTION, or *DEFINE_FUNCTION.  If LCID refers to *DEFINE_FUNCTION, the function has
+      four arguments: time and x, y and z coordinates of the node or rigid body, such as f(t,x,y,z)=10.0×t+max⁡(x-100,0.).
+      If VAD = 2, the function has one argument which is time, such as f(t)=10.0×t (see Remark 2). See
+      BIRTH below.'
+  - name: SF
+    type: F
+    width: 10
+    position: 40
+    default: '1.0'
+    desc: Load curve scale factor (default=1.0).
+  - name: VID
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Vector ID for DOF values of 4 or 8, see *DEFINE_VECTOR.
+    link: '*DEFINE_VECTOR'
+  - name: DEATH
+    type: F
+    width: 10
+    position: 60
+    default: '1.0E+28'
+    desc: Time imposed motion/constraint is removed (default=1.0E+28).
+  - name: BIRTH
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: Time imposed motion/constraint is activated (default=0.0).
+- card: '2'
+  fields:
+  - name: OFFSET1
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Offset for DOF types 9-11 (y, z, x direction).
+  - name: OFFSET2
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Offset for DOF types 9-11 (z, x, y direction.)
+  - name: LRB
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: lead rigid body for measuring the relative displacement.
+  - name: NODE1
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: Optional orientation node, n1, for relative displacement.
+    link: '*NODE'
+  - name: NODE2
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: Optional orientation node, n2, for relative displacement.
+    link: '*NODE'
+- card: '3'
+  fields:
+  - name: FORM
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "Formulation type:\nEQ.0:\tPenalty method"
+  - name: SFD
+    type: F
+    width: 10
+    position: 10
+    default: '1.0'
+    desc: Scale factor for displacement penalty stiffness
+  - name: SFR
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: Scale factor for rotational penalty stiffness.
+remarks: ''
+related:
+- '*DEFINE_CURVE'
+- '*DEFINE_CURVE_FUNCTION'
+- '*DEFINE_FUNCTION'
+- '*DEFINE_VECTOR'
+- '*IGA_EDGE_UVW'
+- '*NODE'

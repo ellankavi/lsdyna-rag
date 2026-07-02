@@ -1,0 +1,87 @@
+keyword: '*ICFD_CONTROL_FSI'
+source: pydyna+manual
+purpose: This keyword modifies default values for the fluid-structure interaction coupling algorithm.
+cards:
+- card: '1'
+  fields:
+  - name: OWC
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Indicates the coupling direction to the solver.\nEQ.0:\tTwo - way coupling.Loads and displacements\
+      \ are transferred across the FSI interface and the full non - linear problem is solved.Weak FSI\
+      \ coupling when coupled to explicit mechanical solver, strong FSI coupling when coupled to implicit\
+      \ mechanical solver.\nEQ.1 : One - way coupling.The solid mechanics solver transfers displacements\
+      \ to the fluid solver.\nEQ.2 : One - way coupling.The fluid solver transfers stresses to the solid\
+      \ mechanics solver.\nEQ.3 : Two - way coupling.Forces weak coupling(no sub - stepping) with implicit\
+      \ mechanical solver."
+  - name: BT
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Birth time for the FSI coupling. Before BT the fluid solver will not pass any loads to the structure
+      but it will receive displacements from the solid solver.
+  - name: DT
+    type: F
+    width: 10
+    position: 20
+    default: 1.0E28
+    desc: Death time for the FSI coupling. After DT the fluid solver will not trans# fer any loads to
+      the solid solver but it will continue to deform with the solid.
+  - name: IDC
+    type: F
+    width: 10
+    position: 30
+    default: '0.25'
+    desc: Interaction detection coefficient.
+  - name: LCIDSF
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: "Optional load curve ID to apply a scaling factor on the forces transferred to the solid :\n\
+      \ GT.0: Load curve ID function of iterations.\n LT.0: Load curve ID function of time."
+    link: '*DEFINE_CURVE'
+  - name: XPROJ
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Projection of the nodes of the CFD domain that are at the FSI interface onto the structural
+      mesh.
+
+      EQ.0:No projection
+
+      EQ.1:Projection'
+- card: '2'
+  fields:
+  - name: NSUB
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Optional limit on the number of FSI fluid subiterations. This avoids the sometimes unneeded
+      excessive number of FSI subiterations when the fluid and very light structures (like parachutes)
+      develop a resonance-like mode inside the FSI subiterations (coupling iterations)
+remarks: '1. Detecting Fluid-Solid Interaction. One of the criteria to automatically detect the fluid
+  and solid surfaces that will interact in FSI problems is the distance d between a fluid (solid) node
+  and a solid (fluid) element, respectively: d≤IDC × min(h, H) , where h is the size of the fluid mesh,
+  H is the size of the solid mechanics mesh, and IDC is a detection coefficient criteria with IDC = 0.25
+  by default. In the majority of cases, this default value is sufficient to ensure FSI interaction. However,
+  it can happen in special cases that the fluid and solid geometries have curvatures that differ too much
+  (such as pipe flows in conjugate heat d H h Fluid Nodes Solid Nodes Figure 0-1. Geometry of FSI contact.
+  transfer applications). In such cases, a bigger IDC value may be needed. This flag should be handled
+  with care. 2. Rotation and Projection of Nodes. XPROJ = 1 is recommended for cases with rotation.'
+related:
+- '*DEFINE_CURVE'
+- '*ICFD'

@@ -1,0 +1,137 @@
+keyword: '*LSO_DOMAIN'
+source: pydyna+manual
+purpose: This command provides a way to specify variables on a subset of the domain for a given solver.
+  This domain can be a subset of the mesh used by that solver, a set of output points created with *LSO_POINT_SET,
+  or a set of objects created with *LSO_- ID_SET. The frequency and duration of the output for any given
+  domain is determined by each *LSO_TIME_SEQUENCE card that references this *LSO_DOMAIN card. Note that
+  for the single-precision version of LS-DYNA, the only allowed value of SOLVER_- NAME = MECH.
+cards:
+- card: '1'
+  fields:
+  - name: DOMAIN_TYPE
+    type: A
+    width: 20
+    position: 0
+    default: ROGO
+    options:
+    - ROGO
+    - CIRCUIT
+    - THIST_POINT
+    - TRACER_POINT
+    - NODE
+    - PART
+    - SEGMENT
+    - SURF_NODE
+    - SURF_ELEMENT
+    - VOLUME_ELEMENT
+    - SURFACE_PART
+    - VOLUME_PART
+    desc: The type of domain for which LSO output may be generated.Accepted entries so far are 'thist_point'
+- card: '2'
+  fields:
+  - name: SOLVER_NAME
+    type: A
+    width: 20
+    position: 0
+    default: MECH
+    options:
+    - MECH
+    - EM
+    - CESE
+    - ICFD
+    desc: "Selects the solver from which data is output on this domain.\n\tAccepted entries so far are\
+      \ 'em', 'cese' and 'icfd'."
+- card: '3'
+  fields:
+  - name: OUTID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: LSO domain ID associated with this domain, and used by *LSO_TIME_SEQUENCE cards.
+  - name: REFID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: ' Support set ID. This can be a set defined by a *SET card, a *LSO_ID_SET, card, or a *LSO_POINT_SET
+      card. Unless OVERRIDE is specified,this set must be of the same type as DOMAIN_TYPE.'
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: UNUSED.
+  - name: REDUCT
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: " A function that operates on the entire domain and returns a single \n value for scalar variables,\
+      \ three values for vector variables, or 6 \n values for symmetric tensor variables. For REDUCT=range,\
+      \ the \n number of returned values doubles. The following are the supported \n functions: \n EQ.BLANK:\
+      \ no reduction (default) \n EQ.none: Same as above \n EQ.avg: the average by component \n EQ.average:\
+      \ Same as above \n EQ.min: the minimum by component \n EQ.minimum: Same as above \n EQ.max: the\
+      \ maximum by component \n EQ.maximum: Same as above \n EQ.maximum: Same as above \n EQ.range: the\
+      \ minimum by component followed by the maximum by component."
+- card: '4'
+  fields:
+  - name: OUTID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: LSO domain ID associated with this domain, and used by *LSO_TIME_SEQUENCE cards.
+  - name: REFID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: ' Support set ID. This can be a set defined by a *SET card, a *LSO_ID_SET, card, or a *LSO_POINT_SET
+      card. Unless OVERRIDE is specified,this set must be of the same type as DOMAIN_TYPE.'
+  - name: OVERRIDE
+    type: I
+    width: 10
+    position: 20
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    desc: "If non-zero, then REFID is interpreted as: \n .EQ.1: a PART set for SOLVER_NAME \n EQ.2: a\
+      \ PART set of volume parts created with a *LSO_ID_SET card (volume parts are defined with *MESH_VOLUME\
+      \ cards).\n EQ.3: a PART set of surface parts created with a *LSO_ID_SET card (surface parts are\
+      \ defined with *MESH_SURFACE_ELEMENT cards). \n EQ.4: a set of segment sets created with a *LSO_ID_SET\
+      \ card."
+  - name: REDUCT
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: " A function that operates on the entire domain and returns a single \n value for scalar variables,\
+      \ three values for vector variables, or 6 \n values for symmetric tensor variables. For REDUCT=range,\
+      \ the \n number of returned values doubles. The following are the supported \n functions: \n EQ.BLANK:\
+      \ no reduction (default) \n EQ.none: Same as above \n EQ.avg: the average by component \n EQ.average:\
+      \ Same as above \n EQ.min: the minimum by component \n EQ.minimum: Same as above \n EQ.max: the\
+      \ maximum by component \n EQ.maximum: Same as above \n EQ.maximum: Same as above \n EQ.range: the\
+      \ minimum by component followed by the maximum by component."
+- card: '5'
+  fields:
+  - name: VARIABLE_NAME
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: Either the name of a single output variable or a variable group. If no names are given, then
+      no output occurs.
+remarks: '1. Supported choices for VARIABLE_NAME are listed by DOMAIN_TYPE for each SOLVER_NAME in a separate
+  document. This document (LSO_VARIABLES.TXT) is created by running the command: LS-DYNA print_lso_doc.
+  The following table shows a sample of the point output variables available when DOMAIN_TYPE = THIST_POINT:'
+related:
+- '*LSO_ID_SET'
+- '*LSO_POINT_SET'
+- '*LSO_TIME_SEQUENCE'
+- '*MESH_SURFACE_ELEMENT'
+- '*MESH_VOLUME'
+- '*SET'

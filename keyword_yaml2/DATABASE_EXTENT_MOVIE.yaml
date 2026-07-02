@@ -1,0 +1,50 @@
+keyword: '*DATABASE_EXTENT_MOVIE'
+source: pydyna+manual
+purpose: Control the content written to the MOVIE databases. See movie option on *DATABASE manual entry.
+cards:
+- card: '1'
+  fields:
+  - name: VTYPE
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    desc: 'Variable type:
+
+      EQ.0: node,
+
+      EQ.1: brick
+
+      EQ.2: beam,
+
+      EQ.3: shell,
+
+      EQ.4: thick shell.'
+  - name: COMP
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: 'Component number ID. For the corresponding VTYPE, integer components from the following tables
+      can be chosen:
+
+      VTYPE.EQ.0: Table 9.1,
+
+      VTYPE.EQ.1: Table 9.2,
+
+      VTYPE.EQ.2: not supported,
+
+      VTYPE.EQ.3: Table 9.3,
+
+      VTYPE.EQ.4: not supported.
+
+      Please see keyword manual 9.12-9.15.'
+remarks: ''
+related:
+- '*DATABASE'

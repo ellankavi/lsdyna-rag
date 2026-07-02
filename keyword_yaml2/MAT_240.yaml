@@ -1,0 +1,269 @@
+keyword: '*MAT_240'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number or label must be specified.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: ROFLG
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: Flag for whether density is specified per unit area or volume. ROFLG=0 specified density per
+      unit volume (default), and ROFLG=1 specifies the density is per unit area for controlling the mass
+      of cohesive elements with an initial volume of zero.
+  - name: INTFAIL
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: "The number of integration points required for the cohesive element to be deleted. The value\
+      \ of INTFAIL may range from 1 to 4 with 1 the recommended value.\nLT.0.0:\tEmploys a Newton - Cotes\
+      \ integration scheme. The element will be deleted when | INTFAIL | integration points have failed.\n\
+      EQ.0.0 : Employs a Newton - Cotes integration scheme. The element will not be deleted even if it\
+      \ satisfies the failure criterion.\nGT.0.0 : Employs a Gauss integration scheme. The element will\
+      \ be deleted when INTFAIL integration points have failed."
+  - name: EMOD
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Young’s modulus of the material (Mode I). It is a curve ID if the THERMAL keyword option is
+      used. It is a function ID if the FUNCTIONS keyword option is used.
+  - name: GMOD
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: The shear modulus of the material (Mode II). Curve ID for THERMAL keyword option. GMOD is a
+      function ID for the FUNCTIONS keyword option
+  - name: THICK
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: 'GT.0.0: Cohesive thickness. LE.0.0: Initial thickness is calculated from nodal coordinates.'
+  - name: INICRT
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: "Yield and damage initiation criterion:\nEQ.0.0:\tquadratic nominal stress(default)\nEQ.1.0\
+      \ : maximum nominal stress.\nEQ.2.0:\tmaximum nominal stress ( same as INICRT=1.0). Additionally\
+      \ flags outputting the maximum strain as history variable #15\nLT.0.0: mixed mode with flexible\
+      \ exponent | INICRT |"
+- card: '2'
+  fields:
+  - name: G1C_0
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: 'GT 0.0: Energy release rate GIC in Mode I. LE. 0.0: Lower bound value of rate-dependent GIC.'
+  - name: G1C_INF
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Upper bound value of rate-dependent GIC (only considered if G1C_0<0).
+  - name: EDOT_G1
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: ' Equivalent strain rate at yield initiation to describe the rate dependency of GIC (only considered
+      if G1C_0<0).'
+  - name: T0
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: "GT.0.0: Yield stress in Mode I\n\tLT.0.0: Rate-dependency is considered, Parameter T0."
+  - name: T1
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: "Parameter T1, only considered if T0 < 0:\n\tGT.0.0: Quadratic logarithmic model\n\tLT.0.0:\
+      \ Linear logarithmic model."
+  - name: EDOT_T
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Equivalent strain rate at yield initiation to describe the rate dependency of the yield stress
+      in Mode I (only considered if T0<0).
+  - name: FG1
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Parameter fG1 to describe the tri-linear shape of the traction-separation law in Mode I.
+  - name: LCG1C
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Load curve ID which defines fracture energy GIC as a function of cohesive element thickness.
+      G1C_‌0 and G1C_‌INF are ignored in this case.
+    link: '*DEFINE_CURVE'
+- card: '3'
+  fields:
+  - name: G2C_0
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: "GT.0.0: Energy release rate GIIC in Mode II\n\tLE.0.0: Lower bound value of rate-dependent\
+      \ GIIC."
+  - name: G2C_INF
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Upper bound value of GIIC (only considered if G2C_0<0).
+  - name: EDOT_G2
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Equivalent strain rate at yield initiation to describe the rate dependency of GIIC (only considered
+      if G2C_0<0).
+  - name: S0
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: "GT.0.0: Yield stress in Mode II\n\tLT.0.0: Rate-dependency is considered, Parameter S0."
+  - name: S1
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: "Parameter S1, only considered if S0<0:\n\tGT.0.0: Quadratic logarithmic model is applied\n\t\
+      LT.0.0: Linear logarithmic model is applied."
+  - name: EDOT_S
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Equivalent strain rate at yield initiation to describe the rate dependency of the yield stress
+      in Mode II (only considered if S0<0).
+  - name: FG2
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Parameter fG2 to describe the tri-linear shape of the traction-separation law in Mode II.
+  - name: LCG2C
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Load curve ID which defines fracture energy GIIC as a function of cohesive element thickness.
+      G2C_‌0 and G2C_‌INF are ignored in that case.
+    link: '*DEFINE_CURVE'
+- card: '4'
+  fields:
+  - name: RFILTF
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: "Smoothing factor on the equivalent strain rate using an exponential moving average method:\n\
+      This option invokes a modified handling of strain rates, see Remarks.\nGT.0.0:\tRFILTF applied on\
+      \ the equivalent plastic strain rate\nLT.0.0 : | RFILTF | applied on the equivalent total strain\
+      \ rate"
+remarks: 'The model is a tri-linear elastic-ideally plastic Cohesive Zone Model, developed by Marzi et
+  al. [2009]. It looks similar to *MAT_185 but considers effects of plasticity and rate-dependency. Since
+  the entire separation at failure is plastic, no brittle fracture behavior can be modeled with this material
+  type. The following description of the model is for two deformation/fracture modes (I and II) only,
+  meaning without the option 3MODES. This is a natural choice for cohesive solid elements, where no specific
+  distinction between in-plane and out-of-plane shear can be made. On the other hand, if this material
+  model is used with the cohesive shell element type ±29, shear deformation can clearly be separated into
+  in-plane shear (Mode II) and out-of-plane shear (Mode III). This can be taken into account by adding
+  3MODES to the keyword and defining additional Cards 4 and 5. Corresponding equations including Mode
+  III are not explicitly given here (for the sake of brevity), but derivation of them is straightforward.
+  The separations, Δn and Δt, in the normal (peel) and tangential (shear) directions, respectively, are
+  calculated from the element''s separations in the integration points, Δn= max (un, 0) and Δt= √ut1 2
+  + ut2 2 . un is the separation in the normal direction while ut1 and ut2 is the separation in both tangential
+  directions of the element coordinate system. The total (mixed-mode) separation Δm is determined by Δm=
+  √Δn2 + Δt 2 . The initial stiffnesses in both modes are calculated from the elastic Young''s and shear
+  moduli and are respectively, En= EMOD THICK Et= GMOD THICK , where THICK, the element''s thickness,
+  is an input parameter. If THICK ≤ 0, it is calculated from the distance between the initial positions
+  of the element''s corner nodes (Nodes 1-5, 2-6, 3-7 and 4-8, respectively). While the total energy under
+  the traction-separation law is given by GC, one further parameter is needed to describe the exact shape
+  of the tri-linear material model. If the area (energy) under the constant stress (plateau) region is
+  denoted GP (see Figure M240-1), a parameter fG defines the shape of the traction-separation law, 0 ≤fG1
+  = GI,P GIC < 1 − T2 2GICEn < 1 for mode I loading 0 ≤fG2 = GII,P GIIC < 1 − S2 2GIICEt < 1 for mode
+  II loading As a recommended alternative, the shape of the tri-linear model can be described by the following
+  displacement ratios (triggered by negative input values for fG): 0 < ∣fG1∣= ∣δn2 −δn1 δnf−δn1 ∣< 1 for
+  mode I loading 0 < ∣fG2∣= ∣δt2 −δt1 δtf−δt1 ∣< 1 for mode II loading While fG1 and fG2 are always constant
+  values, T, S, GIC, and GIIC may be chosen as functions of an equivalent strain rate ε̇eq, which is evaluated
+  by Δn, Δt δnf, δtf δn2, δt2 δn1, δt1 Gc En, Et T, S Unloading Path Stress Gp Figure M240-1. Trilinear
+  traction separation law ε̇eq= √u̇n2 + u̇t1 2 + u̇t2 2 THICK . Here u̇n, u̇t1, and u̇t2 are the velocities
+  corresponding to the separations un, ut1, and ut2, respectively. For the yield stresses, two rate dependent
+  formulations are implemented: 1. A quadratic logarithmic function: T(ε̇eq) = |T0| + |T1| [max (0, ln
+  ε̇eq EDOT_T)] 2 for mode I if T0 < 0 and T1 > 0 S(ε̇eq) = |S0| + |S1| [max (0, ln ε̇eq EDOT_S)] 2 for
+  mode II if S0 < 0 and S1 > 0 2. A linear logarithmic function: T(ε̇eq) = |T0| + |T1|max (0, ln ε̇eq
+  EDOT_T) for mode I if T0 < 0 and T1 < 0 S(ε̇eq) = |S0| + |S1|max (0, ln ε̇eq EDOT_S) for mode II if
+  S0 < 0 and S1 < 0 Alternatively, T and S can be set to constant values: T(ε̇eq) = T0 for mode I if T0
+  > 0 S(ε̇eq) = S0 for mode II if S0 > 0 The rate-dependency of the fracture energies are given by: GIC(ε̇eq)
+  = |G1C_0| + (G1C_INF −|G1C_0|)exp (−EDOT_G1 ε̇eq ) if G1C_0 < 0 GIIC(ε̇eq) = |G2C_0| + (G2C_INF −|G2C_0|)exp
+  (−EDOT_G2 ε̇eq ) if G2C_0 < 0 If positive values are chosen for G1C_0 or G2C_0, no rate-dependency is
+  considered for this parameter and its value remains constant as specified by the user. As an alternative,
+  fracture energies GIC and GIIC can be defined as functions of cohesive element thickness by using load
+  curves LCG1C and LCG2C, respectively. In that case, parameters G1C_0, G1C_INF, G2C_0, and G2C_INF will
+  be ignored and no rate dependence is considered. Note that the equivalent strain rate ε̇eq is updated
+  until Δm> δm1, then the model behavior depends on the equivalent strain rate at yield initiation. Having
+  defined the parameters describing the single modes, the mixed-mode behavior is formulated by quadratic
+  initiation criteria for both yield stress and damage initiation, while the damage evolution follows
+  a Power-Law. Due to reasons of readability, the following simplifications are made, T= T(ε̇eq) S= S(ε̇eq)
+  GIC= GIC(ε̇eq) GIIC= GIIC(ε̇eq) If the quadratic nominal stress criterion is used (INICRT = 0), the
+  mixed-mode yield initiation displacement δm1 is defined as δm1 = δn1δt1√ 1 + β2 δt1 2 + (βδn1)2 , where
+  δn1 = TEn ⁄ and δt1 = SEt ⁄ are the single-mode yield initiation displacements and β= ΔtΔn ⁄ is the
+  mixed-mode ratio. As an analog to the yield initiation, the damage initiation displacement δm2 is defined
+  as: δm2 = δn2δt2√ 1 + β2 δt2 2 + (βδn2)2 , where δn2 = δn1 + fG1GIC T δt2 = δt1 + fG2GIIC S δn2 δn1
+  δt1 Δt Δm Δn δtf δnf S T Traction 1 δm1 β δm2 δmf δt2 Figure M240-2. Trilinear mixed mode traction-separation
+  law As an alternative, a maximum nominal stress criterion could be used (INICRT = 1) which results in
+  the following expressions for yield and damage initiation displacements: δm1 = ⎩{{⎨ {{⎧δn1√1 + β2 if
+  β≤δt1 δn1 δt1 β√1 + β2 if β> δt1 δn1 δm2 = ⎩{{⎨ {{⎧δn2√1 + β2 if β≤δt2 δn2 δt2 β√1 + β2 if β> δt2 δn2
+  With γ= arccos( ⟨un⟩ Δm), the ultimate (failure) displacement δmf can be written, δmf= δm1(δm1 −δm2)EnGIICcos2γ+
+  GIC(2GIIC+ δm1(δm1 −δm2)Etsin2γ) δm1(EnGIICcos2γ+ EtGICsin2γ) . This formulation describes a power-law
+  damage evolution with an exponent η= 1.0 (see *MAT_138). After the shape of the mixed-mode traction-separation
+  law has been determined by δm1, δm2, and δmf, the plastic separation in each element direction, un,P,
+  ut1,P, and ut2,P can be calculated. The plastic separation in peel direction is given by un,P= max(un,P,Δt−1,
+  un−δm1 cos(γ) , 0) . In the shear direction, a shear yield separation δt,y, δt,y= √(ut1 −ut1,P,Δt−1)2
+  + (ut2 −ut2,P,Δt−1)2, is defined. If δt,y> δm1sinγ, the plastic shear separations in the element coordinate
+  system are updated, ut1,P= ut1,P,Δt−1 + ut1 −ut1,Δt−1 ut2,P= ut2,P,Δt−1 + ut2 −ut2,Δt−1 In the formulas
+  above, Δt−1 indicates the individual value from the last time increment. In case Δm> δm2, the damage
+  initiation criterion is satisfied and a damage variable D increases monotonically, D= max (Δm−δm2 δmf−δm2
+  , DΔt−1, 0) . When Δm> δmf, complete damage (D= 1) is reached and the element fails in the corresponding
+  integration point. Finally, the peel and the shear stresses in element directions are calculated, σt1
+  = Et(1 −D)(ut1 −ut1,P) σt2 = Et(1 −D)(ut2 −ut2P) In the peel direction, no damage under pressure loads
+  is considered if un−un,P> 0 σn= En(un−un,P) . Otherwise, σn= En(1 −D)(un−un,P) . Reference: S. Marzi,
+  O. Hesebeck, M. Brede and F. Kleiner (2009), A Rate-Dependent, Elasto-Plastic Cohesive Zone Mixed-Mode
+  Model for Crash Analysis of Adhesively Bonded Joints, In Proceeding: 7th European LS-DYNA Conference,
+  Salzburg'
+related:
+- '*DEFINE_CURVE'
+- '*MAT_138'
+- '*MAT_185'
+- '*MAT_COHESIVE_MIXED_MODE_ELASTOPLASTIC_RATE'
+- '*SECTION_SHELL'
+- '*SECTION_SOLID'

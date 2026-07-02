@@ -1,0 +1,87 @@
+keyword: '*DATABASE_TRACER_ALE'
+source: pydyna+manual
+purpose: 'Save a history of either a material point or a spatial point using tracer particles into an
+  ASCII file: trhale. This history includes positions, velocities, and stress and other user-specified
+  element history variables. The option *DATABASE_TRHIST must be active. This keyword is only to be used
+  with ALE problems.'
+cards:
+- card: '1'
+  fields:
+  - name: NID
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Node ID defining the initial position of a tracer particle. See Remark 1
+    link: '*NODE'
+  - name: TRACK
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Tracking option:\nEQ.0:\tparticle follows material\nEQ.1: particle is fixed in space."
+  - name: AMMGID
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: The AMMG ID (ALE multi-material group) of the material being tracked in a multi-material ALE
+      element. See Remark 2
+  - name: HVBEG
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: The beginning index of element history variables to be output. See Remark 3
+  - name: HVEND
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: The ending index of element history variables to be output. The number of extra history variables
+      must be no more than 15, meaning HVEND-HVBEG=15.
+  - name: TIME
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Start time for tracer particle activation
+remarks: '1. NID Description. NID is a massless dummy node. Its location will be updated according to
+  the motion of the ALE material. 2. Multi-Material Groups. ALE elements can contain multi-materials.
+  Each material is referred to as an ALE multi-material group or AMMG. Each AMMG has its list of history
+  variables that can be output. For example, if a tracer is in a mixed element consisting of 2 AMMGs,
+  and the history variables of AMMG 1 are to be output or tracked, the AMMGID should be defined as AMMGID
+  = 1. If AMMGID = 0, a volume-fraction-weighted-averaged pressure will be reported instead. 3. History
+  Variables. This keyword provides a way to output specific element history variables. By default, there
+  are 9 element properties output for each particle. They are: 6 stresses, plastic strain, volume fraction,
+  and density. For example, if you want to know the air temperature of AMMG 2 which is material *MAT_148,
+  you set AMMGID to 2 and HVBEG = HVEND = 16 since history variable 16 of *MAT_148 is temperature. At
+  most, data for 15 history variables can be output this way. 4. Tracer Particles in Ambient ALE Elements.
+  Since the auxiliary variables (6 stresses, plastic strain, internal energy, ...) for ambient elements
+  are reset to their initial values before and after advection, and tracer data are stored in trhist during
+  the advection cycle, tracers in ambient elements show the initial stresses, not the current ones. Example
+  File: Below is an example traleh file. 7 and 30 in the second line tells the reader that there are 7
+  tracers and each tracer has 30 output variables. The next six lines list the output variables as they
+  are output in the file. These output variables are described in Table 15-1. ALE Tracer particle file
+  7 30 elemID x y z vx vy vz sx sy sz sxy syz szx efp rho rvol hisv1 hisv2 hisv3 hisv4 hisv5 hisv6 hisv7
+  hisv8 hisv9 hisv10 hisv11 hisv12 hisv13 hisv14 hisv15 0.00000E+00 5002767 5.01000E+02 1.00100E+03 1.00000E+00
+  0.00000E+00 0.00000E+00 0.00000E+00 -9.99400E-02 -9.99400E-02 -9.99400E-02 0.00000E+00 0.00000E+00 0.00000E+00
+  0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+  0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+  5002780 1.00100E+03 1.00100E+03 1.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 -9.99400E-02 -9.99400E-02
+  -9.99400E-02 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+  0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+  0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 5002792 1.50100E+03 1.00100E+03 1.00000E+00 0.00000E+00
+  0.00000E+00 0.00000E+00 -9.99400E-02 -9.99400E-02 -9.99400E-02 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+  0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00
+  0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 0.00000E+00 Variable
+  Description elemID ID of ALE element in which the tracer is currently located x, y, z Position vx, vy,
+  vz Velocity sx, sy, sz, sxy, syz, szx Stress efp Effective plastic strain rho Density rvol Volume fraction
+  hisvari History variable i Table 15-1: Output variables to traleh'
+related:
+- '*DATABASE_TRHIST'
+- '*MAT_148'
+- '*NODE'

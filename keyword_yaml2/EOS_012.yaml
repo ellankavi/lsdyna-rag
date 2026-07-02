@@ -1,0 +1,90 @@
+keyword: '*EOS_012'
+source: pydyna+manual
+purpose: This is Equation of State Form 12 for modeling ideal gas. It is an alternate approach to using
+  *EOS_LINEAR_POLYNOMIAL with C4 = C5 = (γ−1) to model ideal gas. This has a slightly improved energy
+  accounting algorithm.
+cards:
+- card: '1'
+  fields:
+  - name: EOSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Equation of state label
+  - name: CV0
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Specific heat constant for definition of Cv
+  - name: CP0
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Specific heat constant for definition of Cp
+  - name: CL
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Specific heat constant for linear Cv and Cp
+  - name: CQ
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Specific heat constant for quadratic Cv nd Cp
+  - name: T0
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Initial temperature
+  - name: V0
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Initial relative volume
+  - name: VC0
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Van der Waals covolume
+- card: '2'
+  fields:
+  - name: ADIAB
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: 'Adiabatic flag:
+
+      EQ.0.0: off
+
+      EQ.1.0: on; ideal gas follows adiabatic law'
+remarks: 1. Pressure. The pressure in the ideal gas law is defined as p= ρ(Cp−Cv)T Cp= Cp0 + CLT+ CQT2
+  Cv= Cv0 + CLT+ CQT2 where Cp and Cv are the specific heat capacities at constant pressure and at constant
+  volume, respectively. ρ is the density. The relative volume is defined as υr= V V0 = (VM ⁄ ) (V0 M ⁄
+  ) = υ υ0 = ρ0 ρ , where ρ0 is a nominal or reference density defined in the *MAT_NULL card. The initial
+  pressure can then be manually computed as P|t=0 = ρ∣t=0(CP−CV)T|t=0 ρ∣t=0 = { ρ0 υr|t=0 } P|t=0 = {
+  ρ0 υr|t=0 } (CP−CV)T|t=0 The initial relative volume, υr|t=0 (V0), initial temperature, T|t=0(T0), and
+  heat capacity information are defined in the *EOS_IDEAL_GAS input. Note that the "reference" density
+  is typically a density at a non-stressed or nominal stress state. The initial pressure should always
+  be checked manually against simulation result. 2. Energy Conservation. With adiabatic flag on, the adiabatic
+  state is conserved, but exact internal energy conservation is sacrificed. 3. Deviation from Ideal Gas
+  Model. The ideal gas model is good for low density gas only. Deviation from the ideal gas behavior may
+  be indicated by the compressibility factor defined as Z= Pυ RT When Z deviates from 1, the gas behavior
+  deviates from ideal. 4. Initial Temperature and Initial Relative Volume. V0 and T0 defined in this card
+  must be the same as the time-zero ordinates for the 2 load curves defined in the *BOUNDARY_AMBIENT_EOS
+  card, if it is used. This is so that they both would consistently define the same initial state for
+  a material.
+related:
+- '*BOUNDARY_AMBIENT_EOS'
+- '*EOS_IDEAL_GAS'
+- '*EOS_LINEAR_POLYNOMIAL'
+- '*MAT_NULL'
+- '*PART'

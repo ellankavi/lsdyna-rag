@@ -1,0 +1,185 @@
+keyword: '*CONTROL_FORMING_USER'
+source: pydyna+manual
+purpose: 'This keyword, along with *CONTROL_FORMING_POSITION, or *CONTROL_FORMING_TRAVEL, allow user to
+  set up a stamping process simulation. From this card various model parameters may be specified: • material
+  properties, • material model, • tooling kinematics, • mesh adaptivity • D3PLOT generation'
+cards:
+- card: '1'
+  fields:
+  - name: BLANK
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Blank ID
+  - name: TYPE
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: '0: Part ID (blank)
+
+      1:   PART SET Ids (blank).'
+  - name: THICK
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Blank thickness. If the blank thickness is already defined, this parameter is ignored
+  - name: R00
+    type: F
+    width: 10
+    position: 30
+    default: '1.0'
+    desc: Material anisotropic parameters
+  - name: R45
+    type: F
+    width: 10
+    position: 40
+    default: '1.0'
+    desc: Material anisotropic parameters
+  - name: R90
+    type: F
+    width: 10
+    position: 50
+    default: '1.0'
+    desc: Material anisotropic parameters
+  - name: AL/FE
+    type: A
+    width: 10
+    position: 60
+    default: F
+    options:
+    - F
+    - A
+    desc: "This parameter is used to define blank Young's Modulus and density. If this parameter is defined,\
+      \ E and Density will be found by using the proper unit, which is specified below.\nEQ. A:  the blank\
+      \ is aluminum \nEQ. F:   the blank is steel (default)"
+  - name: UNIT
+    type: I
+    width: 10
+    position: 70
+    default: '1'
+    desc: Unit adopted in this simulation. This unit is used to obtain proper punch velocity, acceleration,
+      time step, and material properties
+- card: '2'
+  fields:
+  - name: LCSS
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: If the material for the blank has not been defined, this curve will be used to define the stress-strain
+      relation. Otherwise, this curve is ignored.
+    link: '*DEFINE_VECTOR'
+  - name: K
+    type: F
+    width: 10
+    position: 10
+    default: '2'
+    desc: strength coefficient for exponential hardening. If LCSS is defined, or blank materials has already
+      been defined, this parameter is ignored
+  - name: N
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: exponent for exponential hardening. If LCSS is defined, or blank materials has already been
+      defined, this parameter is ignored
+  - name: E
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Material Young's Modulus. If AL/FE is defined, E is not necessary
+  - name: DENSITY
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Blank density. If AL/FE is defined, this parameter is not necessary
+  - name: PR
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Possion Ratio
+  - name: FS
+    type: F
+    width: 10
+    position: 60
+    default: '0.1'
+    desc: Friction coefficient. If contact is defined, this parameter is ignored
+  - name: MTYPE
+    type: I
+    width: 10
+    position: 70
+    default: '37'
+    desc: Material model (Only M37 is supported)
+- card: '3'
+  fields:
+  - name: PATERN
+    type: I
+    width: 10
+    position: 0
+    default: '1'
+    desc: "Velocity profile. \nEQ.: 1.Ramped velocity profile\nEQ.:2. Smooth velocity curve"
+  - name: VMAX
+    type: F
+    width: 10
+    position: 10
+    default: '1000.0'
+    desc: The maximum allowable tool velocity.
+  - name: AMAX
+    type: F
+    width: 10
+    position: 20
+    default: '500000'
+    desc: The maximum allowable acceleration
+  - name: LVLADA
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: Level of adaptivity
+  - name: SIZEADA
+    type: F
+    width: 10
+    position: 40
+    default: '0'
+    desc: Minimize for adaptivity
+  - name: ADATIMS
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: Total number of adaptivity cycles in this process
+  - name: D3PLOT
+    type: I
+    width: 10
+    position: 60
+    default: '10'
+    desc: Number of state output for d3plot file
+  - name: GAP
+    type: F
+    width: 10
+    position: 70
+    default: '1.1'
+    desc: minimum gap between tools
+remarks: ''
+related:
+- '*BOUNDARY_PRESCRIBED_MOTION_RIGID'
+- '*CONTACT_FORMING'
+- '*CONTROL_FORMING_AUTOPOSITION_PARAME'
+- '*CONTROL_FORMING_POSITION'
+- '*CONTROL_FORMING_TEMPLATE'
+- '*CONTROL_FORMING_TRAVEL'
+- '*DEFINE_CURVE'
+- '*DEFINE_VECTOR'
+- '*MAT_036'
+- '*MAT_037'
+- '*PART'
+- '*SECTION_SHELL'

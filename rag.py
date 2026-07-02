@@ -23,7 +23,7 @@ import chromadb
 import yaml
 from chromadb.utils import embedding_functions
 
-YAML_DIR = "keyword_yaml"
+YAML_DIR = "keyword_yaml2"   # pydyna-derived KB is now the default (see FORMATTER_NOTES.md)
 DB_DIR = os.environ.get("DYNARAG_VECTORDB_DIR") or "vectordb"
 COLLECTION = "lsdyna_keywords"
 EMBED_MODEL = "onnx-all-MiniLM-L6-v2"

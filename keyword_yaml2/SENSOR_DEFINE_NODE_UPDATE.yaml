@@ -1,0 +1,94 @@
+keyword: '*SENSOR_DEFINE_NODE_UPDATE'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: SENSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Sensor ID.
+  - name: NODE1
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: 'For an accelerometer sensor, these fields are the nodes defining the accelerometer.  If CTYPE
+      = TEMP, then the temperature at NODE1 will be output. If both NODE1 and NODE2 are defined, then
+      the difference in temperature between these two nodes will be output.
+
+      When the keyword option SET is active, NODE1 is a node set ID.If NODE2 is needed, it must be a node
+      set of the same length as NODE1 with SETOPT defined, but it can be either a node or node set without
+      SETOPT defined.
+
+      When the SET option is active but SETOPT is not defined, determining the status of a related* SENSOR_SWITCH
+      depends on the sign of NODE1.See Remark 2 for details'
+    link: '*NODE'
+  - name: NODE2
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: 'For an accelerometer sensor, these fields are the nodes defining the accelerometer.If CTYPE
+      = TEMP, then the temperature at NODE1 will be output.If both NODE1 and NODE2 are defined, then the
+      difference in temperature between these two nodes will be output.
+
+      When the keyword option SET is active, NODE1 is a node set ID.If NODE2 is needed, it must be a node
+      set of the same length as NODE1 with SETOPT defined, but it can be either a node or node set without
+      SETOPT defined.
+
+      When the SET option is active but SETOPT is not defined, determining the status of a related * SENSOR_SWITCH
+      depends on the sign of NODE1.See Remark 2 for details'
+    link: '*NODE'
+  - name: VID
+    type: A
+    width: 10
+    position: 30
+    default: none
+    desc: ID of vector along which the nodal values are measured, see *DEFINE_?VECTOR.  The magnitude
+      of nodal values (coordinate, velocity, or acceleration) will be output if VID is 0 or undefined.
+  - name: '-'
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: '-'
+  - name: CTYPE
+    type: A
+    width: 10
+    position: 50
+    default: ACC
+    options:
+    - ACC
+    - VEL
+    - COORD
+    - TEMP
+    desc: "Output component type:\nEQ.ACC:\tacceleration\nEQ.VEL:\tvelocity\nEQ.COORD: Coordinate\nEQ.TEMP:\t\
+      Temperature"
+- card: '2'
+  fields:
+  - name: BIRTH
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Birth time of this sensor.
+  - name: DEATH
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Death time of this sensor.
+  - name: DTUPD
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Time interval between updates. If negative, -DTUPD is the curve defining update interval as
+      a function of time.
+remarks: ''
+related:
+- '*DEFINE_'
+- '*NODE'

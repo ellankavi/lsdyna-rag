@@ -1,0 +1,70 @@
+keyword: '*CONTROL_CHECK'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: " Part ID to be checked:\n\tEQ.0: Do not check\n\tGT.0: Part ID\n\tLT.0: Part set ID."
+  - name: IFAUTO
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag to automatically correct bad elements:
+
+      EQ.0: Write warning message only
+
+      EQ.1 Fix bad element, write message.'
+  - name: CONVEX
+    type: I
+    width: 10
+    position: 20
+    default: '1'
+    options:
+    - '1'
+    - '0'
+    desc: "Check element convexity (internal angles less than 180 degrees)\n\tEQ.0: Do not check\n\tEQ.1:\
+      \ Check."
+  - name: ADPT
+    type: I
+    width: 10
+    position: 30
+    default: '1'
+    options:
+    - '1'
+    - '0'
+    desc: 'Check adaptive constraints
+
+      EQ.0: Do not check
+
+      EQ.1: Check'
+  - name: ARATIO
+    type: F
+    width: 10
+    position: 40
+    default: '0.25'
+    desc: Minimum allowable aspect ratio. Elements which do not meet minimum aspect ratio test will be
+      treated according to IFAUTO above
+  - name: ANGKE
+    type: F
+    width: 10
+    position: 50
+    default: '150.0'
+    desc: Maximum allowable internal angle. Elements which fail this test will be treated according to
+      IFAUTO above.
+  - name: SMIN
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Minimum element size. Elements which fail this test will be treated according to IFAUTO above
+remarks: ''
+related: []

@@ -1,0 +1,299 @@
+keyword: '*MAT_197'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be chosen.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: A
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: Nondimensional variable.
+  - name: BETA
+    type: F
+    width: 10
+    position: 30
+    default: '0.5'
+    desc: Nondimensional variable.
+  - name: GAMMA
+    type: F
+    width: 10
+    position: 40
+    default: '0.5'
+    desc: Nondimensional variable.
+  - name: DISPY
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Yield displacement (length units - must be > 0.0).
+  - name: STIFFV
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Vertical stiffness (force/length units).
+  - name: ITYPE
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    desc: "Type:\nEQ.0:\tsliding (spherical or cylindrical)\nEQ.1:\telastomeric\nEQ.2:\tsliding (two perpendicular\
+      \ curved beams) \nEQ.3:\tlead rubber bearing\nEQ.4: high damping rubber bearing."
+- card: '2'
+  fields:
+  - name: PRELOAD
+    type: F
+    width: 10
+    position: 0
+    default: '0'
+    desc: Vertical preload not explicitly modelled (force units).
+  - name: DAMP
+    type: F
+    width: 10
+    position: 10
+    default: '1.0'
+    desc: Damping ratio (nondimensional).
+  - name: MX1
+    type: F
+    width: 10
+    position: 20
+    default: '0'
+    desc: Moment factor at ends 1 and 2 in local X-direction.
+  - name: MX2
+    type: F
+    width: 10
+    position: 30
+    default: '0'
+    desc: Moment factor at ends 1 and 2 in local X-direction.
+  - name: MY1
+    type: F
+    width: 10
+    position: 40
+    default: '0'
+    desc: Moment factor at ends 1 and 2 in local Y-direction.
+  - name: MY2
+    type: F
+    width: 10
+    position: 50
+    default: '0'
+    desc: Moment factor at ends 1 and 2 in local Y-direction.
+  - name: CDE
+    type: F
+    width: 10
+    position: 60
+    default: '0'
+    desc: Viscous damping coefficient (ITYPE=1, 3 or 4).
+  - name: IEXTRA
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    desc: If IEXTRA = 1, optional Card 8 will be read.
+- card: '3'
+  fields:
+  - name: FMAX
+    type: F
+    width: 10
+    position: 0
+    default: '0'
+    desc: Maximum friction coefficient (dynamic).
+  - name: DELF
+    type: F
+    width: 10
+    position: 10
+    default: '0'
+    desc: Difference between maximum friction and static friction coefficient.
+  - name: AFRIC
+    type: F
+    width: 10
+    position: 20
+    default: '0'
+    desc: Velocity multiplier in sliding friction equation (time/length units).
+  - name: RADX
+    type: F
+    width: 10
+    position: 30
+    default: 1.0e20
+    desc: Radius for sliding in local X direction.
+  - name: RADY
+    type: F
+    width: 10
+    position: 40
+    default: 1.0e20
+    desc: Radius for sliding in local Y direction.
+  - name: RADB
+    type: F
+    width: 10
+    position: 50
+    default: 1.0e20
+    desc: Radius of retaining ring.
+  - name: STIFFL
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Stiffness for lateral contact against the retaining ring, default is STIFFV.
+  - name: STIFFTS
+    type: F
+    width: 10
+    position: 70
+    default: '0'
+    desc: Stiffness for tensile vertical response (sliding isolator - default = 0).
+- card: '4'
+  fields:
+  - name: FORCEY
+    type: F
+    width: 10
+    position: 0
+    default: '0'
+    desc: Yield force.
+  - name: ALPHA
+    type: F
+    width: 10
+    position: 10
+    default: '0'
+    desc: Ratio of postyielding stiffness to preyielding stiffness.
+  - name: STIFFT
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Stiffness for tensile vertical response (elastomeric isolator), default is 0.5STIFF.
+  - name: DFAIL
+    type: F
+    width: 10
+    position: 30
+    default: 1.0e20
+    desc: Lateral displacement at which the isolator fails.
+  - name: FMAXYC
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Max friction coefficient (dynamic) for local Y-axis (compression).  (ITYPE=2 only).
+  - name: FMAXXT
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Max friction coefficient (dynamic) for local X-axis (tension). (ITYPE=2 only)..
+  - name: FMAXYT
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Max friction coefficient (dynamic) for local Y-axis (tension). (ITYPE=2 only).
+  - name: YLOCK
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Stiffness locking the local Y-displacement (optional -single-axis sliding).  (ITYPE=2 only).
+remarks: '1. Horizontal Behavior of the Isolator. The horizontal behavior for all isolator types is governed
+  by plastic history variables Zx and Zy that evolve according to equations given in the reference; A,
+  GAMMA, BETA and DISPYt are the input parameters for this. The intention is to provide smooth build-up,
+  rotation and reversal of forces in response to bidirectional displacement histories in the horizontal
+  plane. The theoretical model has been correlated to experiments on seismic isolators. 2. Sliding Surface
+  for Sliding Isolator. The RADX and RADY inputs for the sliding isolator are optional. If left blank,
+  the sliding surface is assumed to be flat. A cylindrical surface is obtained by defining either RADX
+  or RADY; a spherical surface can be defined by setting RADX = RADY. The effect of the curved surface
+  is to add a restoring force proportional to the horizontal displacement from the center. As seen in
+  elevation, the top of the isolator will follow a curved trajectory, lifting as it displaces away from
+  the center. 3. Vertical Behavior of the Isolator. The vertical behavior for all types is linear elastic,
+  but with different stiffnesses for tension and compression. By default, the tensile stiffness is zero
+  for the sliding types. For the elastomeric type in the case of uplift, the tensile stiffness will be
+  different from the compressive stiffness. For the sliding type, compression is treated as linear elastic,
+  but no tension can be carried. 4. Vertical Preload. Vertical preload can be modeled either explicitly
+  (for example, by defining gravity), or by using the PRELOAD input. PRELOAD does not lead to any application
+  of vertical force to the model. It is added to the compression in the element before calculating the
+  friction force and tensile/compressive vertical behavior. 5. Overview of ITYPE. Various settings of
+  ITYPE are described as follows. a) ITYPE = 0 is used to model a single (spherical) pendulum bearing.
+  Triple pendulum bearings can be modelled using three of these elements in series, following the method
+  described by Fenz and Constantinou 2008. b) ITYPE = 2 is intended to model uplift-prevention sliding
+  isolators that consist of two perpendicular curved beams joined by a connector that can slide in slots
+  on both beams. The beams are aligned in the local x and y axes, respectively. The vertical displacement
+  is the sum of the displacements induced by the respective curvatures and slider displacements along
+  the two beams. Single-axis sliding is obtained by using YLOCK to lock the local y displacement. To resist
+  uplift, STIFFTS must be defined (recommended value: same as STIFFV). This isolator type allows for different
+  friction coefficients on each beam as well as different values in tension and compression. The total
+  friction, taking into account sliding velocity and the friction history functions, is first calculated
+  using FMAX which applies to the local x-axis when in compression, and then scaled as necessary, such
+  as by FMAXXT/FMAX (for the local x-axis when in tension) and by FMAXYC/FMAX or FMAXYT/FMAX for the y-axis
+  as appropriate. For this reason, FMAX should not be zero. c) ITYPE = 3 is used to model Lead Rubber
+  Bearings (LRB), made of rubber with a lead core. Phenomenological models following Kumar et al. (2014)
+  are incorporated to simulate the following salient behavior: i) The properties of the lead core may
+  degrade in the short-term because of substantial internal heat generation from cyclic deformation. ii)
+  Under larger lateral deformation, the rubber may experience net tension which will affect the compression
+  and tension stiffness, and lead to potential vertical instability. iii) Cavitation may happen when the
+  bearing is under excessive tension, resulting in permanent damage in the tensile capacity. d) ITYPE
+  = 4 is used to model higher damping rubber bearings. It differs from elastomeric bearing (ITYPE = 1)
+  in that the time-varying yield force is a function of resultant horizontal displacement, governed by:
+  Yield force = FORCEY ⎝ ⎜⎜⎛1 + BETA (dx2 + dy2 DISPY2 ) ⎠ ⎟⎟⎞ . Here dx and dy are the displacements
+  in the local x and y directions. e) ITYPE = 5 is the same as ITYPE = 0 (spherical sliding bearing),
+  except for the additional capability of yielding and failure of the rim, also called the retaining ring.
+  The rim is intended to prevent the radial displacement of the slider exceeding RADB, but if sufficient
+  radial force is applied, the rim can yield and then fail, leading to the slider falling off the supporting
+  surface. When the rim fails, the isolator element is deleted. 6. Damping. DAMP is the fraction of critical
+  damping for free vertical vibration of the isolator, based on the mass of the isolator (including any
+  attached lumped masses) and its vertical stiffness. The viscosity is reduced automatically if it would
+  otherwise infringe numerical stability. Damping is generally recommended: a) Oscillations in the vertical
+  force have a direct effect on friction forces in sliding isolators. b) For isolators with curved surfaces,
+  vertical oscillations can be excited as the isolator slides up and down the curved surface. It may occasionally
+  be necessary to increase DAMP if these oscillations become significant. 7. Rotational Stiffness. By
+  default, this element has no rotational stiffness - a pin joint is assumed. However, if required, "offset
+  moments" can be generated according to the vertical load multiplied by the lateral displacement of the
+  isolator. This is invoked using MX1, MX2, MY1, MY2. The moment about the local x-axis (meaning the moment
+  that is dependent on lateral displacement in the local y-direction) is reacted on nodes 1 and 2 of the
+  element in the proportions MX1 and MX2, respectively. Similarly, moments about the local y-axis are
+  reacted in the proportions MY1 and MY2. These inputs effectively determine the location of the pin joint.
+  For example, consider an isolator installed between the top of the foundation of a building (Node 1
+  of the isolator element) and the base of a column of the superstructure (Node 2 of the isolator element).
+  To model a pin at the base of the column and react the offset moment on the foundation, set MX1 = MY1
+  = 1.0 and MX2 = MY2 = 0.0. For the same model, MX1 = MY1 = 0.0 and MX2 = MY2 = 1.0 would imply a pin
+  at the top of the foundation - all the moment is transferred to the column. Some isolator designs have
+  the pin at the bottom for moments about one horizontal axis, and at the top for the other axis - these
+  can be modeled by setting MX1 = MY2 = 1.0 and MX2 = MY1 = 0.0. MX1, MX2, MY1 and MY2 are all expected
+  to be greater than or equal to 0 and less than or equal to 1. Also, if MX1 and MX2 are not both zero,
+  then MX1 + MX2 is expected to equal 1.0, and similarly for MY1 and MY2. However, no error checks are
+  performed to ensure this. Optionally, rotational stiffnesses that resist rotation of Node 2 relative
+  to Node 1 may be defined on Card 9. These moments are applied equal and opposite on Nodes 1 and 2, irrespective
+  of the settings of MX1, MX2, MY1 and MY2. 8. Density. Density should be set to a reasonable value, say
+  2000 to 8000 kg/m3. The element mass will be calculated as density × volume (volume is entered on *SECTION_BEAM).
+  9. SECTION_BEAM Input. Note on values for *SECTION_BEAM: a) Set ELFORM to 6 (discrete beam). b) VOL
+  (the element volume) might typically be set to 0.1 m3. c) INER always needs to be non-zero. It will
+  influence the solution only when the element has rotational stiffness, that is, when any of MX1, MX2,
+  MY1, MY2, KTHX, KTHY or KTHZ are non-zero. A reasonable value might be 10-20 kg-m2. d) CID can be left
+  blank if the isolator is aligned in the global coordinate system, otherwise a coordinate system should
+  be referenced. e) By default, the isolator will be assumed to rotate with the average rotation of its
+  two nodes. If the base of the column rotates slightly the isolator will no longer be perfectly horizontal:
+  this can cause unexpected vertical displacements coupled with the horizontal motion. To avoid this,
+  rotation of the local axes of the isolator can be eliminated by setting RRCON, SRCON, and TRCON to 1.0.
+  This does not introduce any rotational restraint to the model, it only prevents the orientation of the
+  isolator from changing as the model deforms. f) SCOOR must be set to zero. g) All other parameters on
+  *SECTION_BEAM can be left blank. 10. Post-Processing Note. As with other discrete beam material models,
+  the force described in some post-processors as "Axial" is really the force in the local x-direction;
+  "Y-Shear" is really the force in the local y-direction; and "ZShear" is really the force in the local
+  z-direction.'
+related:
+- '*PART'
+- '*SECTION_BEAM'

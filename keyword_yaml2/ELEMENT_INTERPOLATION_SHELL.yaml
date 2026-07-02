@@ -1,0 +1,102 @@
+keyword: '*ELEMENT_INTERPOLATION_SHELL'
+source: pydyna+manual
+purpose: With the definition of interpolation shells, the stresses and other solution variables can be
+  interpolated from the generalized shell elements (see *ELEMENT_- GENERALIZED_SHELL and *DEFINE_ELEMENT_GENERALIZED_SHELL)
+  permitting the solution to be visualized using standard 4-node shell elements with one integration point
+  (one value of each solution variable per interpolation shell). The definition of the interpolation shells
+  is based on interpolation nodes (see *CONSTRAINED_NODE_INTERPOLATION). The connections between these
+  various keywords are illustrated in Figure 18-5.
+cards:
+- card: '1'
+  fields:
+  - name: EIDS
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "Element ID of the interpolation solid. This needs to coincide with a\nproper definition of\
+      \ a 8-noded solid element (*ELEMENT_SHELL)\n\tusing interpolation nodes (*CONSTRAINED_NODE_INTERPOLATION)."
+    link: '*ELEMENT_SHELL'
+  - name: EIDGS
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Element ID of the master element defined in *ELEMENT_GENERALIZED_SHELL.
+  - name: NGP
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: 'Number of integration points of the master element. '
+- card: '2'
+  fields:
+  - name: IP1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: 'Integration point number (1 to NGP) in the order how they were defined in *DEFINE_ELEMENT_GENERALIZED_SHELL. '
+    link: '*NODE'
+  - name: W1
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: 'Interpolation weight of integration point i. '
+  - name: IP2
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: 'Integration point number (1 to NGP) in the order how they were defined in *DEFINE_ELEMENT_GENERALIZED_SHELL. '
+    link: '*NODE'
+  - name: W2
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: 'Interpolation weight of integration point i. '
+  - name: IP3
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: 'Integration point number (1 to NGP) in the order how they were defined in *DEFINE_ELEMENT_GENERALIZED_SHELL '
+    link: '*NODE'
+  - name: W3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: 'Interpolation weight of integration point i. '
+  - name: IP4
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: 'Integration point number (1 to NGP) in the order how they were defined in *DEFINE_ELEMENT_GENERALIZED_SHELL '
+    link: '*NODE'
+  - name: W4
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: 'Interpolation weight of integration point i. '
+remarks: '1. Interpolation. For each interpolation shell element, one single value (vIS) of a solution
+  variable is interpolated based on values at the integration points (vi) of the master element (*ELEMENT_GENERALIZED_SHELL)
+  and the appropriate weighting factors (wi). The interpolation is computed as follows: vIS= ∑ wivi NGP
+  i=1 . 2. Element Formulation. To use *ELEMENT_INTERPOLATION_SHELL, ELFORM = 98 must be used in *SECTION_SHELL.
+  Generalized-Shell Element (*ELEMENT_GENERALIZED_SHELL) Interpolation Node (*CONSTRAINED_NODE_INTERPOLATION)
+  Interpolation Element (*ELEMENT_INTERPOLATION_SHELL) Connectivity of Generalized-Shell Element Integration
+  Point I IV II III 16 15 26 25 24 6 5 4 14 5 78 79 80 81 82 83 84 86 85 11 12 13 14'
+related:
+- '*CONSTRAINED_NODE_INTERPOLA'
+- '*CONSTRAINED_NODE_INTERPOLATION'
+- '*DEFINE_ELEMENT_GENERALIZED_SHELL'
+- '*ELEMENT_GENER'
+- '*ELEMENT_GENERALIZED_SHELL'
+- '*ELEMENT_SHELL'
+- '*NODE'
+- '*PART'
+- '*SECTION_SHELL'

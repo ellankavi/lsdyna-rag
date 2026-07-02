@@ -1046,19 +1046,19 @@ $
 *PART
 $      pid       sid       mid     eosid      hgid    adpopt
 material type # 1  (elastic)                                                    
-        16        16        16       0
+        16        16        16         0
 material type # 1  (elastic)                                                    
-        17        17        17       0
+        17        17        17         0
 material type # 1  (elastic)                                                    
-        18        18        18       0
+        18        18        18         0
 material type # 1  (elastic)                                                    
-        19        19        19       0
+        19        19        19         0
 material type # 1  (elastic)                                                    
-        20        20        20       0
+        20        20        20         0
 part-21
-        21        21        21       0
+        21        21        21         0
 part-22
-        22        22        22       0
+        22        22        22         0
 spring  101
        101       101       101
 spring  102
@@ -1474,141 +1474,141 @@ $
 $$$$  Viscous Damper Materials
 $
 *MAT_DAMPER_VISCOUS
-     143 2.300E+00
+       143 2.300E+00
 *MAT_DAMPER_VISCOUS
-     144 2.300E+00
+       144 2.300E+00
 *MAT_DAMPER_VISCOUS
-     145 2.300E+00
+       145 2.300E+00
 *MAT_DAMPER_VISCOUS
-     146 2.300E+00
+       146 2.300E+00
 *MAT_DAMPER_VISCOUS
-     147 2.300E+00
+       147 2.300E+00
 *MAT_DAMPER_VISCOUS
-     148 2.300E+00
+       148 2.300E+00
 *MAT_DAMPER_VISCOUS
-     149 3.050E+01
+       149 3.050E+01
 *MAT_DAMPER_VISCOUS
-     150 3.050E+01
+       150 3.050E+01
 *MAT_DAMPER_VISCOUS
-     151 3.050E+01
+       151 3.050E+01
 *MAT_DAMPER_VISCOUS
-     152 3.050E+01
+       152 3.050E+01
 *MAT_DAMPER_VISCOUS
-     153 3.050E+01
+       153 3.050E+01
 *MAT_DAMPER_VISCOUS
-     154 3.050E+01
+       154 3.050E+01
 *MAT_DAMPER_VISCOUS
-     155 4.000E+00
+       155 4.000E+00
 *MAT_DAMPER_VISCOUS
-     156 2.000E+00
+       156 2.000E+00
 *MAT_DAMPER_VISCOUS
-     157 4.000E+00
+       157 4.000E+00
 *MAT_DAMPER_VISCOUS
-     158 4.000E+00
+       158 4.000E+00
 *MAT_DAMPER_VISCOUS
-     159 2.000E+00
+       159 2.000E+00
 *MAT_DAMPER_VISCOUS
-     160 2.000E+00
+       160 2.000E+00
 *MAT_DAMPER_VISCOUS
-     161 4.000E+00
+       161 4.000E+00
 *MAT_DAMPER_VISCOUS
-     162 2.000E+00
+       162 2.000E+00
 *MAT_DAMPER_VISCOUS
-     163 4.000E+00
+       163 4.000E+00
 *MAT_DAMPER_VISCOUS
-     164 4.000E+00
+       164 4.000E+00
 *MAT_DAMPER_VISCOUS
-     165 2.000E+00
+       165 2.000E+00
 *MAT_DAMPER_VISCOUS
-     166 2.000E+00
+       166 2.000E+00
 *MAT_DAMPER_VISCOUS
-     167 6.000E+00
+       167 6.000E+00
 *MAT_DAMPER_VISCOUS
-     168 6.000E+00
+       168 6.000E+00
 *MAT_DAMPER_VISCOUS
-     169 5.000E+00
+       169 5.000E+00
 *MAT_DAMPER_VISCOUS
-     170 7.500E+00
+       170 7.500E+00
 *MAT_DAMPER_VISCOUS
-     171 5.000E+00
+       171 5.000E+00
 *MAT_DAMPER_VISCOUS
-     172 4.000E+00
+       172 4.000E+00
 *MAT_DAMPER_VISCOUS
-     173 1.000E+00
+       173 1.000E+00
 *MAT_DAMPER_VISCOUS
-     174 1.000E+00
+       174 1.000E+00
 *MAT_DAMPER_VISCOUS
-     175 1.000E+00
+       175 1.000E+00
 *MAT_DAMPER_VISCOUS
-     176 6.000E+00
+       176 6.000E+00
 *MAT_DAMPER_VISCOUS
-     177 6.000E+00
+       177 6.000E+00
 *MAT_DAMPER_VISCOUS
-     178 5.000E+00
+       178 5.000E+00
 *MAT_DAMPER_VISCOUS
-     179 7.500E+00
+       179 7.500E+00
 *MAT_DAMPER_VISCOUS
-     180 5.000E+00
+       180 5.000E+00
 *MAT_DAMPER_VISCOUS
-     181 4.000E+00
+       181 4.000E+00
 *MAT_DAMPER_VISCOUS
-     182 1.000E+00
+       182 1.000E+00
 *MAT_DAMPER_VISCOUS
-     183 1.000E+00
+       183 1.000E+00
 *MAT_DAMPER_VISCOUS
-     184 1.000E+00
+       184 1.000E+00
 $
 $
 $$$$  Nonlinear Viscous Damper Materials
 $
 *MAT_DAMPER_NONLINEAR_VISCOUS
-     185        43
+       185        43
 *MAT_DAMPER_NONLINEAR_VISCOUS
-     186        43
+       186        43
 *MAT_DAMPER_NONLINEAR_VISCOUS
-     187        43
+       187        43
 *MAT_DAMPER_NONLINEAR_VISCOUS
-     188        43
+       188        43
 *MAT_DAMPER_NONLINEAR_VISCOUS
-     189        43
+       189        43
 *MAT_DAMPER_NONLINEAR_VISCOUS
-     190        43
+       190        43
 *MAT_DAMPER_NONLINEAR_VISCOUS
-     191        44
+       191        44
 *MAT_DAMPER_NONLINEAR_VISCOUS
-     192        44
+       192        44
 *MAT_DAMPER_NONLINEAR_VISCOUS
-     193        45
+       193        45
 *MAT_DAMPER_NONLINEAR_VISCOUS
-     194        45
+       194        45
 *MAT_DAMPER_NONLINEAR_VISCOUS
-     195        44
+       195        44
 *MAT_DAMPER_NONLINEAR_VISCOUS
-     196        44
+       196        44
 *MAT_DAMPER_NONLINEAR_VISCOUS
-     197        45
+       197        45
 *MAT_DAMPER_NONLINEAR_VISCOUS
-     198        45
+       198        45
 *MAT_DAMPER_NONLINEAR_VISCOUS
-     199        46
+       199        46
 *MAT_DAMPER_NONLINEAR_VISCOUS
-     200        47
+       200        47
 *MAT_DAMPER_NONLINEAR_VISCOUS
-     201        47
+       201        47
 *MAT_DAMPER_NONLINEAR_VISCOUS
-     202        48
+       202        48
 *MAT_DAMPER_NONLINEAR_VISCOUS
-     203        49
+       203        49
 *MAT_DAMPER_NONLINEAR_VISCOUS
-     204        46
+       204        46
 *MAT_DAMPER_NONLINEAR_VISCOUS
-     205        47
+       205        47
 *MAT_DAMPER_NONLINEAR_VISCOUS
-     206        47
+       206        47
 *MAT_DAMPER_NONLINEAR_VISCOUS
-     207        48
+       207        48
 *MAT_DAMPER_NONLINEAR_VISCOUS
-     208        49
+       208        49
 $
 $
 $$$$$$$$  Sections
@@ -6067,7 +6067,7 @@ $
 $$$$  Discrete Elements
 $
 *ELEMENT_DISCRETE    
-$    eid     pid      n1      n2     vid               s      pf  offset
+$    eid     pid      n1      n2     vid               s      pf          offset
        1     101       1     129       1  0.00000000E+00       1
        2     102       1     129       2  0.00000000E+00       1
        3     103       1     129       3  0.00000000E+00       1

@@ -1,0 +1,85 @@
+keyword: '*INTEGRATION_SHELL'
+source: pydyna+manual
+purpose: Define user defined through the thickness integration rules for the shell element. This option
+  applies to three dimensional shell elements with three or four nodes (*ELEMENT_SHELL types 1-11 and
+  16) and to the eight node thick shell (*ELEMENT_TSHELL). See *PART_COMPOSITE for a simpler alternative
+  to *PART + *SECTION_SHELL + *INTEGRATION_SHELL.
+cards:
+- card: '1'
+  fields:
+  - name: IRID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Integration rule ID (IRID refers to IRID on *SECTION_SHELL card).
+  - name: NIP
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Number of integration points.
+  - name: ESOP
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Equal spacing of integration points option:
+
+      EQ.0: integration points are defined below (default),
+
+      EQ.1: integration points are equally spaced through thickness such that the shell is subdivided
+      into NIP layers of equal thickness.'
+  - name: FAILOPT
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Treatment of failure when mixing different constitutive types, which do and do not include
+      failure models, through the shell thickness.
+
+      EQ.0: element is deleted when layers which include failure, fail
+
+      EQ.1: element failure cannot occur since some layers do not have a failure option'
+- card: '2'
+  fields:
+  - name: S
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Coordinate of integration point in range -1.0 to 1.0.
+  - name: WF
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Weighting factor. This is typically the thickness associated with the integration point divided
+      by actual shell thickness, i.e., the weighting factor for the ith integration point = dti/t.
+  - name: PID
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Optional part ID if different from the PID specified on the element card.  The material type
+      is not allowed to change, see *PART. The average mass density for the shell element is based on
+      a weighted average of the density of each layer that is used through the thickness. When modifying
+      the constitutive constants throuigh the thickness, it is often necessary to defined unique part
+      IDs without elements that are referenced only by the user integration rule. These additional part
+      IDs only provide a density and constitutive constants with local material axes (if used) and orientation
+      angles taken from the PID referenced on the element card. In defining a PID for an integration point,
+      it is okay to reference a solid element PID.
+    link: '*PART'
+remarks: ''
+related:
+- '*ELEMENT_SHELL'
+- '*ELEMENT_TSHELL'
+- '*PART'
+- '*PART_COMPOSITE'
+- '*SECTION_SHELL'

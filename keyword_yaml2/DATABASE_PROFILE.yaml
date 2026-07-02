@@ -1,0 +1,118 @@
+keyword: '*DATABASE_PROFILE'
+source: pydyna+manual
+purpose: Plot the distribution or profile of a data along x, y, or z-direction.
+cards:
+- card: '1'
+  fields:
+  - name: DT
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Interval time.
+  - name: SID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Set ID
+  - name: STYPE
+    type: I
+    width: 10
+    position: 20
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    desc: "Set type:\nEQ.1:\tNode Set,\nEQ.2:\tSolid Set,\nEQ.3:\tShell Set,\nEQ.4:\tSegment Set,\nEQ.5:\t\
+      Beam Set.\nEQ.6:\ttshell set"
+  - name: DATA
+    type: I
+    width: 10
+    position: 30
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    - '9'
+    - '10'
+    - '11'
+    - '12'
+    - '13'
+    - '14'
+    - '15'
+    - '16'
+    - '17'
+    - '18'
+    - '19'
+    - '20'
+    - '21'
+    - '22'
+    - '23'
+    - '24'
+    - '25'
+    - '26'
+    - '27'
+    desc: "Data type:\nEQ.1:\tx-velocity,\nEQ.2:\ty-velocity,\nEQ.3:\tz-velocity,\nEQ.4:\tvelocity magnitude,\n\
+      EQ.5:\tx-acceleration,\nEQ.6:\ty-acceleration,\nEQ.7:\tz-acceleration,\nEQ.8:\tacceleration magnitude,\n\
+      EQ.9:\tpressure,\nEQ.10:\txx-stress,\nEQ.11:\tyy-stress,\nEQ.12:\tzz-stress,\nEQ.13:\txy-stress,\n\
+      EQ.14:\tyz-stress,\nEQ.15:\tzx-stress,\nEQ.16:\ttemperature,\nEQ.17:\tvolume fraction,\nEQ.18:\t\
+      kinetic energy,\nEQ.19:\tinternal energy,\nEQ.20:\tdensity.\nEQ.21:\txx-strain,\nEQ.22:\tyy-strain,\n\
+      EQ.23:\tzz-strain,\nEQ.24:\txy-strain,\nEQ.25:\tyz-strain,\nEQ.26:\tzx-strain.\nEQ.27:\teffective\
+      \ plastic strain"
+  - name: DIR
+    type: I
+    width: 10
+    position: 40
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    desc: "Direction:\nEQ.1:\tx-direction,\nEQ.2:\ty-direction,\nEQ.3:\tz-direction, \nEQ.4:\tCurvilinear\
+      \ (relative distances between elements of set ID are added up in the order defined by the set)"
+  - name: UPDLOC
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag to update the set location \nEQ.0:\tOnly the initial position of set ID is considered\n\
+      EQ.1:\tThe positions of the elements composing the set are updated each DT"
+  - name: MMG
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: "Multi-Material ALE group id. See Remark 2.\nGT.0:\tMulti-Material ALE group id\nLT.0:\t|MMG|\
+      \ is the id of a *SET_MULTI-MATERIAL_GROUP_LIST that can list several Multi-Material ALE group ids."
+remarks: 1. File Description. At a given time T the profile is written in a file named profile_DATA_DIR_timeT.xy
+  (DATA and DIR are replaced by the data and direction names respectively). The file has a xyplot format
+  that LS-PrePost can read and plot. For example, DATA = 9, DIR = 2, and DT = 0.1 sec will save a pressure
+  profile at t= 0.0 sec in profile_pressure_y_time0.0.xy, at t= 0.1 sec in profile_pressure_y_time0.1.xy,
+  at t= 0.2 sec in profile_pressure_y_time0.2.xy. The stresses are output for each integration point.
+  The shell strains are output for the innermost and outermost integration points if STRFLG = 1 in *DATABASE_EXTENT_BINARY.
+  For stresses and shell strains, the integration point rank is appended to the data names in the filename.
+  2. Multi-Material ALE Model. For the case of a multi-material ALE model (elform = 11 in *SECTION_SOLID
+  or *SECTION_ALE2D or *SECTION_- ALE1D), an element can contain several materials with each material
+  being associated with its own pressures and stresses. By default element data is volume averaged before
+  being written out; however, when the multi-material group field, MMG, is set, then element data are
+  output only for the specified materials.
+related:
+- '*DATABASE_EXTENT_BINARY'
+- '*SECTION_ALE2D'
+- '*SECTION_SOLID'
+- '*SET_MULTI'

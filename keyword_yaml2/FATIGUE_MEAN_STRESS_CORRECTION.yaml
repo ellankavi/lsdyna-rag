@@ -1,0 +1,45 @@
+keyword: '*FATIGUE_MEAN_STRESS_CORRECTION'
+source: pydyna+manual
+purpose: Define mean stress correction method for fatigue analysis.
+cards:
+- card: '1'
+  fields:
+  - name: METHOD
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '11'
+    - '12'
+    desc: "Mean stress correction method:\n\tEQ.0: Goodman equation\n\tEQ.1: Soderberg equation\n\tEQ.2:\
+      \ Gerber equation\n\tEQ.3: Goodman tension only\n\tEQ.4: Gerber tension only\n\tEQ.11: Morrow equation\n\
+      \tEQ.12: Smith-Watson-Topper equation"
+- card: '2'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material ID for which the current mean stress correction method is applied.
+    link: '*MAT'
+  - name: SIGMA
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: "Ultimate tensile strength to be used in the Goodman equation\n\t(METHOD = 0, 3) or the Gerber\
+      \ equation (METHOD = 2, 4), or\n yield strength to be used in the Soderberg equation (METHOD = 1)"
+remarks: 1. Fatigue Analysis Types. This keyword can be applied in both time domain and frequency domain
+  fatigue analysis. The method options 0, 1, 2, 3, and 4 are used for stress-based fatigue analysis; the
+  method options 11 and 12 are used for strain-based fatigue analysis. 2. Multiple Material Models. Card
+  2 can be repeated if there are multiple material models in the input deck and they have different SIGMA
+  values.
+related:
+- '*MAT'

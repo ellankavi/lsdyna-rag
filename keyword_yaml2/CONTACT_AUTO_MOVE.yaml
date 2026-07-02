@@ -1,0 +1,76 @@
+keyword: '*CONTACT_AUTO_MOVE'
+source: pydyna+manual
+purpose: This feature allows for automatic move of a master surface in a contact definition to close an
+  unspecified gap between a slave and the master surface. The gap may be caused as a result of an initial
+  gravity loading on the slave part. The gap will be closed on a specified time to save CPU time. The
+  master surface in metal forming application will typically be the upper cavity and the slave part will
+  be the blank. This feature is applicable only for sheet metal forming application.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: ID for this auto positioning input
+  - name: CID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Contact ID
+  - name: VID
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Vector ID for a vector oriented in the direction of the movement of the master surface. See
+      *DEFINE_VECTOR. The origin of this vector is unimportant since the direction consines of the vector
+      are computed and used
+    link: '*DEFINE_VECTOR'
+  - name: LCID
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Optional loas curve ID defining velocity versus time. The load curve should be defined by four
+      points, and its shape should resemble a trapzoid with the longest parallel side along the abcissa.
+      The abcissa is adjusted(shortened)in the flat part of the curve where the velocity is constant to
+      account for the movement
+    link: '*DEFINE_CURVE'
+  - name: ATIME
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Activeation time. A this time the master surface is moved
+  - name: OFFSET
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: 'Time at which a master surface will move to close a gap distance,
+
+      which may happen following the move of another master surface.
+
+      This is useful in sequential multiple flanging or press hemming
+
+      simulation. Simulation time (CPU) is much faster based on the
+
+      shortened tool travel (no change to the termination time).'
+remarks: ''
+related:
+- '*BOUNDARY_PRESCRIBED_MOTION_RIGID'
+- '*CONTACT_FORMING_ONE_WAY_SURFACE_TO_SURFACE_ID'
+- '*CONTROL_ACCURACY'
+- '*CONTROL_FORMING_AUTOPOSITION_PARAMETER_SET'
+- '*CONTROL_IMPLICIT_FORMING'
+- '*CONTROL_IMPLICIT_GENERAL'
+- '*CONTROL_TERMINATION'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_CURVE'
+- '*DEFINE_VECTOR'
+- '*MAT_RIGID'
+- '*PARAMETER_EXPRESSION'
+- '*PART_MOVE'

@@ -1,0 +1,42 @@
+keyword: '*DATABASE_FORMAT'
+source: pydyna+manual
+purpose: Define the output format for binary files.
+cards:
+- card: '1'
+  fields:
+  - name: IFORM
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Output format for D3PLOT and D3THDT files
+
+      EQ.0: LS-DYNA database format (default),
+
+      EQ.1: ANSYS database format,
+
+      EQ.2: Both LS-DYNA and ANSYS database formats.'
+  - name: IBINARY
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Word size of the binary output files (D3PLOT , D3THDT, D3DRLF) and interface files for 64-bit
+      computers such as CRAY and NEC.
+
+      EQ.0: default 64-bit format,
+
+      EQ.1: 32-bit IEEE format.'
+remarks: 1. MPP and SMP. The ANSYS output option is not available in MPP and is not universally available
+  in SMP. The LS-DYNA banner in d3hsp will include "ANSYS database format" under the list of "Features
+  enabled" if the option is available. 2. 32 Bit IEEE Format. As an alternative to setting IBINARY = 1,
+  the user may set the system environment variable LSTC_BINARY to 32ieee.
+related:
+- '*DATABASE'

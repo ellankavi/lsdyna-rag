@@ -1,0 +1,88 @@
+keyword: '*LOAD_VIBRO_ACOUSTIC'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: NMODE
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Number of normal vibration modes employed for coupling with excitation pressure field
+  - name: TEXPOS
+    type: F
+    width: 10
+    position: 10
+    default: '1.0'
+    desc: Esposure time
+  - name: TSCALE
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Time scale
+  - name: TEMPER
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: 'Temperature '
+  - name: DAMPRO
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: 'Damping ratio '
+  - name: DAMPTYPE
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Type of damping (=1, broadband; =2, modal damping)
+  - name: SPLTYPE
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Type of SPL input (=1, prs; =2, spl)
+- card: '2'
+  fields:
+  - name: LDDAMP
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Load curve for damping ratio (if non-constant)
+    link: '*DEFINE_CURVE'
+  - name: LDSPL
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Load curve for PSD or SPL value vs. frequency
+    link: '*DEFINE_CURVE'
+  - name: LDVEL
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Load curve for phase velocity
+    link: '*DEFINE_CURVE'
+  - name: LDFLW
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Load curve for exponential decay for TBL in flow-wise direction
+    link: '*DEFINE_CURVE'
+  - name: LDSPN
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Load curve for exponential decay for TBL in span-wise direction
+    link: '*DEFINE_CURVE'
+remarks: ''
+related:
+- '*DEFINE_CURVE'

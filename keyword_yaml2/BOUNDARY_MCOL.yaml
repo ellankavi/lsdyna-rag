@@ -1,0 +1,67 @@
+keyword: '*BOUNDARY_MCOL'
+source: pydyna+manual
+purpose: Define parameters for MCOL coupling. The MCOL Program is a rigid body mechanics program for modeling
+  the dynamics of ships. See Remark 1 for more information.
+cards:
+- card: '1'
+  fields:
+  - name: NMCOL
+    type: I
+    width: 10
+    position: 0
+    default: '2'
+    desc: Number of ships in MCOL coupling.
+  - name: MXSTEP
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Maximum of time step in MCOL calculation. If the number of MCOL time steps exceeds MXSTEP, then
+      LS-DYNA will terminate.
+  - name: ENDTMCOL
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: 'Uncoupling termination time, see Remark 2 below. EQ. 0.0: set to LS-DYNA termination time'
+  - name: TSUBC
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: 'Time interval for MCOL subcycling.
+
+      EQ. 0.0: no subcycling'
+  - name: PRTMCOL
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Time interval for output of MCOL rigid body data.
+- card: '2'
+  fields:
+  - name: RBMCOL
+    type: I
+    width: 10
+    position: 0
+    default: '2'
+    desc: LS-DYNA rigid body material assignment for the ship.
+  - name: MCOLFILE
+    type: A
+    width: 60
+    position: 10
+    default: none
+    desc: Filename containing MCOL input parameters for the ship.
+remarks: '1. MCOL Coupling. The basis for MCOL is a convolution integral approach for simulating the equations
+  of motion. A mass and inertia tensor are required as input for each ship. The masses are then augmented
+  to include the effects of the mass of the surrounding water. A separate program determines the various
+  terms of the damping/buoyancy force formulas which are also input to MCOL. The coupling is accomplished
+  in a simple manner: at each time step LS-DYNA computes the resultant forces and moments on the MCOL
+  rigid bodies and passes them to MCOL. MCOL then updates the positions of the ships and returns the new
+  rigid body locations to LS-DYNA. A more detailed theoretical and practical description of MCOL can be
+  found in a separate report (to appear). 2. ETMCOL. After the end of the LS-DYNA/MCOL calculation, the
+  analysis can be continued using MCOL alone. ETMCOL is the termination time for this analysis. If ETMCOL
+  is smaller than the LS-DYNA termination time, the uncoupled analysis will not be activated. 3. Output
+  Files. The MCOL output is written to the files mcolout (ship position) and mcolenergy (energy breakdown).
+  In LS-PrePost, mcolout can be plotted through the rigid body time history option and MCOLENERGY.'
+related: []

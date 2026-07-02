@@ -1,0 +1,237 @@
+keyword: '*MAT_ORTHOTROPIC_ELASTIC'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: EA
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Young's modulus in a-direction.
+  - name: EB
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Young's modulus in b-direction.
+  - name: EC
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Young's modulus in c-direction.
+  - name: PRBA
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Poisson's ratio ba.
+  - name: PRCA
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Poisson's ratio ca.
+  - name: PRCB
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Poisson's ratio cb.
+- card: '2'
+  fields:
+  - name: GAB
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Shear modulus ab.
+  - name: GBC
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Shear modulus bc.
+  - name: GCA
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Shear modulus ca.
+  - name: AOPT
+    type: F/I
+    width: 10
+    position: 30
+    default: none
+    desc: "Material axes option (see Figure 0-1 and the Material Directions section):\nEQ.0.0:\tLocally\
+      \ orthotropic with material axes determined by element nodes as shown in Figure 0 - 1.  The a -\
+      \ direction is from node 1 to node 2 of the element.The b - direction is orthogonal to the a - direction\
+      \ and is in the plane formed by nodes 1, 2,and 4. When this option is used in two - dimensional\
+      \ planar and axisymmetric analysis, it is critical that the nodes in the element definition be numbered\
+      \ counterclockwise for this option to work correctly.For shells only, the material axes are then\
+      \ rotated about the normal vector to the surface of the shell by the angle BETA.\nEQ.1.0 : Locally\
+      \ orthotropic with material axes determined by a point, P, in spaceand the global location of the\
+      \ element center; this is the a - direction.This option is for solid elements only.\nEQ.2.0:\tGlobally\
+      \ orthotropic with material axes determined by vectors a and d input below, as with* DEFINE_COORDINATE_VECTOR\n\
+      EQ.3.0 : Locally orthotropic material axes determined by a vector v and the normal vector to the\
+      \ plane of the element(see Figure 0 - 1).The plane of a solid element is the midsurface between\
+      \ the inner surface and outer surface defined by the first four nodes and the last four nodes of\
+      \ the connectivity of the element, respectively.Thus, for solid elements, AOPT = 3 is only available\
+      \ for hexahedrons.a is determined by taking the cross product of v with the normal vector, b is\
+      \ determined by taking the cross product of the normal vector with a,and c is the normal vector.Then\
+      \ aand b are rotated about c by an angle BETA.BETA may be set in the keyword input for the element\
+      \ or in the input for this keyword.Note that for solids, the material axes may be switched depending\
+      \ on the choice of MACF.The switch may occur before or after applying BETA depending on the value\
+      \ of MACF.\nEQ.4.0 : Locally orthotropic in a cylindrical coordinate system with the material axes\
+      \ determined by a vector v, and an originating point, P, which define the centerline axis.This option\
+      \ is for solid elements only.\nLT.0.0 : | AOPT | is a coordinate system ID(see * DEFINE_COORDINATE_OPTION)."
+  - name: G
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Shear modulus for frequency independent damping. Frequency independent damping is based of a
+      spring and slider in series. The critical stress for the slider mechanism is SIGF defined below.
+      For the best results, the value of G should be 250-1000 times greater than SIGF. This option applies
+      only to solid elements.
+  - name: SIGF
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Limit stress for frequency independent, frictional, damping.
+- card: '3'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: x-coordinate of point p for AOPT = 1 and 4.
+  - name: YP
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: y-coordinate of point p for AOPT = 1 and 4.
+  - name: ZP
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: z-coordinate of point p for AOPT = 1 and 4.
+  - name: A1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Component of vector a for AOPT = 2.
+  - name: A2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Component of vector a for AOPT = 2.
+  - name: A3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Component of vector a for AOPT = 2.
+  - name: MACF
+    type: I
+    width: 10
+    position: 60
+    default: '1'
+    options:
+    - '1'
+    - '-4'
+    - '-3'
+    - '-2'
+    - '2'
+    - '3'
+    - '4'
+    desc: "Material axes change flag for brick elements:\nEQ.-4:\tSwitch material axes b and c before\
+      \ BETA rotation\nEQ. - 3: Switch material axes a and c before BETA rotation\nEQ. - 2: Switch material\
+      \ axes a and b before BETA rotation\nEQ.1:  No change, default,\nEQ.2:  switch material axes a and\
+      \ b,\nEQ.3:  switch material axes a and c,\nEQ.4:  switch material axes b and c."
+  - name: IHIS
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: "Flag for anisotropic stiffness terms initialization (for solid elements only):\nEQ.0:\tC11,\
+      \ C12, … from Cards 1b.1, 1b.2,and 1.b3 are used.\nEQ.1 : C11, C12, … are initialized with history\
+      \ data from* INITIAL_‌STRESS_‌SOLID"
+- card: '4'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Component of vector v for AOPT = 3 and 4.
+  - name: V2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Component of vector v for AOPT = 3 and 4.
+  - name: V3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Component of vector v for AOPT = 3 and 4.
+  - name: D1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Component of vector d for AOPT = 2.
+  - name: D2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Component of vector d for AOPT = 2.
+  - name: D3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Component of vector d for AOPT = 2.
+  - name: BETA
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Material angle in degrees for AOPT = 3, which may be overridden on the element card, see *ELEMENT_SHELL.
+  - name: REF
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: "Flag to use reference geometry specified with *INITIAL_FOAM_REFERENCE_GEOMETRY to initialize\
+      \ the stress tensor.  \nEQ.0.0:\tOff\nEQ.1.0 : On"
+remarks: ''
+related:
+- '*ELEMENT_SHELL'
+- '*INITIAL_FOAM_REFERENCE_GEOMETRY'

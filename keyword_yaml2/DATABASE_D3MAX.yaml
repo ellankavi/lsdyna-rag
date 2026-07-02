@@ -1,0 +1,62 @@
+keyword: '*DATABASE_D3MAX'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: DTCHECK
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Time step for checking and updating maximum values. For instance, if DTCHECK = 10-6, LS-DYNA
+      will check and update the maximum values every 10-6 seconds (assuming for this example the time
+      units are seconds). It will compare the current values (stress or strain) with the maximum values
+      up to now. If the current values are larger, the maximum values will be replaced by the current
+      values. Otherwise, the maximum values will remain unchanged
+  - name: ME
+    type: I
+    width: 10
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    desc: "Method for extraction of stresses:\nEQ.1:\textracting max stress / strain during transient\
+      \ analysis.\nEQ.2 : extracting max stress / strain after transient analysis(not used)"
+  - name: PSTRS
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: "Output principal stress:\nEQ.0:\tno\nEQ.1 : yes"
+  - name: PSTRN
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: "Output principal strain:\nEQ.0:\tno\nEQ.1 : yes"
+  - name: IFILT
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: "Use filter:\nEQ.0:\tno\nEQ.1 : use low pass 2nd order Butterworth filter"
+  - name: OUTPUT
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: "Output format:\nEQ.0:\tWrite maximum stress / strain to d3max\nEQ.1 : Append the maximum stress\
+      \ / strain results to d3part\nEQ.2 : Write the maximum stress / strain results to d3part instead\
+      \ of the normal data that goes into d3part(negative time stamps are used in d3part to distinguish\
+      \ when this is done from the normal d3part output, which saves time history results for selected\
+      \ parts)"
+  - name: FCUTOUT
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Cutout frequency for Butterworth filter
+remarks: ''
+related: []

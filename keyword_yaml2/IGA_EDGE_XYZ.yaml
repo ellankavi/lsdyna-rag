@@ -1,0 +1,55 @@
+keyword: '*IGA_EDGE_XYZ'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: EID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Physical edge ID. A unique number must be chosen.
+  - name: NID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Physical univariate NURBS ID, see *IGA_1D_NURBS_XYZ.
+  - name: ORI
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Orientation with respect to the parametric univariate NURBS.
+
+      EQ. 0:Same(default)
+
+      EQ.1 : Reversed.'
+  - name: PIDSTART
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: "Parametric point ID defining the start of the trimmed physical NURBS. If \nPIDSTART = 0, the\
+      \ physical univariate NURBS is not trimmed at its start,\nsee Remark 1 and Remark 2."
+  - name: PIDEND
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: "Parametric point ID defining the end of the trimmed physical NURBS. If \nPIDEND = 0, the physical\
+      \ univariate NURBS is not trimmed at its end, see\nRemark 1 and Remark 2."
+  - name: PSID
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: "Parametric point set ID, see *IGA_POINT_UVW and \n* SET_IGA_POINT_UVW, see Remark 3."
+remarks: ''
+related:
+- '*IGA_1D_NURBS_XYZ'
+- '*IGA_POINT_UVW'

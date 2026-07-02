@@ -1,0 +1,73 @@
+keyword: '*CONTROL_FORMING_AUTOPOSITION_PARAMETER_POSITIVE'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID. This part will be moved based on the following controlling parameters.
+    link: '*PART'
+  - name: CID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: "Coordinate ID set with *DEFINE_COORDINATE_SYSTEM or *DEFINE_COORDINATE_VECTOR. The default\
+      \ is the global coordinate system. \nLT.0: | CID | is vector ID giving the direction the part will\
+      \ be moved"
+    link: '*DEFINE_COORDINATE_SYSTEM'
+  - name: DIR
+    type: I
+    width: 10
+    position: 20
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: "Direction that the part will be moved \t\n.EQ.1:  x direction\t\n.EQ.2:  y direction\t\n.EQ.3:\
+      \  z direction"
+  - name: MPID
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: 'Part ID. The part (with PID) will be moved based on part defined by MPID. '
+    link: '*PART'
+  - name: POSITION
+    type: I
+    width: 10
+    position: 40
+    default: '1'
+    options:
+    - '1'
+    - '-1'
+    desc: ".EQ1: means that PID is above MPID\t.EQ-1: means that PID is below MPID"
+  - name: PREMOVE
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: PID is moved with a value of PREMOVE. If this parameter is defined, it is unnecessary to define
+      MPID
+  - name: THICK
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Part thickness
+  - name: PORDER
+    type: A
+    width: 10
+    position: 70
+    default: none
+    desc: The name of the parameters in the parameter list.
+remarks: ''
+related:
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_COORDINATE_VECTOR'
+- '*PART'

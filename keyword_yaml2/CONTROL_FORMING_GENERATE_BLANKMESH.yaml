@@ -1,0 +1,138 @@
+keyword: '*CONTROL_FORMING_GENERATE_BLANKMESH'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: GENTYP
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "EQ.1: Rectangle shape.\n Find the smallest possible untrimmed rectangle depending on the requested\
+      \ element length and edge size in z and y, create quad elements with the same edge length and afterwards\
+      \ trim the elements at the requested edge size in z and y (like *ELEMENT_BALNKING). In order to\
+      \ make sure that the last row of elements does not have a smaller element lenght (bad time step\
+      \ size) after trimming than the requested eleng the last two wlement rows will be optimized and\
+      \ then the element size can be even larger;\n.EQ.2: import blank outline as IGES-Curve.\n Import\
+      \ an iges file of the desired blank shape as a curve. Find the smallest possible untrimmed rectangle\
+      \ depending on the requested element lenght and the blank outline, create quad elements with the\
+      \ same edge elength and afterwards trim the elements at the blank outline ( like *ELEMENT_BLANKING).\
+      \ In order to make sure that the last row of elements geoes not have a smaller wlement lenght (bad\
+      \ time step size) after trimming than the requested eleng the last two wlement rows will be optimized\
+      \ and then the element size can be even larger"
+  - name: ELENG
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: edge-length of quad
+  - name: CENTER
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "center of rectangle. \n EQ.0 0,0,0 of global coordinate system or 0.0.0 of local coordinate\
+      \ system if cid is defined \n EQ.1  center via absolute coordinates define xcent, ycent and zcent"
+  - name: XLENG
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: length of rectangle blank regarding global/local x-axis
+  - name: YLENG
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: length of rectangle blank regarding global/local y-axis
+  - name: ALIGN
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: alignment of elements refers to global/local x-axis
+  - name: PLANE
+    type: I
+    width: 10
+    position: 60
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: "principale plane in which flat blank will be generated if blank outline as iges curve are not\
+      \ flat then projection to principal plane.\n 1: xy-plane of local or global coord system \n 2: xz-plane\
+      \ of local or global coord system\n 3: zy-plane of local or global coord system"
+  - name: CID
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: local coordinate system
+    link: '*DEFINE_COORDINATE_SYSTEM'
+- card: '2'
+  fields:
+  - name: BPID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: part id of generated blank
+  - name: SNID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: start node id
+  - name: SEID
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: start element id
+  - name: XCENT
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: absolute x-coordinate for center
+  - name: YCENT
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: absolute y-coordinate for center
+  - name: ZCENT
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: absolute z-coordinate for center
+  - name: XSHIFT
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: shift length of blank regarding global/local x-axix
+  - name: YSHIFT
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: shift length of blank regarding global/local y-axix
+- card: '3'
+  fields:
+  - name: FILENAME
+    type: A
+    width: 256
+    position: 0
+    default: none
+remarks: ''
+related:
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_BALNKING'
+- '*ELEMENT_BLANKING'

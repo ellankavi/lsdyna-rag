@@ -1,0 +1,160 @@
+keyword: '*CONTACT_2D_FORCE_TRANSDUCER'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: SURFA
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Set ID for SURFA.  If SURFA > 0, a part set is assumed; see *SET_‌PART.  If SURFA < 0, a node
+      set with ID equal to the absolute value of SURFA is assumed; see *SET_‌NODE. For nonsymmetric contact,
+      this surface is the tracked surface.
+    link: '*SET_PART'
+  - name: SURFB
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Set ID to define the SURFB surface.  If SURFB > 0, a part set is assumed; see *SET_‌PART.  If
+      SURFB < 0, a node set with ID equal to the absolute value of SURFB is assumed; see *SET_‌NODE.  Do
+      not define for single surface contact. For nonsymmetric contact, this surface is the reference surface.
+    link: '*SET_PART'
+  - name: SFACT
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: Scale factor for the penalty force stiffness (default=1.0).
+  - name: FREQ
+    type: I
+    width: 10
+    position: 30
+    default: '50'
+    desc: Search frequency. The number of time steps between bucket sorts (default=50).
+  - name: FS
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Static coefficient of friction (default=0.0).
+  - name: FD
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Dynamic coefficient of friction (default=0.0).
+  - name: DC
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Exponential decay coefficient (default=0.0).
+  - name: '-'
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: unused
+- card: '2'
+  fields:
+  - name: TBIRTH
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Birth time for contact (default=0.0).
+  - name: TDEATH
+    type: F
+    width: 10
+    position: 10
+    default: '1.0E+20'
+    desc: Death time for contact (default=1.0E+20).
+  - name: SOA
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: 'Surface offset from midline for 2D shells of SURFA surface:
+
+      GT.0.0: scale factor applied to actual thickness,
+
+      LT.0.0: absolute value is used as the offset.
+
+      Default is set to 1.0.'
+  - name: SOB
+    type: F
+    width: 10
+    position: 30
+    default: '1.0'
+    desc: 'Surface offset from midline for 2D shells of SURFB surface:
+
+      GT.0.0: scale factor applied to actual thickness,
+
+      LT.0.0: absolute value is used as the offset.
+
+      Default is set to 1.0.'
+  - name: NDA
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '-1'
+    desc: 'Normal direction flag for 2D shells of SURFA surface:
+
+      EQ.0: Normal direction is determined automatically (default),
+
+      EQ.1: Normal direction is in the positive direction,
+
+      EQ.-1: Normal direction is in the negative direction.'
+  - name: NDB
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '-1'
+    desc: 'Normal direction flag for 2D shells of SURFB surface:
+
+      EQ.0: Normal direction is determined automatically (default),
+
+      EQ.1: Normal direction is in the positive direction,
+
+      EQ.-1: Normal direction is in the negative direction.'
+  - name: COF
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'COF: Closing/opening flag for implicit analysis.
+
+      EQ.0: Recommended for most problems where gaps are only closing (default),
+
+      EQ.1: Recommended when gaps are opening to avoid sticking.'
+  - name: INIT
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Special processing during initialization.
+
+      EQ.0: No special processing,
+
+      EQ.1: Forming option.'
+remarks: ''
+related:
+- '*SET_'
+- '*SET_PART'

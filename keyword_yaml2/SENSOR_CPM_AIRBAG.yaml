@@ -1,0 +1,59 @@
+keyword: '*SENSOR_CPM_AIRBAG'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: CPMID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Bag ID of *AIRBAG_PARTICLE_ID.
+  - name: SWITID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Switch ID of *SENSOR_SWITCH.
+  - name: TBIRTH
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: "If SWITID is set, TBIRTH is not active. If SWITID is 0, TBIRTH is\n\tthe activation time for\
+      \ the bag with ID = CPMID. All of the time\n\tdependent curves that are used in this bag will be\
+      \ offset by the value of TBIRTH. "
+  - name: TDEATH
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: 'Disable the CPMID bag when the simulation time exceeds this value. '
+  - name: TDR
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: "If TDR is greater than 0 the bag with ID = CPMID will be rigid\n\tstarting at first cycle and\
+      \ switch to deformable at time TDR. "
+  - name: DEFPS
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: 'Part set ID specifiying which parts of the bag with ID = CPMID are deformable. '
+    link: '*SET_PART'
+  - name: RBPID
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: 'Part ID of the rigid body to which the part is merged. '
+    link: '*PART'
+remarks: ''
+related:
+- '*AIRBAG_PARTICLE_ID'
+- '*PART'
+- '*SENSOR_SWITCH'
+- '*SET_PART'

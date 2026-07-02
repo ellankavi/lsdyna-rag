@@ -1,0 +1,26 @@
+keyword: '*PART_ANNEAL'
+source: pydyna+manual
+purpose: To initialize the stress states at integration points within a specified part to zero at a given
+  time during the calculation. This option is valid for parts that use constitutive models where the stress
+  is incrementally updated. This option applies to the Hughes-Liu beam elements, the integrated shell
+  elements, thick shell elements, and solid elements. In addition to the stress tensor components, the
+  effective plastic strain is also set to zero.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: 'Part ID '
+    link: '*PART'
+  - name: TIME
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Time when the stress states are reinitialized.
+remarks: ''
+related:
+- '*PART'

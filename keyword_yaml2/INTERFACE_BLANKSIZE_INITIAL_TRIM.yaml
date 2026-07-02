@@ -1,0 +1,64 @@
+keyword: '*INTERFACE_BLANKSIZE_INITIAL_TRIM'
+source: pydyna+manual
+purpose: 'This keyword causes LS-DYNA to run a blank-size development calculation instead of a finite
+  element calculation. The input for this feature consists of (1) the result of a completed metal forming
+  simulation, (2) the corresponding initial blank, and (3) the desired result from the simulation in the
+  form of a boundary curve or full mesh. From these inputs the *INTERFACE_BLANKSIZE method adjusts the
+  initial blank so that the resulting formed piece more closely matches the target. The blank''s starting
+  geometry may be systematically improved by iterating. A GUI for using this available in LSPrePost as
+  of version 4.2 under APPLICATION → Metal Forming → Blank Size/Trim line. NOTE: When this card is present,
+  LS-DYNA does not proceed to the finite element simulation.'
+cards:
+- card: '1'
+  fields:
+  - name: FILENAME5
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: "The following file names, FILENAME4~7 are for the option INI\x03TIAL_TRIM:\n\tOP10 adapted\
+      \ initial flat blank in keyword format. For now, this can be extracted \nfrom adapt.msh  file. Typically,\
+      \ OP10 can be a draw forming operation.."
+- card: '2'
+  fields:
+  - name: FILENAME6
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: OP10 final blank in keyword format. �Dynain file from this OP10 simulation can be used.
+- card: '3'
+  fields:
+  - name: FILENAME7
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: OP20 blank in keyword format. �Dynain file from this OP20 simulation can be used. Typically,
+      OP20 is a trimming operation.
+- card: '4'
+  fields:
+  - name: FILENAME8
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: OP20 flat blank (calculated) file name. For example, it can be "op20_flat_new".
+remarks: ''
+related:
+- '*CONTROL_ADAPTIVE'
+- '*CONTROL_FORMING_ON'
+- '*CONTROL_FORMING_ONESTEP'
+- '*CONTROL_FORMING_UNFLANG'
+- '*CONTROL_FORMING_UNFLANGING'
+- '*DEFINE_CURVE_TRIM_3D'
+- '*DEFINE_TAR'
+- '*DEFINE_TARGET_BOUNDARY'
+- '*ELEMENT_SHELL'
+- '*END'
+- '*INTERFACE_BLANK'
+- '*INTERFACE_BLANKSIZE_DEVELOPMENT'
+- '*INTERFACE_BLANKSIZE_INITIAL_ADAPTIVE'
+- '*INTERFACE_BLANKSIZE_SCALE_FACTOR'
+- '*INTERFACE_BLANKSIZE_SYMMETRIC_PLANE'
+- '*NODE'

@@ -1,0 +1,99 @@
+keyword: '*BOUNDARY_FREE_FIELD_GROUND_MOTION_NODE'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Soil-structure interface ID.
+  - name: typeID
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Node ID (NID in *NODE) or nodal set ID (SID in *SET_NODE).
+  - name: GMX
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Acceleration load curve or ground motion ID for motion in the (local) x-direction.
+  - name: GMY
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Acceleration load curve or ground motion ID for motion in the (local) y-direction.
+  - name: GMZ
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Acceleration load curve or ground motion ID for motion in the (local) z-direction.
+- card: '2'
+  fields:
+  - name: SF
+    type: F
+    width: 10
+    position: 0
+    default: '1.0'
+    desc: Ground motion scale factor.
+  - name: CID
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Coordinate system ID, see *DEFINE_COORDINATE_SYSTEM.
+    link: '*DEFINE_COORDINATE_SYSTEM'
+  - name: BIRTH
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Time at which specified ground motion is activated.
+  - name: DEATH
+    type: F
+    width: 10
+    position: 30
+    default: '1.E+28'
+    desc: Time at which specified ground motion is removed.
+  - name: ISG
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Definition of soil-structure interface:
+
+      EQ.0: SSID is ID for soil-structure interface defined by *INTERFACE_SSI_ID for non-matching mesh
+      between soil and structure.
+
+      EQ.1: SSID is segment set ID identifying soil-structure interface for merged meshes between soil
+      and structure
+
+      .'
+  - name: IGM
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Specification of ground motions GMX, GMY, GMZ:     \nEQ.0: ground motions are specified as\
+      \ acceleration load curves. See *DEFINE_CURVE\nEQ.1: Both ground accelerations and velocities specified\
+      \ using *DEFINE_GROUND_MOTION\n."
+remarks: ''
+related:
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_CURVE'
+- '*DEFINE_GROUND_MOTION'
+- '*INTERFACE_SSI_ID'
+- '*NODE'
+- '*SET_NODE'

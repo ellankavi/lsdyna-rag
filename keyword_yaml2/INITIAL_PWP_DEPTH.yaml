@@ -1,0 +1,25 @@
+keyword: '*INITIAL_PWP_DEPTH'
+source: pydyna+manual
+purpose: Initialize pore water pressure in solid elements where a non-hydrostatic profile is required.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID, see also *PART.
+    link: '*PART'
+  - name: LC
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: 'Curve of pore water pressure head (length units)as a function of Z-coordinate '
+remarks: This feature overrides the automatically calculated hydrostatic pressure profile; the hydrostatic
+  pressure profile is the default behavior for a part with pore fluid. The points in the curve must be
+  ordered with the most negative z-coordinate first – this order looks "upside-down" on the page.
+related:
+- '*INITIAL'
+- '*PART'

@@ -1,0 +1,111 @@
+keyword: '*SET_NODE_ADD'
+source: pydyna+manual
+purpose: Define a node set by combining node sets or for the ADVANCED option by combining, NODE, SHELL,
+  SOLID, BEAM, SEGMENT, DISCRETE and THICK SHELL sets.
+cards:
+- card: '1'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Node set ID. All node sets should have a unique set ID.
+  - name: DA1
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: First nodal attribute default value is 0.0.
+  - name: DA2
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Second nodal attribute default value is 0.0.
+  - name: DA3
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Third nodal attribute default value is 0.0.
+  - name: DA4
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Fourth nodal attribute default value is 0.0.
+  - name: SOLVER
+    type: A
+    width: 10
+    position: 50
+    default: MECH
+    options:
+    - MECH
+    - CESE
+    - ICFD
+    desc: "EQ.MECH: mechanics.\n EQ.CESE: CE/SE compressible fluid flow solver.\nEQ.ICFD: Incompressible
+      fluid flow solver."
+- card: '2'
+  fields:
+  - name: NSID1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: First set ID.
+    link: '*SET_NODE'
+  - name: NSID2
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Second set ID.
+    link: '*SET_NODE'
+  - name: NSID3
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Third set ID.
+    link: '*SET_NODE'
+  - name: NSID4
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Fourth set ID.
+    link: '*SET_NODE'
+  - name: NSID5
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Fifth set ID.
+    link: '*SET_NODE'
+  - name: NSID6
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Sixth set ID.
+    link: '*SET_NODE'
+  - name: NSID7
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Seventh set ID.
+    link: '*SET_NODE'
+  - name: NSID8
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Eighth set ID.
+    link: '*SET_NODE'
+remarks: 1. Solvers and Mesh. This field is used by a non-mechanics solver to create a set defined on
+  that solver's mesh. By default, the set refers to the mechanics mesh.
+related:
+- '*SET'
+- '*SET_NODE'

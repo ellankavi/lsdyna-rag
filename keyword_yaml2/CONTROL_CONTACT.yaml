@@ -1,0 +1,546 @@
+keyword: '*CONTROL_CONTACT'
+source: pydyna+manual
+purpose: Change defaults for computation with contact surfaces.
+cards:
+- card: '1'
+  fields:
+  - name: SLSFAC
+    type: F
+    width: 10
+    position: 0
+    default: '0.1'
+    desc: Scale factor for sliding interface penalties (default = 0.1)
+  - name: RWPNAL
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: "Scale factor for rigid wall penalties, which treat nodal points interacting with rigid walls,\
+      \ RWPNAL.  The penalties are set so that an absolute value of unity should be optimal; however,\
+      \ this penalty value may be very problem dependent.  If rigid/deformable materials switching is\
+      \ used, this option should be used if the switched materials are interacting with rigid walls.\n\
+      In case you have IGA parts in your model, please see Remark 10.\nLT.0.0:\tAll nodes are treated\
+      \ by the penalty method.This is set to - 1.0 for implicit calculations.Since seven(7) variables\
+      \ are stored for each slave node, only the nodes that may interact with the wall should be included\
+      \ in the node list.\nEQ.0.0 : The constraint method is used and nodal points which belong to rigid\
+      \ bodies are not considered.\nGT.0.0 : Rigid bodies nodes are treated by the penalty method and\
+      \ all other nodes are treated by the constraint method."
+  - name: ISLCHK
+    type: I
+    width: 10
+    position: 20
+    default: '1'
+    options:
+    - '1'
+    - '0'
+    - '2'
+    desc: 'Initial penetration check in contact surfaces.
+
+      EQ.1: no checking,
+
+      EQ.2: full check of initial penetration is performed.'
+  - name: SHLTHK
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Shell thickness considered in type surface to surface and node to surface type contact options,
+      where options 1 and 2 below activate the new contact algorithms.
+
+      EQ.0: thickness is not considered,
+
+      EQ.1: thickness is considered but rigid bodies are excluded,
+
+      EQ.2: thickness is considered including rigid bodies.'
+  - name: PENOPT
+    type: I
+    width: 10
+    position: 40
+    default: '1'
+    options:
+    - '1'
+    - '0'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    desc: 'Penalty stiffness value option.
+
+      EQ.0: the default is set to 1,
+
+      EQ.1: minimum of master segment and slave node (default for most contact types),
+
+      EQ.2: use master segment stiffness (old way),
+
+      EQ.3: use slave node value,
+
+      EQ.4: use slave node value, area or mass weighted,
+
+      EQ.5: same as 4 but inversely proportional to the shell thickness.
+
+      Options 4 and 5 are recommended for metalforming calculations..'
+  - name: THKCHG
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Shell thickness changes considered in single surface contact:
+
+      EQ.0: no consideration (default),
+
+      EQ.1: shell thickness changes are included.'
+  - name: ORIEN
+    type: I
+    width: 10
+    position: 60
+    default: '1'
+    options:
+    - '1'
+    - '0'
+    - '2'
+    - '3'
+    - '4'
+    desc: 'Optional automatic reorientation of contact interface segments during initialization:
+
+      EQ.0: default is set to 1.
+
+      EQ.1: active for automated (part) input only. Contact surfaces are given by *PART definitions.
+
+      EQ.2: active for manual (segment) and automated (part) input.
+
+      EQ.3: inactive for non-forming contact.
+
+      EQ.4: inactive for froming contact.'
+  - name: ENMASS
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Treatment of the mass of eroded nodes in contact. This option effects all contact types where\
+      \ nodes are removed after surrounding elements fail. Generally, the removal of eroded nodes makes\
+      \ the calculation more stable; however, in problems where erosion is important the reduction of\
+      \ mass will lead to incorrect results. \nEQ.0: eroding nodes are removed from the calculation. \n\
+      EQ.1: eroding nodes of solid elements are retained and continue to be active in contact. \nEQ.2:\
+      \ the eroding nodes of solid and shell elements are retained and continue to be active in contact."
+- card: '2'
+  fields:
+  - name: USRSTR
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Storage per contact interface for user supplied interface control subroutine.  If zero, no input
+      data is read.
+  - name: USRFRC
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Storage per contact interface for user supplied interface friction subroutine. If zero, no input
+      data is read.
+  - name: NSBCS
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: Number of cycles between contact searching. Values between 10-100 recommended.
+  - name: INTERM
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag for intermittent searching in old surface to surface contact using the interval specified
+      as NSBCS above:
+
+      EQ.0: off,
+
+      EQ.1: on.'
+  - name: XPENE
+    type: F
+    width: 10
+    position: 40
+    default: '4.0'
+    desc: Contact surface maximum penetration check multiplier
+  - name: SSTHK
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag for using actual shell thickness in single surface contact logic-types 4,13,15 and 26.
+
+      EQ.0: Actual shell thickness is not used in the contacts (default),
+
+      EQ.1: Actual shell thickness is used in the contacts.'
+  - name: ECDT
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Time step size override for eroding contact:
+
+      EQ.0: contact time size may control Dt.
+
+      EQ.1: contact is not considered in Dt determination.'
+  - name: TIEDPRJ
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Bypass projection of slave nodes to master surface in types:
+
+      *CONTACT_TIED_NODES_TO_SURFACE, *CONTACT_TIED_SHELL_EDGE_TO_SURFACE, and, *CONTACT_TIED_SURFACE_TO_SURFACE
+      tied interface options:
+
+      EQ.0: eliminate gaps by projection nodes,
+
+      EQ.1: bypass projection.'
+- card: '3'
+  fields:
+  - name: SFRIC
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Default static coefficient of friction (see *PART_CONTACT).
+  - name: DFRIC
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Default dynamic coefficient of friction (see *PART_CONTACT).
+  - name: EDC
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Default exponential decay coefficient (see *PART_CONTACT).
+  - name: VFC
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Default viscous friction coefficient (see *PART_CONTACT).
+  - name: TH
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Default contact thickness (see *PART_CONTACT).
+  - name: TH_SF
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Default thickness scale factor (see *PART_CONTACT).
+  - name: PEN_SF
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Default local penalty scale factor (see *PART_CONTACT).
+- card: '4'
+  fields:
+  - name: IGNORE
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Ignore initial penetrations in the *CONTACT_AUTOMATIC options. This option can also be specified\
+      \ for each interface on the third optional card under the keyword, *CONTACT. The value defined here\
+      \ will be the default. \nEQ.0: Move nodes to eliminate initial penetrations in the model definition.\
+      \ \nEQ.1: Allow initial penetrations to exist by tracking the initial penetrations.\nEQ.2: Allow\
+      \ initial penetrations to exist by tracking the initial penetrations. However, penetration warning\
+      \ messages are printed with the original coordinates and the recommended coordinates of each slave\
+      \ node given."
+  - name: FRCENG
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag to activate the calculation of frictional sliding energy: \nEQ.0: do not calculate, \n\
+      EQ.1: calculation frictional energy in contact."
+  - name: SKIPRWG
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag not to display stationary rigid wall by default. \nEQ.0:  generate 4 extra nodes and 1\
+      \ shell element to visulize stationary planar rigid wall. \nEQ.1:  do not generate stationary rigid\
+      \ wall."
+  - name: OUTSEG
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag to output each spot weld slave node and its master segment for contact type: *CONTACT_SPOTWELD\
+      \ into the D3HSP file. \nEQ.0: no, do not write out this information. \nEQ.1: yes, write out this\
+      \ information."
+  - name: SPOTSTP
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "If a spot weld node (related to a *MAT_SPOTWELD beam) cannot be fouind on a master segment,\
+      \ should an error termination occur? \nEQ.0: no, print warning message and continue calculation.\
+      \ \nEQ.1: yes, print error message and terminate.\nEQ.2: no, delete the weld, print a message, and\
+      \ continue,\nEQ.3: no, keep the weld: (This is not recommended as it can lead to instabilities.)"
+  - name: SPOTDEL
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: "If a spot weld node of a spot weld beam is attached to a shell element, which fails and is\
+      \ deleted, then the attached spot weld beam element is deleted if this flag is on. There is a small\
+      \ cost penalty realted to this option on non-vector processors. On vector processors, however, this\
+      \ option can significantly slow down the calculation if many weld elements fail since the vector\
+      \ lengths are reduced. \nEQ.0: no, do not delete the beam element, \nEQ.1: yes, delete the beam\
+      \ elements when the attached shell fails.\nGT.1: delete the SPR when SPOTDEL nodes are attached\
+      \ to failed elements in the search radius."
+  - name: SPOTHIN
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Optional thickness scale factor. If active, define a factor greater than zero, but less than
+      one.
+- card: '5'
+  fields:
+  - name: ISYM
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: "Symmetry plane default for automatic segment generation when contact is defined by part IDs:\n\
+      LT.0:\t is a node set on the symmetry boundary, supported and recommended for Mortar contact. \n\
+      This will allow for a correct treatment of segments close to the symmetry face/edge. See Remark\
+      \ 8\nEQ.0: Off. \nEQ.1: do not include faces whith normal boundary constraints ( e.g. segments of\
+      \ brick elements on a symmetry plane."
+  - name: NSEROD
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag to use one way node to surface erosion: \nEQ.0: use two-way algorithm \nEQ.1: use one-way\
+      \ algorithm."
+  - name: RWGAPS
+    type: I
+    width: 10
+    position: 20
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    desc: "Flag to add rigid wall gap stiffness, see parameter RWGDTH below.\nEQ.1:  add gap stiffness.\
+      \ \nEQ.2:  do not add gap stiffness"
+  - name: RWGDTH
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Death time for gap stiffness. After this time the gap stiffness is no longer added.
+  - name: RWKSF
+    type: F
+    width: 10
+    position: 40
+    default: '1.0'
+    desc: Rigid wall penalty scale factor for contact with deformable parts during implicit calculations.  This
+      value is independent of SLSFAC and RWPNAL. If RWKSF is also specified in *RIGIDWALL_PLANAR, the
+      stiffness is scaled by the product of the two values..
+  - name: ICOV
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: Invokes the covariant formulation of Konyukhov and Schweizerhof in the FORMING contact option.
+  - name: SWRADF
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: "Spot weld radius scale factor for neighbor segment thinning:EQ.0:\tNeighbor segments are not\
+      \ thinned(default).GT.0 : The radius of a spot weld is scaled by SWRADF when searching for close\
+      \ neighbor segments to thin."
+  - name: ITHOFF
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Thermal contact heat transfer position.
+
+      EQ.0 Heat transferred to mid plane in thick thermal shell elements.
+
+      EQ.1 Heat transferred to outer surface on thick thermal shell elements'
+- card: '6'
+  fields:
+  - name: SHLEDG
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag for assuming edge shape for shells when measuring penetration.\n\tThis is available for\
+      \ segment based contact (see SOFT on *CONTACT)\n\tEQ.0: Shell edges are assumed round (default),\n\
+      \tEQ.1: Shell edges are assumed square and are flush with the nodes."
+  - name: PSTIFF
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag to choose the method for calculating the penalty stiffness. This is
+
+      available for segment based contact (see SOFT on *CONTACT)
+
+      EQ.0: Based on material density and segment dimensions (default),
+
+      EQ.1: Based on nodal masses.'
+  - name: ITHCNT
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: 'Thermal contact heat transfer methodology
+
+      LT.0: conduction evevenly distributed (pre R4)
+
+      EQ.0: default set to 1
+
+      EQ.1: conduction weighted by shape functions, reduced intergration
+
+      EQ.2: conduction weighted by shape functions, full integration'
+  - name: TDCNOF
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Tied constraint offset contact update option.\nEQ.0: Update velocities and displacements from\
+      \ accelerations\nEQ.1: Update velocities and acclelerations from displacements. This\noption is\
+      \ recommended only when there are large angle changes\nwhere the default does not maintain a constant\
+      \ offset to a small\ntolerance. This latter option is not as stable as the default and may\n\trequire\
+      \ additional damping for stability. See *CONTROL_BULK_VISCOSITY and *DAMPING_PART_STIFFNESS."
+  - name: FTALL
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Option to output contact forces to RCFORC for all 2 surface force
+
+      transducers when the force transducer surfaces overlap.
+
+      EQ.0: Output to the first force transducer that matches (default)
+
+      EQ.1: Output to all force transducers that match'
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: UNUSED.
+  - name: SHLTRW
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: 'Optional shell thickness scale factor for contact with rigid walls. Shell thickness is not
+      considered when SHLTRW=0 (default). SHLTRW=0.5
+
+      will result in an offset of half of shell thickness in contact with rigid walls..'
+  - name: IGACTC
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Options to use isogeometric shells for contact detection when
+
+      contact involves isogeometric shells:
+
+      EQ.0: contact between interpolated nodes and interpolated shells
+
+      EQ.1: contact between interpolated nodes and isogeometric shells.'
+remarks: ''
+related:
+- '*CONTACT'
+- '*CONTACT_AUTOMATIC'
+- '*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE'
+- '*CONTACT_DRAWBEAD'
+- '*CONTACT_FORMING'
+- '*CONTACT_OPTION'
+- '*CONTACT_SPOTWELD'
+- '*CONTACT_SURFACE_TO_SURFACE'
+- '*CONTACT_TIED_NODES_TO_SURFACE'
+- '*CONTACT_TIED_SHELL_EDGE_TO_SURFACE'
+- '*CONTACT_TIED_SURFACE_TO_SURFACE'
+- '*CONTROL_BULK_VISCOSI'
+- '*CONTROL_BULK_VISCOSITY'
+- '*CONTROL_SHELL'
+- '*DAMPING_PART_STIFFNESS'
+- '*DATABASE_EXTENT_BI'
+- '*MAT_SPOTWELD'
+- '*PART'
+- '*PART_CONTACT'
+- '*RIGID'
+- '*RIGIDWALL_PLANAR'
+- '*SECTION_SHELL'

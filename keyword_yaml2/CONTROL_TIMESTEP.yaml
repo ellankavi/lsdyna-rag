@@ -1,0 +1,246 @@
+keyword: '*CONTROL_TIMESTEP'
+source: pydyna+manual
+purpose: Set structural time step size control using different options.
+cards:
+- card: '1'
+  fields:
+  - name: DTINIT
+    type: F
+    width: 10
+    position: 0
+    default: '0'
+    desc: 'Initial time step size:
+
+      EQ.0.0: LS-DYNA determines initial step size (default).'
+  - name: TSSFAC
+    type: F/I
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: "Scale factor for computed time step.\nLT.0:\t|TSSFAC| is the load curve or function defining\
+      \ the scale factor as a function of time."
+  - name: ISDO
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: 'Basis of time size calculation.
+
+      EQ.0: characteristic length=area/(longest side),
+
+      EQ.1: characteristic length=area/(longest diagonal),
+
+      EQ.2: based on bar wave speed and MAX [shortest side, area/longest side].'
+  - name: TSLIMT
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Shell element minimum time step assignment. Applies only to *MAT_PLASTIC_KINEMATIC, *MAT_PONER_LAW_PLASTICITY,
+      *MAT_STRAIN_RATE_DEPENDENT_PLASTICITY, *MAT_PIECE-WISE_LINEAR_PLASTICITY.
+  - name: DT2MS
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Time step size for mass scaled solutions (default set to 0.0).
+  - name: LCTM
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: Load curve ID that limits the maximum time step size (optional).
+    link: '*DEFINE_CURVE'
+  - name: ERODE
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '10'
+    - '11'
+    - '100'
+    - '101'
+    - '110'
+    - '111'
+    desc: "Erosion flag for elements with small time step.  See Remark 5.\nEQ.0:\tcalculation will terminate\
+      \ if the solution time step drops to  (see *CONTROL_‌TERMINATION).\nEQ.1:\tsolid elements or thick\
+      \ shell elements that cause the time step to drop to  will erode; similarly, SPH particles that\
+      \ cause the time step to drop will be deactivated.\nEQ.10:\tshell elements with time step below\
+      \  will erode.\nEQ.11:\tsame as ERODE = 1 but shell elements will also erode\nEQ.100:\tbeam elements\
+      \ with time step below  will erode.\nEQ.101:\tsame as ERODE = 1 but beam elements will also erode\n\
+      EQ.110:\tbeam and shell elements will erode.\nEQ.111:\tsame as ERODE = 1 but beam and shell elements\
+      \ will also erode"
+  - name: MS1ST
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Limit mass scaling to the first step and fix the mass vector according to the time steps. The
+      time step will not be fixed but may drop during the calculation from the specified minimum:
+
+      EQ.0: no,
+
+      EQ.1: yes.'
+- card: '2'
+  fields:
+  - name: DT2MSF
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Reduction factor for initial time step size to determine the minimum time step size permitted.
+  - name: DT2MSLC
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Load curve specifying DT2MS as a function of time during the explicit solutions phase. The load
+      curve can only be used for increasing the magnitude of DT2MS. Consequently, the magnitude of DT2MS
+      is taken as the maximum of the current value and the value from the load curve.
+    link: '*DEFINE_CURVE'
+  - name: IMSCL
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: 'Flag for selective mass scaling if and only if mass scaling active.  Selective mass scaling
+      does not scale the rigid body mass and is therefore more accurate.  Since it is memory and CPU intensive,
+      it should be applied only to small finely meshed parts.  This option is available starting with
+      the third revision of version 971.
+
+      EQ.0: no selective mass scaling.
+
+      EQ.1: all parts undergo selective mass scaling.
+
+      LT.0: recommended.  |IMSCL| is the part set ID of the parts that undergo selective mass scaling;
+      all other parts are mass scaled the usual way'
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: UNUSED.
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: UNUSED.
+  - name: RMSCL
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: 'Flag for using rotational option in selective mass scaling
+
+      EQ.0.: Only translational inertia are selectively mass scaled
+
+      NE.0.: Both translational and rotational inertia are selectively mass scaled.'
+  - name: EMSCL
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Fraction of added mass from mass scaling that contributes to gravity loads, in addition to the
+      physical mass. See also *LOAD_BODY, this number should be between 0 and 1.
+  - name: IHDO
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Method for calculating solid element time steps:\nEQ.0:\tdefault method\nEQ.1:\tmodified method\
+      \ to improve time step continuity."
+- card: '3'
+  fields:
+  - name: '-'
+    type: I
+    width: 10
+    position: 0
+    default: none
+  - name: IGADO
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Method for calculating time steps for IGA elements:\nEQ.0:\tDefault method(conservative)\n\
+      EQ.1 : account for interelement continuity(usually leads to larger time steps)"
+remarks: '1. Time Step Scale Factor TSSFAC. During the solution we loop through the elements and determine
+  a new time step size by taking the minimum value over all elements: Δt n+1 = TSSFAC × min{Δt1, Δt2,
+  . . . , ΔtN} where N is the number of elements. The time step size roughly corresponds to the transient
+  time of an acoustic wave through an element using the shortest characteristic distance. For stability
+  reasons the scale factor TSSFAC should be set to a value less than 1.0. The default value of TSSFAC
+  is as follows: a) If contacts are present, and SLSFAC is specified in CONTROL_CON- TACT, then TSSFAC
+  = {0.333 for SLSFAC≥9. 0.667 for 1. ≤SLSFAC< 9. b) TSSFAC = 0.667 if either of the following cards is
+  used: c) TSSFAC = 0.90 otherwise Values larger than .90 will often lead to instabilities 2. Sound Speed
+  and Element Size. The sound speed in steel and aluminum is approximately 5 mm per microsecond; therefore,
+  if a steel structure is modeled with element sizes of 5 mm, the computed time step size would be 1 microsecond.
+  Elements made from materials with lower sound speeds, such as foams, will give larger time step sizes.
+  Avoid excessively small elements and be aware of the effect of rotational inertia on the time step size
+  in the Belytschko beam element. Sound speeds differ for each material, for example, consider: Air 331
+  m/s Water 1478 Steel 5240 Titanium 5220 Plexiglass 2598 3. Use Rigid Bodies when Possible. It is recommended
+  that stiff components be modeled by using rigid bodies. Do not scale the Young''s modulus, as that can
+  substantially reduce the time step size. 4. Triangular Elements. The altitude of the triangular element
+  should be used to compute the time step size. Using the shortest side is okay only if the calculation
+  is closely examined for possible instabilities. This is controlled by parameter ISDO. 5. Selective Mass
+  Scaling. In the explicit time integration context and in contrast to conventional mass scaling, selective
+  mass scaling (SMS) is a well thought out scheme that not only reduces the number of simulation cycles
+  but that also does not significantly affect the dynamic response of the system under consideration.
+  The drawback is that a linear system of equations must be solved in each time step for the accelerations.
+  In this implementation a preconditioned conjugate gradient method (PCG) is used. An unfortunate consequence
+  of this choice of solver is that the efficiency will worsen when attempting large time steps since the
+  condition number of the assembled mass matrix increases with the added mass. Therefore, caution should
+  be taken when choosing the desired time step size. For large models it is also recommended to only use
+  SMS on critical parts since it is otherwise likely to slow down execution; the bottleneck being the
+  solution step for the system of linear system of equations. While some constraints and boundary conditions
+  available in LS-DYNA are not supported for SMS, they can be implemented upon request from a user. A
+  partial list of constraints and boundary conditions supported with SMS: Pointwise nodal constraints
+  in global and local directions Prescribed motion in global and local directions Adaptivity Rigid walls
+  Deformable elements merged with rigid bodies Constraint contacts and spotwelds Beam release constraints
+  By default, only the translational dynamic properties are treated. This means that only rigid body translation
+  will be unaffected by the mass scaling imposed. There is an option to also properly treat rigid body
+  rotation in this way, this is invoked by flagging the parameter RMSCL. A penalty in computational expense
+  is incurred, but the results could be improved if rotations are dominating the simulation. Selective
+  mass scaling is supported for most element formulations. For beam elements, only types 1 (Hughes-Liu)
+  and 9 (Spotweld) are supported at the moment. 6. ERODE. If DTMIN > 0 on CONTROL_TERMINATION, then tsmin
+  is calculated by tsmin = dtstart × DTMIN where dtstart is the initial step size determined by LS-DYNA.
+  If tsmin > 0 and ERODE > 0, and if the solution time step drops below tsmin, then those elements that
+  cause the time step to drop will be deleted so that that the solution can continue with a time step
+  that stays at or above tsmin. Valid values for ERODE are 0, 1, 10, 11, 100, 101, 110, and 111. Each
+  digit in ERODE switches on or off checking and deletion for a type of element where a one turns on checking
+  and a zero turns it off. The one''s place controls solid and thick shell elements as well as SPH particles.
+  The tens place controls shell elements and the hundreds place controls beam elements. Set ERODE = 111
+  to check all element types. In addition to maintaining a reasonable time step, setting ERODE = 1, 11,
+  or 111 will also prevent error terminations due to negative volume of solid elements. However, the solid
+  elements checked for negative volume can be limited to those contained in a part set by setting part
+  set PSFAIL on *CONTROL_SOLID. 7. IHDO. The explicit time step calculation for solid elements is dependent
+  not only on the highest element frequency but also on the volumetric strain rate and linear coefficient
+  of bulk viscosity. The default method for including the viscous effects causes a discontinuity in the
+  equation when the volumetric strain rate changes sign. As a result, some explicit dynamic solutions
+  are ob- served to have a solution time step that fluctuates between two values that differ by a few
+  percent. An alternative method which eliminates the discontinuity in the viscous effects is invoked
+  by setting IHDO = 1.'
+related:
+- '*CONTROL_'
+- '*CONTROL_SOLID'
+- '*CONTROL_TERMINA'
+- '*CONTROL_TERMINATION'
+- '*DEFINE_CURVE'
+- '*ELEMENT_DI'
+- '*LOAD_BODY'
+- '*MAT_PIECE'
+- '*MAT_PLASTIC_KINEMATIC'
+- '*MAT_PONER_LAW_PLASTICITY'
+- '*MAT_POWER_LAW_PLASTICITY'
+- '*MAT_STRAIN_RATE_DEPENDENT_PLASTICITY'

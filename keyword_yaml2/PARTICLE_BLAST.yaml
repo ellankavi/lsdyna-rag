@@ -1,0 +1,334 @@
+keyword: '*PARTICLE_BLAST'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: LAGSID
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Structure id for particle structure interaction
+  - name: LAGSTYPE
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Structure type
+
+      EQ.0: Part Set
+
+      EQ.1: Part'
+  - name: DODID
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: Discrete element sphere (DES) or Smooth particle hydrodynamics (SPH) id for the interaction
+      between particles and nodes.
+  - name: DODTYPE
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Nodal type
+
+      EQ.0: Node Set
+
+      EQ.1: Node'
+  - name: HECID
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: Initial container for high explosive particle
+  - name: HECTYPE
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Structure type
+
+      EQ.0: Part Set
+
+      EQ.1: Part
+
+      EQ.2: Geometry, see *DEFINE_PBLAST_GEOMETRY'
+  - name: AIRCID
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: 'Initial geometry for air particles
+
+      EQ.0: filled air particles to entire domain defined by Card 5
+
+      GT.0: Reference to *DEFINE_PBLAST_AIRGEO ID'
+- card: '2'
+  fields:
+  - name: NPHE
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Number of high explosive particles
+  - name: NPAIR
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Number of air particles
+  - name: IUNIT
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: 'Unit System
+
+      EQ.0: Kg-mm-ms-K
+
+      EQ.1: SI Units
+
+      EQ.2: Ton-mm-s-K
+
+      EQ.3: g-cm-us-K'
+- card: '3'
+  fields:
+  - name: IHETYPE
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'High Explosive type
+
+      EQ.1: TNT
+
+      EQ.2: C4
+
+      Others: Self Define'
+  - name: DENSIT
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: High Explosive density
+  - name: ENERGY
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: High Explosive energy per unit volume
+  - name: GAMMA
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: High Explosive fraction between Cp and Cv
+  - name: COVOL
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: High Explosive co-volume
+  - name: DETO_V
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: High Explosive detonation velocity
+- card: '4'
+  fields:
+  - name: DETX
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Detonation point x
+  - name: DETY
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Detonation point y
+  - name: DETZ
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Detonation point z
+  - name: TDET
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Detonation time
+  - name: BTEND
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Blast end time
+  - name: NID
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: An optional node ID defining the position of the detonation point. If defined, its coordinates
+      will overwrite the DETX, DETY, and DETZ defined above.
+    link: '*NODE'
+- card: '5'
+  fields:
+  - name: BCXO
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Global domain x-min
+  - name: BCX1
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Global domain x-max
+  - name: BCY0
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Global domain y-min
+  - name: BCY1
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Global domain x-max
+  - name: BCZ0
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Global domain z-min
+  - name: BCZ1
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Global domain x-max
+- card: '6'
+  fields:
+  - name: IBCX0
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Boundary conditions for global domain x-min
+
+      EQ.0: Free
+
+      EQ.1: Rigid reflecting boundary'
+  - name: IBCX1
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Boundary conditions for global domain x-max
+
+      EQ.0: Free
+
+      EQ.1: Rigid reflecting boundary'
+  - name: IBCY0
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Boundary conditions for global domain y-min
+
+      EQ.0: Free
+
+      EQ.1: Rigid reflecting boundary'
+  - name: IBCY1
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Boundary conditions for global domain y-max
+
+      EQ.0: Free
+
+      EQ.1: Rigid reflecting boundary'
+  - name: IBCZ0
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Boundary conditions for global domain z-min
+
+      EQ.0: Free
+
+      EQ.1: Rigid reflecting boundary'
+  - name: IBCZ1
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Boundary conditions for global domain z-max
+
+      EQ.0: Free
+
+      EQ.1: Rigid reflecting boundary'
+  - name: BC_P
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Pressure ambient boundary condition for global domain
+
+      EQ.0: Off (Default)
+
+      EQ.1: On'
+remarks: ''
+related:
+- '*DEFINE_PBLAST_AIRGEO'
+- '*DEFINE_PBLAST_GEOMETRY'
+- '*NODE'

@@ -1,0 +1,57 @@
+keyword: '*DEFINE_FUNCTION'
+source: pydyna+manual
+purpose: 'Define a function that can be referenced by a limited number of keyword options. The function
+  arguments are different for each keyword that references *DEFINE_FUNCTION. Unless stated otherwise,
+  all the listed argument(s) in their correct order must be included in the argument list. Some usages
+  of *DEFINE_FUNCTION allow random ordering of arguments and argument dropouts. See the individual keywords
+  for the correct format. Some examples are shown below. NOTE: Unless the type of the function is explicitly
+  given (as in Example 2 below), the function will return an integer value if the name of the function
+  starts with a letter in the range of i - n. Otherwise it will return a real value. For example, if a
+  function is defined as "ifunc(x) = sqrt(x)," then ifunc(2.0) will return 1, not 1.414. The TITLE option
+  is not allowed with *DEFINE_FUNCTION.'
+cards:
+- card: '1'
+  fields:
+  - name: FID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Function ID.  Functions, tables (see *DEFINE_TABLE), and load curves may not share common ID's.  A
+      unique number has to be defined.
+  - name: HEADING
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: An optional descriptive heading.
+- card: '2'
+  fields:
+  - name: FUNCTION
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: Arithmetic expression involving a combination of independent variables and other functions,
+      i.e., f(a,b,c)=a*2+b*c+sqrt(a*c) where a, b, and c are the independent variables.  The function
+      name, f(a,b,c), must be unique since other functions can then use and reference this function.  For
+      example, g(a,b,c,d)=f(a,b,c)**2+d.  In this example, two *DEFINE_ FUNCTION definitions are needed
+      to define functions f and g.
+remarks: '1. Reserved Names for Variables and Constants. Certain useful constants are intrinsic and available
+  through reserved names. For example, PI is the proportionality constant relating the circumference of
+  a circle to its diameter, while DTOR and RTOD are, respectively, used to convert from degrees to radians
+  and from radians to degrees. Also, TIME stores the current simulation time. See Appendix U for a complete
+  list of variable names reserved internally by LS-DYNA. 2. Trigonometric and Other Intrinsic Functions.
+  Most trigonometric and other mathematical functions available in the Fortran and C programming languages
+  are valid in *DEFINE_FUNCTION, such as SIN, COS, ABS, and MAX. Please see a more complete list under
+  "Intrinsic Functions" in *DEFINE_CURVE_- FUNCTION. 3. Units of Angular Measures. Unless otherwise noted
+  units of radians are always used for the arguments and output of functions involving angular measures.
+  4. Dynamic Relaxation. Unlike *DEFINE_CURVE and *DEFINE_CURVE_- FUNCTION, *DEFINE_FUNCTION is always
+  active in dynamic relaxation phase. The following examples serve only as an illustration of syntax.
+  Example 1: Prescribe sinusoidal x-velocity and z-velocity for some nodes.'
+related:
+- '*BOUNDARY_PRESCRIBED_MOTION_SET'
+- '*DEFINE_'
+- '*DEFINE_CURVE'
+- '*DEFINE_TABLE'
+- '*LOAD_SEGMENT_SET'

@@ -1,0 +1,207 @@
+keyword: '*SECTION_BEAM_AISC'
+source: pydyna+manual
+purpose: Define cross-sectional properties for beams and trusses using section labels from the AISC Steel
+  Construction Manual, 2005, 13th Edition, as published in the AISC Shapes Database V13.1.1
+cards:
+- card: '1'
+  fields:
+  - name: SECID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Section ID.  SECID is referenced on the *PART card.  A unique number or label not exceeding
+      8 characters must be specified.
+  - name: LABEL
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: AISC section label.
+- card: '2'
+  fields:
+  - name: ELFORM
+    type: I
+    width: 10
+    position: 0
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '11'
+    - '12'
+    desc: Element formulation.
+  - name: SHRF
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Shear factor.
+  - name: NSM
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Non-structural mass per unit length.
+  - name: LFAC
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: "GT.0.0: Length scale factor to convert dimensions from standard units\nIf LFAC < 0, then a\
+      \ predefined length factor for specific model units is used:\n\tEQ.-1.0: ft\n\tEQ.-2.0: m\n\tEQ.-3.0:\
+      \ in\n\tEQ.-4.0: mm\n\tEQ.-5.0: cm."
+  - name: NSLOC
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Location of reference surface (see *SECTION_BEAM).
+  - name: NTLOC
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Location of reference surface (see *SECTION_BEAM).
+  - name: K
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: Integration refinement parameter (see *INTEGRATION_BEAM).
+- card: '3'
+  fields:
+  - name: ELFORM
+    type: I
+    width: 10
+    position: 0
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '11'
+    - '12'
+    desc: Element formulation.
+  - name: SHRF
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Shear factor.
+  - name: NSM
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Non-structural mass per unit length.
+  - name: LFAC
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Length scale factor to convert dimensions from standard units.
+- card: '4'
+  fields:
+  - name: ELFORM
+    type: I
+    width: 10
+    position: 0
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '11'
+    - '12'
+    desc: Element formulation.
+  - name: LFAC
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Length scale factor to convert dimensions from standard units.
+  - name: RAMPT
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Optional ramp-up time (see *SECTION_BEAM).
+  - name: STRESS
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Optional initial stress (see *SECTION_BEAM).
+- card: '5'
+  fields:
+  - name: ELFORM
+    type: I
+    width: 10
+    position: 0
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '11'
+    - '12'
+    desc: Element formulation.
+  - name: SHRF
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Shear factor.
+  - name: NSM
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Non-structural mass per unit length.
+  - name: LFAC
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Length scale factor to convert dimensions from standard units.
+  - name: K
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Integration refinement parameter (see *INTEGRATION_BEAM).
+remarks: This keyword uses the dimensions of the standard AISC beams sections — as defined by the section
+  label — to define *SECTION_BEAM and *INTEGRATION_BEAM cards with the appropriate parameters. The AISC
+  section label may be specified either as the shape designation as seen in the AISC Steel Construction
+  Manual, 2005, or the designation according to the AISC Naming Convention for Structural Steel Products
+  for Use in Electronic Data Interchange (EDI), 2001. As per the EDI convention, the section labels are
+  to be case-sensitive and space sensitive, i.e. "W36X150" is acceptable but "W36 x 150" is not. Labels
+  can be specified in terms of either the U.S. Customary units (in) or metric units (mm), which will determine
+  the length units for the section dimensions. The parameter LFAC may be used as a multiplier to convert
+  the dimensions to other lengths units. For user convenience, predefined conversion factors are provided
+  for specific choices of the model length unit. AISC requires the following legal notice specifying that
+  LS-DYNA users may not extract AISC shapes data in any manner from LS-DYNA to create commercial software.
+  Users are certainly allowed to create LS-DYNA input models for commercial purposes using this card.
+  AISC FLOW-DOWN LICENSE TERMS (TERMS OF USE) This application contains software from the American Institute
+  of Steel Construction, Inc. of Chicago, Illinois d/b/a AISC ("AISC"). The software from AISC (the "AISC
+  Shapes Database") enables this application to provide dimensions and properties of structural steel
+  shapes and to perform other functions. You may use AISC Data only by means of the intended End User
+  functions of this application software. You agree that you will use AISC Data for non-commercial use
+  only, meaning that it will not be used to develop or create revenue-producing software. You agree not
+  to assign, copy, transfer or transmit the AISC Shapes Database or any AISC Data to any third party.
+  YOU AGREE NOT TO USE OR EXPLOIT AISC DATA OR THE AISC SHAPES DATABASE EXCEPT AS EXPRESSLY PERMITTED
+  HEREIN.
+related:
+- '*INTEGRATION_BEAM'
+- '*PART'
+- '*SECTION_BEAM'

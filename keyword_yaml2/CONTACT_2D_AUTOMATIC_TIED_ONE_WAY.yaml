@@ -1,0 +1,268 @@
+keyword: '*CONTACT_2D_AUTOMATIC_TIED_ONE_WAY'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: SURFA
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Set ID for SURFA.  If SURFA > 0, a part set is assumed; see *SET_‌PART.  If SURFA < 0, a node
+      set with ID equal to the absolute value of SURFA is assumed; see *SET_‌NODE. For nonsymmetric contact,
+      this surface is the tracked surface.
+    link: '*SET_PART'
+  - name: SURFB
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Set ID to define the SURFB surface.  If SURFB > 0, a part set is assumed; see *SET_‌PART.  If
+      SURFB < 0, a node set with ID equal to the absolute value of SURFB is assumed; see *SET_‌NODE.  Do
+      not define for single surface contact. For nonsymmetric contact, this surface is the reference surface.
+    link: '*SET_PART'
+  - name: SFACT
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: Scale factor for the penalty force stiffness (default=1.0).
+  - name: FREQ
+    type: I
+    width: 10
+    position: 30
+    default: '50'
+    desc: Search frequency. The number of time steps between bucket sorts (default=50).
+  - name: FS
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Static coefficient of friction (default=0.0).
+  - name: FD
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Dynamic coefficient of friction (default=0.0).
+  - name: DC
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Exponential decay coefficient (default=0.0).
+  - name: '-'
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: unused
+- card: '2'
+  fields:
+  - name: TBIRTH
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Birth time for contact (default=0.0).
+  - name: TDEATH
+    type: F
+    width: 10
+    position: 10
+    default: '1.0E+20'
+    desc: Death time for contact (default=1.0E+20).
+  - name: SOA
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: 'Surface offset from midline for 2D shells of SURFA surface:
+
+      GT.0.0: scale factor applied to actual thickness,
+
+      LT.0.0: absolute value is used as the offset.
+
+      Default is set to 1.0.'
+  - name: SOB
+    type: F
+    width: 10
+    position: 30
+    default: '1.0'
+    desc: 'Surface offset from midline for 2D shells of SURFB surface:
+
+      GT.0.0: scale factor applied to actual thickness,
+
+      LT.0.0: absolute value is used as the offset.
+
+      Default is set to 1.0.'
+  - name: NDA
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '-1'
+    desc: 'Normal direction flag for 2D shells of SURFA surface:
+
+      EQ.0: Normal direction is determined automatically (default),
+
+      EQ.1: Normal direction is in the positive direction,
+
+      EQ.-1: Normal direction is in the negative direction.'
+  - name: NDB
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '-1'
+    desc: 'Normal direction flag for 2D shells of SURFB surface:
+
+      EQ.0: Normal direction is determined automatically (default),
+
+      EQ.1: Normal direction is in the positive direction,
+
+      EQ.-1: Normal direction is in the negative direction.'
+  - name: COF
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'COF: Closing/opening flag for implicit analysis.
+
+      EQ.0: Recommended for most problems where gaps are only closing (default),
+
+      EQ.1: Recommended when gaps are opening to avoid sticking.'
+  - name: INIT
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Special processing during initialization.
+
+      EQ.0: No special processing,
+
+      EQ.1: Forming option.'
+- card: '3'
+  fields:
+  - name: VC
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Coefficient for viscous friction. This is used to limit the friction force to a maximum.
+  - name: VDC
+    type: F
+    width: 10
+    position: 10
+    default: '10.0'
+    desc: Viscous damping coefficient in percent of critical for explicit contact.
+  - name: IPF
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Initial penetration flag for explicit contact. \nEQ.0: Allow initial penetrations to remain\
+      \ \nEQ.1: Push apart initially penetrated surfaces."
+  - name: SLIDE
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Sliding option. \nEQ:0. Off. \nEQ.1: On."
+  - name: ISTIFF
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Stiffness scaling option. \nEQ.0: Use default option. \nEQ.1: Scale stiffness using segment\
+      \ masses and explicit time step (default for explicit contact). \nEQ.2: Scale stiffness using segment\
+      \ stiffness and dimensions (default for implicit contact)"
+  - name: TIEDGAP
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: 'Search gap for tied contacts.
+
+      EQ.0: Default, use 1% of the SURFB segment length
+
+      GT.0: Use the input value
+
+      LT.0: Use n% of the SURFB segment length where n=|TIEDGAP|.'
+  - name: IGAPCL
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag to close gaps in tied contact:
+
+      EQ.0: Default, allow gaps to remain
+
+      EQ.1: Move SURFA nodes to SURFB segment to close gaps.'
+  - name: TIETYP
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag to control constraint type of tied contact:
+
+      EQ.0: Default, use kinematic constraints when possible
+
+      EQ.1: Use only penalty type constraints.'
+- card: '4'
+  fields:
+  - name: SLDSOA
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Solid surface offset for the SURFA surface.
+  - name: SLDSOB
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Solid surface offset for the SURFB surface.
+  - name: TDPEN
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: 'Time span of penetration removal for 2D Mortar contacts.
+
+      Each initial penetration will be gradually reduced linearly in time, so that it is removed by time
+      TDPEN.
+
+      This is the interference option analogue to MPAR1 for IGNORE = 3 in 3D automatic Mortar contacts.'
+remarks: ''
+related:
+- '*SET_'
+- '*SET_PART'

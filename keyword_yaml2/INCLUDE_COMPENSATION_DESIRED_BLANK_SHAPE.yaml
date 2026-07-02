@@ -1,0 +1,21 @@
+keyword: '*INCLUDE_COMPENSATION_DESIRED_BLANK_SHAPE'
+source: pydyna+manual
+purpose: Include the dynain file for the blank after trimming or before springback in the first compensation
+  iteration. This file is the target for compensation, so it never changes in all subsequent compensation
+  iterations. This keyword is used with *INTERFACE_- COMPENSATION_3D to compensate stamping tool shapes
+  for springback with an iterative method.
+cards:
+- card: '1'
+  fields:
+  - name: FILENAME
+    type: A
+    width: 256
+    position: 0
+    default: none
+    desc: Name of the keyword files containing nodes and elements information, with adaptive constraints
+      if exist. Currently all blanks must have the same numbers of nodes and elements.
+remarks: 'Sheet blanks included using the following related keyword options of *INCLUDE_- COMPENSATION
+  must have the same number of nodes and elements for a compensation simulation: DESIRED_BLANK_SHAPE COMPENSATED_SHAPE'
+related:
+- '*INCLUDE'
+- '*INTERFACE'

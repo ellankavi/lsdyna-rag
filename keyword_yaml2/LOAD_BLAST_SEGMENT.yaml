@@ -1,0 +1,70 @@
+keyword: '*LOAD_BLAST_SEGMENT'
+source: pydyna+manual
+purpose: Apply blast pressure loading over a triangular or quadrilateral segment for 3D geometry or line
+  segment for 2D geometry (see *LOAD_BLAST_ENHANCED).
+cards:
+- card: '1'
+  fields:
+  - name: BID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: ' Blast source ID (see *LOAD_BLAST_ENHANCED).'
+  - name: N1
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Node ID.
+    link: '*NODE'
+  - name: N2
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Node ID.
+    link: '*NODE'
+  - name: N3
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Node ID.  For line segments on two-dimensional geometries set N3 = N2.
+    link: '*NODE'
+  - name: N4
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Node ID.  For line segments on two-dimensional geometries set N4 = N3 = N2 or for triangular
+      segments in three diemensions set N4 = N3.
+    link: '*NODE'
+  - name: ALEPID
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Part ID of ALE ambient part underlying this segment to be loaded by this blast (see *PART and
+      *SECTION_SOLID, AET=5).This applies only when the blast load is coupled to an ALE air domain.
+    link: '*PART'
+  - name: SFNRB
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: "Scale factor for the ambient element non-reflecting boundary condition.\n\tShocks waves reflected\
+      \ back to the ambient elements can be attenuated\n with this feature. A value of 1.0 works well\
+      \ for most situations. The\n\tfeature is disabled when a value of zero is specified."
+  - name: SCALEP
+    type: F
+    width: 10
+    position: 70
+    default: '1.0'
+    desc: Pressure scale factor.
+remarks: ''
+related:
+- '*LOAD_BLAST_ENHANCED'
+- '*NODE'
+- '*PART'
+- '*SECTION_SOLID'

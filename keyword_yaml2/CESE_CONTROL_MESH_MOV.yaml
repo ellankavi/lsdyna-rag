@@ -1,0 +1,39 @@
+keyword: '*CESE_CONTROL_MESH_MOV'
+source: pydyna+manual
+purpose: For moving mesh CESE, this keyword is used to choose the type of algorithm to be used for calculating
+  mesh movement.
+cards:
+- card: '1'
+  fields:
+  - name: MMSH
+    type: I
+    width: 10
+    position: 0
+    default: '1'
+    options:
+    - '1'
+    - '9'
+    desc: "Mesh motion selector:\n  EQ.1: mesh moves using an implicit ball-vertex spring method.\n  EQ.9:\
+      \ the IDW scheme is used to move the mesh."
+  - name: LIM_ITER
+    type: I
+    width: 10
+    position: 10
+    default: '100'
+    desc: Maximum number of linear solver iterations for the ball-vertex linear system.
+  - name: RELTOL
+    type: F
+    width: 10
+    position: 20
+    default: '1.0e-3'
+    desc: Relative tolerance to use as a stopping criterion for the iterative linear solver (conjugate
+      gradient solver with diagonal scaling preconditioner).
+  - name: ABSTOL
+    type: F
+    width: 10
+    position: 30
+    default: '1.0e-3'
+    desc: Absolute tolerance measure for the size of mesh displacement changes to use as a stopping criterion
+      for the iterative linear solver.
+remarks: ''
+related: []

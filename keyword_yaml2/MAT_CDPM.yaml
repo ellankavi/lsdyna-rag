@@ -1,0 +1,226 @@
+keyword: '*MAT_CDPM'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: E
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Young's modulus. The sign determines if an anisotropic (E positive, referred to as ISOFLAG=0
+      in the remarks) or an isotropic (E negative, referred to as ISOFLAG=1 in the remarks) damage formulation
+      is used. The Young's modulus is taken as the absolute value of this parameter.
+  - name: PR
+    type: F
+    width: 10
+    position: 30
+    default: '0.2'
+    desc: Poisson's ratio.
+  - name: ECC
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Eccentricity parameter.
+  - name: QH0
+    type: F
+    width: 10
+    position: 50
+    default: '0.3'
+    desc: Initial hardening defined as FC0/FC where FC0 is the compressive stress at which the initial
+      yield surface is reached. Default = 0.3.
+  - name: FT
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Uniaxial tensile strength (stress).
+  - name: FC
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Uniaxial compression strength (stress)
+- card: '2'
+  fields:
+  - name: HP
+    type: F
+    width: 10
+    position: 0
+    default: '0.5'
+    desc: Hardening parameter. Default is HP=0.5 which is the value used in Grassl et al. (2011) for strain
+      rate dependent material response (STRFLG = 1). For applications without strain rate effect  (STRFLG
+      = 0) a value of HP = 0.01 is recommended, which has been used in Grassl et al. (2013)
+  - name: AH
+    type: F
+    width: 10
+    position: 10
+    default: '0.08'
+    desc: Hardening ductility parameter 1.
+  - name: BH
+    type: F
+    width: 10
+    position: 20
+    default: '0.003'
+    desc: Hardening ductility parameter 2.
+  - name: CH
+    type: F
+    width: 10
+    position: 30
+    default: '2.0'
+    desc: Hardening ductility parameter 3.
+  - name: DH
+    type: F
+    width: 10
+    position: 40
+    default: '1.0E-6'
+    desc: Hardening ductility parameter 4.
+  - name: AS
+    type: F
+    width: 10
+    position: 50
+    default: '15.0'
+    desc: Ductility parameter during damage.
+  - name: DF
+    type: F
+    width: 10
+    position: 60
+    default: '0.85'
+    desc: Flow rule parameter.
+  - name: FC0
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Rate dependent parameter.Only needed if STRFLG = 1. Recommended value is 10 MPa, which has to
+      be entered consistently with the system of units used.
+- card: '3'
+  fields:
+  - name: TYPE
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    - '2.0'
+    - '3.0'
+    desc: "Flag for damage type.\n\tEQ.0.0: Linear damage formulation (Default)\n\tEQ.1.0: Bi-linear damage\
+      \ formulation\n\tEQ.2.0: Exponential damage formulation\nEQ.3.0: No damage The best results are\
+      \ obtained with the bi-linear formulation.  "
+  - name: BS
+    type: F
+    width: 10
+    position: 10
+    default: '1.0'
+    desc: "Damage ductility exponent during damage.\tDefault = 1.0."
+  - name: WF
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Tensile threshold value for linear damage formulation.Parameter controlling tensile softening
+      branch for exponential tensile damage formulation.
+  - name: WF1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Tensile threshold value for the second part of the bi-linear damage formulation. Default = 0.15*WF.
+  - name: FT1
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Tensile strength threshold value for bi-linear damage formulation. Default = 0.3*FT.
+  - name: STRFLG
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: "Strain rate flag. \nEQ.1.0: Strain rate dependent\n EQ.0.0: No strain rate dependency."
+  - name: FAILFLG
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: "Failure flag.\n\tEQ.0.0: Not active. No erosion.\n\tEQ.X > 0.0: Active and element will erode\
+      \ if wt and wc is equal to 1 in\n\tX percent of the integration points. If X=0.60, 60% of all integration\n\
+      \tpoints must fail before erosion.."
+  - name: EFC
+    type: F
+    width: 10
+    position: 70
+    default: '1.0E-4'
+    desc: Parameter controlling compressive damage softening branch in the exponential compressive damage
+      formulation.Default = 1.0E-4
+remarks: 'The stress for the anisotropic damage plasticity model (E positive, ISOFLAG = 0) is defined
+  as σ= (1 −ωt)σt+ (1 −ωc)σc where σt and σc are the positive and negative part of the effective stress
+  σeff determined in the principal stress space. The scalar functions ωt and ωc are damage parameters.
+  The stress for the isotropic damage plasticity model (E negative, ISOFLAG = 1) is defined as σ= (1 −ωt)σeff
+  The effective stress σeff is defined according to the damage mechanics convention as σeff= De: (ε−εp)
+  Plasticity: The yield surface is described by the Haigh-Westergaard coordinates: the volumetric effective
+  stress σv, the norm of the deviatoric effective stress ρ and the Lode angle θ, and it is given by fp(σv,
+  ρ, θ, κ) = ⎣ ⎢⎢⎢⎡ [1 −q1(κ)] ⎝ ⎜⎜⎛ρ √6fc + σv fc⎠ ⎟⎟⎞ 2 + √3 2 ρ fc⎦ ⎥⎥⎥⎤ 2 + m0q1(κ)2q2(κ) ⎣ ⎢⎡ρ √6fc
+  r(cosθ) + σv fc⎦ ⎥⎤ −q1 2(κ)q2 2(κ) . The variables q1 and q2 are dependent on the hardening variable
+  κ. The parameter fc is the uniaxial compressive strength. The shape of the deviatoric section is controlled
+  by the function r(cos θ) = 4(1 −e2) cos2 θ+ (2e−1)2 2(1 −e2) cos θ+ (2e−1)√4(1 −e2) cos2 θ+ 5e2 −4e
+  where e is the eccentricity parameter (ECC). The parameter m0 is the friction parameter and it is defined
+  as m0 = 3(fc 2 −ft 2) fcft e e+ 1 where ft is the tensile strength. The flow rule is non-associative
+  which means that the direction of the plastic flow is not normal to the yield surface. This is important
+  for concrete since an associative flow rule would give an overestimated maximum stress. The plastic
+  potential is given by g(σv, ρ, κ) = ⎩{⎨ {⎧ [1 −q1(κ)] ⎝ ⎜⎛ρ √6fc + σv fc⎠ ⎟⎞ 2 + √3 2 ρ fc⎭}⎬ }⎫ 2 +
+  q1(κ) ⎝ ⎜⎛m0ρ √6fc + mg(σv, κ) fc ⎠ ⎟⎞ where mg(σv,κ) = Ag(κ)Bg(κ)fce σv−q2ft/3 Bgfc and Ag= 3ftq2(κ)
+  fc + m0 2 , Bg= q2(κ) 3 1 + ft/fc ln Ag 3q2 + m0 2 + ln ( Df+ 1 2Df−1) The hardening laws q1 and q2
+  control the shape of the yield surface and the plastic potential, and they are defined as q1(κ) = qh0
+  + (1 −qh0)(κ3 −3κ2 + 3κ) −Hp(κ3 −3κ2 + 2κ), κ< 1 q1(κ) = 1, κ≥1 q2(κ) = 1, κ< 1 q2(κ) = 1 + Hp(κ−1),
+  κ≥1 The evolution for the hardening variable is given by κ̇ = 4λ̇ cos2 θ xh(σv) ∥dg dσ∥ It sets the
+  rate of the hardening variable to the norm of the plastic strain rate scaled by a ductility measure
+  which is defined below as xh(σv) = Ah−(Ah−Bh)e −Rh Ch, Rh≥0 xh(σv) = Ehe Rh Fh+ Dh, Rh< 0 And finally
+  Eh= Bh−Dh, Fh= (Bh−Dh)Ch Ah−Bh Damage: Damage is initialized when the equivalent strain ε̃ reaches the
+  threshold value ε0 = ftE ⁄ where the equivalent strain is defined as ε̃ = ε0m0 2 ⎣ ⎢⎡ρ √6fc r(cosθ)
+  + σV fc⎦ ⎥⎤+ ⎷ √√ √ ε0 2m0 2 4 ⎝ ⎜⎛ρ √6fc r(cosθ) + σV fc⎠ ⎟⎞ 2 + 3ε0 2ρ2 2fc2 Tensile damage is described
+  by a stress-inelastic displacement law. For linear and exponential damage type the stress value ft and
+  the displacement value wf must be defined. For the bi-linear type two additional parameters ft1 and
+  wf1 must be defined, see figure below how the stress softening is controlled by the input parameters.
+  The variable h is a mesh-dependent measure used to convert strains to displacements. The variable εt
+  is called the inelastic tensile strain and is defined as the sum of the irreversible plastic strain
+  εp and the reversible strain wt(ε−εp) (in compression wc(ε−εp)). To get the influence of multi-axial
+  stress states on the softening a damage ductility measure xs is added: xs= 1 + (As−1)Rs Bs Where As
+  and Bs are input parameters, and Rs= − √6σv ρ , σv< 0 and Rs= 0, σv> 0 The inelastic strain is then
+  modified according: εi= εi xs Compressive damage is controlled by an exponential stress-inelastic strain
+  law. Stress value fc and inelastic strain εfc need to be specified, see figure below how the stress
+  softening is controlled by the input parameters. A small value of εfc, i.e. 1.0E-4 (default), provides
+  for a rather brittle form of damage. ft wf ft wf ft1 wf1 ft wf εth εth εth σt σt σt As εfc εc σc fc
+  Strain rate: Concrete is strongly rate dependent. If the loading rate is increased, the tensile and
+  compressive strength increase and are more prominent in tension then in compression. The dependency
+  is taken into account by an additional variable αr≥1. The rate dependency is included by scaling both
+  the equivalent strain rate and the inelastic strain. The rate parameter is defined by αr= (1 −Xcompression)
+  αrt+ Xcompressionαrc Where Xcompression is continuous compression measure (= 1 means only compression,
+  = 0 means only tension) and for tension we have αrt= ⎩{{{{{⎨ {{{{{⎧ 1 ε̇max < 30 × 10−6s−1 (ε̇max ε̇t0
+  ) δt 30 × 10−6 < ε̇max < 1 s−1 βt(ε̇max ε̇t0 ) 1 3 ε̇max > 1 s−1 where δt= 1 1+8fc/fc0 , βt= e6δt−2
+  and ε̇t0 = 1 × 10−6s−1. For compression the corresponding rate factor is given by αrc= ⎩{{{{{⎨ {{{{{⎧1
+  |ε̇min| < 30 × 10−6s−1 [S|ε̇min| ε̇c0 ] 1.026δc 30 × 10−6 < |ε̇min| < 1s−1 βc[|ε̇min| ε̇c0 ] 1 3 | ε̇min|
+  > 30s−1 where δc= 1 5+9fc/fc0, βc= e6.156δc−2 and ε̇c0 = 30 × 10−6s−1. The parameter fc0 is an input
+  parameter. A recommended value is 10MPa.'
+related:
+- '*FT'
+- '*WF'

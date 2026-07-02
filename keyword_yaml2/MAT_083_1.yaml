@@ -1,0 +1,201 @@
+keyword: '*MAT_083_1'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: E
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Young's modulus.
+  - name: KCON
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: 'Optional Young''s modulus used in the computation of sound speed. This will influence the time
+      step, contact forces, hourglass stabilization forces, and numerical damping(DAMP).
+
+      EQ.0.0: KCON is set equal to the max(E, current tangent to stress-strain curve) if TBID .ne.0. If
+      TBID.eq.0, KCON is set equal to the maximum slope of the stress-strain curve.'
+  - name: TC
+    type: F
+    width: 10
+    position: 40
+    default: '1.0E+20'
+    desc: Tension cut-off stress.
+  - name: FAIL
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: 'Failure option after cutoff stress is reached:
+
+      EQ.0.0: tensile stress remains at cut-off value (default),
+
+      EQ.1.0: tensile stress is reset to zero.'
+  - name: DAMP
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Viscous coefficient (0.05 < recommended value < 0.50) to model damping effects.
+  - name: TBID
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Table ID, see *DEFINE_TABLE, for nominal stress strain data as a function of strain rate. If
+      the table ID is provided, cards 3 and 4 may be left blank and the fit will be done internally.
+- card: '2'
+  fields:
+  - name: BVFLAG
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: "Toggle to turn bulk viscosity off or on (see Remark 1):\nLT.1.0:\tNo bulk viscosity(recommended)\n\
+      GE.1.0 : Bulk viscosity active."
+  - name: SFLAG
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: 'Strain rate flag:
+
+      EQ.0.0: true constant strain rate (default),
+
+      EQ.1.0: engineering strain rate.'
+  - name: RFLAG
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    - '2.0'
+    desc: "Strain rate evaluation flag:\nEQ.0.0: first principal direction (default), \nEQ.1.0: principal\
+      \ strain rates for each principal direction,\nEQ.2.0: volumetric strain rate."
+  - name: TFLAG
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: 'Tensile stress evaluation:
+
+      EQ.0.0: linear in tension (default),
+
+      EQ.1.0: input via load curves with the tensile response corresponds to negative values of stress
+      and strain.'
+  - name: PVID
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: Optional load curve ID defining pressure versus volumetric strain.
+    link: '*DEFINE_CURVE'
+  - name: SRAF
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: "Strain rate averaging flag. \nEQ.0.0: use weighted running average. \nEQ.1.0: average the last\
+      \ twelve values."
+  - name: REF
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: "Use reference geometry to initialize the stress tensor. The reference geometry is defined by\
+      \ the kyword.*INITIAL_FROM_REFERENCE_GEOMETRY \nEQ. 0.0: off \nEQ.1.0: on."
+  - name: HU
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: Hysteretic unloading factor between 0 and 1 (default=0).
+- card: '3'
+  fields:
+  - name: MINR
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Ratemin, minimum strain rate of interest
+  - name: MAXR
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Ratemax, maximum strain rate of interest
+  - name: SHAPE
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Shape factor for unloading.  Active for nonzero values of the hysteretic unloading factor HU.
+      Values less than one reduces the energy dissipation and greater than one increases dissipation,
+      see also Figure 57.1.
+  - name: BETAT
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Decay constant for damage in tension.  The damage decays after loading in ceases according to  .
+  - name: BETAC
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Decay constant for damage in compression. .  The damage decays after loading in ceases according
+      to  .
+- card: '4'
+  fields:
+  - name: EXPON
+    type: F
+    width: 10
+    position: 0
+    default: '1.0'
+    desc: Exponent for unloading.  Active for nonzero values of the hysteretic unloading factor HU.  Default
+      is 1.0.
+  - name: RIULD
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: "Flag for rate independent unloading, see Remark 6.  \n\tEQ.0.0:\toff,\n\tEQ.1.0:\ton."
+remarks: ''
+related:
+- '*DEFINE_CURVE'
+- '*DEFINE_TABLE'
+- '*INITIAL_FROM_REFERENCE_GEOMETRY'

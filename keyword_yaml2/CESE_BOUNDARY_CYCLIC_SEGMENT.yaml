@@ -1,0 +1,79 @@
+keyword: '*CESE_BOUNDARY_CYCLIC_SEGMENT'
+source: pydyna+manual
+purpose: Define a cyclic (periodic) boundary condition for CESE compressible flows. This cyclic boundary
+  condition (CBC) can be used on periodic boundary surfaces.
+cards:
+- card: '1'
+  fields:
+  - name: ND1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Node IDs defining segment.
+    link: '*NODE'
+  - name: ND2
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Node IDs defining segment.
+    link: '*NODE'
+  - name: ND3
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Node IDs defining segment.
+    link: '*NODE'
+  - name: ND4
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Node IDs defining segment.
+    link: '*NODE'
+  - name: NP1
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Node IDs defining segment.
+    link: '*NODE'
+  - name: NP2
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Node IDs defining segment.
+    link: '*NODE'
+  - name: NP3
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Node IDs defining segment.
+    link: '*NODE'
+  - name: NP4
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Node IDs defining segment.
+    link: '*NODE'
+remarks: 1. For the MSURF, MSURF_SET, or SET options with CYCTYP.EQ.0, the code examines the geometry
+  of two faces of the two surfaces in order to determine if the surfaces are approximately parallel (CYCTYP.EQ.2),
+  or related through a rotation (CYCTYP.EQ.1). The geometric parameters required are then computed. 2.
+  For the MSURF option, there must be the same number of mesh surface elements in each mesh surface part,
+  and the mesh surface elements in each mesh surface part are then internally ordered in order to match
+  pairwise between the two mesh surface parts. 3. For the MSURF_SET option, there must be the same number
+  of mesh surface elements in each mesh surface part set, and the mesh surface elements in each mesh surface
+  part set are then internally ordered in order to match pairwise between the two mesh surface part sets.
+  4. For the SET option, there must be the same number of segments in each set, and the segments in each
+  set are then internally ordered in order to match pairwise between the two sets.
+related:
+- '*CESE_BOUNDARY_SOLID_WALL'
+- '*ELEMENT_SOLID'
+- '*LSO_ID_SET'
+- '*MESH_SURFACE_ELEMENT'
+- '*NODE'

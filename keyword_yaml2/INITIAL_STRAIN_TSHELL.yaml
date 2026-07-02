@@ -1,0 +1,97 @@
+keyword: '*INITIAL_STRAIN_TSHELL'
+source: pydyna+manual
+purpose: Initialize the strain tensors for thick shell elements. Strain tensors are defined at the inner
+  and outer integration points and are used for post-processing only. Strain tensors are defined in the
+  global Cartesian coordinate system. The STRFLG flag on *DATABASE_EXTENT_BINARY must be set to unity
+  for this keyword to work. Initialize as many elements as needed. Card Sets. For each element, include
+  a set of Cards 1, 2, and 3, where Card 2 is for the inner layer and Card 3 is for the outer layer. The
+  input is assumed to terminate when a new keyword (*) card is detected.
+cards:
+- card: '1'
+  fields:
+  - name: EID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: TShell element ID.
+- card: '2'
+  fields:
+  - name: EPSXX
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Define the xx strain component at inner integration (global cartesian system).
+  - name: EPSYY
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Define the yy strain component at inner integration (global cartesian system).
+  - name: EPSZZ
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Define the zz strain component at inner integration (global cartesian system).
+  - name: EPSXY
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Define the xy strain component at inner integration (global cartesian system).
+  - name: EPSYZ
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Define the yz strain component at inner integration (global cartesian system).
+  - name: EPSZX
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Define the zx strain component at inner integration (global cartesian system).
+- card: '3'
+  fields:
+  - name: EPSXX
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Define the xx strain component at outer integration (global cartesian system).
+  - name: EPSYY
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Define the yy strain component at outer integration (global cartesian system).
+  - name: EPSZZ
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Define the zz strain component at outer integration (global cartesian system).
+  - name: EPSXY
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Define the xy strain component at outer integration (global cartesian system).
+  - name: EPSYZ
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Define the yz strain component at outer integration (global cartesian system).
+  - name: EPSZX
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Define the zx strain component at outer integration (global cartesian system).
+remarks: ''
+related:
+- '*DATABASE_EXTENT_BINARY'
+- '*INITIAL'

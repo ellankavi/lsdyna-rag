@@ -1,0 +1,66 @@
+keyword: '*CONTROL_EFG'
+source: pydyna+manual
+purpose: Define controls for the mesh-free computation.
+cards:
+- card: '1'
+  fields:
+  - name: ISPLANE
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: 'Optional choice for the mesh-free kernal functions:
+
+      EQ.0: Cubic spline function (default)
+
+      EQ.1: Quadratic spline function'
+  - name: IDILA
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: 'Optional choice for the normalized dilation parameter:
+
+      .EQ.0: use individual dilation parameter for each mesh-free particle (default)
+
+      EQ.1: use the largest dilation parameter. The EFG processor will calculate the largest dilation
+      parameter for each mesh-free part. Every particle associated with that mesh-free part will be assigned
+      to the same value for the mesh-free computation.'
+  - name: ININT
+    type: I
+    width: 10
+    position: 20
+    default: '12'
+    desc: This is the factor needed for the estimation of maximum workspace (MWSPAC) that can be used
+      during the initialization phase.
+- card: '2'
+  fields:
+  - name: IMLM
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: 'Optional choice for the matrix operation, linear solving and memory usage:
+
+      EQ.1: Original BCSLIB-EXT solvers.
+
+      EQ.2: EFGPACK'
+  - name: ETOL
+    type: F
+    width: 10
+    position: 10
+    default: '1.e-4'
+    desc: Error tolerance in the IMLM. When IMLM=2 is used, ININT in card one becomes redundant. IMLM=2
+      is recommended.
+remarks: 1. Maximum Workspace. The mesh-free computation requires calls to use BCSLIB-EXT solvers during
+  the initialization phase. The maximum workspace (MWSPAC) that can be used during the call is calculated
+  as MWSPAC = ININT3 × NUMNEFG, where NUMNEFG is the total number of mesh-free nodes. ININT, which is
+  the number of nodes that a node influences along each cardinal direction, defaults to 12. When the normalized
+  dilation parameters (DX,DY,DZ) in *SECTION_- SOLID_EFG are increased, ININT must likewise increase.
+  2. Cubic Spline Function with Circular Disk. When ISPLINE = 2 is used, the input of the normalized dilation
+  parameters (DX,DY,DZ) for the kernel function in *SECTION_SOILD_EFG and SECTION_SHELL_EFG only requires
+  the DX value. 3. Solvers. EFGPACK was added to automatically compute the required maximum workspace
+  in the initialization phase and to improve efficiency in the matrix operations, linear solving, and
+  memory usage. The original BCSLIB-EXT solver requires an explicit workspace (ININT) for the initialization.
+related:
+- '*SECTION_SOILD_EFG'

@@ -1,0 +1,151 @@
+keyword: '*CONTROL_VIBRO_ACOUSTIC'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: VAFLAG
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    - '9'
+    desc: 'Loading type:
+
+      EQ.0: No vibro-acoustic structural analysis.
+
+      EQ.1: Base acceleration.
+
+      EQ.2: Random pressure.
+
+      EQ.3: Plane wave.
+
+      EQ.4: Shock.
+
+      EQ.5: Progressive wave.
+
+      EQ.6: Reverberant wave.
+
+      EQ.7: Turbulent boundary layer.
+
+      EQ.8: Nodal force.
+
+      EQ.9: Modal stresses/strains output only.'
+  - name: VAPRLD
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Flag for including preload: \nEQ.0: No preload.\nEQ.1: Thermal preload due to temperature difference\
+      \ from the neutral temperature.\nEQ.2: Mechanical preload due to static pressure.\nEQ.3: Mechanical\
+      \ preload due to concentrated nodal force"
+  - name: VASTRS
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag for including stress analysis:
+
+      EQ.0: No stress analysis, only displacement analysis is requested.
+
+      EQ.1: Both stress and displacement analyses are requested.'
+  - name: VAPSD
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag for PSD output:
+
+      EQ.0: No PSD output is requested.
+
+      EQ.1: PSD output is requested'
+  - name: VARMS
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag for RMS output:
+
+      EQ.0: No RMS output is requested.
+
+      EQ.1: RMS output is requested.'
+  - name: VAPLOT
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag for PSD broadband plots:
+
+      EQ.0: No PSD broadband plot is requested.
+
+      EQ.1: PSD broadband plots are requested.'
+  - name: IPANELU
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Number of strips in U direction
+  - name: IPANELV
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Number of strips in V direction
+- card: '2'
+  fields:
+  - name: RESTART
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: 'EQ.0: No restart will be requested. All intermediate output is deleted.
+
+      EQ.1: Intermediate output is retained for restart.
+
+      EQ.2: Restart based on intermediate output in last run. All intermediate output is deleted after
+      the current run.
+
+      EQ.3: Restart based on intermediate output in last run. All intermediate output is retained for
+      next restart run..'
+  - name: NMODSTR
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Number of modes in modal stresses/strains output.
+    link: '*DEFINE_CURVE'
+remarks: ''
+related:
+- '*DEFINE_CURVE'

@@ -1,0 +1,41 @@
+keyword: '*INITIAL_FOAM_REFERENCE_GEOMETRY'
+source: pydyna+manual
+purpose: 'The reference configuration allows stresses to be initialized (via REF in *MAT) for the following
+  hyperelastic material models: 2, 5, 7, 21, 23, 27, 31, 38, 57, 73, 77, 83, 132, 179, 181, 183, and 189.
+  Supported solid elements are the constant stress hexahedron (#1), the fully integrated S/R hexahedron
+  (#2), the tetrahedron (#10), and the pentahedron (#15). To use this option, the geometry of the foam
+  material is defined in a deformed configuration. The stresses in the low density foam then depend only
+  on the deformation gradient matrix Fij: Fij= ∂xi ∂Xj'
+cards:
+- card: '1'
+  fields:
+  - name: NID
+    type: I
+    width: 8
+    position: 0
+    default: none
+    desc: Node ID.
+    link: '*NODE'
+  - name: X
+    type: F
+    width: 16
+    position: 8
+    default: '0.0'
+    desc: x-coordinate.
+  - name: Y
+    type: F
+    width: 16
+    position: 24
+    default: '0.0'
+    desc: y-coordinate.
+  - name: Z
+    type: F
+    width: 16
+    position: 40
+    default: '0.0'
+    desc: z-coordinate.
+remarks: ''
+related:
+- '*INITIAL'
+- '*MAT'
+- '*NODE'

@@ -1,0 +1,48 @@
+keyword: '*MAT_VISCOELASTIC'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: BULK
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Elastic bulk modulus.
+  - name: G0
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Short-time shear modulus.
+  - name: GI
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Long-time (infinite) shear modulus.
+  - name: BETA
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Decay constant.
+remarks: 'The shear relaxation behavior is described by [Hermann and Peterson, 1968]: G(t) = G∞+ (G0 −G∞)
+  exp(−βt) . A Jaumann rate formulation is used: σ ∇ ij ′ = 2 ∫G(t−τ)D′ij(τ)dτ t 0 , where the prime denotes
+  the deviatoric part of the stress rate, σ ∇ ij, and the strain rate, Dij.'
+related:
+- '*MAT_GENERAL_VISCOELASTIC'
+- '*PART'

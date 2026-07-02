@@ -1,0 +1,211 @@
+keyword: '*CONSTRAINED_SOIL_PILE_CURVES'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: PBSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: 'Part set ID containing beam elements for coupling (the piles). '
+    link: '*SET_PART'
+  - name: DIAM
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: 'Pile diameter (optional). If zero or blank, the pile diameter will be taken automatically from
+      the section properties of the beam element. '
+  - name: '-'
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: unused.
+  - name: PIDNS
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: "ID for automatically generated part containing visualization elements for perpendicular and\
+      \ axial coupling.\n If not specified, LS-DYNA will assign a part ID. See Remarks 14 and 15."
+    link: '*PART'
+  - name: PIDNB
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: "ID for automatically generated part containing visualization elements for base coupling.\n\
+      \ If not specified, LS-DYNA will assign a part ID. See Remarks 14 and 15."
+    link: '*PART'
+  - name: ERROR
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Action taken if any coupling point is not constrained within a soil element:\nEQ.0:\tStop with\
+      \ an error message.\nEQ.1 : Warn and continue.."
+  - name: NRING
+    type: I
+    width: 10
+    position: 60
+    default: '1'
+    desc: "Number of coupling points around circumference at each pile node:\nEQ.1:\tOne coupling point\
+      \ coincident with pile node\nGT.1 : NRING coupling points equally spaced around the circumference\
+      \ of the pile."
+  - name: NRINGB
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Number of extra rings of coupling points on base, in addition to those around the pile circumference.
+      By default, NRINGB is chosen automatically to distribute the base stress as uniformly as possible
+      .
+- card: '2'
+  fields:
+  - name: DAMP
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: 'Optional damping coefficient for Axial coupling (stress/velocity units). An additional axial
+      coupling shear stress equal to DAMP times the axial velocity of the pile relative to the soil will
+      be generated. '
+  - name: LOCAL
+    type: I
+    width: 10
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    desc: "Flag to identify which free end of a pile is treated as the Base: \nEQ.1:\tEnd with the most\
+      \ negative global Z - coordinate\nEQ.2 : End which is Node 1 of the attached beam element topology."
+- card: '3'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID (depending on OPTION2) containing solid elements for coupling (the soil).
+    link: '*PART'
+  - name: ZREF
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Reference Z-coordinate, used in calculation of “relative z-coordinate”. For example, ZREF may
+      be located at the soil surface.  .
+- card: '4'
+  fields:
+  - name: BLCZ
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: For base coupling, load curve ID defining ultimate strength (stress units) as a function of
+      relative Z-coordinate (length units)
+    link: '*DEFINE_CURVE'
+  - name: BLC
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: 'For base coupling, load curve ID containing normalized mobilization curve: dimensionless factor
+      on stress as a function of displacement.'
+    link: '*DEFINE_CURVE'
+  - name: BLCSH
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: For base coupling, optional load curve ID containing coefficient for effective horizontal stress
+      (dimensionless) as a function of relative Z-coordinate .
+    link: '*DEFINE_CURVE'
+  - name: BLCSV
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: For base coupling, optional load curve ID containing coefficient for effective vertical stress
+      (dimensionless) as a function of relative Z-coordinate .
+    link: '*DEFINE_CURVE'
+- card: '5'
+  fields:
+  - name: VLCZ
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: For axial coupling, load curve ID defining ultimate strength (stress units) as a function of
+      relative Z-coordinate (length units)
+    link: '*DEFINE_CURVE'
+  - name: VLC
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: 'For axial coupling, load curve ID containing normalized mobilization curve: dimensionless factor
+      on stress as a function of displacement .'
+    link: '*DEFINE_CURVE'
+  - name: VLCSH
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: For axial coupling, optional load curve ID containing coefficient for effective horizontal stress
+      (dimensionless) as a function of relative Z-coordinate.
+    link: '*DEFINE_CURVE'
+  - name: VLCSV
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: For axial coupling, optional load curve ID containing coefficient for effective vertical stress
+      (dimensionless) as a function of relative Z-coordinate.
+    link: '*DEFINE_CURVE'
+- card: '6'
+  fields:
+  - name: HLCZ
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: For perpendicular coupling, load curve ID defining ultimate strength (stress units) as a function
+      of relative Z-coordinate (length units)
+    link: '*DEFINE_CURVE'
+  - name: HLC
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: 'For perpendicular coupling, load curve ID containing normalized mobilization curve: dimensionless
+      factor on stress as a function of displacement '
+    link: '*DEFINE_CURVE'
+  - name: HLCSH
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: 'For perpendicular coupling, optional load curve ID containing coefficient for effective horizontal
+      stress (dimensionless) as a function of relative Z-coordinate '
+    link: '*DEFINE_CURVE'
+  - name: HLCSV
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: For perpendicular coupling, optional load curve ID containing coefficient for effective vertical
+      stress (dimensionless) as a function of relative Z-coordinate.
+    link: '*DEFINE_CURVE'
+remarks: ''
+related:
+- '*DEFINE_CURVE'
+- '*PART'
+- '*SET_PART'

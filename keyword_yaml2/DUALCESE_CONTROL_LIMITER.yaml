@@ -1,0 +1,40 @@
+keyword: '*DUALCESE_CONTROL_LIMITER'
+source: pydyna+manual
+purpose: Sets some stability parameters used in the dual CESE compressible flow solver on the current
+  dual CESE model.
+cards:
+- card: '1'
+  fields:
+  - name: IDLMT
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Set the stability limiter option (See dual CESE theory manual):\nEQ.0:\tlimiter format 1 (Re\
+      \ - weighting).\nEQ.1 : limiter format 2 (Relaxing)."
+  - name: ALFA
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Re-weighting coefficient (See dual CESE theory manual)
+  - name: BETA
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Numerical viscosity control coefficient (See dual CESE theory manual)
+  - name: EPSR
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Stability control coefficient (See dual CESE theory manual)
+remarks: 1. α≥0; larger values give more stability, but less accuracy. Usually α = 2.0 or 4.0 will be
+  enough for normal shock problems. 2. 0 ≤β≤1; larger values give more stability. For problems with shock
+  waves, β = 1.0 is recommended. 3. ε≥0; larger values give more stability, but less accuracy.
+related:
+- '*DUALCESE'

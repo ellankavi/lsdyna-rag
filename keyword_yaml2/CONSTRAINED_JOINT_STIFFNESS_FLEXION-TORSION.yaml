@@ -1,0 +1,172 @@
+keyword: '*CONSTRAINED_JOINT_STIFFNESS_FLEXION-TORSION'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: JSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Joint stiffness ID.
+  - name: PIDA
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Part ID for rigid body A, see *PART.
+    link: '*PART'
+  - name: PIDB
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Part ID for rigid body B, see *PART.
+    link: '*PART'
+  - name: CIDA
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Coordinate ID for rigid body A, see *DEFINE_COORDINATE_OPTION.
+    link: '*DEFINE_COORDINATE_SYSTEM'
+  - name: CIDB
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: 'Coordinate ID for rigid body B.
+
+      If zero, the coordinate ID for rigid body A is used (default).See *DEFINE_COORDINATE_OPTION.'
+    link: '*DEFINE_COORDINATE_SYSTEM'
+  - name: JID
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Joint ID for the joint reaction forces. If zero, tables can t be used in place of load curves
+      for defining the frictional moments.
+- card: '2'
+  fields:
+  - name: LCIDAL
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: 'Load curve ID for alpha-moment versus rotation in radian, where it should be noted that 0 <=
+      alpha <= pi.
+
+      If zero, the applied moment is set to zero (default). See *DEFINE_CURVE.'
+    link: '*DEFINE_CURVE'
+  - name: LCIDG
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: 'Load curve ID for gamma versus a scale factor which scales the bending moment due to the alpaha
+      rotation. This load curve should be defined in the interval -pi <= gamma <= pi.
+
+      If zero, the scale factor defaults to 1. See *DEFINE_CURVE.'
+    link: '*DEFINE_CURVE'
+  - name: LCIDBT
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: 'Load curve ID for beta-torsion moment versus twist in radians.
+
+      If zero, the applied twist is set to zero (default). See *DEFINE_CURVE.'
+    link: '*DEFINE_CURVE'
+  - name: DLCIDAL
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: 'Load curve ID for alpha-damping moment versus rate of rotation in radians per unit time.
+
+      If zero, damping is not considered (default). See *DEFINE_CURVE.'
+    link: '*DEFINE_CURVE'
+  - name: DLCIDG
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: 'Load curve ID for gamma-damping scale factor versus rate of rotation in radians per unit time.
+      This scale factor scales the alpha-damping moment.
+
+      If zero, the scale factor defaults to 1. See *DEFINE_CURVE.'
+    link: '*DEFINE_CURVE'
+  - name: DLCIDBT
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: 'Load curve ID for beta-damping torque versus rate of twist.
+
+      If zero, damping is not considered (default). See *DEFINE_CURVE.'
+    link: '*DEFINE_CURVE'
+- card: '3'
+  fields:
+  - name: ESAL
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: 'Elastic stiffness per unit radian for friction and stop angles for alpha rotation.
+
+      If zero, friction and stop angles are inactive for alpha rotation (default). '
+  - name: FMAL
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Frictional moment limiting value for alpha rotation. If zero, friction is inactive for alpha
+      rotation. This option may also be thought of as an elastic-plastic spring.
+  - name: ESBT
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: 'Elastic stiffness per unit radian for friction and stop angles for beta twist.
+
+      If zero, friction and stop angles are inactive for beta twist (default).'
+  - name: FMBT
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Frictional moment limiting value for beta twist. If zero, friction is inactive for beta twist.
+      This option may also be thought of as an elastic-plastic spring.
+- card: '4'
+  fields:
+  - name: SAAL
+    type: F
+    width: 10
+    position: 0
+    default: '0'
+    desc: 'Stop angle in degrees for alpha rotation where 0 <= alpha <= pi.
+
+      If zero, stop angle is ignored (default).'
+  - name: NSABT
+    type: F
+    width: 10
+    position: 10
+    default: '0'
+    desc: 'Stop angle in degrees for negative beta rotation.
+
+      If zero, stop angle is ignored (default).'
+  - name: PSABT
+    type: F
+    width: 10
+    position: 20
+    default: '0'
+    desc: 'Stop angle in degrees for positive beta rotation.
+
+      If zero, stop angle is ignored (default).'
+remarks: ''
+related:
+- '*DEFINE_COORDINATE_OPTION'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_CURVE'
+- '*PART'

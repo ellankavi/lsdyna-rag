@@ -1,0 +1,382 @@
+keyword: '*ELEMENT_SOLID_NURBS_PATCH'
+source: pydyna+manual
+purpose: 'Define a NURBS-block element (patch) based on a cuboid grid of control points. This grid consists
+  of NPR*NPS*NPT control points, where NPR, NPS and NPT are the number of control points in local r-,
+  s- and t-directions, respectively. The necessary shape functions are defined through three knot-vectors:
+  1. Knot-Vector in r-direction with length NPR + PR + 1 2. Knot-Vector in s-direction with length NPS
+  + PS + 1 3. Knot-Vector in t-direction with length NPT + PT + 1 There is no limit on the size of the
+  underlying grid to define a NURBS-block element, so the total number of necessary cards depends on the
+  parameters given in the first two cards and is given by # of cards = 2 + ⌈NPR + PR + 1 8 ⌉+ ⌈NPS + PS
+  + 1 8 ⌉+ ⌈NPT + PT + 1 8 ⌉+ NPT × NPS × ⌈NPR 8 ⌉'
+cards:
+- card: '1'
+  fields:
+  - name: NPEID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: 'Nurbs-Patch Element ID.  A unique number has to be chosen. '
+  - name: PID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: 'Part ID, see *PART. '
+    link: '*PART'
+  - name: NPR
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: ' Number of control points in local r-direction.'
+  - name: PR
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: ' Order of polynomial of univariate nurbs basis functions in local r-direction.'
+  - name: NPS
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: ' Number of control points in local s-direction.'
+  - name: PS
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: ' Order of polynomial of univariate nurbs basis functions in local s-direction.'
+  - name: NPT
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: ' Number of control points in local t-direction.'
+  - name: PT
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: ' Order of polynomial of univariate nurbs basis functions in local t-direction.'
+- card: '2'
+  fields:
+  - name: WFL
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: "Flag for weighting factors of the control points \n EQ.0: all weights at the control points\
+      \ are set to 1.0 (B-spline basis) and no optional cards e are allowed. \n NE.0: the weights at the\
+      \ control points are defined in optional cards E which must be defined after cards D."
+  - name: NISR
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Number of (automatically created) Interpolation Shell elements in local r-direction per created
+      Nurbs-element for visualization (postprocessing) and contact.
+  - name: NISS
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Number of (automatically created) Interpolation Shell elements in local s-direction per created
+      Nurbs-element for visualization (postprocessing) and contact.
+  - name: NIST
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Number of (automatically created) Interpolation Shell elements in local t-direction per created
+      Nurbs-element for visualization (postprocessing) and contact.
+  - name: IMASS
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: "Option for lumping of mass matrix: \n EQ.0: row sum. \n EQ.1: diagonal weighting."
+  - name: '-'
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: '-'
+  - name: '-'
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: '-'
+  - name: IDFNE
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    desc: Element ID of first NURBS-Element within this NURBS-Patch definition.
+- card: '3'
+  fields:
+  - name: RK1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: 'Values of the univariate knot vector in r-direction defined  '
+  - name: RK2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: ' Values of the univariate knot vector in r-direction defined '
+  - name: RK3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: ' Values of the univariate knot vector in r-direction defined '
+  - name: RK4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: ' Values of the univariate knot vector in r-direction defined '
+  - name: RK5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: ' Values of the univariate knot vector in r-direction defined '
+  - name: RK6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: ' Values of the univariate knot vector in r-direction defined '
+  - name: RK7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: ' Values of the univariate knot vector in r-direction defined '
+  - name: RK8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: ' Values of the univariate knot vector in r-direction defined '
+- card: '4'
+  fields:
+  - name: SK1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: ' Values of the univariate knot vector in s-direction defined'
+  - name: SK2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: ' Values of the univariate knot vector in s-direction defined'
+  - name: SK3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: ' Values of the univariate knot vector in s-direction defined'
+  - name: SK4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: ' Values of the univariate knot vector in s-direction defined'
+  - name: SK5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: ' Values of the univariate knot vector in s-direction defined'
+  - name: SK6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: ' Values of the univariate knot vector in s-direction defined'
+  - name: SK7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: ' Values of the univariate knot vector in s-direction defined'
+  - name: SK8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: ' Values of the univariate knot vector in s-direction defined'
+- card: '5'
+  fields:
+  - name: TK1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: ' Values of the univariate knot vector in t-direction defined'
+  - name: TK2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: ' Values of the univariate knot vector in t-direction defined'
+  - name: TK3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: ' Values of the univariate knot vector in t-direction defined'
+  - name: TK4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: ' Values of the univariate knot vector in t-direction defined'
+  - name: TK5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: ' Values of the univariate knot vector in t-direction defined'
+  - name: TK6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: ' Values of the univariate knot vector in t-direction defined'
+  - name: TK7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: ' Values of the univariate knot vector in t-direction defined'
+  - name: TK8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: ' Values of the univariate knot vector in t-direction defined'
+- card: '6'
+  fields:
+  - name: N1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: 'Control point i to define the control grid '
+    link: '*NODE'
+  - name: N2
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: 'Control point i to define the control grid '
+    link: '*NODE'
+  - name: N3
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: 'Control point i to define the control grid '
+    link: '*NODE'
+  - name: N4
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: 'Control point i to define the control grid '
+    link: '*NODE'
+  - name: N5
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: 'Control point i to define the control grid '
+    link: '*NODE'
+  - name: N6
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: 'Control point i to define the control grid '
+    link: '*NODE'
+  - name: N7
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: 'Control point i to define the control grid '
+    link: '*NODE'
+  - name: N8
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: 'Control point i to define the control grid '
+    link: '*NODE'
+- card: '7'
+  fields:
+  - name: W1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Weighting factor of control point i defined
+  - name: W2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Weighting factor of control point i defined
+  - name: W3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Weighting factor of control point i defined
+  - name: W4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Weighting factor of control point i defined
+  - name: W5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Weighting factor of control point i defined
+  - name: W6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Weighting factor of control point i defined
+  - name: W7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Weighting factor of control point i defined
+  - name: W8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Weighting factor of control point i defined
+remarks: ''
+related:
+- '*NODE'
+- '*NPS'
+- '*NPT'
+- '*PART'
+- '*SECTION_SOLID'

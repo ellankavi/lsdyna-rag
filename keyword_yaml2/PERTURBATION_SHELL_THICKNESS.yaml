@@ -1,0 +1,258 @@
+keyword: '*PERTURBATION_SHELL_THICKNESS'
+source: pydyna+manual
+purpose: Define a perturbation (stochastic field) over the whole model or a portion of the model, typically
+  to trigger an instability. The NODE option modifies the threedimensional coordinates for the whole model
+  or a node set. For the SHELL_THICK- NESS option, the shell thicknesses are perturbed for the whole model
+  or a shell set. The MAT option perturbs a material parameter value for all the elements associated with
+  that material.
+cards:
+- card: '1'
+  fields:
+  - name: TYPE
+    type: I
+    width: 10
+    position: 0
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '8'
+    desc: "Type of perturbation\n\tEQ.1: Harmonic Field\n\tEQ.2: Fade out all perturbations at this node\
+      \ set\n\tEQ.3: Read perturbations from a file\n\tEQ.4: Spectral field\nEQ.8:\tRandom value from\
+      \ uniform distribution."
+  - name: EID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Element set ID. Specify 0 to perturb all the elements in the model.
+  - name: SCL
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: Scale factor.
+  - name: CMP
+    type: I
+    width: 10
+    position: 30
+    default: ' 7'
+    options:
+    - ' 7'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    desc: 'Component as given below
+
+      EQ.1: x coordinate
+
+      EQ.2: y coordinate
+
+      EQ.3: z coordinate
+
+      EQ.4: x and y coordinate
+
+      EQ.5: y and z coordinate
+
+      EQ.6: z and x coordinate
+
+      EQ.7: x, y, and z coordinate
+
+      .'
+  - name: ICOORD
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '-2'
+    - '-3'
+    desc: "Coordinate system to use; \nEQ.0: Global Cartesian\nEQ.1: Cartesian\nEQ.2: Cylindrical (computed\
+      \ and applied)\nEQ.3: Spherical (computed and applied)\nEQ.-2: Computed in cartesian but applied\
+      \ in cylindrical\nEQ.-3  Computed in cartesian but applied in spherical."
+  - name: CID
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: Coordinate system ID.see *DEFINE_‌COORDINATE_‌NODES
+    link: '*DEFINE_COORDINATE_SYSTEM'
+- card: '2'
+  fields:
+  - name: AMPL
+    type: F
+    width: 10
+    position: 0
+    default: '1.0'
+    desc: Amplitude of the harmonic perturbation.
+  - name: XWL
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: x wavelength of the harmonic field.
+  - name: XOFF
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: x offset of harmonic field.
+  - name: YWL
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: y wavelength of the harmonic field.
+  - name: YOFF
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: y offset of harmonic field.
+  - name: ZWL
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: z wavelength of the harmonic field.
+  - name: ZOFF
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: z offset of harmonic field.
+- card: '3'
+  fields:
+  - name: FADE
+    type: F
+    width: 10
+    position: 0
+    default: '1.0'
+    desc: Distance over which all *PERTURBATION_NODE are faded to zero.
+- card: '4'
+  fields:
+  - name: FNAME
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: Name of file containing the perturbation definitions.
+- card: '5'
+  fields:
+  - name: CSTYPE
+    type: I
+    width: 10
+    position: 0
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    - '9'
+    desc: "Correlation structure:\n    EQ.1: 3D isotropic. The X, Y and Z correlations are described using\
+      \ one correlation function.\n    EQ.2: 3D product. The X, Y and Z correlations are described using\
+      \ a correlation function each.\n    EQ.3: 2D isotropic. A correlation function describes the X correlation\
+      \ while the YZ isotropic relationship is described using another correlation function.\n    EQ.4:\
+      \ 2D isotropic. A correlation function describes the Y correlation while the XZ isotropic relationship\
+      \ is described using another correlation function.\n    EQ.5: 2D isotropic. A correlation function\
+      \ describes the Z correlation while the XY isotropic relationship is described using another correlation\
+      \ function.\n    EQ.6: 3D elliptic. Define CSE1 and CSE2.\n    EQ.7: 2D elliptic. A correlation\
+      \ function describes the X correlation while the YZ elliptic relationship is described using another\
+      \ correlation function.\n    EQ.8: 2D elliptic. A correlation function describes the Y correlation\
+      \ while the ZX elliptic relationship is described using another correlation function.\n    EQ.9:\
+      \ 2D elliptic. A correlation function describes the Z correlation while the XY elliptic relationship\
+      \ is described using another correlation function."
+  - name: ELLIP1
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Elliptic constant for 2D and 3D elliptic fields.
+  - name: ELLIP2
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Elliptic constant for 3D elliptic field.
+  - name: RND
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: 'Seed for random number generator.
+
+      EQ.0: LS-DYNA will generate a random seed
+
+      GT.0: Value to be used as seed.'
+- card: '6'
+  fields:
+  - name: CFTYPE
+    type: I
+    width: 10
+    position: 0
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    desc: "Correlation function\n    EQ.1: Gaussian\n    EQ.2: Exponential\n    EQ.3: Exponential Cosine\n\
+      \    EQ.4: Rational\n    EQ.5: Linear."
+  - name: CFC1
+    type: F
+    width: 10
+    position: 10
+    default: '1.0'
+    desc: Correlation function constant 1.
+  - name: CFC2
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: Correlation function constant 2.
+  - name: CFC3
+    type: F
+    width: 10
+    position: 30
+    default: '1.0'
+    desc: Correlation function constant 3.
+- card: '7'
+  fields:
+  - name: AMPL
+    type: I
+    width: 10
+    position: 0
+    default: '1.0'
+    desc: Amplitude of the random perturbation.
+  - name: DTYPE
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: "Distribution type:\nEQ.0.0:\tUniform distribution between SCL×[0,AMPL]\nEQ.1.0 : Uniform distribution\
+      \ between SCL×[-AMPL ,AMPL]"
+remarks: ''
+related:
+- '*DEFINE_'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_STOCHAS'
+- '*MAT_238'
+- '*MAT_PERT_PIECEWISE'
+- '*PERTURBATION_MAT'
+- '*PERTURBATION_NODE'

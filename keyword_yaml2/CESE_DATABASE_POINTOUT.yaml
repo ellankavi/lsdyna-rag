@@ -1,0 +1,77 @@
+keyword: '*CESE_DATABASE_POINTOUT'
+source: pydyna+manual
+purpose: This keyword enables the output of CESE data on points.
+cards:
+- card: '1'
+  fields:
+  - name: PSID
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Point Set ID.
+  - name: DTOUT
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Time interval to print the output. If DTOUT is equal to 0.0, then the CESE timestep will be
+      used.
+  - name: PSTYPE
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Point Set type: \n EQ.0: Fixed points. \n EQ.1: Tracer points using prescribed velocity. \n\
+      \ EQ.2: Tracer points using fluid velocity."
+  - name: VX
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Constant velocities to be used when PSTYPE = 1
+  - name: VY
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Constant velocities to be used when PSTYPE = 1
+  - name: VZ
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Constant velocities to be used when PSTYPE = 1
+- card: '2'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Point ID.
+  - name: X
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Point initial coordinates.
+  - name: Y
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Point initial coordinates.
+  - name: Z
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Point initial coordinates.
+remarks: 1. The file name for this database is cese_pointout.dat.
+related:
+- '*CESE'

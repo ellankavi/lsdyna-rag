@@ -1,0 +1,128 @@
+keyword: '*RVE_ANALYSIS_FEM'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: FILENAME
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: "Name of an input file that contains the mesh information (nodal coordinates, element connectivity)\
+      \ of the RVE model. \nNote that this keyword variable should be of the format \"XXX.k\", where file\
+      \ name extension \".k\" is included. \nThe finite element mesh given in this file is used for the\
+      \ spatial discretization of the material microstructures, \nand it does not involve any special\
+      \ 'control nodes' or 'control elements'"
+- card: '2'
+  fields:
+  - name: INPT
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: "Type of input:\n EQ.0: RVE boundary conditions are fully defined by two factors: (1) the parameter\
+      \ \"BC\" of this input card, \nand (2) the mesh information in the file [MESHFILE]. When running\
+      \ an RVE simulation, LS-DYNA automatically \ncreates a file named \"rve_[MESHFILE].k\", \nwhich\
+      \ contains all the necessary information (e.g., control nodes, displacement constraints, etc.) for\
+      \ boundary condition enforcement.\n EQ.1: Users provide a file named  rve_[MESHFILE].k  to define\
+      \ the boundary condition keywords \n(e.g. *CONSTRAINED_MULTIPLE_GLOBAL, *BOUNDARY_SPC_NODE, *BOUNDARY_MOTION_NODE,\
+      \ etc.) and control nodes for \nenforcing RVE boundary conditions. Note that, it is usually non-trivial\
+      \ to manually define all the keywords for RVE boundary conditions.\n If the file \"rve_[MESHFILE].k\"\
+      \ is not given when running RVE simulations, then the option INPT=1 will be ignored, and \nLS-DYNA\
+      \ will create \"rve_[MESHFILE].k\" based on the parameter \"BC\" of this input card and the mesh\
+      \ information in the file [MESHFILE]."
+  - name: OUPT
+    type: I
+    width: 10
+    position: 10
+    default: '1'
+    desc: '=1: RVE homogenization results will be output to a database file "rveout". Please refer to
+      the keyword *DATABASE_RVE'
+  - name: LCID
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "ID of the loading curve. To perform RVE analysis, a loading curve defined by the keyword *DEFINE_CURVE\
+      \ \nis required to specify the loading history. There are two columns in the loading curve, where\
+      \ the first column\n is adopted as a scaling factor for the user-defined macroscopic deformation\
+      \ measure (H11, H22,   H13, which are defined in CARD3 of this *RVE_ANALYSIS_FEM keyword),\n and\
+      \ the second column provides the corresponding scaling factor for the loading time (1.0 in the second\
+      \ column denotes the end of the loading)."
+    link: '*DEFINE_CURVE'
+  - name: IDOF
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: "Dimension of the RVE.\n EQ.2: 2D geometry.\n EQ.3: 3D geometry."
+  - name: BC
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: "Type of the RVE boundary condition:\n EQ. 0: Periodic Displacement Boundary Condition (PDBC).\n\
+      \ EQ. 1: Linear Displacement Boundary Condition (LDBC)."
+  - name: IMATCH
+    type: I
+    width: 10
+    position: 50
+    default: '1'
+    desc: "Type of the given RVE mesh:\n EQ. 0: The mesh is non-matching for PDBC.\n EQ. 1: The mesh is\
+      \ PDBC-matching. This variable is effective only when the user chooses to impose PDBC by setting\
+      \ BC=0.\n When the mesh is PDBC-matching, the nodal distributions on the RVEs opposite sides match\
+      \ well with each other.\n For instance, let us consider two opposite surfaces (surface A, and surface\
+      \ B) that are both perpendicular to the X-axis,\n for any FEM node on surface A, if we draw a straight\
+      \ line that is parallel to the X-axis, then the intersection\n point of this line with surface B\
+      \ must also be an FEM node. For such PDBC-matching meshes, an efficient \ndirect nearest neighbor\
+      \ search algorithm can be used for the PDBC imposition, so a PDBC-matching mesh is preferred if\
+      \ \nusers would like to impose the periodic displacement boundary condition for RVE analysis. However,\
+      \ it is not always straightforward\n to create PDBC-matching meshes for RVE models if very complex\
+      \ material micro-structures exist. In this case, \nIMATCH=0 can be chosen to impose PDBC on a non-matching\
+      \ mesh by employing a projection-based constraint imposition method."
+- card: '3'
+  fields:
+  - name: H11
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Component 11 of the prescribed macroscopic displacement gradient.
+  - name: H22
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Component 22 of the prescribed macroscopic displacement gradient.
+  - name: H33
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Component 33 of the prescribed macroscopic displacement gradient.
+  - name: H12
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Component 12 of the prescribed macroscopic displacement gradient.
+  - name: H23
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Component 23 of the prescribed macroscopic displacement gradient.
+  - name: H13
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Component 13 of the prescribed macroscopic displacement gradient.
+remarks: ''
+related:
+- '*BOUNDARY_MOTION_NODE'
+- '*BOUNDARY_SPC_NODE'
+- '*CONSTRAINED_MULTIPLE_GLOBAL'
+- '*DATABASE_RVE'
+- '*DEFINE_CURVE'

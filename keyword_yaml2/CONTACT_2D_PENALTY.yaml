@@ -1,0 +1,101 @@
+keyword: '*CONTACT_2D_PENALTY'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: SURFA
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Nodal set ID for the SURFA nodes, see *SET_‌NODE.  The surface specified with SURFA must be
+      to the left of the surface specified with SURFB. For nonsymmetric contact, this surface is the tracked
+      surface (all contacts in this section except PENALTY and PENALTY_FRICTION).
+  - name: SURFB
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Nodal set ID for the SURFB nodes, see *SET_‌NODE.  For nonsymmetric contact, this surface is
+      the reference surface (all contacts in this section except PENALTY and PENALTY_FRICTION).
+  - name: TBIRTH
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Birth time for contact.
+  - name: TDEATH
+    type: F
+    width: 10
+    position: 30
+    default: 1.0E20
+    desc: Death time for contact
+- card: '2'
+  fields:
+  - name: EXT_PAS
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Slideline extension bypass option.
+
+      EQ.0: extensions are used (default),
+
+      EQ.1: extensions are not used.'
+  - name: THETA1
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: 'Angle in degrees of slideline extension at first SURFB node.
+
+      EQ.0.0: extension remains tangent to first SURFB segment (default).'
+  - name: THETA2
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: 'Angle in degrees of slideline extension at last SURFB node.
+
+      EQ.0.0: extension remains tangent to last DURFB segment (default).'
+  - name: TOL_IG
+    type: F
+    width: 10
+    position: 30
+    default: '1.0E-03'
+    desc: Tolerance for determining initial gaps. Default is set to 1.0E-03.
+  - name: PEN
+    type: F
+    width: 10
+    position: 40
+    default: '1.0E-01'
+    desc: Scale factor or penalty. Default is set to 1.0E-01.
+  - name: TOLOFF
+    type: F
+    width: 10
+    position: 50
+    default: '0.25'
+    desc: Tolerance for stiffness insertion for implicit solution only. The contact stiffness is inserted
+      when a node approaches a segment a distance equal to the segment length multiplied by TOLOFF. The
+      stiffness is increased as the node moves closer with the full stiffness being used when the nodal
+      point finally makes contact. default set to 0.25.
+  - name: FRCSCL
+    type: F
+    width: 10
+    position: 60
+    default: '1.0E-01'
+    desc: Scale factor for the interface friction.
+  - name: ONEWAY
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: Flag for one way treatment. if set to 1.0 the nodal points on the slave surface are constrained
+      to the master surface. This option is generally recommended if the master surface is rigid.
+remarks: ''
+related:
+- '*SET_'

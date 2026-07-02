@@ -1,0 +1,66 @@
+keyword: '*LOAD_HEAT_GENERATION_SHELL'
+source: pydyna+manual
+purpose: Define elements or element sets with heat generation.
+cards:
+- card: '1'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: SHELL element ID, *ELEMENT_SHELL.
+    link: '*ELEMENT_SHELL'
+  - name: LCID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: 'Load curve ID for volumetric heat generation rate:
+
+      GT.0: function versus time,
+
+      EQ.0: use multiplier value CMULT only,
+
+      LT.0: function versus temperature.'
+  - name: CMULT
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: Curve multiplier for  heat generation rate (LCID). Depending on the definition of LCID this
+      value is either used for scaling or for constant heat generation.
+  - name: WBLCID
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Load curve ID defining the blood persusion rate as a function of time
+    link: '*DEFINE_CURVE'
+  - name: CBLCID
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Load curve ID defining the blood heat capacity as a function of the blood temperature
+    link: '*DEFINE_CURVE'
+  - name: TBLCID
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Load curve ID defining the blood temperature as a function of time
+    link: '*DEFINE_CURVE'
+remarks: '1. Volumetric Heat Generation Rate Function. If LCID references a *DEFINE_- FUNCTION, the volumetric
+  heat generation rate can be a function of element centroid coordinates, element centroid velocity components,
+  the element integration point temperature, and solution time, that is, "f(x, y, z, vx, vy, vz, temp,
+  time)." 2. Blood Heat Transfer to Tissue Rate. Rate of heat transfer from blood to tissue is WbCb(Tb−T)
+  [units: J/m3 sec].'
+related:
+- '*DEFINE_CURVE'
+- '*DEFINE_FUNCTION'
+- '*ELEMENT_SHELL'
+- '*ELEMENT_SOLID'
+- '*LOAD'
+- '*SET_SHELL'
+- '*SET_SOL'

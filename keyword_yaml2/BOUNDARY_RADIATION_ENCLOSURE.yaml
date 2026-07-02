@@ -1,0 +1,171 @@
+keyword: '*BOUNDARY_RADIATION_ENCLOSURE'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: BRENCID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Boundary radiation ID for this enclosure
+  - name: ENCNAME
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: Name of enclosure, used for output purposes
+- card: '2'
+  fields:
+  - name: CALOPT
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: "Calculation option:\nEQ.0:\tview factors"
+  - name: OUTOPT
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Output option:\nEQ.0:\tno output\nEQ.1 : output in LSDA format"
+  - name: CONOPT
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: "Control option:\nEQ.0:\tcalculate view factors matrix and preform thermal analysis"
+- card: '3'
+  fields:
+  - name: ENCNAME
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: Name of view factor output file
+- card: '4'
+  fields:
+  - name: SMFLAG
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "View factor matrix smoothing flag:\nEQ.0:\tno smoothing\nEQ.1 : smoothing"
+  - name: SMMAXI
+    type: I
+    width: 10
+    position: 10
+    default: '500'
+    desc: Maximum number of iterations for view factor matrix smoothing (default = 500)
+  - name: SMABST
+    type: F
+    width: 10
+    position: 20
+    default: '1.0E-10'
+    desc: Absolute convergence tolerance for view factor matrix smoothing (default = 10-10)
+  - name: SMRELT
+    type: F
+    width: 10
+    position: 30
+    default: '1.0E-6'
+    desc: Relative convergence tolerance for view factor matrix smoothing (default = 10-6)
+- card: '5'
+  fields:
+  - name: STYPE
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: "Solver type:\nEQ.0:\treverse conjugated gradient"
+  - name: SLMAXI
+    type: I
+    width: 10
+    position: 10
+    default: '500'
+    desc: Maximum number of iterations for radiosity solver (default = 500)
+  - name: SLABST
+    type: F
+    width: 10
+    position: 20
+    default: '1.0E-10'
+    desc: Absolute convergence tolerance for radiosity solver (default is 10-10)
+  - name: SLRELT
+    type: F
+    width: 10
+    position: 30
+    default: '1.0E-6'
+    desc: Relative convergence tolerance for radiosity solver (default = 10-6)
+  - name: SLMLEV
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Radiosity solver message level:\nEQ.0:\tno output\nEQ.1 : debug output level I\nEQ.2 : debug\
+      \ output level II\nEQ.3 : debug output level III"
+- card: '6'
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: SSID specifies the ID for a set of segments that comprise a portion of, or possibly, the entire
+      enclosure. See *SET_‌SEGMENT.
+    link: '*SET_SEGMENT'
+- card: '7'
+  fields:
+  - name: NINT
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "Number of integration points for view factor calculation, 1 ≤ NINT ≤ 10\nEQ.0:\tLS - DYNA determines\
+      \ the number of integration points based on the segment size and separation distance."
+  - name: BLOCK
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: "Flag indicating if this surface blocks the view between any other 2 surfaces:\nEQ.0:\tno blocking(default)\n\
+      EQ.1 : blocking"
+  - name: SELCID
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: "Load curve ID for surface emissivity (see *DEFINE_‌CURVE):\nGT.0:\tsurface emissivity as a\
+      \ function of time\nEQ.0 : use constant multiplier value, SEMULT\nLT.0 : surface emissivity as a\
+      \ function of temperature.The value of –SELCID must be an integer,and it is interpreted as a load\
+      \ curve ID."
+  - name: SEMULT
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Curve multiplier for surface emissivity; see *DEFINE_‌CURVE
+  - name: LOC
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: "Application of surface for thermal shell elements (see THSHEL in the *CONTROL_‌SHELL input):\n\
+      EQ. - 1:\tlower surface of thermal shell element\nEQ.0 : middle surface of thermal shell element\n\
+      EQ.1 : upper surface of thermal shell element"
+remarks: ''
+related:
+- '*CONTROL_'
+- '*DEFINE_'
+- '*SET_'
+- '*SET_SEGMENT'

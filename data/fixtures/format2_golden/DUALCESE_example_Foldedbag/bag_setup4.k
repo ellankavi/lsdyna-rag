@@ -76,13 +76,13 @@ $
 *DEFINE_CURVE
 $     lcid      sidr       sfa       sfo      offa      offo    dattyp
        101
-$       a1        o1
+$                 a1                  o1
                  0.0                 1.0
            1000000.0                 1.0
 *DEFINE_CURVE
 $     lcid      sidr       sfa       sfo      offa      offo    dattyp
          1
-$       a1        o1
+$                 a1                  o1
                  0.0           3.03975e5
            1000000.0           3.03975e5
 $

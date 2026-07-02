@@ -1,0 +1,87 @@
+keyword: '*MAT_MOONEY-RIVLIN_RUBBER'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: PR
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Poisson's ratio (> 0.49 is recommended, smaller values may not work).
+  - name: A
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Constant, see literature and equations defined in keyword manual page 114 (volume two).
+  - name: B
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Constant, see literature and equations defined in keyword manual page 114 (volume two).
+  - name: REF
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: 'Use reference geometry to initialize the stress tensor, see *INITIAL_FOAM_REFERENCE_ GEOMETRY
+      (only 8-noded solid elements with one point integration):
+
+      EQ.0.0: off (default),
+
+      EQ.1.0: on.'
+- card: '2'
+  fields:
+  - name: SGL
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Specimen gauge length l0.
+  - name: SW
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Specimen  gauge width.
+  - name: ST
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Specimen gauge thickness.
+  - name: LCID
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: 'Load curve ID, see *DEFINE_CURVE, giving the force versus actual change dL in the gauge length.
+
+      For stress versus strain curve definition set SGL, SW, ST to 1.0..'
+    link: '*DEFINE_CURVE'
+remarks: ''
+related:
+- '*DEFINE_CURVE'
+- '*INITIAL'
+- '*INITIAL_FOAM_REFERENCE_'
+- '*MAT_077_O'
+- '*MAT_MOONEY'
+- '*PART'

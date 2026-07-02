@@ -1,0 +1,60 @@
+keyword: '*INITIAL_LAG_MAPPING_WRITE3DAXI'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: SETID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: part set ID
+    link: '*SET_PART'
+- card: '2'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: x-position of a point belonging to the plane from which the 3D mesh is generated
+  - name: YP
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: y-position of a point belonging to the plane from which the 3D mesh is generated
+  - name: ZP
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: z-position of a point belonging to the plane from which the 3D mesh is generated
+  - name: VECID
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: ID of the symmetric axis defined by *DEFINE_VECTOR
+    link: '*DEFINE_VECTOR'
+  - name: ANGLE
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Angle of rotation around an axis defined by *DEFINE_VECTOR
+  - name: NELANGL
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: "Mapping parameter.  See Remark 5.\nGT. 0:\tFor a 2D to 3D mapping, number of elements to create\
+      \ in the azimuthal direction for ANGLE\nEQ.-1:\tNo mesh is generated or projected.\nEQ.-2:\tFor\
+      \ a 3D to 3D mapping, ANGLE only rotates the data from the mapping file (not the current mesh).\n\
+      EQ.-3:\tNo mesh is generated or projected except that the boundary nodes of the current mesh are\
+      \ projected on the boundary faces of the previous mesh"
+remarks: ''
+related:
+- '*DEFINE_VECTOR'
+- '*SET_PART'

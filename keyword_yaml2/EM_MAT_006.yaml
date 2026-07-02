@@ -1,0 +1,66 @@
+keyword: '*EM_MAT_006'
+source: pydyna+manual
+purpose: Define two conductivities per EM node for special applications (Randles Batmac).
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: 'Material ID: refers to MID in the *PART card.'
+    link: '*MAT'
+  - name: MTYPE
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '5'
+    desc: "Defines the electromagnetism type of the material:\n EQ.0:Air or vacuum \n EQ.1: Insulator\
+      \ material:these materials have the same electromagnetism behavior as MTYPE = 0\n EQ.5:Material\
+      \ associated to *EM_RANDLES_BATMAC."
+  - name: SIGP
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Conductivities of the Positive current collector materials.
+  - name: EOSP
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Optional ID of the EOS to be used for the two conductivities.
+  - name: SIGN
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Conductivities of the Negative current collector materials.
+  - name: EOSN
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Optional ID of the EOS to be used for the two conductivities.
+  - name: DEATHT
+    type: F
+    width: 10
+    position: 60
+    default: 1.0E28
+    desc: Death time for the material. After DEATHT, the material will no longer be considered a conductor
+      and removed from the EM solve
+remarks: '1. When this material is used in conjunction with the battery BatMac model, then the conductivities
+  must be adjusted by the current collector thickness ratio over the total thickness of the cell. For
+  example, if np is the number of positive current collectors, tp the thickness of each individual positive
+  current collector and Th the total thickness of the cell, then the conductivity for the positive current
+  collector must be scaled by : np × tp Th ⁄ .'
+related:
+- '*DEFINE_FUNCTION'
+- '*EM_RANDLES_BATMAC'
+- '*MAT'
+- '*PART'

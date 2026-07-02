@@ -1,0 +1,44 @@
+keyword: '*ALE_MULTI-MATERIAL_GROUP'
+source: pydyna+manual
+purpose: This command defines the appropriate ALE material groupings for interface reconstruction when
+  two or more ALE Multi-Material Groups (AMMG) are present in a model. This card is required when ELFORM
+  = 11 in the *SECTION_SOLID card or when ALEFORM = 11 in *SECTION_ALE1D or *SECTION_ALE2D. Each data
+  line represents one ALE multi-material group (AMMG), with the first line referring to AMMGID 1, second
+  line AMMGID 2, etc. Each AMMG represents one unique "fluid" which may undergo interaction with any Lagrangian
+  structure in the model.
+cards:
+- card: '1'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Set ID.
+  - name: IDTYPE
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Set type:
+
+      EQ.0: part set,
+
+      EQ.1: part.'
+remarks: 1. ELFORM. When ELFORM = 12 in the *SECTION_SOLID card (single material and void), this card
+  should not be used. In one model, ELFORM = 12 cannot be used together with ELFORM = 11. If possible,
+  it is recommended that ELFORM = 11 be used as it is the most robust and versatile formulation for treating
+  multi-material ALE parts. 2. AMMGID Assignment. Each AMMG is automatically assigned an ID (AMMGID) and
+  consists of one or more PART IDs. The interface of each AMMGID is reconstructed as it evolves dynamically.
+  Each AMMGID is represented by one material contour color in LS-PrePost.
+related:
+- '*ALE_MULTI'
+- '*INITIAL_VOLUME_FRACTION_GEOMETRY'
+- '*PART'
+- '*SECTION_ALE1D'
+- '*SECTION_ALE2D'
+- '*SECTION_SOLID'
+- '*SET_PART'

@@ -1,0 +1,79 @@
+keyword: '*LOAD_EXPANSION_PRESSURE'
+source: pydyna+manual
+purpose: Apply a uniform pressure to a section of a chamber that can vary in size due to a moving edge.
+  For instance, this keyword can be used to apply pressure to a cylinder on one side of a moving piston.
+  See Figure 29-4.
+cards:
+- card: '1'
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Segment set ID which specifies the interior of the chamber. As the edge moves, the pressure
+      is applied or could be applied to these segments.
+    link: '*SET_SEGMENT'
+  - name: LCID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Load curve ID that defines the pressure as a function of time.
+    link: '*DEFINE_CURVE'
+  - name: SF
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: Load curve scale factor
+  - name: AT
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Activation time which is the time at which the pressure begins to be applied. Before this time,
+      pressure will not be applied to the chamber.
+- card: '2'
+  fields:
+  - name: NSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Node set ID that defines the moving edge/plane of the dynamic chamber.  Note that this node
+      set must include at least 3 nodes to define a plane.
+    link: '*SET_NODE'
+  - name: XN
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: X component of the initial outward normal of the moving plane/edge.
+  - name: YN
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Y component of the initial outward normal of the moving plane/edge
+  - name: ZN
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Z component of the initial outward normal of the moving plane/edge .
+remarks: 1. Moving Plane/Edge. NSID defines the position of the moving plane/edge. It must include enough
+  nodes (at least 3) on the side facing where the pressure is applied to define a plane. Note that the
+  moving plane/edge is not loaded with this keyword. It should be loaded with the same load curve, LCID,
+  as this keyword using *LOAD_SEGMENT_SET. The reference normal direction of the plane/edge defined by
+  XN, YN, and ZN should point toward the part of the chamber where the pressure is applied. At each time
+  step, the normal direction of the edge is found by applying the righthand rule to the node set in the
+  order of the nodes in the set. Note that for a non-flat edge, the normal can be an average or estimate.
+  2. Activation Time. The activation time, AT, is the time during the solution that the pressure begins
+  to act. Until this time, the pressure is ignored. The function value of the load curves will be evaluated
+  at the offset time given by the difference of the solution time and AT, that is, solution time −AT.
+related:
+- '*DEFINE_CURVE'
+- '*LOAD_SEGMENT_SET'
+- '*SET_NODE'
+- '*SET_SEGMENT'

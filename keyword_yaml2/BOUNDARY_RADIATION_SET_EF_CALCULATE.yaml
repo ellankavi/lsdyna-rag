@@ -1,0 +1,38 @@
+keyword: '*BOUNDARY_RADIATION_SET_EF_CALCULATE'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Segment set ID, see also *SET_SEGMENT.
+    link: '*SET_SEGMENT'
+  - name: NMAT
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: NMAT specifies the material type for the portion of the boundary specified by SSID.  NMAT must
+      be an exchange factor material ID. See the *EF_MATERIAL keyword.
+  - name: NPHT
+    type: I
+    width: 10
+    position: 20
+    default: '1'
+    desc: The segments specified by SSID will emit NPHT*NPHOTON photons. See the *EF_CONTROL keyword.
+  - name: ERRMAX
+    type: I
+    width: 10
+    position: 30
+    default: '1.0e-2'
+    desc: the convergence error tolerance for the surface.
+remarks: ''
+related:
+- '*EF_CONTROL'
+- '*EF_MATERIAL'
+- '*NPHOTON'
+- '*SET_SEGMENT'

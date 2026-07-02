@@ -1,0 +1,77 @@
+keyword: '*IGA_SHELL'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Isogeometric shell (patch) ID, see Remark 1 and Remark 2. A unique number must be chosen.
+  - name: PID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Part ID.
+    link: '*PART'
+  - name: NISR
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: 'Interpolation elements in the local r-direction, see Remark 3.
+
+      LT.0.: ABS(NISR) is the average edge length of the interpolation elements in the local r - direction.
+
+      EQ.0. : The number of interpolation elements per isogeometric element
+
+      is equal to the polynomial degree in the local r - direction.
+
+      GT.0. : NINT(NISR) is the number of interpolation elements per isogeometric element in the local
+      r - direction..'
+  - name: NISS
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: 'Interpolation elements in the local s-direction, see Remark 3.
+
+      LT.0.: ABS(NISS) is the average edge length of the interpolation elements in the local s - direction.
+
+      EQ.0. : The number of interpolation elements per isogeometric element
+
+      is equal to the polynomial degree in the local s - direction.
+
+      GT.0. : NINT(NISS) is the number of interpolation elements per
+
+      isogeometric element in the local s - direction.'
+  - name: ''
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: unused
+  - name: ''
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: unused
+  - name: IDFNE
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: Element ID of first IGA-Element (knot span) within this isogeometric shell (patch) definition.
+  - name: ''
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: unused
+remarks: ''
+related:
+- '*PART'

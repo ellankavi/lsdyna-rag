@@ -75,6 +75,12 @@ def find_yaml_kind(keyword: str, yaml_dir: str) -> tuple[str | None, str]:
       "plural" — matched only after a singular/plural toggle of the last token
                  (DEFINE_COORDINATE_NODE ↔ DEFINE_COORDINATE_NODES; also absorbs
                  deck-side typos like *PARTS → *PART)
+      "double" — matched via pydyna's doubled-name base convention
+                 (*PART → PART_PART, *HOURGLASS → HOURGLASS_HOURGLASS, also
+                 KEYWORD/PARAMETER/NODE/INCLUDE). Only fires against the pydyna
+                 KB; harmless against the old KB where no such file exists.
+      "alias"  — a *SET_x base resolved to its list variant (*SET_PART →
+                 SET_PART_LIST), pydyna's storage form for the bare SET keyword.
       "prefix" — matched only by dropping trailing underscore segments
                  (CONTROL_THERMAL → CONTROL; a coarse fallback for un-expanded
                  option variants)
@@ -101,7 +107,18 @@ def find_yaml_kind(keyword: str, yaml_dir: str) -> tuple[str | None, str]:
     if hit:
         return hit, "plural"
 
-    # 3. Progressively shorter underscore prefixes, each with singular/plural.
+    # 3. pydyna base-name conventions (no-op against the old PDF-derived KB):
+    #    3a. doubled name  *PART → PART_PART, *HOURGLASS → HOURGLASS_HOURGLASS.
+    hit = _try(f"{name}_{name}")
+    if hit:
+        return hit, "double"
+    #    3b. bare *SET_x stored as its list variant  *SET_PART → SET_PART_LIST.
+    if name.startswith("SET_"):
+        hit = _try(f"{name}_LIST")
+        if hit:
+            return hit, "alias"
+
+    # 4. Progressively shorter underscore prefixes, each with singular/plural.
     parts = name.split("_")
     while len(parts) > 1:
         parts.pop()

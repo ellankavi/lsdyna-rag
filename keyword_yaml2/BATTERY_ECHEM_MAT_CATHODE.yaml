@@ -1,0 +1,124 @@
+keyword: '*BATTERY_ECHEM_MAT_CATHODE'
+source: pydyna+manual
+purpose: Set the battery material variables for the positive electrode.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part number identifier
+  - name: IOCPA
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: 'Material identifier for the open-circuit potential.
+
+      EQ.1: Titanium disulfide, LiyTiS2(0 < y < 1).
+
+      EQ.2 : Spinel Mn2O4(lower plateau) (1.1 < y < 1.99).
+
+      EQ.3 : Cobalt dioxide, LiyCoO2(0.0 < y < 0.99).
+
+      EQ.4 : Spinel Mn2O4(upper plateau) (0.17 < y < 0.99).
+
+      EQ.5 : NMC - 111 (not working).
+
+      EQ.6 : NMC - 811 (not working).
+
+      EQ.7 : LFP(not working).'
+  - name: CAPTA
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Coulombic capacity of anode material.
+  - name: S_YC
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Initial Lithium stoichiometric coefficient of the anode side active material. For example LixWO3
+      (0<x<0.67).
+  - name: S_RAD
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Radius of spherical particle in the cathode side active material. (m)
+  - name: RATEC
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Reaction rate constant for the cathode electrode
+  - name: RCATH
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Film resistance for the cathode electrode
+- card: '2'
+  fields:
+  - name: RHOEC
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Density of the cathode insertion material (electrode particles). (Kg/m3)
+  - name: RHOFC
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Density of the cathode side inert filler. (Kg/m3)
+  - name: RHOCCC
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Density of the cathode side current collector. (Kg/m3)
+  - name: DIFFC
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Diffusion coefficient of Lithium ions in the cathode insertion material. (m2/s)
+  - name: CONDC
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Effective electronic conductivity of the cathode porous electrode
+- card: '3'
+  fields:
+  - name: VFEC
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Volume fraction of electrolyte in the anode electrode
+  - name: VFPC
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Volume fraction of the polymer phase in the anode electrode
+  - name: VFFC
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Volume fraction of the inert filler in the anode electrode
+  - name: VFGC
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Volume fraction of the gas in the anode electrode
+remarks: ''
+related:
+- '*BATTERY'

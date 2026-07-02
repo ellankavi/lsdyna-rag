@@ -1,0 +1,32 @@
+keyword: '*DUALCESE_BOUNDARY_FSI_SEGMENT_SET'
+source: pydyna+manual
+purpose: Define an FSI boundary condition for the moving mesh dual CESE compressible flow solver. This
+  card must not be combined with the dual CESE immersed-boundary method (IBM) FSI solver in the same dual
+  CESE part on the same dual CESE mesh. Doing so will result in an error termination condition.
+cards:
+- card: '1'
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Segment set ID created with *DUALCESE_SEGMENTSET
+  - name: REF_P
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Ambient/reference pressure of the fluid domain on the side opposite this structural interface
+      to the fluid simulation domain.  This ambient pressure only needs to be specified in the case where
+      the FSI structural part(s) connected with this FSI interface are not immersed in the dual CESE mesh.  This
+      reference pressure defaults to 0.0 since moving mesh FSI calculations most often involve structures
+      surrounded by the dual CESE mesh, and there is no need for a reference pressure in that case
+remarks: 1. This boundary condition card is also needed for conjugate heat transfer problems with the
+  moving mesh dual CESE solver.
+related:
+- '*DUALCESE_ELE2D'
+- '*DUALCESE_ELE3D'
+- '*DUALCESE_SEGMENTSET'
+- '*LSO'
+- '*MESH_SURFACE_ELEMENT'

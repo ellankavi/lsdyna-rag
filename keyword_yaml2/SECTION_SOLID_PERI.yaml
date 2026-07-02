@@ -1,0 +1,43 @@
+keyword: '*SECTION_SOLID_PERI'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: SECID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Section ID. SECID is referenced on the *PART card and must be unique.
+  - name: ELFORM
+    type: I
+    width: 10
+    position: 10
+    default: '48'
+    desc: 'Element formulation:
+
+      mut be set as 48.'
+- card: '2'
+  fields:
+  - name: Dr
+    type: F
+    width: 10
+    position: 0
+    default: '1.01'
+    desc: 'the ration of radius of the support zone over the element characteristic length.Normally set
+      DR between: 0.8~1.2.'
+  - name: ptype
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: '0: bond based peridynamic (Default)
+
+      .1: state based peridynamic (Future using, not support now.).'
+remarks: ''
+related:
+- '*PART'

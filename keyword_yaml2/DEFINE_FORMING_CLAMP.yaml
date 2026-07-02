@@ -1,0 +1,67 @@
+keyword: '*DEFINE_FORMING_CLAMP'
+source: pydyna+manual
+purpose: This keyword acts as a macro that replaces the combination of cards required to model a clamping
+  process. A related keyword is *DEFINE_FORMING_CONTACT.
+cards:
+- card: '1'
+  fields:
+  - name: CLP1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID of a moving rigid body clamp, defined by *PART and *MAT_020 (*MAT_RIGID).
+    link: '*PART'
+  - name: CLP2
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Part ID of a fixed rigid body clamp, defined by *PART and *MAT_020.  This is sometimes called
+      “net pad.
+    link: '*PART'
+  - name: VID
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "Define CLP1 moving direction:\nGT.0:\tVector ID from *DEFINE_VECTOR, specifying the moving\
+      \ direction of CLP1\nLT.0:\tAbsolute value is a node ID, whose normal vector will be used to define\
+      \ the moving direction of CLP1."
+  - name: GAP
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Final desired distance between CLP1 and CLP2 at the end of clamping.
+  - name: AT
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Begin time for CLP1’s move.
+  - name: DT
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Duration of CLP1’s move.
+remarks: ''
+related:
+- '*CONTACT_FORMING_SURFACE_TO_SURFACE'
+- '*CONTROL_FORMING_AUTOPOSI'
+- '*CONTROL_IMPLICIT'
+- '*CONTROL_SHELL'
+- '*CONTROL_TERMINATION'
+- '*DATABASE_EXTEND_BINARY'
+- '*DEFINE_CURVE'
+- '*DEFINE_FORMING_CONTACT'
+- '*DEFINE_VECTOR'
+- '*END'
+- '*INTERFACE_COMPENSATION_3D'
+- '*LOAD_BODY_Z'
+- '*MAT_020'
+- '*MAT_RIGID'
+- '*MAT_TRANSVERSELY_ANISOTROPIC_ELASTIC_PLASTIC'
+- '*PART'
+- '*SETION_SHELL'

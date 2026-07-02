@@ -1,0 +1,94 @@
+keyword: '*EOS_001'
+source: pydyna+manual
+purpose: Define coefficients for a linear polynomial EOS, and initialize the thermodynamic state of the
+  material by defining E0 and V0 below.
+cards:
+- card: '1'
+  fields:
+  - name: EOSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Equation of state ID. A unique number or label must be specified (see *PART).
+  - name: C0
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: The 0th polynomial equation coefficient
+  - name: C1
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: The 1st polynomial equation coefficient (when used by itself, this is the elastic bulk modulus,
+      meaning it cannot be used for deformation that is beyond the elastic regime).
+  - name: C2
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: The 2st polynomial equation coefficient
+  - name: C3
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: The 3rd polynomial equation coefficient
+  - name: C4
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: The 4th polynomial equation coefficient
+  - name: C5
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: The 5th polynomial equation coefficient
+  - name: C6
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: The 6th polynomial equation coefficient
+- card: '2'
+  fields:
+  - name: E0
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Initial internal energy per unit reference volume (see the beginning of the *EOS section)
+  - name: V0
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Initial relative volume (see the beginning of the *EOS section).
+remarks: '1. Pressure. The linear polynomial equation of state is linear in internal energy. The pressure
+  is given by: P= C0 + C1μ+ C2μ2 + C3μ3 + (C4 + C5μ+ C6μ2)E. where terms C2μ2 and C6μ2 are set to zero
+  if μ< 0, μ= ρρ0 ⁄ −1, and ρρ0 ⁄ is the ratio of current density to reference density. ρ is a nominal
+  or reference density defined in the *MAT_NULL card. The linear polynomial equation of state may be used
+  to model gas with the gamma law equation of state. This may be achieved by setting: C0 = C1 = C2 = C3
+  = C6 = 0 and C4 = C5 = γ−1 where γ= Cp Cv is the ratio of specific heats. Pressure for a perfect gas
+  is then given by: P= (γ−1) ρ ρ0 E= (γ−1) eV0 vr E has the units of pressure (where E= eV0 and vr= ρ0
+  ρ ⁄ ). 2. Initial Pressure. When C0 = C1 = C2 = C3 = C6 = 0, it does not necessarily mean that the initial
+  pressure is zero (P0 ≠C0!). The initial pressure depends on the values of all the coefficients and on
+  μ∣t=0 and E∣t=0. The pressure in a material is computed from the whole equation above, P= P(μ, E). It
+  is always preferable to initialize the initial condition based on μ∣t=0 and E∣t=0. The use of C0 = C1
+  = C2 = C3 = C6 = 0 must be done with caution as it may change the form and behavior of the material.
+  The safest way is to use the whole EOS equation to manually check for the pressure value. For example,
+  for an ideal gas, only C4 and C5 are nonzero; C4 and C5 are equal to γ−1 while all other coefficients
+  (C0, C1, C2, C3, and C6) are zero to satisfy the perfect gas equation form. 3. V0 and E0. V0 and E0
+  defined in this card must be the same as the time-zero ordinates for the 2 load curves defined in the
+  *BOUNDARY_AMBIENT_EOS card, if it is used. This is so that they would both consistently define the same
+  initial state for a material.'
+related:
+- '*BOUNDARY_AMBIENT_EOS'
+- '*EOS'
+- '*EOS_LINEAR_POLYNOMIAL'
+- '*MAT_NULL'
+- '*PART'

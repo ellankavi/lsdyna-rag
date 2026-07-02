@@ -11,12 +11,12 @@ $#  dt2msf   dt2mslc     imscl    unused    unused     rmscl
 minimum_time
 $#    lcid      sidr       sfa       sfo      offa      offo    dattyp      
          2         0     1.000     1.000     0.000     0.000         0
-$#      a1        o1
+$#                a1                  o1  
                0.000        1.000000e-07
           100.000000        1.000000e-07
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 *PART
-$#   title
+$#                                                                         title
 Bullet_part
 $#     pid     secid       mid     eosid      hgid      grav    adpopt      tmid
          2         2         1         0         0         0         0         0
@@ -30,20 +30,20 @@ $#      t1        t2        t3        t4      nloc     marea      idof    edgset
 bullet_material
 $#     mid        ro         e        pr         n    couple         m     alias
          1    7850.0  2.10E+11     0.200     0.000     0.000     0.000          
-$#     cmo      con1      con2
+$#     cmo      con1      con2    
      1.000        5.        7.
 $#lco or a1        a2        a3        v1        v2        v3  
      0.000     0.000     0.000     0.000     0.000     0.000
-$#   title
+$#                                                                         title
 *BOUNDARY_PRESCRIBED_MOTION_RIGID_ID
-$#      id   heading
+$#      id                                                               heading
 1bullet_part
 $#     pid       dof       vad      lcid        sf       vid     death     birth
          2         1         0         3  1.000000         01.0000E+28     0.000
 *DEFINE_CURVE
 $#    lcid      sidr       sfa       sfo      offa      offo    dattyp      
          3         0   1.00E-6       1.0     0.000     0.000         0
-$#      a1        o1
+$#                a1                  o1  
                  0.0                 0.0
                  1.0               340.0
                  2.0               500.0

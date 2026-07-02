@@ -16,7 +16,7 @@
 *database_rcforc
       1e-5
 *database_binary_intfor
-1e-5
+      1e-5
 $  don't forget s=d3intf on execution line for binary interface file
 $
 $  The following force transducer does not affect the analysis; it's purpose

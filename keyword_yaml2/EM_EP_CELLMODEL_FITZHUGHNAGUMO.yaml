@@ -1,0 +1,80 @@
+keyword: '*EM_EP_CELLMODEL_FITZHUGHNAGUMO'
+source: pydyna+manual
+purpose: Define an Fitzhugh-Nagumo ionic cell model for Electro-Physiology.
+cards:
+- card: '1'
+  fields:
+  - name: MATID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: 'Material ID defined in *MAT_.
+
+      '
+    link: '*MAT'
+- card: '2'
+  fields:
+  - name: ALPHA
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Excitation constant alpha described in Equation(1).
+  - name: BETA
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Excitation constant beta described in Equation(2).
+  - name: GAMMA
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Excitation constant gamma described in Equation(2).
+  - name: C
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Excitation constant c described in Equation(1).
+  - name: MU1
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Excitation constant mu1 described in Equation(2).
+  - name: MU2
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Excitation constant mu2 described in Equation (2).
+- card: '3'
+  fields:
+  - name: V
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Initial value of V.
+  - name: R
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Initial value of r.
+remarks: '1. In the Fitzhugh-Nagumo model, the excitation is defined by a cubic polynomial along with
+  one recovery variable, r. The transmembrane current reads : Iion= −Cm ∂V ∂t= −cV (V−α)(V−1) −rV (1)
+  Where V is the transmembrane potential, Cm the specific capacitance of the cell membrane and c and α
+  are excitation constants. The recovery variable r evolves according to : dr dt= (γ+ rμ1 μ2 + V)(−r−cV(V−β−1))
+  (2) Where β, γ, μ1 and μ2 are excitation constants. 2. References: [1] "A simple Two-variable Model
+  of Cardiac Excitation", R.R. Aliev and A.V. Panfilov, Chaos, Solitons and Fractals, Vol 7 No 3, pp 293-301,
+  1996 [2] "Mathematically modelling the electrical activity of the heart", A.J. Pullan et Al., World
+  Scientific Publishing Co. Pte. Ltd., Singapore, 2005, pp 132-133 [3] "The living heart Project: A robust
+  and integrative simulator for human heart function", B. Baillargeon et Al., European Journal of Mechanics
+  A/solids 48 (2014), pp 38-47'
+related:
+- '*MAT'
+- '*MAT_'

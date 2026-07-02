@@ -1,0 +1,23 @@
+keyword: '*CESE_BOUNDARY_FSI_SET'
+source: pydyna+manual
+purpose: Define an FSI boundary condition for the moving mesh CESE compressible flow solver. This card
+  must not be combined with the immersed-boundary method CESE solver, and doing so will result in an error
+  termination condition.
+cards:
+- card: '1'
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Segment set  ID.
+    link: '*SET_SEGMENT'
+remarks: 1. This boundary condition card is also needed for conjugate heat transfer problems with the
+  moving mesh CESE solver.
+related:
+- '*ELEMENT_SOLID'
+- '*LSO'
+- '*MESH_SURFACE_ELE'
+- '*MESH_SURFACE_ELEMENT'
+- '*SET_SEGMENT'

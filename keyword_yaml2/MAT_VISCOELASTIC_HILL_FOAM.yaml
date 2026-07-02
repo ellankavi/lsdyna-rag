@@ -1,0 +1,211 @@
+keyword: '*MAT_VISCOELASTIC_HILL_FOAM'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be chosen.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: K
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Bulk modulus. This modulus is used for determining the contact interface stiffness.
+  - name: N
+    type: F
+    width: 10
+    position: 30
+    default: '0'
+    desc: Material constant. Define if LCID=0 below; otherwise, N is fit from the load curve data.
+  - name: NU
+    type: F
+    width: 10
+    position: 40
+    default: '0'
+    desc: Damping coefficient.
+  - name: LCID
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: Load curve ID that defines the force per unit area versus the stretch ratio. This curve can
+      be given for either uniaxial or biaxial data depending on FITTYPE.
+    link: '*DEFINE_CURVE'
+  - name: FITTYPE
+    type: I
+    width: 10
+    position: 60
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    desc: 'Type of fit:
+
+      EQ.1:uniaxial data,
+
+      EQ.2:biaxial data.'
+  - name: LCSR
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    desc: Load curve ID that defines the uniaxial or biaxial stress ratio (see FITTYPE) versus the transverse
+      stretch ratio.
+    link: '*DEFINE_CURVE'
+- card: '2'
+  fields:
+  - name: LCVE
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Optional load curve ID that defines the relaxation function in shear. This curve is used to
+      fit the coefficients Gi and BETAi. If zero, define the coefficients directly. The latter is recommended.
+  - name: NT
+    type: F
+    width: 10
+    position: 10
+    default: '6'
+    desc: Number of terms used to fit the Prony serives, which is a number less than or equal to 12. This
+      number should be equal to the number of decades of time covered by the experimental data. Define
+      this number if LCVE is nonzero. Carefully check the fit in the D3HSP file to ensure that it is valid,
+      since the least square fit is not always reliable.
+  - name: GSTART
+    type: F
+    width: 10
+    position: 20
+    default: '1'
+    options:
+    - '1'
+    - TMAX
+    desc: Starting value for least square fit. If zero, a default value is set equal to the inverse of
+      the largest time in the experiment. Define this number if LC1 is nonzero, Ci, Material constants.
+      Define up to 8 coefficients.
+- card: '3'
+  fields:
+  - name: C1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Material constants. See equations below. Define by to 8 coefficients if LCID=0.
+  - name: C2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Material constants. See equations below. Define by to 8 coefficients if LCID=0.
+  - name: C3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Material constants. See equations below. Define by to 8 coefficients if LCID=0.
+  - name: C4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Material constants. See equations below. Define by to 8 coefficients if LCID=0.
+  - name: C5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Material constants. See equations below. Define by to 8 coefficients if LCID=0.
+  - name: C6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Material constants. See equations below. Define by to 8 coefficients if LCID=0.
+  - name: C7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Material constants. See equations below. Define by to 8 coefficients if LCID=0.
+  - name: C8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Material constants. See equations below. Define by to 8 coefficients if LCID=0.
+- card: '4'
+  fields:
+  - name: B1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Material constants. See equations below. Define by to 8 coefficients if LCID=0.
+  - name: B2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Material constants. See equations below. Define by to 8 coefficients if LCID=0.
+  - name: B3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Material constants. See equations below. Define by to 8 coefficients if LCID=0.
+  - name: B4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Material constants. See equations below. Define by to 8 coefficients if LCID=0.
+  - name: B5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Material constants. See equations below. Define by to 8 coefficients if LCID=0.
+  - name: B6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Material constants. See equations below. Define by to 8 coefficients if LCID=0.
+  - name: B7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Material constants. See equations below. Define by to 8 coefficients if LCID=0.
+  - name: B8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Material constants. See equations below. Define by to 8 coefficients if LCID=0.
+- card: '5'
+  fields:
+  - name: GI
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Optional shear relaxation modulus for the ith term.
+  - name: BETAI
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Optional decay constant for the ith term
+remarks: ''
+related:
+- '*DEFINE_CURVE'

@@ -1,0 +1,75 @@
+keyword: '*CONSTRAINED_BUTT_WELD'
+source: pydyna+manual
+purpose: Define a line of coincident nodes that represent a structural butt weld between two parts defined
+  by shell elements. Failure is based on nodal plastic strain for ductile failure and stress resultants
+  for brittle failure. This input is much simpler than the alternative approach for defining butt welds,
+  see *CONSTRAINED_GENERAL- IZED_WELD_BUTT. The local coordinate system, the effective length, and thickness
+  for each pair of butt welded nodes are determined automatically in the definition below. For the GENERALIZED
+  option, these quantities must be defined in the input.
+cards:
+- card: '1'
+  fields:
+  - name: NSID1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Node set ID for one side of the butt weld, See *SET_NODE_option.
+  - name: NSID2
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Node set ID for the other side of the butt weld, See *SET_NODE_option.
+  - name: EPPF
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Plastic Strain at failure
+  - name: SIGF
+    type: F
+    width: 10
+    position: 30
+    default: 1.0e16
+    desc: Stress at failure for brittle failure
+  - name: BETA
+    type: F
+    width: 10
+    position: 40
+    default: '1.0'
+    desc: Failure parameter for brittle failure
+remarks: '1. Butt Weld Geometry and Node Sets. Nodes in the master and slave sets must be given in the
+  order they appear as one moves along the edge of the surface. An equal number of coincident nodes must
+  be defined in each set. In a line weld the first and last node in a string of nodes can be repeated
+  in the two sets. If the first and last pair of nodal points are identical, a circular or closed loop
+  butt weld is assumed. See Figure 10-1, where the line butt weld and closed loop weld are illustrated.
+  2. Restrictions. Butt welds may not cross. For complicated welds, this option can be combined with the
+  input in *CONSTRAINED_GENERALIZED_- WELD_BUTT to handle the case where crossing occurs. Nodes in a butt
+  weld must not be members of rigid bodies. local y-axis Length of butt weld Repeated nodal point may
+  start or end a butt weld line. This beginning or ending nodal point must exist in both and slave and
+  master definitions Two coincident butt welded nodal points. Repeated nodal point pair must start and
+  end circular butt weld. Any nodal pair in the circle can be used. Figure 10-1. Definition of butt welds
+  are shown above. The butt weld can be represented by a line of nodal points or by a closed loop 3. Failure
+  Model. If the average volume-weighted effective plastic strain in the shell elements adjacent to a node
+  exceeds the specified plastic strain at failure, the node is released. Brittle failure of the butt welds
+  occurs when: β√σn2 + 3(τn2 + τt 2) ≥σf where, σn= normal stress (local x) τn= shear stress in direction
+  of weld (local y) τt= shear stress normal to weld (local z) σf= failure stress β= failure parameter
+  The component σn is nonzero for tensile values only. The nodes defining the slave and master sides of
+  the butt weld must coincide. The local z-axis at a master node is normal to the master side plane of
+  the butt weld at the node, and the local y-axis is taken as the vector in the direction of a line connecting
+  the mid-points of the line segments lying on either side of the master node. The normal vector is found
+  by summing the unit normal vectors of all shell elements on the master side sharing the butt welded
+  node. The direction of the normal vector at the node is chosen so that the x-local vector points towards
+  the elements on the slave side in order to identify tensile versus compressive stresses. The thickness
+  of the butt weld and length of the butt weld are needed to compute the stress values. The thickness
+  is based on the average thickness of the shell elements that share the butt welded nodal pair, and the
+  chosen length of the butt weld is shown in Figure 10-1. 4. Failure along a Line. Butt welds may be used
+  to simulate the effect of failure along a predetermined line, such as a seam or structural joint. When
+  the failure criterion is reached at a nodal pair, the nodes begin to separate. As this effect propagates,
+  the weld will appear to "unzip," thus simulating failure of the connection.'
+related:
+- '*CONSTRAINED_GENERAL'
+- '*CONSTRAINED_GENERALIZED'
+- '*SET_NODE_'
+- '*SET_NODE_OPTION'

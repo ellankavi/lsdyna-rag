@@ -1,0 +1,81 @@
+keyword: '*BOUNDARY_PAP'
+source: pydyna+manual
+purpose: Define pressure boundary conditions for pore air flow calculation, such as at the structure surface
+  exposed to atmospheric pressure.
+cards:
+- card: '1'
+  fields:
+  - name: SEGID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Segment set ID.
+    link: '*SET_SEGMENT'
+  - name: LCID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: 'Load curve giving pore air pressure vs. time. EQ.0: constant pressure assumed equal to CMULT'
+    link: '*DEFINE_CURVE'
+  - name: CMULT
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Factor on curve or constant pressure head if LCID=0
+  - name: CVMASS
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: 'Initial mass of a control volume next to the segment set SETID. '
+  - name: BLOCK
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    options:
+    - '0.0'
+    - '-1'
+    desc: "Contact blockage effect,\nEQ.0: When all segments in SEGID are subject to the pressure\n\t\
+      defined by LCID and CMULT;\n\tEQ.-1: When only elements in SEGID not involved in contact are\n\t\
+      subject to the pressure defined by LCID and CMULT"
+  - name: TBIRTH
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Time at which boundary condition becomes active
+  - name: TDEATH
+    type: F
+    width: 10
+    position: 60
+    default: 1.0E20
+    desc: Time at which boundary condition becomes inactive
+  - name: CVRPER
+    type: F
+    width: 10
+    position: 70
+    default: '1.0'
+    desc: Permeability factor of cover material, where cover refers to a shell layer coating the surface
+      of the solid. Default value is 1.0 when it is not defined. See Remark 3 below. 0.0 <= CVRPER <=
+      1.0
+remarks: 1. Structure Surfaces. All structure surfaces subject to specified pressure must be defined.
+  2. Air Mass Transfer. A non-zero CVMASS, together with a non-zero CMULT and an un-defined LCID, can
+  be used to simulate air mass transfer between a control volume and a test specimen containing pore air.
+  The control volume is assumed to have a fixed volume, an initial pressure of CMULT, and an initial mass
+  of CVMASS. Air mass transfer happens between the control volume and its neighboring specimen. Such mass
+  transfer results in pressure change in control volume and test specimen. 3. Porosity Properties. The
+  porosity properties of the cover material can be modeled using CVRPER. If SEGID is covered by a material
+  of very low permeability (e.g., coated fabric), CVRPER should be set to 0.0. In this case, Pc, the pressure
+  calculated assuming no boundary condition, is applied to SEGID. If SEGID is not covered by any material,
+  CVRPER should be set to 1.0, the default value. In this case, the applied pressure becomes Pb, the boundary
+  pressure determined by CMULT and LCID. SEGID Segment ID for the part of the boundary through which air
+  flows to and from the control volume. Sample Control Volume Figure 5-3. Air flows between the control
+  volume and the sample. CVMASS specifies the control volume's initial mass, and CVMULT sets the initial
+  pressure.
+related:
+- '*DEFINE_CURVE'
+- '*SET_SEGMENT'

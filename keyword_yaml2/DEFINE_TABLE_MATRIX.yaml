@@ -1,0 +1,81 @@
+keyword: '*DEFINE_TABLE_MATRIX'
+source: pydyna+manual
+purpose: This is an alternative input format for *DEFINE_TABLE that allows for reading data from an unformatted
+  text file containing a matrix with data separated by comma delimiters. The purpose is to use data saved
+  directly from excel sheets without having to convert it to keyword syntax.
+cards:
+- card: '1'
+  fields:
+  - name: TBID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Table ID. Tables and Load curves may not share common ID's.  LS-DYNA3D allows load curve ID's
+      and table ID's to be used interchangeably. A negative value of TBID switches the interpretation
+      of rows and columns in the read matrix.
+  - name: FILENAME
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: Name of file containing table data (stored as a matrix).
+- card: '2'
+  fields:
+  - name: NROW
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Number of rows in the matrix, same as number of rows in the file FILENAME
+  - name: NCOL
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Number of columns in the matrix, same as number of data entries per row in the file FILENAME
+  - name: SROW
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: Scale factor for row data
+  - name: SCOL
+    type: F
+    width: 10
+    position: 30
+    default: '1.0'
+    desc: Scale factor for column data
+  - name: SVAL
+    type: F
+    width: 10
+    position: 40
+    default: '1.0'
+    desc: Scale factor for matrix values
+  - name: OROW
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Offset for row data
+  - name: OCOL
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Offset for column data
+  - name: OVAL
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Offset for matrix values
+remarks: '1. Example. The use of this keyword allows for inputting a table in form of a matrix from a
+  file, exemplified here by a 4 × 5 matrix. C1 C2 C3 C4 R1 V11 V12 V13 V14 R2 V21 V22 V23 V24 R3 V31 V32
+  V33 V34 ⋮ ⋮ ⋮ ⋮ ⋮ The unformatted file representing this matrix would contain the following data ,C1,C2,C3,C4
+  R1,V11,V12,V13,V14 R2,V21,V22,V23,V24 R3,V31,V32,V33,V34 Note that the first entry in the matrix is
+  a dummy and delimited by an initial comma in the file. The keyword card for this matrix is: (TBID =
+  1000 and the filename is file.txt)'
+related:
+- '*DEFINE_CURVE'
+- '*DEFINE_TABLE'

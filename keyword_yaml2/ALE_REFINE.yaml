@@ -1,0 +1,169 @@
+keyword: '*ALE_REFINE'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Set ID.
+  - name: TYPE
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    desc: 'Set type:
+
+      EQ.0: ALE Part Set,
+
+      EQ.1: ALE Part,
+
+      EQ.2: Lagrangian Part Set coupled to ALE,
+
+      EQ.3: Lagrangian Part coupled to ALE,
+
+      EQ.4: Shell Set coupled to ALE,
+
+      EQ.5: Solid Set.'
+  - name: NLVL
+    type: I
+    width: 10
+    position: 20
+    default: '1'
+    desc: Number of refinement levels.
+  - name: MMSID
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: 'Multi-Material Set ID:
+
+      LT.0: only ALE elements with all the multi-material groups listed in*SET_MULTI-MATERIAL_GROUP_LIST
+      can be refined.
+
+      GT.0: ALE elements with at least one of the multi-material groups can be refined.'
+- card: '2'
+  fields:
+  - name: NTOTRF
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Total number of ALE elements to refine.
+  - name: NCYCRF
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Number of cycles between each refinement.
+  - name: CRITRF
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: 'Refinement criterion:
+
+      EQ.0: static refinement.
+
+      EQ.1: Pressure
+
+      EQ.2: Relative Volume
+
+      EQ.3: Volume Fraction.'
+  - name: VALRF
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Criterion value to reach for the refinement.
+  - name: BEGRF
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Time to begin the refinement.
+  - name: ENDRF
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Time to end the refinement.
+  - name: LAYRF
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: Number of element layers to refine around a element reaching the refinement criterion.
+- card: '3'
+  fields:
+  - name: MAXRM
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: 'Maximum number of child clusters to remove.
+
+      LT.0: for the whole run.GT
+
+      GT.0: every NCYCRM cycles.'
+  - name: NCYCRM
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Number of cycles between each deletion.
+  - name: CRITRM
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: 'Deletion criterion:
+
+      EQ.0: no deletion.
+
+      EQ.1: Pressure.
+
+      EQ.2: Relative Volume.
+
+      EQ.3: Volume Fraction.'
+  - name: VALRM
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Criterion value to reach in each child elements of a cluster for its deletion.
+  - name: BEGRM
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Time to begin the deletion.
+  - name: ENDRM
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Time to end the deletion.
+remarks: ''
+related:
+- '*SET_MULTI'

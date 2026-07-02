@@ -1,0 +1,148 @@
+keyword: '*BOUNDARY_PRESCRIBED_ORIENTATION_RIGID_ANGLES'
+source: pydyna+manual
+purpose: Prescribe the orientation of rigid body as a function of time.
+cards:
+- card: '1'
+  fields:
+  - name: PIDB
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID for rigid body B whose orientation is prescribed
+  - name: PIDA
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Part ID for rigid body A.  The orientation of PIDB is measured with respect to the coordinate
+      system of PIDA, as defined by LCO on *MAT_RIGID.  If zero then orientation of PIDB is measured with
+      respect to the global reference frame except for BODY=1 in the ANGLES option
+  - name: INTRP
+    type: I
+    width: 10
+    position: 20
+    default: '1'
+    desc: 'Interpolation method used on time history curves:
+
+      EQ.1: Linear interpolation (default)'
+  - name: BIRTH
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Prior to this time the body moves freely under the action of other agents.
+  - name: DEATH
+    type: F
+    width: 10
+    position: 40
+    default: 1.e20
+    desc: The body is freed at this time and subsequently allowed to move under the action of other agents
+  - name: TOFFSET
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Time offset flag:\nEQ.0:   No time offset is applied. \nEQ.1:\tThe time value of all load curves\
+      \ will be offset by the birth time,\nEQ.0:\tno time offset is applied"
+- card: '2'
+  fields:
+  - name: LCIDQ1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Load curve ID.
+    link: '*DEFINE_CURVE'
+  - name: LCIDQ2
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Load curve ID.
+    link: '*DEFINE_CURVE'
+  - name: LCIDQ3
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Load curve ID.
+    link: '*DEFINE_CURVE'
+  - name: ISEQ
+    type: I
+    width: 10
+    position: 30
+    default: '123'
+    options:
+    - '123'
+    - '231'
+    - '312'
+    - '132'
+    - '213'
+    - '321'
+    - '121'
+    - '131'
+    - '212'
+    - '232'
+    - '313'
+    - '323'
+    desc: "Specifies the sequence in which the rotations are effected.  In this first set of sequences\
+      \ three unique axes are involved. \nEQ.123:  the first rotation is performed about the x axis an\
+      \ amount q1, the second about the y axis an amount q2 and the third about the z axis an amount q3.\n\
+      EQ.231:  the first rotation is performed about the y axis an amount q1, the second about the z axis\
+      \ an amount q2 and the third about the x axis an amount q3.\nEQ.312:  the first rotation is performed\
+      \ about the z axis an amount q1, the second about the x axis an amount q2 and the third about the\
+      \ y axis an amount q3.\nEQ.132:  the first rotation is performed about the x axis an amount q1,\
+      \ the second about the z axis an amount q2 and the third about the y axis an amount q3.\nEQ.213:\
+      \  the first rotation is performed about the y axis an amount q1, the second about the x axis an\
+      \ amount q2 and the third about the z axis an amount q3.\nEQ.321:  the first rotation is performed\
+      \ about the z axis an amount q1, the second about the y axis an amount q2 and the third about the\
+      \ x axis an amount q3.\nThe second set of sequences involve only two unique axes where the first\
+      \ and third are repeated. \nEQ.121:  the first rotation is performed about the x axis an amount\
+      \ q1, the second about the y axis an amount q2 and the third about the x axis an amount q3.\nEQ.131:\
+      \  the first rotation is performed about the x axis an amount q1, the second about the z axis an\
+      \ amount q2 and the third about the x axis an amount q3.\nVARIABLE DESCRIPTION\t\nEQ.212:  the first\
+      \ rotation is performed about the y axis an amount q1, the second about the x axis an amount q2\
+      \ and the third about the y axis an amount q3.\nEQ.232:  the first rotation is performed about the\
+      \ y axis an amount q1, the second about the z axis an amount q2 and the third about the y axis an\
+      \ amount q3.\nEQ.313:  the first rotation is performed about the z axis an amount q1, the second\
+      \ about the x axis an amount q2 and the third about the z axis an amount q3.\nEQ.323:  the first\
+      \ rotation is performed about the z axis an amount q1, the second about the x axis an amount q2\
+      \ and the third about the z axis an amount q3.."
+  - name: ISHFT
+    type: I
+    width: 10
+    position: 40
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    desc: 'Angle shift.
+
+      EQ.1:  Angle curves are unaltered.
+
+      EQ.2: Shifts angle data in the LCIDQi curves as necessary to eliminate discontinuities. If angles
+      are confined to the range [- , ] and the data contains excursions exceeding   then set ISHFT=2.'
+  - name: BODY
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Reference axes.
+
+      EQ.0: Rotations are performed about axes fixed in PIDA (extrinsic rotation, default).
+
+      EQ.1: Rotations are performed about axes fixed in PIDB (intrinsic rotation).'
+remarks: ''
+related:
+- '*BOUNDARY'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_CURVE'
+- '*MAT_RIGID'
+- '*SENSOR_CONTROL'

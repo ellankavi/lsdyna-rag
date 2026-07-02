@@ -1,0 +1,56 @@
+keyword: '*ALE_FRAGMENTATION'
+source: pydyna+manual
+purpose: When a material fails, this card is used to switch the failed material to vacuum. When used with
+  FRAGTYP = 2, it can be used to model material fragmentation.
+cards:
+- card: '1'
+  fields:
+  - name: FR_MMG
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: This is the AMMGID of the failed material
+  - name: TO_MMG
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: This is the AMMGID of the vacuum to which the failed material is being switched
+  - name: FRAGTYP
+    type: I
+    width: 10
+    position: 20
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    desc: "Flag defining whether the failed material is completely or partially switched to vacuum.\n\
+      EQ.1:\tFully switch; all failed material is switched to vacuum.\nEQ.2:\tPartially switch; only the\
+      \ volume expansion from the last time step is switched to vacuum"
+remarks: 'The Lagrange element contains only one material. Once the failure criterion is met in a Lagrange
+  element, the whole element is marked as "failed" and either deleted or kept from further element force
+  calculation. However, for multi-material ALE elements, such an approach is not practical as these elements
+  are occupied by multiple materials. Failure, therefore, cannot be adequately modeled at the element
+  level. Instead we convert the failed material inside an ALE element to vacuum. The effect is similar
+  to element deletion in Lagrange simulations. The failed material, once switched to vacuum, is excluded
+  from any future element force calculation. 1. Switch to Vacuum, (FRAGTYPE = 1). By default, multi-material
+  elements switch failed materials to vacuum. This switch involves assigning the full volume fraction
+  of the failed material, say AMMG 1, in an element to vacuum, say AMMG 2. FRAGTYP = 1 is equivalent to
+  the default treatment. However, with this card the vacuum AMMG can be explicitly specified. In the case
+  that more than one vacuum AMMG exist, it is strongly recommended to use the FRAGTYP = 1 approach to
+  eliminate ambiguity. It is also helpful during post-processing since it is possible to see the material
+  interface of the switched material by assigning a dedicated vacuum AMMG to the switched material. 2.
+  Fragmentation, (FRAGTYPE = 2). FRAGYP = 2 models material fragmentation. Note that the FRAGTYP = 1 approach
+  leads to loss of mass and, consequently, dissipates both momentum and energy. With FRAGTYP = 2, instead
+  of converting the full volume of the failed material to vacuum, LS-DYNA only converts the material expansion
+  to vacuum. This approach conserves mass and, therefore, momentum and energy. To illustrate how this
+  fragmentation model works, consider a tension failure example. At the time step when the material fails,
+  LS-DYNA calculates the material expansion in the current step and converts this volume to vacuum. The
+  stresses and other history variables are left unchanged, so that in the next time step it will again
+  fail. The expansion in the next time step will be also converted to vacuum. This process continues until
+  maybe at a later time the gap stops growing or even starts to close due to compression. Example: Consider
+  a simple bar extension example: FR_MMG: H5 = AMMG1 = Metal bar H6 = AMMG2 = Ambient air TO_MMG: H7 =
+  AMMG3 = Dummy vacuum part $...|....1....|....2....|....3....|....4....|....5....|....6....|....7....|....8'
+related:
+- '*ALE'

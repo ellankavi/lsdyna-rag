@@ -1,0 +1,62 @@
+keyword: '*EM_SOLVER_FEM'
+source: pydyna+manual
+purpose: Define some parameters for the EM FEM solver.
+cards:
+- card: '1'
+  fields:
+  - name: RELTOL
+    type: F
+    width: 10
+    position: 0
+    default: 1e-3
+    desc: Relative tolerance for the solver. The user should try to decrease this tolerance if the results
+      are not accurate enough. More iterations will then be needed.
+  - name: MAXITE
+    type: I
+    width: 10
+    position: 10
+    default: '1000'
+    desc: Maximal number of iterations.
+  - name: STYPE
+    type: I
+    width: 10
+    position: 20
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    desc: "Solver type:\n EQ.1: Direct solve\n EQ.2: Conditioned Gradient Method (PCG)"
+  - name: PRECON
+    type: I
+    width: 10
+    position: 30
+    default: '1'
+    options:
+    - '1'
+    - '0'
+    desc: "Preconditioner type for PCG.\n EQ.0: no preconditioner\n EQ.1: Diagonal line\n"
+  - name: USELAST
+    type: I
+    width: 10
+    position: 40
+    default: '1'
+    options:
+    - '1'
+    - '-1'
+    desc: "This is used only for iterative solvers (PCG).\n EQ.-1 : starts from 0 as initial solution\
+      \ of the linear system.\n EQ.1: starts from previous solution normalized by the rhs change.\n"
+  - name: NCYCLFEM
+    type: I
+    width: 10
+    position: 50
+    default: '5000'
+    desc: Number of electromagnetism cycles between the recalculation of FEM matrices.
+remarks: 1. Starting from Previous Solution. Using USELAST = 1 can save many iterations in the subsequent
+  solves if the vector solution of the present solve is assumed to be nearly parallel to the vector solution
+  of the previous solve, as usually happens in time-domain eddy-current problems. 2. Default Values. The
+  default values are only valid when the PCG resolution method (STYPE = 2) is used. For the default direct
+  solve (STYPE = 1), those values are ignored. 3. NCYCLFEM. When the conductor parts are deforming or
+  undergoing changes in their EM material properties (conductivity for example), the FEM matrices should
+  be recalculated more often, so NCYCLFEM may need to be changed.
+related:
+- '*EM'

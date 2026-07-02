@@ -1,0 +1,64 @@
+keyword: '*CONTACT_GUIDED_CABLE_SET'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: CID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Contact interface ID. This must be a unique number.
+  - name: TITLE
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: Interface descriptor. It is suggested that unique descriptions be used.
+- card: '2'
+  fields:
+  - name: NSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Node set ID that guides the 1D elements
+    link: '*SET_NODE'
+  - name: PSID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Part ID or part set ID if SET is included in the keyword line
+    link: '*SET_PART'
+  - name: SOFT
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: Flag for soft constraint option.  Set to 1 for soft constraint.
+  - name: SSFAC
+    type: F
+    width: 10
+    position: 30
+    default: '1.0'
+    desc: Stiffness scale factor for penalty stiffness value.  The default value is unity.  This applies
+      to SOFT set to 0 and 1.
+  - name: FRIC
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Coefficient of friction.
+  - name: ENDTOL
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Tolerance, in length units, applied at the ends of the cable elements beyond which contact will
+      pass to the next cable element. The default is 0.002 times the element length
+remarks: ''
+related:
+- '*SET_NODE'
+- '*SET_PART'

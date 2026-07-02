@@ -1,0 +1,74 @@
+keyword: '*CONSTRAINED_LINEAR_GLOBAL'
+source: pydyna+manual
+purpose: Define linear constraint equations between displacements and rotations, which can be defined
+  in global coordinate systems.
+cards:
+- card: '1'
+  fields:
+  - name: LICD
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Linear constraint definition ID. This ID can be used to identify a set to which this constraint
+      is a member.
+- card: '2'
+  fields:
+  - name: NID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Node ID.
+    link: '*NODE'
+  - name: DOF
+    type: I
+    width: 10
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    desc: "Degree of freedom in the local coordinate system;\nEQ.1:displacement along global x-direction.\n\
+      EQ.2:displacement along global y-direction.\nEQ.3:displacement along global z-direction.\nEQ.4:\
+      \ global rotation about global x-axis.\nEQ.5: global rotation about global y-axis.\nEQ.6: global\
+      \ rotation about global z-axis.\nEQ.7:\tNodal electric voltage of piezoelectric material; see *MAT_ADD_PZELECTRIC.\n\
+      \  The voltage of the 1st node can only be defined as a linear combination of the voltage of other\
+      \ nodes, meaning all DOFs must be 7 for such an application."
+  - name: COEF
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Nonzero coefficient, Ck
+remarks: 'In this section, linear constraint equations of the form: ∑Ckuk= C0 n k=1 can be defined, where
+  uk are the displacements and Ck are user defined coefficients. Unless LS-DYNA is initialized by linking
+  to an implicit code to satisfy this equation at the beginning of the calculation, the constant C0 is
+  assumed to be zero. The first constrained degree-of-freedom is eliminated from the equations-of-motion:
+  u1 = C0 −∑Ck C1 n k=2 uk . Its velocities and accelerations are given by u̇1 = −∑Ck C1 n k=2 u̇k ü1
+  = −∑Ck C1 n k=2 ük, respectively. A transformation matrix, L, is constructed relating the unconstrained,
+  u, and constrained, uc, degrees-of-freedom. The constrained accelerations used in the above equation
+  are given by: üc= [LTML] −1LTF where M is the diagonal lumped mass matrix and F is the right hand side
+  force vector. This requires the inversion of the condensed mass matrix which is equal in size to the
+  number of constrained degrees-of-freedom minus one. WARNING: For the explicit solver, nodes of a nodal
+  constraint equation cannot be members of another constraint equation, a constraint set that contains
+  the same degrees-of-freedom, tied interface, or rigid bodies. Nodes must not be subject to multiple,
+  independent, and possibly conflicting constraints. Furthermore, care must be taken to ensure that single
+  point constraints applied to nodes in a constraint equation do not conflict with the degrees-of-freedom
+  constrained by the constraint equation. The same applies for the implicit solver; however multiple nodal
+  constraint equations may be applied to the various degrees-of-freedom of the same node, provided that
+  there are no conflicting constraints. Example: $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $$$$ *CONSTRAINED_LINEAR_GLOBAL $ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $ Constrain nodes 40 and 42 to move identically in the z-direction. $ $ When the linear constraint
+  equation is applied, it goes like this: $ $ 0 = C40uz40 + C42uz42 $ $ = uz40 - uz42 $ $ uz40 = uz42
+  $ $ where, $ C40 = 1.00 coefficient for node 40 $ C42 = -1.00 coefficient for node 42 $ uz40 = displacement
+  of node 40 in z-direction $ uz42 = displacement of node 42 in z-direction $ $'
+related:
+- '*CONSTRAINED_LINEAR'
+- '*MAT_ADD_PZELECTRIC'
+- '*NODE'

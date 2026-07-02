@@ -22,7 +22,7 @@ $        1      0.60      0.38
 $#    neig    center     lflag    lftend     rflag    rhtend    eigmth    shfscl
          0       0.0         0       0.0         0       0.0         0       0.0
 *CONTROL_IMPLICIT_SOLUTION
-$#  nsolvr    ilimit    maxref     dctol     ectol     rctol     lstol
+$#  nsolvr    ilimit    maxref     dctol     ectol     rctol     lstol     
          0         0         0       0.0       0.0       0.0       0.0
 $#   dnorm    diverg     istif   nlprint    nlnorm    
          0         0         0         0
@@ -54,7 +54,7 @@ $
 $#    nsid       cid      dofx      dofy      dofz     dofrx     dofry     dofrz
        522         0         1         1         1         1         1         1
 *SET_NODE_LIST
-$#     sid       da1       da2       da3       da4
+$#     sid       da1       da2       da3       da4       
        522       0.0       0.0       0.0       0.0
 $#    nid1      nid2      nid3      nid4      nid5      nid6      nid7      nid8
    1001284   1001299   1001300   1001285   1000973   1000975   1000908   1000909
@@ -65,12 +65,12 @@ $
 $----------------------------------------------
 $
 *LOAD_SEGMENT_SET
-$#    ssid      lcid        sf        at
+$#    ssid      lcid        sf        at        
         99        99     0.001       0.0
 *DEFINE_CURVE
 $#    lcid      sidr       sfa       sfo      offa      offo    dattyp    
         99         0       0.0       0.0       0.0       0.0
-$#      a1        o1
+$#                a1                  o1                  
                  0.0                 0.0
           0.01000000                 1.0
           0.05000000                 0.0
@@ -92,7 +92,7 @@ $
 $----------------------------------------------
 $
 *PART
-$#   title
+$# title                                                                        
 tire
 $#     pid     secid       mid     eosid      hgid      grav    adpopt      tmid
      24001     24001    200092
@@ -107,7 +107,7 @@ $#     mid        ro         e        pr        da        db  not used
 $
 $
 *PART
-$#   title
+$# title                                                                        
 wheel
 $#     pid     secid       mid     eosid      hgid      grav    adpopt      tmid
      24005     24005    200194
@@ -119,14 +119,14 @@ $#      t1        t2        t3        t4      nloc     marea
 *MAT_RIGID
 $#     mid        ro         e        pr         n    couple         m     alias
     2001947.7999e-092.0000e+05  0.300000       0.0       0.0       0.0          
-$#     cmo      con1      con2
+$#     cmo      con1      con2      
   1.000000         0         0
 $#lco or a1       a2        a3        v1        v2        v3        
        0.0       0.0       0.0       0.0       0.0       0.0
 $
 $
 *PART
-$#   title
+$# title                                                                        
 belt
 $#     pid     secid       mid     eosid      hgid      grav    adpopt      tmid
      24011     24003    200089
@@ -142,7 +142,7 @@ $
 $----------------------------------------------
 $
 *ELEMENT_SHELL
-$#   eid     pid      n1      n2      n3      n4
+$#   eid     pid      n1      n2      n3      n4      
  1000704   24001 1000970 1000972 1000608 1000607
  1000705   24001 1000607 1000608 1000623 1000622
  1000706   24001 1000622 1000623 1000638 1000637
@@ -1480,7 +1480,7 @@ $#   eid     pid      n1      n2      n3      n4
  1005357   24011 1001288 1001303 1001304 1001289
  1005358   24011 1001303 1000981 1000983 1001304
 *NODE
-$#   nid               x               y               z      tc      rc
+$#   nid               x               y               z      tc      rc      
  1000552    1247.9520264   -670.76300049    451.41958618
  1000553    1248.0250244   -696.76397705    449.11630249
  1000554    1248.2790527   -720.70501709    441.11279297

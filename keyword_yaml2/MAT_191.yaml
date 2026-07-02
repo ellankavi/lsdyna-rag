@@ -1,0 +1,397 @@
+keyword: '*MAT_191'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: E
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Young's modulus
+  - name: PR
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Poisson's ratio.
+  - name: ASFLAG
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    - '2.0'
+    - '3.0'
+    desc: "Axial strain definition for force-strain curves, degradation and FEMA output:\nEQ.0.0: true\
+      \ (log) total strain\n\tEQ.1.0: change in length\n\tEQ.2.0: nominal total strain\n\tEQ.3.0: FEMA\
+      \ plastic strain ( = nominal total strain minus elastic strain)."
+  - name: FTYPE
+    type: I
+    width: 10
+    position: 50
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '4'
+    - '5'
+    desc: "Formulation type for interaction:\nEQ:1 Parabolic coefficients, axial load and biaxial bending\
+      \ (default).\nEQ:2 Japanese code, axial force and major axis bending.\nEQ.4:\tAISC utilization calculation\
+      \ but no yielding\nEQ.5:\tAS4100 utilization calculation but no yielding"
+  - name: DEGRAD
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Flag for degrading moment behavior
+
+      EQ.0: Behavior as in previous versions
+
+      EQ.1: Fatigue-type degrading moment-rotation behavior
+
+      EQ.2: FEMA-type degrading moment-rotation behavior.'
+  - name: IFEMA
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Flag for input of FEMA thresholds
+
+      EQ.0: No input
+
+      EQ.1: Input of rotation thresholds only
+
+      EQ.2: Input of rotation and axial strain thresholds.'
+- card: '2'
+  fields:
+  - name: LCPMS
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: 'Load curve ID giving plastic moment vs. Plastic rotation at node 2 about local s-axis.
+
+      See *DEFINE_CURVE.'
+    link: '*DEFINE_CURVE'
+  - name: SFS
+    type: F
+    width: 10
+    position: 10
+    default: '1.0'
+    desc: 'Scale factor on s-moment at node 2.
+
+      Default is set to 1.0.'
+  - name: LCPMT
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: 'Load curve ID giving plastic moment vs. Plastic rotation at node 2 about local t-axis.
+
+      See *DEFINE_CURVE.'
+    link: '*DEFINE_CURVE'
+  - name: SFT
+    type: F
+    width: 10
+    position: 30
+    default: '1.0'
+    desc: 'Scale factor on t-moment at node 2.
+
+      Default is set to 1.0.'
+  - name: LCAT
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: 'Load curve ID giving axial tensile yield force vs. total tensile (elastic + plastic) strain
+      or vs. elongation. See AOPT above. All values are positive.
+
+      See *DEFINE_CURVE.'
+    link: '*DEFINE_CURVE'
+  - name: SFAT
+    type: F
+    width: 10
+    position: 50
+    default: '1.0'
+    desc: 'Scale factor on axial tensile force.
+
+      Default is set to 1.0.'
+  - name: LCAC
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: 'Load curve ID giving compressive yield force vs. total compressive (elastic + plastic) strain
+      or vs. elongation. See AOPT above. All values are positive.
+
+      See *DEFINE_CURVE.'
+    link: '*DEFINE_CURVE'
+  - name: SFAC
+    type: F
+    width: 10
+    position: 70
+    default: '1.0'
+    desc: 'Scale factor on axial tensile force.
+
+      Default is set to 1.0.'
+- card: '3'
+  fields:
+  - name: ALPHA
+    type: F
+    width: 10
+    position: 0
+    default: '2.0'
+    desc: 'Parameter to define yield surface.
+
+      Default is set to 2.0.'
+  - name: BETA
+    type: F
+    width: 10
+    position: 10
+    default: '2.0'
+    desc: 'Parameter to define yield surface.
+
+      Default is set to 2.0.'
+  - name: GAMMA
+    type: F
+    width: 10
+    position: 20
+    default: '2.0'
+    desc: 'Parameter to define yield surface.
+
+      Default is set to 2.0.'
+  - name: DELTA
+    type: F
+    width: 10
+    position: 30
+    default: '4.0'
+    desc: 'Parameter to define yield surface.
+
+      Default is set to 4.0.'
+  - name: A
+    type: F
+    width: 10
+    position: 40
+    default: '2.0'
+    desc: 'Parameter to define yield surface.
+
+      Default is set to 2.0.'
+  - name: B
+    type: F
+    width: 10
+    position: 50
+    default: '-1.0'
+    desc: 'Parameter to define yield surface.
+
+      Default is set to -1.0.'
+  - name: FOFFS
+    type: F
+    width: 10
+    position: 60
+    default: none
+  - name: '-'
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: not used
+- card: '4'
+  fields:
+  - name: SIGY
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Yield stress of material.
+  - name: D
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Depth of section used to calculate interaction curve.
+  - name: W
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Width of section used to calculate interaction curve.
+  - name: TF
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Flange thickness of section used to calculate interaction curve.
+  - name: TW
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Web thickness used to calculate interaction curve.
+  - name: '-'
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: not used
+  - name: '-'
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: not used
+  - name: '-'
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: not used
+- card: '5'
+  fields:
+  - name: PHI_T
+    type: F
+    width: 10
+    position: 0
+    default: '0.8'
+    desc: Factor on tensile capacity
+  - name: PHI_C
+    type: F
+    width: 10
+    position: 10
+    default: '0.85'
+    desc: Factor on compression capacity
+  - name: PHI_B
+    type: F
+    width: 10
+    position: 20
+    default: '0.9'
+    desc: Factor on bending capacity
+  - name: '-'
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: not used
+  - name: '-'
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: not used
+  - name: '-'
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: not used
+  - name: '-'
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: not used
+  - name: '-'
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: not used
+remarks: '1. FTYPE 1. Yield surface for formulation type 1 is of the form: ψ= ( Ms Mys ) α + ( Mt Myt
+  ) β + A( F Fy ) γ + B( F Fy ) δ −1 , where Ms, Mt= moments about the local s and t axes Mys, Myt= current
+  yield moments F= axial force Fy= yield force; LCAC in compression or LCAT in tension α, β, γ, δ= input
+  parameters; must be greater than or equal to 1.1 A, B= input parameters If α, β, γ, δ, A and B are all
+  set to zero, then the following default values are used: Field Default Value ALPHA 2.0 BETA 2.0 GAMMA
+  2.0 DELTA 4.0 A 2.0 B -1.0 2. FOFFS. FOFFS offsets the yield surface parallel to the axial force axis.
+  It is the compressive axial force at which the maximum bending moment capacity about the local s-axis
+  (determined by LCPMS and SFS) and that about the local t-axis (determined by LCPMT and SFT) occur. For
+  steel beams and columns, the value of FOFFS is usually zero. For reinforced concrete beams, columns
+  and shear walls, the maximum bending moment capacity occurs corresponding to a certain compressive axial
+  force, FOFFS. The value of FOFFS can be input as either positive or negative. Internally, LS-DYNA converts
+  FOFFS to, and regards compressive axial force as, negative. 3. FTYPE 4. Interaction surface FTYPE 4
+  calculates a utilisation parameter using the yield force and moment data given on Card 2, but the elements
+  remain elastic even when the forces or moments exceed yield values. This is done for consistency with
+  the design code OBE AISC LRFD (2000). The utilization calculation is as follows: Utilization = K1F φFy
+  + K2 φb ( Ms Mys + Mt Myt ) , where Ms, Mt, Mys, Myt, and Fy are as defined in Remark 1. φ is PHI_T
+  under and PHI_C under compression. K1 and K2 are as follow: K1 = ⎩{{{⎨ {{{⎧0.5 F φFy < 0.2 1.0 F φFy
+  ≥0.2 K2 = ⎩{{{⎨ {{{⎧1.0 F φFy < 0.2 8 9 ⁄ F φFy ≥0.2 4. FTYPE 5. Interaction surface FTYPE 5 is similar
+  to FTYPE 4 (calculates a utilization parameter using the yield data, but the elements do not yield).
+  The equations are taken from Australian code AS4100. The user must select appropriate values of α, β,
+  γ and δ using the various clauses of Section 8 of AS4100. It is assumed that the local s-axis is the
+  major axis for bending. Utilization = max(U1, U2, U3, U4, U5) where U1 = F βφcFyc used for members in
+  compression U2 = F φtFyt used for members in tension U3 = [ Ms K2φbMys ] γ + [ Mt K1φbMyt ] γ used for
+  members in compression U4 = [ Ms K4φbMys ] γ + [ Mt K3φbMyt ] γ used for members in tension U5 = F φcFyc
+  + Ms φbMys + Mt φbMyt used for all members In the above, Ms, Mt, F, Mys, Myt, Fyt and Fyc are as defined
+  in Remark 1. K1, K2, K3, and K4 are subject to a minimum value of 10-6 and defined as K1 = 1.0 − F βφcFyc
+  K2 = min [K1, α(1.0 − F δφcFyc )] K3 = 1.0 − F φtFyt K4 = min [K3, α(1.0 + F φtFyt )] α, β, γ, δ, φt,
+  φc, and φb are input parameters. 5. DEGRAD. The option for degrading moment behavior changes the meaning
+  of the plastic moment-rotation curve as follows: a) If DEGRAD = 0 (not recommended), the x-axis points
+  on the curve represent current plastic rotation (meaning total rotation minus the elastic component
+  of rotation). This quantity can be positive or negative depending on the direction of rotation; during
+  hysteresis the behavior will repeatedly follow backwards and forwards along the same curve. The curve
+  should include negative and positive rotation and moment values. This option is retained so that results
+  from existing models will be unchanged. b) If DEGRAD = 1, the x-axis points represent cumulative absolute
+  plastic rotation. This quantity is always positive and increases whenever there is plastic rotation
+  in either direction. Thus, during hysteresis, the yield moments are taken from points in the input curve
+  with increasingly positive rotation. If the curve shows a degrading behavior (reducing moment with rotation),
+  then, once degraded by plastic rotation, the yield moment can never recover to its initial value. This
+  option can be thought of as having "fatigue-type" hysteretic damage behavior, where all plastic cycles
+  contribute to the total damage. c) If DEGRAD = 2, the x-axis points represent the high-tide value (always
+  positive) of the plastic rotation. This quantity increases only when the absolute value of plastic rotation
+  exceeds the previously recorded maximum. If smaller cycles follow a larger cycle, the plastic moment
+  during the small cycles will be constant, since the high-tide plastic rotation is not altered by the
+  small cycles. Degrading moment-rotation behavior is possible. This option can be thought of as showing
+  rotation-controlled damage and follows the FEMA approach for treating fracturing joints. DEGRAD applies
+  also to the axial behavior. The same options are available as for rotation: DEGRAD = 0 gives unchanged
+  behavior from previous versions; DEGRAD = 1 gives a fatigue-type behavior using cumulative plastic strain;
+  and DEGRAD = 2 gives FEMA-type behavior, where the axial load capacity depends on the high-tide tensile
+  and compressive strains. The definition of strain for this purpose is according to ASFLAG on Card 1
+  – it is expected that ASFLAG = 2 will be used with DEGRAD = 2. The "axial strain" variable plotted by
+  post-processors is the variable defined by ASFLAG. The output variables plotted as "plastic rotation"
+  have special meanings for this material model– note that hinges form only at Node 2. "Plastic rotation
+  at End 1" is really a high-tide mark of absolute plastic rotation at Node 2, defined as follows: a)
+  Current plastic rotation is the total rotation minus the elastic component of rotation. b) Take the
+  absolute value of the current plastic rotation, and record the maximum achieved up to the current time.
+  This is the high-tide mark of plastic rotation. If DEGRAD = 0, "Plastic rotation at End 2" is the current
+  plastic rotation at Node 2. If DEGRAD = 1 or 2, "Plastic rotation at End 2" is the current total rotation
+  at Node 2. The total rotation is a more intuitively understood parameter, such as for plotting hysteresis
+  loops. However, with DEGRAD = 0, the previous meaning of that output variable has been retained such
+  that results from existing models are unchanged. FEMA thresholds are the plastic rotations at which
+  the element is deemed to have passed from one category to the next, e.g. "Elastic", "Immediate Occupancy",
+  "Life Safe", etc. The high-tide plastic rotation (maximum of Y and Z) is checked against the user-defined
+  limits FEMA1, FEMA2, etc. The output flag is then set to 0, 1, 2, 3, or 4: 0 means that the rotation
+  is less than FEMA1; 1 means that the rotation is between FEMA1 and FEMA2, and so on. By contouring this
+  flag, it is possible to see quickly which joints have passed critical thresholds. 6. Output. For this
+  material model, special output parameters are written to the d3plot and d3thdt files. The number of
+  output parameters for beam elements is automatically increased to 20 (in addition to the six standard
+  resultants) when parts of this material type are present. Some post-processors may interpret this data
+  as if the elements were integrated beams with 4 integration points. Depending on the post-processor
+  used, the data may be accessed as follows: Extra Variable # (Integration Point 4 Description) Data Description
+  16 (or Axial Stress) FEMA rotation flag 17 (or XY Shear Stress) current utilization 18 (or ZX Shear
+  Stress) maximum utilization to date 20 (or Axial Strain) FEMA axial flag "Utilization" is the yield
+  parameter, where 1.0 is on the yield surface.'
+related:
+- '*DEFINE_CURVE'
+- '*MAT_SEISMIC_BEAM'

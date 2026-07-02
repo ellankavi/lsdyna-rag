@@ -1,0 +1,143 @@
+keyword: '*MAT_180'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be chosen.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: E
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Young's modulus.
+  - name: LCID1
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Load curve ID, see *DEFINE_CURVE, for nominal stress versus strain for the first loading cycle.
+    link: '*DEFINE_CURVE'
+  - name: LCID2
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Load curve ID, see *DEFINE_CURVE, for nominal stress versus strain for the loading cycles after
+      the first loading cycle is completed.
+    link: '*DEFINE_CURVE'
+  - name: HU
+    type: F
+    width: 10
+    position: 50
+    default: '1.0'
+    desc: Hysteretic unloading factor betwen 0 and 1, (default=1, i.e., no energy dissipation).
+  - name: BETA
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: B, decay constant to model creep in unloading.
+  - name: DAMP
+    type: F
+    width: 10
+    position: 70
+    default: '.05'
+    desc: 'Viscous coefficient (.05< recommended value </.50) to model damping effects
+
+      LT.0.0: |DAMP| is the load curve ID, which defines the damping constant as a function of the maximum
+      strain in compression defined as: Emax = max(1-lambda1, 1-lambda2, 1-lambda3). In tension, the damping
+      constant is set to the value corresponding to the strain at 0. The abcissia should be defined from
+      0 to 1.'
+- card: '2'
+  fields:
+  - name: SHAPE
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Shape factor for unloading. Active for nonzero values of the hysteretic unloading factor. Values
+      less than one reduces the energy dissipation and greater than one increases dissipation.
+  - name: FAIL
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: 'Failure option after the cutoff stress is reached:
+
+      EQ.0.0: tensile stress remains at cut-off value,
+
+      EQ.1.0: tensile stress is reset to zero.'
+  - name: BVFLAG
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: 'Bulk viscosity activation flag:
+
+      EQ.0.0: no bulk viscosity (recommended),
+
+      EQ.1.0: bulk viscosity active.'
+  - name: ED
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Optional Young's relaxation modulus, Ed, for rate effects.
+  - name: BETA1
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Optional decay constant, B1.
+  - name: KCON
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Stiffness coefficient for contact interface stiffness. If undefined the maximum slope in stress
+      vs. strain curve is used. When the maximum slope is taken for the contact, the time step size for
+      this material is reduced for stability. In some cases delta-t may be significantly smaller, and
+      defining a reasonable stiffness is recommended.
+  - name: REF
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: 'Use reference geometry to initialize the stress tensor. The reference geometry is defined by
+      the keyword: *INITIAL_FOAM_REFERENCE_GEOMETRY. This option is currently restarted to 8-noded solid
+      elements with one point integration.
+
+      EQ.0.0: off,
+
+      EQ.1.0: on.'
+  - name: TC
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Tension cut-off stress.
+remarks: ''
+related:
+- '*DEFINE_CURVE'
+- '*INITIAL_FOAM_REFERENCE_GEOMETRY'

@@ -1,0 +1,64 @@
+keyword: '*DEFINE_PART_FROM_LAYER'
+source: pydyna+manual
+purpose: This keyword creates new blank(s) from an existing sheet blank. It is often used to model composite
+  layers. This keyword applies to shell elements only. The new blanks cannot be adaptively refined.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: The part ID to be created
+    link: '*PART'
+  - name: LAYER
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: The layer ID of the PID,
+    link: '*PART'
+  - name: PIDSRC
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: The part ID of the existing blank to be copied from
+    link: '*PART'
+  - name: LAYOLD
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: The layer ID of the existing blank
+    link: '*PART'
+  - name: MID
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: The material ID of the PID
+    link: '*MAT'
+  - name: THICK
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: The thickness of the PID
+remarks: 1. Required Input Deck Cards. *PART and *SECTION_SHELL do not need to be defined for the to-be
+  created composite layer, but *MAT and contact cards still need to be defined. 2. Contact. Contact between
+  outer layer of composites and the tools can be modeled using *CONTACT_FORMING_ONE_WAY_SURFACE_TO_SUR-
+  FACE, while *CONTACT_AUTOMATIC_SURFACE_TO_SURFACE_COM- POSITE, or *CONTACT_AUTOMATIC_SURFACE_TO_SURFACE
+  can be used to model the interactions between two composite layers. Starting in Dev Revision 124300,
+  contact definitions will be automatically defined between all adjacent layers using *CONTACT_SURFACE_TO_SURFACE
+  during the simulation. 3. The following keyword defines new sheet metal blanks with part IDs 5 and 6
+  from an existing sheet blank with PID 4. It positions PID 5 on top of PID4 and PID6 on top of PID5.
+related:
+- '*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE_COM'
+- '*CONTACT_FORMING_ONE_WAY_SURFACE_TO_SUR'
+- '*CONTACT_SURFACE_TO_SURFACE'
+- '*DEFINE'
+- '*MAT'
+- '*PART'
+- '*SECTION_SHELL'

@@ -1,0 +1,170 @@
+keyword: '*CONTROL_TIME_STEP'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: DTINIT
+    type: F
+    width: 10
+    position: 0
+    default: '0'
+    desc: 'Initial time step size:
+
+      EQ.0.0: LS-DYNA determines initial step size (default).'
+  - name: TSSFAC
+    type: F/I
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: "Scale factor for computed time step.\nLT.0:\t|TSSFAC| is the load curve or function defining\
+      \ the scale factor as a function of time."
+  - name: ISDO
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: 'Basis of time size calculation.
+
+      EQ.0: characteristic length=area/(longest side),
+
+      EQ.1: characteristic length=area/(longest diagonal),
+
+      EQ.2: based on bar wave speed and MAX [shortest side, area/longest side].'
+  - name: TSLIMT
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Shell element minimum time step assignment. Applies only to *MAT_PLASTIC_KINEMATIC, *MAT_PONER_LAW_PLASTICITY,
+      *MAT_STRAIN_RATE_DEPENDENT_PLASTICITY, *MAT_PIECE-WISE_LINEAR_PLASTICITY.
+  - name: DT2MS
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Time step size for mass scaled solutions (default set to 0.0).
+  - name: LCTM
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: Load curve ID that limits the maximum time step size (optional).
+    link: '*DEFINE_CURVE'
+  - name: ERODE
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '10'
+    - '11'
+    - '100'
+    - '101'
+    - '110'
+    - '111'
+    desc: "Erosion flag for elements with small time step.  See Remark 5.\nEQ.0:\tcalculation will terminate\
+      \ if the solution time step drops to  (see *CONTROL_‌TERMINATION).\nEQ.1:\tsolid elements or thick\
+      \ shell elements that cause the time step to drop to  will erode; similarly, SPH particles that\
+      \ cause the time step to drop will be deactivated.\nEQ.10:\tshell elements with time step below\
+      \  will erode.\nEQ.11:\tsame as ERODE = 1 but shell elements will also erode\nEQ.100:\tbeam elements\
+      \ with time step below  will erode.\nEQ.101:\tsame as ERODE = 1 but beam elements will also erode\n\
+      EQ.110:\tbeam and shell elements will erode.\nEQ.111:\tsame as ERODE = 1 but beam and shell elements\
+      \ will also erode"
+  - name: MS1ST
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Limit mass scaling to the first step and fix the mass vector according to the time steps. The
+      time step will not be fixed but may drop during the calculation from the specified minimum:
+
+      EQ.0: no,
+
+      EQ.1: yes.'
+- card: '2'
+  fields:
+  - name: DT2MSF
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Reduction factor for initial time step size to determine the minimum time step size permitted.
+  - name: DT2MSLC
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Load curve specifying DT2MS as a function of time during the explicit solutions phase. The load
+      curve can only be used for increasing the magnitude of DT2MS. Consequently, the magnitude of DT2MS
+      is taken as the maximum of the current value and the value from the load curve.
+    link: '*DEFINE_CURVE'
+  - name: IMSCL
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: 'Flag for selective mass scaling if and only if mass scaling active.  Selective mass scaling
+      does not scale the rigid body mass and is therefore more accurate.  Since it is memory and CPU intensive,
+      it should be applied only to small finely meshed parts.  This option is available starting with
+      the third revision of version 971.
+
+      EQ.0: no selective mass scaling.
+
+      EQ.1: all parts undergo selective mass scaling.
+
+      LT.0: recommended.  |IMSCL| is the part set ID of the parts that undergo selective mass scaling;
+      all other parts are mass scaled the usual way'
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: UNUSED.
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: UNUSED.
+  - name: RMSCL
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: 'Flag for using rotational option in selective mass scaling
+
+      EQ.0.: Only translational inertia are selectively mass scaled
+
+      NE.0.: Both translational and rotational inertia are selectively mass scaled.'
+  - name: EMSCL
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Fraction of added mass from mass scaling that contributes to gravity loads, in addition to the
+      physical mass. See also *LOAD_BODY, this number should be between 0 and 1.
+  - name: IHDO
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Method for calculating solid element time steps:\nEQ.0:\tdefault method\nEQ.1:\tmodified method\
+      \ to improve time step continuity."
+remarks: ''
+related:
+- '*CONTROL_'
+- '*DEFINE_CURVE'
+- '*LOAD_BODY'
+- '*MAT_PIECE'
+- '*MAT_PLASTIC_KINEMATIC'
+- '*MAT_PONER_LAW_PLASTICITY'
+- '*MAT_STRAIN_RATE_DEPENDENT_PLASTICITY'

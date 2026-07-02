@@ -1,0 +1,66 @@
+keyword: '*DATABASE_BINARY_PBMFOR'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: DT
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: This field defines the time interval between output states, DT, for all options except D3DUMP,
+      RUNRSF, and D3DRLF.
+  - name: LCDT
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Optional load curve ID specifying the output time interval as a function of time. This variable
+      is only available for options D3PLOT, D3PART, D3THDT, INTFOR and BLSTFOR.
+    link: '*DEFINE_CURVE'
+  - name: BEAM
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: "Discrete element option flag (*DATABASE_‌BINARY_‌D3PLOT only):\nEQ.0:\tDiscrete spring and\
+      \ damper elements are added to the d3plot database where they are displayed as beam elements.The\
+      \ discrete elements’ global x, global y, global zand resultant forces(moments) and change in length(rotation)\
+      \ are written to the database where LS - PrePost(incorrectly) labels them as though they were beam\
+      \ quantities, such as axial force, S - shear resultant, T - shear resultant, etc.\nEQ.1 : No discrete\
+      \ spring, damperand seatbelt elements are added to the d3plot database.This option is useful when\
+      \ translating old LS - DYNA input decks to KEYWORD input.In older input decks there is no requirement\
+      \ that beam and spring elements have unique IDs,and beam elements may be created for the springand\
+      \ dampers with identical IDs to existing beam elements causing a fatal error.However, this option\
+      \ comes with some limitationsand, therefore, should be used with caution.\nContact interfaces which\
+      \ are based on part IDs of seatbelt elements will not be properly generated if this option is used.\n\
+      DEFORMABLE_TO_RIGID will not work if PID refers to discrete, damper, or seatbelt elements.\nEQ.2\
+      \ : Discrete spring and damper elements are added to the d3plot database where they are displayed\
+      \ as beam elements(similar to option 0).In this option the element resultant force is written to\
+      \ its first database position allowing beam axial forces and spring resultant forces to be plotted\
+      \ at the same time.This can be useful during some post - processing applications.\nThis flag, set\
+      \ in* DATABASE_BINARY_D3PLOT, also affects the display of discrete elements in several other databases,\
+      \ such as d3drlfand d3part."
+  - name: NPLTC
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: DT=ENDTIM/NPLTC.  Applies to D3PLOT, D3PART, DEMFOR, and INTFOR options only.  This overrides
+      the DT specified in the first field. ENDTIM is specified in *CONTROL_TERMINATION
+  - name: PSETID
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Part set ID for D3PART and D3PLOT options only.  See *SET_‌PART.  Parts in PSETID will excluded
+      in the d3plot database.  Only parts in PSETID are included in the d3part database.
+    link: '*SET_PART'
+remarks: ''
+related:
+- '*CONTROL_TERMINATION'
+- '*DATABASE_'
+- '*DEFINE_CURVE'
+- '*SET_'
+- '*SET_PART'

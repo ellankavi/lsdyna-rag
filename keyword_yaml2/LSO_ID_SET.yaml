@@ -1,0 +1,96 @@
+keyword: '*LSO_ID_SET'
+source: pydyna+manual
+purpose: Provides a way to create a set of existing sets (segment sets), or to define a set that is not
+  available with other set-related keyword cards. These are then used in other *LSO cards to specify LSO
+  output. This card is not available in the single precision version of LS-DYNA.
+cards:
+- card: '1'
+  fields:
+  - name: SETID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Identifier for this ID set.
+  - name: TYPE
+    type: A
+    width: 20
+    position: 10
+    default: SEG_SETS
+    options:
+    - SEG_SETS
+    - CIRCUIT
+    - SURF_PARTS
+    - VOL_PARTS
+    - SURF_ELES
+    desc: "The kind of IDs in this set: \n EQ.SEG_SETS: Each ID is a segment set connected with SOLVER.\
+      \ \n EQ.CIRCUIT: Each ID is a circuit ID (from *EM cards) \n EQ.SURF_PARTS: Each ID is a surface\
+      \ part number (See*MESH_SURFACE_ELEMENT) \n EQ.VOL_PARTS: Each ID is a volume part number (See *MESH_VOLUME)\
+      \ \n EQ.SURF_ELES: Each ID is a surface element number (See *MESH_SURFACE_ELEMENT)"
+  - name: SOLVER
+    type: A
+    width: 20
+    position: 20
+    default: MECH
+    options:
+    - MECH
+    - ICFD
+    - CESE
+    - EM
+    desc: Name of the solver (MECH, ICFD, CESE, EM,  ).
+- card: '2'
+  fields:
+  - name: ID1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: IDs of the TYPE kind.
+  - name: ID2
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: IDs of the TYPE kind.
+  - name: ID3
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: IDs of the TYPE kind.
+  - name: ID4
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: IDs of the TYPE kind.
+  - name: ID5
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: IDs of the TYPE kind.
+  - name: ID6
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: IDs of the TYPE kind.
+  - name: ID7
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: IDs of the TYPE kind.
+  - name: ID8
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: IDs of the TYPE kind.
+remarks: ''
+related:
+- '*EM'
+- '*LSO'
+- '*MESH_SURFACE_ELEMENT'
+- '*MESH_VOLUME'

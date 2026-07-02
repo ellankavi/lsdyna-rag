@@ -1,0 +1,45 @@
+keyword: '*CONTROL_ACOUSTIC_SPECTRAL'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MASEORD
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Spectral element integration order (2 <= MASEORD <=15). See Remark 2.
+  - name: MASEHRF
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Optional h-refinement (see Remark 3):\nEQ.0:\tNo splitting unless tetrahedra or pentahedra\
+      \ are present\nEQ.1 : Split all elements once into hexahedra\nEQ.2 : Split each element a second\
+      \ time into 8 hexahedra\nEQ.3 : Split each element a second time into 27 hexahedra"
+  - name: MASEKFL
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: "Dump flag for h-refined and spectral element meshes:\nEQ.1:\tDump keyword deck of acoustic\
+      \ mesh after h - refinement\nEQ.10 : Dump keyword deck of spectral acoustic element mesh(generated\
+      \ by LS - DYNA)\nEQ.11 : Dump both meshes for review."
+  - name: MASEIGX
+    type: I
+    width: 10
+    position: 30
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    desc: "Approach to element time step calculation (see Remark 4):\nEQ.1:\tGerschgorin theorem\nEQ.2\
+      \ : Maximum element eigenvalue."
+remarks: ''
+related: []

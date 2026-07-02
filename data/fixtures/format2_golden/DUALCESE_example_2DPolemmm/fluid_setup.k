@@ -59,7 +59,7 @@ $
 $ Setup fluid properties
 $
 *DUALCESE_PART
-$      pid       mid     eosid  FSI-type MOVMSHALG
+$      pid       mid     eosid  FSI-type MOVMSHALG 
          1         4         3       MMM        21
 *DUALCESE_CONTROL_MESH_MOV
 $       ID      IALG     NITER RELERRTOL  MXDISP_R
@@ -76,10 +76,10 @@ $
 $ Handle output of state and restart data
 $
 *DUALCESE_D3PLOT
-   density
-  pressure
-  velocity
- vorticity
+density
+pressure
+velocity
+vorticity
 $
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 *END

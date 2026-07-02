@@ -1,0 +1,118 @@
+keyword: '*CESE_BOUNDARY_CYCLIC_SET'
+source: pydyna+manual
+purpose: Define a cyclic (periodic) boundary condition for CESE compressible flows. This cyclic boundary
+  condition (CBC) can be used on periodic boundary surfaces.
+cards:
+- card: '1'
+  fields:
+  - name: SSID1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Segment set  ID.
+    link: '*SET_SEGMENT'
+  - name: SSID2
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Segment set  ID.
+    link: '*SET_SEGMENT'
+  - name: CYCTYP
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Relationship between the two cyclic boundary condition surfaces:EQ.0: none assumed (default)\n\
+      \ EQ.1: The first surface is rotated about an axis to match the second surface.\n EQ.2: The faces\
+      \ of the first surface are translated in a given direction to obtain the corresponding faces on\
+      \ the second surface."
+- card: '2'
+  fields:
+  - name: AXISX1
+    type: F
+    width: 10
+    position: 0
+    default: '0'
+    desc: A point on the axis of rotation for CYCTYP.EQ.1.
+  - name: AXISY1
+    type: F
+    width: 10
+    position: 10
+    default: '0'
+    desc: A point on the axis of rotation for CYCTYP.EQ.1.
+  - name: AXISZ1
+    type: F
+    width: 10
+    position: 20
+    default: '0'
+    desc: A point on the axis of rotation for CYCTYP.EQ.1.
+  - name: DIRX
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: The direction that with AXISX1,   defines the axis of rotation for CYCTYP.EQ.1.
+  - name: DIRY
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: The direction that with AXISX1,   defines the axis of rotation for CYCTYP.EQ.1.
+  - name: DIRZ
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: The direction that with AXISX1,   defines the axis of rotation for CYCTYP.EQ.1.
+  - name: ROTANG
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: The angle of rotation (in degrees) that transforms the centroid of each face on the first surface
+      to the centroid of the corresponding face on the second surface (for CYCTYP.EQ.1).
+- card: '3'
+  fields:
+  - name: TRANSX
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: The translation direction that enables the identification of the segment in the second surface
+      that matches a segment in the first surface (for CYCTYP.EQ.2).
+  - name: TRANSY
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: The translation direction that enables the identification of the segment in the second surface
+      that matches a segment in the first surface (for CYCTYP.EQ.2).
+  - name: TRANSZ
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: The translation direction that enables the identification of the segment in the second surface
+      that matches a segment in the first surface (for CYCTYP.EQ.2).
+remarks: 1. For the MSURF, MSURF_SET, or SET options with CYCTYP.EQ.0, the code examines the geometry
+  of two faces of the two surfaces in order to determine if the surfaces are approximately parallel (CYCTYP.EQ.2),
+  or related through a rotation (CYCTYP.EQ.1). The geometric parameters required are then computed. 2.
+  For the MSURF option, there must be the same number of mesh surface elements in each mesh surface part,
+  and the mesh surface elements in each mesh surface part are then internally ordered in order to match
+  pairwise between the two mesh surface parts. 3. For the MSURF_SET option, there must be the same number
+  of mesh surface elements in each mesh surface part set, and the mesh surface elements in each mesh surface
+  part set are then internally ordered in order to match pairwise between the two mesh surface part sets.
+  4. For the SET option, there must be the same number of segments in each set, and the segments in each
+  set are then internally ordered in order to match pairwise between the two sets.
+related:
+- '*CESE_BOUNDARY_SOLID_WALL'
+- '*ELEMENT_SOLID'
+- '*LSO_ID_SET'
+- '*MESH_SURFACE_ELEMENT'
+- '*SET_SEGMENT'

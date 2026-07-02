@@ -1,6 +1,6 @@
 *KEYWORD  
 *TITLE
-$#   title
+$# title
 LS-DYNA keyword deck by LS-PrePost
 *include
 struct_mesh.k
@@ -11,7 +11,7 @@ $      PID     SECID       MID     EOSID      HGID      GRAV    ADPOPT      TMID
        111         6         5         0         1
 $===============================================================================
 *PART
-$#   title
+$# title
 spring
 $#     pid     secid       mid     eosid      hgid      grav    adpopt      tmid
      30000         3         3         0         0         0         0         0
@@ -48,7 +48,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 *DEFINE_CURVE
 $#    lcid      sidr       sfa       sfo      offa      offo    dattyp
         10         0     0.000     0.000     0.000     0.000         0
-$#      a1        o1
+$#                a1                  o1
                0.000               0.000
             0.100000            9.810000
          1000.000000            9.810000

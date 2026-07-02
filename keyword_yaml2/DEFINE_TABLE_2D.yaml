@@ -1,0 +1,51 @@
+keyword: '*DEFINE_TABLE_2D'
+source: pydyna+manual
+purpose: Define a table. Unlike the *DEFINE_TABLE keyword above, a curve ID is specified for each value
+  defined in the table. This allows the same curve ID to be referenced by multiple tables, and the curves
+  may be defined anywhere in the input file. Other than these differences from *DEFINE_TABLE, the general
+  rules given in the remarks of *DEFINE_TABLE still apply.
+cards:
+- card: '1'
+  fields:
+  - name: TBID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Table ID. Tables and Load curves may not share common ID's.  LS-DYNA3D allows load curve ID's
+      and table ID's to be used interchangeably.
+  - name: SFA
+    type: F
+    width: 10
+    position: 10
+    default: '1.0'
+    desc: Scale factor for value.
+  - name: OFFA
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Offset for values.
+- card: '2'
+  fields:
+  - name: VALUE
+    type: F
+    width: 20
+    position: 0
+    default: '0.0'
+    desc: Load curve will be defined corresponding to this value, e.g., this value could be a strain rate,
+      see purpose above.
+  - name: LCID
+    type: I
+    width: 20
+    position: 20
+    default: none
+    desc: Load curve ID used by this value.
+    link: '*DEFINE_CURVE'
+remarks: 1. Curve IDs. Though generally of no concern to the user, curve CURVEID is automatically duplicated
+  during initialization and the duplicate curve is automatically assigned a unique curve ID. The generated
+  curve IDs used by the table are revealed in d3hsp. It is generally only necessary to know the generated
+  curve IDs when interpreting warning messages about those curves.
+related:
+- '*DEFINE_CURVE'
+- '*DEFINE_TABLE'

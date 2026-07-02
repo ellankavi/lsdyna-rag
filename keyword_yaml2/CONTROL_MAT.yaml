@@ -1,0 +1,37 @@
+keyword: '*CONTROL_MAT'
+source: pydyna+manual
+purpose: Define global control parameters for material model related properties.
+cards:
+- card: '1'
+  fields:
+  - name: MAEF
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "EQ.0:\tfailure of  *MAT_ADD_EROSION definitions are active.\nEQ.1:\tswitch off all *MAT_ADD_EROSION\
+      \ definitions globally. This replaces the need to remove every *MAT_ADD_EROSION card in large models."
+  - name: '-'
+    type: I
+    width: 10
+    position: 10
+    default: none
+  - name: UMCHK
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "User material check. Initially in the first calculation cycle, it is checked if true user-defined\
+      \ material models are applied or whether only the default, unmodified subroutines already present\
+      \ in the native dyn21 files are called. \nEQ.0:\tWarning is issued.\nEQ.1 : Error termination occurs."
+remarks: ''
+related:
+- '*CONTROL'
+- '*MAT_ADD_DAMAGE_GISSMO'
+- '*MAT_ADD_EROSION'

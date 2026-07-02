@@ -40,7 +40,7 @@ $ Setup the initial conditions for fluid
 $
 *DUALCESE_INITIAL_HYBRID
 $       z1        ra       uic       vic       wic     rho_1     rho_a     rho_b
-.9999999         0.0       0.0       0.0       0.0       1.0       1.0       1.0
+  .9999999       0.0       0.0       0.0       0.0       1.0       1.0       1.0
 $      pic       tic
      0.001
 $
@@ -68,7 +68,7 @@ $      pid ReactinID EosSet_id       mid  FSI-type MOVMSHALG
          1         3        11
 *DUALCESE_EOS_SET
 $    Setid inert_eosid react_eosid product_eosid
-        11        5         6         7
+        11         5         6         7
 *DUALCESE_EOS_JWL
 $    eosid         A         B        R1        R2     Gama0      rho0        e0
          5     100.4     -0.04      10.0       1.5       0.8       1.0       0.0
@@ -85,7 +85,7 @@ $   12.573
 *DUALCESE_EOS_JWL
 $    eosid         A         B        R1        R2     Gama0      rho0        e0
 $         7     13.18      0.57       6.2       2.2       0.5       1.0       0.0
-         7     13.18      0.57       6.2       2.2       0.5       1.0  0.06141
+         7     13.18      0.57       6.2       2.2       0.5       1.0   0.06141
 $       Cv
     0.0027
 $   5.1435
@@ -96,16 +96,16 @@ $ react_id       Ign        aa        bb        xx     Grow1        cc        dd
          3    4.0e+6      0.22     0.667       7.0   6389.32     0.667       1.0
 $         3     13.18      0.22     0.667       7.0   6389.32     0.667       1.0
 $       yy     Grow2        ee        gg        zz     IGmax     G1max     G2min
-       3.0     33.71     0.667     0.667       1.0     0.02       0.8       0.8
+       3.0     33.71     0.667     0.667       1.0      0.02       0.8       0.8
 $
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 $
 $ Handle output of state and restart data
 $
 *DUALCESE_D3PLOT
-   density
-  pressure
-  velocity
+density
+pressure
+velocity
 total_energy
 internal_energy
 temperature

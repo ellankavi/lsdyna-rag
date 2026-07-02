@@ -1,0 +1,235 @@
+keyword: '*MAT_159'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification, a unique number has to be chosen.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: NPLOT
+    type: I
+    width: 10
+    position: 20
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    desc: "Plotting options:\nEQ. 1: Maximum of brittle and ductile damage (default).\nEQ. 2: Maximum\
+      \ of brittle and ductile damage, with recovery of  brittle damage. \nEQ. 3:  Brittle damage.\nEQ.\
+      \ 4:  Ductile damage.\nEQ. 5:    (intersection of cap with shear surface).\nEQ. 6: X0 (intersection\
+      \ of cap with pressure axis).\nEQ. 7:   (plastic volume strain)."
+  - name: INCRE
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Maximum strain increment for subincrementation.  If left blank, a default value is set during
+      initialization based upon the shear strength and stiffness
+  - name: IRATE
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Rate effects options:
+
+      EQ.   0: Rate effects model turned off (default).
+
+      EQ.   1: Rate effects model turned on.'
+  - name: ERODE
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Elements erode when damage exceeds 0.99 and the maximum principal strain exceeds 1.-ERODE.   For
+      erosion that is independent of strain, set ERODE equal to 1.0.   Erosion does not occur if ERODE
+      is less than 1.0.
+  - name: RECOV
+    type: F
+    width: 10
+    position: 60
+    default: '0'
+    desc: "The modulus is recovered in compression when RECOV is equal to 0 (default).  The modulus remains\
+      \ at the brittle damage level when RECOV is equal to 1.  Partial recovery is modeled for values\
+      \ of RECOV between 0 and 1.  Two options are available:\nOption 1:  Input a value between 0 and\
+      \ 1.  Recovery is based upon the sign of the pressure invariant only. \nOption 2:  Input a value\
+      \ between 10 and 11.  Recovery is based upon the sign of both the pressure and volumetric strain.\
+      \    In this case, RECOV=RECOV-10, and a flag is set to request the volumetric strain check."
+  - name: ITRETRC
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Cap retraction option:\nEQ.0: Cap does not retract (default).\nEQ.1: Cap retracts.\t"
+- card: '2'
+  fields:
+  - name: PRED
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Pre-existing damage (0   PreD < 1).  If left blank, the default is zero (no pre-existing damage).
+- card: '3'
+  fields:
+  - name: FPC
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Unconfined compression strength, f 'C.  If left blank, default is 30 MPa.
+  - name: DAGG
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Maximum aggregate size, Dagg.   If left blank, default is 19 mm (3/4 inch).
+  - name: UNITS
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    desc: 'Units options:
+
+      EQ.0: GPa,  mm, msec,  Kg/mm3,  kN
+
+      EQ.1: MPa, mm,  msec,     g/mm3,  Nt
+
+      EQ.2: MPa, mm,    sec,  Mg/mm3,  Nt
+
+      EQ.3: Psi,  inch,    sec,  lb-s2/inch4, lb
+
+      EQ.4: Pa, m, sec, kg/m3, N.'
+remarks: '1. Model Overview. This is a cap model with a smooth intersection between the shear yield surface
+  and hardening cap, as shown in Figure M159-1. The initial damage surface coincides with the yield surface.
+  Rate effects are modeled with viscoplasticity. For a complete theoretical description, with references
+  and example problems see [Murray 2007] and [Murray, Abu-Odeh and Bligh 2007]. 2. Stress Invariants.
+  The yield surface is formulated in terms of three stress invariants: J1 which is the first invariant
+  of the stress tensor, J2 ′ which is the second invariant of the deviatoric stress tensor, and J3 ′ which
+  is the third invariant of the deviatoric stress tensor. The invariants are defined in terms of the deviatoric
+  stress tensor, Sij, and pressure, P, as follows: J1 = 3P J2 ′ = 1 2 SijSij J3 ′ = 1 3 SijSikSki 3. Plasticity
+  Surface. The three invariant yield function is based on these three invariants, and the cap hardening
+  parameter, κ, as follows: f(J1, J2 ′ , J3 ′ , κ) = J2 ′ −R2Ff 2Fc . Here Ff is the shear failure surface,
+  Fc is the hardening cap, and R is the Rubin three-invariant reduction factor. The cap hardening parameter
+  κ is the value of the pressure invariant at the intersection of the cap and shear surfaces. Trial elastic
+  stress invariants are temporarily updated using the trial elastic stress tensor, σT. These are denoted
+  J1 T, J2 ′T, and J3 ′T. Elastic stress states are modeled when f(J1 T, J2 ′T, J3 ′T, κT) ≤0. Elastic-plastic
+  stress states are modeled when f(J1 T, J2 ′T, J3 ′T, κT) ≤0. In this case, the plasticity algorithm
+  returns the stress state to the yield surface such that f(J1 P, J2 ′P, J3 ′P, κP) = 0. This is accomplished
+  by enforcing the plastic consistency condition with associated flow. 4. Shear Failure Surface. The strength
+  of concrete is modeled by the shear surface in the tensile and low confining pressure regimes: Ff(J1)
+  = α−λexp(−βJ1) + θJ1 . Here the values of α, β, λ, and θ are selected by fitting the model surface to
+  strength measurements from triaxial compression (TXC) tests conducted on plain concrete cylinders. Shear
+  Strength Cap Shear Surface Pressure Smooth Intersection Figure M159-1. General shape of concrete model
+  yield surface in two dimensions. 5. Rubin Scaling Function. Concrete fails at lower values of √3J2 ′
+  (principal stress difference) for triaxial extension (TXE) and torsion (TOR) tests than it does for
+  TXC tests conducted at the same pressure. The Rubin scaling function, R, determines the strength of
+  concrete for any state of stress relative to the strength for TXC, using RFf. Strength in torsion is
+  modeled as Q1Ff. Strength in TXE is modeled as Q2Ff, where: Q1 = α1 −λ1 exp(−β1J1) + θ1J1 Q2 = α2 −λ2
+  exp(−β2J1) + θ2J1 6. Cap Hardening Surface. The strength of concrete is modeled by a combination of
+  the cap and shear surfaces in the low to high confining pressure regimes. The cap is used to model plastic
+  volume change related to pore collapse (although the pores are not explicitly modeled). The isotropic
+  hardening cap is a two-part function that is either unity or an ellipse: Fc( J1, κ ) = 1 −[J1 −L (κ)][
+  |J1 −L(κ)| + J1 −L(κ) ] 2 [X(κ) −L (κ)] 2 , where L(κ) is defined as: L(κ) = {κ if κ> κ0 κ0 otherwise
+  The equation for Fc is equal to unity for J1 ≤L(κ). It describes the ellipse for J1 > L(κ). The intersection
+  of the shear surface and the cap is at J1 = κ. κ0 is the value of J1 at the initial intersection of
+  the cap and shear surfaces before hardening is engaged (before the cap moves). The equation for L(κ)
+  restrains the cap from retracting past its initial location at κ0. The intersection of the cap with
+  the J1 axis is at J1 = X(κ). This intersection depends upon the cap ellipticity ratio R, where R is
+  the ratio of its major to minor axes: X(κ) = L(κ) + RFf[L(κ)] . The cap moves to simulate plastic volume
+  change. The cap expands (X(κ) and κ increase) to simulate plastic volume compaction. The cap contracts
+  (X(κ) and κ decrease) to simulate plastic volume expansion, called dilation. The motion (expansion and
+  contraction) of the cap is based upon the hardening rule: εv p= W[1 −e−D1(X−X0)−D2(X−X0)2] . Here εv
+  p is the plastic volume strain, W is the maximum plastic volume strain, and D1 and D2 are model input
+  parameters. X0 is the initial location of the cap when κ= κ0. The five input parameters (X0, W, D1,
+  D2, and R) are obtained from fits to the pressure-volumetric strain curves in isotropic compression
+  and uniaxial strain. X0 determines the pressure at which compaction initiates in isotropic compression.
+  R, combined with X0, determines the pressure at which compaction initiates in uniaxial strain. D1 and
+  D2 determine the shape of the pressurevolumetric strain curves. W determines the maximum plastic volume
+  compaction. 7. Shear Hardening Surface. In unconfined compression, the stress-strain behavior of concrete
+  exhibits nonlinearity and dilation prior to the peak. Such behavior is modeled with an initial shear
+  yield surface, NHFf, which hardens until it coincides with the ultimate shear yield surface, Ff. Two
+  input parameters are required. One parameter, NH, initiates hardening by setting the location of the
+  initial yield surface. A second parameter, CH, determines the rate of hardening (amount of nonlinearity).
+  8. Damage. Concrete exhibits softening in the tensile and low to moderate compressive regimes. σij d
+  = (1 −d)σij vp A scalar damage parameter, d, transforms the viscoplastic stress tensor without damage,
+  denoted σvp, into the stress tensor with damage, denoted σd. Damage accumulation is based upon two distinct
+  formulations, which we call brittle damage and ductile damage. The initial damage threshold is coincident
+  with the shear plasticity surface, so the threshold does not have to be specified by the user. a) Ductile
+  Damage. Ductile damage accumulates when the pressure, P, is compressive and an energy-type term, τc,
+  exceeds the damage threshold, τ0c. Ductile damage accumulation depends upon the total strain components,
+  εij, as follows: τc = √1 2 σijεij The stress components, σij are the elasto-plastic stresses (with kinematic
+  hardening) calculated before application of damage and rate effects. b) Brittle Damage. Brittle damage
+  accumulates when the pressure is tensile and an energy-type term, τt, exceeds the damage threshold,
+  τ0t. Brittle damage accumulation depends upon the maximum principal strain, εmax, as follows: τt = √Eεmax
+  2 . As damage accumulates, the damage parameter, d, increases from an initial value of zero, towards
+  a maximum value of one, using the following formulations: Brittle Damage: d(τt) = 0.999 D [ 1 + D 1
+  + D e−C(τt−τ0t) −1] Ductile Damage: d(τc) = dmax B [ 1 + B 1 + Be−A(τc−τ0c) −1] The damage parameter
+  that is applied to the six stresses is equal to the current maximum of the brittle or ductile damage
+  parameter. The parameters A and B or C and D set the shape of the softening curve plotted as stress-displacement
+  or stress-strain. The parameter dmax is the maximum damage level that can be attained. It is internally
+  calculated and is less than one at moderate confining pressures. See [Murray 2007] for a description
+  of how dmax is calculated for different loading regimes. The compressive softening parameter, A, may
+  also be reduced with confinement, using the input field PMOD, as follows: A= A(dmax + 0.001)PMOD 9.
+  Regulating Mesh Size Sensitivity. The concrete model maintains constant fracture energy, regardless
+  of element size. The fracture energy is defined here as the area under the stress-displacement curve
+  from peak strength to zero strength. This is done by internally formulating the softening parameters
+  A and C (see Remark 8) in terms of the element length, l (cube root of the element volume), the fracture
+  energy, Gf, the initial damage threshold, τ0t or τ0c, and the softening shape parameters, D or B. The
+  fracture energy is calculated from up to five user-specified input fields: GFC, GFS, GFT, PWRC, and
+  PWRT. The user specifies three distinct fracture energy values. These are the fracture energy in uniaxial
+  tensile stress, GFT; pure shear stress, GFS; and uniaxial compressive stress, GFC. The model internally
+  selects the fracture energy from equations which interpolate between the three fracture energy values
+  as a function of the stress state (expressed using two stress invariants). The interpolation equations
+  depend upon the userspecified input powers PWRC and PWRT, as follows: Tensile Pressure: Gf= GFS + ⎝
+  ⎜⎜⎜⎛−J1 √3J2 ′⎠ ⎟⎟⎟⎞ PWRT ⏞⏞⏞⏞⏞⏞⏞ kt [GFT −GFS] Compressive Pressure: Gf= GFS + ⎝ ⎜⎜⎜⎛J1 √3J2 ′⎠ ⎟⎟⎟⎞
+  PWRC ⏞⏞⏞⏞⏞⏞⏞ kc [GFC −GFS] The internal parameters kc and kt are restricted to the interval [0,1]. 10.
+  Element Erosion. An element loses all strength and stiffness as d→1. To prevent computational difficulties
+  with very low stiffness, element erosion is available as a user option. An element erodes when d> 0.99
+  and the maximum principal strain is greater than a user supplied input value, ERODE −1.0. 11. Viscoplastic
+  Rate Effects. At each time step, the viscoplastic algorithm interpolates between the elastic trial stress,
+  σij T, and the inviscid stress (without rate effects), σij p, to set the viscoplastic stress (with rate
+  effects), σij vp: σij vp = (1 −γ)σij T + γσij p , where γ= Δt/η 1 + Δt/η . This interpolation depends
+  upon the effective fluidity coefficient, η, and the time step, Δt. The effective fluidity coefficient
+  is internally calculated from five user-supplied input parameters and interpolation equations: Tensile
+  Pressure: η= ηs + ⎝ ⎜⎜⎜⎛−J1 √3J2 ′⎠ ⎟⎟⎟⎞ PWRT [ηt−ηs] Compressive Pressure: η= ηs+ ⎝ ⎜⎜⎜⎛J1 √3J2 ′⎠
+  ⎟⎟⎟⎞ PWRC [ηc−ηs] where ηs= SRATE × ηt ηt= ETA0T ε̇NT ηc= ETA0C ε̇NC The input parameters are ETA0T
+  and NT for fitting uniaxial tensile stress data, ETA0X and NC for fitting the uniaxial compressive stress
+  data, and SRATE for fitting shear stress data. The effective strain rate is ε̇. This viscoplastic model
+  may predict substantial rate effects at high strain rates (ε̇ > 100). To limit rate effects at high
+  strain rates, the user may input overstress limits in tension OVERT and compression OVERC. These input
+  fields limit calculation of the fluidity parameter, as follows: if Eε̇η> OVER, then η= m Eε̇ . Here
+  m = OVERT when the pressure is tensile and m = OVERC when the pressure is compressive. The user has
+  the option of increasing the fracture energy as a function of effective strain rate using the REPOW
+  input parameter, as follows: Gf rate = Gf⎣ ⎢⎡1 + Eε̇η rs√E⎦ ⎥⎤ REPOW Here Gf rate is the fracture energy
+  enhanced by rate effects, and rs is an internally calculated damage threshold determined before applying
+  viscoplasticity (see [Murray 2007] for more details). The term in brackets is only applied if it is
+  greater than or equal to one and is the approximate ratio of the dynamic to static strength.'
+related:
+- '*MAT_CSCM'
+- '*PART'

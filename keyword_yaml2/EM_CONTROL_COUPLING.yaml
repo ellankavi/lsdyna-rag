@@ -1,0 +1,124 @@
+keyword: '*EM_CONTROL_COUPLING'
+source: pydyna+manual
+purpose: Allows the user to control couplings between various solvers with the EM solver.
+cards:
+- card: '1'
+  fields:
+  - name: THCOUPL
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Coupling to the thermal solver. When turned on, the EM solver will transfer the Joule heating\
+      \ terms to the solid mechanics thermal solver.\n EQ.0:Coupling on.\n EQ.1:Coupling off."
+  - name: SMCOUPL
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Coupling to the solid mechanics solver. When turned on, the EM solver will transfer the Lorentz\
+      \ forces to the solid mechanics solver.\n EQ.0:Coupling on.Volumic Lorentz forces are transferred\n\
+      \ EQ.1:Coupling off.\nEQ.2:\tCoupling on. Surface magnetic forces are transferred. More accurate\
+      \ representation of EM forces in cases involving magnets or non-linear ferromagnets. See *EM_SOLVER_FEMBEM_MONOLITHIC.\n\
+      EQ.3:\tCoupling on.Surface magnetic forces are transferred on magnets and ferromagnets while volumic\
+      \ Lorentz forces are transferred to regular conductors"
+  - name: THLCID
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: 'Optional load curve ID. When defined, the heat rate transferred to the thermal solver will
+      be scaled by the value returned by THLCID.
+
+      '
+    link: '*DEFINE_CURVE'
+  - name: SMLCID
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: 'Optional load curve ID. When defined, the forces transferred to the solid mechanics solver
+      will be scaled by the value returned by SMLCID.
+
+      '
+    link: '*DEFINE_CURVE'
+  - name: THCPLFL
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: Optional load curve ID. When defined, the forces transferred to the solid mechanics solver will
+      be scaled by the value returned by SMLCID
+    link: '*DEFINE_CURVE'
+  - name: SMCPLFL
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Coupling to the heat equation when EM quantities are solved on fluid elements. When turned\
+      \ on, the EM solver will transfer the Joule heating terms to the ICFD solver.\nEQ.0:\tCoupling off.\t\
+      \nEQ.1 : Coupling on."
+  - name: CFLAG
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: convergence flag, negative values call for a curve.
+  - name: NFLAG
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: flag of num of max iterations for the new convergence, negative values call for a curve.
+- card: '2'
+  fields:
+  - name: SMMOD
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Coupling to the solid mechanics solver. When turned on, the EM solver will transfer forces\
+      \ to the solid mechanics solver.\nEQ.0:\tOff.\nEQ.1 : Force calculation at element level is decided\
+      \ by * DEFINE_FUNCTION.See DFX, DFYand DFZ.\nEQ.2 : Force calculation at element level is decided\
+      \ by usermat routine.See dyn21em.f and user_getEMForceArray routine"
+  - name: DFX
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Define function IDs for the force three components if SMMOD=1. Arguments for the Define functions
+      are the same as in *EM_EOS_TABULATED2
+  - name: DFY
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Define function IDs for the force three components if SMMOD=1. Arguments for the Define functions
+      are the same as in *EM_EOS_TABULATED2
+  - name: DFZ
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Define function IDs for the force three components if SMMOD=1. Arguments for the Define functions
+      are the same as in *EM_EOS_TABULATED2
+remarks: ''
+related:
+- '*DEFINE_CURVE'
+- '*EM_EOS_TABULATED2'
+- '*EM_SOLVER_FEMBEM_MONOLITHIC'

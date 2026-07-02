@@ -1,0 +1,93 @@
+keyword: '*BOUNDARY_SPC_SYMMETRY_PLANE'
+source: pydyna+manual
+purpose: 'Constrain nodes that are within some distance (a tolerance) of a plane to have no motion orthogonal
+  to that plane. This keyword is usually used for a geometric symmetry plane, so that the full geometry
+  does not have to be modeled. This keyword supports both h- and r-adaptivity. Related keywords are: *BOUNDARY_SPC_SET,
+  *CONSTRAINED_GLOBAL and *CONSTRAINED_LOCAL. Note this keyword should not be used on any node that also
+  has *BOUNDARY_SPC applied.'
+cards:
+- card: '1'
+  fields:
+  - name: IDSP
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Identification number of the constraint. Must be unique.
+  - name: PID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Part ID of the deformable part (sheet metal blank, for example) on which the constraints will
+      be imposed.
+    link: '*PART'
+  - name: X
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Position coordinates on the symmetry plane.
+  - name: Y
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Position coordinates on the symmetry plane.
+  - name: Z
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Position coordinates on the symmetry plane.
+  - name: VX
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Vector components of the symmetry plane normal.
+  - name: VY
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Vector components of the symmetry plane normal.
+  - name: VZ
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: Vector components of the symmetry plane normal.
+- card: '2'
+  fields:
+  - name: TOL
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: A distance tolerance value within which the nodes on the deformable part will be constrained.For
+      shell elements, the default tolerance is 0.2.
+remarks: '1. Removed Keyword Restrictions. Originally designed for metal forming simulation only, this
+  feature has garnered enough interest that many of the limitations have been removed, so it can be applied
+  to other simulation fields. Two of the eliminated restrictions are: a) Only two such (symmetry plane)
+  definitions can be used when the symmetry planes are not parallel to the global XY, YZ, or ZX planes,
+  and, b) For multiple symmetry planes, position coordinates defined by the variables X, Y, and Z on all
+  symmetry planes must have the same values for these fields. TOL TOL X, Y, Z X Y Z All nodes within +/-
+  TOL of the plane defined by the point with coordinate (X, Y, Z) and the plane with normal vector (VX,
+  VY, VZ) will be constrained symmetrically. VX, VY, VZ Figure 5-6. The nodes within a tolerance of the
+  plane shown above are constrained by this keyword. Starting from Dev Revision 124156, more than two
+  symmetric planes can be defined even if they are not aligned with the global coordinate systems. Each
+  symmetric plane can also be defined with distinctive point coordinates. 2. Plane Definition. As shown
+  in Figure 5-6, a symmetric plane''s position is defined using a point''s coordinates X, Y and Z, and
+  the plane''s orientation is defined by the vector component VX, VY and VZ. All nodes within a specified
+  tolerance TOL will be constrained in motion orthogonal to the plane. 3. Tailor-Welded Blanks. The option
+  SET allows for symmetric boundary conditions to be applied on tailor-welded blanks (TWB), where two
+  pieces of sheet metal with different thickness or properties are welded in the butt joint configuration.
+  Example: The following input creates symmetric constraints on nodes (from PID 11) within distance of
+  0.1 mm from the defined symmetry plane having a normal vector (1.0,1.0,1.0) passing through point (10.5,
+  40.0, 20.0).'
+related:
+- '*BOUNDARY_SPC_SET'
+- '*CONSTRAINED_GLOBAL'
+- '*CONSTRAINED_LOCAL'
+- '*PART'

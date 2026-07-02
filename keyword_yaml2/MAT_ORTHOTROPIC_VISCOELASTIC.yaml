@@ -1,0 +1,210 @@
+keyword: '*MAT_ORTHOTROPIC_VISCOELASTIC'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: EA
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Young's modulus in a direction.
+  - name: EB
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Young's modulus in b direction.
+  - name: EC
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Young's modulus in c direction.
+  - name: VF
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Volume fraction of viscoelastic material.
+  - name: K
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Elastic bulk modulus.
+- card: '2'
+  fields:
+  - name: G0
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Short-time shear modulus.
+  - name: GINF
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Long-time shear modulus.
+  - name: BETA
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Decay constant.
+  - name: PRBA
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Poisson's ratio, ba.
+  - name: PRCA
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Poisson's ratio, ca.
+  - name: PRCB
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Poisson's ratio, cb.
+- card: '3'
+  fields:
+  - name: GAB
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Shear modulus, ab.
+  - name: GBC
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Shear modulus, bc.
+  - name: GCA
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Shear modulus, ca.
+  - name: AOPT
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: "Material axes option:\nEQ.0.0: locally orthotropic with material axes determined by\n\telement\
+      \ nodes 1, 2, and 4, as with *DEFINE_COORDINATE_NODES, and then rotated about the shell element\
+      \ normal by the angle MANGLE.\n\tEQ.2.0: globally orthotropic with material axes determined by vectors\
+      \ defined below, as with *DEFINE_COORDI_NATE_VECTOR.\n\tEQ.3.0: locally orthotropic material axes\
+      \ determined by rotating the material axes about the element normal by an angle,\n\tBETA, from a\
+      \ line in the plane of the element defined by\tthe cross product of the vector v with the element\
+      \ normal.\n\tLT.0.0: the absolute value of AOPT is a coordinate system ID number (CID on *DEFINE_COORDINATE_NODES,\n\
+      \t*DEFINE_COORDINATE_SYSTEM or *DEFINE_COOR_DINATE_VECTOR). Available with the R3 release of Version\
+      \ 971 and later."
+  - name: MANGLE
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Material angle, may be overwritten on the element card AOPT = 3, may be overridden on the element
+      card, see *ELEMENT_SHELL_BETA.
+- card: '4'
+  fields:
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 0
+    default: none
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 10
+    default: none
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 20
+    default: none
+  - name: A1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Component of vector a for AOPT = 2.
+  - name: A2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Component of vector a for AOPT = 2.
+  - name: A3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Component of vector a for AOPT = 2.
+- card: '5'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Component of vector v for AOPT = 3.
+  - name: V2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Component of vector v for AOPT = 3.
+  - name: V3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Component of vector v for AOPT = 3.
+  - name: D1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Component of vector d for AOPT = 2.
+  - name: D2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Component of vector d for AOPT = 2.
+  - name: D3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Component of vector d for AOPT = 2.
+remarks: See material types 2 and 24 for the orthotropic definition.
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_COORDI_NATE_VECTOR'
+- '*DEFINE_COOR_DINATE_VECTOR'
+- '*ELEMENT_SHELL_BETA'
+- '*PART'

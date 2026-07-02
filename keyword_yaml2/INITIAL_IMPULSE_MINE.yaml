@@ -1,0 +1,155 @@
+keyword: '*INITIAL_IMPULSE_MINE'
+source: pydyna+manual
+purpose: Apply initial velocities to the nodes of a three-dimensional structure due to the impulse imparted
+  by the detonation of a buried land mine. This keyword cannot be used with 2D models or with rigid parts.
+  It is also not supported by MPP (see workaround in Remark 3). This feature is based on the empirical
+  model developed by [Tremblay 1998].
+cards:
+- card: '1'
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Segment set ID
+    link: '*SET_SEGMENT'
+  - name: MTNT
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Equivalent mass of TNT
+  - name: RHOS
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Density of overburden soil
+  - name: DEPTH
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Burial depth from the ground surface to the center of the mine. This value must be a positive
+  - name: AREA
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Cross sectional area of the mine
+  - name: SCALE
+    type: F
+    width: 10
+    position: 50
+    default: '1.0'
+    desc: Scale factor for the impulse
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: UNUSED
+  - name: UNIT
+    type: I
+    width: 10
+    position: 70
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    desc: "Unit system. This must match the units used by finite element model.\n\tEQ.1: inch, dozen slugs\
+      \ (i.e., lbf-s^2/in), second, psi (default)\n\tEQ.2: meter, kilogram, second, Pascal\n\tEQ.3: centimeter,\
+      \ gram, microsecond, megabar\n\tEQ.4: millimeter, kilogram, millisecond, GPa\n\tEQ.5: millimeter,\
+      \ metric ton, second, MPa\n\tEQ.6: millimeter, gram, millisecond, MPa"
+- card: '2'
+  fields:
+  - name: X
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: x- coordinates of mine center.
+  - name: Y
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: y-coordinates of mine center.
+  - name: Z
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: z- coordinates of mine center.
+  - name: NIDMC
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: Optional node ID representing the mine center (see *NODE). If defined then X, Y and Z are ignored
+    link: '*NODE'
+  - name: GVID
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Vector ID representing the vertically upward direction, i.e., normal to the ground surface
+    link: '*DEFINE_VECTOR'
+  - name: TBIRTH
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Birth time. Impulse is activated at this time
+  - name: PSID
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: Part set ID identifying the parts affected by the mine.  See *SET_‌PART.  If the segment set
+      defined by SSID includes segments of more than one part, PSID may be used to load only segments
+      of identified parts. Otherwise, if PSID is set to zero, the part affected by the mine defaults to
+      the part comprised by the nodes of the segment set
+    link: '*SET_PART'
+  - name: SEARCH
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: "Limit the search depth into the structure. Initial nodal velocity is distributed from the segment\
+      \ to a depth equal to the SEARCH value. The\n\tvalue must be positive. If set to zero the search\
+      \ depth is unlimited and\n\textends through the part(s) identified by PSID"
+remarks: '1. Orientation. Segment normals should nominally point toward the mine. 2. Element Types. The
+  segments should belong to 3D thin shell, solid, or thick shell elements. This keyword cannot be used
+  with 2D geometries. 3. Workaround to Use MPP. Although this feature is unavailable in MPP, there is
+  a simple workaround which involves performing the initialization in SMP, then using that initial velocity
+  field in MPP. 4. Equivalent Mass of TNT. Several methods can be used to approximate the equivalent mass
+  of TNT for a given explosive. One method involves scaling the mass by the ratio of the squares of the
+  Chapman-Jouguet detonation velocities given by: MTNT = Me ve 2 vTNT 2 where MTNT is the equivalent TNT
+  mass and vTNTis the Chapman-Jouguet detonation velocity of TNT. Me and ve are, respectively, the mass
+  and C-J velocity of the explosive under investigation. LS-DYNA takes the density of "Standard" TNT to
+  be 1.57 g cm3 and vTNT to be 0.693 cm μs 5. Energy Release. This implementation assumes the energy release
+  (heat of detonation) for 1 kilogram of TNT is 4.516 MJ. 6. Error Bounds. Prediction of the impulse relies
+  on an empirical approach which involves fitting curves to experimental results. The upper error bound
+  is 1.8 times the predicted value and the lower is the predicted value divided by 1.8. Thus, if the predicted
+  impulse is 10 kN-seconds, then the solution space ranges from 5.6 kN-sec to 18 kN-sec. 7. Limits of
+  Model''s Validity. The computed impulse is valid when the following criteria are met: 0.106 ≤δ z ≤1
+  GVID mine target soil d δ (x, y, z) z Figure 25-2. Schematic of the buried mine parameters. 6.35 ≤EA
+  ⁄ ρc2z≤150 0.154 ≤ √A z ≤4.48 0 ≤d z ≤19.3 where, δ= the distance from the mine center to the ground
+  surface (DEPTH) z= the vertical distance from the mine center to the target point E= the energy release
+  of the explosive A= the cross-sectional area of the mine (AREA) ρ= the soil density (RHOS) c= the wave
+  speed in the soil d= the lateral distance from the mine center to the target point. See Figure 25-2.
+  References: Tremblay, J.E., "Impulse on Blast Deflectors from a Landmine Explosion," DRDC Valcartier,
+  DREV-TM-9814, (1998).'
+related:
+- '*DEFINE_VECTOR'
+- '*INITIAL'
+- '*NODE'
+- '*SET_'
+- '*SET_PART'
+- '*SET_SEGMENT'

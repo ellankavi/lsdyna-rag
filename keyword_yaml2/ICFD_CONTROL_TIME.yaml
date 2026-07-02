@@ -1,0 +1,84 @@
+keyword: '*ICFD_CONTROL_TIME'
+source: pydyna+manual
+purpose: This keyword is used to change the defaults related to time parameters in the fluid problem.
+cards:
+- card: '1'
+  fields:
+  - name: TTM
+    type: F
+    width: 10
+    position: 0
+    default: 1.E28
+    desc: Total time of simulation for the fluid problem.
+  - name: DT
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Time step for the fluid problem. If different than zero the time step will be set constant and
+      equal to this value. If DT = 0 then the time step is automatically computed.
+  - name: CFL
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: Scale factor that multplies DT.
+  - name: LCIDSF
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Load Curve ID specifying the CFL number when DT = 0 as a function of time, and more generally
+      LCIDSF specifies the time step scale factor as the function of time.
+    link: '*DEFINE_CURVE'
+  - name: DTMIN
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Minimum time step. When an automatic time step is used and DTMIN is defined, the time step cannot
+      adopt a smaller value than DTMIN.A negative value will refer to a time dependent load curve.
+  - name: DTMAX
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Maximum time step. When an automatic time step is used and DTMAX is defined, the time step cannot
+      adopt a higher value than DTMAX.. A negative value will refer to a time dependent load curve.
+  - name: DTINIT
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Initial time step. If not defined, the solver will automatically determine an initial timestep
+      based on the flow velocity or dimensions of the problem in cases where there is no inflow.
+  - name: TDEATH
+    type: F
+    width: 10
+    position: 70
+    default: 1e28
+    desc: Death time for the Navier Stokes solve. After TDEATH, the velocity and pressure will no longer
+      be updated. But the temperature and other similar quantities still can.
+- card: '2'
+  fields:
+  - name: DTT
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Thermal timestep
+- card: '3'
+  fields:
+  - name: BTBL
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag to include boundary layer elements in the automatic timestep calculation.\nEQ.0:\tDefault.The\
+      \ boundary layer elements are excluded.\nEQ.1 : The boundary layer elements are included."
+remarks: ''
+related:
+- '*DEFINE_CURVE'

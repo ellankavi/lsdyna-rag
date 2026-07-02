@@ -1,0 +1,277 @@
+keyword: '*MAT_226'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number must be specified.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: E
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Young's Modulus.
+  - name: PR
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Poisson's ratio.
+  - name: M
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: m, exponent in Barlat's yield criterion.
+  - name: R00
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: R00, Lankford parameter in 0 degree direction.
+  - name: R45
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: R45, Lankford parameter in 45 degree direction.
+  - name: R90
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: R90, Lankford parameter in 90 degree direction.
+- card: '2'
+  fields:
+  - name: CB
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: The uppercase B defined in the Yoshida's equations.
+  - name: Y
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Hardening parameter as defined in the Yoshida's equations.
+  - name: SC
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: The lowercase c defined in the Yoshida's equations.
+  - name: K
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Hardening parameter as defined in the Yoshida's equations.
+  - name: RSAT
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Hardening parameter as defined in the Yoshida's equations.
+  - name: SB
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: The lowercase b as defined in the Yoshida's equations
+  - name: H
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Anisotropic parameter associated with work-hardening stagnation, defined in the Yoshida's equations.
+  - name: HLCID
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: "Load curve ID in keyword *DEFINE_CURVE, where true strain and true\tstress relationship is\
+      \ characterized."
+    link: '*DEFINE_CURVE'
+- card: '3'
+  fields:
+  - name: AOPT
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: "Material axes option:\nEQ.0.0: locally orthotropic with material axes determined by\n\telement\
+      \ nodes 1, 2, and 4, as with *DEFINE_COORDINATE_NODES, and then rotated about the shell element\
+      \ normal by the angle BETA.\n\tEQ.2.0: globally orthotropic with material axes determined by vectors\
+      \ defined below, as with *DEFINE_COORDI_NATE_VECTOR.\n\tEQ.3.0: locally orthotropic material axes\
+      \ determined by rotating the material axes about the element normal by an angle,\n\tBETA, from a\
+      \ line in the plane of the element defined by\tthe cross product of the vector v with the element\
+      \ normal.\n\tLT.0.0: the absolute value of AOPT is a coordinate system ID number (CID on *DEFINE_COORDINATE_NODES,\n\
+      \t*DEFINE_COORDINATE_SYSTEM or *DEFINE_COOR_DINATE_VECTOR). Available with the R3 release of Version\
+      \ 971 and later."
+  - name: IOPT
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Kinematic hardening rule flag:\n\tEQ.0: Original Yoshida formulation,\n\tEQ.1: Modified formulation.\
+      \ Define C1, C2 below."
+  - name: C1
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: 'Constants used to modify R:'
+  - name: C2
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: 'Constants used to modify R:'
+  - name: '-'
+    type: I
+    width: 10
+    position: 40
+    default: none
+  - name: EA
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Variable controlling the change of Young’s modulus, E^A
+  - name: COE
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Variable controlling the change of Young’s modulus
+- card: '4'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Coordinates of point p for AOPT = 1.
+  - name: YP
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Coordinates of point p for AOPT = 1.
+  - name: ZP
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Coordinates of point p for AOPT = 1.
+  - name: A1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Components of vector a for AOPT = 2.
+  - name: A2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Components of vector a for AOPT = 2.
+  - name: A3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Components of vector a for AOPT = 2
+- card: '5'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Components of vector v for AOPT = 3.
+  - name: V2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Components of vector v for AOPT = 3.
+  - name: V3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Components of vector v for AOPT = 3.
+  - name: D1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Components of vector d for AOPT = 2.
+  - name: D2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Components of vector d for AOPT = 2.
+  - name: D3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Components of vector d for AOPT = 2
+  - name: BETA
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Material angle in degrees for AOPT=3, may be overridden on the element card, see *ELEMENT_SHELL_BETA
+remarks: '1. Barlat and Lian''s Yield Criterion. The R-values are defined as the ratio of instantaneous
+  width change to instantaneous thickness change. That is, assume that the width W and thickness T are
+  measured as functions of strain, then the corresponding R-value is given by: R= dW dε/W dT dε/T . Input
+  R00, R45 and R90 to define sheet anisotropy in the rolling, 45° and 90° direction. Barlat and Lian''s
+  [1989] anisotropic yield criterion Φ for plane stress is defined as: Φ = a|K1 + K2|m+ a|K1 −K2|m+ c|2K2|m=
+  2σY m for face centered cubic (FCC) materials exponent m= 8 is recommended and for body centered cubic
+  (BCC) materials m= 6 may be used. Detailed description on the criterion can be found in the *MAT_036
+  manual pages. 2. Yoshida & Uemori Nonliner Kinematic Hardening Model. See manual pages for *MAT_125
+  for more details. For shells, define vector a, so, c = n b = c × a a = b × c a: rolling direction R00
+  b: R90 c v × n b n For shells, define vector v, so, c = n a = v × n b = n × a AOPT = 3 AOPT = 2 Figure
+  M226-1. Defining sheet metal rolling direction. 3. Rolling Direction of Sheet Metal. The variable AOPT
+  is used to define the rolling direction of the sheet metals. When AOPT = 2, define vector components
+  of a in the direction of the rolling (R00); when AOPT = 3, define vector components of v perpendicular
+  to the rolling direction, as shown in Figure M226-1. 4. A Failure Criterion for Nonlinear Strain Paths
+  (NLP). The NLP failure criterion and corresponding post processing procedures are described in the entries
+  for *MAT_036 and *MAT_037. The history variables for every element stored in d3plot files include: a)
+  Formability Index (F.I.): #1 b) Strain ratio β (in-plane minor strain increment/major strain increment):
+  #2 c) Effective strain from the planar isotropic assumption: #3 To enable the output of these history
+  variables to the d3plot files, NEIPS on the *DATABASE_EXTENT_BINARY card must be set to at least 3.'
+related:
+- '*DATABASE_EXTENT_BINARY'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_COORDI_NATE_VECTOR'
+- '*DEFINE_COOR_DINATE_VECTOR'
+- '*DEFINE_CURVE'
+- '*DEFINE__CO'
+- '*ELEMENT_SHELL_BETA'
+- '*MAT_036'
+- '*MAT_037'
+- '*MAT_125'
+- '*MAT_36'
+- '*MAT_KINEMATIC_HARDENING_BARLAT89'

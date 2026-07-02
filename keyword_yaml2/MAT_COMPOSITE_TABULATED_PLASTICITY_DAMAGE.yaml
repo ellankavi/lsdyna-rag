@@ -1,0 +1,641 @@
+keyword: '*MAT_COMPOSITE_TABULATED_PLASTICITY_DAMAGE'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number or label must be specified.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: EA
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Ea, Young's modulus in a-direction.
+  - name: EB
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Ea, Young's modulus in b-direction.
+  - name: EC
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Ea, Young's modulus in c-direction.
+  - name: PRBA
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: (elastic) Poisson's ratio, ba.
+  - name: PRCA
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: (elastic) Poisson's ratio, ca.
+  - name: PRCB
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: (elastic) Poisson's ratio, cb.
+- card: '2'
+  fields:
+  - name: GAB
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Shear modulus, ab.
+  - name: GBC
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Shear modulus, bc.
+  - name: GCA
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Shear modulus, ca.
+  - name: PTOL
+    type: F
+    width: 10
+    position: 30
+    default: 10e-6
+    desc: Yield function tolerance used during plastic multiplier calculations.
+  - name: AOPT
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: "Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description):\nEQ.0.0:\t\
+      Locally orthotropic with material axes determined by element nodes.For shells only, the material\
+      \ axes are then rotated about the normal vector to the surface of the shell by the angle BETA.\n\
+      EQ.1.0 : Locally orthotropic with material axes determined by a point, P, in spaceand the global\
+      \ location of the element center.This option is for solid elements only.\nEQ.2.0 : Globally orthotropic\
+      \ with material axes determined by vectors defined below\nEQ.3.0 : Locally orthotropic material\
+      \ axes determined by a vector v and the normal vector to the plane of the element.The plane of a\
+      \ solid element is the midsurface between the inner surface and outer surface defined by the first\
+      \ four nodes and the last four nodes of the connectivity of the element, respectively.Thus, for\
+      \ solid elements, AOPT = 3 is only available for hexahedrons.a is determined by taking the cross\
+      \ product of v with the normal vector, b is determined by taking the cross product of the normal\
+      \ vector with a,and c is the normal vector.Then aand b are rotated about c by an angle BETA.BETA\
+      \ may be set in the keyword input for the element or in the input for this keyword.Note that for\
+      \ solids, the material axes may be switched depending on the choice of MACF.The switch may occur\
+      \ before or after applying BETA depending on the value of MACF.\nEQ.4.0 : Locally orthotropic in\
+      \ cylindrical coordinate system with the material axes determined by a vector, v,and an originating\
+      \ point, P, defining the centerline axis.This option is for solid elements only.\nLT.0.0 : The absolute\
+      \ value of AOPT is a coordinate system ID number(CID on * DEFINE_COORDINATE_NODES, *DEFINE_COORDINATE_SYSTEM\
+      \ or *DEFINE - _COORDINATE_VECTOR)."
+  - name: MACF
+    type: I
+    width: 10
+    position: 50
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '-2'
+    - '-3'
+    - '-4'
+    desc: "Material axes change flag for brick elements:\n\t\nEQ. - 4:\tSwitch material axes b and c before\
+      \ BETA rotation\t\nEQ. - 3 : Switch material axes a and c before BETA rotation\nEQ. - 2 : Switch\
+      \ material axes a and b before BETA rotation\t\nEQ.1 : No change, default\t\nEQ.2 : Switch material\
+      \ axes a and b after BETA rotation\t\nEQ.3 : Switch material axes a and c after BETA rotation\t\n\
+      EQ.4 : Switch material axes b and c after BETA rotation\nFigure Error!Reference source not found.indicates\
+      \ when LS - DYNA applies MACF during the process to obtain the final material axes.If BETA on *\
+      \ ELEMENT_SOLID_{ OPTION } is defined, then that BETA is used for the rotation for all AOPT options.Otherwise,\
+      \ if AOPT‌ = 3, the BETA input on Card 3 rotates the axes.For all other values of AOPT, the material\
+      \ axes will be switched as specified by MACF, but no BETA rotation will be performed."
+  - name: FILT
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Factor for strain rate filtering
+  - name: VEVP
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Flag to control viscoelastic, viscoplastic behavior:\nEQ.0:\tViscoplastic only with no rate\
+      \ effects in elastic region(default)\nEQ.1 : Viscoelastic, viscoplastic\nEQ.2 : Viscoelastic only."
+- card: '3'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Coordinates of point p for AOPT = 1 and 4.
+  - name: YP
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Coordinates of point p for AOPT = 1 and 4.
+  - name: ZP
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Coordinates of point p for AOPT = 1 and 4.
+  - name: A1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Components of vector a for AOPT = 2.
+  - name: A2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Components of vector a for AOPT = 2.
+  - name: A3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Components of vector a for AOPT = 2.
+- card: '4'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Components of vector v for AOPT = 3 and 4.
+  - name: V2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Components of vector v for AOPT = 3 and 4.
+  - name: V3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Components of vector v for AOPT = 3 and 4.
+  - name: D1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Components of vector d for AOPT = 2.
+  - name: D2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Components of vector d for AOPT = 2.
+  - name: D3
+    type: F
+    width: 10
+    position: 50
+    default: '0'
+    desc: Components of vector d for AOPT = 2.
+  - name: BETA
+    type: F
+    width: 10
+    position: 60
+    default: '0'
+    desc: Angle in degrees of a material rotation about the c-axis, available for AOPT = 0 (shells only)
+      and AOPT = 3 (all element types).  This angle may be overridden on the element card; see *ELEMENT_‌SHELL_‌BETA
+      and *ELEMENT_‌SOLID_‌ORTHO.
+  - name: TCSYM
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    desc: "Flag for handling tension-compression asymmetry in all three material directions:\nEQ.0:\t\
+      Do not adjust user - defined data.\nEQ.1 : Compute and use average of tension and compression elastic\
+      \ moduli in adjusting the stress - strain curve.See Remark 7.\nEQ.2 : Use compression modulus as\
+      \ user - defined tension modulus in adjusting the stress - strain curve.See Remark 7.\nEQ.3 : Use\
+      \ tension modulus as user - defined compression modulus in adjusting the stress - strain curve.See\
+      \ Remark 7.\nEQ.4 : Use user - defined tensile curve as the compressive curve overriding the user\
+      \ - defined compressive curve.This implies that the normal stress - strain curves are symmetric\
+      \ including yield values.\nEQ.5 : Use user - defined compressive curve as the tensile curve overriding\
+      \ the user - defined tensile curve.This implies that the normal stress - strain curves are symmetric\
+      \ including yield values."
+- card: '5'
+  fields:
+  - name: H11
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Plastic flow rule coefficients. See Remark (1).
+  - name: H22
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Plastic flow rule coefficients. See Remark (1).
+  - name: H33
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Plastic flow rule coefficients. See Remark (1).
+  - name: H12
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Plastic flow rule coefficients. See Remark (1).
+  - name: H23
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Plastic flow rule coefficients. See Remark (1).
+  - name: H13
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Plastic flow rule coefficients. See Remark (1).
+  - name: H44
+    type: F
+    width: 10
+    position: 60
+    default: '3.0'
+    desc: Plastic flow rule coefficients. See Remark (1).
+  - name: H55
+    type: F
+    width: 10
+    position: 70
+    default: '3.0'
+    desc: Plastic flow rule coefficients. See Remark (1).
+- card: '6'
+  fields:
+  - name: H66
+    type: F
+    width: 10
+    position: 0
+    default: '3.0'
+    desc: Plastic flow rule coefficients. See Remark (1).
+  - name: LT1
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: "TABLE_3D ID's containing temperature and strain rate dependent stress-strain input curves for\
+      \ the 12\n separate tests (LT: 3D Load Tables). LT1-3: Tension 1,2,3 directions"
+  - name: LT2
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "TABLE_3D ID's containing temperature and strain rate dependent stress-strain input curves for\
+      \ the 12\n separate tests (LT: 3D Load Tables). LT1-3: Tension 1,2,3 directions."
+  - name: LT3
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: "TABLE_3D ID's containing temperature and strain rate dependent stress-strain input curves for\
+      \ the 12\n separate tests (LT: 3D Load Tables). LT1-3: Tension 1,2,3 directions."
+  - name: LT4
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: "TABLE_3D ID's containing temperature and strain rate dependent stress-strain input curves for\
+      \ the 12\n separate tests (LT: 3D Load Tables). LT4-6: Compression  1,2,3 directions."
+  - name: LT5
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: "TABLE_3D ID's containing temperature and strain rate dependent stress-strain input curves for\
+      \ the 12\n separate tests (LT: 3D Load Tables). LT4-6: Compression  1,2,3 directions."
+  - name: LT6
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: "TABLE_3D ID's containing temperature and strain rate dependent stress-strain input curves for\
+      \ the 12\n separate tests (LT: 3D Load Tables). LT4-6: Compression  1,2,3 directions."
+  - name: LT7
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: "TABLE_3D ID's containing temperature and strain rate dependent stress-strain input curves for\
+      \ the 12\n separate tests (LT: 3D Load Tables). LT7: Shear 1-2 plane."
+- card: '7'
+  fields:
+  - name: LT8
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "TABLE_3D ID's containing temperature and strain rate dependent stress-strain input curves for\
+      \ the 12\n separate tests (LT: 3D Load Tables). LT8: Shear 2-3 plane."
+  - name: LT9
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: "TABLE_3D ID's containing temperature and strain rate dependent stress-strain input curves for\
+      \ the 12\n separate tests (LT: 3D Load Tables). LT9: Shear 1-3 plane."
+  - name: LT10
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "TABLE_3D ID's containing temperature and strain rate dependent stress-strain input curves for\
+      \ the 12\n separate tests (LT: 3D Load Tables). LT10: 45 degree Off-axis 1-2 plane TensionorCompression."
+  - name: LT11
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: "TABLE_3D ID's containing temperature and strain rate dependent stress-strain input curves for\
+      \ the 12\n separate tests (LT: 3D Load Tables). LT10: 45 degree Off-axis 2-3 plane TensionorCompression."
+  - name: LT12
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: "TABLE_3D ID's containing temperature and strain rate dependent stress-strain input curves for\
+      \ the 12\n separate tests (LT: 3D Load Tables). LT10: 45 degree Off-axis 1-3 plane TensionorCompression."
+  - name: YSC
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Load curve ID containing the stress-strain curve ID's and associated initial yield strain values.
+      See Remark (3).
+    link: '*DEFINE_CURVE'
+  - name: DFLAG
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Damage formulation flag:\nEQ.0:\tBased on effective stress(default)\nEQ.1 : Based on corrected\
+      \ plastic strain."
+  - name: DC
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: "Curve ID that specifies which components of the damage model are active. \nIt contains the\
+      \ damage parameter ID and the corresponding damage versus total strain ID. \nSet this value to zero\
+      \ if damage should not be included in the analysis. See Remark (4)."
+    link: '*DEFINE_CURVE'
+- card: '8'
+  fields:
+  - name: FTYPE
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Failure criterion type (see Remarks 5 and 6): \nEQ.0:\tNo failure considered(default)\nEQ.1\
+      \ : Puck Failure Criterion(PFC) (solid elements only)\nEQ.2 : Tsai - Wu Failure Criterion(TWFC)\
+      \ (solid elements only)\nEQ.3 : Generalized Tabulated Failure Criterion(GTFC)"
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: unused
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: unused
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: unused
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: unused
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: unused
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: unused
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: unused
+- card: '9'
+  fields:
+  - name: '-'
+    type: I
+    width: 10
+    position: 0
+    default: none
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: unused
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: unused
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: unused
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: unused
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: unused
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: unused
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: unused
+- card: '10'
+  fields:
+  - name: BETA11
+    type: F
+    width: 10
+    position: 0
+    default: '0.001'
+    desc: Decay constant for the relaxation matrix of the visco-elastic law in 1-direction (default =
+      0.001)
+  - name: BETA22
+    type: F
+    width: 10
+    position: 10
+    default: '0.001'
+    desc: "Decay constant for the relaxation matrix of the visco-elastic law in 2-direction (default =\
+      \ 0.001). \nValue must be greater than or equal to zero"
+  - name: BETA33
+    type: F
+    width: 10
+    position: 20
+    default: '0.001'
+    desc: 'Decay constant for the relaxation matrix of the visco-elastic law in 3-direction (default =
+      0.001)
+
+      NOT required for shell element.
+
+      Value must be greater than or equal to zero.'
+  - name: BETA44
+    type: F
+    width: 10
+    position: 30
+    default: '0.001'
+    desc: "Decay constant for the relaxation matrix of the visco-elastic law in 12-shear (default = 0.001).\
+      \ \nValue must be greater than or equal to zero."
+  - name: BETA55
+    type: F
+    width: 10
+    position: 40
+    default: '0.001'
+    desc: 'Decay constant for the relaxation matrix of the visco-elastic law in 23-shear (default = 0.001)
+
+      NOT required for shell element.
+
+      Value must be greater than or equal to zero.'
+  - name: BETA66
+    type: F
+    width: 10
+    position: 50
+    default: '0.001'
+    desc: 'Decay constant for the relaxation matrix of the visco-elastic law in 13-shear (default = 0.001)
+
+      NOT required for shell element'
+  - name: BETA12
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: "Decay constant for the relaxation matrix of the visco-elastic law 12-coupling (default = (BETA11\
+      \ + BETA22)/2). \nValue must be greater than or equal to zero.\t"
+  - name: BETA23
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: "Decay constant for the relaxation matrix of the visco-elastic law 23-coupling (default = (BETA22\
+      \ + BETA33)/2)\nNOT required for shell element.\t\nValue must be greater than or equal to zero\t"
+- card: '11'
+  fields:
+  - name: BETA13
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: 'Decay constant for the relaxation matrix of the visco-elastic law 13-coupling (default = (BETA11
+      + BETA33)/2)
+
+      NOT required for shell element.
+
+      Value must be greater than or equal to zero.'
+  - name: CP
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Specific heat capacity (per unit mass)
+  - name: TQC
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: 'Taylor-Quinney Coefficient '
+  - name: TEMP
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: This is the reference (or, initial) temperature used to obtain the corresponding stress-strain
+      curves
+  - name: PMACC
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: 'Plastic multiplier computational accuracy
+
+      EQ. 0: Use up to a maximum of 1000 increments(default)
+
+      EQ.N : Specify a positive value N greater than 1 as the maximum number of increments.An error message
+      is issued if a converged solution cannot be found'
+remarks: ''
+related:
+- '*DEFINE'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_CURVE'
+- '*ELEMENT_'

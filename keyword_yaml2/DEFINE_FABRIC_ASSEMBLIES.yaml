@@ -1,0 +1,76 @@
+keyword: '*DEFINE_FABRIC_ASSEMBLIES'
+source: pydyna+manual
+purpose: Define lists of part sets to properly treat fabric bending between parts.
+cards:
+- card: '1'
+  fields:
+  - name: SPID1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part set ID that comprises an assembly.
+    link: '*SET_PART'
+  - name: SPID2
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Part set ID that comprises an assembly.
+    link: '*SET_PART'
+  - name: SPID3
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Part set ID that comprises an assembly.
+    link: '*SET_PART'
+  - name: SPID4
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Part set ID that comprises an assembly.
+    link: '*SET_PART'
+  - name: SPID5
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Part set ID that comprises an assembly.
+    link: '*SET_PART'
+  - name: SPID6
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Part set ID that comprises an assembly.
+    link: '*SET_PART'
+  - name: SPID7
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Part set ID that comprises an assembly.
+    link: '*SET_PART'
+  - name: SPID8
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Part set ID that comprises an assembly.
+    link: '*SET_PART'
+remarks: The materials *MAT_FABRIC and *MAT_FABRIC_MAP are equipped with an optional coating feature to
+  model the fabric's bending resistance. See the related parameters ECOAT, SCOAT and TCOAT on these material
+  model manual entries. The default behavior for these coatings, which this keyword changes, excludes
+  T- interesections, and, furthermore requires that all fabric elements must have a consistently oriented
+  normal vector. In Figure 16-38, the left connection of fabric elements is permitted by the default functionality
+  while the right one is not. However, with using this keyword the proper bending treatment for the right
+  connectivity can be activated by adding the following input to the deck 1 2 1 2 3 Figure 16-38. Bending
+  in fabric, intended use of *DEFINE_FABRIC_ASSEM- BLIES. The numbers indicate the parts the elements
+  belong to.
+related:
+- '*DEFINE_FABRIC_ASSEM'
+- '*MAT_FABRIC_MAP'
+- '*SET_PART'
+- '*SET_PART_LIST'

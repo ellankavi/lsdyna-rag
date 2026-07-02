@@ -22,28 +22,28 @@ $X
 *TITLE
 EM An Electrodynamic Levitation Device (TEAM 28)
 *PARAMETER
-R    T_end        1.
-R  dt_plot     1.e-3
+         R     T_end        1.
+         R   dt_plot     1.e-3
 $
 $--- em
-R  em_cond       34.
-R  em_dt       1.e-5
-R  em_freq       50.
-R  em_amp1  -11.52e6
-R  em_amp2    19.2e6
+         R   em_cond       34.
+         R     em_dt     1.e-5
+         R   em_freq       50.
+         R   em_amp1  -11.52e6
+         R   em_amp2    19.2e6
 Iem_femmtx        25
 Iem_bemmtx        25
 $
 $
 $--- struc
 $
-R dt_struc     1.e-5
+         R  dt_struc     1.e-5
 Rrho_struc   2687e-6
-R  E_struc     2.e11 
-R nu_struc       0.3
+         R   E_struc     2.e11
+         R  nu_struc       0.3
 *EM_CONTROL
 $#   emsol     numls    dtinit     dtmax    t_init     t_end  ncyclfem  ncyclbem
-         1         0     0.000     0.000     0.0000.00&em_femmtx&em_bemmtx
+         1         0     0.000     0.000     0.000      0.00&em_femmtx&em_bemmtx
 *EM_CONTROL_TIMESTEP
 $#  tstype   dtconst    
          1    &1.e-5                    

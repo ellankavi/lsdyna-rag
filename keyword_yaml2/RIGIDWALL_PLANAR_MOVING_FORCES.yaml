@@ -1,0 +1,199 @@
+keyword: '*RIGIDWALL_PLANAR_MOVING_FORCES'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Optional Rigidwall ID.
+  - name: TITLE
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: Ridigwall id descriptor. It is suggested that unique descriptions be used.
+- card: '2'
+  fields:
+  - name: NSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: 'Node set ID containing tracked nodes, see *SET_NODE_OPTION.
+
+      EQ.0: All nodes are tracked for interacting with the rigid wall.'
+    link: '*SET_NODE'
+  - name: NSIDEX
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Node set ID containing nodes that exempted as tracked nodes, see *SET_NODE_OPTION.
+    link: '*SET_NODE'
+  - name: BOXID
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: All nodes in box are included as tracked nodes for the interacting with ther rigid wall, see
+      *DEFINE_BOX. If options NSID or NSIDEX are active then only the subset of nodes activated by these
+      options are checked to see if they are within the box.
+    link: '*DEFINE_BOX'
+  - name: OFFSET
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: All nodes within a normal offset distance, OFFSET, to the rigid wall are included as tracked
+      nodes for the rigid wall. If options NSID, NSIDEX, or BOXID are active then only the subset of nodes
+      activated by these options are checked to see if they are within the offset distance.
+  - name: BIRTH
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Birth time of rigid wall.  The time values of the load curves that control the motion of the
+      wall are offset by the birth time.
+  - name: DEATH
+    type: F
+    width: 10
+    position: 50
+    default: '1.0E+20'
+    desc: Death time of rigid wall.  At this time the wall is deleted from the calculation
+  - name: RWKSF
+    type: F
+    width: 10
+    position: 60
+    default: '1.0'
+    desc: Stiffness scaling factor. If RWKSF is also specified in *CONTROL_ CONTACT, the stiffness is
+      scaled by the product of the two values.
+- card: '3'
+  fields:
+  - name: XT
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: x-coordinate of tail of any outward drawn normal vector, n, originating on wall (tail) and terminating
+      in space (head).
+  - name: YT
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: y-coordinate of tail of normal vector n.
+  - name: ZT
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: z-coordinate of tail of normal vector n
+  - name: XH
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: x-coordinate of head of normal vector n
+  - name: YH
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: y-coordinate of head of normal vector n.
+  - name: ZH
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: z-coordinate of head of normal vector n.
+  - name: FRIC
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: 'Interface friction:
+
+      EQ.0.0: frictionless sliding after contact,
+
+      EQ.1.0: no sliding after contact, 0.0 < FRIC < 1.0: Coulomb friction coefficient,
+
+      EQ.2.0: node is welded after contact with frictionless sliding. Welding occurs if and only if the
+      normal value of the impact velocity exceeds the critical value specified by WVEL,
+
+      EQ.3.0: node is welded after contact with no sliding. Welding occurs if and only if the normal value
+      of the impact velocity exceeds the critical value specified by WVEL.'
+  - name: WVEL
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: Critical normal velocity at which nodes weld to wall (FRIC = 2.0 or 3.0).
+- card: '4'
+  fields:
+  - name: MASS
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Total mass of stonewall.
+  - name: V0
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Initial velocity of stonewall in direction of defining vector, n.
+- card: '5'
+  fields:
+  - name: SOFT
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Number of cycles to zero relative velocity to reduce force spike
+  - name: SSID
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Segment set ID for defining areas for force output, see *SET_SEGMENT.
+    link: '*SET_SEGMENT'
+  - name: N1
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: Optional nodal point for visualization in LS-DYNA database.
+    link: '*NODE'
+  - name: N2
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: Optional nodal point for visualization.
+    link: '*NODE'
+  - name: N3
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: Optional nodal point for visualization.
+    link: '*NODE'
+  - name: N4
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: Optional nodal point for visualization.
+    link: '*NODE'
+remarks: ''
+related:
+- '*CONTROL_'
+- '*DEFINE_BOX'
+- '*NODE'
+- '*SET_NODE'
+- '*SET_NODE_OPTION'
+- '*SET_SEGMENT'

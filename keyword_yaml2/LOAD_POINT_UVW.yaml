@@ -1,0 +1,37 @@
+keyword: '*LOAD_POINT_UVW'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: 'Parametric point ID; see *IGA_POINT_UVW '
+  - name: DOF
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "Applicable degrees-of-freedom:\nEQ.1:\tx - direction of load action,\nEQ.2 : y - direction\
+      \ of load action,\nEQ.3 : z - direction of load action,\nEQ.5 : Moment about the x - axis,\nEQ.6\
+      \ : Moment about the y - axis axis,\nEQ.7 : Moment about the z - axis axis"
+  - name: LCID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: 'Load curve '
+    link: '*DEFINE_CURVE'
+  - name: SF
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: Load curve scale factor
+remarks: ''
+related:
+- '*DEFINE_CURVE'
+- '*IGA_POINT_UVW'

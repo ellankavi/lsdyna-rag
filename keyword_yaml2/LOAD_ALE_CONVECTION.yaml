@@ -1,0 +1,73 @@
+keyword: '*LOAD_ALE_CONVECTION'
+source: pydyna+manual
+purpose: Define the convection thermal energy transfer from a hot ALE fluid to the surrounding Lagrangian
+  structure (Remark 1). It is associated with a corresponding coupling card defining the interaction between
+  the ALE fluid and the Lagrangian structure. It is only used when thermal energy transfer from the ALE
+  fluid to the surrounding Lagrangian structure is significant. This is designed specifically for airbag
+  deployment applications where the heat transfer from the inflator gas to the inflator compartment can
+  significantly affect the inflation potential of the inflator.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: loading ID
+  - name: Heading
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: A description of the loading.
+- card: '2'
+  fields:
+  - name: LAGPID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Lagrangian structure PID from a corresponding coupling card which receives the thermal energy
+      in the convection heat transfer
+    link: '*PART'
+  - name: LAGT
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Initial temperature of this Lagrangian structure part.
+  - name: LAGCP
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Constant-pressure heat capacity of this Lagrangian structure part.  It has a per-mass unit (for
+      example, J/[kg*K]).
+  - name: H
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Convection heat transfer coefficient on this Lagrangian structure part surface.  It is the amount
+      of energy (J) transferred per unit area, per time, and per temperature difference
+  - name: LAGMAS
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: 'The mass of the Lagrangian structure part receiving the thermal energy.  This is in absolute
+      mass unit '
+remarks: 1. Applications. The only application of this card so far has been for the transfer of thermal
+  energy from the ALE hot inflator gas to the surrounding Lagrangian structure (inflator canister and
+  airbag-containing compartment) in an airbag deployment model. 2. Model. The heat transferred is taken
+  out of the inflator gas thermal energy thus reducing its inflating potential. This is not a precise
+  heat transfer modeling attempt. It is simply one mechanism for taking out excessive energy from the
+  inflating potential of the hot inflator gas. The heat transfer formulation may roughly be represented
+  as the following equation. Some representative units are shown just for clarity. [Q̇] = [H × A× ΔT]
+  = ( [E] [L]2[t][T]) × [L]2 × [T] = [Power] [Q̇] = [Ṁ Cp(TLag New −TLag Orig)] = ([M] [t] ) × ( [E] [M][T])
+  × [T] = [E] [t]
+related:
+- '*DATABASE_FSI'
+- '*LOAD'
+- '*PART'

@@ -38,7 +38,7 @@ $ Setup the initial conditions for fluid
 $
 *DUALCESE_INITIAL_TWO-PHASE
 $        z      uic       vic       wic      rho_1     rho_2       pic       tic
-       1.0      0.0       0.0       0.0     1.0e+3       0.0    1.0e+5
+       1.0       0.0       0.0       0.0    1.0e+3       0.0    1.0e+5
 $
 
 $
@@ -46,7 +46,7 @@ $
 $     ssid
         61
 $        z      uic       vic       wic      rho_1     rho_2       pic       tic
-       1.0  -432.69       0.0       0.0    1.23e+3       0.0    1.0e+9
+       1.0   -432.69       0.0       0.0   1.23e+3       0.0    1.0e+9
 $
 $
 *DUALCESE_INITIAL_TWO-PHASE_SET
@@ -65,7 +65,7 @@ $      pid ReactinID EosSet_id       mid  FSI-type MOVMSHALG
          1        11       ibm
 *DUALCESE_EOS_SET
 $    Setid inert_eosid reactant_eosid product_eosid
-        11        5         6
+        11         5         6
 *DUALCESE_EOS_VAN_DER_WAALS_GENERALIZED
 $    eosid         a         b        GA        BT
          5       0.0       0.0       4.4    6.0e+8
@@ -78,9 +78,9 @@ $
 $ Handle output of state and restart data
 $
 *DUALCESE_D3PLOT
-   density
-  pressure
-  velocity
+density
+pressure
+velocity
 total_energy
 internal_energy
 temperature

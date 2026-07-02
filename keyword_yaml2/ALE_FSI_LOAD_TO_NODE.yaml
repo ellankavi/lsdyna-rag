@@ -1,0 +1,51 @@
+keyword: '*ALE_FSI_LOAD_TO_NODE'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: DT
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Output intervals.
+  - name: NSID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Node Set ID.
+    link: '*SET_NODE'
+  - name: IOPT
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    desc: "Options to create the keyword file alefsiloadnode.k\nEQ.0: The keyword is created at the end\
+      \ of the run by LS-DYNA.\nEQ.1: The database of coupling forces is dumped without the conversion\
+      \ in keyword file at the end of the run. The database is then treated by a program (alefsiloadnode.exe)\
+      \ to write alefsiloadnode.k.\nEQ.2: The database of coupling forces is read back from the temporary\
+      \ files created by IOPT = 1 to directly apply the nodal forces without using *LOAD_NODE. The parameters\
+      \ DT and NSID are not read.\nEQ.3:\tA database of coupling accelerations is dumped at the end of\
+      \ the run (see Remark 3).\nEQ.4:\tThe database of coupling accelerations created by IOPT = 3 (see\
+      \ Remark 3) is read back. The structure meshes can be different. \nThe accelerations are interpolated\
+      \ at the nodes provided by NSID. The parameters DT and NSID are read"
+- card: '2'
+  fields:
+  - name: PATH
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: Path to the directory where the databases are created.
+remarks: ''
+related:
+- '*LOAD_NODE'
+- '*SET_NODE'

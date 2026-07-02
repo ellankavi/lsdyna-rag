@@ -1,0 +1,121 @@
+keyword: '*INTERFACE_SSI_OFFSET'
+source: pydyna+manual
+purpose: This card creates a tied-contact soil-structure interface for use in a transient analysis of
+  a soil-structure system subjected to earthquake excitation. This card allows the analysis to start from
+  a static state of the structure, as well as to read in ground motions recorded on the interface in an
+  earlier analysis.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Soil-structure interface ID. This is required and must be unique amongst all the contact interface
+      IDs in the model.
+  - name: HEADING
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: A descriptor for the given ID.
+- card: '2'
+  fields:
+  - name: STRID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Segment set ID of base of structure at soil-structure interface.
+    link: '*SET_SEGMENT'
+  - name: SOILID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Segment set ID of soil at soil-structure interface.
+    link: '*SET_SEGMENT'
+  - name: SPR
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: 'Include the slave side in the *DATABASE_NCFORC and the
+
+      *DATABASE_BINARY_INTFOR interface force files:
+
+      EQ.1: slave side forces included.'
+  - name: MPR
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: 'Include the master side in the *DATABASE_NCFORC and the
+
+      *DATABASE_BINARY_INTFOR interface force files:
+
+      EQ.1: master side forces included.'
+- card: '3'
+  fields:
+  - name: GMSET
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Identifier for set of recorded motions from *INTERFACE_SSI_AUX or *INTERFACE_SSI_AUX_EMBEDDED.
+  - name: SF
+    type: F
+    width: 10
+    position: 10
+    default: '1.0'
+    desc: Recorded motion scale factor. (default = 1.0).
+  - name: BIRTH
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Time at which specified recorded motion is activated.
+  - name: DEATH
+    type: F
+    width: 10
+    position: 30
+    default: '1.E+28'
+    desc: "Time at which specified recorded motion is removed:\tEQ.0.0: default set to 1028."
+  - name: MEMGM
+    type: I
+    width: 10
+    position: 40
+    default: '2500000'
+    desc: Size in words of buffer allocated to read in recorded motions.
+remarks: 1. Tied Contact Interface. A tied contact interface (*CONTACT_TIED_SUR- FACE_TO_SURFACE) is created
+  between the structure and the soil using the specified segment sets, with the soil segment set as the
+  master segment set and the structure segment set as the slave. Naturally, the two segment sets should
+  not have merged nodes and can be non-matching in general. However, the area covered by the two surfaces
+  should match. 2. Keyword Options. The options OFFSET and CONSTRAINED_OFFSET create the corresponding
+  tied surface-to-surface contact interface. 3. Interface ID. The soil-structure interface ID is assigned
+  as the ID of the generated contact interface. 4. Soil Segment Set Orientation. It is assumed that the
+  soil segment set is oriented toward the structure. 5. Multiple Soil-Structure Interfaces. Multiple soil-structure
+  interfaces are allowed, such as for bridge analysis. 6. Reading Recorded Motions. The recorded motions
+  are read in from a binary file named gmbin by default, but a different filename may be chosen using
+  the option GMINP on the command line (see Getting Started, Execution Syntax). 7. Recorded Motions. If
+  the motions from *INTERFACE_SSI_AUX or *INTER- FACE_SSI_AUX_EMBEDDED were recorded on a segment set,
+  then the freefield motions on each node in the master segment set of the soil-structure interface are
+  calculated from the nearest segment of the segment set used to record the motions. If, however, the
+  motions were recorded on a node set, then the motions on the master segment set nodes is found by interpolation
+  as is done for *LOAD_- SEISMIC_SSI.
+related:
+- '*CONTACT_TIED_SUR'
+- '*CONTROL_DYNAMIC_RELAXATION'
+- '*DATABASE_BINARY_INTFOR'
+- '*DATABASE_NCFORC'
+- '*INTER'
+- '*INTERFACE_SSI_AUX'
+- '*INTERFACE_SSI_AUX_EMBEDDED'
+- '*INTERFACE_SSI_STATIC_ID'
+- '*LOAD_BODY'
+- '*LOAD_SEISMIC_SSI'
+- '*MAT_PML_ELASTIC'
+- '*RESTART'
+- '*SET_SEGMENT'
+- '*STRESS_INITIALIZA'

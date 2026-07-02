@@ -1,0 +1,270 @@
+keyword: '*MAT_PIECEWISE_LINEAR_PLASTICITY'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: E
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Young's modulus.
+  - name: PR
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Poisson's ratio.
+  - name: SIGY
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Yield stress.
+  - name: ETAN
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Tangent modulus, ignored if (LCSS.GT.0) is defined.
+  - name: FAIL
+    type: F
+    width: 10
+    position: 60
+    default: '10.E+20'
+    desc: "Failure flag:\n LT.0.0: User defined failure subroutine is called to determine failure\nEQ.0.0:\
+      \ Failure is not considered. Recommended if failure is not of interest.\nGT.0.0: Plastic strain\
+      \ to failure. When the plastic strain reaches this value, the element is deleted from the calculation."
+  - name: TDEL
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Minimum time step size for automatic element deletion.
+- card: '2'
+  fields:
+  - name: C
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Strain rate parameter, C, see formula in keyword manual page 98 (volume two).
+  - name: P
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Strain rate parameter, P, see formula in keyword manual page 98 (volume two).
+  - name: LCSS
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: 'Load curve ID or Table ID.
+
+      Load curve ID defining effective stress versus effective plastic strain. If defined EPS1-EPS8 and
+      ES1-ES8 are ignored.
+
+      The table ID defines for each strain rate value a load curve ID giving the stress versus effective
+      plastic strain for that rate. The stress versus effective plastic strain curve for the lowest value
+      of strain rate is used if the strain rate falls below the minimum value. Likewise, the stress versus
+      effective plastic strain curve for the highest value of strain rate is used if the strain rate exceeds
+      the maximum value. If defined C, P,curve ID, LCSR, EPS1-EPS8 and ES1-ES8 are ignored.'
+    link: '*DEFINE_CURVE'
+  - name: LCSR
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: Load curve ID defining strain rate scaling effect on yield stress.
+    link: '*DEFINE_CURVE'
+  - name: VP
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    - '-1.0'
+    - '3.0'
+    desc: "Formulation for rate effects:\nEQ-1.0: Cowper-Symonds with effective deviatoric strain rate\
+      \ rather than total.\nEQ.0.0: Scale yield stress (default),\nEQ.1.0: Viscoplastic formulation.\n\
+      EQ.3.0:\tsame as VP=0, but with filtered effective total strain rates (only available for shells)"
+- card: '3'
+  fields:
+  - name: EPS1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: 'First effective plastic strain value (optional if SIGY is defined). At least 2 points should
+      be defined. The first point must be zero corresponding to the initial yield stress.
+
+      WARNING: If the first point is nonzero the yield stress is extrapolated to determine the initial
+      yield. If this option is used SIGY and ETAN are ignored and may be input as zero.'
+  - name: EPS2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Second effective plastic strain value (optional if SIGY is defined). At least 2 points should
+      be defined. The first point must be zero corresponding to the initial yield stress.
+  - name: EPS3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Third effective plastic strain value (optional if SIGY is defined).
+  - name: EPS4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Fourth effective plastic strain value (optional if SIGY is defined).
+  - name: EPS5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Fifth effective plastic strain value (optional if SIGY is defined).
+  - name: EPS6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Sixth effective plastic strain value (optional if SIGY is defined).
+  - name: EPS7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Seventh effective plastic strain value (optiona l if SIGY is defined).
+  - name: EPS8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Eighth effective plastic strain value (optional if SIGY is defined).
+- card: '4'
+  fields:
+  - name: ES1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Corresponding yield stress value to EPS1
+  - name: ES2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Corresponding yield stress value to EPS2
+  - name: ES3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Corresponding yield stress value to EPS3
+  - name: ES4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Corresponding yield stress value to EPS4
+  - name: ES5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Corresponding yield stress value to EPS5
+  - name: ES6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Corresponding yield stress value to EPS6
+  - name: ES7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Corresponding yield stress value to EPS7
+  - name: ES8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Corresponding yield stress value to EPS8
+remarks: '1. Stress-Strain Behavior. The stress-strain behavior may be treated by a bilinear stress strain
+  curve by defining the tangent modulus, ETAN. Alternately, a curve of effective stress as a function
+  of effective plastic strain similar to that shown in Figure M10-1 may be defined by (EPS1, ES1) - (EPS8,
+  ES8); however, a curve ID (LCSS) may be referenced instead if eight points are insufficient. The cost
+  is roughly the same for either approach. Note that in the special case of uniaxial stress, true stress
+  as a function of true plastic strain is equivalent to effective stress as a function effective plastic
+  strain. The most general approach is to use the table definition (LCSS) discussed below. Three options
+  to account for strain rate effects are possible: a) Strain rate may be accounted for using the Cowper
+  and Symonds model which scales the yield stress with the factor 1 + (ε̇ C) 1 p ⁄ , where ε̇ is the strain
+  rate. ε̇ = √ε̇ijε̇ij. If VP = -1, the deviatoric strain rates are used instead. If the viscoplastic
+  option is active (VP = 1.0) and if SIGY is > 0 then the dynamic yield stress is computed from the sum
+  of the static stress, σy s(εeff p), which is typically given by a load curve ID and the initial yield
+  stress, SIGY, multiplied by the Cowper-Symonds rate term as follows: σy(εeff p, ε̇eff p) = σy s(εeff
+  p) + SIGY × ( ε̇eff p C) 1 p ⁄ . Here the plastic strain rate is used. With this latter approach similar
+  results to *MAT_ANISOTROPIC_VISCOPLASTIC can be obtained. If SIGY = 0, the following equation is used
+  instead where the static stress, σy s(εeff p), must be defined by a load curve: σy(εeff p, ε̇eff p)
+  = σy s(εeff p) ⎣ ⎢⎢⎡1 + ( ε̇eff p C) 1 p ⁄ ⎦ ⎥⎥⎤ . This latter equation is always used if the viscoplastic
+  option is off. b) For complete generality a load curve (LCSR) to scale the yield stress may be input
+  instead. In this curve the scale factor as a function of strain rate is defined. c) If different stress
+  as a function of strain curves can be provided for various strain rates, the option using the reference
+  to a table (LCSS) can be used. Then the table input in *DEFINE_TABLE must be used; see Figure M24-1.
+  2. Viscoplastic Formulation. A fully viscoplastic formulation is optional (variable VP = 1) which incorporates
+  the different options above within the yield surface. An additional cost is incurred over the simple
+  scaling, but the improvement in results can be dramatic. 3. Filtered Strain Rates. With the option VP
+  = 3 it is possible to use filtered strain rates. This means that the total strain rate is used as with
+  VP = 0, but this can now be filtered with the help of field C (not Cowper-Symonds in this case) and
+  the following exponential moving average equation: ε̇n avg = C × ε̇n−1 avg + (1 −C) × ε̇n This might
+  be helpful if a table LCSS with crossing yield curves is used. 4. Yield Stress Depending on History
+  Variables. When VP = 3, the yield stress defined with LCSS can depend on up to five history variables
+  through a multidimensional table. These five history variables are history variables 6 through 10 which
+  you will have to set using *INITIAL_HISTORY_NODE or *INITIAL_- STRESS_SOLID/SHELL and whose meanings
+  are, therefore, determined by you. For instance, you can set the values of history variables 6, 9, and
+  10 for certain nodes and have the value of yield stress depend upon history variables 6, 9, and 10.
+  Note that these history variables are only initialized and do not evolve in time. See *DEFINE_TABLE_XD
+  for more details. 5. Implicit Calculations. For implicit calculations with this material involving severe
+  nonlinear hardening, the radial return method may result in inaccurate stress-strain response. Setting
+  IACC = 1 on *CONTROL_ACCURACY activates a fully iterative plasticity algorithm, which will remedy this.
+  This is not to be confused with the MITER flag on *CONTROL_SHELL which governs the treatment of the
+  plane stress assumption for shell elements. If failure is applied with this option, incident failure
+  will initiate damage, and the stress will continuously degrade to zero before erosion for a deformation
+  of 1% plastic strain. So for instance, if the failure strain is FAIL = 0.05, then the element is eroded
+  when ε̅p= 0.06 and the material goes from intact to completely damaged between ε̅p= 0.05 and ε̅p= 0.06.
+  The reason is to enhance implicit performance by maintaining continuity in the internal forces. 6. Failure
+  Output. For a nonzero failure strain, *DEFINE_MATERIAL_HISTO- RIES can be used to output the failure
+  indicator. *DEFINE_MATERIAL_HISTORIES Properties Label Attributes Description Instability - - - - Failure
+  indicator εeff p/εfail p, see FAIL Plastic Strain Rate - - - - Effective plastic strain rate ε̇eff p
+  7. LCSS Rediscretization. In the special case where LCSS is a *DEFINE_- CURVE, LCSS is not rediscretized
+  (see LCINT in *DEFINE_CURVE).'
+related:
+- '*CONTROL_ACCURACY'
+- '*CONTROL_SHELL'
+- '*DEFINE_CURVE'
+- '*DEFINE_MATERIAL_HISTO'
+- '*DEFINE_MATERIAL_HISTORIES'
+- '*DEFINE_STOCHASTIC_VARIATION'
+- '*DEFINE_TABLE_XD'
+- '*INITIAL_HISTORY_NODE'
+- '*MAT_ANISOTROPIC_VISCOPLASTIC'
+- '*PART'

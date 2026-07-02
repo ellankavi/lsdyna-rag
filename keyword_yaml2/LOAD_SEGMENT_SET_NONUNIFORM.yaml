@@ -1,0 +1,103 @@
+keyword: '*LOAD_SEGMENT_SET_NONUNIFORM'
+source: pydyna+manual
+purpose: Apply the traction load over one triangular or quadrilateral segment defined by three or four
+  nodes. The pressure and node numbering convention follows Figure 29-11.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: loading ID
+  - name: Heading
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: A description of the loading.
+- card: '2'
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Segment set ID, see *SET_SEGMENT.
+    link: '*SET_SEGMENT'
+  - name: LCID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Load curve ID, see *DEFINE_CURVE.
+  - name: SF
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: Load curve scale factor.
+  - name: AT
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Arrival time for pressure or birth time of pressure.
+  - name: DT
+    type: F
+    width: 10
+    position: 40
+    default: '1.0e+16'
+    desc: Death time for pressure.
+  - name: ELTYPE
+    type: A
+    width: 10
+    position: 50
+    default: none
+    desc: 'Optional edge loading type. If left blank, pressure on the segment will be applied.
+
+      EQ.EF1: Distributed force per unit length along edge 1, Figure 27-5.
+
+      EQ.EF2: Distributed force per unit length along edge 2, Figure 27-5.
+
+      EQ.EF3: Distributed force per unit length along edge 3, Figure 27-5.
+
+      EQ.EF4: Distributed force per unit length along edge 4, Figure 27-5..'
+- card: '3'
+  fields:
+  - name: CID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Coordinate system.
+    link: '*DEFINE_COORDINATE_SYSTEM'
+  - name: V1
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Vector direction cosines referenced to coordinate system CID to define the direction of the
+      traction loading
+  - name: V2
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Vector direction cosines referenced to coordinate system CID to define the direction of the
+      traction loading
+  - name: V3
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Vector direction cosines referenced to coordinate system CID to define the direction of the
+      traction loading
+remarks: ''
+related:
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_CURVE'
+- '*DEFINE_FUNCTION'
+- '*LOAD'
+- '*SET_SEGMENT'

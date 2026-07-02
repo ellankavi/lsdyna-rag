@@ -1,0 +1,117 @@
+keyword: '*LOAD_BODY_GENERALIZED'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: N1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Beginning node ID for body force load.
+    link: '*NODE'
+  - name: N2
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Ending node ID for body force load.
+    link: '*NODE'
+  - name: LCID
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Load curve ID, see *DEFINE_CURVE.
+    link: '*DEFINE_CURVE'
+  - name: DRLCID
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: Load curve ID for dynamic relaxation phase. Only if dynamic relaxation is defined.
+    link: '*DEFINE_CURVE'
+  - name: XC
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: X-center of rotation. Define only for angular velocity.
+  - name: YC
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Y-center of rotation. Define only for angular velocity.
+  - name: ZC
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Z-center of rotation. Define only for angular velocity.
+- card: '2'
+  fields:
+  - name: AX
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Scale factor for acceleration in x-direction.
+  - name: AY
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Scale factor for acceleration in y-direction.
+  - name: AZ
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Scale factor for acceleration in z-direction.
+  - name: OMX
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Scale factor for x-angular velocity.
+  - name: OMY
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Scale factor for y-angular velocity.
+  - name: OMZ
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Scale factor for z-angular velocity.
+  - name: CID
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: Coordinate system ID to define acceleration in the local coordinate system.  The coordinate
+      (XC, YC, ZC) is defined with respect to the local coordinate system if CID is nonzero.  The accelerations,
+      LCID and their scale factors are with respect to CID.
+    link: '*DEFINE_COORDINATE_SYSTEM'
+  - name: ANGTYP
+    type: A
+    width: 10
+    position: 70
+    default: CENT
+    options:
+    - CENT
+    - CORI
+    - ROTA
+    desc: "Type of body loads due to angular motion:\nEQ.CENT:\tbody load from centrifugal acceleration,ρ[ω×(ω×r)].\n\
+      EQ.CORI : body load from Coriolis - type acceleration,2ρ(ω×v).\nEQ.ROTA : body load from rotational\
+      \ acceleration,ρ(α×r),\twhere ω is the angular velocity, α is the angular acceleration, r is the\
+      \ position vector relative to center of rotationand v is the velocity vector"
+remarks: ''
+related:
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_CURVE'
+- '*NODE'

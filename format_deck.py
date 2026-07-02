@@ -28,6 +28,52 @@ import sys
 from rag import KnowledgeBase
 
 DEFAULT_WIDTH = 10
+
+# ---------------------------------------------------------------------------
+# Option-suffix leading cards (pydyna KB only)
+# ---------------------------------------------------------------------------
+# pydyna keeps _TITLE/_ID/_ID_TITLE DRY: the base keyword's YAML holds only its
+# own cards, and the shared leading card(s) that a suffix adds live in
+# third_party/pydyna/additional-cards.json. When a deck keyword carries such a
+# suffix, we prepend the matching shared card so the title/ID line aligns to a
+# wide A-field (and is thus left verbatim) instead of the base card's numeric
+# fields. Gated on ``source: pydyna*`` so the old PDF-derived KB — whose goldens
+# must stay byte-identical until regolden — is never touched.
+_SHARED_CARDS = {
+    "TITLE":    [{"name": "TITLE", "type": "A", "width": 80}],
+    "ID":       [{"name": "ID", "type": "I", "width": 10}],
+    "ID_TITLE": [{"name": "ID", "type": "I", "width": 10},
+                 {"name": "TITLE", "type": "A", "width": 80}],
+}
+
+
+def _is_heading_card(card: dict) -> bool:
+    """True if `card` is a standalone TITLE/HEADING line: every field is a wide
+    string (type A, width >= 16). It holds one free-text line (a part/keyword
+    name); the data that follows belongs to the next card."""
+    fields = card.get("fields") or []
+    if not fields:
+        return False
+    return all(
+        (f.get("type") or "").upper().startswith("A")
+        and int(f.get("width") or DEFAULT_WIDTH) >= 16
+        for f in fields
+    )
+
+
+def _option_prefix_cards(keyword: str) -> list[dict]:
+    """Shared leading card(s) a *KEYWORD's option suffix contributes, or []."""
+    name = keyword.lstrip("*").upper()
+    if name.endswith("_ID_TITLE"):
+        fields = _SHARED_CARDS["ID_TITLE"]
+    elif name.endswith("_TITLE"):
+        fields = _SHARED_CARDS["TITLE"]
+    elif name.endswith("_ID"):
+        fields = _SHARED_CARDS["ID"]
+    else:
+        return []
+    return [{"card": "T", "fields": fields}]
+
 # Fortran-format types like "E20.0", "F10.3", "I8", "A16" — the number after the
 # letter is the column width. Authoritative when the YAML's separate ``width``
 # field disagrees (some parser entries store ``width: 10`` for ``type: E20.0``).
@@ -281,6 +327,8 @@ def format_deck(path: str, kb: KnowledgeBase,
     out: list[str] = []
     cards: list[dict] = []
     active: dict | None = None
+    active_idx: int | None = None
+    cards0_heading = False   # pydyna keyword whose card 0 is a TITLE/HEADING line
     cur_kw: str = ""
     next_search = 0
 
@@ -296,54 +344,52 @@ def format_deck(path: str, kb: KnowledgeBase,
             cur_kw = kw
             data = kb.get(kw)
             cards = (data or {}).get("cards") or []
+            # pydyna KB: prepend the shared _TITLE/_ID leading card(s) the deck
+            # keyword's suffix implies (see _option_prefix_cards). The old KB
+            # bakes headings into each keyword, so leave it untouched.
+            src_pydyna = str((data or {}).get("source", "")).startswith("pydyna")
+            if src_pydyna:
+                cards = _option_prefix_cards(kw) + cards
             active = cards[0] if cards else None
+            active_idx = 0 if cards else None
+            # (title, data) cycling only for the pydyna KB, whose *PART-style
+            # keywords model a leading TITLE/HEADING card. The old KB bakes
+            # headings into card 1, so it is left exactly as before.
+            cards0_heading = src_pydyna and bool(cards) and _is_heading_card(cards[0])
             next_search = 0
             out.append(raw)
             continue
 
+        # Comment lines ($#, $, $$$$ …) are ALWAYS emitted verbatim. Preprocessor
+        # ruler conventions vary too much to realign reliably, so we never rewrite
+        # them. They are still read (read-only) to SELECT the active card that the
+        # data lines below align to — e.g. a `$  dt/cycl  lcdt` ruler tells us the
+        # data belongs to card 1 of *DATABASE_BINARY (card 0 is the A80 FNAME).
         if stripped.startswith("$#"):
-            # LEGACY ``$#`` ruler path — kept byte-identical to the original so the
-            # port-parity goldens are untouched. Matches a card by label COUNT and
-            # advances the active-card pointer used by the data-line formatter.
+            # Legacy `$#` ruler: select the active card by label COUNT.
             labels = stripped[2:].split()
             match = _match_card(labels, cards, next_search) if labels else None
-            if match is not None:
-                widths = _card_header_widths(cards[match])
-                if widths:
-                    out.append(_realign_header(raw, widths, "$#"))
-                    active = cards[match]
-                    next_search = match + 1
-                    continue
+            if match is not None and _card_header_widths(cards[match]):
+                active = cards[match]
+                active_idx = match
+                next_search = match + 1
             out.append(raw)
             continue
 
         if stripped.startswith("$"):
-            # NEW: plain ``$`` (or ``$$$$``) ruler alignment. A ruler is a comment
-            # whose tokens ARE this card's field names (pid, secid, n1 …). This is
-            # STRICTLY ADDITIVE and side-effect-free: it only re-aligns the ruler
-            # label text and never touches ``active``/``next_search``, so DATA lines
-            # (incl. free-text titles and sparse fields) format exactly as before.
-            # Banners ($$$$ ...), prose, and commented-out data fail the name match
-            # and pass through verbatim.
+            # Plain `$` (or `$$$$`) ruler: select the active card by NAME match (a
+            # ruler is a comment whose tokens are this card's field names). Banners,
+            # prose, and commented-out data fail the match and simply don't move the
+            # pointer. Either way the line itself is emitted unchanged.
             marker = _comment_marker(stripped)
             labels = stripped[len(marker):].split()
             if labels and _labels_are_rulerish(labels):
                 match = _match_card(labels, cards, next_search)
-                if match is not None and _labels_match_fields(labels, cards[match]):
-                    widths = _card_header_widths(cards[match])
-                    if widths:
-                        out.append(_realign_header(raw, widths, marker))
-                        # A NAME-MATCHED ruler identifies which card the data below
-                        # belongs to — use it to select the active card. This is the
-                        # LS-DYNA column semantics and fixes cases where cards[0] is a
-                        # different card (e.g. *DATABASE_BINARY_* card 0 = FNAME/A80,
-                        # but the data is the dt/cycl card named by this ruler). Safe
-                        # because name-matching is strict, wide A-text fields are
-                        # guarded in _realign_data, and slice-mode preserves already-
-                        # aligned/sparse lines.
-                        active = cards[match]
-                        next_search = match + 1
-                        continue
+                if (match is not None and _labels_match_fields(labels, cards[match])
+                        and _card_header_widths(cards[match])):
+                    active = cards[match]
+                    active_idx = match
+                    next_search = match + 1
             out.append(raw)
             continue
 
@@ -353,10 +399,21 @@ def format_deck(path: str, kb: KnowledgeBase,
         mesh = _mesh_widths(cur_kw, raw) if cur_kw else None
         if mesh is not None:
             formatted = _realign_data(raw, mesh, ["I"] * len(mesh))
-        elif active is not None:
-            formatted = _realign_data(raw, _card_widths(active), _card_types(active))
         else:
-            formatted = raw
+            # pydyna keywords whose card 0 is a TITLE/HEADING (e.g. *PART) list
+            # repeating card groups: each entity is one title line (card 0, wide-A,
+            # left verbatim) followed by its data line(s). LS-DYNA lays these out in
+            # strict card order, so we cycle the active card POSITIONALLY (mod the
+            # card count) rather than guessing from content — which correctly keeps
+            # a part name that contains digits (e.g. "spring 101") on the title card.
+            if cards0_heading and active_idx is not None and raw.strip():
+                active = cards[active_idx]
+            if active is not None:
+                formatted = _realign_data(raw, _card_widths(active), _card_types(active))
+            else:
+                formatted = raw
+            if cards0_heading and active_idx is not None and raw.strip() and cards:
+                active_idx = (active_idx + 1) % len(cards)
         out.append(formatted)
         # The one reliable "this line is wrong" signal the formatter can give
         # without full multi-card tracking: an LS-DYNA card must fit in 80
@@ -378,7 +435,7 @@ def main():
     ap.add_argument("-o", "--output", help="Write to this path instead of stdout")
     ap.add_argument("--in-place", action="store_true",
                     help="Rewrite the input file; original saved as <path>.bak")
-    ap.add_argument("--yaml-dir", default="keyword_yaml")
+    ap.add_argument("--yaml-dir", default="keyword_yaml2")
     args = ap.parse_args()
 
     if not os.path.exists(args.path):

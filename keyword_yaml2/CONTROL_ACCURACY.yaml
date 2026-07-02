@@ -1,0 +1,142 @@
+keyword: '*CONTROL_ACCURACY'
+source: pydyna+manual
+purpose: Define control parameters that can improve the accuracy of the calculation.
+cards:
+- card: '1'
+  fields:
+  - name: OSU
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Global flag for 2nd order objective stress update:
+
+      EQ.0: off (default)
+
+      EQ.1: on'
+  - name: INN
+    type: I
+    width: 10
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '-2'
+    - '-4'
+    desc: "Invariant node numbering for shell and solid elements:\nEQ.1: off (default for explicit)\n\
+      EQ.2: on for shell and thick shell elements(default for implicit)\nEQ.3: On for solid elements\n\
+      EQ.4: On for shell, thick shell and solid elements\nEQ.-2:On for shell elements except triangular\
+      \ shells \nEQ.-4:On for both shell and solid elements except triangular shells "
+  - name: PIDOSU
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Part set ID for objective stress updates. If this part set ID is given only those part IDs listed
+      will use the objective stress update; therefore, OSU is ignored.
+    link: '*SET_PART'
+  - name: IACC
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: "Implicit accuracy flag, turns on some specific accuracy considerations in implicit analysis\
+      \ at an extra CPU cost.\nEQ.0: Off (default)\nEQ.1: On\nEQ.2:\ton (partially also for explicit,\
+      \ for compatibility when switching between implicit and explicit)"
+  - name: EXACC
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: "Explicit accuracy parameter:\nEQ.0.0:\tOff(default)\nGT.0.0 : On(see Remark 5)"
+remarks: '1. Second Order Objective Stress Update. Second order objective stress updates are occasionally
+  necessary. Some examples include spinning bodies such as turbine blades in a jet engine, high velocity
+  impacts generating large strains in a few time steps, and large time step sizes due to mass scaling
+  in metal forming. There is a significantly added cost which is due in part to the added cost of the
+  second order terms in the stress update when the Jaumann rate is used and the need to compute the strain-displacement
+  matrix at the mid-point geometry. This option is available for the following element types: a) one point
+  brick elements b) the selective-reduced integrated brick element which uses eight integration points
+  c) fully integrated plane strain and axisymmetric volume weighted (type 15) 2D solid elements d) the
+  thick shell elements e) Belytschko-Tsay shell elements f) Belytschko-Tsay shell elements with warping
+  stiffness g) Belytschko-Chiang-Wong shell elements h) S/R Hughes-Liu shell elements i) type 16 fully
+  integrated shell element 2. Invariant Node Numbering for Shell Elements. Invariant node numbering for
+  shell and thick shell elements affects the choice of the local element shell coordinate system. The
+  orientation of the default local coordinate system is based on the shell normal vector and the direction
+  of the 1-2 side of the element. If the element numbering is permuted, the results will change in irregularly
+  shaped elements. With invariant node numbering, permuting the nodes shifts the local system by an exact
+  multiple of 90 degrees. In spite of its higher costs [<5%], the invariant local system is recommended
+  for several reasons. First, element forces are nearly independent of node sequencing; secondly, the
+  hourglass modes will not substantially affect the material directions; and, finally, stable calculations
+  over long time periods are achievable. The INN parameter has no effect on thick shell form 2 which is
+  always invariant and thick shell form 3 which is never invariant. 3. Invariant Node Numbering for Solid
+  Elements. Invariant node numbering for solid elements is available for anisotropic materials only. This
+  option has no effect on solid elements of isotropic material. This option is recommended when solid
+  elements of anisotropic material undergo significant deformation. 4. Implicit Calculations. All other
+  things being equal, a single time step of an implicit analysis usually involves a larger time increment
+  and deformation than an explicit analysis. Many of the algorithms in LS-DYNA have been heavily optimized
+  for explicit analysis in ways that are inappropriate for implicit analysis. While an implicit analysis,
+  by default, invokes many measures to ensure accuracy, certain corrections associated with unusual applications
+  or with large computational expense are invoked only by setting IACC = 1. A list of features that are
+  included with this option follows at the end of this section of remarks. 5. EXACC. The EXACC option
+  is developed to improve the numerical accuracy for an explicit analysis. Currently, nodal coordinates
+  are computed and stored in double precision in all versions. In most cases, this is sufficiently accurate
+  and EXACC is recommended to be off. However, in some cases, particularly when initial coordinates are
+  large and displacements are small, EXACC can increase the accuracy of computations. To use this option,
+  the EXACC parameter should be set to a positive value which is a characteristic element length for the
+  mesh. For example, if the typical edge length in a model is 5.0 mm and the length units are millimeters,
+  then set EXACC = 5.0. To translate a model or a component of a model, keyword *INCLUDE_- TRANSFORM is
+  recommended because the 10-digit or 20-digit formats in keyword *NODE are not enough to represent a
+  double precision value without round off error. Using *INCLUDE_TRANSFORM together with EXACC can yield
+  a solution that is more consistent with the original result before the transformation. Element features
+  activated for IACC = 1 Implicit Explicit Strong objectivity, meaning that large rotations do not induce
+  spurious strains and stresses, enforced for ◦ 1D seatbelts ◦ 2nd order shells (types 23 and 24) ◦ 1st
+  order shells (types -16, 4 and 16) ◦ 1st order solids (types -2, -1, 1, 2, 13, 15, and 16) ◦ cohesive
+  solids (types 19 and 20) ◦ beam elements (types 1, 2, and 9) Yes No Assumed strain formulation of 2nd
+  order triangular shell (type 24) Yes No Thickness is involved in solution process for shell thickness
+  update (see ISTUPD on *CONTROL_SHELL) and not imposed as a post-processing step. This is for shell type
+  16 and allows contact to act on updated geometry, thus avoiding large contact stresses at beginning
+  of steps. Yes No Allow beam types 1, 2 and 11 in implicit linear analyses Yes No Linear element formulations
+  in linear implicit, meaning that results are scaled linearly with respect to scaling of boundary conditions,
+  of ◦ 1st order shells (types 13, 15, 16) ◦ 1st order solids (types -2, -1, 1, 2). Yes No Switch low
+  order quadrilateral shell elements (types 1, 2, 6, 7, 8, 10, 11) to type 16, solid element type 1 to
+  type 2 for material 83 and beam types 4 and 5 to type 1. ESORT on *CONTROL_- SOLID and *CONTROL_SHELL
+  is still honored, and a nonzero ISOLID/ISHELL/IBEAM on *CONTROL_IMPLICIT_EIGEN- VALUE has precedence
+  and thus overrides the automatic switch mentioned here. Yes No Contact features activated for IACC =
+  1 Implicit Explicit Strong objectivity in tied contacts listed on *CONTACT, meaning that large rotations
+  will not induce contact stresses. These contacts also include bending and torsional constraints whenever
+  those are physically justified. Yes No Material features activated for IACC = 1 Implicit Explicit Large
+  strain/temperature accuracy in some materials (types 4 shells/solids, 60 solids, 106 solids). Yes No
+  Stiffness smoothing of tension/compression transition in material 83, for enhanced implicit convergence
+  characteristics. Yes No Accurate Jacobi iterations in some hyperelastic material models (type 30 solids,
+  77 solids, 83 solids), for better strain assessment and implicit convergence characteristics. Yes No
+  Fully iterative plasticity in some metallic material models (type 3 solids, 24 shells/solids, 123 shells/solids),
+  for enhanced accuracy and implicit convergence. Yes No Consistent tangent modulus in material 24, accounting
+  for relatively large plastic strains. Yes No Switch FORM to 14 for fabric material, *MAT_FABRIC, when
+  not set to either 14 or -14. Yes No Switch material 57 to an equivalent material 83 whenever applicable,
+  due to better implicit treatment. Yes No Miscellaneous feature activated for IACC = 1 Implicit Explicit
+  Steady state thermal solution allowed in coupled simulations, for compatibility with implicit mechanical
+  statics; see ATYPE on *CONTROL_THERMAL_SOLVER. Yes No Consistent nodal forces from body loads for high
+  order elements, accounting for isoparametric shape functions; see *LOAD_BODY. Yes No Miscellaneous feature
+  activated for IACC = 1 Implicit Explicit Allow point constraints on rigid body nodes, without transferring
+  it to rigid body center of mass. Use with care, so as to not overconstrain the system; see *BOUNDARY_SPC.
+  Yes No Strongly objective joint stiffness formulation; see *CONSTRAINED_JOINT_STIFFNESS. Yes No Sparse
+  matrix treatment of control volume airbags for efficiency; see *AIRBAG. Yes No'
+related:
+- '*AIRBAG'
+- '*BOUNDARY_SPC'
+- '*CONSTRAINED_JOINT_STIFFNESS'
+- '*CONTACT'
+- '*CONTROL_IMPLICIT_EIGEN'
+- '*CONTROL_SHELL'
+- '*CONTROL_THERMAL_SOLVER'
+- '*INCLUDE_TRANSFORM'
+- '*LOAD_BODY'
+- '*MAT_FABRIC'
+- '*NODE'
+- '*SET_PART'

@@ -48,7 +48,7 @@ $
 $ Setup fluid properties
 $
 *DUALCESE_PART
-$      pid       mid     eosid  FSI-type MOVMSHALG
+$      pid       mid     eosid  FSI-type MOVMSHALG 
          1         7         5       IBM
 *DUALCESE_MAT_GAS
 $      mid        c1        c2      prnd
@@ -62,9 +62,9 @@ $
 $ Handle output of state and restart data
 $
 *DUALCESE_D3PLOT
-   density
-  pressure
-  velocity
+density
+pressure
+velocity
 $
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 *END

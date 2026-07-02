@@ -1,0 +1,36 @@
+keyword: '*INCLUDE_TRIM'
+source: pydyna+manual
+purpose: 'The naive procedure to trim a part imported using the *INCLUDE keyword involves: (1) including
+  the part using *INCLUDE; (2) designating the part for trimming using *CONTROL_FORMING_TRIMMING; and
+  (3) defining trim curves using *DEFINE_TRIM_CURVE. By replacing *INCLUDE in step (1) with this keyword,
+  namely, *INCLUDE_TRIM, LS-DYNA is directed to filter the included part while reading in the include
+  file (as opposed to after reading in), thereby saving memory that would otherwise be allocated to store
+  the (immediately) discarded data. This feature has been developed in conjunction with the Ford Motor
+  Company Research and Advanced Engineering Laboratory.'
+cards:
+- card: '1'
+  fields:
+  - name: FILENAME
+    type: A
+    width: 256
+    position: 0
+    default: none
+    desc: File name of the part to be trimmed.
+remarks: Similar to the trimming method with *INCLUDE, the name of the file to be trimmed must be put
+  into the FILENAME field. Unlike the *INCLUDE method, all information about the included part (such as
+  stress and strain) should be in the named file (as opposed to split across several files). *INCLUDE_TRIM
+  cannot be used unless the included file contains stress and strain information. Namely, the dynain file
+  must contain *INITIAL_STRESS_SHELL and *INITIAL_STRAIN_SHELL cards; otherwise the *INCLUDE keyword should
+  be used instead. For solid element trimming, the keyword *INCLUDE_TRIM must be used. In other words,
+  the dynain file from a previous process (for example, a forming simulation) must be included in a main
+  trim file using *INCLUDE_TRIM (not *INCLUDE). Refer to the *DEFINE_CURVE_TRIM manual entry for more
+  details. For example, a drawn panel from a previous simulation can be included in a current simulation
+  for trimming as follows,
+related:
+- '*CONTROL_ADAPTIVE_CURVE'
+- '*CONTROL_FORMING_TRIMMING'
+- '*DEFINE_CURVE_TRIM_3D'
+- '*DEFINE_TRIM_CURVE'
+- '*INCLUDE'
+- '*INITIAL_STRAIN_SHELL'
+- '*INITIAL_STRESS_SHELL'

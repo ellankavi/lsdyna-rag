@@ -1,0 +1,458 @@
+keyword: '*CONTROL_OUTPUT'
+source: pydyna+manual
+purpose: Set miscellaneous output parameters. This keyword does not control the information that is written
+  into the binary databases, such as the stress and strain tensors. For the latter, see the keyword *DATABASE_EXTENT_BINARY.
+cards:
+- card: '1'
+  fields:
+  - name: NPOPT
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Print suppression during input phase flag for the printed output file:
+
+      EQ.0: no suppression,
+
+      EQ.1: nodal coordinates, element connectivities, rigid wall definitions and initial velocities are
+      not printed.'
+  - name: NEECHO
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: 'Print suppression during input phase flag for echo file:
+
+      EQ.0: all data printed,
+
+      EQ.1: nodal printing is suppressed,
+
+      EQ.2: element printing is suppressed,
+
+      EQ.3: both node and element printing is suppressed.'
+  - name: NREFUP
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag to update reference node coordinates for beam elements.
+
+      EQ.0: no update(default),
+
+      EQ.1: update.'
+  - name: IACCOP
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Averaged accelerations from velocities in file NODOUT and the time history database file d3thdt:
+
+      EQ.0: no average (default),
+
+      EQ.1: averaged between output intervals.
+
+      EQ.2: Built-in, user-defined filtering. With this option the keyword parameter DT2MS on *CONTROL_TIMESTEP
+      must be defined. All data points between output intervals are stored and used to obtain the filtered
+      output values. The user defined filter must be provided and linked. The procedure for handling is
+      not yet defined.'
+  - name: OPIFS
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Output interval for interface file (Dt).
+  - name: IPNINT
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Print initial time step sizes for all elements on the first cycle:
+
+      EQ.0: 100 elements with the smallest time step sizes are printed.
+
+      EQ.1: the governing time step sizes for each element are printed.'
+  - name: IKEDIT
+    type: I
+    width: 10
+    position: 60
+    default: '100'
+    desc: Problem status report interval steps to the D3HSP (printed output)
+  - name: IFLUSH
+    type: I
+    width: 10
+    position: 70
+    default: '5000'
+    desc: Number of time steps interval for flushing I/O buffers (default =5000).
+- card: '2'
+  fields:
+  - name: IPRTF
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: 'Default print flag for RBDOUT and MATSUM files.
+
+      EQ.0: write part data into both MATSUM and RBDOUT
+
+      EQ.1: write data into RBDOUT file only
+
+      EQ.2: write data into MATSUM file only
+
+      EQ.3: do not write data into RBDOUT and MATSUM'
+  - name: IERODE
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Output eroded internal and kinetic energy into the matsum file.  Also, (1) under the heading
+      of part ID 0 in matsum, output the kinetic energy from nonstructural mass, lumped mass elements,
+      and lumped inertia elements, and (2) under the heading of part ID -1in matsum, output the kinetic
+      energy associated with distributed mass from *ELEMENT_MASS_PART..
+
+      EQ.0: do not output extra data.
+
+      EQ.1: output the eroded internal and kinetic energy'
+  - name: TET10S8
+    type: I
+    width: 10
+    position: 20
+    default: '2'
+    options:
+    - '2'
+    - '1'
+    desc: "Output ten connectivity nodes for the 10-node solid tetrahedral and the eight connectivity\
+      \ nodes for the 8-node shell into “d3plot” database.  The current default is set to 2 since this\
+      \ change in the database may make the data unreadable for many popular post-processors and older\
+      \ versions of LS-PrePost.  The default will change to 1 later.\nEQ.1:\twrite the full node connectivity\
+      \ into the “d3plot” database\nEQ.2:\twrite only the corner nodes of the elements into the “d3plot”\
+      \ database"
+  - name: MSGMAX
+    type: I
+    width: 10
+    position: 30
+    default: '50'
+    desc: Maximum number of each error/warning message
+  - name: IPCURV
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag to output digitized curve data to d3msg and d3hsp files.
+
+      EQ.0: off
+
+      EQ.1: on'
+  - name: GMDT
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Output interval for recorded motions from *INTERFACE_SSI_AUX
+  - name: IP1DBLT
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Output information of 1D (bar-type) seatbelt created for 2D (shell-type) seatbelt to sbtout.\n\
+      EQ.0: the analysis results of internally created 1D seatbelts are extracted and processed to yield\
+      \ the 2D belt information. The 2D belt information is stored in sbtout,\nEQ.1: the analysis results\
+      \ of internally created 1D retractors and sliprings are stored in sbtout. Belt load can be yielded\
+      \ by *DATABASE_CROSS_SECTION.This might lead to different results from that of IP1DBLT=0 in MPP,\
+      \ if the model it not robust.\nEQ.2:\tSame as IP1DBLT = 1, but the model is decomposed in the same\
+      \ way of IP1DBLT = 0 in MPPand, therefore, guarantee result consistency."
+  - name: EOCS
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "elout Coordinate System: controls the coordinate system to be used when writing out shell data\
+      \ to the elout file.  EOCS has no affect on eloutdet.:\nEQ.0:\tdefault (local element coordinate\
+      \ system, or if an orthotropic material model and CMPFLG=1, then material coordinate system)\nEQ.1:\
+      \ local element coordinate system\nEQ.2: global coordinate system"
+- card: '3'
+  fields:
+  - name: TOLEV
+    type: I
+    width: 10
+    position: 0
+    default: '2'
+    desc: 'Timing Output Levels: controls the # of levels output in the timing summary at termination.
+      The default is 2.'
+  - name: NEWLEG
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'New Legends: controls the format of the LEGEND section of various ascii output files.
+
+      EQ.0: use the normal format
+
+      EQ.1: use the optional format with extra fields.'
+  - name: FRFREQ
+    type: I
+    width: 10
+    position: 20
+    default: '1'
+    desc: Output frequency for failed elemetn report, in cycles. The default is to report the summary
+      every cycle on which an element fails. If > 1, the summary will be reported every FRFREQ cycles
+      whether an element fails that cycle or not, provided some element has failed since the last summary
+      report. Individual element failure is still reported as it occurs.
+  - name: MINFO
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Output penetration information for mortar contact after each implicit step, not applicable
+      in explicit analysis.
+
+      EQ.0: No information
+
+      EQ.1: Penetrations reported for each contact interface'
+  - name: SOLSIG
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    desc: "Flag to extrapolate stresses and other history variables for multi-integration point solids\
+      \ from integration points to nodes.   These extrapolated nodal values replace the integration point\
+      \ values normally stored in d3plot.  When a nonzero SOLSIG is invoked, NINTSLD in *DATABASE_EXTENT_BINARY\
+      \ should be set to 8 as any other value of NINTSLD will result in only one value being reported\
+      \ for each element.  Supported solid formulations are: -1, -2, 2, 3, 4, 18, 16, 17, and 23.\nEQ.0:\t\
+      No extrapolation.\nEQ.1:\tExtrapolate the stress for linear materials only.\nEQ.2:\tExtrapolate\
+      \ the stress if plastic strain is zero.\nEQ.3:\tExtrapolate the stress always.\nEQ.4:\tExtrapolate\
+      \ all history variables."
+  - name: MSGFLG
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Option for printing detail message rto d3msg\nEQ.0:\tNo detail message\nEQ.1:\tPrint detail\
+      \ message to d3msg at the termination time"
+  - name: CDETOL
+    type: F
+    width: 10
+    position: 60
+    default: '10.0'
+    desc: Tolerance for output of *DEFINE_CURVE discretization warnings.  After each curve is discretized,
+      the resulting curve is evaluated at each of the original definition points, and the values compared.  A
+      warning will be issued for any curve where this comparison results in an error of more than CDETOL/100*M,
+      where the curve specific value M is computed as the median of the absolute values of the non-zero
+      curve values.
+- card: '4'
+  fields:
+  - name: PHSCHNG
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Message to messag file when materials 216, 217, and 218 change phase..\n\tEQ.0: (default) no\
+      \ message.\n\tEQ.1: The time and element ID are written.."
+  - name: DEMDEN
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Output DEM density data to d3plot database..\n\tEQ.0: (default) no output.\n\tEQ.1: output\
+      \ data."
+  - name: ICRFILE
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Flag to output node sets and element sets used in computing secforc data; see *DATABASE_CROSS_SECTION_OPTION\
+      \ and *DATABASE_SECFORC.  These sets are written in keyword format (*SET_...) and thus can be displayed\
+      \ using LS-PrePost.  The assigned set IDs are the same as the ID of the cross-section.\nEQ.0:\t\
+      Do not write sets (default).\nEQ.1:\tWrite a separate file for each cross-section called cross_section_#\
+      \ where # is the cross-section ID.  \nEQ.2:\tWrite sets for all cross-sections to a file called\
+      \ cross_sections"
+  - name: SPC2BND
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: "converts all constraints on MAT_RIGID (see CMO, CON1, CON2)\n to corresponding BOUNDARY_PRESCRIBED_MOTION_RIGID\
+      \ with a zero curve,\n which allows the reaction force associated with this constraint to be monitored\
+      \ in bndout"
+  - name: PENOUT
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: "Flag to output contact penetration to sleout (binout format only) and d3plot for Mortar contact.\
+      \ \nIn sleout the maximum absolute and/or relative penetration per interface is output, in magnutide\
+      \ only.\n In d3plot a nodal vector field is output for absolute and/or relative penetration, respectively,\
+      \ \neach giving the maximum penetration (magnitude and direction) for all nodes in any sliding interface.\n\
+      \ See also NPEN on *DATABASE_EXTENT_INTFOR.\nEQ.0:\tDo not output.\nGE.1 : Output absolute penetration.\n\
+      GE.2 : Output relative penetration."
+  - name: SHLSIG
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: extrapolation/or not of stresses from integration points to the "corners" of thin shells.
+  - name: HISNOUT
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Flag to invoke output of extra history variable names. Usually, the extra history variables\
+      \ of material models are given as just numbers. The corresponding meaning of these variables can\
+      \ be determined, for example, using this website: www.dynasupport.com/howtos/material/history-variables.\
+      \  As an alternative, this new option allows the output of those names to some files, listed for\
+      \ each part separately. The number of supported material models is continuously increasing.\nEQ.0:\t\
+      No output(default)\nEQ.1 : Information written to d3hsp\nEQ.2 : Information written to d3hsp and\
+      \ XML file hisnames.xml"
+  - name: ENGOUT
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    desc: "Flag to output contact sliding energy densities to d3plot for Mortar contact.\n If set to 1,\
+      \ a nodal scalar field is output giving the minimum sliding energy density for each node in any\
+      \ sliding interface.\n See also NENG on *DATABASE_EXTENT_INTFOR"
+- card: '5'
+  fields:
+  - name: INSF
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag to invoke output of *SET_NODE data:\n\tEQ.0:\tno output (default)\n\tEQ.1:\tinformation\
+      \ written to file. See Remark 1."
+  - name: ISOLSF
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag to invoke output of *SET_SOLID data:\n\tEQ.0:\tno output (default).\nEQ.1:\tinformation\
+      \ written to file. See Remark 1."
+  - name: IBSF
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag to invoke output of *SET_BEAM data:\n\tEQ.0:\tno output (default)\n\tEQ.1:\tinformation\
+      \ written to file. See Remark 1."
+  - name: ISSF
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag to invoke output of *SET_SHELL data:\n\tEQ.0:\tno output (default)\n\tEQ.1:\tinformation\
+      \ written to file. See Remark 1."
+  - name: MLKBAG
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag to invoke output of accumulated airbag mass leakage: \nEQ.0: airbag mass leakage rate\
+      \ is output(default)\nEQ.1 : accumulated airbag mass leakage is output.."
+remarks: ''
+related:
+- '*BOUNDARY_PRE'
+- '*CONSTRAINED'
+- '*CONTACT'
+- '*CONTROL'
+- '*CONTROL_TIMESTEP'
+- '*DATABASE_CROSS_SECTION'
+- '*DATABASE_CROSS_SECTION_OPTION'
+- '*DATABASE_EXTENT_BINARY'
+- '*DATABASE_EXTENT_INTFOR'
+- '*DATABASE_GLSTAT'
+- '*DATABASE_SECFORC'
+- '*DEFINE_CURVE'
+- '*ELEMENT_MASS_PART'
+- '*INTERFACE_SSI'
+- '*INTERFACE_SSI_AUX'
+- '*MAT_RIGID'
+- '*PART'
+- '*SET_'
+- '*SET_BEAM'
+- '*SET_NODE'
+- '*SET_SHELL'
+- '*SET_SOLID'

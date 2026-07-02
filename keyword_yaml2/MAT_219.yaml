@@ -1,0 +1,435 @@
+keyword: '*MAT_219'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number or label must be specified.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: EA
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: ' Young''s modulus in a-direction = Modulus along the direction of fibers.'
+  - name: EB
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: ' Young''s modulus in b-direction = Modulus transverse to fibers.'
+  - name: '-'
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: ' -.'
+  - name: PRBA
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: ' Poisson''s ratio, ba (minor in-plane Poisson''s ratio).'
+  - name: '-'
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: ' -.'
+  - name: PRCB
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: ' Poisson''s ratio, cb (Poisson''s ratio in the plane of isotropy).'
+- card: '2'
+  fields:
+  - name: GAB
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Shear modulus, ab (in-plane shear modulus).
+  - name: '-'
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: -.
+  - name: '-'
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: ' -.'
+  - name: NLAYER
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: ' Number of layers in the sub-laminate excluding symmetry.'
+  - name: R1
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: ' Non-local averaging radius.'
+  - name: R2
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: ' Currently not used.'
+  - name: NFREQ
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: " Number of time steps between update of neighbor list for nonlocal smoothing.\n\tEQ.0: Do only\
+      \ one search at the start of the calculation."
+- card: '3'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Coordinates of point p for AOPT = 1 and 4.
+  - name: YP
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Coordinates of point p for AOPT = 1 and 4.
+  - name: ZP
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: ' Coordinates of point p for AOPT = 1 and 4.'
+  - name: A1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: ' Components of vector a for AOPT = 2.'
+  - name: A2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: ' Components of vector a for AOPT = 2.'
+  - name: A3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: ' Components of vector a for AOPT = 2.'
+  - name: AOPT
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: "Material axes option (see MAT_OPTIONTROPIC_ELASTIC, particularly the Material Directions section,\
+      \ for details):\nEQ.0.0:\tLocally orthotropic with material axes determined by element nodes 1,\
+      \ 2,and 4, as with* DEFINE_COORDINATE_NODES.For shells only, the material axes are then rotated\
+      \ about the normal vector to the surface of the shell by the angle BETA.\nEQ.1.0 : Locally orthotropic\
+      \ with material axes determined by a point, P, in spaceand the global location of the element center;\
+      \ this is the a - direction.This option is for solid elements only.\nEQ.2.0:\tGlobally orthotropic\
+      \ with material axes determined by vectors defined below, as with* DEFINE_COORDINATE_VECTOR\nEQ.3.0\
+      \ : Locally orthotropic material axes determined by a vector v and the normal vector to the plane\
+      \ of the element.The plane of a solid element is the midsurface between the inner surface and outer\
+      \ surface defined by the first four nodes and the last four nodes of the connectivity of the element,\
+      \ respectively.Thus, for solid elements, AOPT = 3 is only available for hexahedrons.a is determined\
+      \ by taking the cross product of v with the normal vector, b is determined by taking the cross product\
+      \ of the normal vector with a,and c is the normal vector.Then aand b are rotated about c by an angle\
+      \ BETA.BETA may be set in the keyword input for the element or in the input for this keyword.Note\
+      \ that for solids, the material axes may be switched depending on the choice of MACF.The switch\
+      \ may occur before or after applying BETA depending on the value of MACF.\nEQ.4.0 : Locally orthotropic\
+      \ in a cylindrical coordinate system with the material axes determined by a vector v,and an originating\
+      \ point, P, which define the centerline axis.This option is for solid elements only.\nLT.0.0 : The\
+      \ absolute value of AOPT is a coordinate system ID number(CID on * DEFINE_COORDINATE_OPTION)."
+- card: '4'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Components of vector v for AOPT = 3 and 4.
+  - name: V2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Components of vector v for AOPT = 3 and 4.
+  - name: V3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: ' Components of vector v for AOPT = 3 and 4.'
+  - name: D1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: ' Components of vector d for AOPT = 2.'
+  - name: D2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: ' Components of vector d for AOPT = 2.'
+  - name: D3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: ' Components of vector d for AOPT = 2.'
+  - name: BETA
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: ' Material angle in degrees for AOPT = 3, may be overridden on the element card, see *ELEMENT_SHELL_BETA
+      or *ELEMENT_SOLID_ORTHO.'
+  - name: MACF
+    type: F
+    width: 10
+    position: 70
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '-2'
+    - '-3'
+    - '-4'
+    desc: "Material axes change flag for solid elements:\nEQ. - 4:\tSwitch material axes b and c before\
+      \ BETA rotation\nEQ. - 3 : Switch material axes a and c before BETA rotation\nEQ. - 2 : Switch material\
+      \ axes a and b before BETA rotation\nEQ.1 : No change, default\nEQ.2 : Switch material axes a and\
+      \ b after BETA rotation\nEQ.3 : Switch material axes a and c after BETA rotation\nEQ.4 : Switch\
+      \ material axes b and c after BETA rotation\nFigure Error!Reference source not found.indicates when\
+      \ LS - DYNA applies MACF during the process to obtain the final material axes.If BETA on * ELEMENT_SOLID_{OPTION}\
+      \ is defined, then that BETA is used for the rotation for all AOPT options.Otherwise, if AOPT =\
+      \ 3, the BETA input on Card 6 rotates the axes.For all other values of AOPT, the material axes will\
+      \ be switched as specified by MACF, but no BETA rotation will be performed."
+- card: '5'
+  fields:
+  - name: ANGLE1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Rotation angle in degrees of layers with respect to the material axes. Input one for each layer.
+  - name: ANGLE2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Rotation angle in degrees of layers with respect to the material axes. Input one for each layer.
+  - name: ANGLE3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: ' Rotation angle in degrees of layers with respect to the material axes. Input one for each
+      layer.'
+  - name: ANGLE4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: ' Rotation angle in degrees of layers with respect to the material axes. Input one for each
+      layer.'
+  - name: ANGLE5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: ' Rotation angle in degrees of layers with respect to the material axes. Input one for each
+      layer.'
+  - name: ANGLE6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: ' Rotation angle in degrees of layers with respect to the material axes. Input one for each
+      layer.'
+  - name: ANGLE7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: ' Rotation angle in degrees of layers with respect to the material axes. Input one for each
+      layer.'
+  - name: ANGLE8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: ' Rotation angle in degrees of layers with respect to the material axes. Input one for each
+      layer.'
+- card: '6'
+  fields:
+  - name: IMATT
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Initiation strain for damage in matrix (transverse) under tensile condition.
+  - name: IFIBT
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Initiation strain for damage in the fiber (longitudinal) under tensile condition.
+  - name: ILOCT
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: " Initiation strain for the anti-locking mechanism. This parameter should be\n\tequal to the\
+      \ saturation strain for the fiber damage mechanism under tensile condition."
+  - name: IDELT
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: ' Not working in the current version. Can be used for visualization purpose only.'
+  - name: SMATT
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: ' Saturation strain for damage in matrix (transverse) under tensile condition.'
+  - name: SFIBT
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: ' Saturation strain for damage in the fiber (longitudinal) under tensile condition..'
+  - name: SLOCT
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: " Saturation strain for the anti-locking mechanism under tensile condition.\n\tThe recommended\
+      \ value for this parameter is (ILOCT+0.02)."
+  - name: SDELT
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: ' Not working in the current version. Can be used for visualization purpose only.'
+- card: '7'
+  fields:
+  - name: IMATC
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Initiation strain for damage in matrix (transverse) under compressive condition.
+  - name: IFIBC
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Initiation strain for damage in the fiber (longitudinal) under compressive condition.
+  - name: ILOCC
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: " Initiation strain for the anti-locking mechanism. This parameter should be \nequal to the\
+      \ saturation strain for the fiber damage mechanism under compressive condition."
+  - name: IDELC
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: ' Initiation strain for delamination. Not working in the current version. Can be used for visualization
+      purpose only.'
+  - name: SMATC
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: ' Saturation strain for damage in matrix (transverse) under compressive condition.'
+  - name: SFIBC
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: ' Saturation strain for damage in the fiber (longitudinal) under compressive condition.'
+  - name: SLOCC
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: "Saturation strain for the anti-locking mechanism under compressive condition.\n\tThe recommended\
+      \ value for this parameter is (ILOCC+0.02)."
+  - name: SDELC
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: ' Delamination strain. Not working in the current version. Can be used for visualization purpose
+      only.'
+- card: '8'
+  fields:
+  - name: ERODE
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Erosion Flag (see remarks)\n\tEQ.0: Erosion is turned off.\n\tEQ.1: Non-local strain based\
+      \ erosion criterion.\n\tEQ.2: Local strain based erosion criterion.\n\tEQ.3: Use both ERODE = 1\
+      \ and ERODE = 2 criteria."
+  - name: ERPAR1
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: "The erosion parameter #1 used in ERODE types 1 and 3. ERPAR1>=1.0\tand the recommended value\
+      \ is ERPAR1 = 1.2."
+  - name: ERPAR2
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: " The erosion parameter #2 used in ERODE types 2 and 3. The recommended\n value is five times\
+      \ SLOC defined in cards 7 and 8."
+  - name: RESIDS
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: ' Residual strength for layer damage.'
+remarks: ''
+related:
+- '*DATABASE_EX'
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_SHELL_BETA'
+- '*ELEMENT_SOLID_ORTHO'
+- '*MAT_CODAM2'

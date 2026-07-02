@@ -1,0 +1,93 @@
+keyword: '*CONSTRAINED_JOINT_PULLEY'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: N1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Node 1, in rigid body A.
+    link: '*NODE'
+  - name: N2
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Node 2, in rigid body B.
+    link: '*NODE'
+  - name: N3
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Node 3, in rigid body A.
+    link: '*NODE'
+  - name: N4
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Node 4, in rigid body B.
+    link: '*NODE'
+  - name: N5
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Node 5, in rigid body A.
+    link: '*NODE'
+  - name: N6
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Node 6, in rigid body B.
+    link: '*NODE'
+  - name: RPS
+    type: F
+    width: 10
+    position: 60
+    default: '1.0'
+    desc: Relative penalty stiffness (default=1.0).
+  - name: DAMP
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: Not to be defined.
+- card: '2'
+  fields:
+  - name: PARM
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Define the ratio R2/R1.
+  - name: LCID
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Not to be defined.
+    link: '*DEFINE_CURVE'
+  - name: TYPE
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: Not to be defined.
+  - name: R1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Radius, R_1, for the gear and pulley joint type.  If undefined, nodal points 5 and 6 are assumed
+      to be on the outer radius. The values of R1 and R2 affect the outputted reaction forces. The forces
+      are calculated from the moments by dividing them by the radii.
+remarks: ''
+related:
+- '*DEFINE_CURVE'
+- '*NODE'

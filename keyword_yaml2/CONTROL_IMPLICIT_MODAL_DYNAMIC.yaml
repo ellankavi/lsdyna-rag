@@ -1,0 +1,116 @@
+keyword: '*CONTROL_IMPLICIT_MODAL_DYNAMIC'
+source: pydyna+manual
+purpose: Activate implicit modal dynamic analysis. Eigenmodes are used to linearize the model by projecting
+  the model onto the space defined by the eigenmodes. The eigenmodes can be computed or read from a file.
+  All or some of the modes can be used in the linearization. Modal damping can be applied.
+cards:
+- card: '1'
+  fields:
+  - name: MDFLAG
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Modal Dynamic flag\nEQ.0: no modal dynamic analysis\nEQ.1: perform modal dynamic analysis.\n\
+      EQ.2:\tperform modal dynamic analysis with prescribed motion constraints on the constraint modes\
+      \ input with Card 3.  See Remark 7"
+  - name: ZETA
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Modal Dynamic damping constant.
+  - name: MD_STRS
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Calculate modal dynamic stress.
+  - name: DTOUT
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Modal dynamics output interval.
+  - name: INTEG
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Integration method\nEQ.0:\tdefaults to 1.\nEQ.1:\tperform modal dynamic analysis with explicit\
+      \ time integration.\nEQ.2:\tperform modal dynamic analysis with implicit time integration.."
+  - name: NSID
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: The node set ID of the nodes in the modal model that are subjected to loads. If the set is not
+      specified, then the forces are summed over all the nodes, and that is usually much more expensive
+      than summing over only those subjected to a load..
+    link: '*SET_NODE'
+- card: '2'
+  fields:
+  - name: FILENAME
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: "If specified the eigenmodes are read from the specified file. Otherwise\n\tthe eigenmodes are\
+      \ computed as specified on *CONTROL_IMPLICIT_\tEIGENVALUE."
+- card: '3'
+  fields:
+  - name: FILENAME2
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: "If specified the eigenmodes are read from the specified file. Otherwise\n\tthe eigenmodes are\
+      \ computed as specified on *CONTROL_IMPLICIT_\tEIGENVALUE."
+remarks: 1. Modal Dynamics. Modal Dynamic uses the space spanned by the eigenmodes of the generalized
+  eigenvalue problem Kφi= λiMφi. The matrix of eigenmodes, Φ, diagonalizes K and M ΦTKΦ= Λ and ΦTMΦ= I.
+  Multiplication by Φ changes coordinates from amplitude space to displacement space as u= Φa , where
+  a is a vector of modal amplitudes. The equations of motion, Mün+1 + KΔu= F(xn) , when multiplied on
+  the left by φT and substituting u= Φa become the linearized equations of motion in its spectral form
+  as Iän+1 + Λ(Δa) = ΦTF(xn). The modal damping features adds a velocity dependent damping term, Iän+1
+  + 2Zȧn+ Λ(Δa) = ΦTF(xn) , where Zii= ζiωi, ωi= √λi, and each ζi is a user specified damping coefficient.
+  The matrices in the reduced equations are diagonal and constant. So Modal Dynamics can quickly compute
+  the acceleration of the amplitudes and hence the motion of the model. But the motion is restricted to
+  the space spanned by the eigenmodes. 2. Eigenmodes. Eigenmodes are either computed based on *CONTROL_IM-
+  PLICIT_EIGENVALUE or read from file FILENAME. By default, all modes are used in the projection. Selected
+  modes can be specified via *CONTROL_IM- PLICIT_MODAL_DYNAMIC_MODE to reduce the size of the projection.
+  3. Stress Output. Stresses are computed only for linear shell formulation 18 and linear solid formulation
+  18. 4. Modal Damping. Modal damping on all modes can be specified using ZETA. More options for specifying
+  modal damping can be found on *CONTROL_IM- PLICIT_MODAL_DYNAMIC_DAMPING. 5. Similar Keywords. Using
+  MDFLAG = 1, ZETA = 0.0, and FILENAME = " " is the same as using IMASS = 2 with *CONTROL_IMPLICIT_DYNAMICS.
+  Using MDFLAG = 1, ZETA = 0.0 and FILENAME = d3eigv is the same as IMASS = 3. The new keywords *CONTROL_IMPLICIT_MODAL_DYNAM-
+  IC_MODE and *CONTROL_IMPLICIT_MODAL_DYNAMIC_DAMPING provide additional user options for mode selection
+  and modal damping. 6. Time Integration Method. When INTEG is set to 2, the implicit Newmark time integration
+  method is used instead of the explicit central difference method, and the time step size is taken from
+  the *CONTROL_IMPLICIT_GENERAL input. The integration parameters are taken from the *CONTROL_IMPLICIT_-
+  DYNAMICS input. If they are not specified, the default values of GAMMA and BETA are used. This option
+  permits a time steps size limited only by the accuracy requirements of the user. 7. Prescribed Motion
+  Constraints. To apply prescribed motion constraints in global coordinates at specified nodes, the user
+  must first use *CONTROL_IM- PLICIT_MODES to compute constraint modes for these nodes for this model.
+  The resulting d3mode file is then input as FILENAME2. The computation of the constraint modes must be
+  performed separately from the computation of the eigenmodes specified in file FILENAME. The prescribed
+  motion constraint (*BOUNDARY_PRESCRIBED_MOTION) should only be present in the execution with *CONTROL_IMPLICIT_MODAL_DYNAMIC
+  and should not be present during the computation of the eigenmodes or the constraint modes. Any prescribed
+  motion constraints on any node not in the constraint mode set will be ignored.
+related:
+- '*BOUNDARY_PRESCRIBED_MOTION'
+- '*CONTROL_IM'
+- '*CONTROL_IMPLICIT_'
+- '*CONTROL_IMPLICIT_DYNAMICS'
+- '*CONTROL_IMPLICIT_EIGENVALUE'
+- '*CONTROL_IMPLICIT_GENERAL'
+- '*CONTROL_IMPLICIT_MODAL_DYNAM'
+- '*CONTROL_IMPLICIT_MODAL_DYNAMIC_DAMPING'
+- '*SET_NODE'

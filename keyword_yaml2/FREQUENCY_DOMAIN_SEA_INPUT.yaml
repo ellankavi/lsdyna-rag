@@ -1,0 +1,65 @@
+keyword: '*FREQUENCY_DOMAIN_SEA_INPUT'
+source: pydyna+manual
+purpose: Define input power for a subsystem in SEA model.
+cards:
+- card: '1'
+  fields:
+  - name: SUBID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Subsystem ID.
+  - name: SUBTYP
+    type: I
+    width: 10
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: "Subsystem type\n\tEQ.1: plate\n\tEQ.2: cavity\n\tEQ.3: beam."
+  - name: LOADTYP
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    desc: "Input power type:\n\tEQ.0: power\n\tEQ.1: force\n\tEQ.2: velocity\n\tEQ.3: pressure.\nEQ.4:\t\
+      bending wave power for plate\nEQ.5:\tshear wave power for plate"
+- card: '2'
+  fields:
+  - name: BWAVE
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Input power value for bending wave.
+  - name: LWAVE
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Input power value for longitudinal wave.
+  - name: SWAVE
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Input power value for shear wave.
+  - name: TWAVE
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Input power value for shear wave.
+remarks: 1. Input power in torsional wave. TWAVE (input power in torsional wave) is not required for plate
+  and cavity subsystems (SUBTYP = 1 or 2).
+related: []

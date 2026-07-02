@@ -1,0 +1,243 @@
+keyword: '*LOAD_HEAT_EXOTHERMIC_REACTION'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: HSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Heat Source ID.
+  - name: STYPE
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: 'Heat Source model type:
+
+      EQ.0 or EQ 1 : heat source defined by NREL''s 4 - Equation model.See Remark 1.
+
+      EQ.2 : heat source defined by 1 - Equation model.See Remark 2.'
+  - name: NSID
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Node Set ID.
+    link: '*SET_NODE'
+  - name: BT
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Birth time for application of heat source term.
+  - name: DT
+    type: F
+    width: 10
+    position: 40
+    default: 1.E16
+    desc: Death time for application of heat source term.
+  - name: TMIN
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Minimum temperature before heat source activation is triggered.
+  - name: TMAX
+    type: F
+    width: 10
+    position: 60
+    default: 1.E16
+    desc: Maximum temperature before heat source activation is triggered.
+  - name: TOFF
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: Option offset for temperature used in heat source calculation.
+- card: '2'
+  fields:
+  - name: CSEI0
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Initial concentration of Solid Electrolyte Interphase (SEI)
+  - name: ASEI
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: SEI-decomposition frequency factor.
+  - name: EASEI
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: SEI-decomposition activation energy.
+  - name: MSEI
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Reaction order for CSEI.
+  - name: HSEI
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: SEI-decomposition heat release.
+  - name: WC
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Specific carbon content in jellyroll.
+  - name: '-'
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+  - name: RU
+    type: F
+    width: 10
+    position: 70
+    default: '8.314'
+    desc: Reaction constant.
+- card: '3'
+  fields:
+  - name: CNE0
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Initial concentration value of NE
+  - name: ANE
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Negative Solvent frequency factor.
+  - name: EANE
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Negative Solvent Activation Energy.
+  - name: MNE
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Reaction order for CNE.
+  - name: HNE
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Negative Solvent Heat release.
+  - name: WCNE
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Specific carbon content in jellyroll.
+  - name: TSEI0
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Initial value of TSEI.
+  - name: TSEIR
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: Reference TSEI value.
+- card: '4'
+  fields:
+  - name: ALPHA0
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Initial value of alfa.
+  - name: APE
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Positive solvent frequency factor.
+  - name: EAPE
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Positive solvent activation energy.
+  - name: MPEP1
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Reaction order for alfa.
+  - name: HPE
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Positive solvent heat release.
+  - name: WPE
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Specific positive active content.
+  - name: MPEP2
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Reaction order for (1-ALFA).
+- card: '5'
+  fields:
+  - name: CE0
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Initial concentration value of CE.
+  - name: AE
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Electrolyte decomposition frequency factor.
+  - name: EAE
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Electrolyte activation energy.
+  - name: ME
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Reaction order for CE.
+  - name: HE
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Electrolyte decomposition heat release.
+  - name: WE
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Specific Electrolyte content.
+remarks: ''
+related:
+- '*SET_NODE'

@@ -1,0 +1,181 @@
+keyword: '*MAT_GENERAL_VISCOELASTIC_MOISTURE'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: BULK
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Elastic bulk modulus.
+  - name: PCF
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Tensile pressure elimination flag for solid elements only. If set to unity tensile pressures
+      are set to zero.
+  - name: EF
+    type: F
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: Elastic flag (if equal 1, the layer is elastic. If 0 the layer is viscoelastic).
+  - name: TREF
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Reference temperature for shift function (must be greater than zero).
+  - name: A
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Coefficient for the Arrhenius and the Williams-Landau-Ferry shift function.
+  - name: B
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Coefficient for Williams-Landau-Ferry shift function.
+- card: '2'
+  fields:
+  - name: LCID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Load curve ID for deviatoric behavior if constants, Gi , and bi are determined via a least squares
+      fit.
+    link: '*DEFINE_CURVE'
+  - name: NT
+    type: I
+    width: 10
+    position: 10
+    default: '6'
+    desc: Number of terms in shear fit (default = 6). Currently, the maximum number is set to 6.
+  - name: BSTART
+    type: F
+    width: 10
+    position: 20
+    default: '0.01'
+    desc: In the fit, beta-1 is set to zero, beta-2 is set to BSTART, beta-3 is 10 times beta-2, beta-4
+      is 100 times greater than beta-3 , and so on (default = 0.01).
+  - name: TRAMP
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Optional ramp time for loading.
+  - name: LCIDK
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Load curve ID for bulk behavior if constants, Ki , and beta-ki are determined via a least squares
+      fit.
+    link: '*DEFINE_CURVE'
+  - name: NTK
+    type: I
+    width: 10
+    position: 50
+    default: '6'
+    desc: Number of terms desired in bulk fit (default = 6). Currently, the maximum number is set to 18.
+  - name: BSTARTK
+    type: F
+    width: 10
+    position: 60
+    default: '0.01'
+    desc: In the fit, beta-k1 is set to zero, beta-k2 is set to BSTARTK, beta-k3 is 10 times beta-k2,
+      beta-k4 is 100 times greater than beta-k3 , and so on (default =0.01)
+  - name: TRAMPK
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Optional ramp time for bulk loading.
+- card: '3'
+  fields:
+  - name: MO
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Initial moisture, M_0. Defaults to zero
+  - name: ALPHA
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: "Specifies α as a function of moisture.\nGT.0.0:\tSpecifies a curve ID.\nLT.0.0 : Specifies\
+      \ the negative of a constant value."
+  - name: BETA
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: "Specifies β as a function of moisture.\nGT.0.0:\tSpecifies a curve ID.\nLT.0.0 : Specifies\
+      \ the negative of a constant value."
+  - name: GAMMA
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: "Specifies γ as a function of moisture.\nGT.0.0:\tSpecifies a curve ID.\nLT.0.0 : Specifies\
+      \ the negative of a constant value"
+  - name: MST
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: "Moisture, M. If the moisture is 0.0, the moisture option is disabled.\nGT.0.0:\tSpecifies a\
+      \ curve ID giving moisture as a function of time.\nLT.0.0 : Specifies the negative of a constant\
+      \ value of moisture"
+- card: '4'
+  fields:
+  - name: GI
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Optional shear relaxation modulus for the ith term. Define up to six cards. Define only, if
+      card 2 is blank.
+  - name: BETAI
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Optional shear decay constant for the ith term.
+  - name: KI
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Optional bulk relaxation modulus for the ith term.
+  - name: BETAKI
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Optional bulk decay constant for the ith term.
+remarks: ''
+related:
+- '*DEFINE_CURVE'

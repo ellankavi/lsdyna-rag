@@ -1,0 +1,380 @@
+keyword: '*CONTROLLER_PLANT'
+source: pydyna+manual
+purpose: 'Perform model order reduction for linear systems, and export the reduced matrices into the state
+  space format Ẋ = AX+ Bu, Y= CX+ Du. Matrices A, B, C, D can be written in specified file format, such
+  as SCILAB, LSDYNA, MATLAB. The feature is currently working in the double precision and SMP version.
+  Two methods are provided for the model order reduction: modal truncation and Krylov subspace method.
+  The modal truncation method is based on the truncated modes, i.e., eigen vectors, which carry more physical
+  meaning. The Krylov subspace method matches moments of transfer functions to ensure the reduced system
+  has similar response as the original one. For both methods, necessary *CONTROL_IMPLICIT cards are required.'
+cards:
+- card: '1'
+  fields:
+  - name: PLNTID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Plant ID
+  - name: NIN
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Number of input DOFs, such as nodal force or voltage. If all nodes within a set share a single
+      input variable, together they account for one DOF. For example, all nodes within a set share a single
+      input voltage for a piezo actuator.
+  - name: NOUT
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Number of output DOFs, such as nodal displacement or voltage. Note that the same node velocity
+      will be automatically exported as well
+  - name: NMODE
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Number of modes for the modal truncation, or number of base vectors for the Krylov method. If
+      zero, all active DOFs will be used (not recommended). The reduced system will have a dimension of
+      2NMODE for the modal truncation method, and NMODE for the Krylov method
+  - name: MTXQ
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Q matrix for linear-quadratic-regular (LQR) method (unused currently)
+  - name: MTXR
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: R matrix for linear-quadratic-regular (LQR) method (unused currently)
+  - name: MOPT
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: "Modal order reduction method (see Remark 1):\nEQ.0:\tModal truncation method\nEQ.1 : Krylov\
+      \ subspace method"
+  - name: '-'
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: UNUSED
+- card: '2'
+  fields:
+  - name: FSCILAB
+    type: A
+    width: 20
+    position: 0
+    default: none
+    desc: File name in LSDYNA format “SCI”. If specified, the reduced matrices will be written accordingly.
+      If left blank, no such file will be generated.
+  - name: FLSDYNA
+    type: A
+    width: 20
+    position: 20
+    default: none
+    desc: File name in LS-DYNA format .k. If specified, the reduced matrices will be written accordingly.
+      If left blank, no such file will be generated
+  - name: FMATLAB
+    type: A
+    width: 20
+    position: 40
+    default: none
+    desc: File name in MATLAB format .m. If specified, the reduced matrices will be written accordingly.
+      If left blank, no such file will be generated.
+  - name: ''
+    type: A
+    width: 20
+    position: 60
+    default: none
+- card: '3'
+  fields:
+  - name: NODI1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "Node or node set index for the input channel. \n GT.0:Nnode index \n LT.0:Node set index, within\
+      \ which all nodes share the same input variable, e.g., force, voltage, see Remark 2 below."
+  - name: DOFI1
+    type: I
+    width: 10
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '7'
+    desc: "Degree-of-freedom for input:\nEQ.1:\tNodal force in the x - direction, f_x\nEQ.2 : Nodal force\
+      \ in the y - direction, f_y\nEQ.3 : Nodal force in the z - direction, f_z\nEQ.7 : Voltage if piezoelectric\
+      \ materials are defined.See Remark 2."
+  - name: NODI2
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "Node or node set index for the input channel. \n GT.0:Nnode index \n LT.0:Node set index, within\
+      \ which all nodes share the same input variable, e.g., force, voltage, see Remark 2 below."
+  - name: DOFI2
+    type: I
+    width: 10
+    position: 30
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '7'
+    desc: "Degree-of-freedom for input:\nEQ.1:\tNodal force in the x - direction, f_x\nEQ.2 : Nodal force\
+      \ in the y - direction, f_y\nEQ.3 : Nodal force in the z - direction, f_z\nEQ.7 : Voltage if piezoelectric\
+      \ materials are defined.See Remark 2."
+  - name: NODI3
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: "Node or node set index for the input channel. \n GT.0:Nnode index \n LT.0:Node set index, within\
+      \ which all nodes share the same input variable, e.g., force, voltage, see Remark 2 below."
+  - name: DOFI3
+    type: I
+    width: 10
+    position: 50
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '7'
+    desc: "Degree-of-freedom for input:\nEQ.1:\tNodal force in the x - direction, f_x\nEQ.2 : Nodal force\
+      \ in the y - direction, f_y\nEQ.3 : Nodal force in the z - direction, f_z\nEQ.7 : Voltage if piezoelectric\
+      \ materials are defined.See Remark 2."
+  - name: NODI4
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: "Node or node set index for the input channel. \n GT.0:Nnode index \n LT.0:Node set index, within\
+      \ which all nodes share the same input variable, e.g., force, voltage, see Remark 2 below."
+  - name: DOFI4
+    type: I
+    width: 10
+    position: 70
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '7'
+    desc: "Degree-of-freedom for input:\nEQ.1:\tNodal force in the x - direction, f_x\nEQ.2 : Nodal force\
+      \ in the y - direction, f_y\nEQ.3 : Nodal force in the z - direction, f_z\nEQ.7 : Voltage if piezoelectric\
+      \ materials are defined.See Remark 2."
+- card: '4'
+  fields:
+  - name: NODO1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Node index for output
+  - name: DOFO1
+    type: I
+    width: 10
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '7'
+    desc: "Degree-of-freedom for output:\nEQ.1:\tDisplacement along the x - direction\nEQ.2 : Displacement\
+      \ along the y - direction\nEQ.3 : Displacement along the z - direction\nEQ.7 : Voltage output if\
+      \ piezoelectric materials are defined."
+  - name: NODO2
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Node index for output
+  - name: DOFO2
+    type: I
+    width: 10
+    position: 30
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '7'
+    desc: "Degree-of-freedom for output:\nEQ.1:\tDisplacement along the x - direction\nEQ.2 : Displacement\
+      \ along the y - direction\nEQ.3 : Displacement along the z - direction\nEQ.7 : Voltage output if\
+      \ piezoelectric materials are defined."
+  - name: NODO3
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Node index for output
+  - name: DOFO3
+    type: I
+    width: 10
+    position: 50
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '7'
+    desc: "Degree-of-freedom for output:\nEQ.1:\tDisplacement along the x - direction\nEQ.2 : Displacement\
+      \ along the y - direction\nEQ.3 : Displacement along the z - direction\nEQ.7 : Voltage output if\
+      \ piezoelectric materials are defined."
+  - name: NODO4
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Node index for output
+  - name: DOFO4
+    type: I
+    width: 10
+    position: 70
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '7'
+    desc: "Degree-of-freedom for output:\nEQ.1:\tDisplacement along the x - direction\nEQ.2 : Displacement\
+      \ along the y - direction\nEQ.3 : Displacement along the z - direction\nEQ.7 : Voltage output if\
+      \ piezoelectric materials are defined."
+- card: '5'
+  fields:
+  - name: NFEQ
+    type: I
+    width: 10
+    position: 0
+    default: '1'
+    desc: Number of shifted frequencies to generate the Krylov base vectors. In most cases, a single frequency
+      at zero rad/s works. For the modal truncation method, just leave as it is.
+  - name: DEFTOL
+    type: F
+    width: 10
+    position: 10
+    default: '1.0e-9'
+    desc: Deflation tolerance for the Krylov method. The default value of 10E-9 works in most cases. For
+      the modal truncation method, just leave as it is.
+  - name: '-'
+    type: I
+    width: 10
+    position: 20
+    default: none
+  - name: '-'
+    type: I
+    width: 10
+    position: 30
+    default: none
+  - name: '-'
+    type: I
+    width: 10
+    position: 40
+    default: none
+  - name: '-'
+    type: I
+    width: 10
+    position: 50
+    default: none
+  - name: '-'
+    type: I
+    width: 10
+    position: 60
+    default: none
+  - name: '-'
+    type: I
+    width: 10
+    position: 70
+    default: none
+- card: '6'
+  fields:
+  - name: MOD1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: 'List all NMODE mode indexes for the modal truncation method, or NFEQ shifting frequencies (unit:
+      rad/s) for the Krylov method. The default setting of a single frequency at 0 rad/s works in most
+      Krylov cases.For the model truncation method, a negative MODx triggers mode generation between MODx-1
+      and -MODx, meaning all modes between MODx-1 and -MODx will be considered.'
+  - name: MOD2
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: 'List all NMODE mode indexes for the modal truncation method, or NFEQ shifting frequencies (unit:
+      rad/s) for the Krylov method. The default setting of a single frequency at 0 rad/s works in most
+      Krylov cases.For the model truncation method, a negative MODx triggers mode generation between MODx-1
+      and -MODx, meaning all modes between MODx-1 and -MODx will be considered.'
+  - name: MOD3
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: 'List all NMODE mode indexes for the modal truncation method, or NFEQ shifting frequencies (unit:
+      rad/s) for the Krylov method. The default setting of a single frequency at 0 rad/s works in most
+      Krylov cases.For the model truncation method, a negative MODx triggers mode generation between MODx-1
+      and -MODx, meaning all modes between MODx-1 and -MODx will be considered.'
+  - name: MOD4
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: 'List all NMODE mode indexes for the modal truncation method, or NFEQ shifting frequencies (unit:
+      rad/s) for the Krylov method. The default setting of a single frequency at 0 rad/s works in most
+      Krylov cases.For the model truncation method, a negative MODx triggers mode generation between MODx-1
+      and -MODx, meaning all modes between MODx-1 and -MODx will be considered.'
+  - name: MOD5
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: 'List all NMODE mode indexes for the modal truncation method, or NFEQ shifting frequencies (unit:
+      rad/s) for the Krylov method. The default setting of a single frequency at 0 rad/s works in most
+      Krylov cases.For the model truncation method, a negative MODx triggers mode generation between MODx-1
+      and -MODx, meaning all modes between MODx-1 and -MODx will be considered.'
+  - name: MOD6
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: 'List all NMODE mode indexes for the modal truncation method, or NFEQ shifting frequencies (unit:
+      rad/s) for the Krylov method. The default setting of a single frequency at 0 rad/s works in most
+      Krylov cases.For the model truncation method, a negative MODx triggers mode generation between MODx-1
+      and -MODx, meaning all modes between MODx-1 and -MODx will be considered.'
+  - name: MOD7
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: 'List all NMODE mode indexes for the modal truncation method, or NFEQ shifting frequencies (unit:
+      rad/s) for the Krylov method. The default setting of a single frequency at 0 rad/s works in most
+      Krylov cases.For the model truncation method, a negative MODx triggers mode generation between MODx-1
+      and -MODx, meaning all modes between MODx-1 and -MODx will be considered.'
+  - name: MOD8
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: 'List all NMODE mode indexes for the modal truncation method, or NFEQ shifting frequencies (unit:
+      rad/s) for the Krylov method. The default setting of a single frequency at 0 rad/s works in most
+      Krylov cases.For the model truncation method, a negative MODx triggers mode generation between MODx-1
+      and -MODx, meaning all modes between MODx-1 and -MODx will be considered.'
+remarks: 1. MOPT. If MOPT=0, the modal truncation method is selected to perform the model order reduction
+  based on the NMODE eigen vectors. Users need to define
+related:
+- '*CONTROLLER'
+- '*CONTROL_IMPLICIT_EIGENVALUE'
+- '*CONTROL_IMPLICIT_GENERAL'

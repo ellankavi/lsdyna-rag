@@ -1,0 +1,139 @@
+keyword: '*DEFINE_NURBS_CURVE'
+source: pydyna+manual
+purpose: Define a NURBS curve using a univariate knot vector, a control polygon, and optionally a set
+  of control weights. The knot vector defines the necessary shape functions and parameterizes the curve.
+  There is no limit on the size of the input data. Hence, the total number of keyword cards depends on
+  the parameters defined on the first card. The total number of cards is 1 + ceil[(N + P + 1) 8 ⁄ ] +
+  N, where N and P designate the number of control points forming the control polygon and the polynomial
+  degree, respectively.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Curve ID.
+  - name: N
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Number of control points.
+  - name: P
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Polynomial degree.
+  - name: ' '
+    type: I
+    width: 10
+    position: 30
+    default: none
+  - name: TYPE
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Coordinate type.
+
+      EQ.0:Spatial.
+
+      EQ.1:Parametric.'
+  - name: WFL
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag for user defined control weights.
+
+      EQ.0: Control weights are assumed to be uniform and positive.
+
+      EQ.1: Control weights are defined on the forth entry of cards B.'
+- card: '2'
+  fields:
+  - name: K1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Values of the univariate knot vector.
+  - name: K2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Values of the univariate knot vector.
+  - name: K3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Values of the univariate knot vector.
+  - name: K4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Values of the univariate knot vector.
+  - name: K5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Values of the univariate knot vector.
+  - name: K6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Values of the univariate knot vector.
+  - name: K7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Values of the univariate knot vector.
+  - name: K8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Values of the univariate knot vector.
+- card: '3'
+  fields:
+  - name: X
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Spatial coordinates in the global X direction.
+  - name: Y
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Spatial coordinates in the global Y direction.
+  - name: Z
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Spatial coordinates in the global Z direction.
+  - name: W
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Control weights.
+remarks: ''
+related:
+- '*ELEMENT_SHELL'

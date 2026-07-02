@@ -1,0 +1,420 @@
+keyword: '*MAT_263'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: E
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Young's modulus.
+  - name: PR
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Poisson’s ratio
+  - name: HR
+    type: F
+    width: 10
+    position: 40
+    default: '1.0'
+    options:
+    - '1.0'
+    - '2.0'
+    - '3.0'
+    - '4.0'
+    - '5.0'
+    - '6.0'
+    desc: "Hardening rules (see section Hardening laws below):\nEQ.1.0:\tLinear hardening(default)\nEQ.2.0\
+      \ : Exponential hardening(Swift)\nEQ.3.0 : Load curve\nEQ.4.0 : Exponential hardening(Voce)\nEQ.5.0\
+      \ : Exponential hardening(Gosh)\nEQ.6.0 : Exponential hardening(Hocken - Sherby) "
+  - name: P1
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: "Material parameter:\nHR.EQ.1.0:\tTangent modulus\nHR.EQ.2.0 : q, coefficient for exponential\
+      \ hardening law(Swift)\nHR.EQ.4.0 : a, coefficient for exponential hardening law(Voce)\nHR.EQ.5.0\
+      \ : q, coefficient for exponential hardening law(Gosh)\nHR.EQ.6.0 : a, coefficient for exponential\
+      \ hardening law(Hocket - Sherby) "
+  - name: P2
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: "Material parameter:\nHR.EQ.1.0:\tYield stress for the linear hardening law\nHR.EQ.2.0 : n,\
+      \ coefficient for (Swift) exponential hardening\nHR.EQ.4.0 : c, coefficient for exponential hardening\
+      \ law(Voce)\nHR.EQ.5.0 : n, coefficient for exponential hardening law(Gosh)\nHR.EQ.6.0 : c, coefficient\
+      \ for exponential hardening law(Hocket - Sherby) "
+  - name: ITER
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: "Iteration flag for speed:\nEQ.0.0:\tFully iterative\nEQ.1.0 : Fixed at three iterations.Generally,\
+      \ ITER = 0.0 is recommended.However, ITER = 1.0 is faster and may give acceptable results in most\
+      \ problems "
+- card: '2'
+  fields:
+  - name: AFR
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "Flag to use associated flow rule (AFR):\nEQ.0:\tUse non - AFR.\nEQ.1 : Use AFR. "
+  - name: NFUNC
+    type: I
+    width: 10
+    position: 10
+    default: '1'
+    desc: 'Number of Drucker function components. Currently NFUNC is always set to 1 '
+  - name: AOPT
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: "Material axes option (see MAT_OPTIONTROPIC_ELASTIC for more complete description).\nEQ.0.0:\t\
+      Locally orthotropic with material axes determined by element nodes.The shells only the material\
+      \ axes are rotated about the normal vector to the surface of the shell by the angle BETA.\nEQ.2.0\
+      \ : Globally orthotropic with material axes determined by vectors defined a and d defined below,\
+      \ as with* DEFINED_COORDINATE_VECTOR.\nEQ.3.0 : Locally orthotropic material axes determined by\
+      \ a vector v and the normal vector to the plane of the element.The plane of a solid element is the\
+      \ midsurface between the inner surface and outer surface defined by the first four nodes and the\
+      \ last four nodes of the connectivity of the element, respectively.Thus, for solid elements, AOPT\
+      \ = 3 is only available for hexahedrons.The material directions are determined as follows : a is\
+      \ the cross product of v with the normal vector, b is the cross product of the normal vector with\
+      \ a,and c is the normal vector.Then aand b are rotated about c by an angle BETA.BETA may be set\
+      \ in the keyword input for the element.\nLT.0.0 : The absolute value of AOPT is a coordinate system\
+      \ ID(CID on * DEFINE_COORDINATE_NODES, *DEFINE_COORDINATE_SYSTEM, or *DEFINE_COORDINATE_VECTOR)."
+  - name: '-'
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: ' '
+  - name: LCID
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: 'Load curve ID giving the hardening law for HR = 3 '
+    link: '*DEFINE_CURVE'
+  - name: E0
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: "Material parameter:\nHR.EQ.2.0:\tε_0, initial yield strain for exponential hardening law(Swift)\
+      \ (default = 0.0)\nHR.EQ.4.0 : b, coefficient for exponential hardening(Voce)\nHR.EQ.5.0 : ε_0,\
+      \ initial yield strain for exponential hardening(Gosh), Default = 0.0\nHR.EQ.6.0 : b, coefficient\
+      \ for exponential hardening law(Hocket - Sherby) "
+  - name: LCF
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: "Fracture curve:\nEQ.0:\tNo fracture curves(default)\nGT.0 : Load curve or table ID of customized\
+      \ fracture curve / surface.If referring to a load curve ID, the fracture curve is defined as effective\
+      \ plastic strain as a function of triaxiality.If referring to a table ID, for each load parameter,\
+      \ an effective plastic strain as a function of.triaxiality curve can be defined(only applicable\
+      \ to solids\nEQ. - 1:\tDrucker ductile fracture criterion.Optional Card 7 is needed in this case.VF1,\
+      \ VF2and VF3 in Card 7 will be used as a, band c in the Drucker ductile fracture criterion.See section\
+      \ Fracture criteria for more details.\nEQ. - 2:\tDF2016 fracture criterion.Optional card 7 is needed\
+      \ in this case.VF1, VF2, VF3, VF4and VF5 in Card 7 will be used as C1, C2, C3and C in DF2016 criterion.See\
+      \ section Fracture criteria for more details. "
+  - name: P3
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: "Material parameter:HR.EQ.5.0:\tp, coefficient for exponential hardening(Gosh)HR.EQ.6.0 : n,\
+      \ exponent for exponential hardening law(Hocket - Sherby) "
+- card: '3'
+  fields:
+  - name: '-'
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: ' '
+  - name: '-'
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: ' '
+  - name: '-'
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: ' '
+  - name: A1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Components of vector a for AOPT = 2.0
+  - name: A2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Components of vector a for AOPT = 2.0
+  - name: A3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: 'Components of vector a for AOPT = 2.0 '
+  - name: '-'
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: ' '
+  - name: '-'
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: ' '
+- card: '4'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: 'Components of vector v for AOPT = 3.0 '
+  - name: V2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Components of vector v for AOPT = 3.0
+  - name: V3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: 'Components of vector v for AOPT = 3.0 '
+  - name: D1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: 'Components of vector d for AOPT = 2.0 '
+  - name: D2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: 'Components of vector d for AOPT = 2.0 '
+  - name: D3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: 'Components of vector d for AOPT = 2.0 '
+  - name: '-'
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: ' '
+  - name: '-'
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: ' '
+- card: '5'
+  fields:
+  - name: C1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: 'Anisotropic parameters c_1^'' through c_6^'' that defines the fourth order linear transformation
+      tensor L'' '
+  - name: C2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: 'Anisotropic parameters c_1^'' through c_6^'' that defines the fourth order linear transformation
+      tensor L'' '
+  - name: C3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: 'Anisotropic parameters c_1^'' through c_6^'' that defines the fourth order linear transformation
+      tensor L'' '
+  - name: C4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: 'Anisotropic parameters c_1^'' through c_6^'' that defines the fourth order linear transformation
+      tensor L'' '
+  - name: C5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: 'Anisotropic parameters c_1^'' through c_6^'' that defines the fourth order linear transformation
+      tensor L'' '
+  - name: C6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: 'Anisotropic parameters c_1^'' through c_6^'' that defines the fourth order linear transformation
+      tensor L'' '
+  - name: CC
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: 'Material constant c in Drucker yield function. c is recommended to be 1.226 for BCC metals
+      and 2 for FCC metals '
+  - name: '-'
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: ' '
+- card: '6'
+  fields:
+  - name: PC1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: 'Anisotropic parameters c ̂_1 through c ̂_6 that defines the fourth order linear transformation
+      tensor L ̂ for the plastic potential in the non-AFR case (see field AFR which is input on Card 2). '
+  - name: PC2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: 'Anisotropic parameters c ̂_1 through c ̂_6 that defines the fourth order linear transformation
+      tensor L ̂ for the plastic potential in the non-AFR case (see field AFR which is input on Card 2). '
+  - name: PC3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: 'Anisotropic parameters c ̂_1 through c ̂_6 that defines the fourth order linear transformation
+      tensor L ̂ for the plastic potential in the non-AFR case (see field AFR which is input on Card 2). '
+  - name: PC4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: 'Anisotropic parameters c ̂_1 through c ̂_6 that defines the fourth order linear transformation
+      tensor L ̂ for the plastic potential in the non-AFR case (see field AFR which is input on Card 2). '
+  - name: PC5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: 'Anisotropic parameters c ̂_1 through c ̂_6 that defines the fourth order linear transformation
+      tensor L ̂ for the plastic potential in the non-AFR case (see field AFR which is input on Card 2). '
+  - name: PC6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: 'Anisotropic parameters c ̂_1 through c ̂_6 that defines the fourth order linear transformation
+      tensor L ̂ for the plastic potential in the non-AFR case (see field AFR which is input on Card 2). '
+  - name: PCC
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: 'Material constant c ̂ in Drucker function for the plastic potential. c ̂ is recommended to
+      be 1.226 for BCC metals and 2 for FCC metals unless calibrated otherwise. '
+  - name: '-'
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: ' '
+- card: '7'
+  fields:
+  - name: VF1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: 'Components of the fracture criterion included for LCF < 0. See LCF (input on Card 2) for a
+      description. '
+  - name: VF2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: 'Components of the fracture criterion included for LCF < 0. See LCF (input on Card 2) for a
+      description. '
+  - name: VF3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: 'Components of the fracture criterion included for LCF < 0. See LCF (input on Card 2) for a
+      description. '
+  - name: VF4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: 'Components of the fracture criterion included for LCF < 0. See LCF (input on Card 2) for a
+      description. '
+  - name: VF5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: 'Components of the fracture criterion included for LCF < 0. See LCF (input on Card 2) for a
+      description. '
+  - name: '-'
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: ' '
+  - name: '-'
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: ' '
+  - name: '-'
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: ' '
+remarks: ''
+related:
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_COORDINATE_VECTOR'
+- '*DEFINE_CURVE'

@@ -1,0 +1,18 @@
+keyword: '*NODE_MERGE_TOLERANCE'
+source: pydyna+manual
+purpose: Define a tolerance that determines whether a node listed in *NODE_MERGE should be merged.
+cards:
+- card: '1'
+  fields:
+  - name: TOLR
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: "Physical distance used to determine whether to merge a nodal pair of\tnearby nodes."
+remarks: '1. Default Tolerance. If the tolerance, TOLR, is undefined or if it is defaulted to zero, a
+  value is computed as: TOLR = 10−5 ⋅XMAX + YMAX + ZMAX −XMIN −YMIN −ZMIN 3 × √NUMNP 3 , where XMIN, XMAX,
+  YMIN, YMAX, ZMIN, and ZMAX represent the minimum and maximum values of the (x, y, z) nodal point coordinates
+  in the global coordinate system, and NUMNP is the number of nodal points.'
+related:
+- '*NODE_MERGE'

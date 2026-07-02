@@ -1,0 +1,278 @@
+keyword: '*MAT_HOT_PLATE_ROLLING'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: E
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Young's modulus.
+  - name: PR
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Poisson's ratio.
+  - name: ALPHAT
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: 'Thermal expansion coefficient '
+  - name: BETA
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Mixed hardening parameter, 0≤β≤1. β=0 for isotropic and β=1 for kinematic hardening.
+  - name: VP
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: 'Formulation for rate effects in plasticity update:
+
+      EQ.0.0: No plastic strain rate dependence in yield stress(default)
+
+      EQ.1.0 : Plastic strain rate dependence in yield stress. Slower but more stable(recommended)'
+  - name: TOL
+    type: F
+    width: 10
+    position: 70
+    default: '1.0'
+    desc: "Multiplication factor(must be >0) on tolerance criteria for plasticity and annealing iterations\n\
+      LT.1.0:\tIncreases accuracy at greater computational cost\nEQ.1.0:\tDefault value\nGT.1.0 : Decreases\
+      \ accuracy at less computational cost"
+- card: '2'
+  fields:
+  - name: YB
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Work hardening parameter B_y. See Work Hardening and Dynamic Softening
+  - name: QDEF
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Work hardening activation energy,Q_def . See Work Hardening and Dynamic Softening
+  - name: R
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Work hardening gas constant.R. See Work Hardening and Dynamic Softening.
+  - name: A
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Dynamic softening parameter a.See Work Hardening and Dynamic Softening.
+  - name: B
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: 'Dynamic softening parameter b.See Work Hardening and Dynamic Softening. '
+  - name: MINRT
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Work hardening minimum (plastic) strain rate ε ̇_min in Zener-Hollomon parameter
+  - name: POST
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Save additional history variables for post-processing with POST=1
+  - name: ODESOL
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: "Solver for static recovery stress:\nEQ.0.0:\tTrapezoidal rule(default)\nEQ.1.0 : Heun’s method.Faster\
+      \ but less stable"
+- card: '3'
+  fields:
+  - name: ASIG0
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Parameters a_i, i=0,s,ss, to calculate σ_0, σ_s, and σ_ss, respectively, from the Zener-Hollomon
+      parameter.  See Work Hardening and Dynamic Softening
+  - name: BSIG0
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Parameters b_i, i=0,s,ss, to calculate σ_0, σ_s, and σ_ss, respectively, from the Zener-Hollomon
+      parameter.  See Work Hardening and Dynamic Softening.
+  - name: ASIGS
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Parameters a_i, i=0,s,ss, to calculate σ_0, σ_s, and σ_ss, respectively, from the Zener-Hollomon
+      parameter.  See Work Hardening and Dynamic Softening
+  - name: BSIGS
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Parameters b_i, i=0,s,ss, to calculate σ_0, σ_s, and σ_ss, respectively, from the Zener-Hollomon
+      parameter.  See Work Hardening and Dynamic Softening.
+  - name: ASIGSS
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Parameters a_i, i=0,s,ss, to calculate σ_0, σ_s, and σ_ss, respectively, from the Zener-Hollomon
+      parameter.  See Work Hardening and Dynamic Softening
+  - name: BSIGSS
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Parameters b_i, i=0,s,ss, to calculate σ_0, σ_s, and σ_ss, respectively, from the Zener-Hollomon
+      parameter.  See Work Hardening and Dynamic Softening.
+  - name: AEPS
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Parameter a_(ε_s ) used to calculate the saturation strain, ε_s, for dynamic relaxation from
+      the Zener-Hollomon parameter. See Work Hardening and Dynamic Softening
+  - name: BEPS
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Parameter a_(ε_s ) used to calculate the saturation strain, ε_s, for dynamic relaxation from
+      the Zener-Hollomon parameter. See Work Hardening and Dynamic Softening
+- card: '4'
+  fields:
+  - name: THRES
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Static recovery strain rate threshold.THRES>0 turns off dynamic softening, meaning. sets A=0.
+  - name: M
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Taylor factor M for static recovery stress
+  - name: ALPHA
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: α parameter for static recovery stress
+  - name: NUD
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Debye frequency Vd for static recovery stress
+  - name: U0
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Activation energy U_0 for static recovery stress
+  - name: K
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Bolzmann constant
+  - name: NU
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Interaction volume ν for static recovery stress
+  - name: BNU
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Burger’s vector b_ν for static recovery stress
+- card: '5'
+  fields:
+  - name: T50
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Time required to reach 50 % static recrystallization
+  - name: N
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Static recrystallization exponent
+  - name: A50
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: "Scale parameter for strain dependent recrystallization time\nEQ.0.0:\tT50 parameter is used\
+      \ for recrystallization time\nGT.0.0 : T50 parameter is ignored.Recrystallization time is calculated\
+      \ using A50, D, GSF, P, Q, QREX\nLT.0.0 : T50 parameter is used.Recrystallization factor and combined\
+      \ recovery stress calculated using A50, D, GSF, P, Q, QREX is added to history variables if POST\
+      \ = 1"
+  - name: D
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Length parameter for strain dependent recrystallization time
+  - name: GSF
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Exponent for strain dependent recrystallization time
+  - name: P
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Exponent for strain dependent recrystallization time
+  - name: Q
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Exponent for strain dependent recrystallization time
+  - name: QREX
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Activation energy for strain dependent recrystallization time
+remarks: ''
+related: []

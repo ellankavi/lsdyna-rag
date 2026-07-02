@@ -1,0 +1,61 @@
+keyword: '*DATABASE_SPHMASSFLOW'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: DT
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Time interval between outputs. If DT is zero, no output is printed, This field will be used
+      for all selected ASCII_options that have no unique DT value specified
+  - name: BINARY
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: 'Flag for binary file
+
+      EQ.1: ASCII file is written. This is the default on serial and shared memory computers.
+
+      EQ.2:Data written to a binary database, which contains data that would otherwise be output to the
+      ASCII file. The ASCII file in this case is not created. This is the default on distributed memory
+      computers.
+
+      EQ.3: ASCII file is written and the data is also written to the binary database.'
+  - name: LCUR
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: Optional load curveid specifying time interval between dumps.
+    link: '*DEFINE_CURVE'
+  - name: IOOPT
+    type: I
+    width: 10
+    position: 30
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: 'Flag to govern behavior of the plot frequency load curve defined by LCUR:
+
+      EQ.1: At the time each plot is generated, the load curve value is added to the current time to determine
+      the next plot time. (default)
+
+      EQ.2: At the time each plot is generated, the next plot time T is computed so that T = the current
+      time plus the load curve value at time T.
+
+      EQ.3: A plot is generated for each abscissa point in the load curve definition. The actual value
+      of the load curve is ignored.'
+remarks: ''
+related:
+- '*DEFINE_CURVE'

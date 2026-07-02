@@ -1,0 +1,73 @@
+keyword: '*LOAD_GRAVITY_PART'
+source: pydyna+manual
+purpose: Define gravity for individual parts. This feature is intended for use with *LOAD_STIFFEN_PART
+  to simulate staged construction. This keyword is available for solids, shells and thick shells as well
+  as beam element types 1, 2, 3, 4, 5, 6, 9, 11, 12 and 13.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID for application of gravity load
+    link: '*PART'
+  - name: DOF
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: 'Direction: enter 1, 2 or 3 for X, Y or Z'
+  - name: LC
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Load curve defining factor vs. time (or zero if STGA, STGR are defined)
+    link: '*DEFINE_CURVE'
+  - name: ACCEL
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Acceleration (will be multiplied by factor from curve
+  - name: LCDR
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Load curve defining factor vs. time during dynamic relaxation
+    link: '*DEFINE_CURVE'
+  - name: STGA
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: Construction stage at which part is added (optional)
+  - name: STGR
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: Construction stage at which part is removed (optional)
+remarks: 1. Defining Gravity Load. There are 3 options for defining how the gravity load on a part varies
+  with time. a) Curve LC gives factor as a function of time. This overrides the other methods if LC is
+  non-zero. A constant factor of 1.0 is assumed if LC is not specified. b) STGA, STGR refer to stages
+  at which part is added and removed – the stages are defined in *DEFINE_CONSTRUCTION_STAGES. If STGA
+  is zero, the gravity load starts at time zero. If not, it ramps up from the small factor FACT (on *CONTROL_STAGED_CONSTRUCTION)
+  up to full value over the ramp time ATR at the start of stage STGA (see *DEFINE_- CONSTRUCTION_STAGES).
+  If STGR is zero, the gravity load continues until the end of the analysis. If not, it ramps down from
+  full value to FACT over the ramp time ATR at the start of stage STGR. c) *DEFINE_STAGED_CONSTRUCTION_PART
+  can be used instead of *LOAD_GRAVITY_PART to define this loading. During initialization, a *LOAD_GRAVITY_PART
+  card will be created and the effect is the same as using the STGA, STGR method described above; ACCEL
+  is then taken from *CONTROL_STAGED_CONSTRUCTION. 2. Mass Loading. This feature calculates the loading
+  from the mass of the elements of the referenced parts only (density × volume). This mass does not include
+  any attached lumped mass elements. Only solid, beam, shell and thick shell elements can be loaded.
+related:
+- '*CONTROL_STAGED_CONSTRUCTION'
+- '*DEFINE_CONSTRUCTION_STAGES'
+- '*DEFINE_CURVE'
+- '*DEFINE_STAGED_CONSTRUCTION_PART'
+- '*LOAD_STIFFEN_PART'
+- '*PART'

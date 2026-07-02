@@ -1,0 +1,88 @@
+keyword: '*LOAD_PYRO_ACTUATOR'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Unique ID for actuator.
+  - name: ID1
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: "GT.0:\tNode ID 1\nLT.0:\tSegment set ID 1."
+    link: '*NODE'
+  - name: ID2
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "GT.0:\tNode ID 2\nLT.0:\tSegment set ID 2."
+    link: '*NODE'
+  - name: CSA
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Chamber cross section area.
+  - name: VOL
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: "GT.0:\tInitial chamber volume\nEQ.0:\tInitial chamber volume given by distance between ID1\
+      \ and ID2, see Remarks."
+  - name: PRS
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Ambient pressure.
+  - name: DENS
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Ambient gas density.
+  - name: ATIME
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Activation time.
+- card: '2'
+  fields:
+  - name: MCID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Mass flow curve ID (mass flow as function of time).
+    link: '*DEFINE_CURVE'
+  - name: CV
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Specific heat capacity at constant pressure.
+  - name: CP
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Specific heat capacity at constant volume.
+  - name: TEMP
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Gas generator temperature.
+remarks: ''
+related:
+- '*DEFINE_CURVE'
+- '*NODE'

@@ -1,0 +1,41 @@
+keyword: '*DUALCESE_MAT_GAS'
+source: pydyna+manual
+purpose: Define the fluid (gas) properties in a viscous flow for the dual CESE solver.
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material ID
+  - name: C1
+    type: F
+    width: 10
+    position: 10
+    default: '1.458E-6'
+    desc: Two coefficients in the Sutherland’s formula for viscosity
+  - name: C2
+    type: F
+    width: 10
+    position: 20
+    default: '110.4'
+    desc: Two coefficients in the Sutherland’s formula for viscosity
+  - name: PRND
+    type: F
+    width: 10
+    position: 30
+    default: '0.72'
+    desc: The Prandtl Number (used to determine the coefficient of thermal conductivity). It is approximately
+      constant for most gases. For air at standard conditions PRND = 0.72
+remarks: 1. C1 and C2 are only used to calculate the viscosity in viscous flows, so for inviscid flows,
+  this material card is not needed. The Prandtl number is used to extract the thermal conductivity, which
+  is used when thermal coupling with the structure is activated. 2. As with other solvers in LS-DYNA,
+  the user is responsible for unit consistency. For example, if dimensionless variables are used, C1 and
+  C2 should be replaced by the corresponding dimensionless ones. If the dual CESE model has specified
+  a system of units either directly in the *DUALCESE_MODEL card, or inherited a choice of units from the
+  overall problem input, then these values need to be given in that unit system. Also, note that the formulas
+  here require the temperature be given in either Kelvin or Rankine units.
+related:
+- '*DUALCESE_MODEL'

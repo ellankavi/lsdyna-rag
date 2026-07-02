@@ -1,0 +1,354 @@
+keyword: '*MAT_ORTHOTROPIC_THERMAL_CURING'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: EA
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Ea , Young's modulus in a-direction.
+  - name: EB
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Eb , Young's modulus in b-direction.
+  - name: EC
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Ec , Young's modulus in c-direction.
+  - name: PRBA
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: PRbc , Poisson's ratio, ba.
+  - name: PRCA
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: PRca , Poisson's ratio, ca.
+  - name: PRCB
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: PRcb , Poisson's ratio, cb.
+- card: '2'
+  fields:
+  - name: GAB
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: G ab , Shear modulus, ab.
+  - name: GBC
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: G bc , Shear modulus, bc.
+  - name: GCA
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: G ca , Shear modulus, ca.
+  - name: AA
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Alpha a,coefficients of thermal expansion in the a-direction.
+  - name: AB
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Alpha b,coefficients of thermal expansion in the b-direction.
+  - name: AC
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Alpha c,coefficients of thermal expansion in the c-direction.
+  - name: AOPT
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: "Material axes option (see MAT_OPTIONTROPIC_ELASTIC, particularly the Material Directions section,\
+      \ for details):\nEQ.0.0:\tLocally orthotropic with material axes determined by element nodes 1,\
+      \ 2,and 4, as with* DEFINE_COORDINATE_NODES.For shells only, the material axes are then rotated\
+      \ about the normal vector to the surface of the shell by the angle BETA.\nEQ.1.0 : Locally orthotropic\
+      \ with material axes determined by a point, P, in spaceand the global location of the element center;\
+      \ this is the a - direction.This option is for solid elements only.\nEQ.2.0:\tGlobally orthotropic\
+      \ with material axes determined by vectors defined below, as with* DEFINE_COORDINATE_VECTOR\nEQ.3.0\
+      \ : Locally orthotropic material axes determined by a vector v and the normal vector to the plane\
+      \ of the element.The plane of a solid element is the midsurface between the inner surface and outer\
+      \ surface defined by the first four nodes and the last four nodes of the connectivity of the element,\
+      \ respectively.Thus, for solid elements, AOPT = 3 is only available for hexahedrons.a is determined\
+      \ by taking the cross product of v with the normal vector, b is determined by taking the cross product\
+      \ of the normal vector with a,and c is the normal vector.Then aand b are rotated about c by an angle\
+      \ BETA.BETA may be set in the keyword input for the element or in the input for this keyword.Note\
+      \ that for solids, the material axes may be switched depending on the choice of MACF.The switch\
+      \ may occur before or after applying BETA depending on the value of MACF.\nEQ.4.0 : Locally orthotropic\
+      \ in a cylindrical coordinate system with the material axes determined by a vector v,and an originating\
+      \ point, P, which define the centerline axis.This option is for solid elements only.\nLT.0.0 : The\
+      \ absolute value of AOPT is a coordinate system ID number(CID on * DEFINE_COORDINATE_OPTION)."
+  - name: MACF
+    type: I
+    width: 10
+    position: 70
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '-4'
+    - '-3'
+    - '-2'
+    desc: 'Material axes change flag for solid elements:
+
+      EQ.1 : No change, default
+
+      EQ.2 : Switch material axes a and b after BETA rotation
+
+      EQ.3 : Switch material axes a and c after BETA rotation
+
+      EQ.4 : Switch material axes b and c after BETA rotation
+
+      EQ. - 4 : Switch material axes b and c before BETA rotation
+
+      EQ. - 3 : Switch material axes a and c before BETA rotation
+
+      EQ. - 2 : Switch material axes a and b before BETA rotation
+
+      Figure Error!Reference source not found.indicates when LS - DYNA applies MACF during the process
+      to obtain the final material axes.If BETA on * ELEMENT_SOLID_{OPTION} is defined, then that BETA
+      is used for the rotation for all AOPT options.Otherwise, if AOPT = 3, the BETA input on Card 3 rotates
+      the axes.For all other values of AOPT, the material axes will be switched as specified by MACF,
+      but no BETA rotation will be performed.'
+- card: '3'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: X-Coordinates of point p for AOPT = 1.
+  - name: YP
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Y-Coordinates of point p for AOPT = 1.
+  - name: ZP
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Z-Coordinates of point p for AOPT = 1.
+  - name: A1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: X-Components of vector a for AOPT = 2.
+  - name: A2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Y-Components of vector a for AOPT = 2.
+  - name: A3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Z-Components of vector a for AOPT = 2.
+- card: '4'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Component 1 of vector v for AOPT = 3.
+  - name: V2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Component 2 of vector v for AOPT = 3.
+  - name: V3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Component 3 of vector v for AOPT = 3.
+  - name: D1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Component 1 of vector d for AOPT = 2.
+  - name: D2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Component 2 of vector d for AOPT = 2.
+  - name: D3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Component 3 of vector d for AOPT = 2.
+  - name: BETA
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Material angle in degrees for AOPT = 0 (shells and tshells only) and AOPT = 3 (all element types).  It
+      may be overridden on the element card; see *ELEMENT_‌SHELL_‌BETA, *ELEMENT_TSHELL_BETA, or *ELEMENT_‌SOLID_‌ORTHO
+  - name: REF
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Use reference geometry to initialize the stress tensor. The reference geometriy is defined\
+      \ by the keyword:*INITIAL_FOAM_REFERENCE_ GEOMETRY. This option is currently restricted to 8-noded\
+      \ solid elements with one point integration. \nEQ.0.0: off, \nEQ.1.0: on."
+- card: '5'
+  fields:
+  - name: K1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Parameter k_1 for Kamal model. For details see remarks below.
+  - name: K2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Parameter k_2 for Kamal model.
+  - name: C1
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Parameter c_1 for Kamal model.
+  - name: C2
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Parameter c_2 for Kamal model.
+  - name: M
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Exponent m for Kamal model.
+  - name: N
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Exponent n for Kamal model.
+  - name: R
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Gas constant for Kamal model.
+- card: '6'
+  fields:
+  - name: LCCHA
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Load curve for γ_a, coefficient of chemical shrinkage in the a-direction. Input γ_a as function
+      of state of cure β.
+    link: '*DEFINE_CURVE'
+  - name: LCCHB
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Load curve for γ_b, coefficient of chemical shrinkage in the b-direction. Input γ_b as function
+      of state of cure β.
+    link: '*DEFINE_CURVE'
+  - name: LCCHC
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Load curve for γ_c, coefficient of chemical shrinkage in the c-direction. Input γ_c as function
+      of state of cure β.
+    link: '*DEFINE_CURVE'
+  - name: LCAA
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Load curve or table ID for α_a. If defined, parameter AA is ignored.  If a load curve, then
+      α_a is a function of temperature. If a table ID, the α_a is a function of the state of cure (table
+      values) and temperature (see*DEFINE_TABLE)..
+    link: '*DEFINE_CURVE'
+  - name: LCAB
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Load curve ID for α_b. If defined parameter, AB is ignored. See LCAA for further details..
+    link: '*DEFINE_CURVE'
+  - name: LCAC
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Load curve ID for α_c. If defined parameter, AC is ignored. See LCAA for further details..
+    link: '*DEFINE_CURVE'
+remarks: ''
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_CURVE'
+- '*DEFINE_TABLE'
+- '*ELEMENT_'
+- '*ELEMENT_SHELL_BETA'
+- '*ELEMENT_SOLID_ORTHO'
+- '*ELEMENT_TSHELL_BETA'
+- '*INITIAL'
+- '*INITIAL_FOAM_REFERENCE_'
+- '*MAT_OPTIONTROPIC_ELASTIC'
+- '*MAT_ORTHOTROPIC_THERMAL'
+- '*PART'

@@ -1,0 +1,577 @@
+keyword: '*MAT_217_ANIS'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be chosen.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density
+  - name: C111
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: The 1,1 term in the 6x6 anisotropic constitutive matrix for phase i. Note that 1 corresponds
+      to the a material direction
+  - name: C121
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: The 1,2 term in the 6x6 anisotropic constitutive matrix for phase i. Note that 2 corresponds
+      to the b material direction
+  - name: C221
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: The 2,2 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C131
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: The 1,3 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C231
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: The 2,3 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C331
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: The 3,3 term in the 6x6 anisotropic constitutive matrix for phase i
+- card: '2'
+  fields:
+  - name: C141
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: The 1,4 term in the 6x6 anisotropic constitutive matrix for phase i.
+  - name: C241
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: The 2,4 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C341
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: The 3,4 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C441
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: The 4,4 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C151
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: The 1,5 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C251
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: The 2, 5 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C351
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: The 3,5 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C451
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: The 4,5 term in the 6x6 anisotropic constitutive matrix for phase i
+- card: '3'
+  fields:
+  - name: C551
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: The 5,5 term in the 6x6 anisotropic constitutive matrix for phase i.
+  - name: C161
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: The 1,6 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C261
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: The 2,6 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C361
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: The 3,6 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C461
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: The 4,6 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C561
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: The 5,6 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C661
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: The 6,6 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: AOPT1
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: "Material axes option for phase i, see Figure M2-1.\n\tEQ.0.0: locally orthotropic with material\
+      \ axes determined by element nodes as shown in part (a) of Figure M2-1. The\n\ta-direction is from\
+      \ node 1 to node 2 of the element. The b-direction is orthogonal to the a-direction and is in the\n\
+      \tplane formed by nodes 1, 2, and 4. When this option is used in two-dimensional planar and axisymmetric\
+      \ analysis,\n it is critical that the nodes in the element definition be numbered counterclockwise\
+      \ for this option to work correctly.\n\tEQ.1.0: locally orthotropic with material axes determined\
+      \ by a\n\tpoint in space and the global location of the element center; this is the a-direction.\
+      \ This option is for solid elements only.\n\tEQ.2.0: globally orthotropic with material axes determined\
+      \ by vectors defined below, as with *DEFINE_COORDINATE_VECTOR.\n\tEQ.3.0: locally orthotropic material\
+      \ axes determined by rotating the material axes about the element normal by an angle,\n\tBETA, from\
+      \ a line in the plane of the element defined by the cross product of the vector v with the element\
+      \ normal.\n The plane of a solid element is the midsurface between the inner surface and outer surface\
+      \ defined by the\n\tfirst four nodes and the last four nodes of the connectivity of the element,\
+      \ respectively.\n\tEQ.4.0: locally orthotropic in cylindrical coordinate system with\n\tthe material\
+      \ axes determined by a vector v, and an originating point, P, which define the centerline axis.\
+      \ This option is for solid elements only.\n\tLT.0.0: the absolute value of AOPT is a coordinate\
+      \ system ID number (CID on *DEFINE_COORDINATE_NODES,\n\t*DEFINE_COORDINATE_SYSTEM or *DEFINE_COORDINATE_VECTOR).\
+      \ Available in R3 version of 971 and later."
+- card: '4'
+  fields:
+  - name: XP1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Define coordinates of the i th phase's point P for AOPT = 1 and 4.
+  - name: YP1
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Define coordinates of the i th phase's point P for AOPT = 1 and 4
+  - name: ZP1
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Define coordinates of the i th phase's point P for AOPT = 1 and 4
+  - name: A11
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Define components of the i th phase's vector a for AOPT = 2.
+  - name: A21
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Define components of the i th phase's vector a for AOPT = 2
+  - name: A31
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Define components of the i th phase's vector a for AOPT = 2
+  - name: MACF
+    type: I
+    width: 10
+    position: 60
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    desc: "Material axes change flag for brick elements in phase i:\n\tEQ.1: No change, default,\n\tEQ.2:\
+      \ switch material axes a and b,\nEQ.3: switch material axes a and c,\nEQ.4: switch material axes\
+      \ b and c."
+  - name: IHIS
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag for anisotropic stiffness terms initialization (for solid elements only).\n\tEQ.0: C11,\
+      \ C12, … from Cards 1, 2, and 3 are used.\n\tEQ.1: C11, C12, … are initialized by *INITIAL_STRESS_SOLID's\t\
+      history data."
+- card: '5'
+  fields:
+  - name: V11
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Define components of the i th phase's vector v for AOPT = 3 and 4.
+  - name: V21
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Define components of the i th phase's vector v for AOPT = 3 and 4
+  - name: V31
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Define components of the i th phase's vector v for AOPT = 3 and 4
+  - name: D11
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Define components of the i th phase's vector d for AOPT = 2
+  - name: D21
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Define components of the i th phase's vector d for AOPT = 2
+  - name: D31
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Define components of the i th phase's vector d for AOPT = 2
+  - name: BETA1
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: 'Material angle of i th phase in degrees for AOPT = 3, may be
+
+      overridden on the element card, see *ELEMENT_SHELL_BETA or *ELEMENT_SOLID_ORTHO.'
+  - name: REF
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: "Use reference geometry to initialize the stress tensor for the i th phase.\n\tThe reference\
+      \ geometry is defined by the keyword: *INITIAL_FOAM_REFERENCE_GEOMETRY (see there for more details).\n\
+      \tEQ.0.0: off,\n\tEQ.1.0: on."
+- card: '6'
+  fields:
+  - name: ''
+    type: F
+    width: 10
+    position: 0
+    default: none
+  - name: ''
+    type: F
+    width: 10
+    position: 10
+    default: none
+  - name: C112
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: The 1,1 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C122
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: The 1,2 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C222
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: The 2,2 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C132
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: The 1,3 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C232
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: The 2, 3 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C332
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: The 3,3 term in the 6x6 anisotropic constitutive matrix for phase i
+- card: '7'
+  fields:
+  - name: C142
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: The 1,4 term in the 6x6 anisotropic constitutive matrix for phase i.
+  - name: C242
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: The 2,4 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C342
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: The 3,4 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C442
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: The 4,4 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C152
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: The 1,5 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C252
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: The 2,5 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C352
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: The 3,5 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C452
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: The 4,5 term in the 6x6 anisotropic constitutive matrix for phase i
+- card: '8'
+  fields:
+  - name: C552
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: The 5,5 term in the 6x6 anisotropic constitutive matrix for phase i.
+  - name: C162
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: The 1,6 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C262
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: The 2,6 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C362
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: The 3,6 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C462
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: The 4,6 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C562
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: The 5,6 term in the 6x6 anisotropic constitutive matrix for phase i
+  - name: C662
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: The 6,6 term in the 6x6 anisotropic constitutive matrix for phase i
+- card: '9'
+  fields:
+  - name: XP2
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Define coordinates of the i th phase's point P for AOPT = 1 and 4.
+  - name: YP2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Define coordinates of the i th phase's point P for AOPT = 1 and 4
+  - name: ZP2
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Define coordinates of the i th phase's point P for AOPT = 1 and 4
+  - name: A12
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Define components of the i th phase's vector a for AOPT = 2.
+  - name: A22
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Define components of the i th phase's vector a for AOPT = 2
+  - name: A32
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Define components of the i th phase's vector a for AOPT = 2
+  - name: XP2
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be chosen.
+- card: '10'
+  fields:
+  - name: V12
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Define components of the i th phase's vector v for AOPT = 3 and 4.
+  - name: V22
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Define components of the i th phase's vector v for AOPT = 3 and 4
+  - name: V32
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Define components of the i th phase's vector v for AOPT = 3 and 4
+  - name: D12
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Define components of the i th phase's vector d for AOPT = 2
+  - name: D22
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Define components of the i th phase's vector d for AOPT = 2
+  - name: D32
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Define components of the i th phase's vector d for AOPT = 2
+  - name: BETA2
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: 'Material angle of i th phase in degrees for AOPT = 3, may be
+
+      overridden on the element card, see *ELEMENT_SHELL_BETA or *ELEMENT_SOLID_ORTHO.'
+- card: '11'
+  fields:
+  - name: X1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Coordinates of a point on the phase transition page.
+  - name: Y1
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Coordinates of a point on the phase transition page.
+  - name: Z1
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Coordinates of a point on the phase transition page.
+  - name: X2
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Coordinates of a point that defines the exterior normal with the first point.
+  - name: Y2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Coordinates of a point that defines the exterior normal with the first point
+  - name: Z2
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Coordinates of a point that defines the exterior normal with the first point
+  - name: THKFAC
+    type: F
+    width: 10
+    position: 60
+    default: '1.0'
+    desc: Scale factor applied to the shell thickness after the phase transformation.
+remarks: ''
+related:
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_COORDINATE_VECTOR'
+- '*ELEMENT_SHELL_BETA'
+- '*ELEMENT_SOLID_ORTHO'
+- '*INITIAL_FOAM_REFERENCE_GEOMETRY'
+- '*INITIAL_STRESS_SOLID'

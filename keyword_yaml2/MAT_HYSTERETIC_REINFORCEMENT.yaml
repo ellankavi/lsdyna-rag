@@ -1,0 +1,280 @@
+keyword: '*MAT_HYSTERETIC_REINFORCEMENT'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be chosen.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density
+  - name: YM
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Young's Modulus
+  - name: PR
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Poisson's Ratio
+  - name: SIGY
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Yield stress
+  - name: LAMDA
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Slenderness ratio
+  - name: SBUCK
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Initial buckling stress (should be positive)
+  - name: POWER
+    type: F
+    width: 10
+    position: 70
+    default: '0.5'
+    desc: Power law for Bauschinger effect (non-dimensional)
+- card: '2'
+  fields:
+  - name: FRACX
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Fraction of reinforcement at this integration point in local x direction
+  - name: FRACY
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Fraction of reinforcement at this integration point in local y direction
+  - name: LCTEN
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Optional curve providing the factor on SIGY versus plastic strain (tension)
+  - name: LCCOMP
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Optional curve providing the factor on SBUCK versus plastic strain (compression)
+  - name: AOPT
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Option for local axis alignment  - see material type 2
+  - name: EBU
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Optional buckling strain (if defined, overrides LAMBDA)
+  - name: DOWNSL
+    type: F
+    width: 10
+    position: 60
+    default: '0.1'
+    desc: Initial down-slope of buckling curve as a fraction of YM (dimensionless)
+- card: '3'
+  fields:
+  - name: DBAR
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Reinforcement bar diameter used for dowel action. See remarks.
+  - name: FCDOW
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: "Concrete compressive strength used for dowel action. See notes.\tThis field has units of stress"
+  - name: LCHARD
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Characteristic length for dowel action (length units)
+  - name: UNITC
+    type: F
+    width: 10
+    position: 30
+    default: '1.0'
+    desc: Factor to convert model stress units to MPa, e.g. is model units are Newtons and meters, UNITC
+      = 10e-6 , [UNITC] = 1/[STRESS].
+  - name: UNITL
+    type: F
+    width: 10
+    position: 40
+    default: '1.0'
+    desc: "Factor to convert model length units to millimeters, e.g. if model\tunits are meters, UNITL\
+      \ = 1000, [UNITL] = 1/[LENGTH]."
+- card: '4'
+  fields:
+  - name: EPDAM1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Accumulated plastic strain at which hysteretic damage begins
+  - name: EPDAM2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Accumulated plastic strain at which hysteretic damage is complete
+  - name: DRESID
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Residual factor remaining after hysteretic damage
+- card: '5'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Coordinates of point p for AOPT = 1 and 4 (see MAT 2)
+  - name: YP
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Coordinates of point p for AOPT = 1 and 4 (see MAT 2)
+  - name: ZP
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Coordinates of point p for AOPT = 1 and 4 (see MAT 2)
+  - name: A1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Components of vector a for AOPT = 2 (see MAT 2)
+  - name: A2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Components of vector a for AOPT = 2 (see MAT 2)
+  - name: A3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Components of vector a for AOPT = 2 (see MAT 2)
+- card: '6'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Components of vector v for AOPT = 3 and 4 (see MAT 2)
+  - name: V2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Components of vector v for AOPT = 3 and 4 (see MAT 2)
+  - name: V3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Components of vector v for AOPT = 3 and 4 (see MAT 2)
+  - name: D1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Components of vector d for AOPT = 2 (see MAT 2)
+  - name: D2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Components of vector d for AOPT = 2 (see MAT 2)
+  - name: D3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Components of vector d for AOPT = 2 (see MAT 2)
+  - name: BETA
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Components of vector d for AOPT = 2 (see MAT 2)
+remarks: 'Reinforcement is treated as bars, acting independently in the local material x and y directions.
+  By default, the local material x-axis is the element x-axis (parallel to the line from Node 1 to Node
+  2), but this may be overridden using AOPT or Element Beta angles. For shell elements, the reinforced
+  concrete section should be defined using *PART_- COMPOSITE with some integration points being reinforcement
+  (referencing a Material ID using this material model) and others being concrete (using for example *MAT_-
+  CONCRETE_EC2). By default, shear strains in the local xy and yz and zx directions are unresisted by
+  this material model so it should not be used alone (without concrete). The area fractions of reinforcement
+  in the local x and y directions at each integration point are given by the thickness fraction of the
+  integration point in the *PART_COM- POSITE definition times the fractions FRACX and FRACY on Card 2
+  above. For beam elements, *INTEGRATION_BEAM is used to define the material of which each integration
+  point is made (e.g. reinforcement or concrete). Due to a limitation of *INTEGRATION_BEAM, this material
+  model can be paired only with *MAT_CON- CRETE_EC2 within the same *INTEGRATION_BEAM. The tensile response
+  is elastic perfectly plastic, using yield stress SIGY. Optionally, load curves may be used to describe
+  the stress-strain response in tension (LCTEN) and compression (LCCOMP). Either, neither or both curves
+  may be defined. If present, LCTEN overrides the perfectly-plastic tensile response, and LCCOMP overrides
+  the buckling curve. The tensile and compressive plastic strains are considered independent of each other.
+  Bar buckling may be defined either using the slenderness ratio LAMDA, or by setting the initial buckling
+  strain EBU and down-slope DOWNSL. If neither are defined, the bars simply yield in compression. If both
+  are defined, the buckling behaviour defined by EBU and DOWNSL overrides LAMDA. The slenderness ratio
+  LAMDA determines buckling behaviour and is defined as, kL r, Where, k depends on end conditions, and
+  L= unsupported length of reinforcement bars r= radius of gyration which for round bars is equal to (bar
+  radius)/2. It is expected that users will determine LAMDA accounting for the expected crack spacing.
+  The alternative buckling behaviour defined by EBU and DOWNSL is shown below. Reloading after change
+  of load direction follows a Bauschinger-type curve, leading to the hysteresis response shown below:
+  Compressive strain Compressive stress -DOWNSL * YM -0.005 * YM EBU EBU + 0.01 Yield Damage modelling:
+  Two types of damage accumulation may be modelled. Damage based on ductility (strain) can be modelled
+  using the curves LCTEN and LCCOMP – at high strain, these curves would show reducing stress with increasing
+  strain. Damage based on hysteretic energy accumulation can be modelled using the parameters EPDAM1,
+  EPDAM2 and DRESID. The damage is a function of accumulated plastic strain: for this purpose, plastic
+  strain increments are always treated as positive in both tension and compression, and buckling strain
+  also counts towards the accumulated plastic strain. The material has its full stiffness and strength
+  until the accumulated plastic strain reaches EPDAM1. Between plastic strains EPDAM1 and EPDAM2 the stiffness
+  and strength fall linearly with accumulated plastic strain, reaching a factor DRESID at plastic strain
+  EPDAM2. Dowel Action: The data on Card 3 defines the shear stiffness and strength, and is optional.
+  Shear resistance is assumed to occur by dowel action. The bars bend locally to the crack and crush the
+  concrete. An elastic-perfectly-plastic relation is assumed for all shear components (in-plane and through-thickness).
+  The assumed (smeared) shear modulus and yield stress applicable to the reinforcement bar cross-sectional
+  area are as follows, based on formulae derived from experimental data by El-Ariss, Soroushian, and Dulacska:
+  G[MPa] = 8.02E0.25Fc 0.375LcharDb 0.75 -800 -600 -400 -200 0 200 400 600 800 -30 -20 -10 0 10 20 30
+  Stress (MPa) Strain %'
+related:
+- '*INTEGRATION_BEAM'
+- '*MAT_CON'
+- '*MAT_CONCRETE_EC2'
+- '*MAY_HYSTERETIC_REINFORCEMENT'
+- '*PART_COM'

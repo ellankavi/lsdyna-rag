@@ -1,0 +1,66 @@
+keyword: '*BOUNDARY_TEMPERATURE_PERIODIC_SET'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: SSID1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: First Segment set on which the periodic temperature boundary condition will be applied.
+    link: '*SET_SEGMENT'
+  - name: PTYPE
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: "Type of periodic boundary condition:\nEQ.1:\tRotation boundary condition defined by an axis,\
+      \ an origin pointand a rotation angle.\nEQ.2 : Reflective boundary condition defined by an axis\
+      \ and origin point.\nEQ.3 : Sliding boundary condition."
+  - name: SSID2
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Second Segment set on which the periodic temperature boundary condition will be applied.
+    link: '*SET_SEGMENT'
+  - name: TDLCID
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: "Optional load curve specifying the temperature drop, T_drop, between the two surfaces in the\
+      \ periodic boundary condition as a function of time. Note that T_drop =T_1-T_2 where T_1 is the\
+      \ temperature of the surface specified with SSID1 and T_2 is the temperature of the surface specified\
+      \ with SSID2. \nEQ.0:\tNo temperature drop between that surfacs, that is, T_drop = 0.0"
+    link: '*DEFINE_CURVE'
+  - name: AXE
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: "Axis for Ptype=1 or 2 EQ.1:\tX-axis\nEQ.2:\tY - axis\nEQ.3 : Z - axis.\nFlag for meaning of\
+      \ ANGLE for PTYPE = 3. Setting AXE = 1 means that ANGLE is the contact distance. Otherwise, it is\
+      \ a scale factor on the contact distance search"
+  - name: NID
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Node ID giving the origin point coordinates
+    link: '*NODE'
+  - name: ANGLE
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: "Rotation angle if PTYPE=1. Scaling factor on contact distance search if PTYPE=3 (default applies\
+      \ a \nscale factor of 0.3 on local element size). If AXE=1 and PTYPE=3, then ANGLE becomes the contact\
+      \ distance"
+remarks: ''
+related:
+- '*DEFINE_CURVE'
+- '*NODE'
+- '*SET_SEGMENT'

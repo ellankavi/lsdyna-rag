@@ -1,0 +1,71 @@
+keyword: '*MAT_093'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density, see also volume in *SECTION_BEAM definition.
+  - name: TPIDR
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Translational motion in the local r-direction is governed by part ID TPIDR. If zero, no force
+      is computed in this direction.
+    link: '*PART'
+  - name: TPIDS
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Translational motion in the local s-direction is governed by part ID TPIDS. If zero, no force
+      is computed in this direction.
+    link: '*PART'
+  - name: TPIDT
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Translational motion in the local t-direction is governed by part ID TPIDT. If zero, no force
+      is computed in this direction.
+    link: '*PART'
+  - name: RPIDR
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Rotational motion about the local r-axis is governed by part ID RPIDR. If zero, no moment is
+      computed about this axis.
+    link: '*PART'
+  - name: RPIDS
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Rotational motion about the local s-axis is governed by part ID RPIDS. If zero, no moment is
+      computed about this axis.
+    link: '*PART'
+  - name: RPIDT
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Rotational motion about the local t-axis is governed by part ID RPIDT. If zero, no moment is
+      computed about this axis.
+    link: '*PART'
+remarks: Rotational displacement is measured in radians.
+related:
+- '*MAT_ELASTIC_SPRING_DISCRETE_BEAM'
+- '*PART'
+- '*SECTION_BEAM'

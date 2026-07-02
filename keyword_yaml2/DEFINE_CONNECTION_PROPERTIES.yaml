@@ -1,0 +1,242 @@
+keyword: '*DEFINE_CONNECTION_PROPERTIES'
+source: pydyna+manual
+purpose: Define failure related parameters for solid element spot weld failure by *MAT_SPOTWELD_DAIMLERCHRYSLER.
+  For each connection identifier, CON_ID, a separate *DEFINE_CONNECTION_PROPERTIES section must be included.
+  The ADD keyword option allows material specific properties to be added to an existing connection ID.
+  See Remark 2.
+cards:
+- card: '1'
+  fields:
+  - name: CON_ID
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Connection ID, referenced on *MAT_SPOTWELD_DAIMLERCHRYSLER.  Multiple sets of connection data
+      may be used by assigning different connection IDs
+  - name: PROPRUL
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: The failure rule number for this connection
+  - name: AREAEQ
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '-1'
+    desc: "Area equation number for the connection area calculation.\nEQ.0:\t(default) area_true=area_modeled\n\
+      EQ.1: \tmillimeter form; \nEQ.-1:\tmeter form;"
+  - name: '  '
+    type: I
+    width: 10
+    position: 30
+    default: none
+  - name: DGTYP
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    desc: "Damage type\nEQ.0:  no damage function is used\nEQ.1:  strain based damage\nEQ.2:  failure\
+      \ function based damage\nEQ.3 or 4:  fading energy based damage\nEQ.5:\tImproved version of DGTYP=4;\
+      \ see Remark 4"
+  - name: MOARFL
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Modeled area flag
+
+      EQ.0: Areamodelled goes down with shear (default)
+
+      EQ.1: Areamodelled stays constant'
+- card: '2'
+  fields:
+  - name: '  '
+    type: I
+    width: 10
+    position: 0
+    default: none
+  - name: DSIGY
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Default yield stress for the spot weld element
+  - name: DETAN
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Default tangent modulus for the spot weld element.
+  - name: DDG_PR
+    type: F
+    width: 10
+    position: 30
+    default: '1.0E+10'
+    desc: Default damage parameter for hyperbolic based damage function
+  - name: DRANK
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Default rank value
+  - name: DSN
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Default normal strength
+  - name: DSB
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Default bending strength.
+  - name: DSS
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Default shear strength.
+- card: '3'
+  fields:
+  - name: DEXSN
+    type: F
+    width: 10
+    position: 0
+    default: '1.0'
+    desc: Default exponent on normal stress term.
+  - name: DEXSB
+    type: F
+    width: 10
+    position: 10
+    default: '1.0'
+    desc: Default exponent on bending stress term
+  - name: DEXSS
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: Default exponent on shear stress term.
+  - name: DCSN
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Default curve ID for normal strength scale factor as a function of strain rate.
+    link: '*DEFINE_CURVE'
+  - name: DLCSB
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Default curve ID for bending strength scale factor as a function of strain rate.
+    link: '*DEFINE_CURVE'
+  - name: DLCSS
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: 'Default curve ID for shear strength scale factor as a function of strain rate. '
+    link: '*DEFINE_CURVE'
+  - name: DGFAD
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Default fading energy for damage type 3.
+  - name: DSCLMRR
+    type: F
+    width: 10
+    position: 70
+    default: '1.0'
+    desc: Default scaling factor for torsional moment in failure function.
+remarks: '1. Restriction to *MAT_SPOTWELD_DAIMLERCHHRYSLER. This keyword is used only with *MAT_SPOTWELD_DAIMLERCHRYSLER.
+  The data input is used in a 3 parameter failure model. Each solid spot weld element connects shell elements
+  that may have the same or different materials. The failure model assumes that failure of the spot weld
+  depends on the properties of the welded materials, so this keyword allows shell material specific data
+  to be input for the connection. The default data will be used for any spot weld connected to a shell
+  material that does not have material specific data defined, so it is not necessary to define material
+  specific data for all welded shell materials. 2. ADD Option. To simplify data input, the ADD keyword
+  option allows material specific data to be added to an existing *DEFINE_CONNECTION_- PROPERTIES table.
+  To use the ADD option, omit Cards 2 and 3, and input only CON_ID on Card 1. Then use Cards 4 and 5 to
+  input material specific data. For each unique CON_ID, control parameters and default values must be
+  input in one set of *DEFINE_CONNECTION_PROPERTIES data. The same CON_ID may be used for any number of
+  sets of material specific data input with the ADD option. 3. The Three Parameter Failure Function. The
+  three parameter failure function is f= ( σn σnF) mn + ( σb σb F) mb + ( τ τF) mτ −1 , where the three
+  strength terms are SN, SB, and SS, and the three exponents are EXSN, EXSB, and EXSS. The strengths may
+  be a function of strain rate by using the load curves, LCSN, LCSB, and LCSS. The peak stresses in the
+  numerators are calculated from force resultants and simple beam theory. σn= Nrr A, σb= √Mrs 2 + Mrt
+  2 Z , τ= SCLMRR × Mrr 2Z+ √Nrs 2 + Nrt 2 A , where the area is the cross section area of the weld element
+  and Z is given by: Z= πd3 32 , where d is the equivalent diameter of the solid spot weld element assuming
+  a circular cross section. 4. Control Parameters PRUL, AREAQ. And DGTYP. There are three control parameters
+  that define how the table data will be used for the connection, PRUL, AREAEQ, and DGTYP. a) PRUL. PRUL
+  determines how the parameters will be used. Because each weld connects two shell surfaces, one weld
+  can have two sets of failure data as well as two values for ETAN and SIGY. For PRUL = 1 (default), a
+  simple rule is implemented and the data with the lower RANK will be used. For PRUL = 2 or 3, function
+  expressions can be used to determine the data based on several input values from both weld partners
+  (see Remark 5 for details). b) AREAEQ. The second control parameter is AREAEQ which specifies a rule
+  for calculating a true weld cross section area, Atrue to be used in the failure function in place of
+  the modeled solid element area, A. For AREAEQ = 1, Atrue is calculated by Atrue = π 4 (5√tmin shell)
+  2 , where tmin shell is the thickness of the welded shell surface that has the smaller thickness. For
+  AREAEQ = −1, Atrue is calculated by Atrue = π 4 ( 5 1000 √1000 × tmin shell) 2 , The equation for AREAEQ
+  = 1 is valid only for a length unit of millimeters, and AREAEQ = −1 is valid only for a length unit
+  of meters. c) DGTYP. The third control parameter, DGTYP, chooses from two available damage types. For
+  DGTYP = 0, damage is turned off and the weld fails immediately when f≥0. For DGTYP > 0, damage is initiated
+  when f≥0 and complete failure occurs when ω≥1. For DGTYP = 1, damage growth is a function of plastic
+  strain: ω= εeff p−εfailure p εrupture p −εfailure p , εfailure p ≤εeff p≤εrupture p , where εeff p is
+  the effective plastic strain in the weld material. When the value of the failure function first exceeds
+  zero, the plastic strain at failure, εfailure p , is set to the current plastic strain, and the rupture
+  strain is offset from the plastic strain at failure by εrupture p = εfailure p + RS −EFAIL , where RS
+  and EFAIL are the rupture strain and plastic strain at failure which are input on the *MAT_SPOTWELD_DAIMLERCHRYSLER
+  card. If failure occurs when the plastic strain is zero, the weld material yield stress is reduced to
+  the current effective stress such that damage can progress. For DGTYP = 2, damage is a function of the
+  failure function, f: f≥0 ⇒ω= f frupture , where frupture is the value of the failure function at rupture
+  which is defined by frupture = RS −EFAIL , and RS and EFAIL are input on the *MAT_SPOTWELD_DAIMLER-
+  CHRYSLER card. Because the DGTYP = 1 damage function is scaled by plastic strain, it will monotonically
+  increase in time. The DGTYP = 2 damage function is forced to be a monotonically increasing function
+  in time by using the maximum of the current value and the maximum previous value. For both DGTYP = 1
+  and DGTYP = 2, the stress scale factor is then calculated by σ̂ = DGPR × (1 −ω) ω(1 2 + √1 4 + DGPR)
+  + DGPR σ , This equation becomes nearly linear at the default value of DGPR which is 1010. For DGTYP
+  = 3, damage is a function of total strain: ω= ∆εn ∆εfading . Δεn is the accumulated total strain increment
+  between moment of damage initiation (failure) and current time step tn ∆εn= ∆εn−1 + ∆tn√2 3 tr(ε̇nε̇nT)
+  , ∆ε|tfailure = 0 , and Δεfading is the total strain increment for fading (reduction of stresses to
+  zero) ∆εfading = 2 × GFAD σfailure , where GFAD is the fading energy from input and σfailure is the
+  effective stress at failure. The stress scale factor is then calculated by a linear equation σ̂ = (1
+  −ω)σ , where σ is the Cauchy stress tensor at failure and ω is the actual damage value. Problems can
+  occur, if the loading direction changes after the onset of failure, since during the damage process,
+  the components of the stress tensor are kept constant and hence represent the stress state at failure.
+  DGTYP = 4 should be used when describing the damage behavior of the spotweld in a more realistic way.
+  For DGTYP = 4, damage is a function of the internal work done by the spotweld after failure, σ̂ = (1
+  −ω)σep, ω= Gused 2 × GFAD , Gused = Gused n−1 + det (Fijσij epΔεij) . In the above, Fij is the deformation
+  gradient. σep is a scaled Cauchy stress tensor based on the undamaged Cauchy stress tensor σwd and scaled
+  in such a way that the same internal work is done in the current time step as in the time step before
+  (equipotential): σep = ασwd, α= σij n−1,epΔεij σij wdΔεij . 5. Failure Rule from *DEFINE_FUNCTION. The
+  failure rule number PRUL = 2 or 3, is available starting with Release R7. To use this new option, 11
+  fields must be defined as function IDs: DSIGY, DETAN, DDGPR, DSN, DSB, DSS, DEXSN, DEXSB, DEXSS, DGFAD,
+  and DSCLMRR. These functions depend on: (t1, t2) = thicknesses of both weld partners (sy1, sy2) = initial
+  yield stresses at plastic strain (sm1, sm2) = maximum engineering yield stresses r = strain rate a =
+  spot weld area fn = normal term in failure function fb = bending term in failure function fs = shear
+  term in failure function For DSIGY = 100, such a function could look like:'
+related:
+- '*DEFINE_CONNECTION'
+- '*DEFINE_CURVE'
+- '*DEFINE_FUNCTION'
+- '*MAT_SPOTWELD_DAIMLER'
+- '*MAT_SPOTWELD_DAIMLERCHHRYSLER'
+- '*MAT_SPOTWELD_DAIMLERCHRYSLER'

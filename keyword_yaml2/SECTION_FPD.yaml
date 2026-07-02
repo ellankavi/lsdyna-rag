@@ -1,0 +1,108 @@
+keyword: '*SECTION_FPD'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: SECID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Section ID. SECID is referenced on the *PART card and must be unique.
+  - name: ELFORM
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: "Element formulation options.\nEQ.49:\tIncompressible smoothed particle Galerkin formulation"
+- card: '2'
+  fields:
+  - name: DX
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Normalized dilation parameters of the kernel function in x, y and z directions.  The normalized
+      dilation parameters of the kernel function are introduced to provide the smoothness and compact
+      support properties on the construction of the mesh-free shape functions.  Values between 1.5 and
+      1.8 are recommended. The nodal support size of particles will be automatically adjusted with the
+      material’s deformation, but it is not allowed to be decreased.
+  - name: DY
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Normalized dilation parameters of the kernel function in x, y and z directions.  The normalized
+      dilation parameters of the kernel function are introduced to provide the smoothness and compact
+      support properties on the construction of the mesh-free shape functions.  Values between 1.5 and
+      1.8 are recommended. The nodal support size of particles will be automatically adjusted with the
+      material’s deformation, but it is not allowed to be decreased.
+  - name: DZ
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Normalized dilation parameters of the kernel function in x, y and z directions.  The normalized
+      dilation parameters of the kernel function are introduced to provide the smoothness and compact
+      support properties on the construction of the mesh-free shape functions.  Values between 1.5 and
+      1.8 are recommended. The nodal support size of particles will be automatically adjusted with the
+      material’s deformation, but it is not allowed to be decreased.
+  - name: '-'
+    type: F
+    width: 10
+    position: 30
+    default: none
+  - name: KERNEL
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Kernel type. KERNEL=0 is for Updated Lagrangian (UL) kernel. Currently, only UL kernel is supported
+- card: '3'
+  fields:
+  - name: '-'
+    type: F
+    width: 10
+    position: 0
+    default: none
+  - name: '-'
+    type: F
+    width: 10
+    position: 10
+    default: none
+  - name: '-'
+    type: F
+    width: 10
+    position: 20
+    default: none
+  - name: TSTART
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Starting time for the fully implicit ISPG iterations. Before TSTART, only 10 ISPG iterations
+      are done in each structural implicit step to guarantee the fluid moves with the solid boundaries.
+      After TSTART, the ISPG will do a full iteration in the structural implicit step. This option is
+      very useful for cases where the structural simulation time is very long (e.g. in seconds or minutes),
+      while the reflow process to a steady state is very short. With this option, we can let the full
+      ISPG iteration start from TSTART and save some computational resources
+  - name: DT_IMP
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Reset the implicit structural time step size to DT_IMP after TSTART. Because the solder reflow
+      process is very fast, a small implicit structural time step size is needed. Generally, the value
+      of DT_IMP should be around 10~50 times of ISPG time step size to guarantee the convergence of the
+      solution if the gravity-driven simulation is deployed.This field is optional
+  - name: DTSCL
+    type: F
+    width: 10
+    position: 50
+    default: '0.1'
+    desc: The time step size scaling factor for ISPG iteration. We recommend a value between 0.1~0.5.
+      Large DTSCL may cause contact detection issues.
+remarks: ''
+related:
+- '*PART'

@@ -1,0 +1,43 @@
+keyword: '*MAT_PML_ACOUSTIC'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification.  A unique number or label must be specified.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: C
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Sound speed.
+remarks: '1. Unboundedness. A layer of this material may be placed at a boundary of a bounded domain to
+  simulate unboundedness of the domain at that boundary: the layer absorbs and attenuates waves propagating
+  outward from the domain, without any significant reflection of the waves back into the bounded domain.
+  The layer cannot support any hydrostatic pressure. 2. Material in Bounded Domain. It is assumed the
+  material in the bounded domain near the layer is an acoustic material. The material properties of the
+  layer should be set to the corresponding properties of this material. 3. Layer Geometry. The layer should
+  form a cuboid box around the bounded domain, with the axes of the box aligned with the coordinate axes.
+  Various faces of this box may be open, as required by the geometry of the problem, e.g., for a half-space
+  problem, the "top" of the box should be open. Internally, LS-DYNA will partition the entire PML into
+  regions which form the "faces," "edges" and "corners" of the above cuboid box, and generate a new material
+  for each region. This partitioning will be visible in the d3plot file. The user may safely ignore this
+  partitioning. 4. Number of Elements in Layer. The layer should have 5 - 10 elements through its depth.
+  Typically, 5 - 6 elements are sufficient if the excitation source is reasonably distant from the layer,
+  and 8 - 10 elements if it is close. The size of the elements should be similar to that of elements in
+  the bounded domain near the layer, and should be small enough to sufficiently discretize all significant
+  wavelengths in the problem. 5. Nodal Constraints. The nodes on the outer boundary of the layer should
+  be fully constrained. 6. Pressure Values. The pressure values reported by this material do not have
+  any physical significance.'
+related: []

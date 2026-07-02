@@ -1,0 +1,254 @@
+keyword: '*PART_COMPOSITE_LONG_CONTACT'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: TITLE
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: Heading for the part.
+- card: '2'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID.
+  - name: ELFORM
+    type: I
+    width: 10
+    position: 10
+    default: '2'
+    options:
+    - '2'
+    - '1'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    - '9'
+    - '10'
+    - '11'
+    - '16'
+    - '-16'
+    desc: 'Element formulation options, see Remarks 1 and 2 below:
+
+      EQ.1:  Hughes-Liu,
+
+      EQ.2:  Belytschko-Tsay,
+
+      EQ.3:  BCIZ triangular shell,
+
+      EQ.4:  C0 triangular shell,
+
+      EQ.6:  S/R Hughes-Liu,
+
+      EQ.7:   S/R co-rotational Hughes-Liu,
+
+      EQ.8:   Belytschko-Leviathan shell,
+
+      EQ.9:   Fully integrated Belytschko-Tsay membrane,
+
+      EQ.10: Belytschko-Wong-Chiang,
+
+      EQ.11: Fast (co-rotational) Hughes-Liu,
+
+      EQ.16:  Fully integrated shell element (very fast)
+
+      EQ.-16: Fully integrated shell element modified for higher accuracy '
+  - name: SHRF
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: 'Shear correction factor which scales the transverse shear stress.  The shell formulations in
+      LS-DYNA, with the exception of the BCIZ and DK elements, are based on a first order shear deformation
+      theory that yields constant transverse shear strains which violates the condition of zero traction
+      on the top and bottom surfaces of the shell.  The shear correction factor is attempt to compensate
+      for this error. '
+  - name: NLOC
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: 'Location of reference surface for three dimensional shell elements.  If nonzero, the mid-surface
+      of the shell is offset by a value equal to  .  Alternatively, the offset can be specified by using
+      the OFFSET option in the *ELEMENT_SHELL input section.
+
+      EQ. 1.0:  top surface,
+
+      EQ. 0.0:  mid-surface (default),
+
+      EQ.-1.0:  bottom surface..'
+  - name: MAREA
+    type: F
+    width: 10
+    position: 40
+    default: '0'
+    desc: 'Non-structural mass per unit area.  This is additional mass which comes from materials such
+      as carpeting.  This mass is not directly included in the time step calculation. '
+  - name: HGID
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: 'Hourglass/bulk viscosity identification defined in the *HOURGLASS Section:
+
+      EQ.0:  default values are used..'
+    link: '*HOURGLASS'
+  - name: ADPOPT
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Indicate if this part is adapted or not. See also *CONTROL_ADAPTIVITY.
+
+      EQ.0: no adaptivity (default),
+
+      EQ.1: H-adaptive for 3D shells,
+
+      EQ.2: R-adaptive remeshing for 2D shells.'
+  - name: THSHEL
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Thermal shell formulation:\nEQ.0 Default\\nEQ.1 Thick thermal shell \nEQ. 2 Thin thermal shell"
+- card: '3'
+  fields:
+  - name: FS
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: 'Static coefficient of friction.  The functional coefficient is assumed to be dependent on the
+      relative velocity vrel of the surfaces in contact '
+  - name: FD
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: 'Dynamic coefficient of friction.  The functional coefficient is assumed to be dependent on
+      the relative velocity vrel of the surfaces in contact '
+  - name: DC
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Exponential decay coefficient.  The functional coefficient is assumed to be dependent on the
+      relative velocity vrel of the surfaces in contact .
+  - name: VC
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: 'Coefficient for viscous friction.  This is necessary to limit the friction force to a maximum.  A
+      limiting force is computed  .  Acont being the area of the segment contacted by the node in contact.  The
+      suggested value for VC is to use the yield stress in shear   where  o is the yield stress of the
+      contacted material. '
+  - name: OPTT
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Optional contact thickness. For SOFT = 2, it applies to solids, shells and beams. For SOFT =
+      0 and 1 and for Mortar contacts, it applies to shells and beams only. For SOFT = 0 and 1 with the
+      MPP version, OPTT has a different meaning for solid elements. In this case, OPTT overrides the thickness
+      of solid elements used for the calculation of the contact penetration release (see Table Error!
+      Reference source not found.), but it does not affect the contact thickness
+  - name: SFT
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Optional thickness scale factor for PART ID in automatic contact (scales true thickness).  This
+      option applies only to contact with shell elements.  True thickness is the element thickness of
+      the shell elements.
+  - name: SSF
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Scale factor on default slave penalty stiffness for this PART ID whenever it appears in the
+      contact definition.  If zero, SSF is taken as unity.
+  - name: CPARM8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: "Flag to exclude beam-to-beam contact from the same PID for CONTACT_‌AUTOMATIC_‌GENERAL.  This\
+      \ applies only to MPP.  Global default may be set using CPARM8 on *CONTACT_‌…_MPP Optional Card.\n\
+      EQ.0:\tFlag is not set(default).\nEQ.1 : Flag is set.\nEQ.2 : Flag is set.CPARM8 = 2 has the additional\
+      \ effect of permitting contact treatment of spot weld(type 9) beams in AUTOMATIC_‌GENERAL contacts;\
+      \ spot weld beams are otherwise disregarded entirely by AUTOMATIC_‌GENERAL contacts."
+- card: '4'
+  fields:
+  - name: MID1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material ID of integration point i, see *MAT_? Section
+    link: '*MAT'
+  - name: THICK1
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Thickness of integration point .
+  - name: B1
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Material angle of integration point i.
+  - name: TMID1
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Thermal ID
+  - name: PLYID
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Ply ID of integration point i (for post-processing purposes)
+  - name: SHRFAC
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Transverse shear scale factor
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 60
+    default: none
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 70
+    default: none
+remarks: ''
+related:
+- '*CONTACT_'
+- '*CONTROL_ADAPTIVITY'
+- '*ELEMENT_SHELL'
+- '*HOURGLASS'
+- '*MAT'
+- '*MAT_'

@@ -1,0 +1,63 @@
+keyword: '*INITIAL_STRESS_SPH'
+source: pydyna+manual
+purpose: Initialize stresses and plastic strains for SPH elements. This command is not applicable to hyperelastic
+  materials or any material model based on a Total Lagrangian formulation. For *MAT_005, *MAT_014, and
+  any material that requires an equation-ofstate (*EOS), the initialized stresses are deviatoric stresses,
+  not total stresses.
+cards:
+- card: '1'
+  fields:
+  - name: EID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: SPH particle ID.
+  - name: SIGXX
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Define the xx stress component (global cartesian system).
+  - name: SIGYY
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Define the yy stress component (global cartesian system).
+  - name: SIGZZ
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Define the zz stress component (global cartesian system).
+  - name: SIGXY
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Define the xy stress component (global cartesian system).
+  - name: SIGYZ
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Define the yz stress component (global cartesian system).
+  - name: SIGZX
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Define the zx stress component (global cartesian system).
+  - name: EPS
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: Effective plastic strain.
+remarks: ''
+related:
+- '*EOS'
+- '*INITIAL'
+- '*MAT_005'
+- '*MAT_014'

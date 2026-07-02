@@ -1,0 +1,51 @@
+keyword: '*FREQUENCY_DOMAIN_ACOUSTIC_INCIDENT_WAVE'
+source: pydyna+manual
+purpose: Define incident sound wave for acoustic scattering problems.
+cards:
+- card: '1'
+  fields:
+  - name: TYPE
+    type: I
+    width: 10
+    position: 0
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    desc: "Type of incident sound wave: \n EQ.1: plane wave. \n EQ.2: spherical wave."
+  - name: MAG
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Magnitude of the incident sound wave.
+  - name: XC
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Direction cosines for the place wave (TYPE=1), or coordinates of the point source for the spherical
+      wave (TYPE=2).
+  - name: YC
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Direction cosines for the place wave (TYPE=1), or coordinates of the point source for the spherical
+      wave (TYPE=2).
+  - name: ZC
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Direction cosines for the place wave (TYPE=1), or coordinates of the point source for the spherical
+      wave (TYPE=2).
+remarks: 1. Plane Waves. For plane waves, the incident wave is defined as p(x, y, z) = Ae−ik(αx+βy+γz)
+  , where A is the magnitude of the incident wave and α, β, and γ are the direction cosines along the
+  incident direction. i= √−1 is the imaginary unit and k= ω/c is the wave number. ω is the round frequency
+  and c is the sound speed. 2. Spherical Waves. For spherical waves, the incident wave is defined as p(r)
+  = Ae−ikr r , where A is the magnitude of the incident wave and r is the distance measured from the position
+  of the point source.
+related:
+- '*DEFINE_CURVE'
+- '*FREQUENCY_DOMAIN'

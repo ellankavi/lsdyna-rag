@@ -1,0 +1,71 @@
+keyword: '*CONTACT_NURBS_TIED_NODES_TO_SURFACE'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: CID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Contact interface ID. This must be a unique number.
+  - name: TITLE
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: Interface descriptor. It is suggested that unique descriptions be used.
+- card: '2'
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Nurbs-Patch Element ID,Node set ID,part set ID,part ID,*SET_NODE_OPTION,*PART,*SET_PART.
+  - name: MSID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Nurbs-Patch Element ID,Node set ID,part set ID,part ID,*SET_NODE_OPTION,*PART,*SET_PART.
+  - name: SSTYP
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '2'
+    - '3'
+    - '4'
+    desc: "ID type of SSID: \n EQ.0:Nurbs-Patch Element ID.\n EQ.2:part set ID.\n EQ.3:part ID,\n EQ.4:node\
+      \ set ID for node to surface contact."
+  - name: MSTYP
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '2'
+    - '3'
+    - '4'
+    desc: "ID type of MSID: \n EQ.0:Nurbs-Patch Element ID.\n EQ.2:part set ID.\n EQ.3:part ID,\n EQ.4:node\
+      \ set ID for node to surface contact."
+  - name: CFORM
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Constraint formulation:\n for _TIED_EDGE_TO_EDGE option \n EQ.0:mortar method. \n EQ.1:point-to-point\
+      \ formulation."
+remarks: ''
+related:
+- '*PART'
+- '*SET_NODE_OPTION'
+- '*SET_PART'

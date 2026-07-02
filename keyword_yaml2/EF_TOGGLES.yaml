@@ -1,0 +1,78 @@
+keyword: '*EF_TOGGLES'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: IPRINT1
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Controls output of exchange fractions to the d3hsp file. In almost all situations this should\
+      \ be set to 0 because the “exchange factors” are written to the file exchfl.\nEQ.0:\tdo not write\
+      \ exchange fractions\nEQ.1 : write exchange fraction."
+  - name: IPRINT2
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Controls output of a list of lost photons to the d3hsp file. This is useful for debugging.\n\
+      EQ.0:\tdo not write lost photon list\x01EQ.1 : write lost photon list"
+  - name: IPRINT3
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Controls output about the grid algorithm to the d3hsp file\nEQ.0:\tdo not write grid algorithm\
+      \ information\nEQ.1 : write grid algorithm information"
+  - name: IPRINT4
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Controls output about material information pertaining to exchange factors to the d3hsp file.\n\
+      EQ.0:\tdo not write material information\nEQ.1 : write material information"
+  - name: IDATA
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Controls execution\nEQ.0:\trun proceeds\nEQ.1 : terminate after input parameter check"
+  - name: ITRACES
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "ITRACES Controls output of photon trajectories.\nEQ.0:\tdo not write trajectory information\n\
+      EQ.1 : write trajectory information.This file becomes large quickly and is only useful for debugging"
+  - name: IRSTRT
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: IRESTART should be set either to 1 or 0.  If IRESTART is set to 1 then LS-DYNA restarts the
+      exchange factor solver.  If IRESTART is set to 1 and a .crh file exists, the Monte Carlo solver
+      will pick up where it left off prior to a crash.  If there is a .nij file but no .crh file, then
+      LS-DYNA will recycle the results of the previous exchange factor running emitting more photons to
+      increase accuracy
+remarks: ''
+related: []

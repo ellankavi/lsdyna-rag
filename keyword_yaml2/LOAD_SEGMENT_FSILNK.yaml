@@ -1,0 +1,107 @@
+keyword: '*LOAD_SEGMENT_FSILNK'
+source: pydyna+manual
+purpose: 'Apply distributed pressure loads from a previous ALE analysis to a specified segment set in
+  the current analysis. This capability trades some of the model''s accuracy for a large reduction in
+  model size. NOTE: The deck for the "previous" run must include a *DATABASE_BINARY_FSILNK card to activate
+  the creation of the fsilink file. Either the *LOAD_SEG- MENT_FSILNK card (this card) or the *DATABASE_BINARY_FSILNK
+  card may be in an input deck, but not both.'
+cards:
+- card: '1'
+  fields:
+  - name: FILENAME
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: Filename of the interface linking file
+- card: '2'
+  fields:
+  - name: NINT
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Number of couplings for which the previous run provides pressure data
+  - name: LCID
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: "Load curve ID (see *DEFINE_CURVE) or function ID (see *DE-FINE_FUNCTION). The curve referred\
+      \ to by LCID provides a scale\n\tfactor as a function of time. The pressure data that is read in\
+      \ from\n\tthe fsilnk file is scaled according to this value"
+- card: '3'
+  fields:
+  - name: ID1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "These must match COUPIDs from the *CONSTRAINED_LA-\tGRANGE_IN_SOLID card from the previous\
+      \ runs. These IDs\n\tspecify which of the first run's couplings are propagated into this\n\trun\
+      \ through pressure data read from the fsilnk file."
+  - name: ID2
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: "These must match COUPIDs from the *CONSTRAINED_LA-\tGRANGE_IN_SOLID card from the previous\
+      \ runs. These IDs\n\tspecify which of the first run's couplings are propagated into this\n\trun\
+      \ through pressure data read from the fsilnk file."
+  - name: ID3
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "These must match COUPIDs from the *CONSTRAINED_LA-\tGRANGE_IN_SOLID card from the previous\
+      \ runs. These IDs\n\tspecify which of the first run's couplings are propagated into this\n\trun\
+      \ through pressure data read from the fsilnk file."
+  - name: ID4
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: "These must match COUPIDs from the *CONSTRAINED_LA-\tGRANGE_IN_SOLID card from the previous\
+      \ runs. These IDs\n\tspecify which of the first run's couplings are propagated into this\n\trun\
+      \ through pressure data read from the fsilnk file."
+  - name: ID5
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: "These must match COUPIDs from the *CONSTRAINED_LA-\tGRANGE_IN_SOLID card from the previous\
+      \ runs. These IDs\n\tspecify which of the first run's couplings are propagated into this\n\trun\
+      \ through pressure data read from the fsilnk file."
+  - name: ID6
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: "These must match COUPIDs from the *CONSTRAINED_LA-\tGRANGE_IN_SOLID card from the previous\
+      \ runs. These IDs\n\tspecify which of the first run's couplings are propagated into this\n\trun\
+      \ through pressure data read from the fsilnk file."
+  - name: ID7
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: "These must match COUPIDs from the *CONSTRAINED_LA-\tGRANGE_IN_SOLID card from the previous\
+      \ runs. These IDs\n\tspecify which of the first run's couplings are propagated into this\n\trun\
+      \ through pressure data read from the fsilnk file."
+  - name: ID8
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: "These must match COUPIDs from the *CONSTRAINED_LA-\tGRANGE_IN_SOLID card from the previous\
+      \ runs. These IDs\n\tspecify which of the first run's couplings are propagated into this\n\trun\
+      \ through pressure data read from the fsilnk file."
+remarks: ''
+related:
+- '*CONSTRAINED_LA'
+- '*CONSTRAINED_LAGRANGE_IN_SOLID'
+- '*DATABASE_BINARY_FSILNK'
+- '*DE'
+- '*DEFINE_CURVE'
+- '*DEFINE_FUNCTION'
+- '*LOAD_SEG'

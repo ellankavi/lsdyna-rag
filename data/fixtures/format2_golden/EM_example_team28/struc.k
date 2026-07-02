@@ -13,12 +13,12 @@ $#  dt2msf   dt2mslc     imscl    unused    unused     rmscl
      0.000         0         0         0         0     0.000 
 *DATABASE_BINARY_D3PLOT
 $#      dt      lcdt      beam     npltc    psetid
-&dt_plot        
+  &dt_plot
 *LOAD_BODY_z
 $#    lcid        sf    lciddr        xc        yc        zc       cid
          1         1        
 *PART
-$#   title
+$# title
                                                                                 
 $#     pid     secid       mid     eosid      hgid      grav    adpopt      tmid
          1         1         1         0         0         0         0         0
@@ -33,7 +33,7 @@ $#     cmo      con1      con2
 $# lco or a1      a2        a3        v1        v2        v3
      0.000     0.000     0.000     0.000     0.000     0.000
 *PART
-$#   title
+$# title
                                                                                 
 $#     pid     secid       mid     eosid      hgid      grav    adpopt      tmid
          2         1         2         0         0         0         0         0
@@ -52,20 +52,20 @@ $#     cmo      con1      con2
 $# lco or a1      a2        a3        v1        v2        v3
      0.000     0.000     0.000     0.000     0.000     0.000
 *PART
-$#   title
+$# title
                                                                                 
 $#     pid     secid       mid     eosid      hgid      grav    adpopt      tmid
          3         1         2         0         0         0         0         0
 *DEFINE_CURVE
 $#    lcid      sidr       sfa       sfo      offa      offo    dattyp
          1         0  1.000000  1.000000     0.000     0.000         0
-$#      a1        o1
+$#                a1                  o1
                0.000            9810.000
            1000.0000            9810.000
 *DEFINE_CURVE
 $#    lcid      sidr       sfa       sfo      offa      offo    dattyp
          2         0  1.000000  1.000000     0.000     0.000         0
-$#      a1        o1
+$#                a1                  o1
                0.000           &dt_struc
            1000.0000           &dt_struc
 *END

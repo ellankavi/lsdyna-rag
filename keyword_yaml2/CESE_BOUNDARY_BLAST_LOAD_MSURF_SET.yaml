@@ -1,0 +1,29 @@
+keyword: '*CESE_BOUNDARY_BLAST_LOAD_MSURF_SET'
+source: pydyna+manual
+purpose: For the CESE compressible flow solver, set boundary values for velocity, density, and pressure
+  from a blast wave defined by a *LOAD_BLAST_ENHANCED card. Boundary values are applied at the centroid
+  of elements connected with this boundary. OPTION = SET and OPTION = SEGMENT are for user defined meshes
+  whereas OPTION = MSURF or MSURF_SET are associated with the automatic volume mesher (See *MESH keywords).
+cards:
+- card: '1'
+  fields:
+  - name: BID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Blast source ID.
+  - name: MSURF_S
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Identifier of a set of mesh surface part IDs created with a *LSO_ID_SET card.
+remarks: ''
+related:
+- '*ELEMENT_SOLID'
+- '*LOAD_BLAST_ENHANCED'
+- '*LSO'
+- '*LSO_ID_SET'
+- '*MESH_SURFACE_ELE'
+- '*MESH_SURFACE_ELEMENT'

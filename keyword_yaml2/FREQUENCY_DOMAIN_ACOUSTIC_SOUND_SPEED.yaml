@@ -1,0 +1,37 @@
+keyword: '*FREQUENCY_DOMAIN_ACOUSTIC_SOUND_SPEED'
+source: pydyna+manual
+purpose: Define frequency dependent complex sound speed to be used in frequency domain finite element
+  method or boundary element method acoustic analysis.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Complex sound speed ID.
+- card: '2'
+  fields:
+  - name: LCID1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Curve ID for real part of frequency dependent complex sound speed
+    link: '*DEFINE_CURVE'
+  - name: LCID2
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Curve ID for imaginary part of frequency dependent complex sound speed.
+    link: '*DEFINE_CURVE'
+remarks: 1. Acoustic Mediums and Damping. The sound speed in an acoustic medium is usually defined as
+  a constant real value. But it can also be defined as a complex value which is dependent on frequency,
+  to introduce damping in the system. 2. Using Complex Sound Speed. To use the frequency dependent complex
+  sound speed defined here, set the sound speed C = -ID in *FREQUENCY_DO- MAIN_ACOUSTIC_FEM or
+related:
+- '*DEFINE_CURVE'
+- '*FREQUENCY_DO'
+- '*FREQUENCY_DOMAIN_ACOUSTIC_BEM'

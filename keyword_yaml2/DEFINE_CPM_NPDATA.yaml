@@ -1,0 +1,77 @@
+keyword: '*DEFINE_CPM_NPDATA'
+source: pydyna+manual
+purpose: To define extended CPM's NPDATA parameters (see *AIRBAG_PARTICLE).
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Unique ID for this card
+  - name: HCONV
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: 'Convective heat transfer coefficient used to calculate heat loss from the airbag external surface
+      to ambient. See *AIRBAG_HYBRID developments (Resp. P.O. Marklund).
+
+      LT.0: | HCONV | is a load curve ID defines heat convection coefficient as a function of time.'
+  - name: PFRIC
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: 'Friction factor F_r if -1.0 < PFRIC ≤ 1.0.  Defaults to FRIC from Card 1 if undefined.  Otherwise,
+
+      LE. - 1.0: | PFRIC | is the curve ID which defines F_r as a function of the part pressure.
+
+      GT.1.0 : PFRIC is the * DEFINE_FUNCTION ID that defines F_r.'
+  - name: SDFBLK
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Scaling down factor for blockage factor (Default = 1.0, no scaling down).  The valid factor
+      will be (0.0,1.0]. If 0.0, it will set to 1.0.
+  - name: KP
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Thermal conductivity of the part.
+  - name: INIP
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: "Place initial air particles on surface.\nEQ.0:\tyes(default)\nEQ.1 : no\nThis feature excludes\
+      \ surfaces from initial particle placement.This option is useful for preventing particles from being\
+      \ trapped between adjacent fabric layers."
+  - name: CP
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Specific heat.
+  - name: PSFDCF
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: 'Additional scale factor for force decay constant.  '
+- card: '2'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Unique ID for this card
+remarks: ''
+related:
+- '*AIRBAG_HYBRID'
+- '*AIRBAG_PARTICLE'
+- '*DEFINE_FUNCTION'

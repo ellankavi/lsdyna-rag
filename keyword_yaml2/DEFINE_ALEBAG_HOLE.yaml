@@ -1,0 +1,72 @@
+keyword: '*DEFINE_ALEBAG_HOLE'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: HOLEID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Bag hole definition ID, referred in *AIRBAG_ADVANCED_ALE.
+  - name: SID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Set of Lagrange shell elements to interact with inflator gas
+  - name: SIDTYPE
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Type of SID \nEQ:'PSET' or '0' for set of parts\nEQ:'PART' or '1' for part"
+  - name: NQUAD
+    type: I
+    width: 10
+    position: 30
+    default: '1'
+    desc: 'The number of flow-sensor points to be distributed over each monitoring surface/segment.  There
+      should be enough sensor points distributed to monitor the flow in each ALE element intersected by
+      this monitoring surface (default=1).  '
+  - name: XOFF
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Offset distance away from the monitoring surface, beyond which the AMMGID is switched.  The
+      direction of XOFF depends on the normal vector of the monitoring segment.  This offset distance
+      should be at least 1 ALE element width away from, and beyond the monitoring interface (default=0.0).
+  - name: NFOLD
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: Flag for checking folding logic (default=0=off).  If NFOLD=1=on, then LS-DYNA will check if
+      the monitoring segment is in the fold, applicable to airbag.  If the monitoring segment is still
+      located within a folded (shell) region, then no switching is allowed yet until it has unfolded.
+  - name: XCLEN
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: 'This is an absolute distance for distributing the flow sensor points over over the ALE elements.  To
+      make sure that at least 1 sensor point, defined on each Lagrangian segment, is present in each ALE
+      element to track the flow of an AMMG, XLEN may be estimated as roughly half the length of the smallest
+      ALE element in the mesh.  This overwrites the NQUAD distribution of sensor points (default=0.0).  '
+  - name: INT/EXT
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "\nEQ: 0 'EXT' if the hole is an external hole \nEQ: 1 'INT' if the hole is an internal hole"
+remarks: ''
+related:
+- '*AIRBAG_ADVANCED_ALE'

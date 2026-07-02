@@ -1,0 +1,87 @@
+keyword: '*DUALCESE_INITIAL_HYBRID'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: Z1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Volume fraction of material 1 (or color function).This is usually a value of 0 or 1. For numerical
+      stability, however, use a very small value instead of zero
+  - name: RA
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass fraction of the reactant(material) with respect to material 2 (the explosive mixture)
+  - name: UIC
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Multiphase flow velocity components in the x, y,and z - directions, respectively
+  - name: VIC
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Multiphase flow velocity components in the x, y,and z - directions, respectively
+  - name: WIC
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Multiphase flow velocity components in the x, y,and z - directions, respectively
+  - name: RHO1
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Density of material 1
+  - name: RHO_A
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Density of the reactant(material a
+  - name: RHO_B
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Density of the product(material b)
+- card: '2'
+  fields:
+  - name: PIC
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Equilibrium multifluid pressure
+  - name: TIC
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Equilibrium multifluid temperaturee
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: unused
+  - name: IFUNC
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: "Option to define initial conditions using *DEFINE_FUNCTION cards:\nEQ.0:\tNot in use.\nEQ.1:All\
+      \ values for initial velocity, pressure, density, and temperature now refer to *DEFINE_FUNCTION\
+      \ IDs. In these functions, the following parameters are allowed: f(x,y,z), meaning that each variable’s\
+      \ initial profile is a function of position"
+remarks: ''
+related:
+- '*DEFINE_FUNCTION'

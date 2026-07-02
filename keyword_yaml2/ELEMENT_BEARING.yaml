@@ -1,0 +1,200 @@
+keyword: '*ELEMENT_BEARING'
+source: pydyna+manual
+purpose: Define a bearing between two nodes. A description of this model can be found in Carney, Howard,
+  Miller, and Benson [2014].
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+  - name: ITYPE
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Bearing type: EQ.0: default
+
+      EQ.1:ball bearing
+
+      EQ.2:  roller bearing'
+  - name: N1
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: 'Node on centerline of shaft '
+    link: '*NODE'
+  - name: CID1
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Coordinate ID on shaft. The local z axis defines the axis of rotation.
+    link: '*DEFINE_COORDINATE_SYSTEM'
+  - name: N2
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Node on centerline of bearing. It should initially coincide with N1.
+    link: '*NODE'
+  - name: CI2
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Coordinate ID on bearing. The local z axis defines the axis of rotation.
+    link: '*DEFINE_COORDINATE_SYSTEM'
+  - name: NB
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Number of balls or rollers
+- card: '2'
+  fields:
+  - name: EBALL
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Youngs modulus for balls or rollers.
+  - name: PRBALL
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Poissons ratio for balls or rollers.
+  - name: ERACE
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Youngs modulus for races.
+  - name: PRRACE
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Poissons ratio for races.
+  - name: STRESL
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Specified value of the bearing stress required to print a warning message that the value has
+      been reached. If it is 0.0, then no message is printe.
+- card: '3'
+  fields:
+  - name: D
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Diameter of balls or rollers.
+  - name: DI
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Bore inner diameter.
+  - name: DO
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Bore outer diameter.
+  - name: DM
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Pitch diameter. If DM is not specified, it is calculated as the average of DI and DO.
+- card: '4'
+  fields:
+  - name: AO
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Initial contact angle
+  - name: AI
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Inner groove radius to ball diameter ratio.
+  - name: BO
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Outer race groove radius to ball diameter ratio.
+  - name: PD
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Bearing clearance when no load is applied.
+- card: '5'
+  fields:
+  - name: IPFLAG
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Preload flag \nEQ.0: no preload.\nEQ.1: displacement preload specified.\nEQ.2: force preload\
+      \ specified."
+  - name: XTRAN
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Displacement or force preload in the local X direction.
+  - name: YTRAN
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Displacement or force preload in the local Y direction.
+  - name: ZTRAN
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Displacement or force preload in the local Z direction.
+  - name: XROT
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Angle (in radians) or moment preload in local X direction.
+  - name: YROT
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Angle (in radians) or moment preload in local Y direction.
+remarks: 1. Exceeding Stress Limit Parameter. If the bearing stress limit parameter, STRESL, is exceeded,
+  a message is written to the messag and d3hsp files. When this value is exceeded, there is no change
+  in element behaviors. 2. Simulation Precision. Use of double precision for solution stability is strongly
+  suggested. 3. Bearing Damping. A realistic level of bearing damping (which can be included using *ELEMENT_DISCRETE
+  and *MAT_DAMPER_VISCOUS) may be needed for solution stability. 4. Bearing Forces. Bearing forces can
+  be output in the brngout file, using *DATABASE_BEARING.
+related:
+- '*DATABASE_BEARING'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_DISCRETE'
+- '*MAT_DAMPER_VISCOUS'
+- '*NODE'

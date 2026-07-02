@@ -1,0 +1,86 @@
+keyword: '*MAT_GEPLASTIC_SRATE_2000A'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. An unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: E
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Young's Modulus.
+  - name: PR
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Poisson's ratio.
+  - name: RATESF
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Constant in plastic strain rate equation.
+  - name: EDOT0
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Reference strain rate.
+  - name: ALPHA
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: 'Pressure sensitivity factor.
+
+      Default is set to 0.0.'
+- card: '2'
+  fields:
+  - name: LCSS
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Load curve ID or Table ID that defines the post yield material behavior. The values of this
+      stress-strain curve are the difference of the yield stress and strain respectively. This means the
+      first values for both stress and strain should be zero. All subsequent values will define softening
+      or hardening.
+    link: '*DEFINE_CURVE'
+  - name: LCFEPS
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Load curve ID that defines the plastic failure strain as a function of strain rate.
+    link: '*DEFINE_CURVE'
+  - name: LCFSIG
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Load curve ID that defines the Maximum principal failure stress as a function of strain rate.
+    link: '*DEFINE_CURVE'
+  - name: LCE
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Load curve ID that defines the Unloading moduli as a function of plastic strain.
+    link: '*DEFINE_CURVE'
+remarks: ''
+related:
+- '*DEFINE_CURVE'

@@ -1,0 +1,209 @@
+keyword: '*CONSTRAINED_JOINT_STIFFNESS_GENERAL'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: JSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Joint stiffness ID.
+  - name: PIDA
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Part ID for rigid body A, see *PART.
+    link: '*PART'
+  - name: PIDB
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Part ID for rigid body B, see *PART.
+    link: '*PART'
+  - name: CIDA
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Coordinate ID for rigid body A, see *DEFINE_COORDINATE_OPTION.
+    link: '*DEFINE_COORDINATE_SYSTEM'
+  - name: CIDB
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: 'Coordinate ID for rigid body B.
+
+      If zero, the coordinate ID for rigid body A is used (default).See *DEFINE_COORDINATE_OPTION.'
+    link: '*DEFINE_COORDINATE_SYSTEM'
+  - name: JID
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Joint ID for the joint reaction forces. If zero, tables can t be used in place of load curves
+      for defining the frictional moments.
+- card: '2'
+  fields:
+  - name: LCIDPH
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: 'Load curve ID for x-moment versus rotation in radians.
+
+      If zero, the applied moment is set to 0.0 (default). See *DEFINE_CURVE.'
+    link: '*DEFINE_CURVE'
+  - name: LCIDT
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: 'Load curve ID for y-moment versus rotation in radians.
+
+      If zero, the applied moment is set to 0.0 (default). See *DEFINE_CURVE.'
+    link: '*DEFINE_CURVE'
+  - name: LCIDPS
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: 'Load curve ID for z-moment versus rotation in radians.
+
+      If zero, the applied moment is set to 0.0 (default). See *DEFINE_CURVE.'
+    link: '*DEFINE_CURVE'
+  - name: DLCIDPH
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: 'Load curve ID for x-damping moment versus rate of rotation in radians per unit time.
+
+      If zero, damping is not considered (default). See *DEFINE_CURVE.'
+    link: '*DEFINE_CURVE'
+  - name: DLCIDT
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: 'Load curve ID for y-damping moment versus rate of rotation in radians per unit time.
+
+      If zero, damping is not considered (default). See *DEFINE_CURVE.'
+    link: '*DEFINE_CURVE'
+  - name: DLCIDPS
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: 'Load curve ID for z-damping torque versus rate of rotation in radians per unit time.
+
+      If zero, damping is not considered (default). See *DEFINE_CURVE.'
+    link: '*DEFINE_CURVE'
+- card: '3'
+  fields:
+  - name: ESPH
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: 'Elastic stiffness per unit radian for friction and stop angles for x-rotation.
+
+      If zero, friction and stop angles are inactive for x-rotation (default).'
+  - name: FMPH
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Frictional moment limiting value for x-rotation. If zero, friction is inactive for x-rotation.
+      This option may also be thought of as an elastic-plastic spring.
+  - name: EST
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: 'Elastic stiffness per unit radian for friction and stop angles for y-rotation.
+
+      If zero, friction and stop angles are inactive for y-rotation (default).'
+  - name: FMT
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Frictional moment limiting value for y-rotation. If zero, friction is inactive for y-rotation.
+      This option may also be thought of as an elastic-plastic spring.
+  - name: ESPS
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: 'ESPS Elastic stiffness per unit radian for friction and stop angles for z-rotation.
+
+      If zero, friction and stop angles are inactive for z-rotation (default).'
+  - name: FMPS
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: 'Frictional moment limiting value for z-rotation.
+
+      If zero, friction is inactive for z-rotation (default).'
+- card: '4'
+  fields:
+  - name: NSAPH
+    type: F
+    width: 10
+    position: 0
+    default: '0'
+    desc: 'Stop angle in degrees for negative x-rotation.
+
+      If zero, stop angle is ignored (default).'
+  - name: PSAPH
+    type: F
+    width: 10
+    position: 10
+    default: '0'
+    desc: 'Stop angle in degrees for positive x-rotation.
+
+      If zero, stop angle is ignored (default).'
+  - name: NSAT
+    type: F
+    width: 10
+    position: 20
+    default: '0'
+    desc: 'Stop angle in degrees for negative y-rotation.
+
+      If zero, stop angle is ignored (default).'
+  - name: PSAT
+    type: F
+    width: 10
+    position: 30
+    default: '0'
+    desc: 'Stop angle in degrees for positive y-rotation.
+
+      If zero, stop angle is ignored (default).'
+  - name: NSAPS
+    type: F
+    width: 10
+    position: 40
+    default: '0'
+    desc: 'Stop angle in degrees for negative z-rotation.
+
+      If zero, stop angle is ignored (default).'
+  - name: PSAPS
+    type: F
+    width: 10
+    position: 50
+    default: '0'
+    desc: 'Stop angle in degrees for positive z-rotation.
+
+      If zero, stop angle is ignored (default).'
+remarks: ''
+related:
+- '*DEFINE_COORDINATE_OPTION'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_CURVE'
+- '*PART'

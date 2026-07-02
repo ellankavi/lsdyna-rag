@@ -1,0 +1,222 @@
+keyword: '*MAT_293'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number or label must be specified.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Continuum equivalent mass density.
+  - name: ET
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: "Tensile modulus along the fiber yarns, corresponding to the slope\n\tof the curve in Figure\
+      \ M293-2 in the Stable Modulus region from a\n\tuniaxial tension test. See Remark 5."
+  - name: EC
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: "Compression modulus along the fiber yarns, reversely calculated\n\tusing bending tests when\
+      \ all the other material properties are\n\tdetermined. See Remark 5."
+  - name: PR
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Poisson's ratio. See Remark 5.
+  - name: G121
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: "Coefficients for the bias-extension angle change-engineering stress\n\tcurve in Figure M293-3.\
+      \ G121 to G126 corresponds to the 6th order\n\tto 1st order factors of the loading curve. See Remark\
+      \ 5."
+  - name: G122
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: "Coefficients for the bias-extension angle change-engineering stress\n\tcurve in Figure M293-3.\
+      \ G121 to G126 corresponds to the 6th order\n\tto 1st order factors of the loading curve. See Remark\
+      \ 5."
+  - name: G123
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: "Coefficients for the bias-extension angle change-engineering stress\n\tcurve in Figure M293-3.\
+      \ G121 to G126 corresponds to the 6th order\n\tto 1st order factors of the loading curve. See Remark\
+      \ 5."
+- card: '2'
+  fields:
+  - name: G124
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: "Coefficients for the bias-extension angle change-engineering stress\n\tcurve in Figure M293-3.\
+      \ G121 to G126 corresponds to the 6th order\n\tto 1st order factors of the loading curve. See Remark\
+      \ 5."
+  - name: G125
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: "Coefficients for the bias-extension angle change-engineering stress\n\tcurve in Figure M293-3.\
+      \ G121 to G126 corresponds to the 6th order\n\tto 1st order factors of the loading curve. See Remark\
+      \ 5."
+  - name: G126
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: "Coefficients for the bias-extension angle change-engineering stress\n\tcurve in Figure M293-3.\
+      \ G121 to G126 corresponds to the 6th order\n\tto 1st order factors of the loading curve. See Remark\
+      \ 5."
+  - name: GAMMAL
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Shear locking angle, in degrees. See Remark 5.
+  - name: VF
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Fiber volume fraction in the prepreg composite.
+  - name: EF3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Transverse compression modulus of the dry fiber.
+  - name: VF23
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Transverse Poisson's ratio of the dry fiber.
+  - name: EM
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Young's modulus of the cured resin.
+- card: '3'
+  fields:
+  - name: VM
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Poisson's ratio of the cured resin.
+  - name: EPSILON
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: "Stretch ratio at the end of undulation stage during the uniaxial\n\ttension test. Example shown\
+      \ in Figure M293-2. See Remark 5."
+  - name: THETA
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: "Initial angle offset between the fiber direction and the element\n\tdirection. To reduce simulation\
+      \ error, when building the model,\n\tthe elements should be aligned to the same direction as much\
+      \ as possible."
+  - name: BULK
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Bulk modulus of the prepreg material.
+  - name: G
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Shear modulus of the prepreg material.
+remarks: '1. Fiber and Resin Properties. The dry fiber properties, EF3 and VF23, and the cure resin properties,
+  EM and VM, are used to calculate the through thickness elastic modulus of the prepreg using the rule
+  of mixture. These properties will not affect the in-plane deformation of the prepreg during the preforming
+  simulation. 2. Shear Locking. In most of the preforming cases, the angle between the fiber yarns will
+  not reach the shear locking state. This model is not designed for, and, therefore, not recommended for
+  simulating shear locking. 3. History Variables. hsv1 represents the angle between warp/weft yarns, and
+  hsv2,3 are the stretch ratio of fibers in 1,2 directions respectively. 4. BULK and G. BULK and G are
+  used by the contact algorithm. Changing these parameters will not affect the final simulation result
+  significantly (but it may affect the time step). 5. Model Description. Woven composite prepregs are
+  characterized using a non-orthogonal coordinate system having two principal directions: one aligned
+  with the longitudinal warp yarns and the other with the transverse weft yarns. Prior to deformation
+  the warp and weft yarns are orthogonal. The directions and the fiber stretch ratios are determined from
+  the deformation gradient. In Figure M293-1, the angles α and β refer to the relative of the rotation
+  of the warp yarn coordinate to the local corotational x coordinate and the angle between the warp and
+  weft yarns, respectively [2,3,4]. The stress from material deformation is divided into two parts: (1)
+  stress caused by the fiber stretch, σf, as shown in Figure M293-1 (a); (2) stress caused by the fiber
+  rotation, σm, as shown in Figure M293-1 (b). The total stress tensor, σ, in the local corotational x−y
+  coordinate system is the sum where the components are given below [3]: σxx f = σ1 fcos2 α+ σ2 fcos2(α+
+  β) (1) σxy f = σyx f = 1 2 σ1 fsin 2α+ 1 2 σ2 fsin 2(α+ β) (2) σyy f = σ1 fsin2 α+ σ2 fsin2(α+ β) (3)
+  σxx m= σ1 m+ σ2 m 2 + σ1 m−σ2 m 2 cos(2α+ β) (4) σxy m= σyx m= σ1 m−σ2 m 2 sin(2α+ β) (5) σyy m= σ1
+  m+ σ2 m 2 −σ1 m−σ2 m 2 cos(2α+ β) (6) σxx= σxx f+ σxx m (7) σxy= σyx= σxy f+ σxy m (8) σyy= σyy f+ σyy
+  m (9) 6. Material Property Characterization. The non-orthogonal stress components caused by yarn stretch
+  and rotation at various deformation states will be characterized via a set of experiments, which are
+  uniaxial tension, bias-extension and cantilever beam bending tests. All the tests need to be performed
+  at the preforming temperature. See references [1] and [3] for more details. The uniaxial tension test
+  is used to obtain the fiber direction undulation strains and the stable tensile moduli, together with
+  the in-plane Poisson''s ratio (PR). A typical test result is shown in Figure M293-2. From the stretch
+  ratioengineering stress curve, the tensile modulus, ET, and the stretch ratio at the end of undulation,
+  EPSILON, can be captured. The bias-extension test is used to characterize the shear behavior of the
+  composite needed for fields G12i. The test procedure comes from the benchmark test literature [1]. An
+  example of the bias-extension test angle change-engineering stress curve is shown in Figure M293-3.
+  Undulation region Stable Modulus region 0.00% 1.00% 2.00% 3.00% 4.00% 5.00% 0 50 100 150 200 250 300
+  350 400 Stretch Ratio Engineering Strees (MPA) Figure M293-2. An example of the engineering stress as
+  a function of stretch ratio from the uniaxial tension test [3]. y y β β x x α σ1 f σ2 m σ2 f σ1 m (a)
+  (b ) Figure M293-1. Stress components caused by (a) stretch in fiber directions and (b) rotation of
+  the fibers [3]. The angle change is calculated by using the equation [1]: γ= π 2 −2 cos−1 D+ d √2D where
+  d is the cross-head displacement and D is the difference between the original height and the original
+  width of the sample. This equation holds only before the shear locking angle, specified in field GAMMAL,
+  which is measured directly at the end of the test, so the curve should end when the fiber yarn angle
+  reaches the shear locking state. The bending test should be performed to characterize the compression
+  modulus along the yarn directions, as specified in the EC field. The test setup is shown in Figure M293-4.
+  The composite specimen is held in a clamp and deforms under its own gravity. During the test, the composite
+  is heated to the preforming temperature and the tip displacement is recorded. Due to the nonlinearity
+  of the tensile modulus, the compression modulus is reversely calculated using a simulation: it is adjusted
+  until the simulation leads to similar tip displacement 0 0.2 0.4 0.6 0.8 1.0 1.2 1.4 0 0.02 0.04 0.06
+  0.08 0.1 Angle change (radians) Engineering stress (MPA) Curve fitting Figure M293-3. An example of
+  the angle change-engineering stress curve from the bias-extension test. The curve fit for this example
+  is y= −0.29x6 + 1.09x5 −1.68x4 + 1.37x3 −0.56x2 + 0.12x . For this example curve the inputs into LS-DYNA
+  are G121 = −0.29, G122 = 1.09, G123 = −1.68, G124 = 1.37, G125 = −0.56, and G126 = −0.12 [3]. Forming
+  Temp Heating Chamber Ruler Support & Clamp Composite Thermometer Figure M293-4. Bending test setup [3]
+  to the real experiment case. The starting point for the compression modulus iteration can be set as
+  about 100X of the shear modulus when the warp and weft yarns are perpendicular to each other. 7. Element
+  Type. The material model is available for shell elements with OSU=1 and INN=2 in the CONTROL_ACCURACY
+  card. It is recommended to use a double precision version of LS-DYNA. References: [1] J. Cao, R. Akkerman,
+  P. Boisse, J. Chen, H.S. Cheng, E.F. de Graaf, J.L. Gorczyca, P. Harrison, G. Hivet, J. Launay, W. Lee,
+  L. Liu, S.V. Lomov, A. Long, E. de Luycker, F. Morestin, J. Padvoiskis, X.Q. Peng, J. Sherwood, Tz.
+  Stoilova, X.M. Tao, I. Verpoest, A. Willems, J. Wiggers, T.X. Yu, B. Zhu, Characterization of mechanical
+  behavior of woven fabrics: Experimental methods and benchmark results, Composites Part A: Applied Science
+  and Manufacturing, Volume 39, Issue 6, 2008, Pages 1037-1053, ISSN 1359-835X. [2] Pu Xue, Xiongqi Peng,
+  Jian Cao, A non-orthogonal constitutive model for characterizing woven composites, Composites Part A:
+  Applied Science and Manufacturing, Volume 34, Issue 2, 2003, Pages 183-193, ISSN 1359-835X. [3] Weizhao
+  Zhang, Huaqing Ren, Biao Liang, Danielle Zeng, Xuming Su, Jeffrey Dahl, Mansour Mirdamadi, Qiangsheng
+  Zhao, Jian Cao, A non-orthogonal material model of woven composites in the preforming process, CIRP
+  Annals - Manufacturing Technology, Volume 66, Issue 1, 2017, Pages 257-260, ISSN 0007- 8506. [4] X.Q.
+  Peng, J. Cao, A continuum mechanics-based non-orthogonal constitutive model for woven composite fabrics,
+  Composites Part A: Applied Science and Manufacturing, Volume 36, Issue 6, 2005, Pages 859-874, ISSN
+  1359-835X.'
+related:
+- '*MAT_COMPRF'

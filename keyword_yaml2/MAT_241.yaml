@@ -1,0 +1,156 @@
+keyword: '*MAT_241'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Density
+  - name: G
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Shear modulus
+  - name: P1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Pressure point 1 for intact material
+  - name: S1
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Effective stress at P1
+  - name: P2
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Pressure point 2 for intact material
+  - name: S2
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Effective stress at P2
+  - name: C
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Strain rate sensitivity factor.
+- card: '2'
+  fields:
+  - name: EPSI
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Quasi-static threshold strain rate. See *MAT_015.
+  - name: T
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Maximum tensile pressure strength. This value is positive in tension.
+  - name: UNUSED
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: UNUSED.
+  - name: ALPHA
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Slope of the fractured material strength curve.
+  - name: SFMAX
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Maximum strength of the fractured material.
+  - name: BETA
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Fraction of elastic energy loss converted to hydrostatic energy (affects bulking pressure (history
+      variable 1) that accompanies damage)..
+  - name: DP1
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Maximum compressive pressure strength. This value is positive in compression.
+- card: '3'
+  fields:
+  - name: EPFMIN
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Plastic strain for fracture at tensile pressure.
+  - name: EPFMAX
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Plastic strain for fracture at DP1.
+  - name: K1
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: First pressure coefficient (equivalent to the bulk modulus).
+  - name: K2
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Second pressure coefficient.
+  - name: K3
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Third pressure coefficient.
+  - name: FS
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: 'Element deletion criteria.
+
+      FS < 0 delete if P < FS (tensile failure).
+
+      FS = 0 no element deletion (default)..
+
+      FS> 0 delete element if the strain > FS.'
+remarks: The equivalent stress for both intact and fractured ceramic-type materials is given by σy= (1
+  + c ln ε̇∗)σ(P) where σ(P) is evaluated according to Figure M241-1. D= ∑Δεp/εf p(P) represents the accumulated
+  damage (history variable 2) based upon the increase in plastic strain per computational cycle and the
+  plastic strain to fracture is evaluated according to Figure M241-2. In undamaged material, the hydrostatic
+  pressure is given by P= k1μ+ k2μ2 + k3μ3 + ΔP in compression and by P= k1μ+ ΔP in tension where μ= ρρ0
+  −1 ⁄ . A fraction, between 0 and 1, of the elastic energy loss, β, is converted into hydrostatic potential
+  energy (pressure). The pressure increment, ΔP, associated with the increment in the hydrostatic potential
+  energy is calculated at fracture, where σy and σy f are the intact and failed yield stresses respectively.
+  This (T, EPFMIN) Pressure (DP1, EPFMAX) Fracture Strain (εf p) Figure M241-2. Fracture strain versus
+  pressure. pressure increment is applied both in compression and tension, which is not true for JH2 where
+  the increment is added only in compression. ΔP= −k1μf+ √(k1μf) 2 + 2βk1ΔU ΔU= σy−σy f 6G
+related:
+- '*MAT_015'

@@ -1,0 +1,208 @@
+keyword: '*BOUNDARY_ELEMENT_METHOD_ACOUSTIC'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: RO
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Fluid Density
+  - name: C
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Sound speed of the Fluid.
+  - name: FMIN
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Minimum value of output frequencies.
+  - name: FMAX
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Maximum value of output frequencies.
+  - name: NFREQ
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Number of output frequencies.
+  - name: DT_OUT
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Time interval between writing velocity or acceleration, and pressure at boundary elements in
+      the binary file, to be proceeded at the end of LS-DYNA simulation
+  - name: T_START
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Start time for recording velocity or acceleration in LS-DYNA simulation.
+  - name: PREF
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: 'Reference pressure to be used to output pressure in dB, in the file Press_dB. If Ref_Pres=0,
+      the Press_dB file will not be generated. A file called Press_Pa is generated and contains the pressure
+      at the output nodes '
+- card: '2'
+  fields:
+  - name: NSID_EXT
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: set ID, or Segment set ID of output exterior field points.
+  - name: TYPE_EXT
+    type: I
+    width: 10
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    desc: "Output exterior field point type.\t\nEQ.1:  Node set ID.\nEQ.2:  Segment set ID."
+  - name: NSID_INT
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Node set ID, or Segment set ID of output interior field points.
+  - name: TYPE_INT
+    type: I
+    width: 10
+    position: 30
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    desc: 'Output interior field point type.
+
+      EQ.1:  Node set ID.
+
+      EQ.2:  Segment set ID.'
+  - name: FFT_WIN
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    desc: "FFT windows (Default=0).\nEQ.0: Rectangular window\nEQ.1: Hanning window\nEQ.2: Hamming window\
+      \ \nEQ.3: Blackman window\nEQ.4: Raised cosine window"
+- card: '3'
+  fields:
+  - name: METHOD
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Method used in acoustic analysis (Default =0)
+
+      EQ.0:  Rayleigh method (very fast)
+
+      EQ.1: Kirchhoff method coupled to FEM for acoustics (*MAT_ACOUSTIC) (see Remark 1)
+
+      EQ.2:  BEM'
+  - name: MAXIT
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Maximum number of iterations for Iterative solver (Default =100)(Used only if IBEM_Met=2)
+  - name: RES
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Residual for the iterative solver (Default=1.E-6)
+  - name: NDD
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Number of Domain Decomposition, used for memory saving.For large problems, the boundary mesh
+      is decomposed into NDD domains for less memory allocation.This option is only used if IBEM_Met=2.
+- card: '4'
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part, Part set ID, or Segment set ID of boundary elements.
+  - name: SSTYPE
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Boundary element type.
+
+      EQ.0:  Part Set ID
+
+      EQ.1:  Part ID
+
+      EQ.2:  Segment set ID.'
+  - name: NORM
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'NORM should be set such that the normal vectors face toward the Fluid.
+
+      EQ.0: Normal vectors are not inverted (Default).
+
+      EQ.1: Normals are inverted.'
+  - name: BEM_TYPE
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: 'Type of input boundary values in BEM Analysis.
+
+      EQ.0: Boundary velocity will be processed in BEM Analysis
+
+      EQ.1:  Boundary acceleration will be processed in BEM analysis
+
+      EQ.- n:  Velocity is given in frequency domain, through the load curve n. An amplitude vs. frequency
+      load curve (with Curve ID n) needs to be defined.'
+  - name: RESTART
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "This Flag is used to save an LS-DYNA analysis if the binary output file in the (bem=filename)\
+      \ option has not been changed. (Default = 0). \nEQ.0:  LS-DYNA analysis is processed and generates\
+      \ a new binary file.\nEQ.1:  LS-DYNA analysis is not processed. The binary file from previous run\
+      \ is used."
+remarks: ''
+related:
+- '*MAT_ACOUSTIC'

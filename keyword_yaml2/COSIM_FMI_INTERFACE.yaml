@@ -1,0 +1,96 @@
+keyword: '*COSIM_FMI_INTERFACE'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: APPID
+    type: A
+    width: 20
+    position: 0
+    default: none
+    desc: FMU (functional mock-up unit) identification. Each FMU must have a unique APPID
+- card: '2'
+  fields:
+  - name: IMPEXP
+    type: A
+    width: 10
+    position: 0
+    default: IMP
+    options:
+    - IMP
+    - EXP
+    desc: "Import/export flag:\nEQ.IMP:\tVariables are to be imported into LS - DYNA.\nEQ.EXP : Variables\
+      \ are to be exported from LS - DYNA."
+  - name: REGTYP
+    type: A
+    width: 10
+    position: 10
+    default: NODE
+    options:
+    - NODE
+    - NSET
+    - SSET
+    - PART
+    - FUNC
+    - CURV
+    - SESW
+    - BAG
+    desc: "Type of interface region:\nEQ.NODE:\tSingle node\nEQ.NSET : Node set\nEQ.SSET : Segment set\n\
+      EQ.PART : Rigid part\nEQ.FUNC : User defined curve function to be exported only.See Remark 1 and\
+      \ Example 2.\nEQ.CURV : User defined curve to be imported only.See Remark 2 and Example 3.\nEQ.SESW\
+      \ : Sense switch to be imported only.REGID is neglected with the sense switch specified in FIELD.See\
+      \ Remark 3 and Example 4.\nEQ.BAG:\tControl-volume airbag."
+  - name: REGID
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: ID of the corresponding region type in LS-DYNA. If region ID is negative for a node set and
+      FIELD = FX, FY or FZ, all nodes within this set share the same imported force value from the FMU.
+      Otherwise, a distinct force value will be imported for each node.
+  - name: FIELD
+    type: A
+    width: 10
+    position: 30
+    default: none
+    desc: Field data to be imported or exported, depending on the region type. See Remark 4 for a full
+      list of fields
+  - name: WINIT
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Initial value
+  - name: RATIO
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Scale factor applied during co-simulation (not FMU generation). When LS-DYNA exports variables,
+      the actual value to be sent is RATIO ?LS-DYNA value. When LS-DYNA imports data from FMU, the actual
+      value received is the FMU value / RATIO.
+  - name: CID
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: "Coordinate system ID (see *DEFINE_?COORDINATE).  \nEQ.0:\tglobal(default)"
+  - name: REF
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Control how the coordinate system is used for the variable output when CID? > 0 (see Remark\
+      \ 5):\nEQ.0:\tVariable output is in the local system fixed from the beginning.Note that you should\
+      \ set FLAG = 0 in * DEFINE_COORDINATE_NODES.\nEQ.1 : Variable output is projected onto the moving\
+      \ local system.\nEQ.2 : Variable output is the projection of the nodal translation motion relative\
+      \ to node N1 of the local coordinate system, COOR.Double precision LS - DYNA is recommended with\
+      \ REF = 2"
+remarks: ''
+related:
+- '*DEFINE_'

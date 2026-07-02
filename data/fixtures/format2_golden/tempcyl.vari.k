@@ -26,7 +26,7 @@ $ ********  METHOD 3 *****************
 $  temperature is relative to T(t=0)   (OK) 
 $    itemp = -9999
 *load_thermal_variable
-0
+         0
 1.0, 0, 2
 $ ***********************************************************************
 $  temperature load curve

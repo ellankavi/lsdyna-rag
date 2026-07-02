@@ -1,0 +1,84 @@
+keyword: '*SENSOR_DEFINE_FORCE_UPDATE'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: SENSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Sensor ID.
+  - name: FTYPE
+    type: A
+    width: 10
+    position: 10
+    default: AIRBAG
+    options:
+    - AIRBAG
+    - CONTACT
+    - CONTACT2D
+    - CPM
+    - JOINT
+    - JOINTSTIF
+    - PRESC-MOT
+    - RWALL
+    - SPC
+    - SPOTWELD
+    - XSECTION
+    desc: Force type.
+  - name: TYPEID
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: ID defined in the associated KEYWORD command
+  - name: VID
+    type: A
+    width: 10
+    position: 30
+    default: none
+    desc: "Vector along which the forces is measured.\nEQ.X:x-direction in coordinate system CRD.\nEQ.Y:y-direction\
+      \ in coordinate system CRD.\nEQ.Z:z-direction in coordinate system CRD.\nEQ.XL:\tx-direction in\
+      \ the local coordinate system, in JOINTSTIF only.\nEQ.YL:\ty - direction in the local coordinate\
+      \ system, in JOINTSTIF only.\nEQ.ZL : z - direction in the local coordinate system, in JOINTSTIF\
+      \ only.\nEQ.M: Force magnitude.\nEQ.XMOMENT:\tx-direction moment for JOINT.\nEQ.YMOMENT:\ty-direction\
+      \ moment for JOINT.\nEQ.ZMOMENT:\tz-direction moment for JOINT.\nEQ.XLMOMENT:\tx-direction moment\
+      \ for the local coordinate system, in JOINTSTIF only.\nEQ.YLMOMENT:\ty - direction moment for the\
+      \ local coordinate system, in JOINTSTIF only.\nEQ.ZLMOMENT : z - direction moment for the local\
+      \ coordinate system, in JOINTSTIF only.\nEQ.MMOMENT: Moment magnitude for JOINT, JOINTSTIF, PRESC-MOT\
+      \ or SPC.\nEQ.n:\t\tVector ID n in coordinate system CRD."
+    link: '*DEFINE_COORDINATE_SYSTEM'
+  - name: CRD
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Coordinate system, defined by *DEFINE_COORDINATE_NODES, to which VECT is attached.
+    link: '*DEFINE_COORDINATE_SYSTEM'
+- card: '2'
+  fields:
+  - name: BIRTH
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Sensor IBirth time of this sensor.
+  - name: DEATH
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Death time of this sensor.
+  - name: DTUPD
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Time interval between updates. If negative, -DTUPD is the curve defining update interval as
+      a function of time.
+remarks: ''
+related:
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'

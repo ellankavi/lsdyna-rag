@@ -1,0 +1,260 @@
+keyword: '*MAT_240_THERMAL_3MODES'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number or label must be specified.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: ROFLG
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: Flag for whether density is specified per unit area or volume. ROFLG=0 specified density per
+      unit volume (default), and ROFLG=1 specifies the density is per unit area for controlling the mass
+      of cohesive elements with an initial volume of zero.
+  - name: INTFAIL
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: "The number of integration points required for the cohesive element to be deleted. The value\
+      \ of INTFAIL may range from 1 to 4 with 1 the recommended value.\nLT.0.0:\tEmploys a Newton - Cotes\
+      \ integration scheme. The element will be deleted when | INTFAIL | integration points have failed.\n\
+      EQ.0.0 : Employs a Newton - Cotes integration scheme. The element will not be deleted even if it\
+      \ satisfies the failure criterion.\nGT.0.0 : Employs a Gauss integration scheme. The element will\
+      \ be deleted when INTFAIL integration points have failed."
+  - name: EMOD
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Young’s modulus of the material (Mode I). It is a curve ID if the THERMAL keyword option is
+      used. It is a function ID if the FUNCTIONS keyword option is used.
+  - name: GMOD
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: The shear modulus of the material (Mode II). Curve ID for THERMAL keyword option. GMOD is a
+      function ID for the FUNCTIONS keyword option
+  - name: THICK
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: 'GT.0.0: Cohesive thickness. LE.0.0: Initial thickness is calculated from nodal coordinates.'
+  - name: INICRT
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: "Yield and damage initiation criterion:\nEQ.0.0:\tquadratic nominal stress(default)\nEQ.1.0\
+      \ : maximum nominal stress.\nEQ.2.0:\tmaximum nominal stress ( same as INICRT=1.0). Additionally\
+      \ flags outputting the maximum strain as history variable #15\nLT.0.0: mixed mode with flexible\
+      \ exponent | INICRT |"
+- card: '2'
+  fields:
+  - name: G1C_0
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: 'GT 0.0: Energy release rate GIC in Mode I. LE. 0.0: Lower bound value of rate-dependent GIC.'
+  - name: G1C_INF
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Upper bound value of rate-dependent GIC (only considered if G1C_0<0).
+  - name: EDOT_G1
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: ' Equivalent strain rate at yield initiation to describe the rate dependency of GIC (only considered
+      if G1C_0<0).'
+  - name: T0
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: "GT.0.0: Yield stress in Mode I\n\tLT.0.0: Rate-dependency is considered, Parameter T0."
+  - name: T1
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: "Parameter T1, only considered if T0 < 0:\n\tGT.0.0: Quadratic logarithmic model\n\tLT.0.0:\
+      \ Linear logarithmic model."
+  - name: EDOT_T
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Equivalent strain rate at yield initiation to describe the rate dependency of the yield stress
+      in Mode I (only considered if T0<0).
+  - name: FG1
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Parameter fG1 to describe the tri-linear shape of the traction-separation law in Mode I.
+  - name: LCG1C
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Load curve ID which defines fracture energy GIC as a function of cohesive element thickness.
+      G1C_‌0 and G1C_‌INF are ignored in this case.
+    link: '*DEFINE_CURVE'
+- card: '3'
+  fields:
+  - name: G2C_0
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: "GT.0.0: Energy release rate GIIC in Mode II\n\tLE.0.0: Lower bound value of rate-dependent\
+      \ GIIC."
+  - name: G2C_INF
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Upper bound value of GIIC (only considered if G2C_0<0).
+  - name: EDOT_G2
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Equivalent strain rate at yield initiation to describe the rate dependency of GIIC (only considered
+      if G2C_0<0).
+  - name: S0
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: "GT.0.0: Yield stress in Mode II\n\tLT.0.0: Rate-dependency is considered, Parameter S0."
+  - name: S1
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: "Parameter S1, only considered if S0<0:\n\tGT.0.0: Quadratic logarithmic model is applied\n\t\
+      LT.0.0: Linear logarithmic model is applied."
+  - name: EDOT_S
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Equivalent strain rate at yield initiation to describe the rate dependency of the yield stress
+      in Mode II (only considered if S0<0).
+  - name: FG2
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Parameter fG2 to describe the tri-linear shape of the traction-separation law in Mode II.
+  - name: LCG2C
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Load curve ID which defines fracture energy GIIC as a function of cohesive element thickness.
+      G2C_‌0 and G2C_‌INF are ignored in that case.
+    link: '*DEFINE_CURVE'
+- card: '4'
+  fields:
+  - name: G3C_0
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: "GT.0.0:\tEnergy release rate G_IIIC in Mode III. G3C_0 is a load curve ID for the THERMAL keyword\
+      \ option.\nLE.0.0:\tLower bound value of rate - dependent G_IIIC"
+  - name: G3C_INF
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Upper bound value of rate-dependent G_IIIC (only considered if G3C_0 < 0).
+  - name: EDOT_G3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Equivalent strain rate at yield initiation to describe the rate dependency of G_IIIC (only considered
+      if G1C_0 < 0)
+  - name: R0
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: "GT.0.0:\tYield stress in Mode III. R0 is a load curve ID for the THERMAL keyword option.\n\
+      LT.0.0:\tRate - dependency is considered."
+  - name: R1
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: "Parameter R1, only considered if R0 < 0:\nGT.0.0:\tquadratic logarithmic model\nLT.0.0 : linear\
+      \ logarithmic model"
+  - name: EDOT_R
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Equivalent strain rate at yield initiation to describe the rate dependency of the yield stress
+      in Mode III (only considered if R0‌‌‌ < 0).
+  - name: FG3
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: "describes the tri-linear shape of the traction-separation law in Mode III; see remarks. It\
+      \ is a load curve ID if the THERMAL keyword option is used.\nGT.0.0:\tFG3 is ratio of fracture energies,\
+      \ G_(III,P) / G_IIIC.\nLT.0.0 : |FG3 | is ratio of displacements, (δ_s2 - δ_s1) / (δ_sf - δ_s1)"
+  - name: LCG3C
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Load curve ID which defines fracture energy GIIIC as a function of cohesive element thickness.
+      G3C_‌0 and G3C_‌INF are ignored in that case.
+- card: '5'
+  fields:
+  - name: GMOD3
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Shear modulus for Mode III. GMOD3 is a load curve ID for the THERMAL keyword option
+- card: '6'
+  fields:
+  - name: RFILTF
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: "Smoothing factor on the equivalent strain rate using an exponential moving average method:\n\
+      This option invokes a modified handling of strain rates, see Remarks.\nGT.0.0:\tRFILTF applied on\
+      \ the equivalent plastic strain rate\nLT.0.0 : | RFILTF | applied on the equivalent total strain\
+      \ rate"
+remarks: ''
+related:
+- '*DEFINE_CURVE'

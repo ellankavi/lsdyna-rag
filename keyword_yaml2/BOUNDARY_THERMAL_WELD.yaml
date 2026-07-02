@@ -1,0 +1,193 @@
+keyword: '*BOUNDARY_THERMAL_WELD'
+source: pydyna+manual
+purpose: Define a moving heat source to model welding. Only applicable for coupled thermal-structural
+  simulations in which the weld source or work piece is moving.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID or part set ID to which weld source is applied.
+  - name: PTYP
+    type: I
+    width: 10
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    desc: 'PID type:
+
+      EQ.1: PID defines a single part ID (default),
+
+      EQ.2: PID defines a part set ID.'
+  - name: NID
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: 'Node ID giving location of weld source.
+
+      EQ.0: location defined by (X0,Y0,Z0) below (default).'
+    link: '*NODE'
+  - name: NFLAG
+    type: I
+    width: 10
+    position: 30
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    desc: 'Flag controlling motion of weld source:
+
+      EQ.1: source moves with node NID (default),
+
+      EQ.2: source is fixed in space at original position of node NID.'
+  - name: X0
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: 'x-coordinate of weld source, which remains fixed in space.
+
+      Ignored if NID above is nonzero.'
+  - name: Y0
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: 'y-coordinate of weld source, which remains fixed in space.
+
+      Ignored if NID above is nonzero.'
+  - name: Z0
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: 'z-coordinate of weld source, which remains fixed in space.
+
+      Ignored if NID above is nonzero.'
+  - name: N2ID
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: 'Second node ID for weld beam aiming direction:
+
+      GT. 0: beam is aimed from N2ID to NID, moves with these nodes,
+
+      EQ.-1: beam aiming direction is (tx,ty,tz) input on optional card 3.'
+    link: '*NODE'
+- card: '2'
+  fields:
+  - name: A
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Weld pool width.
+  - name: B
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Weld pool depth (in beam aiming direction).
+  - name: CF
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Weld pool forward direction.
+  - name: CR
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Weld pool rearward direction.
+  - name: LCID
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: 'Load curve ID for weld energy input rate vs. time
+
+      EQ.0: use constant multiplier value Q.'
+    link: '*DEFINE_CURVE'
+  - name: Q
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Curve multiplier for weld energy input rate [energy/time, e.g., Watt]
+  - name: FF
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: 'Forward distribution fraction.
+
+      Note: FF + FR = 2.0.'
+  - name: FR
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: 'Rearward distribution fraction.
+
+      Note: FF + FR = 2.0.'
+- card: '3'
+  fields:
+  - name: TX
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: 'x-coordinate of weld beam direction vector in global coordinates.
+
+      Define only if N2ID = -1.'
+  - name: TY
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: 'y-coordinate of weld beam direction vector in global coordinates.
+
+      Define only if N2ID = -1.'
+  - name: TZ
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: 'z-coordinate of weld beam direction vector in global coordinates.
+
+      Define only if N2ID = -1.'
+remarks: '1. Boundary Condition Model. This boundary condition allows simulation of a moving weld heat
+  source, following the work of Goldak, Chakravarti, and Bibby [1984]. Heat is generated in an ellipsoidal
+  region centered at the weld source, and decaying exponentially with distance according to: q= 6√3FQ
+  π√πabc exp (−3x2 a2 ) exp (−3y2 b2 ) exp (−3z2 c2 ) , where q= weld source power density (x, y, z) =
+  coordinates of point p in weld material F= {Ff if point p is in front of beam Fr if point p is behind
+  beam c= {cf if point p is in front of beam cr if point p is behind beam A local coordinate system center
+  at the heat source is constructed as shown in Figure 5-11. The relative velocity vector of the heat
+  source defines the "forward" direction, so material points that are approaching the heat source are
+  in "front" of the beam. The beam aiming direction is used to compute the weld pool depth. The weld pool
+  width is measured normal to the relative velocity - aiming direction plane. If Q is defined as a negative
+  quantity in the input, then the formula above uses the absolute value of Q, and a more accurate integration
+  of the heat source is performed with some additional cost in CPU time. velocity b a (a) (b) x y z cf
+  Welding Torch cr Figure 5-11. Schematic illustration of welding with moving torch. The left figure (a)
+  shows the surface of the material from above, while the right figure (b) shows a slice along the dotted
+  line in the y-z plane. 2. Fixed Welding Torch Simulation. To simulate a welding process during which
+  the welding torch is fixed in space, NID and N2ID must be set to 0 and - 1 respectively. The X0, Y0,
+  and Z0 fields specify the global coordinates of the welding torch, and the TX, TY, and TZ fields specify
+  the direction of the welding beam. The motion of the work piece is prescribed using the *BOUND- ARY_PRESCRIBED_MOTION
+  keyword. 3. Fixed Work Piece Simulation. To simulate a welding process for which the work piece fixed
+  in space, NID and N2ID specify both the beam source location and direction. The X0, Y0, Z0, TX, TY,
+  and TZ fields are ignored. The motion of welding source is prescribed with using the *BOUNDARY_PRESCRIBED_MO-
+  TION keyword applied to the two nodal points specified in the NID and N2ID fields.'
+related:
+- '*BOUND'
+- '*BOUNDARY_PRESCRIBED_MO'
+- '*DEFINE_CURVE'
+- '*NODE'

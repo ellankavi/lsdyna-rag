@@ -1,0 +1,64 @@
+keyword: '*ALE_ESSENTIAL_BOUNDARY'
+source: pydyna+manual
+purpose: This command applies and updates essential boundary conditions on ALE boundary surface nodes.
+  Updating the boundary conditions is important if the ALE mesh moves according to *ALE_REFERENCE_SYSTEM_GROUP.
+  If the mesh does not move, it's more correct to call it an Eulerian mesh rather than an ALE mesh, but
+  *ALE_- ESSENTIAL_BOUNDARY can be applied nonetheless. Certain engineering problems need to constrain
+  the flow along the ALE mesh boundary. A simple example would be water flowing in a curved tube. Using
+  the *ALE_ESSENTIAL_BOUNDARY approach, the tube material is not modeled and there is no force coupling
+  between the fluid and the tube, rather the interior volume of the tube is represented by the location
+  of the ALE mesh. Defining SPC boundary conditions with a local coordinate system at each ALE boundary
+  node would be extremely inconvenient in such a situation. The *ALE_ESSENTIAL_BOUNDARY command applies
+  the desired constraints along the ALE surface mesh automatically. The user only needs to specify the
+  part(s) or segment set(s) corresponding to the ALE boundary surfaces and the type of constraint desired.
+  Boundary Condition Cards. Include one card for each part, part set or segment on which essential boundary
+  conditions are applied. This input ends at the next keyword ("*") card.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Set ID defining a part, part set or segment set ID of the ALE mesh boundary.
+  - name: IDTYPE
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Type of set ID:\n EQ.0: part set ID (PSID).\n EQ.1: part ID (PID).\n EQ.2: segment set ID (SGSID)."
+  - name: ICTYPE
+    type: I
+    width: 10
+    position: 20
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    desc: "Constraint type:\n EQ.1: No flow through all directions.\n EQ.2: No flow through normal direction.\
+      \ (slip condition)"
+  - name: IEXCL
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Segment Set ID to be excluded from applying ALE essential boundary condition. For example, inlet/outlet
+      segments.
+    link: '*SET_SEGMENT'
+remarks: For ICTYPE = 2, the constrained direction(s) at each surface node comes in part from knowing
+  whether the node is a surface node, an edge node, or a corner node. If the ALE mesh boundary is identified
+  by part(s) (IDTYPE = 0 or 1), edge/corner nodes are automatically detected during the segment generation
+  process. However, this automatic detection is not foolproof for complicated geometries. Identifying
+  the ALE mesh boundary using segment sets (IDTYPE = 2) is generally preferred for complicated geometries
+  in order to avoid misidentification of edge/corner nodes. When segment sets are used, the edge/corner
+  nodes are identified by their presence in multiple segment sets where each segment set describes a more
+  or less smooth, continuous surface. In short, the junctures or intersections of these surfaces identify
+  edge/corner nodes.
+related:
+- '*ALE_REFERENCE_SYSTEM_GROUP'
+- '*SET_SEGMENT'

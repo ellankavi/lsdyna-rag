@@ -1,0 +1,141 @@
+keyword: '*MAT_138'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: ROFLG
+    type: F
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag stating whether density is specified per unit area or volume:\nEQ.0:\tSpecified density\
+      \ is per unit volume(default).\nEQ.1 : Specified density is per unit area for controlling the mass\
+      \ of cohesive elements with an initial volume of zero."
+  - name: INTFAIL
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: "The number of integration points required for the cohesive element to be deleted. The value\
+      \ of INTFAIL may range from 1 to 4 with 1 the recommended value.\nLT.0.0:\tEmploys a Newton - Cotes\
+      \ integration scheme and the element will be deleted when | INTFAIL | integration points have failed.\n\
+      EQ.0.0 : Employs a Newton - Cotes integration scheme and the element will not be deleted even if\
+      \ it satisfies the failure criterion.\nGT.0.0 : Employs a Gauss integration scheme and the element\
+      \ will be deleted when INTFAIL integration points have failed."
+  - name: EN
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: The stiffness normal to the plane of the cohesive element.
+  - name: ET
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: The stiffness in the plane of the cohesive element
+  - name: GIC
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: "Energy release rate for mode I.\nLT.0.0:\tLoad curve ID = (-GIC) which defines energy release\
+      \ rate for mode I as a function of element size.)"
+  - name: GIIC
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: "Energy release rate for mode II\nLT.0.0:\tLoad curve ID = (-GIIC) which defines energy release\
+      \ rate for mode II as a function of element size.)"
+- card: '2'
+  fields:
+  - name: XMU
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Exponent of the mixed mode criteria (see remarks below)
+  - name: T
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Peak traction in normal direction
+  - name: S
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Peak traction in tangential direction
+  - name: UND
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Ultimate displacement in the normal direction
+  - name: UTD
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Ultimate displacement in the tangential direction
+  - name: GAMMA
+    type: F
+    width: 10
+    position: 50
+    default: '1.0'
+    desc: Additional exponent for Benzeggagh-Kenane law (default = 1.0)
+remarks: '1. Ultimate Displacements. The ultimate displacements in the normal and tangential directions
+  are the displacements at the time when the material has failed completely, that is, the tractions are
+  zero. The linear stiffness for loading followed by the linear softening during the damage provides an
+  especially simple relationship among the energy release rates, peak tractions, and ultimate displacements:
+  GIC = T× UND 2 GIIC = S× UTD 2 If the peak tractions are not specified, they are computed from the ultimate
+  displacements. See Fiolka and Matzenmiller [2005] and Gerlach, Fiolka and Matzenmiller [2005]. 2. Mixed-Mode
+  Relative Displacement. In this cohesive material model, the total mixed-mode relative displacement,
+  δm, is defined as δm= √δI 2 + δII 2 , where δI= δ3 is the separation in normal direction (mode I) and
+  δII= √δ1 2 + δ2 2 is the separation in tangential direction (mode II). The mixed-mode damage initiation
+  displacement δ0 (onset of softening) is given by δ0 = δI 0δII 0 √ 1 + β2 (δII 0 )2 + (βδI 0)2 where
+  δI 0 = T/EN and δII 0 = S/ET are the single mode damage initiation separations and β= δII/δI is the
+  "mode mixity" (see Figure M138-1). The ultimate mixed-mode displacement δF (total failure) for the power
+  law (XMU > 0) is: δF= 2(1 + β2) δ0 ⎣ ⎢⎡( EN GIC) XMU + (ET × β2 GIIC ) XMU ⎦ ⎥⎤ − 1 XMU ⁄ and, alternatively,
+  for the Benzeggagh-Kenane law [1996] (XMU < 0): δF= 2 δ0 ( 1 1 + β2 ENγ+ β2 1 + β2 ETγ) 1/γ⎣ ⎢⎡GIC +
+  (GIIC −GIC) ( β2 × ET EN + β2 × ET) |XMU| ⎦ ⎥⎤ A reasonable choice for the exponent γ would be GAMMA
+  = 1.0 (default) or GAMMA = 2.0. Iδ m δ II δ S T 1 β F δ traction F II δ 0 II δ F Iδ 0 Iδ 0 δ 1 2 3 δ
+  Figure M138-1. Mixed-mode traction-separation law 3. Interface Damage. In this model, damage of the
+  interface is considered, that is, irreversible conditions are enforced with loading/unloading paths
+  coming from/pointing to the origin. 4. Peak Tractions as Load Curves. Peak tractions T and/or S can
+  be defined as functions of characteristic element length (square root of mid-surface area) using a load
+  curve. This option helps obtain the same global responses (e.g. load-displacement curve) with coarse
+  meshes when compared to a fine mesh solution. In general, lower peak traction values are needed for
+  coarser meshes. 5. Error Checks of Material Data. Two error checks have been implemented for this material
+  model in order to ensure proper material data. Since the traction as a function of displacement curve
+  is fairly simple (triangular shaped), equations can be developed to ensure that the displacement, L,
+  at the peak load (QMAX), is smaller than the ultimate distance for failure, u. See Figure M138-2 for
+  the used notation. As shown in Figure M138-2, GC = 1 2 u× QMAX and L= QMAX E . To ensure that the peak
+  is not past the failure point, uL ⁄ must be larger than 1. Here, u= 2GC EL , Displacement u L E Traction
+  QMAX GC Figure M138-2. Bilinear traction-separation where GC is the energy release rate. This gives
+  u L= 2GC EL × L= 2GC E(QMAX E ) 2 > 1 . The error checks are then done for tension and pure shear, respectively,
+  u L= 2GIC EN( T EN) 2 > 1 u L= 2GIIC ET ( S ET) 2 > 1'
+related:
+- '*MAT_COHESIVE_GENER'
+- '*MAT_COHESIVE_MIXED_MODE'
+- '*PART'
+- '*SECTION_SHELL'
+- '*SECTION_SOLID'

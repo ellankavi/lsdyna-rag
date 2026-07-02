@@ -42,7 +42,7 @@ $===============================================================================
 $ PART cards
 $===============================================================================
 *PART
-$#   title
+$#                                                                         title
 Probe
 $#     pid     secid       mid     eosid      hgid      grav    adpopt      tmid
          1         1       100         0         0         0         0         0
@@ -63,14 +63,14 @@ $===============================================================================
 *MAT_PIECEWISE_LINEAR_PLASTICITY
 $#     mid        ro         e        pr      sigy      etan      fail      tdel
        100  7.85e-06     210.0       0.3                           0.9
-$#       c         p      lcss      lcsr        vp
+$#       c         p      lcss      lcsr        vp  
                            500                   1
 $#    eps1      eps2      eps3      eps4      eps5      eps6      eps7      eps8
                                                                                 
 $#     es1       es2       es3       es4       es5       es6       es7       es8
 
 *DEFINE_CURVE_TITLE
-     yield     curve
+yield curve
 $#    lcid      sidr       sfa       sfo      offa      offo    dattyp     lcint
        500         0    1.0000    1.0000    0.0000    0.0000
                 0.00               0.208
@@ -136,14 +136,14 @@ $===============================================================================
 $ SET cards
 $===============================================================================
 *SET_NODE_GENERAL_TITLE
-  Clamping        on       the      left   (fixed)
-$#     sid       da1       da2       da3       da4    solver
+Clamping on the left (fixed)
+$#     sid       da1       da2       da3       da4    solver      
          1       0.0       0.0       0.0       0.0      MECH
 $#  option        e1        e2        e3        e4        e5        e6        e7
        BOX         1         0         0         0         0         0         0
 *SET_NODE_GENERAL_TITLE
-  Clamping        on       theright(translation)
-$#     sid       da1       da2       da3       da4    solver
+Clamping on the right (translation)
+$#     sid       da1       da2       da3       da4    solver      
          2       0.0       0.0       0.0       0.0      MECH
 $#  option        e1        e2        e3        e4        e5        e6        e7
        BOX         2         0         0         0         0         0         0
@@ -151,10 +151,10 @@ $===============================================================================
 $ DEFINE CURVE cards
 $===============================================================================
 *DEFINE_CURVE_TITLE
-prescribed    motion     curve
+prescribed motion curve
 $#    lcid      sidr       sfa       sfo      offa      offo    dattyp     lcint
          1         0       1.0       1.0       0.0       0.0         0         0
-$#      a1        o1
+$#                a1                  o1
                  0.0                 0.0
                  &te                 1.0
            1000000.0                 1.0

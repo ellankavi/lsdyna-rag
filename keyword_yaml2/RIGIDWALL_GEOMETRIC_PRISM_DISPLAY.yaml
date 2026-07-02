@@ -1,0 +1,180 @@
+keyword: '*RIGIDWALL_GEOMETRIC_PRISM_DISPLAY'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Optional Rigidwall ID.
+  - name: TITLE
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: Ridigwall id descriptor. It is suggested that unique descriptions be used.
+- card: '2'
+  fields:
+  - name: NSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "Node set ID containing tracked nodes, see *SET_NODE_OPTION.\n EQ.0: all nodes are tracked with\
+      \ respects to the rigid wall."
+    link: '*SET_NODE'
+  - name: NSIDEX
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Node set ID containing nodes that exempted as tracked nodes, see *SET_NODE_OPTION.
+    link: '*SET_NODE'
+  - name: BOXID
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: If defined, only nodes in box are included as tracked nodes for the rigid wall.
+    link: '*DEFINE_BOX'
+  - name: BIRTH
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Birth time of rigid wall.  The time values of the load curves that control the motion of the
+      wall are offset by the birth time.
+  - name: DEATH
+    type: F
+    width: 10
+    position: 40
+    default: '1.0E+20'
+    desc: Death time of rigid wall.  At this time the wall is deleted from the calculation
+- card: '3'
+  fields:
+  - name: XT
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: x-coordinate of tail of any outward drawn normal vector, n, originating on wall (tail) and terminating
+      in space (head).
+  - name: YT
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: y-coordinate of tail of normal vector n.
+  - name: ZT
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: z-coordinate of tail of normal vector n.
+  - name: XH
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: x-coordinate of head of normal vector n.
+  - name: YH
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: y-coordinate of head of normal vector n.
+  - name: ZH
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: z-coordinate of head of normal vector n.
+  - name: FRIC
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: 'Coulomb friction coefficient, except as noted below:
+
+      EQ.0.0: Frictionless sliding when in contact,
+
+      EQ.1.0: No sliding when in contact'
+- card: '4'
+  fields:
+  - name: XHEV
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: x-coordinate of head of edge vector l.
+  - name: YHEV
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: y-coordinate of head of edge vector l.
+  - name: ZHEV
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: z-coordinate of head of edge vector l.
+  - name: LENL
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: 'Length of l edge.
+
+      EQ.0.0: defines an infinite size plane.'
+  - name: LENM
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: 'Length of m edge.
+
+      EQ.0.0: defines an infinite size plane.'
+  - name: LENP
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Length of prism in the direction negative to n.
+- card: '5'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Unique part ID for moving geometric rigid wall.  If zero, a part ID will be set that is larger
+      than the maximum of all user defined part IDs.
+    link: '*PART'
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: '1.0E-09'
+    desc: Density of rigid wall.
+  - name: E
+    type: F
+    width: 10
+    position: 20
+    default: '1.0E-04'
+    desc: Youngs modulus.
+  - name: PR
+    type: F
+    width: 10
+    position: 30
+    default: '0.30'
+    desc: Poissons ratio.
+remarks: ''
+related:
+- '*DEFINE_BOX'
+- '*PART'
+- '*SET_NODE'
+- '*SET_NODE_OPTION'

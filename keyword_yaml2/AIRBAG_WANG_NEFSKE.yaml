@@ -1,0 +1,482 @@
+keyword: '*AIRBAG_WANG_NEFSKE'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Optional Airbag ID.
+  - name: TITLE
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: Airbag id descriptor. It is suggested that unique descriptions be used.
+- card: '2'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Set ID.
+  - name: SIDTYP
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Set type:
+
+      EQ.0: segment,
+
+      EQ.1: part IDs.'
+  - name: RBID
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: 'Rigid body part ID for user defined activation subroutine:
+
+      EQ.-RBID: sensor subroutine flags initiates the inflator. Load curves are offset by initiation time,
+
+      EQ.0: the control volume is active from time zero,
+
+      EQ.RBID: user sensor subroutine flags the start of the inflation. Load curves are offset by initiation
+      time.'
+  - name: VSCA
+    type: F
+    width: 10
+    position: 30
+    default: '1.0'
+    desc: Volume scale factor, V-sca (default=1.0).
+  - name: PSCA
+    type: F
+    width: 10
+    position: 40
+    default: '1.0'
+    desc: Pressure scale factor, P-sca (default=1.0).
+  - name: VINI
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Initial filled volume, V-ini (default=0.0).
+  - name: MWD
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Mass weighted damping factor, D (default=0.0).
+  - name: SPSF
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: Stagnation pressure scale factor, 0.0 <= gamma <= 1.0.
+- card: '3'
+  fields:
+  - name: CV
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Heat capacity at constant volume.
+  - name: CP
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Heat capacity at constant pressure.
+  - name: T
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: 'Temperature of input gas (default =0.0).
+
+      For temperature variations a load curve, LCT, may be defined.'
+  - name: LCT
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: Optional load curve number defining temperature of input gas versus time.  This overides columns
+      T.
+    link: '*DEFINE_CURVE'
+  - name: LCMT
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Load curve specifying input mass flow rate or tank pressure versus time. If the tank volume,
+      TVOL, is nonzero the curve ID is assumed to be tank pressure versus time. If LCMT=0, then the inflator
+      has to be modeled, see Card 4. During the dynamic relaxation phase the airbag is ignored unless
+      the curve is flagged to act during dynamic relaxation.
+    link: '*DEFINE_CURVE'
+  - name: TVOL
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Tank volume which is required only for the tank pressure versus time curve, LCMT.
+  - name: LCDT
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: Load curve for time rate of change of temperature (dT/dt) versus time.
+    link: '*DEFINE_CURVE'
+  - name: IABT
+    type: F
+    width: 10
+    position: 70
+    default: not used
+    desc: Initial airbag temperature. (Optional, generally not defined).
+- card: '4'
+  fields:
+  - name: C23
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Vent orifice coefficient which applies to exit hole. Set to zero if LCC23 is defined below.
+  - name: LCC23
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Load curve number defining the vent orifice coefficient which applies to exit hole as a function
+      of time. A nonzero value for C23 overrides LCC23.
+    link: '*DEFINE_CURVE'
+  - name: A23
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Vent orifice area which applies to exit hole. Set to zero if LCA23 is defined below.
+  - name: LCA23
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: Load curve number defining the vent orifice area which applies to exit hole as a function of
+      absolute pressure. A nonzero value for A23 overrides LCA23.
+    link: '*DEFINE_CURVE'
+  - name: CP23
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Orifice coefficient for leakage (fabric porosity). Set to zero if LCCP23 is defined below.
+  - name: LCCP23
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: Load curve number defining the orifice coefficient for leakage (fabric porosity) as a function
+      of time. A nonzero value for CP23 overrides LCCP23.
+    link: '*DEFINE_CURVE'
+  - name: AP23
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Area for leakage (fabric porosity).
+  - name: LCAP23
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    desc: Load curve number defining the area for leakage (fabric porosity) as a function of (absolute)
+      pressure. A nonzero value for AP23 overrides LCAP23.
+    link: '*DEFINE_CURVE'
+- card: '5'
+  fields:
+  - name: PE
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Ambient pressure.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Ambient density.
+  - name: GC
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Gravitational conversion constant (mandatory - no default). If consistent units are being used
+      for all parameters in the airbag definition then unity should be input.
+  - name: LCEFR
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: Optional curve for exit flow rate versus (gauge) pressure.
+    link: '*DEFINE_CURVE'
+  - name: POVER
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Initial relative overpressure (gauge), P-over in control volume.
+  - name: PPOP
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: 'Pop pressure: relative pressure (gauge) for initiating exit flow, P-pop.'
+  - name: OPT
+    type: I
+    width: 10
+    position: 60
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    desc: 'Fabric venting option, if nonzero CP23, LCCP23, AP23, and LCAP23 are set to zero.
+
+      EQ.1: Wang-Nefske formulas for venting through an orifice are used. Blockage is not considered (default).
+
+      EQ.2: Wang-Nefske formulas for venting through an orifice are used. Blockage of venting area due
+      to contact is considered.
+
+      EQ.3: Leakage formulas of Graefe, Krummheuer, and Siejak [1990] are used. Blockage is not considered.
+
+      EQ.4: Leakage formulas of Graefe, Krummheuer, and Siejak [1990] are used. Blockage of venting area
+      due to contact is considered.
+
+      EQ.5: Leakage formulas based on flow through a porous media are used. Blockage is not considered.
+
+      EQ.6: Leakage formulas based on flow through a porous media are used. Blockage of venting area due
+      to contact is considered.
+
+      EQ.7: Simple porosity model. Blockage is not considered.
+
+      EQ.8: Simple porosity model. Blockage of venting area due to contact is considered.'
+  - name: KNKDN
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    desc: Optional load curve ID defining the knock down pressure scale factor versus time. This option
+      only applies to jetting. The scale factor defined by this load curve scales the pressure applied
+      to airbag segments which do not have a clear line-of-sight to the jet. Typically, at very early
+      times this scale factor will be less than unity and equal to unity at later times. The full pressure
+      is always applied to segments which can see the jets.
+    link: '*DEFINE_CURVE'
+- card: '6'
+  fields:
+  - name: IOC
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Inflator orifice coefficient.
+  - name: IOA
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Inflator orifice area.
+  - name: IVOL
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Inflator volume.
+  - name: IRO
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Inflator density.
+  - name: IT
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Inflator temperature.
+  - name: LCBF
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Load curve defining burn fraction versus time.
+    link: '*DEFINE_CURVE'
+- card: '7'
+  fields:
+  - name: TEXT
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Ambient temperature.
+  - name: A
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: First heat capacity coefficient of inflator gas. (e.g., Joules/mole/oK)
+  - name: B
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Second heat capacity coefficient of inflator gas. (e.g., Joules/mole/oK2)
+  - name: MW
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Molecular weight of inflator gas. (e.g., Kg/mole)
+  - name: GASC
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Universal gas constant of inflator gas. (e.g., 8.314 Joules/mole/oK)
+  - name: HCONV
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Convection heat transfer coefficient
+remarks: 'The gamma law equation of state for the adiabatic expansion of an ideal gas is used to determine
+  the pressure after preload: p= (γ−1)ρe where p is the pressure, ρ is the density, e is the specific
+  internal energy of the gas, and γ is the ratio of the specific heats: γ= cp cv . Here cv is the specific
+  heat at constant volume, and cp is the specific heat at constant pressure. A pressure relation is defined
+  as: Q= pe p , where pe is the external pressure and p is the internal pressure in the bag. A critical
+  pressure relationship is defined as: Qcrit = ( 2 γ+ 1) γ γ−1, where γ is the ratio of specific heats
+  as defined above and Q≤Qcrit⇒Q= Qcrit . Wang and Nefske define the mass flow through the vents and leakage
+  by ṁ23 = C23A23 p R√T2 Q 1 γ√2gc( γR γ−1) (1 −Q γ−1 γ) and ṁ′ 23 = C′23A′23 p R√T2 Q 1 γ√2gc( γR γ−1)
+  (1 −Q γ−1 γ) . It must be noted that the gravitational conversion constant must be given in consistent
+  units. As an alternative to computing the mass flow out of the bag by the Wang-Nefske model, a curve
+  for the exit flow rate depending on the internal pressure can be taken. Then, no definitions for C23,
+  LCC23, A23, LCA23, CP23, LCCP23, AP23, and LCAP23 are necessary. The airbag inflator assumes that the
+  control volume of the inflator is constant and that the amount of propellant reacted can be defined
+  by the user as a tabulated curve of fraction reacted versus time. A pressure relation is defined as:
+  Qcrit = pc pI = ( 2 γ+ 1) γ γ−1 , where pc is a critical pressure at which sonic flow occurs, and pI
+  is the inflator pressure. The exhaust pressure is given by pe= {pa if pa≥pc pc if pa< pc where pa is
+  the pressure in the control volume. The mass flow into the control volume is governed by the equation:
+  ṁin = C0A0√2pIρI⎷ √√√ √ gcγ(Q 2 γ−Q γ+1 γ) γ−1 where C0, A0, and ρI are the inflator orifice coefficient,
+  area, and gas density, respectively. If OPT is defined, then for OPT set to 1 or 2 the mass flow rate
+  out of the bag, ṁout is given by: ṁout= √gc{ ∑[FLC(t)n× FAC(p)n× Arean] nairmats n=1 } √2pρ ⎷ √√√ √
+  γ(Q 2 k−Q γ+1 γ) γ−1 where, ρ is the density of airbag gas, "nairmats" is the number of fabrics used
+  in the airbag, and Arean is the current unblocked area of fabric number n. If OPT is set to 3 or 4 then:
+  ṁout = { ∑[FLC(t)n× FAC(p)n× Arean] nairmats n=1 } √2(p−pext)ρ while for OPT set to 5 or 6: ṁout = {
+  ∑[FLC(t)n× FAC(p)n× Arean] nairmats n=1 } (p−pext) . For OPT set to 7 or 8 (may be comparable to an
+  equivalent model ALE model): ṁout = ∑ FLC(t)n×FAC(p)n× Arean× ρn nairmats n=1 . Note that for different
+  OPT settings, FAC(p)n has different meanings (all units shown just as demonstrations): 1. For OPT of
+  1, 2, 3 and 4, FAC(p) is unit-less. 2. For OPT of 5 and 6, FAC(p) has a unit of (s/m). 3. For OPT of
+  7 or 8, FAC(p) is the gas volume outflow through a unit area per unit time thus has the unit of speed,
+  [FAC(p)] = [volume] [area][t] = [L]3 [L]2[t] = [L] [t] = [velocity]. Multiple airbags may share the
+  same part ID since the area summation is over the airbag segments whose corresponding part IDs are known.
+  Currently, we assume that no more than ten materials are used per bag for purposes of the output. This
+  constraint can be eliminated if necessary. The total mass flow out will include the portion due to venting,
+  that is, constants C23 and A23 or their load curves above. If CV = 0. then the constant-pressure specific
+  heat is given by: cp= (a+ bT) MW and the constant-volume specific heat is then found from: cv= cp− R
+  MW Additional Cards required for JETTING models: The following additional cards are defined for the
+  WANG_NEFSKE_JETTING and WANG_NEFSKE_MULTIPLE_JETTING options, two further cards are defined for each
+  option. The jet may be defined by specifying either the coordinates of the jet focal point, jet vector
+  head and secondary jet focal point, or by specifying three nodes located at these positions. The nodal
+  point option is recommended when the location of the airbag changes as a function of time. WANG_NEFSKE_JETTING
+  Card. Include this card if the WANG_NEFSKE_JETTING keyword option is used. Card 9a 1 2 3 4 5 6 7 8 Variable
+  XJFP YJFP ZJFP XJVH YJVH ZJVH CA BETA Type F F F F F F F F Default none none none none none none none
+  1.0 Remark 1 1 1 1 1 1 WANG_NEFSKE_MULTIPLE_JETTING Card. Include this card if the WANG_- NEFSKE_MULTIPLE_JETTING
+  keyword option is used. Card 9b 1 2 3 4 5 6 7 8 Variable XJFP YJFP ZJFP XJVH YJVH ZJVH LCJRV BETA Type
+  F F F F F F F F Default none none none none none none none 1.0 Remark 1 1 1 1 1 1 VARIABLE DESCRIPTION
+  XJFP x-coordinate of jet focal point, meaning the virtual origin in Figures 3-1 and 3-2. YJFP y-coordinate
+  of jet focal point, meaning the virtual origin in Figures 3-1 and 3-2. ZJFP z-coordinate of jet focal
+  point, meaning the virtual origin in Figures 3-1 and 3-2. XJVH x-coordinate of jet vector head to defined
+  code centerline YJVH y-coordinate of jet vector head to defined code centerline VARIABLE DESCRIPTION
+  ZJVH z-coordinate of jet vector head to defined code centerline CA Cone angle, α, defined in radians.
+  LT.0.0: |α| is the load curve ID defining cone angle as a function of time LCJRV Load curve ID giving
+  the spatial jet relative velocity distribution; see Figures 3-1, 3-2, and 3-3. The jet velocity is determined
+  from the inflow mass rate and scaled by the load curve function value corresponding to the value of
+  the angle ψ. Typically, the values on the load curve vary between 0 and unity. See *DEFINE_- CURVE.
+  BETA Efficiency factor, β, which scales the final value of pressure obtained from Bernoulli''s equation.
+  LT.0.0: ∣β∣ is the load curve ID defining the efficiency factor as a function of time Jetting Card.
+  This card is included if the either the WANG_NEFSKE_JETTING or WANG_NEFSKE_MULTIPLE_JETTING keyword
+  option is used. Card 10 1 2 3 4 5 6 7 8 Variable XSJFP YSJFP ZSJFP PSID ANGLE NODE1 NODE2 NODE3 Type
+  F F F I F I I I Default none none none none none 0 0 0 Remark 1 1 1 VARIABLE DESCRIPTION XSJFP x-coordinate
+  of secondary jet focal point, passenger side bag. If the coordinates of the secondary point are (0,0,0)
+  then a conical jet (driver''s side airbag) is assumed. YSJFP y-coordinate of secondary jet focal point
+  ZSJFP z-coordinate of secondary jet focal point VARIABLE DESCRIPTION PSID Optional part set ID; see
+  *SET_PART. If zero, all elements are included in the airbag. ANGLE Cutoff angle in degrees. The relative
+  jet velocity is set to zero for angles greater than the cutoff. See Figure 3-3. This option applies
+  to the MULTIPLE jet only. NODE1 Node ID located at the jet focal point, that is, the virtual origin
+  in Figures 3-1 and 3-2 NODE2 Node ID for node along the axis of the jet NODE3 Optional node ID located
+  at secondary jet focal point Pressure is applied to surfaces that are in the line of sight of the virtual
+  origin. Gaussian velocity profile Airbag α: smaller α: larger Node 1 Virtual origin Node 2 Hole diameter
+  Figure 3-1. Jetting configuration for driver''s side airbag (pressure applied only if centroid of surface
+  is in line-of-sight) Node 3 Node 1 Node 2 r Gaussian profile L z Virtual origin Secondary focal jet
+  point Figure 3-2. Jetting configuration for the passenger''s side bag. Relative jet velocity cut off
+  angle, ψcut for ψ > ψcut v=0 (degrees) ψ ψ0 Figure 3-3. Normalized jet velocity versus angle for multiple
+  jet driver''s side airbag ψ0 ψcut Jet Focal Point Figure 3-4. Multiple jet model for driver''s side
+  airbag. Typically, ψcut (see input ANGLE) is close to 90°. The angle ψ0 is included to indicate that
+  there is some angle below which the jet is negligible; see Figure 3-3. Remarks: 1. Jet Direction. It
+  is assumed that the jet direction is defined by the coordinate method (XJFP, YJFP, ZJFP) and (XJVH,
+  YJVH, ZJVH) unless both NODE1 and NODE2 are defined. In which case the coordinates of the nodes give
+  by NODE1, NODE2 and NODE3 will override (XJFP, YJFP, ZJFP) and (XJVH, YJVH, ZJVH). The use of nodes
+  is recommended if the airbag system is undergoing rigid body motion. The nodes should be attached to
+  the vehicle to allow for the coordinates of the jet to be continuously updated with the motion of the
+  vehicle. 2. Pressure Distribution. The jetting option provides a simple model to simulate the real pressure
+  distribution in the airbag during the breakout and early unfolding phase. Only the surfaces that are
+  in the line of sight to the virtual origin have an increased pressure applied. With the optional load
+  curve LCRJV, the pressure distribution with the code can be scaled according to the socalled relative
+  jet velocity distribution. 3. Jetting Configuration. For passenger side airbags the cone is replaced
+  by a wedge type shape. The first and secondary jet focal points define the corners of the wedge and
+  the angle α then defines the wedge angle. 4. Surfaces for Applying Pressure. Instead of applying pressure
+  to all surfaces in the line of sight of the virtual origin(s), a part set can be defined to which the
+  pressure is applied. 5. Jet Focal Point Placement. Care must be used to place the jet focal point within
+  the bag. If the focal point is outside the bag, inside surfaces will not be visible so jetting pressure
+  will not be applied correctly. Additional Card required for CM option: The following additional card
+  is defined for the WANG_NEFSKE_JETTING_CM and WANG_NEFSKE_MULTIPLE_JETTING_CM options. CM Card. Additional
+  card required for CM keyword option. Card 11 1 2 3 4 5 6 7 8 Variable NREACT Type I Default none VARIABLE
+  DESCRIPTION NREACT Node for reacting jet force. If zero, the jet force will not be applied. Remarks:
+  Compared with the standard LS-DYNA jetting formulation, the Constant Momentum option has several differences.
+  Overall, the jetting usually has a more significant effect on airbag deployment than the standard LS-DYNA
+  jetting: the total force is often greater and does not reduce with distance from the jet. The velocity
+  at the jet outlet is assumed to be a choked (sonic) adiabatic flow of a perfect gas. Therefore the velocity
+  at the outlet is given by: voutlet = √γRT= √(cp−cv)Tcp cv . The density in the nozzle is then calculated
+  from conservation of mass flow. ṁ = ρ0νoutletAoutlet This is different from the standard LS-DYNA jetting
+  formulation, which assumes that the density of the gas in the jet is the same as atmospheric air, and
+  then calculates the jet velocity from conservation of mass flow. The velocity distribution at any radius,
+  r, from the jet centerline and distance, z, from the focus, vr,z, relates to the velocity of the jet
+  centerline, vr=0,z in the same way as the standard LS-DYNA jetting options: vr,z= vr=0,ze−( r αz)2 The
+  velocity at the jet centerline, vr= 0, at the distance, z, from the focus of the jet is calculated such
+  that the momentum in the jet is conserved. momentum at nozzle = momentum at z ρ0voutlet 2 Aoutlet =
+  ρ0 ∫vjet 2 dAjet = ρ0vr=0,Z 2 {b+ F√b} where, b= π(αz)2 2 , and F is the distance between the jet foci
+  (for a passenger jet). Finally, the pressure exerted on an airbag element in view of the jet is given
+  as: pr,z= βρ0vr,z 2 By combining the equations above pr,z= βṁvoutlet[e−(r/αz)2] 2 ⎩{⎨ {⎧π(αz)2 2 + F√π(αz)2
+  2 ⎭}⎬ }⎫ The total force exerted by the jet is given by Fjet = ṁvoutlet , which is independent of the
+  distance from the nozzle. Mass flow in the jet is not necessarily conserved, because gas is entrained
+  into the jet from the surrounding volume. By contrast, the standard LS-DYNA jetting formulation conserves
+  mass flow but not momentum. This has the effect of making the jet force reduce with distance from the
+  nozzle. The jetting forces can be reacted onto a node (NREACT), to allow the reaction force through
+  the steering column or the support brackets to be modeled. The jetting force is written to the ASCII
+  abstat file and the binary xtf file.'
+related:
+- '*AIRBAG_INTERACTION'
+- '*DEFINE_CURVE'
+- '*DEFINE_CURVE_FUNCTION'
+- '*MAT_FABRIC'
+- '*SET_PART'

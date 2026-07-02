@@ -1,0 +1,65 @@
+keyword: '*ICFD_DATABASE_SSOUT'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: OUT
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Determines if the solver should retrieve the pressure loads and how to output it:\nEQ.0:\t\
+      Inactive\nEQ.1 : The fluid solver will collect the segment sets (see * SET_SEGMENT) that are part\
+      \ of a FSI boundary and retrieve the pressure for subsequent print out in icfd_pressegand icfd_lcsegid"
+  - name: OUTDT
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Frequency of the pressure extraction. If left as 0., the solver will extract the pressure of
+      the fluid on the FSI boundary at every timestep which is (not recommended due to its high memory
+      and calculation cost).
+  - name: LCIDSF
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Option load curve ID to apply a scale factor on the fluid pressure output.
+    link: '*DEFINE_CURVE'
+  - name: '-'
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: unused
+  - name: '-'
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: unused
+  - name: '-'
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: unused
+  - name: '-'
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: unused
+  - name: POFF
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: Optional pressure offset on the fluid pressure output
+remarks: ''
+related:
+- '*DEFINE_CURVE'

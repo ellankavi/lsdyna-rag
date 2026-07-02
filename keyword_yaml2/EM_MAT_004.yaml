@@ -1,0 +1,82 @@
+keyword: '*EM_MAT_004'
+source: pydyna+manual
+purpose: Define the electromagnetic material type and properties for conducting shells in a 3D problem
+  or in a 2D resistive heating problem.
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: 'Material ID: refers to MID in the *PART card.'
+    link: '*MAT'
+  - name: MTYPE
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '4'
+    desc: "Defines the electromagnetism type of the material:\n    EQ.0: Air or vacuum \n    EQ.1: Insulator\
+      \ material: these materials have the same electromagnetism behavior as EQ.0\n    EQ.2: Conductor\
+      \ carrying a source. In these conductors, the eddy current problem is solved, which gives the actual\
+      \ current density. Typically, this would correspond to the coil.\n    EQ.4: Conductor not connected\
+      \ to any current or voltage source, where the Eddy current problem is solved. Typically, this would\
+      \ correspond to the workpiece\n."
+  - name: SIGMA
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Initial electrical conductivity of the material.
+  - name: EOSID
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: ID of the EOS to be used for the electrical conductivity (see *EM_EOS cards).
+  - name: NELE
+    type: I
+    width: 10
+    position: 40
+    default: '1'
+    desc: Number of elements in the thickness of the shell. It is up to the user to make sure his mesh
+      is fine enough to correctly capture the inductive-diffusive effects (see skin depth definition).
+  - name: MUREL
+    type: F
+    width: 10
+    position: 50
+    default: '1.0'
+    desc: Relative permeability which is the ratio of the permeability of a specific medium to the permeability
+      of free space.
+  - name: EOSMU
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: 'ID of the EOS to be used to define the nonlinear behavior of μ. Note: if EOSMU is defined,
+      MUREL will be used for the initial value only. See EM_EOS_PERMEABILITY.'
+  - name: DEATHT
+    type: F
+    width: 10
+    position: 70
+    default: 1.0E28
+    desc: "Death time for the material. After DEATHT, the material will no longer be considered a conductor\
+      \ and will be removed from the EM solve. \nIf a negative value is entered, a *DEFINE_FUNCTION will\
+      \ be expected. The following parameters are allowed:\n (vx, vy, vz, temp, vol, mass, Ex, Ey, Ez,\
+      \ Bx, By, Bz, Fx, Fy, Fz, JHrate, time). Fx, Fy, and Fz refer to the components of the Lorentz force\
+      \ vector.\n A negative value returned by the *DEFINE_‌FUNCTION corresponds to a ‘dead’ or inactive\
+      \ element. Once an element has been removed from the EM solve, it cannot return."
+remarks: ''
+related:
+- '*DEFINE_'
+- '*DEFINE_FUNCTION'
+- '*EM'
+- '*EM_EOS'
+- '*MAT'
+- '*PART'

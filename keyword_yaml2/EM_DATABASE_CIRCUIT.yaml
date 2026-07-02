@@ -1,0 +1,38 @@
+keyword: '*EM_DATABASE_CIRCUIT'
+source: pydyna+manual
+purpose: This keyword enables the output of EM data for every circuit defined.
+cards:
+- card: '1'
+  fields:
+  - name: OUTLV
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Determines if the output file should be dumped. \n EQ.0: No output file is generated. \n EQ.1:\
+      \ The output file is generated."
+  - name: DTOUT
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Time interval to print the output. If DTOUT is equal to 0.0, then the EM timestep will be used.
+remarks: '1. The file name for this database is em_circuit_XXX.dat with XXX the circuit ID. 2. ResistanceD
+  is calculated in the following way: a) A scalar potential difference of 1 is imposed at the circuit''s
+  boundaries SIDVIN and SIDVOUT. b) The system to be solved at SIDCURR is then ∇2φ= 0 with φSIDVIN = 1
+  and φSIDVOUT = 0. No diffusive effects are taken into account meaning that the current density can be
+  written as j= ∇φ and the total current as I= j⋅ ndA. c) The resistance can then be estimated using RD=
+  UI ⁄ . The calculation of this RD resistance is solely based on the circuit''s geometry and conductivity.
+  It is therefore equivalent to the resistance as commonly defined in the circuit equations: RD= LσS ⁄
+  where L is the length of the circuit and S its surface area. 3. ResistanceJ is calculated by using the
+  data provided during the EM solve : RJ= JI2 ⁄ where J and I are, respectively, the joule heating and
+  the current. Compared with ResistanceD, ResistanceJ is not so much a resistance calculation since it
+  accounts for the resistive effects (when using the Eddy current solver). Rather, it corresponds to the
+  resistance that the circuit would need in order to get the same Joule heating in the context of a circuit
+  equation. If all EM fields are diffused or the RH solver is being used, ResistanceJ should be close
+  to ResistanceD. 4. Only the mutual inductances between the first three circuits defined are output.'
+related:
+- '*EM'

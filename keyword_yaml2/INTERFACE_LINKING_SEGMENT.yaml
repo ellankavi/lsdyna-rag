@@ -1,0 +1,29 @@
+keyword: '*INTERFACE_LINKING_SEGMENT'
+source: pydyna+manual
+purpose: Link segments to an interface in an existing interface file. The interface file is specified
+  using *INTERFACE_LINKING_FILE or by including "L=filename" on the execution line.
+cards:
+- card: '1'
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Segment set ID to be moved by interface file, see also *SET_SEGMENT.
+    link: '*SET_SEGMENT'
+  - name: IFID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Interface ID in interface file.
+remarks: The set of segments defined will be constrained to follow the movement of the interface IFID,
+  which should correspond to an interface output on a previous analysis using the *INTERFACE_COMPONENT_SEGMENT
+  keyword. The behavior will be the same as if set SSID is the slave side of a *CONTACT_TIED_SURFACE_TO_SURFACE
+  with IFID as the master. Translational movement will be constrained, but not rotations.
+related:
+- '*CONTACT_TIED_SURFACE_TO_SURFACE'
+- '*INTERFACE_COMPONENT_SEGMENT'
+- '*INTERFACE_LINKING_FILE'
+- '*SET_SEGMENT'

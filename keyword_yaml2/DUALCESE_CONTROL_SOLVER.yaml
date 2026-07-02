@@ -1,0 +1,74 @@
+keyword: '*DUALCESE_CONTROL_SOLVER'
+source: pydyna+manual
+purpose: Set general purpose control variables for the dual CESE compressible flow solver.
+cards:
+- card: '1'
+  fields:
+  - name: EQNS
+    type: A
+    width: 10
+    position: 0
+    default: EULER
+    desc: "Select the equations being solved with the dual CESE solver.\nEQ.NS:\tNavier - Stokes equations\n\
+      EQ.EULER : Euler equations"
+  - name: IGEOM
+    type: A
+    width: 10
+    position: 10
+    default: none
+    desc: "Sets the geometric dimension:\nEQ.2D:\tTwo - dimensional(2D) problem\nEQ.3D : Three - dimensional(3D)\
+      \ problem\nEQ.AXI : 2D axisymmetric"
+  - name: IFRAME
+    type: A
+    width: 10
+    position: 20
+    default: FIXED
+    options:
+    - FIXED
+    - ROT
+    - ROTATING
+    desc: "Choose the frame of reference:\nEQ.FIXED:\tUsual non - moving reference frame(default).\nEQ.ROT\
+      \ : Non - inertial rotating reference frame.\nEQ.ROTATING : Non - inertial rotating reference frame"
+  - name: MIXTYPE
+    type: A
+    width: 10
+    position: 30
+    default: none
+    desc: 'Select the mix or multiphase model solver (if any):
+
+      EQ.<blank>: No mix or multiphase model(default).
+
+      EQ.HYBRID : Hybrid multiphase model solver.
+
+      EQ.TWO - PHASE : Two - phase multiphase solver.'
+  - name: IDC
+    type: F
+    width: 10
+    position: 40
+    default: '0.25'
+    desc: Contact interaction detection coefficient (for FSI and conjugate heat transfer problems).
+  - name: ISNAN
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag to check for a NaN in the dual CESE solver solution arrays at the completion of each time
+      step. This option can be useful for debugging purposes. There is a cost overhead when this option
+      is active.
+
+      EQ.0: No checking,
+
+      EQ.1 : Checking is active'
+remarks: 1. If the user wants to use the 2D (IGEOM = 2D) or 2D axisymmetric (IGEOM = AXI) solver, the
+  mesh should only be distributed in the x-y plane with the boundary conditions given only at the x-y
+  domain boundaries. Otherwise, a warning message will be given and the 3D solver will be triggered instead.
+  2. The 2D axisymmetric case will work only if the 2D mesh and corresponding boundary conditions are
+  properly defined, with the x and y coordinates corresponding to the radial and axial directions respectively.
+  3. IDC is the same type of variable that is input on the *ICFD_CONTROL_FSI card. For an explanation,
+  see Remark 1 for the *ICFD_CONTROL_FSI card.
+related:
+- '*DUALCESE'
+- '*ICFD_CONTROL_FSI'

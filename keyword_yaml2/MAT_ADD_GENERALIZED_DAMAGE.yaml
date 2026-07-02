@@ -1,0 +1,357 @@
+keyword: '*MAT_ADD_GENERALIZED_DAMAGE'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material ID for which this generalized damage definition applies.
+    link: '*MAT'
+  - name: IDAM
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag for damage model.\n\tEQ.0: no damage model is used.\n\tEQ.1: GISSMO damage model.."
+  - name: DTYP
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag for damage behavior.\n\tEQ.0: Damage is accumulated, no coupling to flow stress, no failure.\n\
+      \tEQ.1: Damage is accumulated, element failure occurs for D = 1.."
+  - name: REFSZ
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: "Reference element size, for which an additional output of damage\n\twill be generated. This\
+      \ is necessary to ensure the applicability of\n\tresulting damage quantities when transferred to\
+      \ different mesh sizes."
+  - name: NUMFIP
+    type: F
+    width: 10
+    position: 40
+    default: '1.0'
+    desc: "Number of failed integration points prior to element deletion. The default is unity.\n\tLT.0:\
+      \ |NUMFIP| is the percentage of layers which must fail before element fails.."
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: unused.
+  - name: PDDT
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    desc: "Pre-defined damage tensors. If non-zero, damage tensor coefficients D11 to D66 on cards 3 and\
+      \ 4 will be ignored.See remarks for details.\n\tEQ.0:\tNo pre-defined damage tensor is used.\n\t\
+      EQ.1:\tIsotropic damage tensor.\n\tEQ.2:\t2-parameter isotropic damage tensor for volumetric-deviatoric\
+      \ split.\n\tEQ.3:\tAnisotropic damage tensor as in MAT_104 (FLAG = -1).\n\tEQ.4:\t3-parameter damage\
+      \ tensor associated with IFLG1=2."
+  - name: NHIS
+    type: I
+    width: 10
+    position: 70
+    default: '1'
+    desc: Number of history variables as driving quantities (min = 1, max = 3).
+- card: '2'
+  fields:
+  - name: HIS1
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: "Choice of variable as driving quantity for damage, called \"history value\" in the following.\n\
+      \tEQ.0.0: Equivalent plastic strain rate is the driving quantity for\n\tthe damage if IFLG1 = 0.\
+      \ Alternatively if IFLG1 = 1,\n\tcomponents of the plastic strain rate tensor are driving quantities\
+      \ for damage (see remarks).\n\tGT.0.0: The rate of the additional history variable HISn is the\n\
+      \tdriving quantity for damage. IFLG1 should be set to 0.\n\tLT.0.0: *DEFINE_FUNCTION IDs defining\
+      \ the damage driving\n\tquantities as a function of the components of the plastic strain rate tensor,\
+      \ IFLG1 should be set to 1."
+  - name: HIS2
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: "Choice of variable as driving quantity for damage, called \"history value\" in the following.\n\
+      \tEQ.0.0: Equivalent plastic strain rate is the driving quantity for\n\tthe damage if IFLG1 = 0.\
+      \ Alternatively if IFLG1 = 1,\n\tcomponents of the plastic strain rate tensor are driving quantities\
+      \ for damage (see remarks).\n\tGT.0.0: The rate of the additional history variable HISn is the\n\
+      \tdriving quantity for damage. IFLG1 should be set to 0.\n\tLT.0.0: *DEFINE_FUNCTION IDs defining\
+      \ the damage driving\n\tquantities as a function of the components of the plastic strain rate tensor,\
+      \ IFLG1 should be set to 1."
+  - name: HIS3
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "Choice of variable as driving quantity for damage, called \"history value\" in the following.\n\
+      \tEQ.0.0: Equivalent plastic strain rate is the driving quantity for\n\tthe damage if IFLG1 = 0.\
+      \ Alternatively if IFLG1 = 1,\n\tcomponents of the plastic strain rate tensor are driving quantities\
+      \ for damage (see remarks).\n\tGT.0.0: The rate of the additional history variable HISn is the\n\
+      \tdriving quantity for damage. IFLG1 should be set to 0.\n\tLT.0.0: *DEFINE_FUNCTION IDs defining\
+      \ the damage driving\n\tquantities as a function of the components of the plastic strain rate tensor,\
+      \ IFLG1 should be set to 1."
+  - name: IFLG1
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Damage driving quantities\n\tEQ.0.0: Rates of history variables HISn.\n\tEQ.1.0: Specific components\
+      \ of the plastic strain rate tensor, see remarks for details.\n\tEQ.2.0: Predefined functions of\
+      \ plastic strain rate components for\n\torthotropic damage model, HISn inputs will be ignored, IFLG2\
+      \ should be set to 1.."
+  - name: IFLG2
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Damage strain coordinate system\n\tEQ.0.0: Local element system.\nEQ.1.0: Material system,\
+      \ only applicable for non-isotropic material models.Supported models for shell elements: all materials\
+      \ with AOPT feature. Supported models for solid elements: 22, 33, 41-50, 103, 122, 133, 157, 199,\
+      \ 233.\n\tEQ.2.0: Principal strain system (rotating).\n\tEQ.3.0: Principal strain system (fixed\
+      \ when instability/coupling starts).."
+  - name: IFLG3
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Erosion criteria and damage coupling system\n\tEQ.0.0: Erosion occurs when one of the damage\
+      \ parameters\n\tcomputer reaches unity, the damage tensor components\n\tare based on the individual\
+      \ damage parameters d1 to d3.\n\tEQ.1.0: Erosion occurs when a single damage parameter D\n\treaches\
+      \ unity, the damage tensor components are based\ton this single damage parameter."
+- card: '3'
+  fields:
+  - name: D11
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: DEFINE_FUNCTION IDs for damage tensor coefficients, see remarks.
+  - name: D22
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: DEFINE_FUNCTION IDs for damage tensor coefficients, see remarks.
+  - name: D33
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: DEFINE_FUNCTION IDs for damage tensor coefficients, see remarks.
+  - name: D44
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: DEFINE_FUNCTION IDs for damage tensor coefficients, see remarks.
+  - name: D55
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: DEFINE_FUNCTION IDs for damage tensor coefficients, see remarks.
+  - name: D66
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: DEFINE_FUNCTION IDs for damage tensor coefficients, see remarks.
+- card: '4'
+  fields:
+  - name: D12
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: DEFINE_FUNCTION IDs for damage tensor coefficients, see remarks.
+  - name: D21
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: DEFINE_FUNCTION IDs for damage tensor coefficients, see remarks.
+  - name: D24
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: DEFINE_FUNCTION IDs for damage tensor coefficients, see remarks.
+  - name: D42
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: DEFINE_FUNCTION IDs for damage tensor coefficients, see remarks.
+  - name: D14
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: DEFINE_FUNCTION IDs for damage tensor coefficients, see remarks.
+  - name: D41
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: DEFINE_FUNCTION IDs for damage tensor coefficients, see remarks.
+- card: '5'
+  fields:
+  - name: LCSDG
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Load curve ID defining corresponding history value to failure vs. triaxiality.
+    link: '*DEFINE_CURVE'
+  - name: ECRIT
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: "Critical history value (material instability), see below.\n\tLT.0.0: |ECRIT| is load curve\
+      \ ID defining critical history value vs. triaxiality.\n\tEQ.0.0: Fixed value DCRIT defining critical\
+      \ damage is read.\n\tGT.0.0: Fixed value for stress-state independent critical history value."
+  - name: DMGEXP
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: Exponent for nonlinear damage accumulation.
+  - name: DCRIT
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: "Damage threshold value (critical damage). If a Load curve of critical\n\thistory value or fixed\
+      \ value is given by ECRIT, input is ignored."
+  - name: FADEXP
+    type: F
+    width: 10
+    position: 40
+    default: '1.0'
+    desc: "Exponent for damage-related stress fadeout.\n\tLT.0.0: |FADEXP| is load curve ID defining element-size\
+      \ dependent fading exponent.\n\tGT.0.0: Constant fading exponent."
+  - name: LCREG
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: Load curve ID defining element size dependent regularization factors for history value to failure.
+    link: '*DEFINE_CURVE'
+- card: '6'
+  fields:
+  - name: LCSRS
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: "Load curve ID defining failure history value scaling factor for\n\tLCSDG vs. history value\
+      \ rate. If the first rate value in the curve is\n\tnegative, it is assumed that all rate values\
+      \ are given as natural logarithm of the history rate.\n\tGT.0: scale ECRIT, too\n\tLT.0: do not\
+      \ scale ECRIT."
+    link: '*DEFINE_CURVE'
+  - name: SHRF
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Reduction factors for regularization at triaxiality = 0 (shear).
+  - name: BIAXF
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Reduction factors for regularization at triaxiality = 2/3 (biaxial).
+  - name: LCDLIM
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: Load curve ID defining damage limit values as a function of triaxiality.Damage can be restricted
+      to values less than 1.0 to prevent further stress reduction and failure for certain triaxialities
+    link: '*DEFINE_CURVE'
+  - name: MIDFAIL
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    - '2.0'
+    - '3.0'
+    - '4.0'
+    desc: "Mid-plane failure option for shell elements. If active, then critical strain is only checked\
+      \ at the mid-plane integration point, meaning an odd number for NIP should be used. Damage is computed\
+      \ at the other integration points, but no coupling to the stresses is done first. As soon as the\
+      \ mid-plane IP reaches ECRIT/DCRIT, then all the other IPs are also checked (exception: MIDFAIL\
+      \ = 4). \nEQ.0.0:\tInactive\nEQ.1.0 : Active.The stresses immediately begin to reduce for non -\
+      \ mid - plane IPs that are already above their critical value.Coupling only occurs for IPs that\
+      \ reach their criterion.\nEQ.2.0 : Active.The stresses immediately begin to reduce for all the non\
+      \ - mid - plane IPs.NUMFIP is active \nEQ.3.0 : Active.Same as 2, but when D = 1 is reached in the\
+      \ middle integration point, the element is eroded instantaneously.NUMFIP is disregarded.\nEQ.4.0\
+      \ : Active.Damage and failure is applied only on the midpoint.When D = 1 on the midpoint, the element\
+      \ is eroded.NUMFIP is disregarded.Integration points away from the midplane see no stress reduction\
+      \ and no failure."
+  - name: NFLOC
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Optional “local” number of failed integration points prior to element deletion. Overwrites the
+      definition of NUMFIP for history variable HISn
+remarks: '1. Comparison to GISSMO Damage Model. The GISSMO damage model is described in detail in the
+  remarks of *MAT_ADD_DAMAGE_GISSMO. If NHIS = 1 and HIS1 = 0 is used, this keyword behaves the same as
+  GISSMO. The main difference between this keyword and GISSMO is that up to 3 independent but simultaneous
+  damage evolutions are possible. Therefore, parameters LCSDG, ECRIT, DMGEXP, DCRIT, FADEXP, LCREGD, LCSRS,
+  SHRF, BIAXF, and LCDLIM can be defined separately for each history variable. 2. Damage Tensor. The relation
+  between nominal (damaged) stresses σij and effective (undamaged) stresses σ̃ij is now expressed as ⎣
+  ⎢⎢⎢⎢⎢⎡ σ11 σ22 σ33 σ12 σ23 σ31⎦ ⎥⎥⎥⎥⎥⎤ = ⎣ ⎢⎢⎢⎢⎢⎢⎡D11 D12 D13 0 0 0 D21 D22 D23 0 0 0 D31 D32 D33 0
+  0 0 0 0 0 D44 0 0 0 0 0 0 D55 0 0 0 0 0 0 D66⎦ ⎥⎥⎥⎥⎥⎥⎤ ⎣ ⎢⎢⎢⎢⎢⎢⎡σ̃11 σ̃22 σ̃33 σ̃12 σ̃23 σ̃31⎦ ⎥⎥⎥⎥⎥⎥⎤
+  with damage tensor D. Each damage tensor coefficient Dij can be defined using *DEFINE_FUNCTION as a
+  function of damage parameters d1 to d3. For simple isotropic damage driven by plastic strain (NHIS =
+  1, HIS1 = 0, IFLG1 = IFLG2 = IFLG3 = 0) that would be ⎣ ⎢⎢⎢⎢⎢⎡ σ11 σ22 σ33 σ12 σ23 σ31⎦ ⎥⎥⎥⎥⎥⎤ = (1
+  −d1) ⎣ ⎢⎢⎢⎢⎢⎡1 0 0 0 0 0 0 1 0 0 0 0 0 0 1 0 0 0 0 0 0 1 0 0 0 0 0 0 1 0 0 0 0 0 0 1⎦ ⎥⎥⎥⎥⎥⎤ ⎣ ⎢⎢⎢⎢⎢⎢⎡σ̃11
+  σ̃22 σ̃33 σ̃12 σ̃23 σ̃31⎦ ⎥⎥⎥⎥⎥⎥⎤ That means the following function should be defined for D11 to D66
+  (Card 3):'
+related:
+- '*DEFINE_CURVE'
+- '*DEFINE_FUNCTION'
+- '*MAT'
+- '*MAT_024'
+- '*MAT_036'
+- '*MAT_187'
+- '*MAT_ADD_DAMAGE_GISSMO'

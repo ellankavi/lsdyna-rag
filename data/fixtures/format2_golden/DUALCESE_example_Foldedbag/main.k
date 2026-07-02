@@ -29,5 +29,5 @@ $
 bag_setup4.k
 $
 *DUALCESE_MODEL
-fluid_setup4.k
+            fluid_setup4.k
 *END

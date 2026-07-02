@@ -1,0 +1,350 @@
+keyword: '*DATABASE_RECOVER_NODE'
+source: pydyna+manual
+purpose: Recovers the stresses at nodal points of solid or thin shell elements by using either Zienkiewicz-Zhu's
+  Superconvergent Patch Recovery (SPR) method or an elemental extrapolation method.
+cards:
+- card: '1'
+  fields:
+  - name: PSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part set ID of solid elements whose nodal stress will be recovered.
+    link: '*SET_PART'
+  - name: IAX
+    type: A
+    width: 10
+    position: 10
+    default: SMNPD
+    options:
+    - SMNPD
+    - SMNPR
+    - SMXPD
+    - SMXPR
+    - SMXSH
+    - SPR
+    - SXX
+    - SYY
+    - SZZ
+    - SXY
+    - SYZ
+    - SZX
+    - SVM
+    desc: 'Meaning of "x/y/z-Acceleration" or "x/y/z-Velocity" in d3plot and d3thdt output files
+
+      EQ.SMNPD: the minimum principal deviator stress
+
+      EQ.SMNPR : the minimum principal stress
+
+      EQ.SMXPD : the maximum principal deviator stress
+
+      EQ.SMXPR : the maximum principal stress
+
+      EQ.SMXSH : the maximum shear stress
+
+      EQ.SPR : nodal pressure
+
+      EQ.SVM : nodal von Mises stress
+
+      EQ.SXX : nodal normal stress along x direction
+
+      EQ.SYY : nodal normal stress along y direction
+
+      EQ.SZZ : nodal normal stress along z direction
+
+      EQ.SXY : nodal shear stress along x - y direction
+
+      EQ.SYZ : nodal shear stress along y - z direction
+
+      EQ.SZX : nodal shear stress along z - x direction
+
+      For shell elements append either "B" or "T" to the input string to
+
+      recover nodal stresses at the bottom or top layer of shell elements.
+
+      For example, SPRT recovers the nodal pressure at the top layer.'
+  - name: IAY
+    type: A
+    width: 10
+    position: 20
+    default: SMNPD
+    options:
+    - SMNPD
+    - SMNPR
+    - SMXPD
+    - SMXPR
+    - SMXSH
+    - SPR
+    - SXX
+    - SYY
+    - SZZ
+    - SXY
+    - SYZ
+    - SZX
+    - SVM
+    desc: 'Meaning of "x/y/z-Acceleration" or "x/y/z-Velocity" in d3plot and d3thdt output files
+
+      EQ.SMNPD: the minimum principal deviator stress
+
+      EQ.SMNPR : the minimum principal stress
+
+      EQ.SMXPD : the maximum principal deviator stress
+
+      EQ.SMXPR : the maximum principal stress
+
+      EQ.SMXSH : the maximum shear stress
+
+      EQ.SPR : nodal pressure
+
+      EQ.SVM : nodal von Mises stress
+
+      EQ.SXX : nodal normal stress along x direction
+
+      EQ.SYY : nodal normal stress along y direction
+
+      EQ.SZZ : nodal normal stress along z direction
+
+      EQ.SXY : nodal shear stress along x - y direction
+
+      EQ.SYZ : nodal shear stress along y - z direction
+
+      EQ.SZX : nodal shear stress along z - x direction
+
+      For shell elements append either "B" or "T" to the input string to
+
+      recover nodal stresses at the bottom or top layer of shell elements.
+
+      For example, SPRT recovers the nodal pressure at the top layer.'
+  - name: IAZ
+    type: A
+    width: 10
+    position: 30
+    default: SMNPD
+    options:
+    - SMNPD
+    - SMNPR
+    - SMXPD
+    - SMXPR
+    - SMXSH
+    - SPR
+    - SXX
+    - SYY
+    - SZZ
+    - SXY
+    - SYZ
+    - SZX
+    - SVM
+    desc: 'Meaning of "x/y/z-Acceleration" or "x/y/z-Velocity" in d3plot and d3thdt output files
+
+      EQ.SMNPD: the minimum principal deviator stress
+
+      EQ.SMNPR : the minimum principal stress
+
+      EQ.SMXPD : the maximum principal deviator stress
+
+      EQ.SMXPR : the maximum principal stress
+
+      EQ.SMXSH : the maximum shear stress
+
+      EQ.SPR : nodal pressure
+
+      EQ.SVM : nodal von Mises stress
+
+      EQ.SXX : nodal normal stress along x direction
+
+      EQ.SYY : nodal normal stress along y direction
+
+      EQ.SZZ : nodal normal stress along z direction
+
+      EQ.SXY : nodal shear stress along x - y direction
+
+      EQ.SYZ : nodal shear stress along y - z direction
+
+      EQ.SZX : nodal shear stress along z - x direction
+
+      For shell elements append either "B" or "T" to the input string to
+
+      recover nodal stresses at the bottom or top layer of shell elements.
+
+      For example, SPRT recovers the nodal pressure at the top layer.'
+  - name: METHOD
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Method used to recover the nodal stress\nEQ.0:\tZienkiewicz-Zhu's Superconvergent Patch Recovery\
+      \ method\nEQ.1:\tElemental extrapolation method."
+  - name: IVX
+    type: A
+    width: 10
+    position: 50
+    default: SMNPD
+    options:
+    - SMNPD
+    - SMNPR
+    - SMXPD
+    - SMXPR
+    - SMXSH
+    - SPR
+    - SXX
+    - SYY
+    - SZZ
+    - SXY
+    - SYZ
+    - SZX
+    - SVM
+    desc: 'Meaning of "x/y/z-Acceleration" or "x/y/z-Velocity" in d3plot and d3thdt output files
+
+      EQ.SMNPD: the minimum principal deviator stress
+
+      EQ.SMNPR : the minimum principal stress
+
+      EQ.SMXPD : the maximum principal deviator stress
+
+      EQ.SMXPR : the maximum principal stress
+
+      EQ.SMXSH : the maximum shear stress
+
+      EQ.SPR : nodal pressure
+
+      EQ.SVM : nodal von Mises stress
+
+      EQ.SXX : nodal normal stress along x direction
+
+      EQ.SYY : nodal normal stress along y direction
+
+      EQ.SZZ : nodal normal stress along z direction
+
+      EQ.SXY : nodal shear stress along x - y direction
+
+      EQ.SYZ : nodal shear stress along y - z direction
+
+      EQ.SZX : nodal shear stress along z - x direction
+
+      For shell elements append either "B" or "T" to the input string to
+
+      recover nodal stresses at the bottom or top layer of shell elements.
+
+      For example, SPRT recovers the nodal pressure at the top layer.'
+  - name: IVY
+    type: A
+    width: 10
+    position: 60
+    default: SMNPD
+    options:
+    - SMNPD
+    - SMNPR
+    - SMXPD
+    - SMXPR
+    - SMXSH
+    - SPR
+    - SXX
+    - SYY
+    - SZZ
+    - SXY
+    - SYZ
+    - SZX
+    - SVM
+    desc: 'Meaning of "x/y/z-Acceleration" or "x/y/z-Velocity" in d3plot and d3thdt output files
+
+      EQ.SMNPD: the minimum principal deviator stress
+
+      EQ.SMNPR : the minimum principal stress
+
+      EQ.SMXPD : the maximum principal deviator stress
+
+      EQ.SMXPR : the maximum principal stress
+
+      EQ.SMXSH : the maximum shear stress
+
+      EQ.SPR : nodal pressure
+
+      EQ.SVM : nodal von Mises stress
+
+      EQ.SXX : nodal normal stress along x direction
+
+      EQ.SYY : nodal normal stress along y direction
+
+      EQ.SZZ : nodal normal stress along z direction
+
+      EQ.SXY : nodal shear stress along x - y direction
+
+      EQ.SYZ : nodal shear stress along y - z direction
+
+      EQ.SZX : nodal shear stress along z - x direction
+
+      For shell elements append either "B" or "T" to the input string to
+
+      recover nodal stresses at the bottom or top layer of shell elements.
+
+      For example, SPRT recovers the nodal pressure at the top layer.'
+  - name: IVZ
+    type: A
+    width: 10
+    position: 70
+    default: SMNPD
+    options:
+    - SMNPD
+    - SMNPR
+    - SMXPD
+    - SMXPR
+    - SMXSH
+    - SPR
+    - SXX
+    - SYY
+    - SZZ
+    - SXY
+    - SYZ
+    - SZX
+    - SVM
+    desc: 'Meaning of "x/y/z-Acceleration" or "x/y/z-Velocity" in d3plot and d3thdt output files
+
+      EQ.SMNPD: the minimum principal deviator stress
+
+      EQ.SMNPR : the minimum principal stress
+
+      EQ.SMXPD : the maximum principal deviator stress
+
+      EQ.SMXPR : the maximum principal stress
+
+      EQ.SMXSH : the maximum shear stress
+
+      EQ.SPR : nodal pressure
+
+      EQ.SVM : nodal von Mises stress
+
+      EQ.SXX : nodal normal stress along x direction
+
+      EQ.SYY : nodal normal stress along y direction
+
+      EQ.SZZ : nodal normal stress along z direction
+
+      EQ.SXY : nodal shear stress along x - y direction
+
+      EQ.SYZ : nodal shear stress along y - z direction
+
+      EQ.SZX : nodal shear stress along z - x direction
+
+      For shell elements append either "B" or "T" to the input string to
+
+      recover nodal stresses at the bottom or top layer of shell elements.
+
+      For example, SPRT recovers the nodal pressure at the top layer.'
+remarks: 1. Coordinate System. Recovered stresses are in global coordinate system. 2. SPR Method. The
+  SPR method is based on the extrapolation of an element patch, a group of elements surrounding a node.
+  Therefore, it should be more accurate than the elemental extrapolation method which is based on the
+  extrapolation of a single element. This is especially true for under-integrated elements where the integration
+  points are the super convergent points. However, since SPR requires an element patch, it cannot recover
+  the nodal stresses correctly when a mesh is too course to form a patch (for example, through the thickness
+  direction of a beam, only a single layer of elements is used). Also, when used for shell elements, it
+  can only provide a good solution in twodimensional analysis or in small strain analysis where most elements
+  remain on the same plane. 3. Elemental Extrapolation Method. The elemental extrapolation method is also
+  used for detailed element out, eloutdet. It is more robust and provides acceptable solutions for elements
+  of multiple integration points.
+related:
+- '*DATABASE'
+- '*SET_PART'

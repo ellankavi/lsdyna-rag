@@ -1,0 +1,109 @@
+keyword: '*ICFD_DEFINE_POINT'
+source: pydyna+manual
+purpose: This keyword defines a point in space that could be used for multiple purposes.
+cards:
+- card: '1'
+  fields:
+  - name: POID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Point ID.
+  - name: X
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: x coordinate for the point.
+  - name: Y
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: y coordinate for the point.
+  - name: Z
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: z coordinate for the point.
+  - name: CONSTPID
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Surface Part ID to which the point is constrained. This means that if the selected surface moves,
+      then the localization of the point will update as well.
+- card: '2'
+  fields:
+  - name: LCIDX
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: The point can be made to translate.three load curve IDs for the three translation components.
+    link: '*DEFINE_CURVE'
+  - name: LCIDY
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: The point can be made to translate.three load curve IDs for the three translation components.
+    link: '*DEFINE_CURVE'
+  - name: LCIDZ
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: The point can be made to translate.three load curve IDs for the three translation components.
+    link: '*DEFINE_CURVE'
+- card: '3'
+  fields:
+  - name: LCIDW
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: The point can also be made to rotate. This load curve specifies the angular velocity.
+    link: '*DEFINE_CURVE'
+  - name: XT
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Rotation axis tail point coordinates.
+  - name: YT
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Rotation axis tail point coordinates.
+  - name: ZT
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Rotation axis tail point coordinates.
+  - name: XH
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Rotation axis head point coordinates.
+  - name: YH
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Rotation axis head point coordinates.
+  - name: ZH
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Rotation axis head point coordinates.
+remarks: ''
+related:
+- '*DEFINE_CURVE'
+- '*ICFD'

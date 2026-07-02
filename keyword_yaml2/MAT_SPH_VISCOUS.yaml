@@ -1,0 +1,102 @@
+keyword: '*MAT_SPH_VISCOUS'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number or label must be specified.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: PC
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Pressure cutoff (<= 0.0).
+  - name: MULO
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: "There are 4 possible cases (See Remark 1):\n\t1. If MULO = 0.0, then inviscid fluid is assumed.\n\
+      \t2. If MULO > 0.0, and MUHI = 0.0 or is not defined, then\n\tthis is the traditional constant dynamic\
+      \ viscosity coefficient \U0001D707.\n\t3. If MULO > 0.0, and MUHI > 0.0, then MULO and MUHI\n\t\
+      are lower and upper viscosity limit values for a powerlaw-like variable viscosity model.\n\t4. If\
+      \ MULO is negative (for example, MULO = -1), then a\n\tuser-input data load curve (with LCID = 1)\
+      \ defining dynamic\n\tviscosity as a function of equivalent strain rate is used."
+  - name: MUHI
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: "There are 2 possible cases:\n\t5. If MUHI < 0.0, then the viscosity can be defined by the\n\
+      \tuser in the file dyn21.F with a routine called f3dm9sph_userdefin.\n The file is part of the general\
+      \ usermat package.\n\t6. If MUHI > 0.0, then this is the upper dynamic viscosity\n\tlimit (default\
+      \ = 0.0). This is defined only if RK and RN\n\tare defined for the variable viscosity case."
+  - name: RK
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Variable dynamic viscosity multiplier. See Remark 6..
+  - name: RC
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: "Option for Cross viscosity model: See Remark 7.\n\tRC > 0.0: Cross viscosity model will be\
+      \ used (overwrite all\n\tother options), values of MULO, MUHI, RK and RN\n\twill be used in the\
+      \ Cross viscosity model. See Remark 7.\n\tRC ≤ 0.0: other viscosity model (decided based on above\
+      \ variables) will be used."
+  - name: RN
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Variable dynamic viscosity exponent. See Remark 6.
+remarks: '1. Deviatoric Viscous Stress. This material must be used with an equation-ofstate. Pressure
+  cutoff is negative in tension. A (deviatoric) viscous stress of the form σij ′ = 2με̇ij ′ [ N m2] ~
+  [ N m2 s] [1 s] is computed for nonzero μ where ε̇ij ′ is the deviatoric strain rate. μ is the dynamic
+  viscosity. For example, in the SI unit system, μ has units of [Pa × s]. 2. Hourglass Control Issues.
+  This material has no shear stiffness and hourglass control must be used with care. In some applications,
+  the default hourglass coefficient might lead to significant energy losses. In general for fluid(s),
+  the hourglass coefficient QM should be small (in the range 10-4 to 10-6 for the standard default IHQ
+  choice). 3. Null Material Properties. This material since it is based on the null material has no yield
+  strength and behaves in a fluid-like manner. 4. Numerical Cavitation. The pressure cut-off, PC, must
+  be defined to allow for a material to "numerically" cavitate. In other words, when a material under-
+  goes dilatation above certain magnitude, it should no longer be able to resist this dilatation. Since
+  dilatation stress or pressure is negative, setting PC limit to a very small negative number would allow
+  for the material to cavitate once the pressure in the material goes below this negative value. 5. Issues
+  with Small Values of Viscosity Exponent. If the viscosity exponent is less than 1.0 (RN < 1.0), then
+  RN −1.0 < 0.0. In this case, at very low equivalent strain rate, the viscosity can be artificially very
+  high. MULO is then used as the viscosity value. 6. Empirical Dynamic Viscosity. The empirical variable
+  dynamic viscosity is typically modeled as a function of equivalent shear rate based on experimental
+  data: μ(γ̅̅̅̅̇′) = RK × γ̅̅̅̅̇′(RN−1) . For an incompressible fluid, this may be written equivalently
+  as μ(ε̅̇′) = RK × ε̅̇′(RN−1) . The "overbar" denotes a scalar equivalence, the "dot" denotes a time
+  derivative or rate effect, and the "prime" symbol denotes deviatoric or volume preserving components.
+  The equivalent shear rate components may be related to the basic definition of (small-strain) strain
+  rate components as follows: ε̇ij= 1 2 (∂ui ∂xj + ∂uj ∂xi ) ⇒ε̇ij ′ = ε̇ij−δij(ε̇kk 3 ) γ̇ij= 2ε̇ij Typically,
+  the 2nd invariant of the deviatoric strain rate tensor is defined as: I2ε̅̇′ = 1 2 [ε̇ij ′ ε̇ij ′ ]
+  . The equivalent (small-strain) deviatoric strain rate is defined as: ε̅′̇ ≡2√I2ε′̇ = √2[ε̇ij ′ ε̇ij
+  ′ ] = √4[ε̇12 ′ 2 + ε̇23 ′ 2 + ε̇31 ′ 2] + 2[ε̇11 ′ 2 + ε̇22 ′ 2 + ε̇33 ′ 2] . In non-Newtonian literatures,
+  the equivalent shear rate is sometimes defined as γ̅̅̅̅̇ ≡√γ̇ijγ̇ij 2 = √2ε̇ijε̇ij= √4[ε̇12 2 + ε̇23
+  2 + ε̇31 2 ] + 2[ε̇11 2 + ε̇22 2 + ε̇33 2 ] . It turns out that when (a) the material is incompressible
+  material (ε̇kk= 0) and (b) the shear terms are equivalent (when i≠j→ ε̇ij= ε̇ij ′ ), the equivalent
+  shear rate is algebraically equivalent to the equivalent (small-strain) deviatoric strain rate: ε̅̇′
+  = γ̅̅̅̅̇′ . 7. Cross Viscous Model. The Cross viscous model is one of simplest and most used model for
+  shear-thinning behavior. With shear-thinning behavior, the fluid''s viscosity decreases with increasing
+  local shear rate, γ̅̅̅̅̇. Thus, using the Cross viscous model, the dynamic viscosity μ is defined as
+  a function of γ̅̅̅̅̇: μ(γ̅̅̅̅̇′) = MUHI + (MULO −MUHI)/(1.0 + RK × γ̅̅̅̅̇′)RN−1 . Here RK and RN are
+  two positive fitting parameters, and MULO and MUHI are the limiting values of the viscosity at low and
+  high shear rates, respectively. RK, RN, MULO and MUHI are fields from the keyword input.'
+related:
+- '*MAT_NULL'

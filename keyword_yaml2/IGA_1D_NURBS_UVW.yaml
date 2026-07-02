@@ -1,0 +1,110 @@
+keyword: '*IGA_1D_NURBS_UVW'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: NID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Parametric univariate NURBS ID. A unique number must be chosen.
+  - name: NR
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Number of control points in the local r-direction.
+  - name: PR
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Polynomial degree of the basis in the local r-direction.
+- card: '2'
+  fields:
+  - name: UNIR
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Knot vector type in the local r-direction.
+
+      EQ.0: Specify the entire knot vector in the local r - direction.
+
+      EQ.1 : Uniform open knot vector in the local r - direction.
+
+      EQ.2 : Uniform period vector in the local r - direction.'
+- card: '3'
+  fields:
+  - name: R1
+    type: F
+    width: 20
+    position: 0
+    default: none
+    desc: Knot values in the local r-direction with i = 1, NR+PR+1.
+  - name: R2
+    type: F
+    width: 20
+    position: 20
+    default: none
+    desc: Knot values in the local r-direction with i = 1, NR+PR+1.
+  - name: R3
+    type: F
+    width: 20
+    position: 40
+    default: none
+    desc: Knot values in the local r-direction with i = 1, NR+PR+1.
+  - name: R4
+    type: F
+    width: 20
+    position: 60
+    default: none
+    desc: Knot values in the local r-direction with i = 1, NR+PR+1.
+- card: '4'
+  fields:
+  - name: RFIRST
+    type: F
+    width: 20
+    position: 0
+    default: none
+    desc: First knot value in the local r-direction.
+  - name: RLAST
+    type: F
+    width: 20
+    position: 20
+    default: none
+    desc: Last knot value in the local r-direction.
+- card: '5'
+  fields:
+  - name: U
+    type: F
+    width: 20
+    position: 0
+    default: none
+    desc: Non-homogeneous control point coordinates in the parametric u-direction with j = 1, NR.
+  - name: V
+    type: F
+    width: 20
+    position: 20
+    default: none
+    desc: Non-homogeneous control point coordinates in the parametric v-direction with j = 1, NR.
+  - name: W
+    type: F
+    width: 20
+    position: 40
+    default: none
+    desc: Non-homogeneous control point coordinates in the parametric w-direction with j = 1, NR.
+  - name: WGT
+    type: F
+    width: 20
+    position: 60
+    default: '1.0'
+    desc: Control weights with j = 1, NR, see Remark 3.
+remarks: ''
+related: []

@@ -102,10 +102,10 @@ $        f         f         f         f         f         f         f         f
 $      mid        ro         e        pr         n    couple         m     alias
          2  7.83e-06      69.0     0.300
 $        f         f         f
-$      cmo      con1      con2
+$      cmo     con1       con2
 
 $        f         f         f         f         f         f
-$   lco/a1        a2        a3        v1        v2         3
+$   lco/a1        a2        a3        v1        v2        3
 
 *SECTION_SHELL
 $        i         i         f         f         f         f         i

@@ -1,0 +1,17 @@
+keyword: '*ICFD_CONTROL_LOAD'
+source: pydyna+manual
+purpose: This keyword resets the body load in the ICFD solver to zero, while leaving the body load unchanged
+  for the solid mechanics solver. It is useful in problems where the gravity acceleration may be neglected
+  for the fluid problem, but not for the solid mechanics problem.
+cards:
+- card: '1'
+  fields:
+  - name: ABL
+    type: I
+    width: 10
+    position: 0
+    default: '1'
+    desc: 'EQ.0: the body load provided in *LOAD_BODY is reset to zero only for the fluid analysis.'
+remarks: ''
+related:
+- '*LOAD_BODY'

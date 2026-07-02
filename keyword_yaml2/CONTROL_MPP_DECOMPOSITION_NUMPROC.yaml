@@ -1,0 +1,21 @@
+keyword: '*CONTROL_MPP_DECOMPOSITION_NUMPROC'
+source: pydyna+manual
+purpose: Specify the number of processors for decomposition.
+cards:
+- card: '1'
+  fields:
+  - name: I
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: The number of processors for decomposition.
+remarks: This is used in conjunction with the CONTROL_MPP_DECOMPOSITION_FILE command to allow for later
+  runs on different numbers of processors. By default, the decomposition is performed for the number of
+  processors currently being used. However, a different value can be specified here. If N > 1 and only
+  one processor is currently being used, the decomposition is done and then the program terminates. If
+  N is not a multiple of the current number of processors, then it is ignored the execution proceeds with
+  the current number of processors. Otherwise, the decomposition is performed for N processors, and the
+  execution continues using the current number of processors.
+related:
+- '*CONTROL'

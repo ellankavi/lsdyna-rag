@@ -1,0 +1,74 @@
+keyword: '*LOAD_STIFFEN_PART_SET'
+source: pydyna+manual
+purpose: Staged construction. Available for solid, shell, thick shell, and beam elements. See also *DEFINE_STAGED_CONSTRUCTION_PART,
+  which provides an alternative, simpler input method for the same capability.
+cards:
+- card: '1'
+  fields:
+  - name: PSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part set ID
+    link: '*SET_PART'
+  - name: LC
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: 'Direction: enter 1, 2 or 3 for X, Y or Z'
+    link: '*DEFINE_CURVE'
+  - name: 'NULL'
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Load curve defining factor vs. time (or zero if STGA, STGR are defined)
+  - name: STGA
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Construction stage at which part is added (optional)
+  - name: STGR
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Construction stage at which part is removed (optional)
+remarks: '1. Removing and Adding Parts. For parts that are initially present but are removed during the
+  analysis (for example, soil that is excavated), the stiffness factor starts at 1.0. Before the part
+  is deleted, the stiffness factor should ramp down to a small value, such as 10-6, over a duration long
+  enough to avoid introducing shock or dynamic effects. The elements of a part introduced during the construction,
+  such as retaining walls, are initially present in the model; however, the factor for this part is initially
+  set to a low value, such as 10-6. The stiffness factor increases to 1.0 when the part is added. A factor
+  that increases from 10-6 to 1.0 and then reduces back to 10-6 can be used for temporary retaining walls,
+  props, etc. 2. Increasing and Decreasing Factor. When the factor is increasing, it applies only to the
+  stiffness and strength of the material in response to subsequent strain increments, not to any existing
+  stresses. When the factor is decreasing, it applies to existing stresses as well as to the stiffness
+  and strength. 3. Compatible Material Models. This feature works with all material models when used only
+  to reduce the stiffness (e.g. parts that are excavated, not parts that are added during construction).
+  When used to increase the stiffness from an initial low value, this feature works for most material
+  types but not for hyperelastic types as well as certain others. There is no error check at present to
+  detect STIFFEN_PART being used with an inappropriate material model. Symptoms of resulting problems
+  would include non-physically large stresses when a part stiffens due to the accumulated strains in the
+  "dormant" material since the start of the analysis. 4. Gravity Factor. This feature is generally used
+  with *LOAD_GRAVITY_PART. The same curve is often used for the stiffness factor and the gravity factor.
+  5. Factor Curve. There are 3 methods for defining the factor as a function of time: a) LC overrides
+  STGA and STGR if LC is non-zero. b) STGA and STGR refer to stages at which the part is added and removed:
+  the stages are defined in *DEFINE_CONSTRUCTION_STAGES. If STGA is zero, the part has full stiffness
+  at time zero. If not, it starts with a value equal to FACT (on *CONTROL_STAGED_CONSTRUCTION) and increases
+  immediately to 1.0 at the start of stage STGA. If STGR is zero, the stiffness factor continues at 1.0
+  until the end of the analysis. If not, it ramps down from 1.0 to FACT over the ramp time at the start
+  of stage STGR. c) *DEFINE_STAGED_CONSTRUCTION_PART can be used instead of *LOAD_STIFFEN_PART to define
+  this loading. During initialization, a *LOAD_STIFFEN_PART card will be created, and the effect is the
+  same as using the STGA and STGR method described above. In many cases using *DEFINE_STAGED_CONSTRUCTION_PART
+  is more convenient than this keyword.'
+related:
+- '*CONTROL_STAGED_CONSTRUCTION'
+- '*DEFINE_CONSTRUCTION_STAGES'
+- '*DEFINE_CURVE'
+- '*DEFINE_STAGED_CONSTRUCTION_PART'
+- '*LOAD_GRAVITY_PART'
+- '*SET_PART'

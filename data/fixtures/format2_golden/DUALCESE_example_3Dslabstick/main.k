@@ -30,5 +30,5 @@ $
 struct_setup.k
 $
 *DUALCESE_MODEL
-dcese_setup.k
+           dcese_setup.k
 *END

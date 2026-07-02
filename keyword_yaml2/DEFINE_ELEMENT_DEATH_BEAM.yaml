@@ -1,0 +1,92 @@
+keyword: '*DEFINE_ELEMENT_DEATH_BEAM'
+source: pydyna+manual
+purpose: Set a time or space condition for deleting an element or element set during a simulation. This
+  keyword is only for deformable elements, not rigid body elements.
+cards:
+- card: '1'
+  fields:
+  - name: EID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Element ID
+    link: '*ELEMENT_BEAM'
+  - name: TIME
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Deletion time for elimination of the element or element set. If BOXID is nonzero, a TIME value
+      of zero is restt to 1.0E+16.
+  - name: BOXID
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Element inside or outside of defined box are deleted depending on the value INOUT
+    link: '*DEFINE_BOX'
+  - name: INOUT
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Location of deleted element:
+
+      EQ.0:Element inside box are deleted.
+
+      EQ.1:Element outside of box are deleted'
+  - name: IDGRP
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: 'Group ID. Elements sharing the same positive value of IDGRP
+
+      are considered to be in the same group. All elements in a group
+
+      will be simultaneously deleted one cycle after a percentage of the elements (specified in PERCENT)
+      fail.
+
+      There is no requirement that each *DEFINE_ELEMENT_DEATH
+
+      command have a unique IDGRP. In other words, elements in a
+
+      single group can come from multiple *DEFINE_ELEMENT_DEATH commands.
+
+      Elements in which IDGRP = 0 are not assigned to a group and
+
+      thus deletion of one element does not cause deletion of the other elements.'
+  - name: CID
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: 'Coordinate ID for transforming box BOXID. If CID is not
+
+      specified, the box is in the global coordinate system. The box
+
+      rotates and translates with the coordinate system only if the
+
+      coordinate system is flagged for an update every time step'
+    link: '*DEFINE_COORDINATE_SYSTEM'
+  - name: PERCENT
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: 'Deletion percentage.
+
+      EQ.0.0: When one element fails, all elements in the group will be deleted (default).
+
+      GT.0.0: Percentage of elements failed before elements in group IDGRP are deleted'
+remarks: ''
+related:
+- '*DEFINE_BOX'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_ELEMENT'
+- '*DEFINE_ELEMENT_DEATH'
+- '*ELEMENT_BEAM'

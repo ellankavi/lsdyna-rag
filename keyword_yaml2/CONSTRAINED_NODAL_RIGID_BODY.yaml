@@ -1,0 +1,144 @@
+keyword: '*CONSTRAINED_NODAL_RIGID_BODY'
+source: pydyna+manual
+purpose: Define a nodal rigid body which is a rigid body that consists of defined nodes. If the INERTIA
+  option is not used, then the inertia tensor is computed from the nodal masses. Mass properties are determined
+  from the nodal masses and coordinates. Arbitrary motion of this rigid body is allowed. If the INERTIA
+  option is used, constant translational and rotational velocities can be defined in a global or local
+  coordinate system.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID of the nodal rigid body.
+  - name: CID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Coordinate system ID for output of data in local system, see *DEFINE_COORDINATE_OPTION. Only
+      necessary if no local system is defined below.
+    link: '*DEFINE_COORDINATE_SYSTEM'
+  - name: NSID
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Node set ID, see *SET_NODE. This nodal set defines the rigid body.If NSID=0, then NSID=PID,
+      i.e., the node set ID and the part ID are assumed to be identical.
+    link: '*SET_NODE'
+  - name: PNODE
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: An optional, possibly massless, nodal point located at the mass center of the nodal rigid body.
+      The initial nodal coordinates will be reset if necessary to ensure that they lie at the mass center.
+      In the output files, the coordinates, accelerations, velocites, and displacements of this node will
+      coorespond to the mass center of the nodal rigid body. If CID is defined, the velocities and accelerations
+      of PNODE will be output in the local system in the D3PLOT and D3THDT files unless PNODE is specified
+      as a negative number in which case the global system is used.
+    link: '*NODE'
+  - name: IPRT
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: "Print flag.  For nodal rigid bodies the following values apply:\nEQ.1:\tWrite data into rbdout.\n\
+      EQ.2 : Do not write data into rbdout.\nExcept for in the case of two - noded rigid bodies, IPRT(if\
+      \ 0 or unset) defaults to the value of IPRTF in* CONTROL_OUTPUT.For two - noded rigid bodies, printing\
+      \ is suppressed(IPRT = 2) unless IPRT is set to 1.  This is to avoid excessively large rbdout files\
+      \ when the model contains many two - noded welds."
+  - name: DRFLAG
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '-7'
+    - '-6'
+    - '-5'
+    - '-4'
+    - '-3'
+    - '-2'
+    - '-1'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    desc: "Displacement release flag for all nodes except the first node in the definition. \nEQ.-7: release\
+      \ x, y, and z displacement in global system, \nEQ.-6: release z and x displacement in global system,\
+      \ \nEQ.-5: release y and z displacement in global system, \nEQ.-4: release x and y displacement\
+      \ in global system, \nEQ.-3: release z displacement in global system, \nEQ.-2: release y displacement\
+      \ in global system,\nEQ.-1: release x displacement in global system, \nEQ. 0: off for rigid body\
+      \ behavior, \nEQ. 1: release x displacement in rigid body local system, \nEQ. 2: release y displacement\
+      \ in rigid body local system, \nEQ. 3: release z displacement in rigid body local system, \nEQ.\
+      \ 4: release x and y displacement in rigid body local system, \nEQ. 5: release y and z displacement\
+      \ in rigid body local system, \nEQ. 6: release z and x displacement in rigid body local system,\
+      \ \nEQ. 7: release x, y, and z displacement in rigid body local system"
+  - name: RRFLAG
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '-7'
+    - '-6'
+    - '-5'
+    - '-4'
+    - '-3'
+    - '-2'
+    - '-1'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    desc: "Rotation release flag for all nodes except the first node in the definition. \nEQ.-7: release\
+      \ x, y, and z rotations in global system, \nEQ.-6: release z and x rotations in global system, \n\
+      EQ.-5: release y and z rotations in global system, \nEQ.-4: release x and y rotations in global\
+      \ system, \nEQ.-3: release z rotation in global system, \nEQ.-2: release y rotation in global system,\
+      \ \nEQ.-1: release x rotation in global system, \nEQ. 0: off for rigid body behavior, \nEQ. 1: release\
+      \ x rotation in rigid body local system, \nEQ. 2: release y rotation in rigid body local system,\
+      \ \nEQ. 3: release z rotation in rigid body local system, \nEQ. 4: release x and y rotations in\
+      \ rigid body local system, \nEQ. 5: release y and z rotations in rigid body local system, \nEQ.\
+      \ 6: release z and x rotations in rigid body local system, \nEQ. 7: release x, y, and z rotations\
+      \ in rigid body local system,"
+remarks: '1. Local Coordinate System. The local coordinate system is set up in the following way. After
+  the local x-axis is defined, the local z-axis is computed from the cross-product of the local x-axis
+  vector with the given in-plane vector. Finally, the local y-axis is determined from the cross-product
+  of the local z-axis with the local x-axis. The local coordinate system defined by CID has the advantage
+  that the local system can be defined by nodes in the rigid body which makes repositioning of the rigid
+  body in a preprocessor much easier since the local system moves with the nodal points. 2. Nodal Rigid
+  Body Visualization. Use PLOTEL (*CONTROL_RIGID) to visualize the nodal rigid bodies. 3. Release Conditions.
+  The first node in the nodal rigid body definition is treated as the master for the case where DRFLAG
+  and RRFLAG are nonzero. The first node always has six degrees-of-freedom. The release conditions applied
+  in the global system are sometimes convenient in small displacement linear analysis, but, otherwise,
+  are not recommended. It is strongly recommended, especially for implicit calculations, that release
+  conditions are only used for a two noded nodal rigid body. Example: $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $$$$ *CONSTRAINED_NODAL_RIGID_BODY $ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $ Define a rigid body consisting of the nodes in nodal set 61. $ $ This particular example was used
+  to connect three separate deformable $ parts. Physically, these parts were welded together. Modeling
+  wise, $ however, this joint is quit messy and is most conveniently modeled $ by making a rigid body
+  using several of the nodes in the area. Physically, $ this joint was so strong that weld failure was
+  never of concern. $'
+related:
+- '*CONSTRAINED_NODE_SET'
+- '*CONTROL_RIGID'
+- '*DEFINE_COORDINATE_OPTION'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*INITIAL_VELOCITY'
+- '*NODE'
+- '*SET_NODE'
+- '*SET_NODE_LIST'
+- '*SET_NODE_OPTION'

@@ -1,0 +1,117 @@
+keyword: '*ELEMENT_LANCING'
+source: pydyna+manual
+purpose: This feature models a lancing process during a metal forming process by trimming along a curve.
+  Two types of lancing, instant and progressive, are supported. This keyword is used together with *DEFINE_CURVE_TRIM_3D,
+  and only applies to shell elements. The lanced scraps can be removed (trimming) during or after lancing
+  when used in conjunction with *DEFINE_LANCE_SEED_POINT_COORDINATES; see Trimming remarks below.
+cards:
+- card: '1'
+  fields:
+  - name: IDPT
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: 'PID of the sheet blank to be lanced, see *PART. '
+    link: '*PART'
+  - name: IDCV
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: 'Curve ID (the variable TCID in *DEFINE_CURVE_TRIM_3D) defining a lancing route (see Remarks).. '
+    link: '*DEFINE_CURVE'
+  - name: IREFINE
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "Set IREFINE = 1 to refine elements along lancing route until no\n\tadapted nodes exist in the\
+      \ neighborhood. This feature result in a\n\tmore robust lancing in the form of improved lancing\
+      \ boundary.\n\tAvailable starting in Revision 107708.. "
+  - name: SMIN
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: "Minimum element characteristic length to be refined to, to be\n\tsupported in the future. Currently,\
+      \ no refinement will be made.. "
+  - name: AT
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: "Activation time for lancing operation. This variable needs to be\n\tdefined for both instant\
+      \ and progressive lancing types (see Remarks). "
+  - name: ENDT
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: 'End time (for progressive lancing only). '
+  - name: NTIMES
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: "A progressive lancing operation is evenly divided into NTIMES\n\tsegments between AT and ENDT;\
+      \ within each segment lancing is\n\tdone instantly. Do not define for instant lancing. "
+remarks: 'Lancing the blank during forming at strategic locations under controlled conditions alleviates
+  thinning and necking of sheet metal panels. Typically, the blank is lanced in the last few millimeters
+  before the punch reaches its home position. Being an unstable process, lancing is not favored by all
+  stampers; nevertheless, many users have devised processes which would be impossible without lancing.
+  The benefits of lancing are illustrated in Figure 18-7. In this figure two closed-loop holes are instantly
+  lanced each along the C-pillar top (window opening area) and bottom (window regulator area) to improve
+  the formability at those two corners. The right panel of Figure 18-7 is lanced and suffers less thinning
+  compared to the no-lancing case, which is shown in the left-panel. This keyword offers two types of
+  lancing operations: 1. Instant lancing. Instant lancing cuts the sheet metal once along the defined
+  curve at a time specified in the AT field. 2. Progressive lancing. The cut is spatially divided into
+  NTIMES sub-lances traveling along the curve in the direction of definition. See Figure 18-10. Progressive
+  lancing starts at AT and ends at ENDT thereby achieving a gradual and even release along the curve.
+  Modeling Guidelines: Some modeling guidelines and limitations are listed below: 1. Both closed-loop
+  (Figure 18-8) and open-loop (Figure 18-9) lancing curves are supported. A lancing curve may not cross
+  another lancing curve or itself. 2. Since progressive lancing starts from the beginning of the curve
+  and proceeds towards the end, the direction of the curve needs to be defined to match the direction
+  of the physical cut (Figure 18-10). The direction can be set using LSPrePost. The menu option GeoTol→
+  Measure with the Edge box checked can be used to show the direction of the curve. If the direction is
+  not as desired, GeoTol → Rever can be used to reverse the direction. 3. The effect of NTIMES can be
+  seen in Figure 18-11. Compared with NTIMES of 6, setting NTIMES to a value of 20 results in a smoother
+  lancing boundary and less stress concentration along the separated route. 4. Although the IGES format
+  curve is supported by the keyword *DEFINE_- CURVE_TRIM_3D, curves defined with the keyword and used
+  for lancing must be specified using only the XYZ format (TCTYPE = 1 or 0) for revisions prior to Revision
+  110246. The manual entry in the keyword manual for the *INTERFACE_BLANKSIZE_DEVELOPMENT keyword outlines
+  a procedure for converting an IGES file into the required XYZ format. Note the IGES format support for
+  lancing is enabled starting in Revision 110246. 5. The first two points as well as the last two points
+  of any progressive lancing curve must be separated so that LS-DYNA can correctly determine the direction
+  of the curve. 6. The lancing curve needs to be much longer than the element sizes in the lancing area.
+  7. To prevent mesh distortion at the end of the lancing route ENDT must be defined to be less than the
+  simulation completion time (slightly less is sufficient). 8. As currently implemented, lancing is assumed
+  to be in the Z-direction. This keyword does not model lancing along the draw wall with surface normals
+  nearly perpendicular to the Z-axis. 9. Tailor-welded blanks are supported; however, the lancing route
+  should not cross the laser line, as currently only one part can be defined with one lancing curve. 10.
+  Both *PARAMETER and *PARAMETER_EXPRESSION are supported for AT and ENDT as of Revision 92335. This makes
+  it possible for users to input distance from punch home as onset of the lancing. Refer to Figure 18-13,
+  where a punch''s velocity profile is shown, the lancing activation time AT, is calculated based on the
+  distance to home, "dhome" (the shaded area), punch travel velocity "vdraw", and total simulation time
+  "ENDTIME". The variable CIVD implemented in Rev 110173 removes the need for the calculation of AT from
+  punch distance to home. 11. Mesh adaptivity (*CONTROL_ADAPTIVE and the parameter "ADPOPT" under *PART)
+  must be turned on during lancing. 12. All trim curves used to define lancing routes (*DEFINE_CURVE_TRIM_3D)
+  must be placed after all other curves in the input deck. Furthermore, no curves defined by *DEFINE_CURVE_TRIM_3D
+  that are not used for lancing should be present anywhere in the input deck. Note this restriction is
+  removed starting in Revision 110316. 13. Only *DEFINE_CURVE_TRIM_3D (not_NEW) is supported. If defined
+  curve is far away from the blank, it will be projected in the Z-direction onto the blank. 14. This keyword
+  is input order sensitive: *DEFINE_CURVE_TRIM_3D must be placed after *ELEMENT_LANCING. Application example:
+  A partial deck implementing instant lancing is listed below. A blank having a PID of 8 is being lanced
+  along curves #119 and #202 instantly at 0.05 and 0.051 seconds, respectively.'
+related:
+- '*BOUNDARY_PRESCRIBED_MOTION_RIGID'
+- '*CONTROL_ADAPTIVE'
+- '*CONTROL_TERMINATION'
+- '*DEFINE_CURVE'
+- '*DEFINE_CURVE_TRIM_3D'
+- '*DEFINE_LANCE_SEED_POINT_COORDINATES'
+- '*ELEMENT'
+- '*INTERFACE_BLANKSIZE_DEVELOPMENT'
+- '*PARAMETER_EXPRESSION'
+- '*PART'
+- '*SET_PART_LIST'

@@ -29,5 +29,5 @@ $
 struct_setup.k
 $
 *DUALCESE_MODEL
-fluid_setup.k
+             fluid_setup.k
 *END

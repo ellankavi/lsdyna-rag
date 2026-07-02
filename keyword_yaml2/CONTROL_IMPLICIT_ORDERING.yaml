@@ -1,0 +1,46 @@
+keyword: '*CONTROL_IMPLICIT_ORDERING'
+source: pydyna+manual
+purpose: Provide user control for ordering algorithms used by implicit linear algebra.
+cards:
+- card: '1'
+  fields:
+  - name: ORDER
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '4'
+    desc: "Ordering option (see Remark 1):\nEQ.0:\tmethod set automatically by LS - DYNA\nEQ.1 : MMD,\
+      \ Multiple Minimum Degree.\nEQ.2 : Metis(see Remark 2)\nEQ.4 : LS - GPart"
+  - name: NMETIS
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: 'Number of times to use Metis on each compute node for MPP.  '
+remarks: 1. Ordering Option. The system of linear equations is reordered to optimize the sparsity of the
+  factorization when using direct methods. Metis is an ordering method from University of Minnesota which
+  is very effective for larger problems and for 3D solid problems, but also very expensive. MMD is inexpensive,
+  but may not produce an optimum reordering, leading to higher cost during numeric factorization. MMD
+  is usually best for smaller problems (less than 100,000 degrees of freedom). ORDER > 2 are experimental
+  ordering options used in the MPP implementation of implicit. ORDER = 4 is LS-GPart which is available
+  as of R11. It should only be used in conjunction with LSTC Implicit Staff and only for large implicit
+  models executing in MPP with 16 or more processes. Reordering cost is included in the symbolic factorization
+  phase of the linear solver. For large models, if this cost exceeds 20% of the numeric factorization
+  cost, it may be more efficient to select the MMD method. Note that the value of ORDER also affects the
+  eigensolution software. That is ORDER from this keyword card is applicable to eigensolution. 2. Metis.
+  In MPP LS-DYNA will run Metis on each compute node based on the estimate of required storage for Metis
+  and the amount of free storage. The estimate is usually an overestimate. If insufficient storage is
+  available, then MMD is used instead of Metis, usually leading to a more expensive solution. The user
+  can force the use of Metis with NMETIS > 0. However, a memory error and fatal termination of LS-DYNA
+  may result in this case. If the user does choose to try this option, NMETIS = 1 is recommended. 3. LS-GPart.
+  Metis is a serial ordering method. For large problems in MPP, however, a bottleneck in both time and
+  memory will occur. This serial bottleneck has led LSTC to develop a true distributed memory ordering
+  package called LS-GPart. LS-GPart is available as of R11 but should only be used in conjunction with
+  LSTC Implicit Staff.
+related:
+- '*CONTROL_IMPLICIT'

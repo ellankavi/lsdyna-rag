@@ -1,0 +1,365 @@
+keyword: '*MAT_ANISOTROPIC_VISCOPLASTIC'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: E
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Young's modulus.
+  - name: PR
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Poisson's ratio.
+  - name: SIGY
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Initial yield stress.
+  - name: FLAG
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '4'
+    desc: 'Flag
+
+      EQ.0 Give all material parameters (default),
+
+      EQ.1 Material parameters are fit in LS-DYNA to Load curve. The parameters Qr1, Cr1, Qr2, and Cr2
+      for isotropic hardening are determined by the fit and those for kinematic hardening are found by
+      scaling those for isotropic hardening by (1-α) where α is defined.
+
+      EQ.2: Use load curve directly, i.e., no fitting is required for the parameters Q-r1, C-r1, Q-r2,
+      and C-r2.EQ.4: Use table definition directly, no fitting is required and the values for Qr1, Cr1,
+      Qr2, Cr2, Vk and Vm are ignored. Only
+
+      isotropic hardening is implemented, and this option is only available for solids'
+  - name: LCSS
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Load curve ID or Table ID. The load curve ID defines effective stress versus effective plastic
+      strain. Card 2 is ignored with this option. The table ID, see Figure 20.7, defines for each strain
+      rate value a load curve ID giving the stress versus effectiveplastic strain for that rate. If the
+      load curve only is used, then the coefficients Vk and Vm must be given if viscoplastice behavior
+      is desired. If a Table ID is given these coefficients are determined internally during initialization.
+    link: '*DEFINE_CURVE'
+  - name: ALPHA
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Distribution of hardening used in the curve-fitting. ALPHA = 0 provides pure kinematic hardening,
+      ALPHA = 1 provides pure isotropic hardening.
+- card: '2'
+  fields:
+  - name: QR1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Isotropic hardening parameter Qr1.
+  - name: CR1
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Isotropic hardening parameter Cr1.
+  - name: QR2
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Isotropic hardening parameter Qr2.
+  - name: CR2
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Isotropic hardening parameter Cr2.
+  - name: QX1
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Kinematic hardening parameter Qc1.
+  - name: CX1
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Kinematic hardening parameter Cc1.
+  - name: QX2
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Kinematic hardening parameter Qc2.
+  - name: CX2
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Kinematic hardening parameter Cc2.
+- card: '3'
+  fields:
+  - name: VK
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Viscous material parameter Vk.
+  - name: VM
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Viscous material parameter Vm.
+  - name: R00/F
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: R00 for shell, default=1.0, F for brick default =1/2.
+  - name: R45/G
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: R45 for shell, default=1.0, G for brick default =1/2.
+  - name: R90/H
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: R90 for shell, default=1.0, H for brick default =1/2.
+  - name: L
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: L for brick, default =3/2.
+  - name: M
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: M for brick, default =3/2.
+  - name: N
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: N for brick, default =3/2.
+- card: '4'
+  fields:
+  - name: AOPT
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: "Material axes option (see MAT_OPTIONTROPIC_ELASTIC, particularly the Material Directions section,\
+      \ for details):\nEQ.0.0:\tLocally orthotropic with material axes determined by element nodes 1,\
+      \ 2,and 4, as with* DEFINE_COORDINATE_NODES.For shells only, the material axes are then rotated\
+      \ about the normal vector to the surface of the shell by the angle BETA.\nEQ.1.0 : Locally orthotropic\
+      \ with material axes determined by a point, P, in spaceand the global location of the element center;\
+      \ this is the a - direction.This option is for solid elements only.\nEQ.2.0:\tGlobally orthotropic\
+      \ with material axes determined by vectors defined below, as with* DEFINE_COORDINATE_VECTOR\nEQ.3.0\
+      \ : Locally orthotropic material axes determined by a vector v and the normal vector to the plane\
+      \ of the element.The plane of a solid element is the midsurface between the inner surface and outer\
+      \ surface defined by the first four nodes and the last four nodes of the connectivity of the element,\
+      \ respectively.Thus, for solid elements, AOPT = 3 is only available for hexahedrons.a is determined\
+      \ by taking the cross product of v with the normal vector, b is determined by taking the cross product\
+      \ of the normal vector with a,and c is the normal vector.Then aand b are rotated about c by an angle\
+      \ BETA.BETA may be set in the keyword input for the element or in the input for this keyword.Note\
+      \ that for solids, the material axes may be switched depending on the choice of MACF.The switch\
+      \ may occur before or after applying BETA depending on the value of MACF.\nEQ.4.0 : Locally orthotropic\
+      \ in a cylindrical coordinate system with the material axes determined by a vector v,and an originating\
+      \ point, P, which define the centerline axis.This option is for solid elements only.\nLT.0.0 : The\
+      \ absolute value of AOPT is a coordinate system ID number(CID on * DEFINE_COORDINATE_OPTION)."
+  - name: FAIL
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: "Failure flag. \n LT.0.0: User defined failure subroutine is called to determine failure. This\
+      \ is subroutine named, MATUSR_103, in DYN21.F. \n EQ.0.0: Failure is not considered. This option\
+      \ is recommended if failure is not of interest since many calculations will be saved. \n GT.0.0:\
+      \ Plastic strain to failure. When the plastic strain reaches this value, the element is deleted\
+      \ from the calculation."
+  - name: NUMINT
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Number of integration points which must fail before element deletion. If zero, all points must
+      fail. This option applies to shell elements only. For the case of one point shells, NUMINT should
+      be set to a value that is less than the number of through thickness integration points. Nonphysical
+      stretching can sometimes appear in the results if all integration points have failed except for
+      one point away from the midsurface. This is due to the fact that unconstrained nodal rotations will
+      prevent strains from developing at the remaining integration point. In fully integrated shells,
+      similar problems can occur.
+  - name: MACF
+    type: I
+    width: 10
+    position: 30
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '-4'
+    - '-3'
+    - '-2'
+    desc: 'Material axes change flag for solid elements:
+
+      EQ.1 : No change, default
+
+      EQ.2 : Switch material axes a and b after BETA rotation
+
+      EQ.3 : Switch material axes a and c after BETA rotation
+
+      EQ.4 : Switch material axes b and c after BETA rotation
+
+      EQ. - 4 : Switch material axes b and c before BETA rotation
+
+      EQ. - 3 : Switch material axes a and c before BETA rotation
+
+      EQ. - 2 : Switch material axes a and b before BETA rotation
+
+      Figure Error!Reference source not found.indicates when LS - DYNA applies MACF during the process
+      to obtain the final material axes.If BETA on * ELEMENT_SOLID_{OPTION} is defined, then that BETA
+      is used for the rotation for all AOPT options.Otherwise, if AOPT = 3, the BETA input on Card 3 rotates
+      the axes.For all other values of AOPT, the material axes will be switched as specified by MACF,
+      but no BETA rotation will be performed.'
+- card: '5'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: x-coordinates of point p for AOPT = 1 and 4.
+  - name: YP
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: y-coordinates of point p for AOPT = 1 and 4.
+  - name: ZP
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: z-coordinates of point p for AOPT = 1 and 4.
+  - name: A1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: component of vector a for AOPT = 2.
+  - name: A2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: component of vector a for AOPT = 2.
+  - name: A3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: component of vector a for AOPT = 2.
+- card: '6'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: component of vector v for AOPT = 3 and 4.
+  - name: V2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: component of vector v for AOPT = 3 and 4.
+  - name: V3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: component of vector v for AOPT = 3 and 4.
+  - name: D1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: component of vector d for AOPT = 2.
+  - name: D2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: component of vector d for AOPT = 2.
+  - name: D3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: component of vector d for AOPT = 2.
+  - name: BETA
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Material angle for AOPT = 3, which may be overridden on the element card, see *ELEMENT_SHELL.
+remarks: 'The uniaxial stress-strain curve is given on the following form σ(εeff p, ε̇eff p) = σ0 + Qr1[(1
+  −exp(−Cr1εeff p))] + Qr2[1 −exp(−Cr2εeff p)] + Qχ1[(1 −exp(−Cχ1εeff p))] + Qχ2[(1 −exp(−Cχ2εeff p))]
+  + Vkε̇eff pVm For bricks the following yield criteria is used F(σ22 −σ33)2 + G(σ33 −σ11)2 + H(σ11 −σ22)2
+  + 2Lσ23 2 + 2Mσ31 2 + 2Nσ12 2 = [σ(εeff p, ε̇eff p)] 2 where εeff p is the effective plastic strain
+  and ε̇eff p is the effective plastic strain rate. For shells the anisotropic behavior is given by R00,
+  R45 and R90. The model will work when the three first parameters in Card 3 are given values. When Vk=
+  0, the material will behave elasto-plastically. Default values are given by: F= G= H= 1 2 L= M= N= 3
+  2 R00 = R45 = R90 = 1 Strain rates are accounted for using the Cowper and Symonds model which scales
+  the yield stress with the factor: 1 + ( ε̇eff p C) 1 p ⁄ To convert these constants set the viscoelastic
+  constants, Vk and Vm, to the following values: Vk= (1 C) 1 p Vm= 1 p If LCSS is nonzero, substitute
+  the initial, quasi-static yield stress for SIGY in the equation for Vk above. This model properly treats
+  rate effects. The viscoplastic rate formulation is an option in other plasticity models in LS-DYNA,
+  such as *MAT_003 and *MAT_024, invoked by setting the parameter VP to 1.'
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_CURVE'
+- '*ELEMENT_SHELL'
+- '*ELEMENT_SHELL_BETA'
+- '*ELEMENT_SOLID_ORTHO'
+- '*MAT_003'
+- '*MAT_024'

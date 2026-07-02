@@ -1,0 +1,154 @@
+keyword: '*CONTROL_FORMING_TIPPING'
+source: pydyna+manual
+purpose: Reorient or reposition a part between the stamping dies. In a stamping line die simulation, panel
+  tipping and translation between the die stations are frequently required. Typically, such transformations
+  involve only a small rotation (less than 15 degrees) but a large translation. For example, a part may
+  need to be tipped by an angle of 10 degrees along the Y-axis and translated 2000 mm along the X-axis
+  between the current trimming die and next flanging die.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: PID or part set ID that requires tipping and/or translation
+  - name: ITYPE
+    type: I
+    width: 10
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    desc: "Type of PID (see remark 1):\n    EQ.0:  part set ID (PSID).\n    EQ.1:  part ID (PID)\n"
+  - name: IFSTRN
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "Strain tensors.4 \n\tEQ.1: included in tipping/translation."
+  - name: IFSTRS
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: 'Stress tensors.
+
+      EQ.1: included in tipping/translation.'
+  - name: NMOVE
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Total number of tipping and translation included under this keyword
+- card: '2'
+  fields:
+  - name: ROT/TRAN
+    type: I
+    width: 10
+    position: 0
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    desc: "Transformation type. \nEQ.1: rotation. \nEQ.2: translation."
+  - name: V11
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Direction cosines of an axis about which tipping is performed
+  - name: V12
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Direction cosines of an axis about which tipping is performed
+  - name: V13
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Direction cosines of an axis about which tipping is performed
+  - name: X01
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: X coordinates of a point through which the tipping axis passes
+  - name: Y01
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Y coordinates of a point through which the tipping axis passes
+  - name: Z01
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Z coordinates of a point through which the tipping axis passes
+  - name: DISTA1
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Tipping angle in degree
+- card: '3'
+  fields:
+  - name: ROT/TRAN
+    type: I
+    width: 10
+    position: 0
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    desc: "Transformation type. \nEQ.1: rotation. \nEQ.2: translation"
+  - name: DX
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Translation distance along X-axis
+  - name: DY
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Translation distance along Y-axis
+  - name: DZ
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Translation distance along Z-axis.
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: ' '
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: ' '
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: ' '
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: ' '
+remarks: ''
+related:
+- '*INCLUDE'

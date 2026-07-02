@@ -18,13 +18,13 @@ $
 *DEFINE_CURVE
 $     lcid      sidr       sfa       sfo      offa      offo    dattyp
        101
-$       a1        o1
+$                 a1                  o1
                  0.0                 1.0
            1000000.0                 1.0
 *DEFINE_CURVE
 $     lcid      sidr       sfa       sfo      offa      offo    dattyp
        131
-$       a1        o1
+$                 a1                  o1
                0.000               0.000
                0.010               100.0
                0.030               200.0
@@ -50,7 +50,7 @@ $  dt/cycl      lcdt      beam     npltc
 $    5.0e-4                   0
 *DATABASE_BINARY_D3DUMP
 $  dt/cycl      lcdt      beam     npltc
-    5000
+      5000
 $
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 $
@@ -58,5 +58,5 @@ $
 struct_setup.k
 $
 *DUALCESE_MODEL
-dcese_setup.k
+            dcese_setup.k
 *END

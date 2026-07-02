@@ -1,0 +1,24 @@
+keyword: '*FREQUENCY_DOMAIN_ACOUSTIC_FRINGE_PLOT_PART'
+source: pydyna+manual
+purpose: Define field points for acoustic pressure computation by the BEM acoustic solver and save the
+  results to D3ACP binary database.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID.
+    link: '*PART'
+remarks: 1. LS-PrePost. The acoustic pressure results at those field points are saved in D3ACP binary
+  database and are accessible by LS-PrePost. With the FCOMP tool in LS-PrePost, the fringe plot of the
+  results (real part acoustic pressure, imaginary part acoustic pressure, magnitude of acoustic pressure
+  and Sound Pressure Level) can be generated. 2. Field Points. The field points defined by this keyword
+  are separate from the field points defined in Card 2 of *FREQUENCY_DOMAIN_ACOUSTIC_BEM. The acoustic
+  pressure results for the latter are only saved in ASCII database Press_Pa, Press_dB, etc. (in a tabular
+  format that can be plotted in LS-PrePost by using the XYPlot tool).
+related:
+- '*FREQUENCY_DOMAIN_ACOUSTIC_BEM'
+- '*PART'

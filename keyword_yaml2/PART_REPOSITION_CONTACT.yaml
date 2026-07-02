@@ -1,0 +1,192 @@
+keyword: '*PART_REPOSITION_CONTACT'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: TITLE
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: Heading for the part.
+- card: '2'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID.
+  - name: SECID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Section ID defined in *SECTION section.
+    link: '*SECTION'
+  - name: MID
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Material ID defined in *MAT section.
+    link: '*MAT'
+  - name: EOSID
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: Equation of state ID defined in the *EOS section. Nonzero only for solid elements using an equation
+      of state to compute pressure.
+  - name: HGID
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: "Hourglass/bulk viscosity ID defined in *HOURGLASS section. \nEQ.0: default values are used."
+    link: '*HOURGLASS'
+  - name: GRAV
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Part initialization for gravity loading. This option initializes hydrostatic pressure in the
+      part due to gravity acting on an overburden material. This option applies to brick elements only
+      and must be used with the *LOAD_DENSITY_DEPTH option:
+
+      EQ.0: all parts initialized,
+
+      EQ.1: only current material initialized.'
+  - name: ADPOPT
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: "Indicate if this part is adapted or not. See also *CONTROL_ADAPTIVITY.\nLT.0: R-adaptive remeshing\
+      \ for 2-D solids, |ADPOPT| gives the load curve ID that defines the element size as a function of\
+      \ time.\nEQ.0:Adaptive remeshing is inactive for this part ID.\nEQ.1:\th - adaptive for 3D shells\
+      \ and for shell / solid / shell sandwich composites.\nEQ.2 : r - adaptive remeshing for 2D solids,\
+      \ 3D tetrahedrons and 3D EFG.\nEQ.3 : Axisymmetric r - adaptive remeshing for 3D solid(see Remark\
+      \ 6).\nEQ.9 : Passive h - adaptive for 3D shells.The elements in this part will not be split unless\
+      \ their neighboring elements in other parts need to be split more than one level."
+  - name: TMID
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    desc: 'Thermal material property identication defined in the *MAT_THERMAL section. Thermal properties
+      must be specified for all solid, shell, and thick shell parts if a thermal or coupled thermal structual/analysis
+      is being performed. Beams and discrete elements are not considered in thermal analyses.
+
+      EQ.0: defaults to MID.'
+- card: '3'
+  fields:
+  - name: CMSN
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: CAL3D segment number/MADYMO system number. See the numbering in the corresponding program.
+  - name: MDEP
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: 'MADYMO ellipse/plane number:
+
+      GT.0: ellipse number,
+
+      EQ.0: default,
+
+      LT.0: absolute value is plane number.'
+  - name: MOVOPT
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag to deactivate moving for merged rigid bodies, see *CONSTRAINED_RIGID_BODIES. This option
+      allows a merged rigid body to be fixed in space while the nodes and elements of the generated CAL3D/MADYMO
+      parts are repositioned:
+
+      EQ.0: merged rigid body is repositioned (default),
+
+      EQ.1: merged rigid body is not repositioned.'
+- card: '4'
+  fields:
+  - name: FS
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Static coefficient of friction.
+  - name: FD
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Dynamic coefficient of friction.
+  - name: DC
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Exponential decay coefficient.
+  - name: VC
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Viscous friction coefficient.
+  - name: OPTT
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Optional contact thickness. For SOFT = 2, it applies to solids, shells and beams. For SOFT =
+      0 and 1 and for Mortar contacts, it applies to shells and beams only. For SOFT = 0 and 1 with the
+      MPP version, OPTT has a different meaning for solid elements. In this case, OPTT overrides the thickness
+      of solid elements used for the calculation of the contact penetration release (see Table Error!
+      Reference source not found.), but it does not affect the contact thickness
+  - name: SFT
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Optional thickness scale factor for PART ID in automatic contact (scales true thickness). This
+      option applies only to contact with shell elements. True thickness is the element thickness of the
+      shell elements.
+  - name: SSF
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Scale factor on default slave penalty stiffness for this PART ID whenever it appears in the
+      contact definition. If zero, SSF is taken as unity.
+  - name: CPARM8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: "Flag to exclude beam-to-beam contact from the same PID for CONTACT_‌AUTOMATIC_‌GENERAL.  This\
+      \ applies only to MPP.  Global default may be set using CPARM8 on *CONTACT_‌…_MPP Optional Card.\n\
+      EQ.0:\tFlag is not set(default).\nEQ.1 : Flag is set.\nEQ.2 : Flag is set.CPARM8 = 2 has the additional\
+      \ effect of permitting contact treatment of spot weld(type 9) beams in AUTOMATIC_‌GENERAL contacts;\
+      \ spot weld beams are otherwise disregarded entirely by AUTOMATIC_‌GENERAL contacts."
+remarks: ''
+related:
+- '*CONSTRAINED_RIGID_BODIES'
+- '*CONTACT_'
+- '*CONTROL_ADAPTIVITY'
+- '*EOS'
+- '*HOURGLASS'
+- '*LOAD_DENSITY_DEPTH'
+- '*MAT'
+- '*MAT_THERMAL'
+- '*SECTION'

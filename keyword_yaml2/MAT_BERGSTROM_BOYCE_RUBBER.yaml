@@ -1,0 +1,90 @@
+keyword: '*MAT_BERGSTROM_BOYCE_RUBBER'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: K
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: ' Elastic bulk modulus.'
+  - name: G
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: ' Elastic shear modulus.'
+  - name: GV
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: ' Viscoelastic shear modulus.'
+  - name: N
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: ' Elastic segment number.'
+  - name: NV
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: ' Viscoelastic segment number.'
+- card: '2'
+  fields:
+  - name: C
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Inelastic strain exponent, should be less than zero.
+  - name: M
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Inelastic stress exponent.
+  - name: GAM0
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: ' .'
+  - name: TAUH
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: ' Reference Kirchhoff stress.'
+remarks: The deviatoric Kirchhoff stress for this model is the sum of an elastic and viscoelastic part
+  according to τ̅̅̅̅ = τe+ τv The elastic part is governed by the Arruda-Boyce strain energy potential
+  resulting in the following expression (after a Pade approximation of the Langevin function) τe= G 3
+  3 −λr 2 1 −λr2 (b̅ −Tr(b̅ ) 3 I) Here G is the elastic shear modulus, b̅ = J−2/3FFT J= det F is the
+  unimodular left Cauchy-Green tensor, and λr 2 = Tr(b̅ ) 3N is the relative network stretch. The viscoelastic
+  stress is based on a multiplicative split of the unimodular deformation gradient into unimodular elastic
+  and inelastic parts, respectively, J−1/3F= FeFi and we define be= FeFe T to be the elastic left Cauchy-Green
+  tensor. The viscoelastic stress is given as τv= Gv 3 3 −λv 2 1 −λv2 (be−Tr(be) 3 I) where λv 2 = Tr(be)
+  3Nv is the relative network stretch for the viscoelastic part. The evolution of the elastic left Cauchy-Green
+  tensor can be written ḃ e= L̅ be+ beL̅ T−2Dibe where the inelastic rate-of-deformation tensor is given
+  as Di= γ̇0(λi−0.999)c ⎝ ⎜⎛∥τv∥ τ̂√2⎠ ⎟⎞ mτv ∥τv∥ and L̅ = L−Tr(L) 3 I is the deviatoric velocity gradient.
+  The stretch of a single chain relaxing in a polymer is linked to the inelastic right Cauchy-Green tensor
+  as λi 2 = Tr(Fi TFi) 3 ≥1, and this stretch is available as the plastic strain variable in the post
+  processing of this material. The volumetric part is elastic and governed by the bulk modulus, the pressure
+  for this model is given as p= K(J−1 −1).
+related: []

@@ -1,0 +1,44 @@
+keyword: '*CONSTRAINED_SHELL_TO_SOLID'
+source: pydyna+manual
+purpose: Define a tie between a shell edge and solid elements. Nodal rigid bodies can perform the same
+  function and may also be used.
+cards:
+- card: '1'
+  fields:
+  - name: NID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Shell node ID.
+    link: '*NODE'
+  - name: NSID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Solid nodal set ID, see *SET_NODE.
+    link: '*SET_NODE'
+remarks: 'The shell-brick interface, an extension of the tied surface capability, ties regions of hexahedron
+  elements to regions of shell elements. A shell node may be tied to up to nine brick nodes lying along
+  the tangent vector to the nodal fiber. See Figure 10-39. Nodes are constrained to stay on fiber vector.
+  s1 n1 n2 n3 n4 n5 Nodes s1 and n3 are coincident. Figure 10-39. The interface between shell elements
+  and solids ties a shell node, s1, to a line of nodes on the solid elements, n1 to n5. It is very important
+  for the nodes to be aligned. During the calculation, the brick nodes thus constrained, must lie along
+  the fiber but can move relative to each other in the fiber direction. The shell node stays on the fiber
+  at the same relative spacing between the first and last brick node. The brick nodes must be input in
+  the order in which they occur, in either the plus or minus direction, as one moves along the shell node
+  fiber. This feature is intended to tie four node shells to eight node shells or solids; it is not intended
+  for tying eight node shells to eight node solids. Example: $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $$$$ *CONSTRAINED_SHELL_TO_SOLID $ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $ Tie shell element, at node 329, to a solid element at node 203. $ - nodes 329 and 203 are coincident
+  $ $ Additionally, define a line of nodes on the solids elements, containing $ node 203, that must remain
+  in the same direction as the fiber of the shell $ containing node 329. In other words: $ $ - Nodes 119,
+  161, 203, 245 and 287 are nodes on a solid part that $ define a line on that solid part. $ - This line
+  of nodes will be constrained to remain linear throughout $ the simulation. $ - The direction of this
+  line will be kept the same as the fiber of the $ of the shell containing node 329. $'
+related:
+- '*NODE'
+- '*SET_NODE'
+- '*SET_NODE_LIST'
+- '*SET_NODE_OPTION'

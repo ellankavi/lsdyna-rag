@@ -1,0 +1,275 @@
+keyword: '*ALE_MAPPING'
+source: pydyna+manual
+purpose: This card maps ALE data from a previous run to a region of elements at a given time. Data are
+  read from or written to a mapping file specified with "map=" on the command line (see Remark 1). To
+  map data at the initial time to all the ALE domain (not just a region of elements) see *INITIAL_ALE_MAPPING.
+cards:
+- card: '1'
+  fields:
+  - name: AMMSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Set ID of ALE multi-material groups defined in *SET_‌MULTI-MATERIAL_‌GROUP. See Remark 3.
+  - name: RW
+    type: I
+    width: 10
+    position: 10
+    default: '-1'
+    desc: "Flag defining if the keyword reads or writes in the mapping:\n\tEQ.-1: write in the mapping\
+      \ file. See Remark 4.\n\tGT.0:\tread from the mapping file. |RW| defines the rank of *ALE_MAPPING\
+      \ that wrote in the\n mapping file in the previous run if several keywords contributed to the file\
+      \ creation.\n If there was only one keyword (most of the cases), RW=1. See Remark 4.."
+- card: '2'
+  fields:
+  - name: NTIM
+    type: I
+    width: 10
+    position: 0
+    default: '1'
+    desc: "For RW = -1:\n\tNumber of times to write in the mapping file between the times TBEG and TEND.\
+      \ See Remark 5.\n\tFor RW > 0:\n\tRank of the data to be read if, during the previous run, a keyword\
+      \ *ALE_MAPPING with RW=-1 wrote several times in the mapping file.\n If there was only one output\
+      \ (most of the cases), NTIM=1. See Remark 5."
+  - name: TBEG
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: "For RW = -1:\n\tTime to start writing in the mapping file (TBEG=ENDTIM by default). See Remark\
+      \ 5.\n\tFor RW > 0:\n\tTime to map the data from the mapping file (TBEG=0.0 by default). See Remark\
+      \ 5."
+  - name: TEND
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: "For RW = -1:\n\tTime to stop writing in the mapping file. See Remark 5.\n\tFor RW > 0:\n\t\
+      Ignored."
+- card: '3'
+  fields:
+  - name: VECID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "For RW = -1:\n\tIgnored\n\tFor RW > 0: \n\tID of the symmetric axis defined by *DEFINE_‌VECTOR.\
+      \  \nThe 3 first parameters in *DEFINE_‌VECTOR defines the location of the origin of the previous\
+      \ run. See Remarks 6 and 7."
+    link: '*DEFINE_VECTOR'
+  - name: ANGLE
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: "For RW = -1:\n\tIgnored\n\tFor RW > 0: \n\tAngle of rotation in degrees around an axis defined\
+      \ by *DEFINE_‌VECTOR for the 3D to 3D mapping. See Remark 7."
+  - name: XP
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: "For RW = -1:\n\tIgnored\n\tFor RW > 0: \n\t-position of a point on a plane used by specific\
+      \ mappings (only for 2D plain strain to 3D mappings). See Remark 7."
+  - name: YP
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: "For RW = -1:\n\tIgnored\n\tFor RW > 0: \n\t- position of a point on a plane used by specific\
+      \ mappings (only for 2D plain strain to 3D mappings). See Remark 7."
+  - name: ZP
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: "For RW = -1:\n\tIgnored\n\tFor RW > 0:\n\t- position of a point on a plane used by specific\
+      \ mappings (only for 2D plain strain to 3D mappings). See Remark 7."
+- card: '4'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID or part set ID or element set ID. See Remark 8.
+  - name: TYPE
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Type of “ID” (see Remark 8):\n\tEQ.0:\tpart set ID.\n\tEQ.1:\tpart ID.\n\tEQ.2:\telement set\
+      \ ID."
+  - name: NVOL
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: Number of volumes in which the elements are selected for the mapping. See Remark 8.
+- card: '5'
+  fields:
+  - name: VOLTYP
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "Type of volume containing the selected elements for the mapping.\n  The absolute value of VOLTYP\
+      \ indicates the type of volume and the sign indicates whether the elements to be selected are in\
+      \ or out of the volume.\n The volume depends on geometrical lengths in a local coordinate system\
+      \ defined by orthonormal axis called ,  and . See Remarks 9,10,11,12 and 13.\n\tVolume Type\n\t\
+      |VOLTYP|.EQ.1:\tTrapezoid 3D (See Figure 0-1). \n\t|VOLTYP|.EQ.2:\tElliptic truncated cone (See\
+      \ Figure 0-2).\n\t|VOLTYP|.EQ.3:\tEllipsoid (See Figure 0-3). \n\tIn/Out\n\tVOLTYP.LT.0:\telements\
+      \ outside the volume are selected.\n\tVOLTYP.GT.0:\telements inside the volume are selected."
+  - name: VECID1
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: ID of the local u-axis defined by *DEFINE_‌VECTOR. See Remark 10.
+    link: '*DEFINE_VECTOR'
+  - name: DW1
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Length in the local w-axis direction. See Remark 11..
+  - name: XL
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Global -position of a point along a direction parallel to the -axis. See Remarks 10,11,12 and
+      13.
+  - name: YL
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Global -position of a point along a direction parallel to the -axis. See Remarks 10,11,12 and
+      13.
+  - name: ZL
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Global -position of a point along a direction parallel to the -axis. See Remarks 10,11,12 and
+      13.
+  - name: DW2
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Length in the local w-axis direction (DW2=DW1 by default). See Remark 11.
+  - name: DV2
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: Length in the local v-axis direction (DV2=DV1 by default). See Remark 12.
+remarks: '1. Mapping File. To make one mapping, only the command-line argument "map=" is necessary. If
+  RW = -1, the mapping file will be created and ALE data histories will be written to this file. If RW
+  > 0, the mapping file will be read and ALE data histories will be used to interpolate the ALE variables
+  of the selected elements. To include several successive mappings in the file, the prompt "map1=" is
+  necessary. If RW = -1 and the prompt "map1=" is in the command line, the ALE data are written to the
+  mapping file given by "map1=." However, reading the map file is the same procedure as the single mapping
+  case using "mapping=" on the command line. The mapping file contains the following nodal and element
+  data: • nodal coordinates • nodal velocities • part IDs • element connectivities • element centers •
+  densities • volume fractions • stresses • plastic strains • internal energies • bulk viscosities • relative
+  volumes 2. Mapping of Multi-Material Groups. The routines initiated by this keyword require knowing
+  which mesh will be initialized with the mapping data and more specifically which multi-material groups
+  will be mapped (if RW > 0) or output (for a next run if RW = -1). The field AMMSID refers to the *SET_MUL-
+  TI-MATERIAL_GROUP_LIST card. That keyword defines a list of material groups in the current run. The
+  number of entries in this list should match the number of entries from the previous run (as a reminder
+  the data entries of multi-material groups are defined in *ALE_MULTI-MATERIAL_GROUP). For instance, if
+  the previous model has 3 groups and the current one has 5 groups, the following is a possible mapping:
+  The 1st group (previous) ⇒ the 3rd group (current), The 2nd group (previous) ⇒ the 5th group (current)
+  and, The 3rd group (previous) ⇒ the 4th group (current). In this case, the *SET_MULTI-MATERIAL_GROUP_LIST
+  card should be as follows: *SET_MULTI-MATERIAL_GROUP_LIST 300 3,5,4 3. Several Keywords Writing to the
+  Mapping File. Several instantiations of *ALE_MAPPING in a single run with RW = -1 can write to the mapping
+  file. The order with which the instantiations write to the file is important for retrieving the correct
+  data. The first definition of *ALE_MAPPING with RW = -1 in the input deck will have the first position,
+  the second *ALE_MAPPING with RW = -1 will have the second position, and so on. For instance, if 3 *ALE_-
+  MAPPING keywords output data to the mapping file during a previous run, then setting RW = 2 in the current
+  run will cause LS-DYNA to read the data written in the previous run from the second instantiation. 4.
+  Writing Several Times to the Mapping File with a Single Keyword. If NTIM > 1, *ALE_MAPPING with RW =
+  -1 can write several times in the mapping file. When the time reaches TBEG, the data for TBEG are written
+  to the mapping file. Then, data are output to the file NTIM-1 at (TBEG −TEND) (NTIM −1) ⁄ time intervals.
+  If NTIM < 2, the data are only output for TBEG. The order of writing is in time order which is important
+  for reading the data later. For instance, if the first run outputs data 4 times (NTIM = 4), then using
+  RW = 1 and NTIM = 3 in a later run causes LS_DYNA to read the third time that data were written by the
+  first run. 5. Previous Origin. Several *ALE_MAPPING with RW > 0 can map the same set of data to different
+  parts of the current mesh by changing the origin of the previous run. The location of the origin is
+  set by the fields XT, YT, and ZT in the *DEFINE_VECTOR referenced with VECID. 6. Orientation Vector.
+  For a mapping file created by a previous asymmetric model, the symmetric axis orientation in the current
+  model is specified by VECID. For a mapping file created by a 3D or 1D spherical model, the orientation
+  of the vector VECID is computed but ignored. When 2D plain strain data are mapped in a 3D calculation,
+  the point (XP,YP,ZP) together with the vector, VECID, define the plane in the 3D mesh where the mapping
+  occurs. 7. Elements for Mapping. It''s possible to select which elements should be the target of a mapping
+  (if RW > 0) or have their data output in a mapping file (if RW = -1). The elements can be selected by
+  part or element sets. Along with this first selection, volumes can defined (if NVOL > 0) to adjust the
+  selection. The intersection of these volumes and sets provides the final selection. If NVOL > 0, NVOL
+  extra lines at the end of the keyword should be added to define volumes for the element selection. Each
+  line defines a volume. If VOLTYP > 0, the elements inside the intersection of these volumes are selected.
+  If VOLTYP < 0, the elements outside the intersection of these volumes are selected. 8. Defining Volumes.
+  Defining the three different kinds of volumes from the input fields requires a set of very similar steps.
+  Defining VOLTYP = 1, the trapezoidal prism, will be discussed in detail to illustrate these steps. Then
+  the differences in how the fields are used for the other two volumes are highlighted following this
+  discussion. The first step required to construct the trapezoidal prism from the input fields is to define
+  a local coordinate (u, v, w). a) Defining the Local Coordinate System. The local coordinate system is
+  defined using a vector and a point, namely VECID1 and (XL,YL,ZL). The origin of the coordinate system
+  is the tail of VECID1 which is the point (XT,YT,ZT) set in the *DEFINE_VECTOR input. See Figure 4-9.
+  i) u-axis. The vector u is the unit direction of VECID1. ii) v-axis. From here the other two vectors
+  can be constructed on the plane perpendicular to u using the point (XL,YL,ZL). Note that for this construction
+  to work, (XL,YL,ZL) cannot be along the u vector. Let t= (XL,YL,ZL) −(XT,YT,ZT). Then, v is the unit
+  vector along the projection of t onto the plane perpendicular to u. iii) w-axis. w is then the unit
+  vector that completes the right-hand coordinate system. The trapezoidal prism is constructed by connecting
+  two faces defined with the local coordinate system. The two faces are both perpendicular to u. See Figure
+  4-10. u v w t VECID1 (XT,YT,ZT) (XL,YL,ZL) Figure 4-9. Local Coordinate System for the Defined Volumes
+  b) First Face of the Trapezoidal Prism. The first face is a rectangle on a plane that includes the point
+  (XT,YT,ZT) and is perpendicular to u. The rectangle is centered at the point (XT,YT,ZT), and it has
+  its sides oriented such that they align with the v and w vectors. The length of the side oriented along
+  the v-axis is 2 × DV1. DV1 is the length of the projection of t onto the plane. The length of the side
+  oriented along the w-axis is 2 × DW1, where DW1 is an input field. c) Second Face of the Trapezoidal
+  Prism. The second face of the trapezoidal is defined very similarly to the first. It is also a rectangle
+  on a plane perpendicular to u, but the rectangle is centered on the point (XH,YH,ZH). This point is
+  set in *DEFINE_VECTOR for VECID1. The sides are oriented the same way as in the first face definition.
+  In this case the length of the side oriented along the v-axis is 2 × DV2 which is an input field. The
+  length of the side oriented along the w-axis is 2 × DW2, where DW1 is an input field. VOLTYP = 2, the
+  elliptic truncated cone, is basically the same as the trapezoidal prism, except that it has two elliptic
+  faces instead of two rectangular faces centered at the same locations as the rectangular faces. The
+  ellipse semi-axes are aligned along v and w with lengths of DV1 and DW1 on the first face and lengths
+  of DV2 and DW2 on the second face. DV1 is defined the same way as for the trapezoidal prism. See Figure
+  4-11. VOLTYP = 3, the ellipsoid, is defined using an ellipse that is the same as the first face of the
+  VOLTYP = 2. That ellipse is one of the symmetry planes of the ellipsoid. The ellipsoid is centered at
+  the point (XT,YT,ZT). It has semi-axes that are the length of VECID1, DV1, and DW1 along u, v, and w,
+  respectively. Both DV2 and DW2 are not used in this case. See Figure 4-12. 9. Shortcuts for Defining
+  Common Types of Volumes. The keyword reader allows for certain shortcuts to define cylinders, ellipsoids
+  with circular crosssections, and spheres. All of these volumes can be constructed through the process
+  described in Remark 8. a) Shortcut for Cylinder. With VOLTYP = 2, a cylinder can be defined more simply
+  with a vector and radius. To do this, let VECID1 be the axis of the cylinder, but to indicate to LS-DYNA
+  that a shortcut is being used input the ID as a negative number. Set DW1 as the radius of the cylinder.
+  No other input is required. The length of the cylinder is the length of VECID1. Its faces will be centered
+  on the (XT,YT,ZT) and (XH,YH,ZH), just like an arbitrary truncated cone with ellipsoid faces. b) Shortcut
+  for Ellipsoid with Circular Cross-Section. To obtain an ellipsoid with a circular cross-section, set
+  VOLTYP = 3 and pick a radius and the axis perpendicular to the cross-section. Set VECID1 to a the negative
+  of the *DEFINE_VECTOR ID for the axis. Set the field DW1 as the radius. This input will create an ellipsoid
+  with a circular cross-section centered at the point (XT,YT,ZT). Like the normal ellipsoid definition,
+  the remaining semi-axis will have the same length as VECID1. c) Shortcut for Sphere. To obtain a sphere,
+  set VOLTYP = 3 and VECID = 0. The only other required input are a radius which will be set in the field
+  DW1 and a center point which will be set using (XL,YL,ZL). u v w DW1 DV1 DV2 DW2 (XH,YH,ZH) (XT,YT,ZT)
+  DV1 DW1 DW2 DV2 Figure 4-10. Trapezoidal Prism (VOLTYP = 1) u v w VECID1 DW1 DV1 DW2 DW1 (XH,YH,ZH)
+  (XT,YT,ZT) Figure 4-11. Elliptic Truncated Cone (VOLTYP = 2) DW1 DV1 (XT,YT,ZT) u v w VECID1 (XH,YH,ZH)
+  Figure 4-12. Ellipsoid (VOLTYP = 3)'
+related:
+- '*ALE_MULTI'
+- '*DEFINE_'
+- '*DEFINE_VECTOR'
+- '*INITIAL_ALE_MAPPING'
+- '*SET_'
+- '*SET_MUL'
+- '*SET_MULTI'

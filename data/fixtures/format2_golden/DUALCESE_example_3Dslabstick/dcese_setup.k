@@ -67,7 +67,7 @@ $         1      3           11
          1         3        11       ibm
 *DUALCESE_EOS_SET
 $    Setid inert_eosid react_eosid product_eosid
-        11        5         6         7
+        11         5         6         7
 *DUALCESE_EOS_IDEAL_GAS
 $    eosid        cv        cp        t0        v0
          5     713.5    1001.5
@@ -94,9 +94,9 @@ $
 $ Handle output of state and restart data
 $
 *DUALCESE_D3PLOT
-   density
-  pressure
-  velocity
+density
+pressure
+velocity
 total_energy
 internal_energy
 temperature

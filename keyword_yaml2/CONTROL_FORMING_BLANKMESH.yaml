@@ -1,0 +1,115 @@
+keyword: '*CONTROL_FORMING_BLANKMESH'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: IDMESH
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: ID of the blankmesh (not the blank PID); must be unique
+  - name: ELENG
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Element edge length.
+  - name: XLENG
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Length of the rectangular blank along X-axis in the coordinate system (CID) defined
+  - name: YLENG
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Length of the rectangular blank along Y-axis in the coordinate system (CID) defined
+  - name: ANGELX
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: X-coordinate of a reference point for the net to be generated
+  - name: NPLANE
+    type: I
+    width: 10
+    position: 50
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: 'Plane in which a flat blank to be generated, in reference to the coordinate system defined
+      (CID):
+
+      EQ.1: XY-plane,
+
+      EQ.2: XZ-plane,
+
+      EQ.3: YZ-plane'
+  - name: CID
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: ID of the local coordinate system
+    link: '*DEFINE_COORDINATE_SYSTEM'
+- card: '2'
+  fields:
+  - name: PIDBK
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID of the blank, as defined by *PART
+    link: '*PART'
+  - name: NID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Starting node ID of the blank to be generated
+  - name: EID
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Starting element ID of the blank to be generated
+  - name: XCENT
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: X-coordinate of the center of the blank
+  - name: YCENT
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Y-coordinate of the center of the blank
+  - name: ZCENT
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Z-coordinate of the center of the blank
+  - name: XSHIFT
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Blank shift distance in X-axis in coordinate system defined (CID).
+  - name: YSHIFT
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: Blank shift distance in Y-axis in coordinate system defined (CID).
+remarks: ''
+related:
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*PART'

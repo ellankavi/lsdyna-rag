@@ -1,0 +1,147 @@
+keyword: '*MAT_265'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number or label must be specified.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: MODEL
+    type: I
+    width: 10
+    position: 20
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '11'
+    - '12'
+    - '21'
+    - '22'
+    desc: "Material behavior and damage model, see remarks. \nEQ. 1:\tSPR3 (default), \nEQ. 2:\tSPR4,\n\
+      EQ.11:\tsame as 1 with selected material parameters as functions, \nEQ.12:\tsame as 2 with selected\
+      \ material parameters as functions, \nEQ.21:\tsame as 11 with slight modification, see remarks,\n\
+      EQ.22:\tsame as 12 with slight modification, see remarks."
+- card: '2'
+  fields:
+  - name: STIFF
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Elastic stiffness. Function ID if MODEL > 10.
+  - name: RN
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: "Tensile strength factor.\nGT.0.0:\tConstant value unless MODEL > 10.  Function ID if MODEL\
+      \ > 10 (see Remarks section for *CONSTRAINED_INTERPOLATION_SPOTWELD). \nLT.0.0:\tLoad curve with\
+      \ ID | RN | giving R_n as a function of peel ratio(see Remarks section for* CONSTRAINED_INTERPOLATION_SPOTWELD)"
+  - name: RS
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Shear strength factor. Function ID if MODEL > 10.
+  - name: ALPHA1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Scaling factor. Function ID if MODEL > 10.
+  - name: BETA
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Exponent for plastic potential. Function ID if MODEL > 10.
+  - name: LCF
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Load curve ID describing force versus plastic displacement.
+    link: '*DEFINE_CURVE'
+  - name: LCUPF
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Load curve ID describing plastic initiation displacement versus mode mixity. Only for MODEL=1.For
+      MODEL = 1, LCUPF can also be a table ID giving plastic initiation displacement as a function of
+      peel ratio (table values) and mode mixity (curves). See Remarks section for *CONSTRAINED_INTERPOLATION_SPOTWELD
+    link: '*DEFINE_CURVE'
+  - name: LCUPR
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Load curve ID describing plastic rupture displacement versus mode mixity. Only for MODEL=1.For
+      MODEL = 1, LCUPF can also be a table ID giving plastic initiation displacement as a function of
+      peel ratio (table values) and mode mixity (curves). See Remarks section for *CONSTRAINED_INTERPOLATION_SPOTWELD.
+    link: '*DEFINE_CURVE'
+- card: '3'
+  fields:
+  - name: UPFN
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Plastic initiation displacement in normal direction.
+  - name: UPFS
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Plastic initiation displacement in shear direction.
+  - name: ALPHA2
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Plastic initiation displacement scaling factor.
+  - name: BETA2
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Exponent for plastic initiation displacement.
+  - name: UPRN
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Plastic rupture displacement in normal direction.
+  - name: UPRS
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Plastic rupture displacement in shear direction.
+  - name: ALPHA3
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Plastic rupture displacement scaling factor.
+  - name: BETA3
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Exponent for plastic rupture displacement.
+remarks: ''
+related:
+- '*CONSTRAINED_INTERPOLATION_SPOTWELD'
+- '*DEFINE_CURVE'

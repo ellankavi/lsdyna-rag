@@ -1,0 +1,133 @@
+keyword: '*PART_STACKED_ELEMENTS'
+source: pydyna+manual
+purpose: This keyword provides a method of defining a stacked element model for shell-like structures.
+  These types of plane load-bearing components possess a thickness which is small compared to their other
+  (in-plane) dimensions. Their physical properties vary in the thickness direction according to distinct
+  layers. Application examples include sandwich plate systems, composite laminates, plywood, and laminated
+  glass.
+cards:
+- card: '1'
+  fields:
+  - name: TITLE
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: Enter title for the datacard.
+- card: '2'
+  fields:
+  - name: PIDREF
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Part ID of reference shell element mesh.
+    link: '*PART'
+  - name: NUMLAY
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Number of layers.
+  - name: ADPOPT
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: Indicates if parts are adapted.
+  - name: INPLCMP
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Option for in-plane composed parts:\nEQ.0:\tOff\nEQ.1 : On;"
+- card: '3'
+  fields:
+  - name: PIDi
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part identification.
+  - name: SIDi
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Section identification for layer i defined in a *SECTION keyword.
+    link: '*SECTION'
+  - name: MIDi
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Material identification for layer i defined in a *MAT keyword.
+    link: '*MAT'
+  - name: HGIDi
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: Hourglass identification for layer i defined in a *HOURGLASS keyword.
+    link: '*HOURGLASS'
+  - name: TMIDi
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: Thermal material identification for layer i defined in a *MAT_THERMAL keyword.
+  - name: THKi
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Thickness of layer i.
+  - name: NSLDi
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Number of through-thickness solid elements for layer i.
+remarks: '1. Provided vs. Automatically Generated Meshes. In general, there are two different options
+  for this keyword: a) The user provides a finished mesh comprising stacked shell and/or solid elements
+  and then combines the corresponding part IDs using this keyword. This mode does not require a reference
+  mesh in the PIDREF field nor does it require that either the layer thickness (THKi fields) and the the
+  number of through-thickness solids elements (NSLDi fields) be specfied. b) The user may provide a shell
+  reference mesh (PIDREF) together with the layup sequence. The stacked element mesh is automatically
+  generated during the initialization phase of LS-DYNA. In that second case, layer thickness (THKi) and
+  number of through-thickness solids (NSLDi) must be defined. 2. Shell Solid Overlap. In the mesh generation
+  case, two consecutive layers (solid-solid or solid-shell) are firmly connected, meaning that they share
+  nodes in the most obvious way possible (except they are both shell element layers, see Remark 3 for
+  that case). This condition leads to the necessity that shell and solid elements partly overlap if they
+  follow each other in the stacking sequence. This deficiency can be corrected afterwards by subsequent
+  relocation of the shell mid-surfaces via NLOC on *SECTION_SHELL (only works for first or last layer
+  in this stacked element approach) or appropriate adjustment of the material stiffness for the solid
+  elements. 3. Stacked Shells. Starting with the release of LS-DYNA version R10, it is possible to define
+  shell element layers directly on top of each other (i.e. without solid elements in between). A potential
+  connection/interaction of such layers has to be declared separately by additional contact definitions
+  (standard, tied, or tiebreak) otherwise they are free to penetrate each other. 4. Chained Calculations.
+  This keyword (*PART_STACKED_ELEMENTS) can also be used for modeling multi-stage processes. The *INTERFACE_SPRING-
+  BACK_LSDYNA card can be used (where PSID should contain all the parts PIDi, not PIDREF) to save a final
+  state including deformed geometry, stresses, and strains to a dynain file. In a subsequent calculation
+  the *INCLUDE keyword can be used with that dynain to apply the layup sequence without regenerating the
+  mesh. LS-DYNA automatically detects if a reference shell element mesh is present or not. 5. Example.
+  An example specifying a three layer shell-solid-shell structure is given below:'
+related:
+- '*BOUNDARY'
+- '*CONTROL'
+- '*HOURGLASS'
+- '*INCLUDE'
+- '*INTERFACE_SPRING'
+- '*LOAD'
+- '*MAT'
+- '*MAT_THERMAL'
+- '*NODE_MERGE_SET'
+- '*PART'
+- '*PERTURBATION_SHELL_THICKNESS'
+- '*SECTION'
+- '*SECTION_SHELL'
+- '*SECTION_SOLID'
+- '*SET_NODE'

@@ -1,0 +1,64 @@
+keyword: '*LOAD_DENSITY_DEPTH'
+source: pydyna+manual
+purpose: Define density versus depth for gravity loading. This option has been occasionally used for analyzing
+  underground and submerged structures where the gravitational preload is important. The purpose of this
+  option is to initialize the hydrostatic pressure field at the integration points in the element. See
+  also GRAV in *PART. This card should be only defined once in the input deck.
+cards:
+- card: '1'
+  fields:
+  - name: PSID
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: 'Part set ID, see *SET_PART.
+
+      EQ.0: all parts are initialized.'
+    link: '*SET_PART'
+  - name: GC
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Gravitational acceleration value.
+  - name: DIR
+    type: I
+    width: 10
+    position: 20
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: 'Direction of loading:
+
+      EQ.1: global x (default),
+
+      EQ.2: global y,
+
+      EQ.3: global z.'
+  - name: LCID
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Load curve ID defining density versus depth, see *DEFINE_CURVE.
+    link: '*DEFINE_CURVE'
+remarks: '1. Hydrostatic Pressure. Density as a function of depth curves are used to initialize hydrostatic
+  pressure due to gravity acting on an overburden material. The hydrostatic pressure acting at a material
+  point at depth, d, is given by: p= −∫ ρ(z)gdz dsurface d , where p is pressure, dsurface, is the depth
+  of the surface of the material to be initialized (usually zero), ρ(z) is the mass density at depth z,
+  and g is the acceleration of gravity. This integral is evaluated for each integration point. Depth may
+  be measured along any of the global coordinate axes, and the sign convention of the global coordinate
+  system should be respected. The sign convention of gravity also follows that of the global coordinate
+  system. For example, if the positive z-axis points "up", then gravitational acceleration should be input
+  as a negative number. 2. Limitations. For this option there is a limit of 12 parts that can be defined
+  by PSID, unless all parts are initialized. 3. Depth LCID. Depth is the ordinate of the curve and is
+  input as a descending x, y, or z coordinate value. Density is the abscissa of the curve and must vary
+  (increase) with depth, that is, an infinite slope is not allowed.'
+related:
+- '*DEFINE_CURVE'
+- '*LOAD'
+- '*PART'
+- '*SET_PART'

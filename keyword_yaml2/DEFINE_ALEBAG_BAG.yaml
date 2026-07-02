@@ -1,0 +1,182 @@
+keyword: '*DEFINE_ALEBAG_BAG'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: BAGID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Bag mesh definition ID, referred in *AIRBAG_ADVANCED_ALE.
+  - name: SID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Set of Lagrange shell elements to interact with inflator gas
+  - name: SIDTYPE
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Type of SID \nEQ:'PSET' or '0' for set of parts\nEQ:'PART' or '1' for part"
+  - name: CVBAG
+    type: I
+    width: 10
+    position: 30
+    default: '1'
+    options:
+    - '1'
+    - '0'
+    desc: 'EQ:''NO'' or ''0'' when SID is used only for coupling, and not considered part of a bag.  Therefore
+      it will not be considered part of control volume bag.  The inner bag of a bag-in-bag is an example
+      of application.
+
+      EQ:''YES'' or ''1'' when SID is part of a control volume bag and will couple with gas'
+  - name: IBLOCK
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'flag for hole venting blockage effect: 0, no; 1, yes'
+  - name: VCOF
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Venting coefficient
+  - name: VSET
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Set representing venting holes
+  - name: VTYPE
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Type of VSET : \nEQ:'PSET' or '0' for set of parts \nEQ:'PART' or '1' for part\nEQ:'SEGSET'\
+      \ or '2' for segment set"
+- card: '2'
+  fields:
+  - name: NQUAD
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: 'Quadratue rule for coupling slaves to solids (CTYPE 2 only).
+
+      EQ.0: at nodes only,
+
+      EQ.n: use a rectangular grid of n*n points,
+
+      EQ.-n: at nodes and a rectangular grid of n*n points.'
+  - name: CTYPE
+    type: I
+    width: 10
+    position: 10
+    default: '2'
+    options:
+    - '2'
+    - '1'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    desc: 'Coupling type
+
+      EQ.1: constrained acceleration,
+
+      EQ.2: constrained acceleration and velocity (default),
+
+      EQ.3: constrained acceleration and velocity, normal direction only,
+
+      EQ.4: penalty coupling (Shell and solid Elements),
+
+      EQ.5: penalty coupling allowing erosion in the lagrangian entities (Solid Elements).
+
+      EQ.6: Penalty coupling designed for airbag modeling(testing).DIREC is automatically reset to DIREC=1.'
+  - name: PFAC
+    type: F
+    width: 10
+    position: 20
+    default: '0.1'
+    desc: Penalty factor (CTYPE 4 and 5 only).
+  - name: FRIC
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Coefficient of friction (DIREC 2 only).
+  - name: FRCMIN
+    type: F
+    width: 10
+    position: 40
+    default: '0.5'
+    desc: Minimum volume fraction to activate coupling (MCOUP=1)
+  - name: NORMTYP
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: 'Penality spring direction(DIREC 1 and 2 ):
+
+      EQ.0: interpolated from node normals(default),
+
+      EQ.1: segment normal.'
+  - name: ILEAK
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Leakage control: \nEQ.0: none(default),\nEQ.1: weak,\nEQ.2: strong."
+  - name: PLEAK
+    type: F
+    width: 10
+    position: 70
+    default: '0.01'
+    desc: Leakage control penalty factor
+- card: '3'
+  fields:
+  - name: NORM
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: 'Shell and segment normal orientation:
+
+      EQ.0: right hand rule (default)
+
+      EQ.1: left hand rule.'
+  - name: START
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Start time for coupling (default=0.0).
+  - name: END
+    type: F
+    width: 10
+    position: 20
+    default: '1.0E+10'
+    desc: End time for coupling (default=1.0E+10).
+remarks: ''
+related:
+- '*AIRBAG_ADVANCED_ALE'

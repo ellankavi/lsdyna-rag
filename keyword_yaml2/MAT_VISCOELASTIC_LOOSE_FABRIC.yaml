@@ -1,0 +1,249 @@
+keyword: '*MAT_VISCOELASTIC_LOOSE_FABRIC'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be chosen.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: E1
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Young's modulus in the yarn axial-direction.
+  - name: E2
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Young's modulus in the yarn transverse-direction.
+  - name: G12
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Shear modulus of the yarns
+  - name: EU
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Ultimate strain at failure.
+  - name: THL
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Yarn locking angle.
+  - name: THI
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Initial brade angle.
+- card: '2'
+  fields:
+  - name: TA
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Transition angle to locking
+  - name: W
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Fiber width.
+  - name: s
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Span between the fibers.
+  - name: T
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Real fiber thickness.
+  - name: H
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Effective fiber thickness
+  - name: S
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Fiber cross-sectional area.
+  - name: EKA
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Elastic constant of element.
+  - name: EUA
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Ultimate strain of element
+- card: '3'
+  fields:
+  - name: VMB
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Damping coefficient of element
+  - name: C
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Coefficient of friction between the fibers.
+  - name: G23
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: transverse shear modulus.
+  - name: EKB
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: 'Elastic constant of element '
+  - name: AOPT
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: "Material axes option:\nEQ.0.0: locally orthotropic with material axes determined by\n\telement\
+      \ nodes 1, 2, and 4, as with *DEFINE_COORDINATE_NODES.\n\tEQ.2.0: globally orthotropic with material\
+      \ axes determined by vectors defined below, as with *DEFINE_COORDI_NATE_VECTOR.\n\tEQ.3.0: locally\
+      \ orthotropic material axes determined by rotating the material axes defined by\tthe cross product\
+      \ of the vector v with the element normal.\n\tLT.0.0: the absolute value of AOPT is a coordinate\
+      \ system ID number (CID on *DEFINE_COORDINATE_NODES,\n\t*DEFINE_COORDINATE_SYSTEM or *DEFINE_COOR_DINATE_VECTOR).\
+      \ Available with the R3 release of Version 971 and later."
+- card: '4'
+  fields:
+  - name: Xp
+    type: F
+    width: 10
+    position: 0
+    default: none
+  - name: Yp
+    type: F
+    width: 10
+    position: 10
+    default: none
+  - name: Zp
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: .
+  - name: A1
+    type: F
+    width: 10
+    position: 30
+    default: none
+  - name: A2
+    type: F
+    width: 10
+    position: 40
+    default: none
+  - name: A3
+    type: F
+    width: 10
+    position: 50
+    default: none
+- card: '5'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+    position: 0
+    default: none
+  - name: V2
+    type: F
+    width: 10
+    position: 10
+    default: none
+  - name: V3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: .
+  - name: D1
+    type: F
+    width: 10
+    position: 30
+    default: none
+  - name: D2
+    type: F
+    width: 10
+    position: 40
+    default: none
+  - name: D3
+    type: F
+    width: 10
+    position: 50
+    default: none
+remarks: 'The parameters of the Representative Volume Cell (RVC) are: the yarn span, s, the fabric thickness,
+  t, the yarn width, w, and the yarn cross-sectional area, A. The initially orthogonal yarns (see Figure
+  M234-2a) are free to rotate (see Figure M234-2b) up to some angle and after that the lateral contact
+  between the yarns causes the locking of the trellis mechanism and the packing of the yarns (see Figure
+  M234-2c).The minimum braid angle, θmin, can be calculated from the geometry and the architecture of
+  the fabric material having the yarn width, w, and the span between the yarns, s: sin(2θmin) = w s .
+  The range angle, θlock, and the maximum braid angle, θmax, are then easily determined as: θlock = 45°
+  −θmin , θmax = 45° + θlock The material behavior of the yarn can be simply described by a combination
+  of one Maxwell element without the dashpot and one Kelvin-Voigt element. The 1-D model of viscoelasticity
+  is shown in Figure M234-3. The differential equation of viscoelasticity of the yarns can be derived
+  from the model equilibrium as in the following equation: (Ka+ Kb)σ+ μbσ̇ = KaKbε+ μbKaε̇ The input parameters
+  for the viscoelasticity model of the material are only the static Young''s modulus E1, the Hookian spring
+  coefficient (EKA) Ka, the viscosity coefficient θ θ 45 o 45 o w s a) c) b) θmin θmin s w Figure M234-2.
+  Plain woven fabric as trellis mechanism: a) initial state; b) slightly stretched in bias direction;
+  c) stretched to locking. (VMB) μb, the static ultimate strain (EU) εmax, and the Hookian spring ultimate
+  strain (EUA)εa,max. The other parameters can be obtained as follows: Kb= KaE1 Ka−E1 εb,max = Ka−E1 Ka
+  εmax The stress in the yarns for the fill and warp is updated for the next time step as: σf (n+1) =
+  σf (n) + Δσf (n), σw (n+1) = σw (n) + Δσw (n) where Δσf and Δσw are the stress increments in the yarns.
+  We can imagine that the RVC is smeared to the parallelepiped in order to transform the stress acting
+  on the yarn cross-section to the stress acting on the element wall. The thickness of the membrane shell
+  element used should be equal to the effective thickness, te, that can be found by dividing the areal
+  density of the fabric by its mass density. The in-plane stress components acting on the RVC walls in
+  the material direction of the yarns are calculated as follows for the fill and warp directions: σf11
+  (n+1) = 2σf (n+1)S ste σf22 (n+1) = σf22 (n) + αE2Δεf22 (n) σf12 (n+1) = σf12 (n) + αG12Δεf12 (n) σw11
+  (n+1) = 2σw (n+1)S ste σw22 (n+1) = σw22 (n) + αE2Δεw22 (n) σw12 (n+1) = σw12 (n) + αG12Δεw12 (n) σ,
+  ε σ, ε σ , ε b b σ , ε a a Ka μb Kb Figure M234-3. Three-element visvoelasticity model where E2 is the
+  transverse Young''s modulus of the yarns, G12 is the longitudinal shear modulus, and α is the lateral
+  contact factor. The lateral contact factor is zero when the trellis mechanism is open and unity if the
+  mechanism is locked with full lateral contact between the yarns. There is a transition range, Δθ× TA,
+  of the average braid angle, θ, in which the lateral contact factor, α, is a linear function of the average
+  braid angle. The graph of the function α(θ) is shown in Figure M234-4. θ α 1 0 45 o θmax θmin Δθ Δθ
+  θlock θlock Figure M234-4. The lateral contact factor as a function of average braid angle, θ.'
+related:
+- '*DAMPING_PART_MASS'
+- '*DEFINED_COORDI'
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_COORDI_NATE_VECTOR'
+- '*DEFINE_COOR_DINATE_VECTOR'

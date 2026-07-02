@@ -1,0 +1,42 @@
+keyword: '*CONTROL_REFERENCE_CONTROL_VOLUME_COORDINATES'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: FILENAME
+    type: A
+    width: 256
+    position: 0
+    default: none
+    desc: The file name contains the *INITIAL_FOAM_REFERENCE_GEOMETRY, *INITIAL_STRESS_SOLID, and *INITIAL_STRESS_SHELL
+      to be read or written.
+- card: '2'
+  fields:
+  - name: OPT
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'OPT = 0 writes the reference geometry to the specified file.
+
+      OPT = 1 reads the reference geometry from the specified file.
+
+      OPT = 2 skips the pressure initialization.'
+  - name: PSID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: the part set defining the elements to be read or written.
+    link: '*SET_PART'
+remarks: ''
+related:
+- '*INITIAL_FOAM_REFERENCE_GEOMETRY'
+- '*INITIAL_STRESS_SHELL'
+- '*INITIAL_STRESS_SOLID'
+- '*SET_PART'

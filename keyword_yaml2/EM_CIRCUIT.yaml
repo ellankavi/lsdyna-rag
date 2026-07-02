@@ -1,0 +1,127 @@
+keyword: '*EM_CIRCUIT'
+source: pydyna+manual
+purpose: Define an electrical circuit.
+cards:
+- card: '1'
+  fields:
+  - name: CIRCID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Circuit ID.
+  - name: CIRCTYP
+    type: I
+    width: 10
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '11'
+    - '12'
+    - '21'
+    - '22'
+    desc: "Circuit type:\n    EQ.1: Imposed current vs time defined by a load curve.\n    EQ.2: Imposed\
+      \ voltage vs time defined by a load curve.\n    EQ.3: R,L,C,V0 circuit.\n    EQ.11: Imposed current\
+      \ defined by an amplitude A, frequency F and initial time t0 : I = Asin[2*PI*F*(t-t0)].\n    EQ.12:\
+      \ Imposed voltage defined by an amplitude A, frequency F and initial time t0 : V = Asin[2*PI*F*(t-t0)].\n\
+      \    EQ.21: Imposed current defined by a load curve over one period and a frequency F.\n    EQ.22:\
+      \ Imposed voltage defined by a load curve over one period and a frequency F."
+  - name: LCID
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: ' Load curve Id for CIRCTYP=1,2,21 or 22.'
+    link: '*DEFINE_CURVE'
+  - name: R/F
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: "Value of the circuit resistance for CIRCTYP.EQ.3.\n Value of the Frequency for CIRCTYP.EQ.11,12,21\
+      \ or 22."
+  - name: L/A
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: "Value of the circuit inductance for CIRCTYP.EQ.3\n Value of the Amplitude for CIRCTYP.EQ.11\
+      \ or 12\n"
+  - name: C/t0
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: "Value of the circuit capacity for CIRCTYP.EQ.3\n Value of the initial time t0 for CIRCTYP.EQ.11\
+      \ or 12\n"
+  - name: V0
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Value of the circuit initial voltage for CIRCTYP.EQ.3
+  - name: T0
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: Starting time for CIRCTYPE = 3. Default is at the beginning of the run.
+- card: '2'
+  fields:
+  - name: SIDCURR
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "Segment set ID for the current. It uses the orientation given by the\n    normal of the segments.\
+      \ To use the opposite orientation, use a '-' (minus) sign in front of the segment set id.\n    CIRCTYP.EQ.1/11/21:\
+      \ The current is imposed through this segment set\n    CIRCTYP.EQ.3: The current needed by the circuit\
+      \ equations is measured  through this segment set\n."
+    link: '*SET_SEGMENT'
+  - name: SIDVIN
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Segment set ID for input voltage or input current when CIRCTYP.EQ.2/3/12/22 or CIRCTYP.EQ.1/11/21
+      respectively. It is considered to be oriented as going into the structural mesh, irrespective of
+      the orientation of the segment.
+    link: '*SET_SEGMENT'
+  - name: SIDVOUT
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Segment set ID for output voltage or output current when CIRCTYP.EQ.2/3/12/22 or CIRCTYP.EQ.1/11/21
+      repecitively. It is considered to be oriented as going out of the structural mesh, irrespective
+      of the orientation of the segment
+    link: '*SET_SEGMENT'
+  - name: PARTID
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Part ID associated to the Circuit. It can be any part ID associated to the circuit.
+    link: '*PART'
+remarks: '1. When defining a circuit with an imposed current (type 1, 11 or 21) in cases of a closed loop
+  geometry (torus), SIDVIN and SIDVOUT cannot be defined and thus, only SIDCURR is necessary. 2. When
+  defining a circuit with an imposed tension (type 2, 12, 22), it is possible to also define SIDCURR.
+  This can be useful in circuits where various flow Variable Circuit Type (CIRCTYP) Imposed 1: Current
+  Imposed 2: Voltage 3: R, L, C 11: F, A, t0 12: F, A, t0 LCID M M - - - R/L/C/V0 - - M - - F - - - M
+  M A/t0 - - - M M SIDCURR M O M M O SIDVIN M* M M M* M SIDVOUT M* M M M* M PARTID M M M M M Variable
+  21: LCID, F 22 : LCID, F LCID M M - - - R/L/C/V0 - - - - - F M M - - - A/t0 - - - - - SIDCURR M O -
+  - - SIDVIN M* M - - - SIDVOUT M* M - - - PARTID M M - - - Table 6-1. Correspondence between circuit
+  type and card entries. "M" indicates mandatory, "M*" mandatory with exceptions (see Remark 1), "O" indicates
+  optional, and "-" indicates ignored. paths are possible for the current in order to force the entire
+  current to go through SIDCURR. 3. Circuit types 21 and 22 are for cases where the periodic current/tension
+  does not exactly follow a perfect sinusoidal. The user has to provide the shape of the current/tension
+  over one period through a LCID as well as the frequency.'
+related:
+- '*DEFINE_CURVE'
+- '*EM_CONTROL'
+- '*PART'
+- '*PI'
+- '*SET_SEGMENT'

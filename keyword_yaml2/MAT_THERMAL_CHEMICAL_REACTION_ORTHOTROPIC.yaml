@@ -1,0 +1,479 @@
+keyword: '*MAT_THERMAL_CHEMICAL_REACTION_ORTHOTROPIC'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: TMID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Thermal material identification. A unique number or label must be specified.
+  - name: NCHSP
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Number of chemical species (maximum 8)
+  - name: NCHRX
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Number of chemical reactions (maximum 8)
+  - name: ICEND
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Species number controlling reaction termination
+  - name: CEND
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Concentration for reaction termination
+  - name: GASC
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: 'Gas constant: 1.987 cal/(g-mole K), 8314. J/(kg-mole K).'
+  - name: FID
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Function ID for user specified chemical reaction rate equation
+  - name: MF
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'ODE solver method:
+
+      EQ.0: default
+
+      EQ.1: an alternative ODE solver'
+- card: '2'
+  fields:
+  - name: AOPT
+    type: I
+    width: 10
+    position: 0
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    - '2.0'
+    - '3.0'
+    - '4.0'
+    desc: "Material axes definition (see *MAT_OPTIONTROPIC_for a more complete description):\nEQ.0.0:\t\
+      Locally orthotropic with material axes by element nodes N1, N2 and N4nEQ.1.0:\tLocally orthotropic\
+      \ with material axes determined by a point in space and global location of element center\nEQ.2.0:\t\
+      Globally orthotropic with material axes determined by vectors\nEQ.3.0:\tLocally orthotropic with\
+      \ first material axis orthogonal to element normal (defined by element nodes N1, N2 and N4) and\
+      \ to a vector d- Third material direction corresponds to element normal.\nEQ.4.0:\tLocal orthogonal\
+      \ in cylindrical coordinates with the material axes determined by a vector Image, and an originating\
+      \ point, Image, which define the centerline axis."
+  - name: XP
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Coordinates of point p for AOPT = 1 and 4
+  - name: YP
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Coordinates of point p for AOPT = 1 and 4
+  - name: ZP
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Coordinates of point p for AOPT = 1 and 4
+  - name: A1
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Components of vector a for AOPT = 2
+  - name: A2
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Components of vector a for AOPT = 2
+  - name: A3
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Components of vector a for AOPT = 2
+- card: '3'
+  fields:
+  - name: D1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Components of vector d for AOPT = 2,3 and 4
+  - name: D2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Components of vector d for AOPT = 2,3 and 4
+  - name: D3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Components of vector d for AOPT = 2,3 and 4
+- card: '4'
+  fields:
+  - name: RHOf
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Density of the filler material
+  - name: LCCf
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Load curve ID specifying the specific heat as a function of temperature for the filler material.
+    link: '*DEFINE_CURVE'
+  - name: LCK1f
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Load curve ID specifying the thermal conductivity as a function of temperature for the filler
+      material
+    link: '*DEFINE_CURVE'
+  - name: LCK2F
+    type: F
+    width: 10
+    position: 30
+    default: none
+  - name: LCK3F
+    type: F
+    width: 10
+    position: 40
+    default: none
+  - name: VFf
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Volume fraction of the filler material. The remaining volume is occupied by the reacting chemicals
+- card: '5'
+  fields:
+  - name: RHOi
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Density of the ith species
+  - name: LCCi
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Load curve ID specifying specific heat vs. temperature for the ith species.
+    link: '*DEFINE_CURVE'
+  - name: LCK1i
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Load curve ID specifying thermal conductivity vs. temperature for the ith species
+    link: '*DEFINE_CURVE'
+  - name: LCK2i
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Load curve ID specifying thermal conductivity vs. temperature for the ith species
+    link: '*DEFINE_CURVE'
+  - name: LCK3i
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Load curve ID specifying thermal conductivity vs. temperature for the ith species
+    link: '*DEFINE_CURVE'
+  - name: VFi
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Initial fraction of the ith species relative to the other reacting chemicals
+  - name: MWi
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Molecular weight of the ith species
+- card: '6'
+  fields:
+  - name: RCi1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Reaction coefficient for species i in reaction j. Leave blank for undefined reactions
+  - name: RCi2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Reaction coefficient for species i in reaction j. Leave blank for undefined reactions
+  - name: RCi3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Reaction coefficient for species i in reaction j. Leave blank for undefined reactions
+  - name: RCi4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Reaction coefficient for species i in reaction j. Leave blank for undefined reactions
+  - name: RCi5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Reaction coefficient for species i in reaction j. Leave blank for undefined reactions
+  - name: RCi6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Reaction coefficient for species i in reaction j. Leave blank for undefined reactions
+  - name: RCi7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Reaction coefficient for species i in reaction j. Leave blank for undefined reactions
+  - name: RCi8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Reaction coefficient for species i in reaction j. Leave blank for undefined reactions
+- card: '7'
+  fields:
+  - name: RXi1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Rate exponent for species i in reaction j. Leave blank for undefined reactions.
+  - name: RXi2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Rate exponent for species i in reaction j. Leave blank for undefined reactions.
+  - name: RXi3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Rate exponent for species i in reaction j. Leave blank for undefined reactions.
+  - name: RXi4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Rate exponent for species i in reaction j. Leave blank for undefined reactions.
+  - name: RXi5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Rate exponent for species i in reaction j. Leave blank for undefined reactions.
+  - name: RXi6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Rate exponent for species i in reaction j. Leave blank for undefined reactions.
+  - name: RXi7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Rate exponent for species i in reaction j. Leave blank for undefined reactions.
+  - name: RXi8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Rate exponent for species i in reaction j. Leave blank for undefined reactions.
+- card: '8'
+  fields:
+  - name: LCZi1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Pre-exponential factor for reaction j. Enter the value as ln(Z). Leave blank for undefined reactions
+  - name: LCZi2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Pre-exponential factor for reaction j. Enter the value as ln(Z). Leave blank for undefined reactions
+  - name: LCZi3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Pre-exponential factor for reaction j. Enter the value as ln(Z). Leave blank for undefined reactions
+  - name: LCZi4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Pre-exponential factor for reaction j. Enter the value as ln(Z). Leave blank for undefined reactions
+  - name: LCZi5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Pre-exponential factor for reaction j. Enter the value as ln(Z). Leave blank for undefined reactions
+  - name: LCZi6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Pre-exponential factor for reaction j. Enter the value as ln(Z). Leave blank for undefined reactions
+  - name: LCZi7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Pre-exponential factor for reaction j. Enter the value as ln(Z). Leave blank for undefined reactions
+  - name: LCZi8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Pre-exponential factor for reaction j. Enter the value as ln(Z). Leave blank for undefined reactions
+- card: '9'
+  fields:
+  - name: LCZi1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Pre-exponential factor for reaction j. Enter the value as ln(Z). Leave blank for undefined reactions
+  - name: LCZi2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Pre-exponential factor for reaction j. Enter the value as ln(Z). Leave blank for undefined reactions
+  - name: LCZi3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Pre-exponential factor for reaction j. Enter the value as ln(Z). Leave blank for undefined reactions
+  - name: LCZi4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Pre-exponential factor for reaction j. Enter the value as ln(Z). Leave blank for undefined reactions
+  - name: LCZi5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Pre-exponential factor for reaction j. Enter the value as ln(Z). Leave blank for undefined reactions
+  - name: LCZi6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Pre-exponential factor for reaction j. Enter the value as ln(Z). Leave blank for undefined reactions
+  - name: LCZi7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Pre-exponential factor for reaction j. Enter the value as ln(Z). Leave blank for undefined reactions
+  - name: LCZi8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Pre-exponential factor for reaction j. Enter the value as ln(Z). Leave blank for undefined reactions
+- card: '10'
+  fields:
+  - name: LCZi1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Pre-exponential factor for reaction j. Enter the value as ln(Z). Leave blank for undefined reactions
+  - name: LCZi2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Pre-exponential factor for reaction j. Enter the value as ln(Z). Leave blank for undefined reactions
+  - name: LCZi3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Pre-exponential factor for reaction j. Enter the value as ln(Z). Leave blank for undefined reactions
+  - name: LCZi4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Pre-exponential factor for reaction j. Enter the value as ln(Z). Leave blank for undefined reactions
+  - name: LCZi5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Pre-exponential factor for reaction j. Enter the value as ln(Z). Leave blank for undefined reactions
+  - name: LCZi6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Pre-exponential factor for reaction j. Enter the value as ln(Z). Leave blank for undefined reactions
+  - name: LCZi7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Pre-exponential factor for reaction j. Enter the value as ln(Z). Leave blank for undefined reactions
+  - name: LCZi8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Pre-exponential factor for reaction j. Enter the value as ln(Z). Leave blank for undefined reactions
+remarks: ''
+related:
+- '*DEFINE_CURVE'
+- '*MAT_OPTIONTROPIC_'

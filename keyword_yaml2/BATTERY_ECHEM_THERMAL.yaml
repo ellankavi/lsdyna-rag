@@ -1,0 +1,73 @@
+keyword: '*BATTERY_ECHEM_THERMAL'
+source: pydyna+manual
+purpose: Set parameters for the thermal treatment in a cell stack.
+cards:
+- card: '1'
+  fields:
+  - name: THAME
+    type: A
+    width: 10
+    position: 0
+    default: none
+    desc: Thermal material identifier
+  - name: TID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: "Material identifier\nEQ.0:\tConstant temperature mode.\nEQ.1 : Isothermal temperature with\
+      \ time.\nEQ.2 : Thermal coupling with LS - DYNA thermal solver"
+  - name: IPRT
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "Data print in ASCII format\nEQ.0:\tNo data print out.\nEQ.1 : Time vs.heat flux print out for\
+      \ thermal solver.\nEQ.2 : Time vs.cell temperature print out"
+  - name: CP
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: The specific heat coefficient of the cell. (J/Kg K)
+  - name: HCONV
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Convective heat transfer coefficient with external medium. (W/m2K)
+  - name: TEMP
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Ambient temperature around the cell stack. (K)
+  - name: DUDT
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: "The temperature coefficient of open circuit potential (V/K).\nEQ.0:\tConstant coefficient given\
+      \ by MULT.\nEQ.1 : Coefficient as function of temperature"
+- card: '2'
+  fields:
+  - name: FILENAME
+    type: A
+    width: 256
+    position: 0
+    default: none
+    desc: Name of the battery cell output file (ASCII)
+remarks: '1. In case of thermal-mechanical coupling, the part number for the battery simulation must be
+  specified, so only this part number is considered in the battery parts. 2. If TID is 2, these values
+  are set through the THERMAL Material card. including anisotropic conductivities (see *MAT_THERMAL_ORTHOTROPIC).
+  Example: The following is a partial example for 1D Electrochemisty. *Keyword $'
+related:
+- '*BATTERY_ECHEM_CELL_GEOMETRY'
+- '*BATTERY_ECHEM_CONTROL_SOLVER'
+- '*BATTERY_ECHEM_INITIAL'
+- '*BATTERY_ECHEM_MAT_ANODE'
+- '*BATTERY_ECHEM_MAT_CATHODE'
+- '*BATTERY_ECHEM_MAT_ELECTROLYTE'
+- '*END'
+- '*MAT_THERMAL_ORTHOTROPIC'
+- '*TITLE'

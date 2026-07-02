@@ -1,0 +1,74 @@
+keyword: '*DATABASE_EXTENT_SSSTAT'
+source: pydyna+manual
+purpose: This command defines one or more subsystems. A subsystem is simply a set of parts, grouped for
+  convenience. The ASCII output file ssstat provides histories of energy (kinetic, internal, hourglass)
+  and momentum (x, y, and z) for each subsystem. The ssstat file is thus similar to glstat and matsum.
+  But whereas glstat provides data for the whole model and matsum provides data for each individual part,
+  ssstat provides data for each subsystem. The output interval for the ssstat file is given using *DATABASE_SSSTAT.
+  To also include histories of subsystem mass properties in the ssstat file, use *DATABASE_SSSTAT_MASS_PROPERTIES.
+  For *DATABASE_EXTENT_SSSTAT without the ID option, the following card(s) applies. Define as many cards
+  as necessary. Define one part set ID per subsystem, up to 8 subsystems per card.
+cards:
+- card: '1'
+  fields:
+  - name: PSID1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part set ID for subsystem 1, see *SET_PART.
+    link: '*SET_PART'
+  - name: PSID2
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Part set ID for subsystem 2, see *SET_PART.
+    link: '*SET_PART'
+  - name: PSID3
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Part set ID for subsystem 3, see *SET_PART.
+    link: '*SET_PART'
+  - name: PSID4
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Part set ID for subsystem 4, see *SET_PART.
+    link: '*SET_PART'
+  - name: PSID5
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Part set ID for subsystem 5, see *SET_PART.
+    link: '*SET_PART'
+  - name: PSID6
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Part set ID for subsystem 6, see *SET_PART.
+    link: '*SET_PART'
+  - name: PSID7
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Part set ID for subsystem 7, see *SET_PART.
+    link: '*SET_PART'
+  - name: PSID8
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Part set ID for subsystem 8, see *SET_PART.
+    link: '*SET_PART'
+remarks: ''
+related:
+- '*DATABASE_EXTENT_SSSTAT_ID'
+- '*DATABASE_SSSTAT_MASS_PROPERTIES'
+- '*SET_PART'

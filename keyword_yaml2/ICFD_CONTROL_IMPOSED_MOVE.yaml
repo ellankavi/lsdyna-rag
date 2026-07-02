@@ -1,0 +1,190 @@
+keyword: '*ICFD_CONTROL_IMPOSED_MOVE'
+source: pydyna+manual
+purpose: This keyword allows the user to impose a velocity on specific ICFD parts or on the whole volume
+  mesh. Global translation, global rotation and local rotation components can be defined and combined.
+  This can be used in order to save calculation time in certain applications such as sloshing where the
+  modeling of the whole fluid box and the solving of the consequent FSI problem is not necessarily needed.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: This can be any part ID referenced in *ICFD_PART or *ICFD_PART_VOL. If PID = 0,then the whole
+      volume mesh will be used.
+  - name: LCVX
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: LCID for the velocity in the three directions (X,Y,Z).
+    link: '*DEFINE_CURVE'
+  - name: LCVY
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: LCID for the velocity in the three directions (X,Y,Z).
+    link: '*DEFINE_CURVE'
+  - name: LCVZ
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: LCID for the velocity in the three directions (X,Y,Z).
+    link: '*DEFINE_CURVE'
+  - name: VADT
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: 'Velocity/Displacements flag for translation components
+
+      EQ.0:Prescribe Velocity
+
+      EQ.1:Prescribe Displacements'
+- card: '2'
+  fields:
+  - name: ALPHAL
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: LCID for the three Euler angle rotational velocities in the local reference frame.
+    link: '*DEFINE_CURVE'
+  - name: BETAL
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: LCID for the three Euler angle rotational velocities in the local reference frame.
+    link: '*DEFINE_CURVE'
+  - name: GAMMAL
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: LCID for the three Euler angle rotational velocities in the local reference frame.
+    link: '*DEFINE_CURVE'
+  - name: ALPHAG
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: LCID for the three Euler angle rotational velocities in the global reference frame.
+    link: '*DEFINE_CURVE'
+  - name: BETAG
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: LCID for the three Euler angle rotational velocities in the global reference frame.
+    link: '*DEFINE_CURVE'
+  - name: GAMMAG
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: LCID for the three Euler angle rotational velocities in the global reference frame.
+    link: '*DEFINE_CURVE'
+  - name: VADR
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: 'Velocity/Displacements flag for rotation components
+
+      EQ.0:Prescribe Velocity
+
+      EQ.1:Prescribe Displacements'
+- card: '3'
+  fields:
+  - name: PTID
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Point ID for the origin of the local reference frame.If not defined, the barycenter of the volume
+      mesh will be used.
+  - name: X1
+    type: F
+    width: 10
+    position: 10
+    default: '1.0'
+    desc: Three components of the local reference X1 axis./n If not defined, the global x axis will be
+      used.
+  - name: Y1
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Three components of the local reference X1 axis./n If not defined, the global x axis will be
+      used.
+  - name: Z1
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Three components of the local reference X1 axis./n If not defined, the global x axis will be
+      used.
+  - name: X2
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Three components of the local reference X2 axis./n If not defined, the global y axis will be
+      used.
+  - name: Y2
+    type: F
+    width: 10
+    position: 50
+    default: '1.0'
+    desc: Three components of the local reference X2 axis./n If not defined, the global y axis will be
+      used.
+  - name: Z2
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Three components of the local reference X2 axis./n If not defined, the global y axis will be
+      used.
+- card: '4'
+  fields:
+  - name: PTIDO
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Point ID (See ICFD_DEFINE_POINT) for the center of rotation.
+  - name: AXE
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Rotation axis (X=1, Y=2, Z=3).
+  - name: PTIDV
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: 'Point ID (See ICFD_DEFINE_POINT) for the rotation velocity. If point is static, no rotation
+      will occur. '
+remarks: '1. Rotations. Any target orientation can be reached starting from a known reference orientation
+  using a specific sequence of intrinsic rotations whose magnitudes are the Euler angles (α, β, γ). Equivalently,
+  any rotation matrix R can be decomposed as a product of three elemental rotation matrices. For instance:
+  R= X(α)Y(β)Z(γ) However, different definition of the elemental rotation matrices (x, y, z) and their
+  multiplication order can be adopted. The ICFD solver uses the following approach and rotation matrix:
+  Z(α)X(β)Z(γ) = ⎣ ⎢⎢⎢⎢⎡ cαcγ −cβsαsγ −cβcγsα−cαsγ sαsβ cγsα+ cαcβsγ cαcβcγ−sαsγ −cαsβ sβsγ cγsβ cβ ⎦
+  ⎥⎥⎥⎥⎤ where X(α), Y(β), and Z(γ) are the matrices representing the elemental rotations about the axes
+  (x, y, z), sα= sin(α), and cβ= cos(β). 2. Local Coordinate Systems. It is possible to have the ICFD
+  parts or ICFD_- PART_VOLs rotate around the global reference frame but also to define and use a local
+  reference frame by defining its point of origin and two of its vectors v1 = (X1, Y1, Z1) and v2 = (X2,
+  Y2, Z2). The third vector is, then, in the direction of v1 × v2. See Figure 7-1. Y X Z x y z Y X Z X
+  X Z Y X Z x y z x z α β γ y x y z Figure 7-1. A rotation represented by Euler angles (α, β, γ) using
+  Z(α)X(β)Z(γ) intrinsic rotations.'
+related:
+- '*DEFINE_CURVE'
+- '*ICFD_PART'
+- '*ICFD_PART_VOL'

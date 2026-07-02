@@ -1,0 +1,565 @@
+keyword: '*MAT_SHAPE_MEMORY_ALLOY_MEDTRONIC'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number or label must be specified.
+  - name: RHO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: EM
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Martensite Young's modulus.
+  - name: EA
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Austenite Young's modulus.
+  - name: PRM
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Martensite Poisson's ratio.
+  - name: PRA
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Austenite Poisson's ratio.
+  - name: AOPT
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: "Material axes option (see MAT_OPTIONTROPIC_ELASTIC, particularly the Material Directions section,\
+      \ for details):\nEQ.0.0:\tLocally orthotropic with material axes determined by element nodes 1,\
+      \ 2,and 4, as with* DEFINE_COORDINATE_NODES.\nEQ.1.0 : Locally orthotropic with material axes determined\
+      \ by a point, P, in spaceand the global location of the element center; this is the a - direction.\n\
+      EQ.2.0:\tGlobally orthotropic with material axes determined by vectors defined below, as with* DEFINE_COORDINATE_VECTOR\n\
+      EQ.3.0 : Locally orthotropic material axes determined by a vector v and the normal vector to the\
+      \ plane of the element.The plane of a solid element is the midsurface between the inner surface\
+      \ and outer surface defined by the first four nodes and the last four nodes of the connectivity\
+      \ of the element, respectively.Thus, AOPT = 3 is only available for hexahedrons.a is determined\
+      \ by taking the cross product of v with the normal vector, b is determined by taking the cross product\
+      \ of the normal vector with a,and c is the normal vector.Then aand b are rotated about c by an angle\
+      \ BETA.BETA may be set in the keyword input for the element or in the input for this keyword.Note\
+      \ that the material axes may be switched depending on the choice of MACF.The switch may occur before\
+      \ or after applying BETA depending on the value of MACF.\nEQ.4.0 : Locally orthotropic in a cylindrical\
+      \ coordinate system with the material axes determined by a vector v,and an originating point, P,\
+      \ which define the centerline axis.\nLT.0.0 : The absolute value of AOPT is a coordinate system\
+      \ ID number(CID on * DEFINE_COORDINATE_OPTION)."
+  - name: STYPE
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Initiation/saturation surface type:\nEQ.0:\tuses strain invariants(default)\nEQ.1 : uses principal\
+      \ strains."
+- card: '2'
+  fields:
+  - name: CPM
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Martensite volumetric heat capacity (density times specific heat capacity).
+  - name: CPA
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Austenite volumetric heat capacity (density times specific heat capacity).
+  - name: LH
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Volumetric latent heat of transformation (density times specific latent heat).
+  - name: TC
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Thermodynamic temperature.
+  - name: TMF
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Martensite finish temperature, optional;
+  - name: TMS
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: 'Martensite start temperature, optional; '
+  - name: TAS
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: 'Austenite start temperature, optional; '
+  - name: TAF
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Austenite finish temperature, optional;
+- card: '3'
+  fields:
+  - name: A1I
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Tension/compression asymmetry for initiation surface.
+  - name: A2I
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Tension/compression asymmetry for initiation surface.
+  - name: BI
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Radius for initiation surface.
+  - name: CI
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Eccentricity of initiation surface with respect to material direction.
+  - name: KI
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Coefficient in initiation energy.
+  - name: MI
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Exponent in initiation energy.
+  - name: KL
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Coefficient in volume fraction energy
+  - name: ML
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Exponent in volume fraction energy.
+- card: '4'
+  fields:
+  - name: A1S
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Tension/compression asymmetry for saturation surface.
+  - name: A2S
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Tension/compression asymmetry for saturation surface.
+  - name: BS
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Radius for saturation surface.
+  - name: CS
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Eccentricity of saturation surface with respect to material direction.
+  - name: KS
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Coefficient in saturation energy.
+  - name: MS
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Exponent in saturation energy.
+- card: '5'
+  fields:
+  - name: D0L
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Initial driving force for volume fraction transformation.
+  - name: D0M
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Initial driving force for martensite strain transformation.
+- card: '6'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Coordinates of point P for AOPT = 1 and 4.
+  - name: YP
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Coordinates of point P for AOPT = 1 and 4.
+  - name: ZP
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Coordinates of point P for AOPT = 1 and 4.
+  - name: A1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Components of vector a for AOPT = 2.
+  - name: A2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Components of vector a for AOPT = 2.
+  - name: A3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Components of vector a for AOPT = 2.
+  - name: MACF
+    type: I
+    width: 10
+    position: 60
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '-2'
+    - '-3'
+    - '-4'
+    desc: "Material axes change flag for solid elements:\nEQ. - 4:\tSwitch material axes b and c before\
+      \ BETA rotation\nEQ. - 3 : Switch material axes a and c before BETA rotation\nEQ. - 2 : Switch material\
+      \ axes a and b before BETA rotation\nEQ.1 : No change, default\nEQ.2 : Switch material axes a and\
+      \ b after BETA rotation\nEQ.3 : Switch material axes a and c after BETA rotation\nEQ.4 : Switch\
+      \ material axes b and c after BETA rotation\nFigure Error!Reference source not found.indicates when\
+      \ LS - DYNA applies MACF during the process to obtain the final material axes.If BETA on * ELEMENT_SOLID_{OPTION}\
+      \ is defined, then that BETA is used for the rotation for all AOPT options.Otherwise, for AOPT =\
+      \ 3, the BETA input on Card 7 rotates the axes.For all other values of AOPT, the material axes will\
+      \ be switched as specified by MACF, but no BETA rotation will be performed"
+- card: '7'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Components of vector v for AOPT = 3 and 4.
+  - name: V2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Components of vector v for AOPT = 3 and 4.
+  - name: V3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Components of vector v for AOPT = 3 and 4.
+  - name: D1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Components of vector d for AOPT = 2.
+  - name: D2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Components of vector d for AOPT = 2.
+  - name: D3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Components of vector d for AOPT = 2.
+  - name: BETA
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Material angle in degrees for AOPT = 3.  This angle may be overridden on the element card; see
+      *ELEMENT_SOLID_ORTHO.
+  - name: REF
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: "Use reference geometry to initialize the stress tensor.  The reference geometry is defined\
+      \ by the keyword:\n *INITIAL_FOAM_REFERENCE_GEOMETRY.EQ.0.0:\toff\nEQ.1.0:\ton"
+- card: '8'
+  fields:
+  - name: N11
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Additional anisotropy parameters for initiation/saturation surface, relative to material axis
+      given by AOPT. Used for STYPE = 1.
+  - name: N22
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Additional anisotropy parameters for initiation/saturation surface, relative to material axis
+      given by AOPT. Used for STYPE = 1.
+  - name: N33
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Additional anisotropy parameters for initiation/saturation surface, relative to material axis
+      given by AOPT. Used for STYPE = 1.
+  - name: N44
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Additional anisotropy parameters for initiation/saturation surface, relative to material axis
+      given by AOPT. Used for STYPE = 1.
+  - name: N55
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Additional anisotropy parameters for initiation/saturation surface, relative to material axis
+      given by AOPT. Used for STYPE = 1.
+  - name: N66
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Additional anisotropy parameters for initiation/saturation surface, relative to material axis
+      given by AOPT. Used for STYPE = 1.
+  - name: N12
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Additional anisotropy parameters for initiation/saturation surface, relative to material axis
+      given by AOPT. Used for STYPE = 1.
+  - name: N23
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Additional anisotropy parameters for initiation/saturation surface, relative to material axis
+      given by AOPT. Used for STYPE = 1.
+- card: '9'
+  fields:
+  - name: N34
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Additional anisotropy parameters for initiation/saturation surface, relative to material axis
+      given by AOPT. Used for STYPE = 1.
+  - name: N45
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Additional anisotropy parameters for initiation/saturation surface, relative to material axis
+      given by AOPT. Used for STYPE = 1.
+  - name: N56
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Additional anisotropy parameters for initiation/saturation surface, relative to material axis
+      given by AOPT. Used for STYPE = 1.
+  - name: N13
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Additional anisotropy parameters for initiation/saturation surface, relative to material axis
+      given by AOPT. Used for STYPE = 1.
+  - name: N24
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Additional anisotropy parameters for initiation/saturation surface, relative to material axis
+      given by AOPT. Used for STYPE = 1.
+  - name: N35
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Additional anisotropy parameters for initiation/saturation surface, relative to material axis
+      given by AOPT. Used for STYPE = 1.
+  - name: N46
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Additional anisotropy parameters for initiation/saturation surface, relative to material axis
+      given by AOPT. Used for STYPE = 1.
+  - name: N14
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Additional anisotropy parameters for initiation/saturation surface, relative to material axis
+      given by AOPT. Used for STYPE = 1.
+- card: '10'
+  fields:
+  - name: N25
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Additional anisotropy parameters for initiation/saturation surface, relative to material axis
+      given by AOPT. Used for STYPE = 1.
+  - name: N36
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Additional anisotropy parameters for initiation/saturation surface, relative to material axis
+      given by AOPT. Used for STYPE = 1.
+  - name: N15
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Additional anisotropy parameters for initiation/saturation surface, relative to material axis
+      given by AOPT. Used for STYPE = 1.
+  - name: N26
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Additional anisotropy parameters for initiation/saturation surface, relative to material axis
+      given by AOPT. Used for STYPE = 1.
+  - name: N16
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Additional anisotropy parameters for initiation/saturation surface, relative to material axis
+      given by AOPT. Used for STYPE = 1.
+- card: '11'
+  fields:
+  - name: KP
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Coefficient in plastic energy.
+  - name: MP
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Exponent in plastic energy.
+  - name: KC
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Coefficient in coupling energy.
+  - name: MC
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Exponent in plastic energy.
+- card: '12'
+  fields:
+  - name: D0P
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Initial driving force for plastic transformation.
+  - name: QP
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Isotropic hardening coefficient in plastic relation.
+  - name: NP
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Isotropic hardening exponent in plastic relation.
+  - name: QL
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Isotropic hardening coefficient in volume fraction relation.
+  - name: NL
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Isotropic hardening exponent in volume fraction relation.
+  - name: QM
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Isotropic hardening coefficient in martensite kinetic relation.
+  - name: NM
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Isotropic hardening exponent in martensite kinetic relation.
+remarks: ''
+related:
+- '*ELEMENT_SOLID_ORTHO'
+- '*INITIAL_FOAM_REFERENCE_GEOMETRY'

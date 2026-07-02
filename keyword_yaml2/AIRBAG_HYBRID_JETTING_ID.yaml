@@ -1,0 +1,452 @@
+keyword: '*AIRBAG_HYBRID_JETTING_ID'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Optional Airbag ID.
+  - name: TITLE
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: Airbag id descriptor. It is suggested that unique descriptions be used.
+- card: '2'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Set ID.
+  - name: SIDTYP
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Set type:
+
+      EQ.0: segment,
+
+      EQ.1: part IDs.'
+  - name: RBID
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: 'Rigid body part ID for user defined activation subroutine:
+
+      EQ.-RBID: sensor subroutine flags initiates the inflator. Load curves are offset by initiation time,
+
+      EQ.0: the control volume is active from time zero,
+
+      EQ.RBID: user sensor subroutine flags the start of the inflation. Load curves are offset by initiation
+      time.'
+  - name: VSCA
+    type: F
+    width: 10
+    position: 30
+    default: '1.0'
+    desc: Volume scale factor, V-sca (default=1.0).
+  - name: PSCA
+    type: F
+    width: 10
+    position: 40
+    default: '1.0'
+    desc: Pressure scale factor, P-sca (default=1.0).
+  - name: VINI
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Initial filled volume, V-ini (default=0.0).
+  - name: MWD
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Mass weighted damping factor, D (default=0.0).
+  - name: SPSF
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: Stagnation pressure scale factor, 0.0 <= gamma <= 1.0.
+- card: '3'
+  fields:
+  - name: ATMOST
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Atmospheric temperature.
+  - name: ATMOSP
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Atmospheric pressure.
+  - name: ATMOSD
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Atmospheric density.
+  - name: GC
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Universal molar gas constant.
+  - name: CC
+    type: F
+    width: 10
+    position: 40
+    default: '1.0'
+    desc: Conversion constant (default=1.0).
+- card: '4'
+  fields:
+  - name: C23
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Vent orifice coefficient which applies to exit hole. Set to zero if LCC23 is defined below.
+  - name: LCC23
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Load curve number defining the vent orifice coefficient which applies to exit hole as a function
+      of time. A nonzero value for C23 overrides LCC23.
+    link: '*DEFINE_CURVE'
+  - name: A23
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Vent orifice area which applies to exit hole. Set to zero if LCA23 is defined below.
+  - name: LCA23
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: Load curve number defining the vent orifice area which applies to exit hole as a function of
+      absolute pressure. A nonzero value for A23 overrides LCA23.
+    link: '*DEFINE_CURVE'
+  - name: CP23
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Orifice coefficient for leakage (fabric porosity). Set to zero if LCCP23 is defined below.
+  - name: LCP23
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: Load curve number defining the orifice coefficient for leakage (fabric porosity) as a function
+      of time. A nonzero value for CP23 overrides LCCP23.
+    link: '*DEFINE_CURVE'
+  - name: AP23
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Area for leakage (fabric porosity).
+  - name: LCAP23
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    desc: Load curve number defining the area for leakage (fabric porosity) as a function of (absolute)
+      pressure. A nonzero value for AP23 overrides LCAP23.
+    link: '*DEFINE_CURVE'
+- card: '5'
+  fields:
+  - name: OPT
+    type: I
+    width: 10
+    position: 0
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    desc: 'Fabric venting option, if nonzero CP23, LCCP23, AP23, and LCAP23 are set to zero.
+
+      EQ.1: Wang-Nefske formulas for venting through an orifice are used. Blockage is not considered (default).
+
+      EQ.2: Wang-Nefske formulas for venting through an orifice are used. Blockage of venting area due
+      to contact is considered.
+
+      EQ.3: Leakage formulas of Graefe, Krummheuer, and Siejak [1990] are used. Blockage is not considered.
+
+      EQ.4: Leakage formulas of Graefe, Krummheuer, and Siejak [1990] are used. Blockage of venting area
+      due to contact is considered.
+
+      EQ.5: Leakage formulas based on flow through a porous media are used. Blockage is not considered.
+
+      EQ.6: Leakage formulas based on flow through a porous media are used. Blockage of venting area due
+      to contact is considered.
+
+      EQ.7: Simple porosity model. Blockage is not considered.
+
+      EQ.8: Simple porosity model. Blockage of venting area due to contact is considered.'
+  - name: PVENT
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Gauge pressure when venting begins.
+  - name: NGAS
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Number of gas inputs to be defined below (including initial air).
+  - name: LCEFR
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: Optional curve for exit flow rate (mass/time) versus (gauge) pressure
+  - name: LCIDM0
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: 'Optional curve representing inflator’s total mass inflow rate. When
+
+      defined, LCIDM in the following 2*NGAS cards defines the molar
+
+      fraction of each gas component as a function of time and INITM
+
+      defines the initial molar ratio of each gas component..'
+  - name: VNTOPT
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: 'Additional options for venting area definition.
+
+      For A23 ≥ 0
+
+      EQ.1: Vent area is equal to A23.
+
+      EQ.2: Vent area is A23 plus the eroded surface area of the airbag parts.
+
+      EQ.10: Same as VNTOPT = 2
+
+      For A23 < 0
+
+      EQ.1: Vent area is the increase in surface area of part |A23|. If there is no change in surface
+      area of part |A23| over the
+
+      initial surface area or if the surface area reduces from the initial area, there is no venting.
+
+      EQ.2: Vent area is the total (not change in) surface area of part
+
+      |A23| plus the eroded surface area of all other parts comprising the airbag.
+
+      EQ.10: Vent area is the increase in surface area of part |A23| plus
+
+      the eroded surface area of all other parts comprising the airbag.'
+- card: '6'
+  fields:
+  - name: LCIDM
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: 'Load curve ID for inflator mass flow rate (EQ.0 for gas in the bag at time 0).
+
+      GT.0: piece wise linear interpolation
+
+      LT.0: cubic spline interpolation'
+    link: '*DEFINE_CURVE'
+  - name: LCIDT
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: 'Load curve ID for inflator gas temperature (EQ.0 for gas in the bag at time 0).
+
+      GT.0: piece wise linear interpolation
+
+      LT.0: cubic spline interpolation'
+    link: '*DEFINE_CURVE'
+  - name: NOT USED
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: leave blank
+  - name: MW
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Molecular weight.
+  - name: INITM
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Initial mass fraction of gas component.
+  - name: A
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Coefficient for molar heat capacity of inflator gas at constant pressure. (e.g., Joules/mole/oK)
+  - name: B
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Coefficient for molar heat capacity of inflator gas at constant pressure. (e.g., Joules/mole/oK2)
+  - name: C
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Coefficient for molar heat capacity of inflator gas at constant pressure. (e.g., Joules/mole/oK3)
+- card: '7'
+  fields:
+  - name: FMASS
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Fraction of additional aspirated mass.
+- card: '8'
+  fields:
+  - name: XJFP
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: x-coordinate of jet focal point.
+  - name: YJFP
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: y-coordinate of jet focal point.
+  - name: ZJFP
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: z-coordinate of jet focal point.
+  - name: XJVH
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: x-coordinate of jet vector head to defined code centerline.
+  - name: YJVH
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: y-coordinate of jet vector head to defined code centerline.
+  - name: ZJVH
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: z-coordinate of jet vector head to defined code centerline.
+  - name: CA
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: 'Cone angle, alpha, defined in radians./nLT.0.0: |alpha| is the load curve ID defining cone
+      angle as a function of time.'
+  - name: BETA
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: 'Efficiency factor, beta, which scales the final value of pressure obtained from Bernoulli''s
+      equation.
+
+      LT.0.0: |beta| is the load curve ID defining the efficiency factor as a function of time.'
+- card: '9'
+  fields:
+  - name: XSJFP
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: x-coordinate of secondary jet focal point, passenger side bag. If the coordinates of the secondary
+      point are (0,0,0) then a conical jet (driver's side airbag) is assumed.
+  - name: YSJFP
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: y-coordinate of secondary jet focal point.
+  - name: ZSJFP
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: z-coordinate of secondary jet focal point.
+  - name: PSID
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: 'Optional part set ID, see *SET_PART.
+
+      EQ.0: all elements are included in the airbag.'
+    link: '*SET_PART'
+  - name: IDUM
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Dummy field (variable not used).
+  - name: NODE1
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: Node ID located at the jet focal point.
+    link: '*NODE'
+  - name: NODE2
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: Node ID for node along the axis of the jet.
+    link: '*NODE'
+  - name: NODE3
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    desc: Optional node ID located at secondary jet focal point.
+    link: '*NODE'
+remarks: ''
+related:
+- '*DEFINE_CURVE'
+- '*NGAS'
+- '*NODE'
+- '*SET_PART'

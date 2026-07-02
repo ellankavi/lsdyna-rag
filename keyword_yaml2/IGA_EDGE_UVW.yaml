@@ -1,0 +1,53 @@
+keyword: '*IGA_EDGE_UVW'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: EID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Parametric edge ID. A unique number must be chosen.
+  - name: EXYZID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Physical edge IDs, see *IGA_EDGE_XYZ and Remark 1.
+  - name: NID
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Parametric univariate NURBS ID, see *IGA_1D_NURBS_UVW, see Remark 2.
+  - name: SENSE
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Sense of Orientation with respect to the physical edge.
+
+      EQ. 0:Same(default)
+
+      EQ.1 : Reversed.'
+  - name: RSTART
+    type: F
+    width: 20
+    position: 40
+    default: none
+    desc: Parametric coordinate defining the start of the trimmed parametric NURBS, see Remark 3.
+  - name: REND
+    type: F
+    width: 20
+    position: 60
+    default: none
+    desc: Parametric coordinate defining the end of the trimmed parametric NURBS, see Remark 3.
+remarks: ''
+related:
+- '*IGA_1D_NURBS_UVW'
+- '*IGA_EDGE_XYZ'

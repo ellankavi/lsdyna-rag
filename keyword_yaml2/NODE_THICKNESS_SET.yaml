@@ -1,0 +1,44 @@
+keyword: '*NODE_THICKNESS_SET'
+source: pydyna+manual
+purpose: Define nodal thickness that overrides nodal thickness otherwise determined via *SECTION_SHELL,
+  *PART_COMPOSITE, or *ELEMENT_SHELL_THICKNESS. The option GENERATE generates a linear thickness distribution
+  between a starting node (or node set) and a ending node (or node set).
+cards:
+- card: '1'
+  fields:
+  - name: ID1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Node set ID. If GENERATE option is active, ID1 serves as the starting node set.
+    link: '*SET_NODE'
+  - name: THK
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Thickness at node set ID1 (ignored if GENERATE option is active).
+  - name: ID2
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Ending node set if GENERATE option is active.
+    link: '*SET_NODE'
+  - name: INC
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Increment in node numbers if GENERATE option is active.
+remarks: When the GENERATE option is active, both the starting and ending nodes (or node sets) must have
+  a nodal thickness as defined by *NODE_THICKNESS or NODE_- THICKNESS_SET. The sample commands shown below
+  create a linear thickness distribution between node set 100 and node set 200.
+related:
+- '*ELEMENT_SHELL_THICKNESS'
+- '*NODE_THICKNESS_SET_GENERATE'
+- '*PART_COMPOSITE'
+- '*SECTION_SHELL'
+- '*SET_NODE'
+- '*SET_NODE_LIST'

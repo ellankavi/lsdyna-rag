@@ -1,0 +1,165 @@
+keyword: '*EM_RANDLES_LAYERED'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: RDLID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Id of the Randles Cell.
+  - name: RDLTYPE
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: " Type of Randles Cell\n\tEQ.1:\tOnly option available for now."
+  - name: PSID
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Part Set ID of all the parts composing the cell.
+  - name: 'RDLAREA '
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: " Randle Area:\n\tEQ.0:\tDefault.The parameters are not scaled by area factors.\n\tEQ.1:\tThe\
+      \ parameters are per unit area and will be scaled in each Randle circuit by a factor depending on\
+      \ the local area of the circuit.\n\tEQ.2:\tThe parameters are defined for the whole cell and will\
+      \ be scaled in each Randle circuit by a factor depending on the local area of the circuit and the\
+      \ global area of the cell."
+- card: '2'
+  fields:
+  - name: Q
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Cell capacity.
+  - name: CQ
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: ' SOC conversion factor (%/s), known to be equal to 1/36 in S.I units.'
+  - name: SOCINIT
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Initial state of charge of the cell.
+  - name: SOCTOU
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: ' Constant value if positive or load curve ID if negative integer defining the equilibrium voltage
+      (OCV) as a function of the state of charge (SOC).'
+- card: '3'
+  fields:
+  - name: R0CHA
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Constant if positive value, or load curve(if negative integer) defining r0/r10/c10 when the
+      current flows in the charge direction as a function of SOC.
+  - name: R0DIS
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: ' Constant if positive value, or load curve (if negative integer) defining r0/r10/c10 when the
+      current flows in the discharge direction as a function of SOC.'
+  - name: R10CHA
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Constant if positive value, or load curve(if negative integer) defining r0/r10/c10 when the
+      current flows in the charge direction as a function of SOC.
+  - name: R10DIS
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: ' Constant if positive value, or load curve (if negative integer) defining r0/r10/c10 when the
+      current flows in the discharge direction as a function of SOC.'
+  - name: C10CHA
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Constant if positive value, or load curve(if negative integer) defining r0/r10/c10 when the
+      current flows in the charge direction as a function of SOC.
+  - name: C10DIS
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Constant if positive value, or load curve (if negative integer) defining r0/r10/c10 when the
+      current flows in the discharge direction as a function of SOC.
+- card: '4'
+  fields:
+  - name: R20CHA
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: "r20 when the current flows in the charge direction:\n GE.0.0:constant value.\n LT.0.0:absolute\
+      \ value is a define function or table ID."
+  - name: R20DIS
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: "r20 when the current flows in the discharge direction:\n GE.0.0:constant value.\n LT.0.0:absolute\
+      \ value is a define function or table ID."
+  - name: C20CHA
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: "c20 when the current flows in the charge direction:\n GE.0.0:constant value.\n LT.0.0:absolute\
+      \ value is a define function or table ID."
+  - name: C20DIS
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: "c20 when the current flows in the discharge direction:\n GE.0.0:constant value.\n LT.0.0:absolute\
+      \ value is a define function or table ID."
+  - name: R30CHA
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: "r30 when the current flows in the charge direction:\n GE.0.0:constant value.\n LT.0.0:absolute\
+      \ value is a define function or table ID."
+- card: '5'
+  fields:
+  - name: TEMP
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Constant temperature value used for the Randles circuit parameters in case there is no coupling
+      with the thermal solver.
+  - name: '-'
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: '-. '
+  - name: '-'
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: '-. '
+remarks: ''
+related: []

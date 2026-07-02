@@ -1,0 +1,28 @@
+keyword: '*NODE_SCALAR'
+source: pydyna+manual
+purpose: Define a scalar nodal point which has a specified number of degrees-offreedom. The scalar point
+  ID must be unique relative to other nodes defined in the *NODE section.
+cards:
+- card: '1'
+  fields:
+  - name: NID
+    type: I
+    width: 8
+    position: 0
+    default: none
+    desc: Scalar node ID.
+  - name: NDOF
+    type: I
+    width: 8
+    position: 8
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Number of degrees-of-freedom. \nEQ.0: fully constrained. \nEQ.1: one degree-of-freedom.  \n\
+      EQ.2: two degrees-of-freedom.  \nEQ.3: three degrees-of-freedom."
+remarks: ''
+related:
+- '*NODE'

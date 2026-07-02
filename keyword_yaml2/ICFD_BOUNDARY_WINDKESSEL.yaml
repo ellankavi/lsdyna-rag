@@ -1,0 +1,48 @@
+keyword: '*ICFD_BOUNDARY_WINDKESSEL'
+source: pydyna+manual
+purpose: This boundary condition imposes the pressure function of circuit parameters where an analogy
+  is made between the pressure and scalar potential as well as between the flux and the current intensity.
+  Such conditions are frequently encountered in hemodynamics.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: PID for a fluid surface.
+  - name: WTYPE
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: "Circuit type (See Remarks) :\n\tEQ.1:\tWindkessel circuit\n\tEQ.2:\tWindkessel circuit with\
+      \ inverted flux\n\tEQ.3:\tCV type circuit\n\tEQ.4:\tCV type circuit with inverted flux."
+  - name: R1
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Parameters (Resistances, inductances, capacities) for the different circuits.
+  - name: C1
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Parameters (Resistances, inductances, capacities) for the different circuits.
+  - name: R2
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Parameters (Resistances, inductances, capacities) for the different circuits.
+  - name: L1
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Parameters (Resistances, inductances, capacities) for the different circuits.
+remarks: 1. Figure 1 shows a Windkessel circuit and Figure 2 a CV circuit. Meshed Part R1 P(t) i(t) C1
+  R2 R3 C2 G P2(t) Figure [2]. CV Circuit Meshed Part R2 C1 R1 L1 P(t) i(t) Figure [1]. Windkessel circuit
+related: []

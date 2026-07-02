@@ -1,0 +1,246 @@
+keyword: '*DEFINE_CPM_VENT'
+source: pydyna+manual
+purpose: To define extended vent hole options.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Unique ID for this card
+  - name: C23
+    type: F
+    width: 10
+    position: 10
+    default: '1.0'
+    desc: 'Vent hole coefficient (Parameter for Wang-Nefske leakage) (Default 1.0) See Remark 1 below. '
+  - name: LCTC23
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Load curve defining vent hole coefficient as a function of time.
+    link: '*DEFINE_CURVE'
+  - name: LCPC23
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: 'Load curve defining vent hole coefficient as a function of pressure. '
+    link: '*DEFINE_CURVE'
+  - name: ENH_V
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Enhance venting option. (Default 0)  However if Joule-Thomson effect is considered, the option
+      will set to 1 automatically.
+
+      EQ.0: Disable
+
+      EQ.1: Enable'
+  - name: PPOP
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Pressure difference between interior and ambient pressure to open the vent hole.Once the vent
+      is open it will stay open.
+  - name: C23UP
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Scale factor of C23 while switching from CPM to uniform pressure calculation
+  - name: IOPT
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: "Directional venting:\nEQ.1:\tIn shell normal\nEQ.2:\tAgainst shell normal\nOne-way venting:\n\
+      EQ.10:\tIn shell normal\nEQ.20:\tAgainst shell normal\nSpecial vent option::\nEQ.100:\tEnable compression\
+      \ seal vent. Vent area is adjusted according to the formula below. See Remark 1.A_\nEQ.200:\tEnable\
+      \ push-out vent. Particle remains active while going through this external vent within the range\
+      \ of 2 times of its characteristic length"
+- card: '2'
+  fields:
+  - name: JT
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Joule-Thomson effect, If Joule-Thomson effect is considered, ENH_V will set to enable.
+
+      EQ.0: Disable
+
+      EQ.1: Use part pressure
+
+      EQ.2: Use chamber pressure'
+  - name: IDS1
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: JT's up stream condition part ID/chamber ID
+    link: '*PART'
+  - name: IDS2
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "JT's downstream condition part ID/chamber ID \nEQ.0: airbag's PATM will be used for downstream\
+      \ pressure"
+    link: '*PART'
+  - name: IOPT1
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Upstream chamber ID for one-way vent hole.  This will help the code to determine the probability
+      function.
+  - name: PID1
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: 'PID1 and PID2 indicate parts for determining the local part pressures that can be used to evaluate
+      the vent probability function. Depending on if a chamber is defined, how the local part pressures
+      are evaluated changes (see *DEFINE_CPM_CHAMBER). PID1 and PID2 are optional if a chamber is defined,
+      otherwise they are required input.
+
+      When a chamber is defined, specifying PID1and PID2 causes the vent probability function to be evaluated
+      from the difference of local part pressures between PID1and PID2.Otherwise the calculation involves
+      the chamber pressure.This option is usually used for vents near a long sleeve which causes unrealistic
+      venting using chamber pressure alone.
+
+      When a chamber is not defined, the vent probability function is evaluated from the difference of
+      local part pressures between PID1and PID2, using the location of the part centers to help determine
+      vent direction..If the part is an external part, the part pressure will be used.If the part is an
+      internal part, the pressure on the shell’s positive normal side will be used.If the vent is an external
+      vent, PID1 should be the same as PID2 to avoid input error.'
+    link: '*PART'
+  - name: PID2
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: 'PID1 and PID2 indicate parts for determining the local part pressures that can be used to evaluate
+      the vent probability function. Depending on if a chamber is defined, how the local part pressures
+      are evaluated changes (see *DEFINE_CPM_CHAMBER). PID1 and PID2 are optional if a chamber is defined,
+      otherwise they are required input.
+
+      When a chamber is defined, specifying PID1and PID2 causes the vent probability function to be evaluated
+      from the difference of local part pressures between PID1and PID2.Otherwise the calculation involves
+      the chamber pressure.This option is usually used for vents near a long sleeve which causes unrealistic
+      venting using chamber pressure alone.
+
+      When a chamber is not defined, the vent probability function is evaluated from the difference of
+      local part pressures between PID1and PID2, using the location of the part centers to help determine
+      vent direction..If the part is an external part, the part pressure will be used.If the part is an
+      internal part, the pressure on the shell’s positive normal side will be used.If the vent is an external
+      vent, PID1 should be the same as PID2 to avoid input error.'
+    link: '*PART'
+  - name: VANG
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: "Cone angle in degrees. Particle goes through this vent will be redirection based on this angle.\
+      \  This option is only valid with internal vent.\nGT.0:\tcone angle (maximum 270)\nEQ.0: disabled\
+      \ (Default)\nEQ.-1: direction follows the vent normal \nEQ.-2: direction follows local coordinates\
+      \ system defined by the following three nodes"
+  - name: LCRED
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Time dependent probability curve to control CPM particle through the internal vent with VANG
+      option.
+    link: '*DEFINE_CURVE'
+- card: '3'
+  fields:
+  - name: NID1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Three nodes define a moving coordinate system for the direction of flow through the vent when
+      VANG equals -2
+    link: '*NODE'
+  - name: NID2
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Three nodes define a moving coordinate system for the direction of flow through the vent when
+      VANG equals -2
+    link: '*NODE'
+  - name: NID2
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Three nodes define a moving coordinate system for the direction of flow through the vent when
+      VANG equals -2
+    link: '*NODE'
+  - name: LCAC23
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Load curve defining vent hole coefficient as a function of current vent area.
+    link: '*DEFINE_CURVE'
+  - name: PSETPV
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: "|PSETPV | is a part set ID for internal airbag parts that interact with the push-out vent (IOPT\
+      \ = 200). The sign determines where the ambient pressure is applied:\nGT.0:\tAmbient pressure is\
+      \ applied to elements in these parts that are at least a distance of SFPV×CL  away from the vent.\n\
+      LT.0 : Ambient pressure is applied to elements in these parts that are within a distance of SFPV×CL\
+      \  of the vent."
+  - name: SFPV
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: 'Scale factor for the characteristic length of the element.  CL is defined as sqrt(element area). '
+  - name: LPATM
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Load curve for ambient pressure of the external vent.  This option only works for the CPM mode.
+- card: '4'
+  fields:
+  - name: JTND
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "Node/Node Set for applying vent reaction force\nGT.0:\tNode ID\nLT.0 : Node Set ID.The average\
+      \ force is evenly applied among the nodes in the node set."
+remarks: '1. Compression Seal Vent Model. In order to evaluate bag state variables correctly, the CPM
+  domain needs to be a closed surface for the volume to be well-defined. If the model contains a flap
+  vent which is free to open and close, this option will correctly maintain the bag''s integrity. 2. VANG
+  < 0. When VANG < 0, all the particles passing through vent are in a collinear stream following the venting
+  direction with no spread, effectively a zero degree angle. The particles disperse after the vent due
+  to particle collisions. 3. LCRED. The application of the VANG option upon a particle passing through
+  the vent at a given time depends on the time dependent probability function, LCRED, if defined. This
+  option can be used to strengthen or weaken the directional vent stream. Example:'
+related:
+- '*AIRBAG_PARTICLE'
+- '*DEFINE_CPM_CHAMBER'
+- '*DEFINE_CURVE'
+- '*NODE'
+- '*PART'

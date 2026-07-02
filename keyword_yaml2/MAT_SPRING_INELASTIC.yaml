@@ -1,0 +1,42 @@
+keyword: '*MAT_SPRING_INELASTIC'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A uniques number has to be used.
+  - name: LCFD
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Load curve identification describing arbitrary force/torque versus displacement/twist relationship.
+      This curve must be defined in the positive force-displacement quadrant regardless of whether the
+      spring acts in tension or compression.
+    link: '*DEFINE_CURVE'
+  - name: KU
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Unloading stiffness (optional). The maximum of KU and the maximum loading stiffness in the force/displacement
+      or the moment/twist curve is used for unloading.
+  - name: CTF
+    type: F
+    width: 10
+    position: 30
+    default: '1.0'
+    options:
+    - '1.0'
+    - '-1.0'
+    desc: "Flag for compression/tension: \nEQ.-1.0: tension only,\nEQ.0.0: default is set to 1.0,\nEQ.1.0:\
+      \ compression only (default)."
+remarks: Rotational displacement is measured in radians.
+related:
+- '*DEFINE_CURVE'
+- '*ELEMENT_DISCRETE'

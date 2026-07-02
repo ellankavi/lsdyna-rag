@@ -1,0 +1,65 @@
+keyword: '*INTERFACE_SSI_STATIC_CONSTRAINED_OFFSET'
+source: pydyna+manual
+purpose: This card creates a tied-contact soil-structure interface in order to record the static reactions
+  at the base of the structure, which are to be used in a subsequent dynamic analysis of the soil-structure
+  system subjected to earthquake excitation. This card is intended to be used with the initial static
+  analysis of the structure subjected to gravity loads.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Soil-structure interface ID. This is required and must be unique amongst all the contact interface
+      IDs in the model.
+  - name: HEADING
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: A descriptor for the given ID.
+- card: '2'
+  fields:
+  - name: STRID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Segment set ID of base of structure at soil-structure interface.
+    link: '*SET_SEGMENT'
+  - name: SOILID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Segment set ID of soil at soil-structure interface.
+    link: '*SET_SEGMENT'
+  - name: SPR
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: 'Include the slave side in the *DATABASE_NCFORC and the
+
+      *DATABASE_BINARY_INTFOR interface force files:
+
+      EQ.1: slave side forces included.'
+  - name: MPR
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: 'Include the master side in the *DATABASE_NCFORC and the
+
+      *DATABASE_BINARY_INTFOR interface force files:
+
+      EQ.1: master side forces included.'
+remarks: See *INTERFACE_SSI_ID. The ID used for a particular interface in the static analysis must also
+  be used for the same interface identified using *INTERFACE_SSI_ID during dynamic analysis.
+related:
+- '*DATABASE_BINARY_INTFOR'
+- '*DATABASE_NCFORC'
+- '*INTERFACE_SSI_ID'
+- '*SET_SEGMENT'

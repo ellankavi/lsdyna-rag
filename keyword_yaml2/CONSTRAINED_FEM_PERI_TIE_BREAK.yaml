@@ -1,0 +1,43 @@
+keyword: '*CONSTRAINED_FEM_PERI_TIE_BREAK'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: CID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Contact ID.
+  - name: MSID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: The FEM part ID.
+    link: '*PART'
+  - name: SSID
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: ' The peridynamic part ID.'
+    link: '*PART'
+  - name: FT
+    type: I
+    width: 10
+    position: 30
+    default: 1.0E20
+    desc: The tensile pressure to break the tie.
+    link: '*DEFINE_COORDINATE_SYSTEM'
+  - name: FS
+    type: I
+    width: 10
+    position: 40
+    default: 1.0E20
+    desc: The shear pressure to break the tie.
+remarks: ''
+related:
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*PART'

@@ -1,0 +1,90 @@
+keyword: '*SECTION_DISCRETE'
+source: pydyna+manual
+purpose: Defined spring and damper elements for translation and rotation. These definitions must correspond
+  with the material type selection for the elements, that is, *MAT_SPRING_... and *MAT_DAMPER_...
+cards:
+- card: '1'
+  fields:
+  - name: SECID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Section ID. SECID is referenced on the *PART card and must be unique.
+  - name: DRO
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Displacement/Rotation Option:
+
+      EQ.0: the material describes a translational spring/damper,
+
+      EQ.1: the material describes a torsional spring/damper.'
+  - name: KD
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Dynamic magnification factor.
+  - name: V0
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Test velocity.
+  - name: CL
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Clearance.
+  - name: FD
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Failure deflection (twist for DRO=1).
+- card: '2'
+  fields:
+  - name: CDL
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Deflection (twist for DRO=1)limit in compression.
+  - name: TDL
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Deflection (twist for DRO=1)limit in tension.
+remarks: '1. Optional Constants. The constants from KD to TDL are optional and do not need to be defined.
+  2. Forces and Amplification Factors. If kd is nonzero, the forces computed from the spring elements
+  are assumed to be the static values and are scaled by an amplification factor to obtain the dynamic
+  value: Fdynamic = (1. +kd V V0 ) Fstatic , where V = absolute value of the relative velocity between
+  the nodes. V0 = dynamic test velocity. For example, if it is known that a component shows a dynamic
+  crush force at 15 m/s equal to 2.5 times the static crush force, use kd = 1.5 and V0 = 15. 3. Clearance.
+  Here, "clearance" defines a compressive displacement which the spring sustains before beginning the
+  force-displacement relation given by the load curve defined in the material selection. If a non-zero
+  clearance is defined, the spring is compressive only. 4. Deflection Limits. The deflection limit in
+  compression and tension is restricted in its application to no more than one spring per node subject
+  to this limit and to deformable bodies only. For example, in the former case, if three springs are in
+  series, either the center spring or the two end springs may be subject to a limit, but not all three.
+  When the limiting deflection is reached, momentum conservation calculations are performed, and a common
+  acceleration is computed in the appropriate direction. An error termination will occur if a rigid body
+  node is used in a spring definition where deflection is limited. Constrained boundary conditions on
+  the *NODE cards and the BOUNDARY_- SPC cards must not be used for nodes of springs with deflection limits.
+  5. Implicit. Discrete elements can be included in implicit applications. Examples: $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $$$$ *SECTION_DISCRETE $ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $ Note: These examples are in kg, mm, ms, kN units. $ $ A translational spring (dro = 0) is defined
+  to have a failure deflection $ of 25.4 mm (fd = 25.4). The spring has no dynamic effects or $ deflection
+  limits, thus, those parameters are not set. $'
+related:
+- '*MAT_DAMPER'
+- '*MAT_SPRING'
+- '*NODE'
+- '*PART'

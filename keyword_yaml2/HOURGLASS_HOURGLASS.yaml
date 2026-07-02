@@ -1,0 +1,95 @@
+keyword: '*HOURGLASS_HOURGLASS'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: HGID
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Hourglass ID.  A unique number or label must be specified.  This ID is referenced by HGID in
+      the *PART command.
+  - name: IHQ
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    - '9'
+    - '10'
+    desc: "Hourglass control type. For solid elements six options are available. For quadrilateral shell\
+      \ and membrane elements the hourglass control is based on the formulation of Belytschko and Tsay,\
+      \ i.e., options 1-3 are identical, and options 4-6 are identical:\nEQ.0: default=1 regardless of\
+      \ IHQ in *control_hourglass,\nEQ.1:standard LS-DYNA viscous form,\nEQ.2:Flanagan-Belytschko viscous\
+      \ form,\nEQ.3: Flanagan-Belytschko viscous form with exact volume integration for solid elements,\n\
+      EQ.4:Flanagan-Belytschko stiffness form,\nEQ.5:Flanagan-Belytschko stiffness form with exact volume\
+      \ integration for solid elements,\nEQ:6:Belytschko-Bindeman [1993] assumed strain co-rotational\
+      \ stiffness form for 2D and 3D solid elements only. This form is available for explicit and IMPLICIT\
+      \ solution medhods. Type 6 is mandatory for the implicit options,\nEQ.7:  Linear total strain form\
+      \ of type 6 hourglass control.  This form is available for explicit and implicit solution method\
+      \ (See remark 6 below).\nEQ:8:Applicable to the type 16 fully integrated shell element. \nIHQ=8\
+      \ EQ.8:Activates the full projection warping stiffness for shell formulations 16 and -16, and is\
+      \ the default for these formulations.  A speed penalty of 25% is common for this option.\nEQ.9:\t\
+      Puso [2000] enhanced assumed strain stiffness form for 3D hexahedral elements.\nEQ.10:\tCosserat\
+      \ Point Element (CPE) developed by Jabareen and Rubin [2008] and Jabareen et.al. [2013], see *CONTROL_HOURGLASS"
+  - name: QM
+    type: F
+    width: 10
+    position: 20
+    default: '0.1'
+    desc: Hourglass coefficient. Values of QM that exceed 0.15 (for IHQ<6) may cause instabilities. Values
+      of QM that exceed .15 (for IHQ<6) may cause instabilities. The recommended default applies to all
+      options. The stiffness forms, however, can stiffen the response especially if deformations are large
+      and therefore should be used with care. For the shell and membrane elements QM is taken as the membrane
+      hourglass coefficient, the bending as QB, and warping as QW. These coefficients can be specified
+      independently, but generally, QM=QB=QW, is adequate. For type 6 solid element hourglass control,
+      QM=1.0 gives an accurate coarse mesh bending stiffness that does not lock in the incompressible
+      limit. For type 6 values such as 0.001-0.01 will avoid an overly stiff response.
+  - name: IBQ
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Not used.  Bulk viscosity is always on for solids.  Bulk viscosity for beams and shells can
+      only be turned on using the variable TYPE in *CONTROL_‌BULK_‌VISCOSITY; however, the coefficients
+      can be set using Q1 and Q2 below.
+  - name: Q1
+    type: F
+    width: 10
+    position: 40
+    default: '1.5'
+    desc: Quadratic bulk viscosity coefficient.
+  - name: Q2
+    type: F
+    width: 10
+    position: 50
+    default: '6.0E-02'
+    desc: Linear bulk viscosity coefficient.
+  - name: QB/VDC
+    type: F
+    width: 10
+    position: 60
+    default: '0.1'
+    desc: Hourglass coefficient for shell bending. The default is QB=QM.
+  - name: QW
+    type: F
+    width: 10
+    position: 70
+    default: '0.1'
+    desc: Hourglass coefficient for shell warping. The default is QB=QW.
+remarks: ''
+related:
+- '*CONTROL_'
+- '*CONTROL_HOURGLASS'
+- '*PART'

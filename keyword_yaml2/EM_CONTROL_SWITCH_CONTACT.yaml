@@ -1,0 +1,33 @@
+keyword: '*EM_CONTROL_SWITCH_CONTACT'
+source: pydyna+manual
+purpose: It is possible to active a control "switch" that will shut down the electromagnetic contact detection.
+  This can be useful in order to save some calculation time in cases where the user knows when contact
+  between conductors will occur or stop occurring.
+cards:
+- card: '1'
+  fields:
+  - name: LCID
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Load Curve ID.Negative values switch the contact detection off, positive values switch it back
+      on.
+    link: '*DEFINE_CURVE'
+  - name: NCYLFEM
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Determines the number of cycles before FEM matrix recomputation.If defined this will overwrite
+      the previous NCYCLFEM as long as the contact detection is turned on.
+  - name: NCYLFEM
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: Determines the number of cycles before BEM matrix recomputation.If defined this will overwrite
+      the previous NCYCLBEM as long as the contact detection is turned on.
+remarks: ''
+related:
+- '*DEFINE_CURVE'

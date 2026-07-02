@@ -108,7 +108,7 @@ $      SID       DA1       DA2       DA3       DA4
 $     PID1      PID2      PID3      PID4      PID5      PID6      PID7      PID8
          1
 *PART
-$  HEADING
+$HEADING
  PART PID =        1 PART NAME :TEST    
 $      PID     SECID       MID     EOSID      HGID      GRAV    ADPOPT
          1         1         1

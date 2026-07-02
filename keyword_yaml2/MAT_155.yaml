@@ -1,0 +1,196 @@
+keyword: '*MAT_155'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: E
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Young's modulus.
+  - name: PR
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Poisson's ratio.
+  - name: C
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Strain rate parameter, C.
+  - name: P
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Strain rate parameter, P.
+  - name: FAIL
+    type: F
+    width: 10
+    position: 60
+    default: '1.0E+20'
+    desc: 'Failure flag:
+
+      LT.0.0: User defined failure subroutine is called to determine failure.
+
+      EQ.0.0: Failure is not considered. This option is recommended if failure is not of interest since
+      many caluculations will be saved.
+
+      GT.0.0: Plastic strain to failure. When the plastic strain reaches this value, the element is deleted
+      from the calculation.'
+  - name: TDEL
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Minimum time step size for automatic element deletion.
+- card: '2'
+  fields:
+  - name: LCIDC
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Load curve ID defining effective yield stress versus effective plastic strain in compression.
+    link: '*DEFINE_CURVE'
+  - name: LCIDT
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Load curve ID defining effective yield stress versus effective plastic strain in tension.
+    link: '*DEFINE_CURVE'
+  - name: LCSRC
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "Optional load curve ID defining strain rate scaling effect on yield stress \nwhen the material\
+      \ is in compression (compressive yield stress scaling factor vs. strain rate)"
+    link: '*DEFINE_CURVE'
+  - name: LCSRT
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: "Optional load curve ID defining strain rate scaling effect on yield stress \nwhen the material\
+      \ is in tension (tensile yield stress scaling factor vs. strain rate)."
+    link: '*DEFINE_CURVE'
+  - name: SRFLAG
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: 'Formulation for rate effects:
+
+      EQ.0.0:  Total strain rate,
+
+      EQ.1.0:  Deviatoric strain rate'
+- card: '3'
+  fields:
+  - name: PC
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Compressive mean stress at which the yield stress follows load curve ID, LCIDC. If the pressure
+      falls between PC and PT a weighted average of the two load curves is used.
+  - name: PT
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Tensile mean stress at which the yield stress follows load curve ID, LCIDT.
+  - name: PCUTC
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Pressure cut-off in compression
+  - name: PCUTT
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Pressure cut-off in tension.
+  - name: PCUTF
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: 'Pressure cut-off flag.
+
+      EQ.0.0:  Inactive,
+
+      EQ.1.0:  Active'
+  - name: SCALEP
+    type: F
+    width: 10
+    position: 50
+    default: none
+  - name: SCALEE
+    type: F
+    width: 10
+    position: 60
+    default: none
+- card: '4'
+  fields:
+  - name: K
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Optional bulk modulus for the viscoelastic material.  If nonzero a Kelvin type behavior will
+      be obtained.  Generally, K is set to zero.
+- card: '5'
+  fields:
+  - name: GI
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Optional shear relaxation modulus for the ith term
+  - name: BETAI
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Optional shear decay constant for the ith term
+remarks: 'The effective yield stress as a function of effective plastic strain behavior follows a different
+  curve in compression than it does in tension. Tension is determined by the sign of the mean stress where
+  a positive mean stress (meaning a negative pressure) is indicative of tension. Two curves must be defined
+  giving the yield stress as a function of effective plastic strain. One curve is for the tensile regime
+  and the other curve is for the compressive regime. Mean stress is an invariant which can be expressed
+  as (σx+ σy+ σz) 3 ⁄ . PC and PT define a range of mean stress values within which interpolation is done
+  between the tensile yield surface and compressive yield surface. PC and PT are not true material properties
+  but are just a numerical convenience so that the transition from one yield surface to the other is not
+  as abrupt as the sign of the mean stress changes. Both PC, PT, PCUTC, and PCUTT may all be input as
+  positive values. It is implied that PC and PCUTC are compressive values and that PT and PCUTT are tensile
+  values. The algebraic sign given these variables by the user is inconsequential. Strain rate may be
+  accounted for by using either two curves of yield stress scaling factor as a function of strain rate
+  or a Cowper and Symonds model. The two curves in the former approach are used directly, that is, the
+  curves are not rediscretized before being used by the material model. The Cowper and Symonds model scales
+  the yield stress with the factor: 1 + (ε̇ C) 1 p ⁄ , where ε̇ is the strain rate, ε̇ = √ε̇ijε̇ij . History
+  Variables: History Variable Description 4 Tensile pressure cutoff (set to zero if tensile or compressive
+  failure occurs) 5 The cutoff flag, initially equals 1; set to 0 if tensile or compressive failure occurs.
+  6 The failure mode flag EQ.0: No failure EQ.1: Compressive failure EQ.2: Tensile failure EQ.3: Failure
+  by plastic strain 7 The current flow stress'
+related:
+- '*DEFINE_CURVE'
+- '*MAT_PLASTICITY_COMPRESSION_TENSION_EOS'

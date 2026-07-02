@@ -1,0 +1,64 @@
+keyword: '*EM_2DAXI'
+source: pydyna+manual
+purpose: Sets up the electromagnetism solver as 2D axisymmetric instead of 3D, on a given part, in order
+  to save computational time as well as memory.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID of the part to be solved using 2D axisymmetry.
+    link: '*PART'
+  - name: SSID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: 'Segment Set ID : Segment that will define the 2D cross section of the part where the EM field
+      is solved.'
+    link: '*SET_SEGMENT'
+  - name: '-'
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: '-. '
+  - name: '-'
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: '-. '
+  - name: STARSSID
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Used by the 2D axisymmetric solver to make the connection between two corresponding boundaries
+      on each side of a slice when the model is a slice of the full 360 circle.
+    link: '*SET_SEGMENT'
+  - name: ENDSSID
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Used by the 2D axisymmetric solver to make the connection between two corresponding boundaries
+      on each side of a slice when the model is a slice of the full 360 circle.
+    link: '*SET_SEGMENT'
+  - name: NUMSEC
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Number of Sectors. This field gives the ratio of the full circle to the angular extension of
+      the mesh. This has to be a power of two.
+remarks: 1. At this time, either all or none of the conductor parts should be 2D axisymmetric. In the
+  future, a mix between 2D axisymmetric and 3D parts will be allowed.
+related:
+- '*EM_MAT'
+- '*EM_ROTATION_AXIS'
+- '*PART'
+- '*SET_SEGMENT'

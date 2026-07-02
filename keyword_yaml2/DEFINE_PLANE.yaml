@@ -1,0 +1,82 @@
+keyword: '*DEFINE_PLANE'
+source: pydyna+manual
+purpose: Define a plane with three non-collinear points. The plane can be used to define a reflection
+  boundary condition for problems like acoustics.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Plane ID. A unique number has to be defined.
+  - name: X1
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: X-coordinate of point 1.
+  - name: Y1
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Y-coordinate of point 1.
+  - name: Z1
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Z-coordinate of point 1.
+  - name: X2
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: X-coordinate of point 2.
+  - name: Y2
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Y-coordinate of point 2.
+  - name: Z2
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Z-coordinate of point 2.
+  - name: CID
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    desc: Coordinate system ID applied to the coordinates used to define the current plane. The coordinates
+      X1, Y1, Z1, X2, Y2, Z2, X3, Y3 and Z3 are defined with respect to the coordinate system CID.
+    link: '*DEFINE_COORDINATE_SYSTEM'
+- card: '2'
+  fields:
+  - name: X3
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: X-coordinate of point 3.
+  - name: Y3
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Y-coordinate of point 3.
+  - name: Z3
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Z-coordinate of point 3.
+remarks: 1. Setup Suggestions. The coordinates of the points must be separated by a reasonable distance
+  and not collinear to avoid numerical inaccuracies.
+related:
+- '*DEFINE'
+- '*DEFINE_COORDINATE_SYSTEM'

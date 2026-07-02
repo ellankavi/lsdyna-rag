@@ -1,0 +1,91 @@
+keyword: '*CONTACT_2D_NODE_TO_SOLID_TIED'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: SPH
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Nodal set ID or part set ID for SPH nodes. If SPH>0, a node set ID is assumed, if SPH<0 a part
+      set ID is assumed
+  - name: SOLID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Solid part set ID. SOLID<0 since only part set is allowed
+  - name: tbirth
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Birth time for contact
+  - name: tdeath
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Death time for contact
+- card: '2'
+  fields:
+  - name: SOFT
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Soft constraint option:\n\tEQ.0: penalty formulation,\n\tEQ.1: soft constraint formulation.\n\
+      \tThe soft constraint may be necessary if the material constants of the\n\tparts in contact have\
+      \ a wide variation in the elastic bulk moduli. In\n\tthe soft constraint option, the interface stiffness\
+      \ is based on the\n\tnodal mass and the global time step size. The soft constraint option\n\tis\
+      \ also recommended for axisymmetric simulations."
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: UNUSED
+  - name: VC
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Coefficient for viscous friction. This is used to limit the friction force to a maximum.
+  - name: OFFD
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: "Contact offset distance for SPH nodes. It does not currently apply to tied contacts. Recommended\
+      \ to be half of the original particle\n\tspacing in contact direction."
+  - name: PEN
+    type: F
+    width: 10
+    position: 40
+    default: '1.0'
+    desc: "Scale factor for penalty. \tEQ. 0.0: default set to: 1.0"
+  - name: FS
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Static coefficient of friction
+  - name: FD
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Dynamic coefficient of friction
+  - name: DC
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: Exponential decay coefficient.
+remarks: ''
+related: []

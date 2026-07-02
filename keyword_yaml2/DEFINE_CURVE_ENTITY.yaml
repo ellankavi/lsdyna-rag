@@ -1,0 +1,88 @@
+keyword: '*DEFINE_CURVE_ENTITY'
+source: pydyna+manual
+purpose: Define a curve of straight line segments and circular arcs that defines an axisymmetric surface.
+  This curve can only be used with the keyword *CONTACT_EN- TITY for the load curve entity GEOTYP = 11.
+cards:
+- card: '1'
+  fields:
+  - name: LCID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: 'Load curve ID. Tables (see *DEFINE_TABLE) and load curves may not share common ID''s. LS-DYNA3D
+      allows load curve ID''s and table ID''s to be used interchangeably. A unique number has to be defined.
+      Note: The magnitude of LCID is restricted to 5 significant digits. This limitation will be removed
+      in a future release of LS-DYNA3D.'
+  - name: SFA
+    type: F
+    width: 10
+    position: 10
+    default: '1.0'
+    desc: "Scale factor for axis value. This is useful for simple modifications.\tEQ.0.0: default set\
+      \ to 1.0."
+  - name: SFO
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: "Scale factor for radius values. This is useful for simple modifications.\tEQ.0.0: default set\
+      \ to 1.0."
+  - name: SFR
+    type: F
+    width: 10
+    position: 30
+    default: '1.0'
+    desc: "Scale factor for circular radius. This is useful for simple\tmodifications. EQ.0.0: default\
+      \ set to 1.0."
+  - name: OFFA
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Offset for axis values, see explanation below.
+  - name: OFFO
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Offset for radius values, see explanation below.
+  - name: OFFR
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Offset for circular radius, see explanation below.
+- card: '2'
+  fields:
+  - name: Ai
+    type: F
+    width: 20
+    position: 0
+    default: '0.0'
+    desc: Z-axis coordinates along the axis of rotation.
+  - name: Oi
+    type: F
+    width: 20
+    position: 20
+    default: '0.0'
+    desc: Radial coordinates from the axis of rotation
+  - name: Ri
+    type: F
+    width: 20
+    position: 40
+    default: '0.0'
+    desc: Radius of arc between points (Ai,Oi) and (Ai+1,Oi+1). If zero, a straight line segment is assumed.
+  - name: IFLAG
+    type: I
+    width: 20
+    position: 60
+    default: '0.0'
+    desc: Defined if |Ri| > 0. Set to 1 if center of arc is inside axisymmetric surface and to -1 if the
+      center is outside the axisymmetric surface.
+remarks: '1. Scaling. The load curve values are scaled after the offsets are applied, that is: Axis value
+  = SFA × (Defined value + OFFA) Radius value = SFO × (Defined value + OFFO) Circular value = SFR × (Defined
+  value + OFFR)'
+related:
+- '*CONTACT_EN'
+- '*DEFINE_TABLE'

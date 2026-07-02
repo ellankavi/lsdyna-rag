@@ -1,0 +1,131 @@
+keyword: '*PART_COMPOSITE_IGA_SHELL'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: TITLE
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: Heading for the part.
+- card: '2'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID.
+  - name: ELFORM
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Element formulation options for IGA shells: \nEQ.0: Reissner - Mindlin with fibers at the control\
+      \ points\nEQ.1 : Kirchhoff - Love with fibers at the control points\nEQ.2 : Kirchhoff - Love with\
+      \ fibers at the integration point\nEQ.3 : Reissner - Mindlin with fibers at the integration poin"
+  - name: SHRF
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: 'Shear correction factor which scales the transverse shear stress.  The shell formulations in
+      LS-DYNA, with the exception of the BCIZ and DK elements, are based on a first order shear deformation
+      theory that yields constant transverse shear strains which violates the condition of zero traction
+      on the top and bottom surfaces of the shell.  The shear correction factor is attempt to compensate
+      for this error. '
+  - name: NLOC
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: "Location of reference surface; see the definition of NLOC in *SEC\x02TION_IGA_SHELL for more\
+      \ detail"
+  - name: '-'
+    type: I
+    width: 10
+    position: 40
+    default: none
+  - name: IRL
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: "Lamina integration rule: \nEQ.0: Reduced Gauss - Legendre\nEQ.1 : Gauss - Legendre\nEQ.2 :\
+      \ Patchwise reduced Gauss - Legendre(for biquadraticNURBS only)"
+    link: '*HOURGLASS'
+  - name: '-'
+    type: I
+    width: 10
+    position: 60
+    default: none
+  - name: '-'
+    type: I
+    width: 10
+    position: 70
+    default: none
+- card: '3'
+  fields:
+  - name: MID1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material ID of integration point i, see *MAT_? Section
+    link: '*MAT'
+  - name: THICK1
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Thickness of integration point .
+  - name: B1
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Material angle of integration point i.
+  - name: TMID1
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Thermal ID
+  - name: MID2
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Material ID of integration point i, see *MAT_? Section
+    link: '*MAT'
+  - name: THICK2
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: 'Thickness of integration point '
+  - name: B2
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Material angle of integration point i
+  - name: TMID2
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Thermal ID
+remarks: ''
+related:
+- '*HOURGLASS'
+- '*MAT'
+- '*MAT_'
+- '*SEC'

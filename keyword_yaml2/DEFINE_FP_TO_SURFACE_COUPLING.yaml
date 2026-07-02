@@ -1,0 +1,76 @@
+keyword: '*DEFINE_FP_TO_SURFACE_COUPLING'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: FP
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: 'Part set ID defined in the coupling on the slave side. '
+  - name: SURF
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: 'Segments set ID defined in the coupling on the master side. Currently the segments set should
+      be generated from the 8-noded hexahedron elements.  '
+  - name: FPTYPE
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Type for SLAVE:
+
+      EQ.0: Part set ID
+
+      EQ.1 : Part ID.'
+  - name: SURFTYPE
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: "Type for SURF:\nEQ.0:\tSegment set ID"
+- card: '2'
+  fields:
+  - name: SBC
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "Type of boundary condition.\nEQ.0: free-slip boundary \nEQ.1: non - slip boundary"
+  - name: SCA
+    type: I
+    width: 10
+    position: 10
+    default: '0.5'
+    desc: Static (equilibrium) contact angle in radian
+  - name: '-'
+    type: I
+    width: 10
+    position: 20
+    default: none
+  - name: '-'
+    type: I
+    width: 10
+    position: 30
+    default: none
+  - name: '-'
+    type: I
+    width: 10
+    position: 40
+    default: none
+  - name: SFP
+    type: I
+    width: 10
+    position: 50
+    default: '0.1'
+    desc: Stiffness coefficient along the normal direction of the contact interface. SFP should be less
+      than 1.0. If SFPSFPN is too small, large penetrations can occur.
+remarks: ''
+related: []

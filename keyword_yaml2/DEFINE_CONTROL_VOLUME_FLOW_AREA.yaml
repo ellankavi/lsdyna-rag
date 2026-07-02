@@ -1,0 +1,51 @@
+keyword: '*DEFINE_CONTROL_VOLUME_FLOW_AREA'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Flow area ID.
+  - name: SID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: SET ID defining the flow area
+  - name: STYPE
+    type: I
+    width: 10
+    position: 20
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    desc: "Type of set defining the flow area.\n A value of 1 indicates a node set for the perimeter which\
+      \ will be automatically mesh,\n and 2 indicates a segment set covering the flow area"
+  - name: 'PID '
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: PART ID for null shells for visualizing the flow area. It defaults to 0, in which case the area
+      will not be visualized.
+    link: '*PART'
+  - name: 'Area '
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: This is a constant area for the case when a flow area definition is not defined
+  - name: 'CVIID '
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: CONTROL_VOLUME_INTERACTION ID that uses the flow area
+remarks: ''
+related:
+- '*PART'

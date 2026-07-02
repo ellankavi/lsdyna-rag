@@ -1,0 +1,104 @@
+keyword: '*INITIAL_STRAIN_SHELL_IGA'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: EID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: iga element ID.
+  - name: NPLANE
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Number of in-plane integration points being output.
+  - name: NTHK
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag for initialization of thicknesses at in-plane IPs:\nEQ.0:\to\nffEQ.1 : on."
+  - name: LARGE
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Large format flag:\nEQ.0:\toff\nEQ.1 : on.Each strain field is twice as long for higher precision."
+- card: '2'
+  fields:
+  - name: R
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Parametric r-coordinate of location of in-plane integration point (with respect to iga shell
+      definition)
+  - name: S
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Parametric s-coordinate of location of in-plane integration point (with respect to iga shell
+      definition)
+  - name: T
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Parametric coordinate of through thickness integration point between -1 and 1 inclusive.
+- card: '3'
+  fields:
+  - name: EPSXX
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Define the xx strain component. The strains are defined in the GLOBAL Cartesian system.
+  - name: EPSYY
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Define the yy strain component.The strains are defined in the GLOBAL Cartesian system.
+  - name: EPSZZ
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Define the zz strain component.The strains are defined in the GLOBAL Cartesian system.
+  - name: EPSXY
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Define the xy strain component.The strains are defined in the GLOBAL Cartesian system.
+  - name: EPSYZ
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Define the yz strain component.The strains are defined in the GLOBAL Cartesian system.
+  - name: EPSZX
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Define the zx strain componentThe strains are defined in the GLOBAL Cartesian system.
+  - name: THKI
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: The thickness value at in-plane integration point
+remarks: ''
+related: []

@@ -1,0 +1,95 @@
+keyword: '*MAT_CLOSED_CELL_FOAM'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: E
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Young's modulus.
+  - name: A
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: a, factor for yield stress definition.
+  - name: B
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: b, factor for yield stress definition.
+  - name: C
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: c, factor for yield stress definition.
+  - name: P0
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Initial foam pressure, P0.
+  - name: PHI
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Ratio of foam to polymer density, phi.
+- card: '2'
+  fields:
+  - name: GAMA0
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Initial volumetric strain, gamma-0. The default is zero.
+  - name: LCID
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Optional load curve defining the von Mises yield stress versus -gamma. If the load curve ID
+      is given, the yield stress is taken from the curve and the constants a, b, and c are not needed.
+      The load curve is defined in the positive quadrant, i.e., positive values of gamma are defined as
+      negative values on the abcissa.
+    link: '*DEFINE_CURVE'
+remarks: 'A rigid, low density, closed cell, polyurethane foam model developed at Sandia Laboratories
+  [Neilsen, Morgan and Krieg 1987] has been recently implemented for modeling impact limiters in automotive
+  applications. A number of such foams were tested at Sandia and reasonable fits to the experimental data
+  were obtained. In some respects this model is similar to the crushable honeycomb model type 26 in that
+  the components of the stress tensor are uncoupled until full volumetric compaction is achieved. However,
+  unlike the honeycomb model this material possesses no directionality but includes the effects of confined
+  air pressure in its overall response characteristics. σij= σij sk −δijσair , where σij sk is the skeletal
+  stress and σair is the air pressure. σair is computed from the equation: σair = − p0γ 1 + γ−φ , where
+  p0 is the initial foam pressure, usually taken as the atmospheric pressure, and γ defines the volumetric
+  strain γ= V−1 + γ0 . Here, V is the relative volume, defined as the ratio of the current volume to the
+  initial volume, and γ0 is the initial volumetric strain, which is typically zero. The yield condition
+  is applied to the principal skeletal stresses, which are updated independently of the air pressure.
+  We first obtain the skeletal stresses: σij sk = σij+ σijσair and compute the trial stress, σij skt σij
+  skt = σij sk + E ε̇ij Δt , where E is Young''s modulus. Since Poisson''s ratio is zero, the update of
+  each stress component is uncoupled and 2G= E where G is the shear modulus. The yield condition is applied
+  to the principal skeletal stresses such that, if the magnitude of a principal trial stress component,
+  σi skt, exceeds the yield stress, σy, then σi sk = min(σy, ∣σi skt∣) σi skt ∣σi skt∣ . The yield stress
+  is defined by σy= a+ b(1 + cγ) , where a, b, and c are user defined input constants and γ is the volumetric
+  strain as defined above. After scaling the principal stresses they are transformed back into the global
+  system and the final stress state is computed σij= σij sk −δijσair.'
+related:
+- '*DEFINE_CURVE'
+- '*PART'

@@ -1,0 +1,50 @@
+keyword: '*BOUNDARY_USA_SURFACE'
+source: pydyna+manual
+purpose: Define a surface for coupling with the USA code [DeRuntz 1993]. The outward normal vectors should
+  point into the fluid media. The coupling with USA is operational in explicit transient and in implicit
+  natural frequency analyses.
+cards:
+- card: '1'
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Segment set ID, see *SET_SEGMENT.
+    link: '*SET_SEGMENT'
+  - name: WETDRY
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Wet surface flag:
+
+      EQ.0: dry, no coupling (default),
+
+      EQ.1: wet, coupled with USA.'
+  - name: NBEAM
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: The number of nodes touched by USA Surface-of-Revolution (SOR) elements. It is not necessary
+      that the LS-DYNA model has beams where USA has beams (i.e., SOR elements), merely that the LS-DYNA
+      model has nodes to receive the forces that USA will return.
+remarks: 'The underwater shock analysis code is an optional module. To determine availability, contact
+  Ansys sales (https://www.ansys.com/contact-us). The wet surface of 3 and 4-noded USA general boundary
+  elements is defined in LS-DYNA with a segment set of 4-noded surface segments, where the fourth node
+  can duplicate the third node to form a triangle. The segment normal vectors should be directed into
+  the USA fluid. If USA overlays are going to be used to reduce the size of the DAA matrices, the user
+  should nonetheless define the wet surface here as if no overlay were being used. If Surface-of -Revolution
+  elements (SORs) are being used in USA, then NBEAM should be non-zero on one and only one card in this
+  section. The wet surface defined here can cover structural elements or acoustic fluid volume elements,
+  but it can not touch both types in one model. When running a coupled problem with USA, the procedure
+  requires an additional input file of USA keyword instructions. These are described in a separate USA
+  manual. The name of this input file is identified on the command line with the usa = flag: LSDYNA.USA
+  i=inf usa=uin where uin is the USA keyword instruction file.'
+related:
+- '*SET_SEGMENT'

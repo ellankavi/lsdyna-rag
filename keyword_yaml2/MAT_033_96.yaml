@@ -1,0 +1,247 @@
+keyword: '*MAT_033_96'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: E
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Young's modulus.
+  - name: PR
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Poisson's ratio.
+  - name: K
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: k, strength coefficient or alpha in Voce.
+- card: '2'
+  fields:
+  - name: E0
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: epsilon-0, strain corresponding to the initial yield or b in Voce.
+  - name: N
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: n, hardening exponent for yield strength or c in Voce.
+  - name: ESR0
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: epsilon-SR0, in powerlaw rate sensitivity.
+  - name: M
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: m, exponent for strain rate effects.
+  - name: HARD
+    type: I
+    width: 10
+    position: 40
+    default: '1'
+    desc: 'Hardening option:
+
+      LT.0: absolute value defines the load curve ID.
+
+      EQ.1: powerlaw (default)
+
+      EQ.2: Voce'
+  - name: A
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Flow potential exponent.
+- card: '3'
+  fields:
+  - name: C1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Coefficient c1. For further eplanation please see keyword manual page 137 (volume two).
+  - name: C2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Coefficient c2. For further eplanation please see keyword manual page 137 (volume two).
+  - name: C3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Coefficient c3. For further eplanation please see keyword manual page 137 (volume two).
+  - name: C4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Coefficient c4. For further eplanation please see keyword manual page 137 (volume two).
+  - name: AX
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Coefficient ax. For further eplanation please see keyword manual page 137 (volume two).
+  - name: AY
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Coefficient ay. For further eplanation please see keyword manual page 137 (volume two).
+  - name: AZ0
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Coefficient az0. For further eplanation please see keyword manual page 137 (volume two).
+  - name: AZ1
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Coefficient az1. For further eplanation please see keyword manual page 137 (volume two).
+- card: '4'
+  fields:
+  - name: AOPT
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: "Material axes option:\nEQ.  0.0: locally orthotropic with material axes determined by element\
+      \ nodes 1, 2, and 4, as with *DEFINE_COORDINATE_NODES, and then rotated about the shell element\
+      \ normal by the angle BETA.\n\tEQ.2.0: globally orthotropic with material axes determined by vectors\
+      \ defined below, as with *DEFINE_COORDI_NATE_VECTOR.\n\tEQ.3.0:  locally orthotropic material axes\
+      \ determined by offsetting\nthe material axes by an angle, BETA, from a line determined by taking\
+      \ the cross product of the element.\n\tLT.0.0: the absolute value of AOPT is a coordinate system\
+      \ ID number (CID on *DEFINE_COORDINATE_NODES,\n\t*DEFINE_COORDINATE_SYSTEM or *DEFINE_COOR_DINATE_VECTOR)."
+  - name: OFFANG
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Offset angle for AOPT = 3.
+- card: '5'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: x-coordinates of point p for AOPT = 1.
+  - name: YP
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: y-coordinates of point p for AOPT = 1.
+  - name: ZP
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: z-coordinates of point p for AOPT = 1.
+  - name: A1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Components of vector a for AOPT = 2.
+  - name: A2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Components of vector a for AOPT = 2.
+  - name: A3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Components of vector a for AOPT = 2.
+- card: '6'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Component of vector v for AOPT = 3.
+  - name: V2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Component of vector v for AOPT = 3.
+  - name: V3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Component of vector v for AOPT = 3.
+  - name: D1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Component of vector d for AOPT = 2.
+  - name: D2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Component of vector d for AOPT = 2.
+  - name: D3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Component of vector d for AOPT = 2.
+remarks: 'The yield stress σy is defined three ways. The first, the Swift equation, is given in terms
+  of the input constants as: σy= k(ε0 + εp)n( ε̇ εSR0 ) m . The second, the Voce equation, is defined
+  as: σy= a−be−cεp. The third option is to give a load curve ID that defines the yield stress as a function
+  of effective plastic strain. The yield function Φ is defined as: Φ = α1|s1 −s2|a+ α2∣s2 −s3∣a+ α3∣s3
+  −s1∣a= 2σy a , Here si is a principle component of the deviatoric stress tensor. In vector notation:
+  s= Lσ , where L is given as L= ⎣ ⎢⎢⎢⎢⎢⎢⎢⎡ c2 + c3 3 −c3 3 −c2 3 0 −c3 3 c3 + c1 3 −c1 3 0 −c2 3 −c1
+  3 c1 + c2 3 0 0 0 0 c4⎦ ⎥⎥⎥⎥⎥⎥⎥⎤ A coordinate transformation relates the material frame to the principle
+  directions of s is used to obtain the αk coefficients consistent with the rotated principle axes: αk=
+  αxp1k 2 + αyp2k 2 + αzp3k 2 αz= αz0cos2(2β) + αz1sin2(2β) where pij are components of the transformation
+  matrix. The angle β defines a measure of the rotation between the frame of the principal value of s
+  and the principal anisotropy axes.'
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_COORDI_NATE_VECTOR'
+- '*DEFINE_COOR_DINATE_VECTOR'
+- '*ELEMENT_SHELL_BETA'
+- '*MAT_BARLAT_YLD96'
+- '*PART'

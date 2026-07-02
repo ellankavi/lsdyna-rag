@@ -1,0 +1,39 @@
+keyword: '*CONTROL_PORE_AIR'
+source: pydyna+manual
+purpose: Set parameters for pore air pressure calculations.
+cards:
+- card: '1'
+  fields:
+  - name: PA_RHO
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Density of atmospheric air, = 1.184 kg/m3 at 25 C
+  - name: AIR_P
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Pressure of atmospheric air, = 101.325 kPa at 25 C
+  - name: ETERM
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Event termination time, default to ENDTIME of *CONTROL_TERMINATION.
+  - name: ANAMSG
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag to turn off the printing of pore air analysis status message,\n including the analysis\
+      \ time, the node with the highest pressure change.\n\tEQ. 0 Status messages are printed, the default\
+      \ value.\n\tEQ. 1 Status messages are not printed"
+remarks: ''
+related:
+- '*CONTROL'
+- '*CONTROL_TERMINATION'

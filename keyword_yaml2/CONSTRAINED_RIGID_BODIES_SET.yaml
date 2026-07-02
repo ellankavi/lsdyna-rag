@@ -1,0 +1,38 @@
+keyword: '*CONSTRAINED_RIGID_BODIES_SET'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: PIDL
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Lead rigid body part ID, see *PART.
+    link: '*PART'
+  - name: PIDC
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Constrained rigid body part set ID, see *SET_PART (If _SET option is used, this input references
+      to a part set ID, see *SET_PART.).
+    link: '*SET_PART'
+  - name: IFLAG
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "This flag is meaningful if and only if the inertia properties of the lead part, PIDL, are defined\
+      \ in *PART_‌INERTIA.  See Remark 1.\nEQ.1:\tUpdate the center - of - gravity, the translational\
+      \ mass,and the inertia matrix of PIDL to reflect its merging with the constrained rigid body(PIDC).\n\
+      EQ.0 : The merged PIDC will not affect the properties defined in * PART_‌INERTIA for PIDL since\
+      \ the properties are assumed to already account for merged parts.If the properties are not defined\
+      \ in a* PART_‌INERTIA definition, the inertia properties of PIDC will be computed from its nodal\
+      \ masses."
+remarks: ''
+related:
+- '*PART'
+- '*PART_'
+- '*SET_PART'

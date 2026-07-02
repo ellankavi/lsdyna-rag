@@ -1,0 +1,66 @@
+keyword: '*SECTION_SPRING_DAMPER'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: SECID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Section ID. SECID is referenced on the *PART card and must be unique.
+  - name: DRO
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Displacement/Rotation Option:
+
+      EQ.0: the material describes a translational spring/damper,
+
+      EQ.1: the material describes a torsional spring/damper.'
+  - name: KD
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Dynamic magnification factor.
+  - name: V0
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Test velocity.
+  - name: CL
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Clearance.
+  - name: FD
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Failure deflection (twist for DRO=1).
+- card: '2'
+  fields:
+  - name: CDL
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Deflection (twist for DRO=1)limit in compression.
+  - name: TDL
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Deflection (twist for DRO=1)limit in tension.
+remarks: ''
+related:
+- '*PART'

@@ -1,0 +1,87 @@
+keyword: '*DEFINE_SPH_TO_SPH_COUPLING_ID'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Slave part or part set ID.
+  - name: MSID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Master part or part set ID
+  - name: SSTYP
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: " Slave part type:\n\tEQ. 0:\tPart set ID,\n\tEQ. 1:\tPart ID\n,"
+  - name: MSTYP
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Master part type:\n\tEQ. 0:\tPart set ID,\n\tEQ. 1:\tPart ID\n"
+  - name: IBOX1
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Box ID for slave parts
+  - name: IBOX2
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Box ID for master parts
+  - name: PFACT
+    type: F
+    width: 10
+    position: 60
+    default: '1.0'
+    desc: Penalty scale factor
+  - name: SRAD
+    type: F
+    width: 10
+    position: 70
+    default: '1.0'
+    desc: Scale factor for nodes to nodes contact criteria, See Remark 3
+- card: '2'
+  fields:
+  - name: DFACT
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Penalty scale factor for contact damping coefficient, See Remark 4.
+  - name: ISOFT
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Soft constraint option:
+
+      EQ. 0: penalty formulation
+
+      EQ. 1: soft constraint formulation
+
+      The soft constraint may be necessary if the material constants of the parts in contact have a wide
+      variation in the elastic bulk moduli. In the soft constraint option, the interface stiffness is
+      based on the nodal mass and the global time step size.'
+remarks: ''
+related: []

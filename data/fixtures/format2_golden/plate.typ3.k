@@ -4,9 +4,9 @@ $
 *PARAMETER
 $     PRMR       VAL
 $ initial velocity
-r  velo    -100000.0
+         r      velo -100000.0
 $ time interval between ASCII database outputs
-r  dt       0.001e-3
+         r        dt  0.001e-3
 *TITLE
 Sliding Interface Type 3 
 *CONTROL_TERMINATION

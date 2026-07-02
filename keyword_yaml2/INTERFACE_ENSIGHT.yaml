@@ -1,0 +1,43 @@
+keyword: '*INTERFACE_ENSIGHT'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: NSET
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Set of node in ls-dyna input deck, which contains all nodes to be subject to transient loading
+      mapped from the following Ensight-formatted geometry file and loading files.
+    link: '*SET_NODE'
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: UNUSED.
+  - name: NLFILE
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: number of transient loading files, which contain loading info. For each node defined in the
+      geometry file at various time steps defined in the last card.
+- card: '2'
+  fields:
+  - name: GFILE
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: "EnSightGold-formatted geometry file describing part of the mesh, nodal \tcoordinates and element\
+      \ connectivity, used by other solver to yield the loading described by the following loading files.\
+      \  Even the geometry file can contain the whole mesh or just part of the mesh subject to transient\
+      \ loading defined in the following transient loading, the latter is recommended �C including only\
+      \ mesh subject to loading defined in \tloading files �C to  reduce memory requirement and speed\
+      \ up analysis."
+remarks: ''
+related:
+- '*SET_NODE'

@@ -1,0 +1,88 @@
+keyword: '*CONSTRAINED_NODE_INTERPOLATION'
+source: pydyna+manual
+purpose: Define constrained nodes for the use of *ELEMENT_INTERPOLATION_- SHELL and *ELEMENT_INTERPOLATION_SOLID
+  to model contact and to visualize the results of generalized elements (see *ELEMENT_GENERALIZED_SHELL/SOLID).
+  The displacements of these nodes are dependent on their corresponding master nodes.
+cards:
+- card: '1'
+  fields:
+  - name: NID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Node ID of the interpolation node as defined in *NODE (see Remark 1).
+    link: '*NODE'
+  - name: NUMCN
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Number of nodes controling the interpolation node.
+- card: '2'
+  fields:
+  - name: CN1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Node ID of controlling node i.
+    link: '*NODE'
+  - name: W1
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Weighting factor of controlling node i.
+  - name: CN2
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Node ID of controlling node i.
+    link: '*NODE'
+  - name: W2
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Weighting factor of controlling node i.
+  - name: CN3
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Node ID of controlling node i.
+    link: '*NODE'
+  - name: W3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Weighting factor of controlling node i.
+  - name: CN4
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Node ID of controlling node i.
+    link: '*NODE'
+  - name: W4
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Weighting factor of controlling node i.
+remarks: '1. Nodal Definition. The coordinates of an interpolation node have to be defined in *NODE. The
+  fields TC and RC must be both be set to 7 for the interpolation node in *NODE. 2. Interpolation Model.
+  The displacements of the interpolation node, dIN, are interpolated based on the displacements of the
+  corresponding master nodes, di, and the appropriate weighting factors wi. The interpolation is computed
+  as follows: dIN = ∑ widi NUMMN i=1 . Generalized-Shell Element (*ELEMENT_GENERALIZED_SHELL) Interpolation
+  Node (*CONSTRAINED_NODE_INTERPOLATION) Interpolation Element (*ELEMENT_INTERPOLATION_SHELL) Connectivity
+  of Generalized-Shell Element 16 15 26 25 24 6 5 4 14 26 16 15 25 78'
+related:
+- '*ELEMENT_GENER'
+- '*ELEMENT_GENERALIZED_SHELL'
+- '*ELEMENT_INTERPOLATION_SHELL'
+- '*ELEMENT_INTERPOLATION_SOLID'
+- '*NODE'

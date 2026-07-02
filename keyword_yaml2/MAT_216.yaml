@@ -1,0 +1,105 @@
+keyword: '*MAT_216'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "Material identification. A unique number or label not exceeding 8\tcharacters must be specified.."
+  - name: RO1
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density for phase i.
+  - name: E1
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Young's modulus for phase i
+  - name: PR1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Poisson's ratio for phase i.
+- card: '2'
+  fields:
+  - name: ''
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: .
+  - name: RO2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density for phase i.
+  - name: E2
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Young's modulus for phase i
+  - name: PR2
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Poisson's ratio for phase i.
+- card: '3'
+  fields:
+  - name: X1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Coordinates of a point on the phase transition plane
+  - name: Y1
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Coordinates of a point on the phase transition plane
+  - name: Z1
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Coordinates of a point on the phase transition plane
+  - name: X2
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Coordinates of a point that defines the exterior normal with the first point.
+  - name: Y2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Coordinates of a point that defines the exterior normal with the first point
+  - name: Z2
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Coordinates of a point that defines the exterior normal with the first point
+  - name: THKFAC
+    type: F
+    width: 10
+    position: 60
+    default: '1.0'
+    desc: Scale factor applied to the shell thickness after the phase transformation.
+remarks: This hypoelastic material model may not be stable for finite (large) strains. If large strains
+  are expected, a hyperelastic material model, such as *MAT_002 or *MAT_217, would be more appropriate.
+related:
+- '*MAT_002'
+- '*MAT_217'

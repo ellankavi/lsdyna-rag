@@ -1,0 +1,469 @@
+keyword: '*MAT_ENHANCED_COMPOSITE_DAMAGE'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: EA
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Ea, Young's modulus - longitudinal direction.
+  - name: EB
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Eb, Young's modulus - transverse direction.
+  - name: (EC)
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Ec, Young's modulus - normal direction (not used).
+  - name: PRBA
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Poisson's ratio ba  (not used).
+  - name: (PRCA)
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Poisson's ratio ca (not used).
+  - name: (PRCB)
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Poisson's ratio cb (not used).
+- card: '2'
+  fields:
+  - name: GAB
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Shear modulus ab.
+  - name: GBC
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Shear modulus bc.
+  - name: GCA
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Shear modulus ca.
+  - name: (KF)
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Bulk modulus of failed material (not used)
+  - name: AOPT
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: "Material axes option:\nEQ.0.0: locally orthotropic with material axes determined by element\
+      \ nodes N1, N2, and N4, and then, \nfor shells only, rotated about the shell element normal by an\
+      \ angle MANGLE\nEQ.2.0: globally orthotropic with material axes determined by vectors defined below,\
+      \ as with *DEFINE_COORDINATE_VECTOR,\nEQ.3.0: locally orthotropic material axes determined by rotating\
+      \ the material axes about the element normal by an angle\n(MANGLE) from a line in the plane of the\
+      \ element defined by the cross product of the vector v with the element normal.\nLT.0.0: the absolute\
+      \ value of AOPT is the coordinate system ID number (CID on *DEFINE_COORDINATE_NODES,_SYSTEM or _VECTOR),\
+      \ Available in R3 version of 971 and later."
+  - name: 2WAY
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: "Flag to turn on 2-way fiber action.\nEQ.0.0:\tStandard unidirectional behavior.\nEQ.1.0:\t\
+      2-way fiber behavior.  The meaning of the fields DFAILT, DFAILC, YC, YT, SLIMT2 and SLIMC are altered\
+      \ if this flag is set.  This option is only available for MAT 54 using thin shells."
+  - name: TI
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: "Flag to turn on transversal isotropic behavior for *MAT_054 solid elements.\nEQ.0.0:\tStandard\
+      \ unidirectional behavior\nEQ.1.0 : Transversal isotropic behavior"
+- card: '3'
+  fields:
+  - name: XP
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: x-coordinates of point p for AOPT = 1.
+  - name: YP
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: x-coordinates of point p for AOPT = 1.
+  - name: ZP
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: x-coordinates of point p for AOPT = 1.
+  - name: A1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Component of vector a for AOPT = 2.
+  - name: A2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Component of vector a for AOPT = 2.
+  - name: A3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Component of vector a for AOPT = 2.
+  - name: MANGLE
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Material angle in degrees for AOPT = 3, may be overridden on the element card, see *ELEMENT_SHELL_BETA
+      or *ELEMENT_SOLID_ORTHO.
+- card: '4'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Component of vector v for AOPT = 3.
+  - name: V2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Component of vector v for AOPT = 3.
+  - name: V3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Component of vector v for AOPT = 3.
+  - name: D1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Component of vector d for AOPT = 2.
+  - name: D2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Component of vector d for AOPT = 2.
+  - name: D3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Component of vector d for AOPT = 2.
+  - name: DFAILM
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Maximum strain for matrix straining in tension or compression. The layer in the element is completely
+      removed after the maximum strain in the matrix direction is reached. The input value is always positive.
+  - name: DFAILS
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Maximum shear strain. The layer in the element is completely removed after the maximum shear
+      strain is reached. The input value is always positive.
+- card: '5'
+  fields:
+  - name: TFAIL
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: 'Time step size criteria for element deletion:
+
+      LT.0:no element deletion by time step size.
+
+      GT.0 and LT.0.1:element is deleted when its time step is smaller than the given value,
+
+      GT.1:element is deleted when the quotient of the actual time step and the original time step drops
+      below the given value.'
+  - name: ALPH
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Shear stress parameter for the nonlinear term, see Material 22.
+  - name: SOFT
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: Softening reduction factor for material strength in crashfront elements (default = 1.0). TFAIL
+      must be greater than zero to activate this option.
+  - name: FBRT
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: 'Softening for fiber tensile strength:
+
+      EQ.0.0: tensile strength = Xt
+
+      GT:0.0: tensile strength = Xt , reduced to Xt*FBRT after failure has occurred in compressive matrix
+      mode.'
+  - name: YCFAC
+    type: F
+    width: 10
+    position: 40
+    default: '2.0'
+    desc: 'Reduction factor for compressive fiber strength after matrix failure. The compressive strength
+      in the fiber direction after compressive matrix failuire is reduced to: Xc=YCFAC* Yc (default YCFAC
+      =2.0).'
+  - name: DFAILT
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Maximum strain for fiber tension. (Maximum 1 = 100% strain). The layer in the element is completely
+      removed after the maximum tensile strain in the fiber direction is reached.
+  - name: DFAILC
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Maximum strain for fiber compression (Maximum -1 = 100% compression). The layer in the element
+      is completely removed after the maximum tensile strain in the fiber direction is reached. The input
+      value must have a negative sign.
+  - name: EFS
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Effective failure strain.
+- card: '6'
+  fields:
+  - name: XC
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Longitudinal compressive strength.
+  - name: XT
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Longitudinal tensile strength.
+  - name: YC
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Transverse compressive strength, b-axis.
+  - name: YT
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Transverse tensile strength, b-axis.
+  - name: SC
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Shear strength, ab plane.
+  - name: CRIT
+    type: F
+    width: 10
+    position: 50
+    default: '54.0'
+    options:
+    - '54.0'
+    - '55.0'
+    desc: 'Failure criterion (material number):
+
+      EQ.54.0: Chang matrix failure criterion (as Material 22) (default),
+
+      EQ.55.0: Tsai-Wu criterion for matrix failure.'
+  - name: BETA
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Weighting factor for shear term in tensile fiber mode (0.0 <= BETA <= 1.0).
+- card: '7'
+  fields:
+  - name: PEL
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: 'Percentage of layers which must fail until crashfront is initiated. E.g. |PFL|=80.0, then 80
+      % of layers must fail until strengths are reduced in neighboring elements. Default: all layers must
+      fail. A single layer fails if 1 in-plane IP fails (PFL>0) or if 4 in-plane IPs fail (PFL<0). (MAT_054
+      only).'
+  - name: EPSF
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Damage initiation transverser shear strain. (MAT_054 only).
+  - name: EPSR
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: "Final rupture transverse shear strain. (MAT_054 only)\nLT.0.0:\t|EPSR| is final rupture transverse\
+      \ shear strain. In addition, the element erodes if transverse shear damage reaches TSMD."
+  - name: TSMD
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Transverse shear maximum damage, default=0.90. (MAT_054 only).
+  - name: SOFT2
+    type: F
+    width: 10
+    position: 40
+    default: '1.0'
+    desc: "Ï„ptional â€œorthogonalâ€\x9D softening reduction factor for material strength in crashfront\
+      \ elements (default = 1.0). See remarks."
+- card: '8'
+  fields:
+  - name: SLIMT1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Factor to determine the minimum stress limit after stress maximum (fiber tension).
+  - name: SLIMC1
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Factor to determine the minimum stress limit after stress maximum (fiber compression).
+  - name: SLIMT2
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Factor to determine the minimum stress limit after stress maximum (matrix tension).
+  - name: SLIMC2
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Factor to determine the minimum stress limit after stress maximum (matrix compression).
+  - name: SLIMS
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Factor to determine the minimum stress limit after stress maximum (shear).
+  - name: NCYRED
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Number of cycles for stress reduction from maximum to minimum
+  - name: SOFTG
+    type: F
+    width: 10
+    position: 60
+    default: '1.0'
+    desc: Softening reduction factor for transverse shear moduli GBC and GCA in crashfront elements (default=1.0)
+- card: '9'
+  fields:
+  - name: LCXC
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Load curve ID for XC vs. strain rate (XC is ignored with that option).
+    link: '*DEFINE_CURVE'
+  - name: LCXT
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Load curve ID for XT vs. strain rate (XT is ignored with that option).
+    link: '*DEFINE_CURVE'
+  - name: LCYC
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Load curve ID for YC vs. strain rate (YC is ignored with that option).
+    link: '*DEFINE_CURVE'
+  - name: LCYT
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Load curve ID for YT vs. strain rate (YT is ignored with that option).
+    link: '*DEFINE_CURVE'
+  - name: LCSC
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Load curve ID for SC vs. strain rate (SC is ignored with that option).
+    link: '*DEFINE_CURVE'
+  - name: DT
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: "Strain rate averaging option.\n\tEQ.0.0: Strain rate is evaluated using a running average.\n\
+      \tLT.0.0: Strain rate is evaluated using average of last 11 time steps.\n\tGT.0.0: Strain rate is\
+      \ averaged over the last DT time units"
+remarks: ''
+related:
+- '*CONTROL_SHELL'
+- '*DATABASE_EXTENT_BINARY'
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_COORDINATE_VECTOR'
+- '*DEFINE_CURVE'
+- '*ELEMENT_SHELL_BETA'
+- '*ELEMENT_SOLID_ORTHO'
+- '*FBRT'
+- '*INTEGRATION_SHELL'
+- '*MAT_022'
+- '*MAT_054'
+- '*MAT_055'
+- '*MAT_058'
+- '*PART'

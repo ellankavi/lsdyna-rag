@@ -1,0 +1,29 @@
+keyword: '*DEFINE_TRACER_PARTICLES_2D'
+source: pydyna+manual
+purpose: Define tracer particles that follow the deformation of a material. This is useful for visualizing
+  the deformation of a part that is being adapted in a metal forming operation. Nodes used as tracer particles
+  should only be used for visualization and not associated with anything in the model that may alter the
+  response of the model, e.g., they should not be used in any elements except those with null materials.
+cards:
+- card: '1'
+  fields:
+  - name: NSET
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: The node set ID for the nodes used as tracer particles.
+    link: '*SET_NODE'
+  - name: PSET
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: "Optional part set ID. If this part set is specified, only tracer\n\tparticles in these parts\
+      \ are updated and the others are stationary.\n\tIf this part set is not specified, all tracer particles\
+      \ are updated."
+    link: '*SET_PART'
+remarks: ''
+related:
+- '*SET_NODE'
+- '*SET_PART'

@@ -1,0 +1,75 @@
+keyword: '*CONTROL_FORMING_ONESTEP_ORTHO'
+source: pydyna+manual
+purpose: 'This keyword activates a one-step solution using the total strain theory approximation to plasticity
+  (also known as deformation theory) to implement an inverse method. Given the final geometry, the one-step
+  method uses LS-DYNA''s implicit statics solver to compute an approximate solution for (1) the stresses
+  and strains in the formed part, (2) the thickness of the formed part, and (3) the size of the initial
+  blank (unfolded flat blank). This method, which is implemented only for SMP double precision, is useful
+  for estimating the initial blank size with attendant material costs, and for augmenting crashworthiness
+  models to account for metal forming effects, such as plastic strains and blank thickness in crash simulation.
+  NOTE: The entire input deck must contain a single fully connected surface consisting entirely of shells
+  (nothing more nothing less). This surface specifies the final geometry. Isogeometric shells are supported.'
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID of the final formed blank mesh.
+    link: '*PART'
+  - name: NODE1
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: First node in the part to define the metal rolling direction.
+    link: '*NODE'
+  - name: NODE2
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Second node in the part to define the metal rolling direction.
+    link: '*NODE'
+remarks: ''
+related:
+- '*CONTROL_FORMING_ONESTEP_AUTO_CONSTRAINT'
+- '*CONTROL_FORMING_ONESTEP_AUTO_CONSTRIANT'
+- '*CONTROL_FORMING_ONESTEP_DRAWBEAD'
+- '*CONTROL_FORMING_ONESTEP_FRICTION'
+- '*CONTROL_FORMING_ONESTEP_QUAD'
+- '*CONTROL_FORMING_REMOVE_ADAPTIVE_CON'
+- '*CONTROL_FORMING_UNFLANGING'
+- '*CONTROL_IM'
+- '*CONTROL_IMPLICIT_AUTO'
+- '*CONTROL_IMPLICIT_GENERAL'
+- '*CONTROL_IMPLICIT_NONLINEAR'
+- '*CONTROL_IMPLICIT_SOLUTION'
+- '*CONTROL_IMPLICIT_SOLVER'
+- '*CONTROL_IMPLICIT_SOULTION'
+- '*CONTROL_IMPLICIT_TERMINATION'
+- '*CONTROL_TER'
+- '*CONTROL_TERMINATION'
+- '*DATABASE_EXTENT_BINARY'
+- '*DEFINE_FORMING_ONESTEP_MASTER'
+- '*ELEMENT_SHELL_THICKNESS'
+- '*INITIAL_STRAIN_SHELL'
+- '*INITIAL_STRESS'
+- '*INTERFACE_BLANKSIZE_DEVELOPMENT'
+- '*INTERFACE_SPRINGBACK_LSDYNA'
+- '*KEYWORD'
+- '*MAT_024'
+- '*MAT_037'
+- '*MAT_112'
+- '*MAT_114'
+- '*MAT_123'
+- '*MAT_133'
+- '*MAT_238'
+- '*MAT_24'
+- '*MAT_ADD_EROSION'
+- '*NODE'
+- '*PART'
+- '*SECTION_SHELL'
+- '*SET_NODE_LIST'

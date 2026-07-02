@@ -1,0 +1,48 @@
+keyword: '*BOUNDARY_ACOUSTIC_NON_REFLECTING'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Segment set ID of an acoustic surface.
+    link: '*SET_SEGMENT'
+  - name: NRBTYP
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: "Absorbing boundary type:\nEQ.1:\tPlane wave absorbing boundary\nEQ.2 : Curved wave absorbing\
+      \ boundary(see CRVOPT)."
+  - name: CRVOPT
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "Curvature specification option for NRBTYP = 2:\nEQ.1:\tProvide average curvature, 1/R\nEQ.2\
+      \ : Provide coordinates of the center of curvature, (Xc,Yc,Zc)."
+  - name: DATA1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: "CRVOPT.EQ.1:\tAverage curvature, 1/R\nCRVOPT.EQ.2:\tCoordinate Xc."
+  - name: DATA2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Coordinate Yc for CRVOPT = 2.
+  - name: DATA3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Coordinate Zc for CRVOPT = 2.
+remarks: ''
+related:
+- '*SET_SEGMENT'

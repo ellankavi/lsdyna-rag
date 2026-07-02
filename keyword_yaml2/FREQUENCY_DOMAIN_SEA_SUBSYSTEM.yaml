@@ -1,0 +1,406 @@
+keyword: '*FREQUENCY_DOMAIN_SEA_SUBSYSTEM'
+source: pydyna+manual
+purpose: Define input power for a subsystem in SEA model.
+cards:
+- card: '1'
+  fields:
+  - name: FMIN
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Minimum frequency for SEA output (cycles/time).
+  - name: FMAX
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Maximum frequency for SEA output (cycles/time).
+  - name: NFREQ
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Number of frequencies for SEA output (cycles/time).
+  - name: NFSPACE
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Frequency spacing option for SEA output:\n\tEQ.0: linear\n\tEQ.1: logarithmic\n\tEQ.2: biased"
+  - name: LCFREQ
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Load Curve ID defining the frequencies for SEA output.
+    link: '*DEFINE_CURVE'
+  - name: IREAD
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Type of SEA run:\nEQ.0:\trun SEA analysis.\nEQ.1 : read FEM keyword input deck and create SEA\
+      \ model.."
+- card: '2'
+  fields:
+  - name: SUBID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: ID of subsystem.
+  - name: SUBTYP
+    type: I
+    width: 10
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: "Type of subsystem:\n\tEQ.1: plate\n\tEQ.2: cavity\n\tEQ.3: beam."
+  - name: DENSITY
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Mass density of subsystem.
+  - name: E
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Young's modulus of subsystem.
+  - name: PR
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Poisson's ratio of subsystem.
+  - name: OUTPUT
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Include this subsystem in output:\nEQ.0:\tno\nEQ.1 : yes."
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 60
+    default: none
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 70
+    default: none
+- card: '3'
+  fields:
+  - name: A
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Plate Area.
+  - name: PERIM
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Plate Perimeter.
+  - name: THICK
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Plate Thickness.
+  - name: WIDTH
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Plate width.
+  - name: LENGTH
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Plate length.
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 50
+    default: none
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 60
+    default: none
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 70
+    default: none
+- card: '4'
+  fields:
+  - name: DAMPB
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Damping factor for bending wave.
+  - name: DAMPL
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Damping factor for longitudinal wave.
+  - name: DAMPS
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: ' Damping factor for shear wave.'
+  - name: LC1
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: Load curve for damping factor for bending wave.
+    link: '*DEFINE_CURVE'
+  - name: LC2
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: Load curve for damping factor for longitudinal wave.
+    link: '*DEFINE_CURVE'
+  - name: LC3
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: Load curve for damping factor for shear wave.
+    link: '*DEFINE_CURVE'
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 60
+    default: none
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 70
+    default: none
+- card: '5'
+  fields:
+  - name: A
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Cavity area.
+  - name: PERIM
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Cavity perimeter.
+  - name: VOLUME
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Cavity volume.
+  - name: WIDTH
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Cavity width.
+  - name: LENGTH
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Cavity length.
+  - name: HEIGHT
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Cavity height.
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 60
+    default: none
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 70
+    default: none
+- card: '6'
+  fields:
+  - name: DAMPB
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Damping factor for bending wave.
+  - name: LC1
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Load curve for damping factor for bending wave.
+    link: '*DEFINE_CURVE'
+  - name: UNUSED
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: -.
+  - name: UNUSED
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: -.
+  - name: UNUSED
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: -.
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 50
+    default: none
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 60
+    default: none
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 70
+    default: none
+- card: '7'
+  fields:
+  - name: A
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Beam area.
+  - name: ISS
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: area moment of inertia about local s-axis.
+  - name: ITT
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: ' area moment of inertia about local t-axis.'
+  - name: J
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: torsional constant.
+  - name: LENGTH
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Beam length.
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: .
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 60
+    default: none
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 70
+    default: none
+- card: '8'
+  fields:
+  - name: DAMPB
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Damping factor for bending wave.
+  - name: DAMPL
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Damping factor for longitudinal wave.
+  - name: DAMPS
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: ' Damping factor for shear wave.'
+  - name: DAMPT
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Damping factor for torsional wave
+  - name: LC1
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: Load curve for damping factor for bending wave.
+    link: '*DEFINE_CURVE'
+  - name: LC2
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: Load curve for damping factor for longitudinal wave.
+    link: '*DEFINE_CURVE'
+  - name: LC3
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: Load curve for damping factor for shear wave.
+    link: '*DEFINE_CURVE'
+  - name: LC4
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    desc: Load curve for damping factor for torsional wave
+    link: '*DEFINE_CURVE'
+remarks: ''
+related:
+- '*DEFINE_CURVE'
+- '*FREQUENCY_DOMAIN'

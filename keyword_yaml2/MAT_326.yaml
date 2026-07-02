@@ -1,0 +1,92 @@
+keyword: '*MAT_326'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density
+  - name: ROFLG
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag for whether density is specified per unit area or volume:\nEQ.0:\tDensity is per unit\
+      \ volume(default).\nEQ.1 : Density is per unit area for controlling the mass of cohesive elements\
+      \ with an initial volume of zero"
+  - name: INTFAIL
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: "Quadrature rule. Note that this material has no failure\nLE.0.0:\t2 x 2 Newton - Cotes quadrature.\n\
+      GT.0.0 : 2 x 2 Gaussian quadrature"
+- card: '2'
+  fields:
+  - name: LC
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Main load curve ID defining the pressure as function of closure, p = p(c)
+    link: '*DEFINE_CURVE'
+  - name: UC
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Table ID defining the unloading curves
+  - name: ETEN
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Tensile stiffness
+- card: '3'
+  fields:
+  - name: ETSR
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Transverse shear stiffness
+- card: '4'
+  fields:
+  - name: EMEM
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: 'Membrane stiffness '
+  - name: PR
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Membrane Poisson ratio
+  - name: PS
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Membrane plane stress or plain strain assumption: \nEQ.0:\tPlane stress(default)\nEQ.1 : Plane\
+      \ strain"
+remarks: ''
+related:
+- '*DEFINE_CURVE'

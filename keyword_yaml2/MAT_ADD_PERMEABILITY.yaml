@@ -1,0 +1,82 @@
+keyword: '*MAT_ADD_PERMEABILITY'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification - must be same as the structural material.
+    link: '*MAT'
+  - name: PERM
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Permeability or load curve ID defining permeability, depending on the definition of PMTYP below.
+      If PERMY and PERMZ are nonzero, then PERM gives the permeability in the global X direction.  See
+      Remark 3.
+  - name: PERMY
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Optional permeability or load curve ID defining permeability in the global Y direction, depending
+      on the definition of PMTYP below
+  - name: PERMZ
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Optional permeability or load curve ID defining permeability in the global Z direction, depending
+      on the definition of PMTYP below
+  - name: THEXP
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: "Undrained volumetric thermal expansion coefficient (see Remark 2):\nGE.0.0:\tConstant undrained\
+      \ volumetric thermal expansion coefficient\nLT.0.0 : | THEXP | is the ID of a load curve giving\
+      \ the thermal expansion coefficient(y - axis) as a function of temperature(x - axis)."
+  - name: LCKZ
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Load curve giving factor on PERM as a function of z-coordinate
+  - name: PMTYP
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Permeability definition type:\nEQ.0:\tPERM is a constant.\nEQ.1 : PERM is a load curve ID giving\
+      \ permeability(y - axis) as a function of the volume ratio of current volume to volume in the stress\
+      \ free state(x - axis).\nEQ.2 : PERM is a load curve ID giving permeability(y - axis) as a function\
+      \ of effective plastic strain(x - axis) of materials other than MAT_072R3.For MAT_072R3, the x -\
+      \ axis is the output selector specified by NOUT; see* MAT_072R3.\nEQ.3:\tPERM is a load curve ID\
+      \ giving permeability(y - axis) as a function of effective pressure(x - axis) which is positive\
+      \ when in compression."
+remarks: '1. Permeability Units. The units of PERM are length/time (volume flow rate of water per unit
+  area per gradient of pore pressure head). 2. Thermal Expansion. THEXP represents the thermal expansion
+  of the material caused by the pore fluid (units: 1/temperature). It should be set equal to nαw, where
+  n is the porosity of the soil and αw is the volumetric thermal expansion coefficient of the pore fluid.
+  If the pore fluid is water, the thermal expansion coefficient varies strongly with temperature; a curve
+  of coefficient as a function of temperature may be input instead of a constant value. Note that this
+  property is for volumetric strain increase, whereas regular thermal expansion coefficients (e.g. on
+  *MAT or *MAT_ADD_THERMAL_EXPANSION) are linear, meaning they describe thermal expansion in one direction.
+  The volumetric expansion coefficient is three times the linear thermal expansion coefficient. The regular
+  thermal expansion coefficients apply to the soil skeleton and to drained parts. Pore pressure can be
+  generated due to the difference of expansion coefficients of the soil skeleton and pore fluid, that
+  is, if THEXP is not equal to three times the regular thermal expansion coefficient for the part.'
+related:
+- '*CONTROL'
+- '*MAT'
+- '*MAT_ADD_THERMAL_EXPANSION'

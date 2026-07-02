@@ -1,0 +1,339 @@
+keyword: '*MAT_MODIFIED_PIECEWISE_LINEAR_PLASTICITY_RATE'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: E
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Young's modulus.
+  - name: PR
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Poisson's ratio.
+  - name: SIGY
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Yield stress.
+  - name: ETAN
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Tangent modulus, ignored if (LCSS.GT.0) is defined.
+  - name: FAIL
+    type: F
+    width: 10
+    position: 60
+    default: '10.E+20'
+    desc: "Failure flag:\n LT.0.0: User defined failure subroutine is called to determine failure\nEQ.0.0:\
+      \ Failure is not considered. Recommended if failure is not of interest.\nGT.0.0: Plastic strain\
+      \ to failure. When the plastic strain reaches this value, the element is deleted from the calculation."
+  - name: TDEL
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Minimum time step size for automatic element deletion.
+- card: '2'
+  fields:
+  - name: C
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Strain rate parameter, C, see formula in keyword manual page 98 (volume two).
+  - name: P
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Strain rate parameter, P, see formula in keyword manual page 98 (volume two).
+  - name: LCSS
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: 'Load curve ID or Table ID.
+
+      Load curve ID defining effective stress versus effective plastic strain. If defined EPS1-EPS8 and
+      ES1-ES8 are ignored.
+
+      The table ID defines for each strain rate value a load curve ID giving the stress versus effective
+      plastic strain for that rate. The stress versus effective plastic strain curve for the lowest value
+      of strain rate is used if the strain rate falls below the minmimum value. Likewise, the stress versus
+      effective plastic strain curve for the highest value of strain rate is used if the strain rate exceeds
+      the maximum value. If defined C, P,curve ID, LCSR, EPS1-EPS8 and ES1-ES8 are ignored.'
+    link: '*DEFINE_CURVE'
+  - name: LCSR
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: Load curve ID defining strain rate scaling effect on yield stress.
+    link: '*DEFINE_CURVE'
+  - name: VP
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: Formulation for rate effects (currently not used with this model).
+  - name: EPSTHIN
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Thinning plastic strain at failure. This number should be given as positive number
+  - name: EPSMAJ
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Major in plane strain at failure.
+  - name: NUMINT
+    type: F
+    width: 10
+    position: 70
+    default: '0'
+    desc: No. of through thickness integration points which must fail before the element is deleted.(if
+      zero, all points must fail)
+- card: '3'
+  fields:
+  - name: EPS1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: 'First effective plastic strain value (optional if SIGY is defined). At least 2 points should
+      be defined. The first point must be zero corresponding to the initial yield stress.
+
+      WARNING: If the first point is nonzero the yield stress is extrapolated to determine the initial
+      yield. If this option is used SIGY and ETAN are ignored and may be input as zero.'
+  - name: EPS2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Second effective plastic strain value (optional if SIGY is defined). At least 2 points should
+      be defined. The first point must be zero corresponding to the initial yield stress.
+  - name: EPS3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Third effective plastic strain value (optional if SIGY is defined).
+  - name: EPS4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Fourth effective plastic strain value (optional if SIGY is defined).
+  - name: EPS5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Fifth effective plastic strain value (optional if SIGY is defined).
+  - name: EPS6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Sixth effective plastic strain value (optional if SIGY is defined).
+  - name: EPS7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Seventh effective plastic strain value (optiona l if SIGY is defined).
+  - name: EPS8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Eighth effective plastic strain value (optional if SIGY is defined).
+- card: '4'
+  fields:
+  - name: ES1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Corresponding yield stress value to EPS1
+  - name: ES2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Corresponding yield stress value to EPS2
+  - name: ES3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Corresponding yield stress value to EPS3
+  - name: ES4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Corresponding yield stress value to EPS4
+  - name: ES5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Corresponding yield stress value to EPS5
+  - name: ES6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Corresponding yield stress value to EPS6
+  - name: ES7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Corresponding yield stress value to EPS7
+  - name: ES8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Corresponding yield stress value to EPS8
+- card: '5'
+  fields:
+  - name: LCTSRF
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Load curve that defines the thinning plastic strain at failure as a function of the plastic
+      strain rate
+    link: '*DEFINE_CURVE'
+  - name: EPS0
+    type: F
+    width: 10
+    position: 10
+    default: '0'
+    desc: 'EPS0 parameter for RTCL damage.
+
+      EQ.0.0: (default) RTCL damage is inactive.
+
+      GT.0.0: RTCL damage is active'
+  - name: TRIAX
+    type: F
+    width: 10
+    position: 20
+    default: '0'
+    desc: 'RTCL damage triaxiality limit.
+
+      EQ.0.0: (default) No limit.
+
+      GT.0.0: Damage does not accumulate when triaxiality exceeds TRIAX.'
+  - name: IPS
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag to add prestrain when checking for major strain failure (see EPSMAJ above on Card 2) for\
+      \ the PRESTRAIN keyword option:\nEQ.0:\tNo prestrain added(default)\nEQ.1 : Initial strain set with\
+      \ * INITIAL_STRAIN_SHELL will be used as a prestrain when checking for major strain failure(VP =\
+      \ 0 and shells only)."
+  - name: LCEMOD
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: 'Load curve ID defining Young’s modulus as function of effective strain rate. LCEMOD ≠ 0 activates
+      viscoelasticity. See *MAT_187L for details. The parameters BETA and RFILTF have to be defined too.
+
+      (If LCEMOD ≠ 0 is used, VP = 1 should be defined and failure options EPSTHIN, EPSMAJ,and RTCL are
+      currently not available.)'
+    link: '*DEFINE_CURVE'
+  - name: BETA
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Decay constant in viscoelastic law. BETA has the unit [1/time]. If LCEMOD > 0 is used, a non-zero
+      value for BETA is mandatory.
+  - name: RFILTF
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Smoothing factor on the effective strain rate (default is 0.95). The filtered strain rate is
+      used for the viscoelasticity (LCEMOD > 0).
+remarks: '1. Major Principal Strain Failure. The EPSMAJ parameter is compared to the major principal strain
+  in the following senses: a) For shells it is the maximum eigenvalue of the in-plane strain tensor that
+  is incremented by the strain increments. If IPS = 1, then prestrain set with *INITIAL_STRAIN_SHELL is
+  also included in the strain measure for shells. b) For solid elements it is calculated as the maximum
+  eigenvalue to the logarithmic strain tensor ε= 1 2 ln(FTF) , where F is the global deformation gradient.
+  In sum, both element types use a natural strain measure for determining failure. The major strain calculated
+  in this way is output as history variable #7. 2. RTCL Damage. With the RTCL option, an RTCL damage is
+  calculated and elements are deleted when the damage function exceeds 1.0. During each solution cycle,
+  if the plastic strain increment is greater than zero, an increment of RTCL damage is calculated by Δfdamage
+  = 1 ε0 f(σH σ̅̅̅̅ ) RTCL dε̅p where f(σH σ̅̅̅̅ ) RTCL = ⎩{{{{{{{{⎨ {{{{{{{{⎧0 2 1 + σH σ̅̅̅̅ √12 −27(σH
+  σ̅̅̅̅ ) 2 3 σH σ̅̅̅̅ + √12 −27(σH σ̅̅̅̅ ) 2 1 1.65 exp (3σH 2σ̅̅̅̅ ) σH σ̅̅̅̅ ≤−1 3 1 3 < σH σ̅̅̅̅ <
+  1 3 σH σ̅̅̅̅ ≥1 3 and, ε0 = uniaxial fracture strain / critical damage value σH= hydrostatic stress
+  σ̅̅̅̅ = effective stress dε̅p= effective plastic strain increment The increments are summed through
+  time and the element is deleted when fdamage ≥1.0. For 0.0 < fdamage < 1.0, the element strength will
+  not be degraded. The value of fdamage is stored as history variable #9 and can be fringe plotted from
+  d3plot files if the number of extra history variables requested is ≥ 9 on *DATABASE_EXTENT_BINARY. The
+  optional TRIAX parameter can be used to prevent excessive RTCL damage growth and element erosion for
+  badly shaped elements that might show unrealistically high values for the triaxiality. The triaxiality,
+  σH σ̅̅̅̅ , is stored as history variable #11. 3. Instability Indicator. To get an idea about the probability
+  of failure, an indicator D is computed internally: D= max ( ε̅p FAIL , −ε3 EPSTHIN , εI EPSMAJ) and
+  stored as history variable #10. D ranges from 0 (intact) to 1 (failed). ε̅p, −ε3, and εI are current
+  values of effective plastic strain, thinning strain, and major in plane strain. This instability measure,
+  including the RTCL damage, can also be retrieved from requesting material histories *DEFINE_MATERIAL_HISTORIES
+  Properties Label Attributes Description Instability - - - - Failure indicator max(D, fdamage) Plastic
+  Strain Rate - - - - Effective plastic strain rate ε̇eff p 4. Implicit Calculations. For implicit calculations
+  with this material involving severe nonlinear hardening, the radial return method may result in inaccurate
+  stress-strain response. Setting IACC = 1 on *CONTROL_ACCURACY activates a fully iterative plasticity
+  algorithm, which will remedy this. This is not to be confused with the MITER flag on *CONTROL_SHELL,
+  which governs the treatment of the plane stress assumption for shell elements. If any failure model
+  is applied with this option, incident failure will initiate damage, and the stress will continuously
+  degrade to zero before erosion for a deformation of 1% plastic strain. For instance, if the failure
+  strain is FAIL = 0.05, then the element is eroded when ε̅p= 0.06 and the material goes from intact to
+  completely damaged between ε̅p= 0.05 and ε̅p= 0.06. The reason is to enhance implicit performance by
+  maintaining continuity in the internal forces.'
+related:
+- '*CONTROL_ACCURACY'
+- '*CONTROL_SHELL'
+- '*DATABASE_EXTENT_BINARY'
+- '*DEFINE_CURVE'
+- '*DEFINE_MATERIAL_HISTORIES'
+- '*DEFINE_STOCHASTIC_VARIATION'
+- '*INITIAL_STRAIN_SHELL'
+- '*MAT_187L'
+- '*MAT_MODIFIED_PIECEWISE_LINEAR_PLASTICITY'
+- '*MAT_PIECEWISE_LINEAR_PLAS'
+- '*PART'

@@ -1,0 +1,40 @@
+keyword: '*CONTROL_FORMING_REMOVE_ADAPTIVE_CONSTRAINTS'
+source: pydyna+manual
+purpose: This keyword converts an adaptive mesh into a fully connected mesh. Adaptive constraints are
+  removed and triangular elements are used to connect the mesh.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID (see *PART) of the part whose adaptive mesh constraints are to be removed and its mesh
+      converted into connected meshes.
+    link: '*PART'
+remarks: 'In some applications of sheet metal forming, such as stoning or springback simulations, adaptive
+  refinement of the sheet blank may affect the accuracy of the calculation. To avoid this problem, a non-adapted
+  mesh is required. However, an adaptively refined mesh has the optimal mesh density that is tailored
+  to the tooling geometry; the resulting mesh, in its initial shape, either flat or deformed, has fewer
+  elements than a blank with non-adapted and uniformly-sized elements and thus is the most efficient for
+  simulation. If the parameter IOFLAG in *CONTROL_ADAPTIVE is turned on, such a mesh adapt.msh will be
+  generated at the end of each simulation, with its shape conforming to the initial input blank shape.
+  This keyword takes the adapted mesh, removes the adaptive constraints, and use triangular elements to
+  connect the otherwise disconnected mesh. The resulting mesh is a fully connected mesh, with the optimal
+  mesh density, to be used to re-run the simulation (without mesh adaptivity) for better accuracy. Note
+  that the original adapt.msh file from an LS-DYNA run will include not only the blank but the tooling
+  mesh as well. For this keyword to be used, the original file can be read into LS-PrePost with the blank
+  shown in active display only; the menu option File → Save As → Save Active Keyword As can be used to
+  write out the adapted blank mesh only. Example: The following complete input file converts an adaptive
+  mesh file blankadaptmsh.k (Figure 12-44 left) with the PID of 1 into a connected mesh (Figure 12-44
+  right). The resulting mesh will be in the dynain file. blankadaptmsh.k'
+related:
+- '*CONTROL_ADAPTIVE'
+- '*CONTROL_TERMINATION'
+- '*INTERFACE_SPRINGBACK_EXCLUDE'
+- '*INTERFACE_SPRINGBACK_LSDYNA_NOTHICKNESS'
+- '*MAT_037'
+- '*PARAMETER'
+- '*PART'
+- '*SECTION_SHELL'

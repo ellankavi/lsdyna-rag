@@ -1,0 +1,63 @@
+keyword: '*LOAD_SHELL_ELEMENT'
+source: pydyna+manual
+purpose: Apply the distributed pressure load over a single shell element or a shell element set. The numbering
+  of the shell nodal connectivities must follow the right hand rule with positive pressure acting in the
+  negative t-direction. See Figure 29-11. This option applies to the three-dimensional shell elements
+  only.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: loading ID
+  - name: Heading
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: A description of the loading.
+- card: '2'
+  fields:
+  - name: EID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Shell element ID, see *ELEMENT_SHELL.
+    link: '*ELEMENT_SHELL'
+  - name: LCID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Load curve ID, see *DEFINE_CURVE.
+    link: '*DEFINE_CURVE'
+  - name: SF
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: Load curve scale factor.
+  - name: AT
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Arrival time for pressure or birth time of pressure.
+remarks: '1. Multipliers. The load curve multipliers may be used to increase or decrease the pressure.
+  The time value is not scaled. Example: $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $$$$ *LOAD_SHELL_ELEMENT $ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $ From a sheet metal forming example. A blank is hit by a punch, a holder is $ used to hold the blank
+  on its sides. All shells on the holder are given a $ pressure boundary condition to clamp down on the
+  blank. The pressure $ follows load curve 3, but is scaled by -1 so that it applies the load in the $
+  correct direction. The load starts at zero, but quickly rises to 5 MPa $ after 0.001 sec. (Units of
+  this model are in: ton, mm, s, N, MPa, N-mm) $'
+related:
+- '*DEFINE_CURVE'
+- '*ELEMENT_SHELL'
+- '*LOAD_BLAST'
+- '*LOAD_BRODE'
+- '*SET_SHELL'

@@ -1,0 +1,222 @@
+keyword: '*CONTROL_SOLID'
+source: pydyna+manual
+purpose: Provides controls for solid element response.
+cards:
+- card: '1'
+  fields:
+  - name: ESORT
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    desc: "Automatic sorting of tetrahedron and pentahedron elements to treat degenerate tetrahedron and\
+      \ pentahedron elements as tetrahedron (formulation 10)  and pentahedron (formulation 15) solids,\
+      \ respective. See *SECTION_SOLID. \nEQ.0: no sorting(default). \nEQ.1: sort tetrahedron to type\
+      \ 10, pentahedron to type 15.\nEQ.2: sort tetrahedron to type 10, 1-point integrated pentahedron\
+      \ to type 115, fully integrated pentahedron to type 15.\nEQ.3: same as EQ.1 but also print switched\
+      \ elements in message file.\nEQ.4: same as EQ.2 but also print switched elements in message file"
+  - name: FMATRIX
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: "Default method used in the calculation of the defomation gradient matrix. \nEQ.1: Update incrementally\
+      \ in time. This is the default for explicit. \nEQ.2: Directly compute F. This is the default for\
+      \ implicit and implicit/explicit switching."
+  - name: NIPTETS
+    type: I
+    width: 10
+    position: 20
+    default: '4'
+    desc: Number of integration points used in the quadratic tetrahedron elements. Either 4 or 5 can be
+      specified. This option applies to the type 4 and type 16 tetrahedron elements.
+  - name: SWLOCL
+    type: I
+    width: 10
+    position: 30
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    desc: 'Output option for stresses in solid elements used as spot welds with material *MAT_SPOTWELD.
+
+      EQ.1: Global (default),
+
+      EQ.2: Local'
+  - name: PSFAIL
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: 'A nonzero PSFAIL has the same effect as setting ERODE = 1 in *CONTROL_TIMESTEP except that
+      solid element erosion due to negative volume is limited to only the solid elements in part set PSFAIL.In
+      other words, when PSFAIL is nonzero, the time-step-based criterion for erosion (TSMIN) applies to
+      all solid elements (except formulations 11 and 12) while the negative volume criterion for erosion
+      applies only to solids in part set PSFAIL. '
+    link: '*SET_PART'
+  - name: T10JTOL
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Tolerance for jacobian in 4-point 10-noded quadratic tetrahedra (type 16).If the quotient between
+      the minimum and maximum jacobian value falls below this tolerance, a warning message is issued in
+      the messag file. This is useful for tracking badly shaped elements in implicit analysis that deteriorates
+      convergence, a value of 1.0 indicates a perfectly shaped element.
+  - name: ICOH
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: "Breaking LS-DYNA convention ICOH is interpreted digit-wise, namely as,\nICOH = [LK] = K + 10×L\
+      \ .\nThe first digit, in the one’s place, which we shall call K is interpreted as follows:K.EQ.0:\t\
+      No cohesive element deletion due to neighbor failure. \nK.EQ.1:\tSolid elements having ELFORM =\
+      \ 19 – 22 (or ELFORM = 1, 2, 15 being used with * MAT_169) will be eroded when neighboring shell\
+      \ or solid elements fail.This works for nodewise connected partsand tied contacts.\nThe second digit,\
+      \ in the ten’s place is, which we shall call L is interpreted as stated below.Note that if ICOH\
+      \ is less than 10 (having a single digit) then L defaults to zero.\nL.EQ.0 : Default stable time\
+      \ step estimate, which is computed from the stiffnessand the nodal masses of the topand bottom as\
+      \ with discrete elements.\nL.EQ.1 : Most conservative(smallest) stable time step estimate.This method\
+      \ calculates mass by integrating the density.\nL.EQ.2 : Intermediate stable time step estimate.Same\
+      \ as the default except reduced by a factor of 1 / √2 corresponding to halving the masses."
+  - name: TET13K
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: Set to 1 to invoke a consistent tangent stiffness matrix for the pressure averaged tetrahedron
+      (type 13). This is a feature only for implicit analysis and only supported in SMP. This element
+      type averages the volumetric strain over adjacent elements to alleviate volumetric locking, which
+      implies that the corresponding material tangent stiffness should be treated accordingly. Due to
+      the vaste amount of neighbors any given element may have in an arbitrary tetrahedral mesh, the expense
+      for the matrix assembly is at the moment too high for this to pay off in a nonlinear implicit simulation.
+      Whence this is an option that preferably is activated only in linear or eigenvalue analysis to exploit
+      the stiffness characteristics of the type 13 tetrahedron.
+- card: '2'
+  fields:
+  - name: PM1
+    type: I
+    width: 8
+    position: 0
+    default: none
+    desc: Components of a permutation vector for nodes that define the 10-node tetrahedron. The nodal
+      numbering of 10-node tetrahedron elements is somewhat arbitrary. The permutation vector allows other
+      numbering schemes to be used. Unless defined, this permutation vector is not used. PM1-PM10 are
+      unique number between 1 to 10 inclusive that reorders the input node ID s for a 10-node tetrahedron
+      into the order used by LS-DYNA.
+  - name: PM2
+    type: I
+    width: 8
+    position: 8
+    default: none
+    desc: Components of a permutation vector for nodes that define the 10-node tetrahedron. The nodal
+      numbering of 10-node tetrahedron elements is somewhat arbitrary. The permutation vector allows other
+      numbering schemes to be used. Unless defined, this permutation vector is not used. PM1-PM10 are
+      unique number between 1 to 10 inclusive that reorders the input node ID s for a 10-node tetrahedron
+      into the order used by LS-DYNA.
+  - name: PM3
+    type: I
+    width: 8
+    position: 16
+    default: none
+    desc: Components of a permutation vector for nodes that define the 10-node tetrahedron. The nodal
+      numbering of 10-node tetrahedron elements is somewhat arbitrary. The permutation vector allows other
+      numbering schemes to be used. Unless defined, this permutation vector is not used. PM1-PM10 are
+      unique number between 1 to 10 inclusive that reorders the input node ID s for a 10-node tetrahedron
+      into the order used by LS-DYNA.
+  - name: PM4
+    type: I
+    width: 8
+    position: 24
+    default: none
+    desc: Components of a permutation vector for nodes that define the 10-node tetrahedron. The nodal
+      numbering of 10-node tetrahedron elements is somewhat arbitrary. The permutation vector allows other
+      numbering schemes to be used. Unless defined, this permutation vector is not used. PM1-PM10 are
+      unique number between 1 to 10 inclusive that reorders the input node ID s for a 10-node tetrahedron
+      into the order used by LS-DYNA.
+  - name: PM5
+    type: I
+    width: 8
+    position: 32
+    default: none
+    desc: Components of a permutation vector for nodes that define the 10-node tetrahedron. The nodal
+      numbering of 10-node tetrahedron elements is somewhat arbitrary. The permutation vector allows other
+      numbering schemes to be used. Unless defined, this permutation vector is not used. PM1-PM10 are
+      unique number between 1 to 10 inclusive that reorders the input node ID s for a 10-node tetrahedron
+      into the order used by LS-DYNA.
+  - name: PM6
+    type: I
+    width: 8
+    position: 40
+    default: none
+    desc: Components of a permutation vector for nodes that define the 10-node tetrahedron. The nodal
+      numbering of 10-node tetrahedron elements is somewhat arbitrary. The permutation vector allows other
+      numbering schemes to be used. Unless defined, this permutation vector is not used. PM1-PM10 are
+      unique number between 1 to 10 inclusive that reorders the input node ID s for a 10-node tetrahedron
+      into the order used by LS-DYNA.
+  - name: PM7
+    type: I
+    width: 8
+    position: 48
+    default: none
+    desc: Components of a permutation vector for nodes that define the 10-node tetrahedron. The nodal
+      numbering of 10-node tetrahedron elements is somewhat arbitrary. The permutation vector allows other
+      numbering schemes to be used. Unless defined, this permutation vector is not used. PM1-PM10 are
+      unique number between 1 to 10 inclusive that reorders the input node ID s for a 10-node tetrahedron
+      into the order used by LS-DYNA.
+  - name: PM8
+    type: I
+    width: 8
+    position: 56
+    default: none
+    desc: Components of a permutation vector for nodes that define the 10-node tetrahedron. The nodal
+      numbering of 10-node tetrahedron elements is somewhat arbitrary. The permutation vector allows other
+      numbering schemes to be used. Unless defined, this permutation vector is not used. PM1-PM10 are
+      unique number between 1 to 10 inclusive that reorders the input node ID s for a 10-node tetrahedron
+      into the order used by LS-DYNA.
+  - name: PM9
+    type: I
+    width: 8
+    position: 64
+    default: none
+    desc: Components of a permutation vector for nodes that define the 10-node tetrahedron. The nodal
+      numbering of 10-node tetrahedron elements is somewhat arbitrary. The permutation vector allows other
+      numbering schemes to be used. Unless defined, this permutation vector is not used. PM1-PM10 are
+      unique number between 1 to 10 inclusive that reorders the input node ID s for a 10-node tetrahedron
+      into the order used by LS-DYNA.
+  - name: PM10
+    type: I
+    width: 8
+    position: 72
+    default: none
+    desc: Components of a permutation vector for nodes that define the 10-node tetrahedron. The nodal
+      numbering of 10-node tetrahedron elements is somewhat arbitrary. The permutation vector allows other
+      numbering schemes to be used. Unless defined, this permutation vector is not used. PM1-PM10 are
+      unique number between 1 to 10 inclusive that reorders the input node ID s for a 10-node tetrahedron
+      into the order used by LS-DYNA.
+- card: '3'
+  fields:
+  - name: TET13V
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "Choice of type 13 solid implementation:\nEQ.0:\tEfficient version(default).With the single\
+      \ precision version of LS - DYNA, a little noise in the solution for elements that are moving long\
+      \ distances with rigid body motion could be observed.\nEQ.1 : More accurate version(smoother results)\
+      \ with an additional cost of about 15 % ."
+remarks: ''
+related:
+- '*CONTROL_TIMESTEP'
+- '*MAT_SPOTWELD'
+- '*SECTION_SOLID'
+- '*SET_PART'

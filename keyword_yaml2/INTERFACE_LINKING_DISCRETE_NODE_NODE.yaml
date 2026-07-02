@@ -1,0 +1,28 @@
+keyword: '*INTERFACE_LINKING_DISCRETE_NODE_NODE'
+source: pydyna+manual
+purpose: Link node(s) to an interface in an existing interface file. This link applies to all element
+  types. The interface file is specified using *INTERFACE_LINKING_FILE or by including "L=filename" on
+  the execution line. With this command, nodes in a node set must be given in the same order as they appear
+  in the interface file. This restriction does not apply to the more recent keyword *INTER- FACE_LINKING_NODE_....
+cards:
+- card: '1'
+  fields:
+  - name: NID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Node ID to be moved by interface file, see also *NODE.
+    link: '*NODE'
+  - name: IFID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Interface ID in interface file.
+remarks: ''
+related:
+- '*INTER'
+- '*INTERFACE_LINKING_FILE'
+- '*NODE'
+- '*SET_NODE'

@@ -1,0 +1,32 @@
+keyword: '*INTERFACE_SSI_AUX'
+source: pydyna+manual
+purpose: This card records the motion at a free surface, or on a set of nodes on a free surface, for the
+  purpose of using the recorded motion as a free-field motion in a subsequent interaction analysis using
+  *INTERFACE_SSI. By default, this card records motions on a segment set defining a surface, but can record
+  motions on a node set using the option NODE. Only one of *INTERFACE_SSI_AUX and *INTERFACE_SSI_AUX_-
+  EMBEDDED is to be used for a particular soil-structure interface.
+cards:
+- card: '1'
+  fields:
+  - name: GMSET
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Identifier for this set of recorded motions to be referred to in *INTERFACE_SSI. Must be unique.
+  - name: SETID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Segment set or node set ID where motions are to be recorded.
+    link: '*SET_SEGMENT'
+remarks: 1. Output File. The motions on the specified segment set or node set is recorded in a binary
+  file named gmbin by default, but a different filename may be chosen using option GMOUT on the command
+  line (see Getting Started, Execution Syntax). 2. Output Interval. The output interval for the motions
+  may be specified using the parameter GMDT on the *CONTROL_OUTPUT card, with the default value being
+  one tenth of the output interval for d3plot states.
+related:
+- '*CONTROL_OUTPUT'
+- '*INTERFACE_SSI'
+- '*SET_SEGMENT'

@@ -1,0 +1,72 @@
+keyword: '*LOAD_SEISMIC_SSI_AUX'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: FILENAME
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: Name of binary file containing recorded motions
+- card: '2'
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Soil-structure interface ID.
+  - name: GMSET
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Identifier for set of recorded motions; see *INTERFACE_SSI_AUX or *INTERFACE_SSI_AUX_?EMBEDDED
+  - name: SF
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: Ground motion scale factor.
+  - name: BIRTH
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Time at which specified ground motion is activated.
+  - name: DEATH
+    type: F
+    width: 10
+    position: 40
+    default: '1.E+28'
+    desc: Time at which specified ground motion is removed.
+  - name: ISG
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Definition of soil-structure interface:
+
+      EQ.0: SSID is the ID for the soil-structure interface defined by *INTERFACE_SSI_ID for non-matching
+      mesh between soil and structure.For the DECONV keyword option, ISG = 0 additionally flags that the
+      free-field within motion is computed at depth
+
+      EQ.1: SSID is segment set ID identifying soil-structure interface for merged meshes between soil
+      and structure.For the DECONV, ISG = 1 additionally flags that the free-field outcrop motion is computed
+      at depth.'
+  - name: MEMGM
+    type: I
+    width: 10
+    position: 60
+    default: '2500000'
+    desc: 'Size in words of buffer allocated to read in recorded motions '
+remarks: ''
+related:
+- '*INTERFACE_SSI_AUX'
+- '*INTERFACE_SSI_AUX_'
+- '*INTERFACE_SSI_ID'

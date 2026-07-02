@@ -1,0 +1,47 @@
+keyword: '*CONSTRAINED_RIVET'
+source: pydyna+manual
+purpose: Define massless rivets between non-contiguous nodal pairs. The nodes must not have the same coordinates.
+  The action is such that the distance between the two nodes is kept constant throughout any motion. No
+  failure can be specified.
+cards:
+- card: '1'
+  fields:
+  - name: RID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Optional rivet ID
+- card: '2'
+  fields:
+  - name: N1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Node ID for node 1.
+    link: '*NODE'
+  - name: N2
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Node ID for node 2.
+    link: '*NODE'
+  - name: TF
+    type: F
+    width: 10
+    position: 20
+    default: '1.0E+20'
+    desc: Failure time for nodal constraint set.
+remarks: '1. Multiple Constraints. Nodes connected by a rivet cannot be members of another constraint
+  set that constrain the same degrees-of-freedom, a tied interface, or a rigid body, that is, nodes cannot
+  be subjected to multiple, independent, and possibly conflicting constraints. Also, care must be taken
+  to ensure that single point constraints applied to nodes in a constraint set do not conflict with the
+  constraint sets constrained degrees-of-freedom. 2. Failure Time. When the failure time, TF, is reached
+  the rivet becomes inactive and the constrained nodes may move freely. Example: $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $$$$ *CONSTRAINED_RIVET $ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $ Connect node 382 to node 88471 with a massless rivet. $'
+related:
+- '*CONSTRAINED'
+- '*NODE'

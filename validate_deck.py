@@ -85,6 +85,21 @@ def _check_value(raw: str, ftype: str) -> str | None:
     return None
 
 
+def _is_heading_card(card: dict) -> bool:
+    """True if `card` is a standalone TITLE/HEADING line: every field is a wide
+    string (type A, width >= 16). Such a card holds free text (a part/keyword
+    name) — a data line to skip, not a card to type-check. A card mixing an A
+    field with numerics (real data) is not a heading."""
+    fields = card.get("fields") or []
+    if not fields:
+        return False
+    return all(
+        (f.get("type") or "").upper().startswith("A")
+        and int(f.get("width") or DEFAULT_FIELD_WIDTH) >= 16
+        for f in fields
+    )
+
+
 def validate_block(blk: KeywordBlock, data: dict | None) -> list[Issue]:
     """Validate one keyword block against the loaded YAML doc.
 
@@ -100,15 +115,6 @@ def validate_block(blk: KeywordBlock, data: dict | None) -> list[Issue]:
     if not cards:
         return issues  # nothing to check (e.g. *PART_LIST style cards)
 
-    # Use only the first card's schema (see module docstring).
-    first_card = cards[0]
-    fields = first_card.get("fields") or []
-    if not fields or not blk.data_lines:
-        return issues
-
-    n_expected = len(fields)
-    widths = [int(f.get("width") or DEFAULT_FIELD_WIDTH) for f in fields]
-
     # _TITLE adds an 80-char title line before card 1.
     # _ID adds an ID + 70-char heading line before card 1.
     # The two can combine (e.g. *CONTACT_..._ID_TITLE). Strip in reverse order
@@ -119,6 +125,27 @@ def validate_block(blk: KeywordBlock, data: dict | None) -> list[Issue]:
         if kw_stripped.endswith(suffix):
             skip_prefix_lines += 1
             kw_stripped = kw_stripped[:-len(suffix)]
+
+    # pydyna KB models an inherent leading TITLE/HEADING (e.g. *PART) as its own
+    # card of a single wide-A field. That card consumes one data line (the part
+    # name) and is NOT the card to type-check — advance past it to the first
+    # real data card. (Old PDF KB baked the heading into card 1, so this is a
+    # no-op there: gated on source ``pydyna``.)
+    card_idx = 0
+    if str(data.get("source", "")).startswith("pydyna"):
+        while card_idx < len(cards) and _is_heading_card(cards[card_idx]):
+            card_idx += 1
+            skip_prefix_lines += 1
+    if card_idx >= len(cards):
+        return issues
+
+    first_card = cards[card_idx]
+    fields = first_card.get("fields") or []
+    if not fields or not blk.data_lines:
+        return issues
+
+    n_expected = len(fields)
+    widths = [int(f.get("width") or DEFAULT_FIELD_WIDTH) for f in fields]
 
     if len(blk.data_lines) <= skip_prefix_lines:
         return issues

@@ -1,0 +1,52 @@
+keyword: '*PARAMETER_TYPE'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: PRMR
+    type: A
+    width: 10
+    position: 0
+    default: none
+    desc: Define the nth parameter in a field of 10.
+  - name: VAL
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Define the numerical value of the n parameter as either a real or integer number consistent
+      with preceding definition for PRMRn
+  - name: PRTYP
+    type: A
+    width: 10
+    position: 20
+    default: '   '
+    options:
+    - '   '
+    - SSID
+    - PSID
+    - PID
+    - NSID
+    - NID
+    - BEAMID
+    - SHELLID
+    - SOLIDID
+    - TSHELLID
+    - MID
+    - BEAMSID
+    - SHELLSID
+    - SOLIDSID
+    - TSHELLSID
+    - EOSID
+    - CURVEID
+    desc: The TYPE references the entity allowing for improved LSPrepost/HM renumbering
+remarks: '1. Referencing Parameters. Parameters can be referenced anywhere in the input by placing an
+  "&" at the first column of its field followed by the name of the parameter without blanks. For example,
+  if PRMR is set to "I␣␣WHLPID␣", then the appropriate reference is "&WHLPID". Example:'
+related:
+- '*INCLUDE_TRANSFORM'
+- '*PARAME'
+- '*PARAMETER'
+- '*PART_COMPOSITE'
+- '*PART_MOVE'

@@ -1,0 +1,35 @@
+keyword: '*ELEMENT_MASS_PART_SET'
+source: pydyna+manual
+purpose: Define additional non-structural mass to be distributed by an area (shell) / volume (solid) or
+  mass weighted distribution to all nodes of a given part, or part set, ID. As an option, the total mass
+  can be defined and the additional non-structural mass is computed. This option applies to all part IDs
+  defined by shell, tshell and solid elements.
+cards:
+- card: '1'
+  fields:
+  - name: PSID
+    type: I
+    width: 8
+    position: 0
+    default: none
+    desc: Part set id, a unique number must be used.
+    link: '*SET_PART'
+  - name: ADDMASS
+    type: F
+    width: 16
+    position: 8
+    default: '0.0'
+    desc: Added translational mass to be distributed to nodes of PID.
+  - name: FINMASS
+    type: F
+    width: 16
+    position: 24
+    default: '0.0'
+    desc: Final translational mass of the part set ID.  The total mass of PSID is computed and subtracted
+      from the final mass of the part or part set to obtain the added translational mass, which must exceed
+      zero.  Set FINMASS to zero if ADDMASS is nonzero.  FINMASS is available in the R3 release of version
+      971.
+remarks: ''
+related:
+- '*ELEMENT_MASS'
+- '*SET_PART'

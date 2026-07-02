@@ -1,0 +1,37 @@
+keyword: '*ICFD_CONTROL_EMBEDSHELL'
+source: pydyna+manual
+purpose: This keyword allows the user to control specific options related to the use of the keyword MESH_EMBEDSHELL.
+cards:
+- card: '1'
+  fields:
+  - name: GTYPE
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Gap type. Defines the criteria for selecting a distance to build the gap between the embedded\
+      \ nodes and the newly generated :\nEQ.0:\tAutomatic and based on the surface mesh size multiplied\
+      \ by a scale factor given by DIST.Default method.\nEQ.1 : Specific gap size given by the user and\
+      \ defined by DIST"
+  - name: DIST
+    type: F
+    width: 10
+    position: 10
+    default: '0.1'
+    desc: Distance value if GTYPE=1 or scale factor value if GTYPE=0
+  - name: TPS
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Triple Point Seal. Allows to control the fluid escape through triple points\nEQ.0:\tOff\nEQ.1\
+      \ : On.The triple points of embedded shells in contact to walls or among each other are sealed and\
+      \ no flow goes through them"
+remarks: ''
+related: []

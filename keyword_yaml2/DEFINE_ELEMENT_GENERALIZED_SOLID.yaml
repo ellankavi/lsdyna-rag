@@ -1,0 +1,89 @@
+keyword: '*DEFINE_ELEMENT_GENERALIZED_SOLID'
+source: pydyna+manual
+purpose: Define a general 3D solid formulation to be used in combination with *ELEMENT_GENERALIZED_SOLID.
+  New solid element formulations may be rapidly prototyped in the input deck using this feature. All necessary
+  information, like the values of the shape functions and their derivatives at all integration points,
+  must be defined using this keyword. The example shown in Figure 16-37 illustrates this procedure by
+  prototyping an 18-noded generalized solid element with 8 integration points. The element formulation
+  ID (called ELFORM) used in this keyword needs to be greater or equal than 1000 and will be referenced
+  through *SECTION_SOLID (see Figure 18-4 in *ELEMENT_GENERALIZED_SOLID).
+cards:
+- card: '1'
+  fields:
+  - name: ELFORM
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "Element Formulation ID referenced via *SECTION_SOLID to connect\n\t*ELEMENT_GENERALIZED_SOLID\
+      \ with the appropriate solid formulation.\n\tThe chosen number needs to be greater or equal than\
+      \ 1000."
+  - name: NIP
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Number of integration points.
+  - name: NMNP
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Number of nodes for this element formulation.
+  - name: IMASS
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Option for lumping of mass matrix:\n\tEQ.0: row sum\n\tEQ.1: diagonal weighting."
+- card: '2'
+  fields:
+  - name: WI
+    type: F
+    width: 20
+    position: 0
+    default: none
+    desc: Integration weight at integration point i.
+- card: '3'
+  fields:
+  - name: NKI
+    type: F
+    width: 20
+    position: 0
+    default: none
+    desc: Value of the shape function N k evaluated at integration point i.
+  - name: DNKIDR
+    type: F
+    width: 20
+    position: 20
+    default: none
+    desc: Value of the derivative of the shape function Nk with respect to the local coordinate r at the
+      integration point i.
+  - name: DNKIDS
+    type: F
+    width: 20
+    position: 40
+    default: none
+    desc: Value of the derivative of the shape function Nk with respect to the local coordinate s at the
+      integration point i.
+  - name: DNKIDT
+    type: F
+    width: 20
+    position: 60
+    default: none
+    desc: Value of the derivative of the shape function Nk with respect to the local coordinate t at the
+      integration point i.
+remarks: '1. Post-Processing. For post-processing the use of interpolation solid elements (see *ELEMENT_INTERPOLATION_SOLID
+  and *CONSTRAINED_NODE_- INTERPOLATION) is necessary. 2. Input Order. Data input order for the NMNP nodal
+  points must correlate with the definition of the connectivity of the element in *ELEMENT_GENERAL- IZED_SOLID.
+  Example:'
+related:
+- '*CONSTRAINED_NODE'
+- '*DEFINE_EL'
+- '*ELEMENT_GENERAL'
+- '*ELEMENT_GENERALIZED_SOLID'
+- '*ELEMENT_INTERPOLATION_SOLID'
+- '*SECTION_SOLID'

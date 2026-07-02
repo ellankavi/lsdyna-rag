@@ -1,0 +1,131 @@
+keyword: '*CONTROL_DYNAMIC_RELAXATION'
+source: pydyna+manual
+purpose: Initialize stresses and deformation in a model to simulate a preload. Examples of preload include
+  load due to gravity, load due to a constant angular velocity, and load due to torquing of a bolt. After
+  the preloaded state is achieved by one of the methods described below (see field IDRFLG), the time resets
+  to zero and the normal phase of the solution automatically begins from the preloaded state.
+cards:
+- card: '1'
+  fields:
+  - name: NRCYCK
+    type: I
+    width: 10
+    position: 0
+    default: '250'
+    desc: Number of iterations between convergence checks, for dynamic relaxation option (default=250).
+  - name: DRTOL
+    type: F
+    width: 10
+    position: 10
+    default: '1.0E-03'
+    desc: Convergence tolerance for dynamic relaxation option (default=0.001).
+  - name: DRFCTR
+    type: F
+    width: 10
+    position: 20
+    default: '9.95E-01'
+    desc: Dynamic relaxation factor (default=0.995).
+  - name: DRTERM
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: 'Optional termination time for dynamic relaxation (default: infinity).'
+  - name: TSSFDR
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: 'Scale factor for computed time step during dynamic relaxation:
+
+      EQ.0.0: Value is set to SCRT defined on *CONTROL_TIMESTEP. After converging, the scale factor is
+      reset to SCRT.'
+  - name: IRELAL
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Automatic control for dynamic relaxation option.
+
+      EQ.0: not active,
+
+      EQ.1: active.'
+  - name: EDTTL
+    type: F
+    width: 10
+    position: 60
+    default: '4.0E-02'
+    desc: Convergence tolerance on automatic control of dynamic relaxation.
+  - name: IDRFLG
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '-999'
+    - '-3'
+    - '-1'
+    - '1'
+    - '2'
+    - '3'
+    - '5'
+    - '6'
+    desc: "Dynamic relaxation flag for stress initialization:\nEQ.-999: dynamic relaxation not activated\
+      \ even if specified on a load curve, see *DEFINE_CURVE,\nEQ.-3:\tdynamic relaxation is activated\
+      \ as with IDRFLG = 1, but the convergence check is made based only on the part set specified by\
+      \ DRPSET.\n  All parts are active during the dynamic relaxation phase\nEQ.-1: dynamic relaxation\
+      \ is activated and time history output is produced during dynamic relaxation,\nEQ.0: not active,\n\
+      EQ.1: dynamic relaxation is activated,\nEQ.2: initialization to a prescribed geometry.\nEQ.3 dynamic\
+      \ relaxation is activated as with IDRFLG=1, but with a part set ID for convergence checking\nEQ.5:\
+      \ initialize implicitly\nEQ.6 initialize implicity but only for the part set specified by DRPSET."
+- card: '2'
+  fields:
+  - name: DRPSET
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Part set ID for convergence checking (for IDRFLG=3 only).
+    link: '*SET_PART'
+- card: '3'
+  fields:
+  - name: NC
+    type: I
+    width: 10
+    position: 0
+    default: '100'
+    desc: Number of time steps for initializing geometry of IDRFLG = 2.
+  - name: NP
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Number of part sets specified for IDRFLG = 2.
+- card: '4'
+  fields:
+  - name: PSID
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Part set ID for IDRFLG = 2.
+  - name: VECID
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Vector ID for defining origin and axis of rotation for IDRFLG = 2.
+    link: '*DEFINE_VECTOR'
+remarks: ''
+related:
+- '*CONTROL_IM'
+- '*CONTROL_IMPLICIT_GENERAL'
+- '*CONTROL_TIMESTEP'
+- '*DATABASE_BINARY_D3DRLF'
+- '*DEFINE_CURVE'
+- '*DEFINE_VECTOR'
+- '*SET_PART'

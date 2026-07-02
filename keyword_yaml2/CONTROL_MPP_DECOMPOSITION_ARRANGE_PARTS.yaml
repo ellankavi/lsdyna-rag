@@ -1,0 +1,59 @@
+keyword: '*CONTROL_MPP_DECOMPOSITION_ARRANGE_PARTS'
+source: pydyna+manual
+purpose: Allow users to distribute certain part(s) to all processors or to isolate certain part(s) in
+  a single processor. This keyword supports multiple entries. Each entry is be processed as a separate
+  region for decomposition. When this keyword is part of an included file and the LOCAL option is given,
+  the decomposition will be done in the coordinate system of the included file, which may be different
+  from the global system if the file is included using the *INCLUDE_TRANS- FORM keyword.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID/Part set ID
+  - name: TYPE
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '10'
+    - '11'
+    - '20'
+    - '21'
+    desc: "EQ. 0: Part ID to be distributed to all processors\n1: Part Set ID to be distributed to all\
+      \ processors\n10: Part ID to be lumped into one processor\n\t11: Part Set ID to be lumped into one\
+      \ processor.\nEQ.20: Part ID to be lumped into one processor with MPP load balanced\nEQ.21: Part\
+      \ Set ID to be lumped into one processor with MPP load balanced"
+  - name: NPROC
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: 'Used only for TYPE equal to 0 or 1. Number of processors will
+
+      be used for decomposition and this Part ID/Part set ID will be
+
+      distributed to NPROC of processors.'
+  - name: FRSTP
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: 'Used only for TYPE equal to 0 or 1. Starting MPP rank ID (rank
+
+      starts from 0).'
+remarks: Since this keyword supports multiple entries, each line will be treated as a region for the decomposition.
+  Therefore, the equivalent method using a pfile will be different depending on TYPE and whether entity
+  being decomposed is a part or parts set as shown in the table below. TYPE PFILE EQUIVALENT 0 region
+  { parts PID nproc NPROC FRSTP } 1 region { partsets PSID nproc NPROC FRSTP } 10 region { parts PID lumped
+  } 11 region { partsets PSID lumped } 20 region { parts PID together } 21 region { partsets PSID together
+  }
+related:
+- '*CONTROL'
+- '*INCLUDE_TRANS'

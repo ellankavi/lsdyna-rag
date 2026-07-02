@@ -1,0 +1,27 @@
+keyword: '*CONTROL_EXPLICIT_THERMAL_BOUNDARY'
+source: pydyna+manual
+purpose: Set temperature boundaries with segment sets for an explicit finite volume thermal analysis.
+cards:
+- card: '1'
+  fields:
+  - name: PARTSET
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part set ID (See *SET_PART).
+    link: '*SET_PART'
+  - name: MMGSET
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Multi-material set ID (see *SET_MULTI-MATERIAL_GROUP_LIST)
+remarks: 1. Boundary Elements. The boundary temperatures are set at segment centers. If shells or beams
+  have all their nodes in the segment set, these elements will be considered boundary elements; the temperatures
+  at their centers will be controlled by the curve LCID.
+related:
+- '*DEFINE_CURVE'
+- '*SET_MULTI'
+- '*SET_PART'
+- '*SET_SEGMENT'

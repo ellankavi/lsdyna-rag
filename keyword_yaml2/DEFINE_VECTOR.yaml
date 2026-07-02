@@ -1,0 +1,60 @@
+keyword: '*DEFINE_VECTOR'
+source: pydyna+manual
+purpose: Define a vector by defining the coordinates of two points.
+cards:
+- card: '1'
+  fields:
+  - name: VID
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Vector ID. A unique number has to be used.
+  - name: XT
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: x-coordinate of tail of vector.
+  - name: YT
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: y-coordinate of tail of vector.
+  - name: ZT
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: z-coordinate of tail of vector.
+  - name: XH
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: x-coordinate of head of vector.
+  - name: YH
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: y-coordinate of head of vector.
+  - name: ZH
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: z-coordinate of head of vector.
+  - name: CID
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    desc: Coordinate system ID to define vector in loacal coordinate system. All coordinates, XT,YT,ZT,XH,YH,
+      and ZH are in prespect to cid. 0 gobal
+    link: '*DEFINE_COORDINATE_SYSTEM'
+remarks: 1. Numerical Inaccuracies. The coordinates should differ by a certain margin to avoid numerical
+  inaccuracies.
+related:
+- '*DEFINE_COORDINATE_SYSTEM'

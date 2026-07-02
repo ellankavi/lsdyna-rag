@@ -1,0 +1,359 @@
+keyword: '*MAT_120_RCDC'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: E
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Young's modulus.
+  - name: PR
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Poisson's ratio.
+  - name: SIGY
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Yield stress.
+  - name: N
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Exponent for Power law.This value is only used if ATYP=1 and LCSS=0.
+  - name: Q1
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Parameter q1.
+  - name: Q2
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Parameter q2.
+- card: '2'
+  fields:
+  - name: FC
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Critical void volume fraction fc.
+  - name: F0
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Initial void volume fraction f0.
+  - name: EN
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: "Mean nucleation strain En .\nGT.0.0:\tConstant value,\nLT.0.0:\tLoad curve ID = (-EN) which\
+      \ defines mean nucleation strain ε_N  as a function of element length."
+  - name: SN
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: "Standard deviation Sn of the normal distribution of En.\nGT.0.0:\tConstant value,\nLT.0.0:\t\
+      Load curve ID = (-SN) which defines standard deviation s_N of the normal distribution of ε_N as\
+      \ a function of element length."
+  - name: FN
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Void volume fraction of nucleating particles.
+  - name: ETAN
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Hardening modulus. This value is only used if ATYP=2 and LCSS=0.
+  - name: ATYP
+    type: F
+    width: 10
+    position: 60
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: 'Type of hardening.
+
+      EQ.1.0 Power law.
+
+      EQ.2.0: Linear hardening.
+
+      EQ.3.0: 8 points curve.'
+  - name: FF0
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Failure void volume fraction. This value is used if no curve is given by the points L1,FF1 -
+      L4,FF4 and LCLF=0.
+- card: '3'
+  fields:
+  - name: EPS1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Effective plastic strain values.The first point must be zero corresponding to the initial yield
+      stress. This option is only used if ATYP equal to 3. At least 2 points should be defined.These values
+      are used if ATYP=3 and LCSS=0.
+  - name: EPS2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Effective plastic strain values at point 2
+  - name: EPS3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Effective plastic strain values at point 3
+  - name: EPS4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Effective plastic strain values at point 4
+  - name: EPS5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Effective plastic strain values at point 5
+  - name: EPS6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Effective plastic strain values at point 6
+  - name: EPS7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Effective plastic strain values at point 7
+  - name: EPS8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Effective plastic strain values at point 8
+- card: '4'
+  fields:
+  - name: ES1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Corresponding yield stress values to EPS1 - EPS8. These values are used if ATYP=3 and LCSS=0.
+  - name: ES2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Corresponding yield stress values to EPS2
+  - name: ES3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Corresponding yield stress values to EPS3
+  - name: ES4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Corresponding yield stress values to EPS4
+  - name: ES5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Corresponding yield stress values to EPS5
+  - name: ES6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Corresponding yield stress values to EPS6
+  - name: ES7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Corresponding yield stress values to EPS7
+  - name: ES8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Corresponding yield stress values to EPS8
+- card: '5'
+  fields:
+  - name: L1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Element length values.These values are only used if LCLF=0.
+  - name: L2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Element length values.
+  - name: L3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Element length values.
+  - name: L4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Element length values.
+  - name: FF1
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Corresponding failure void volume fraction. These values are only used if LCLF=0.
+  - name: FF2
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Corresponding failure void volume fraction.
+  - name: FF3
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Corresponding failure void volume fraction.
+  - name: FF4
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Corresponding failure void volume fraction.
+- card: '6'
+  fields:
+  - name: LCSS
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Load curve ID defining effective stress versus effective plastic strain. ATYP is ignored with
+      this option.
+    link: '*DEFINE_CURVE'
+  - name: LCLF
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Load curve ID defining failure void volume fraction versus element length. The values L1-L4
+      and FF1-FF4 are ignored with this option.
+    link: '*DEFINE_CURVE'
+  - name: NUMINT
+    type: F
+    width: 10
+    position: 20
+    default: '1'
+    desc: Number of through thickness integration points which must fail before the element is deleted.
+- card: '7'
+  fields:
+  - name: ALPHA
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Parameter alpha. for the Rc-Dc model
+  - name: BETA
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Parameter beta. for the Rc-Dc model
+  - name: GAMMA
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Parameter gamma. for the Rc-Dc model
+  - name: D0
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Parameter D0. for the Rc-Dc model
+  - name: B
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Parameter b. for the Rc-Dc model
+  - name: LAMBDA
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Parameter lambda. for the Rc-Dc model
+  - name: DS
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Parameter Ds. for the Rc-Dc model
+  - name: L
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Characteristic element length for this material
+remarks: 'The Gurson flow function is defined as: Φ = σM 2 σY 2 + 2q1f∗cosh (3q2σH 2σY ) −1 −(q1f∗)2 =
+  0 , where σM is the equivalent von Mises stress, σY is the Yield stress, and σH is the mean hydrostatic
+  stress. The effective void volume fraction is defined as f∗(f) = ⎩{⎨ {⎧f f≤fc fc+ 1/q1 −fc fF−fc (f−fc)
+  f> fc The growth of the void volume fraction is defined as ḟ= ḟG+ ḟN , where the growth of existing
+  voids is given as: ḟG= (1 −f)ε̇kk p, and nucleation of new voids as: ḟN= Aε̇p in which A is defined
+  as A= fN SN√2π exp (−1 2 ( εp−εN SN ) 2 ) . The Rc-Dc model is described in the following. The damage
+  D is given by D= ∫ω1ω2dεp , where εp is the equivalent plastic strain, ω1 = ( 1 1 −γσm ) α is a triaxial
+  stress weighting term, and ω2 = (2 −AD)β is a asymmetric strain weighting term. In the above σm is the
+  mean stress and AD= max (S2 S3 , S2 S1 ) Fracture is initiated when the accumulation of damage is D
+  Dc > 1 , where Dc is the a critical damage given by Dc= D0(1 + b|∇D|λ) . A fracture fraction F= D−Dc
+  Ds defines the degradations of the material by the Rc-Dc model. The characteristic element length is
+  used in the calculation of ∇D. Calculation of this factor is only done for elements with a smaller element
+  length than this value.'
+related:
+- '*DEFINE_CURVE'

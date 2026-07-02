@@ -2,7 +2,7 @@ $# LS-DYNA Keyword file created by LS-PrePost(R) V4.5.4 - 04Nov2017
 $# Created on Nov-15-2017 (15:09:52)
 *KEYWORD
 *TITLE
-$#   title
+$#                                                                         title
 LS-DYNA keyword deck by LS-PrePost
 *DATABASE_NODOUT
 $#      dt    binary      lcur     ioopt   option1   option2       
@@ -13,10 +13,10 @@ $#     id1       id2       id3       id4       id5       id6       id7       id8
 *BOUNDARY_SPC_SET_BIRTH_DEATH
 $#    nsid       cid      dofx      dofy      dofz     dofrx     dofry     dofrz
          1         1         1         0         1         1         1         1
-$#   birth     death
+$#   birth     death     
        0.0       0.0
 *SET_NODE_LIST
-$#     sid       da1       da2       da3       da4    solver
+$#     sid       da1       da2       da3       da4    solver      
          1       0.0       0.0       0.0   0.0MECH
 $#    nid1      nid2      nid3      nid4      nid5      nid6      nid7      nid8
       1102      1103      1100      1101      1107      1106      1111      1110
@@ -53,10 +53,10 @@ $#    nid1      nid2      nid3      nid4      nid5      nid6      nid7      nid8
 *BOUNDARY_SPC_SET_BIRTH_DEATH
 $#    nsid       cid      dofx      dofy      dofz     dofrx     dofry     dofrz
          2         2         1         0         1         1         1         1
-$#   birth     death
+$#   birth     death     
        0.0       0.0
 *SET_NODE_LIST
-$#     sid       da1       da2       da3       da4    solver
+$#     sid       da1       da2       da3       da4    solver      
          2       0.0       0.0       0.0   0.0MECH
 $#    nid1      nid2      nid3      nid4      nid5      nid6      nid7      nid8
        370       373       372       371       377       376       381       380
@@ -93,12 +93,12 @@ $#    nid1      nid2      nid3      nid4      nid5      nid6      nid7      nid8
 *DEFINE_COORDINATE_SYSTEM
 $#     cid        xo        yo        zo        xl        yl        zl      cidl
          1   12.9374  -1.27422       4.8   17.9133  -1.76431       4.8         0
-$#      xp        yp        zp
+$#      xp        yp        zp  
    12.9374  -1.27422       6.8
 *DEFINE_COORDINATE_SYSTEM
 $#     cid        xo        yo        zo        xl        yl        zl      cidl
          2   17.9133   1.76431       4.8   21.8941   2.15638       4.8         0
-$#      xp        yp        zp
+$#      xp        yp        zp  
    17.9133   1.76431       6.8
 *ELEMENT_SOLID
 $#   eid     pid      n1      n2      n3      n4      n5      n6      n7      n8
@@ -1183,7 +1183,7 @@ $#   eid     pid      n1      n2      n3      n4      n5      n6      n7      n8
     1349       2     353     354     365     364    1800    1802    1824    1822
     1350       2    1800    1802    1824    1822    1801    1803    1825    1823
 *NODE
-$#   nid               x               y               z      tc      rc
+$#   nid               x               y               z      tc      rc  
        1            65.0    3.182053e-07             6.8       0       0
        2            64.0    3.182053e-07             6.8       0       0
        3            63.0    3.182053e-07             6.8       0       0
@@ -3010,7 +3010,7 @@ $#   nid               x               y               z      tc      rc
     1824        26.96748       -1.324827    6.199514e-08       0       0
     1825        26.86999       -2.646463    1.238409e-07       0       0
 *SET_SEGMENT
-$#     sid       da1       da2       da3       da4    solver
+$#     sid       da1       da2       da3       da4    solver      
          1       0.0       0.0       0.0   0.0MECH
 $#      n1        n2        n3        n4        a1        a2        a3        a4
       1809      1806      1784      1787       0.0       0.0       0.0       0.0
@@ -3074,7 +3074,7 @@ $#      n1        n2        n3        n4        a1        a2        a3        a4
       1803      1801      1779      1781       0.0       0.0       0.0       0.0
       1806      1807      1785      1784       0.0       0.0       0.0       0.0
 *SET_SEGMENT
-$#     sid       da1       da2       da3       da4    solver
+$#     sid       da1       da2       da3       da4    solver      
          2       0.0       0.0       0.0   0.0MECH
 $#      n1        n2        n3        n4        a1        a2        a3        a4
       1590      1591      1588      1589       0.0       0.0       0.0       0.0
@@ -3108,7 +3108,7 @@ $#      n1        n2        n3        n4        a1        a2        a3        a4
       1669      1667      1645      1647       0.0       0.0       0.0       0.0
       1671      1669      1647      1649       0.0       0.0       0.0       0.0
 *SET_SEGMENT
-$#     sid       da1       da2       da3       da4    solver
+$#     sid       da1       da2       da3       da4    solver      
          3       0.0       0.0       0.0   0.0MECH
 $#      n1        n2        n3        n4        a1        a2        a3        a4
       1431      1429      1275      1279       0.0       0.0       0.0       0.0
@@ -3292,7 +3292,7 @@ $#      n1        n2        n3        n4        a1        a2        a3        a4
       1429      1427      1271      1275       0.0       0.0       0.0       0.0
       1279      1275      1274      1278       0.0       0.0       0.0       0.0
 *SET_SEGMENT
-$#     sid       da1       da2       da3       da4    solver
+$#     sid       da1       da2       da3       da4    solver      
          4       0.0       0.0       0.0   0.0MECH
 $#      n1        n2        n3        n4        a1        a2        a3        a4
       1019      1041      1043      1021       0.0       0.0       0.0       0.0
@@ -3356,7 +3356,7 @@ $#      n1        n2        n3        n4        a1        a2        a3        a4
       1015      1037      1039      1017       0.0       0.0       0.0       0.0
       1017      1039      1041      1019       0.0       0.0       0.0       0.0
 *SET_SEGMENT
-$#     sid       da1       da2       da3       da4    solver
+$#     sid       da1       da2       da3       da4    solver      
          5       0.0       0.0       0.0   0.0MECH
 $#      n1        n2        n3        n4        a1        a2        a3        a4
        858       861       860       859       0.0       0.0       0.0       0.0
@@ -3390,7 +3390,7 @@ $#      n1        n2        n3        n4        a1        a2        a3        a4
        915       937       939       917       0.0       0.0       0.0       0.0
        917       939       941       919       0.0       0.0       0.0       0.0
 *SET_SEGMENT
-$#     sid       da1       da2       da3       da4    solver
+$#     sid       da1       da2       da3       da4    solver      
          6       0.0       0.0       0.0   0.0MECH
 $#      n1        n2        n3        n4        a1        a2        a3        a4
        509       681       683       513       0.0       0.0       0.0       0.0
@@ -3574,7 +3574,7 @@ $#      n1        n2        n3        n4        a1        a2        a3        a4
        505       679       681       509       0.0       0.0       0.0       0.0
        508       509       513       512       0.0       0.0       0.0       0.0
 *SET_SEGMENT
-$#     sid       da1       da2       da3       da4    solver
+$#     sid       da1       da2       da3       da4    solver      
          7       0.0       0.0       0.0   0.0MECH
 $#      n1        n2        n3        n4        a1        a2        a3        a4
        301       300       289       290       0.0       0.0       0.0       0.0
@@ -3638,7 +3638,7 @@ $#      n1        n2        n3        n4        a1        a2        a3        a4
        364       363       352       353       0.0       0.0       0.0       0.0
        365       364       353       354       0.0       0.0       0.0       0.0
 *SET_SEGMENT
-$#     sid       da1       da2       da3       da4    solver
+$#     sid       da1       da2       da3       da4    solver      
          8       0.0       0.0       0.0   0.0MECH
 $#      n1        n2        n3        n4        a1        a2        a3        a4
        268       267       256       257       0.0       0.0       0.0       0.0
@@ -3672,7 +3672,7 @@ $#      n1        n2        n3        n4        a1        a2        a3        a4
        265       264       253       254       0.0       0.0       0.0       0.0
        266       265       254       255       0.0       0.0       0.0       0.0
 *SET_SEGMENT
-$#     sid       da1       da2       da3       da4    solver
+$#     sid       da1       da2       da3       da4    solver      
          9       0.0       0.0       0.0   0.0MECH
 $#      n1        n2        n3        n4        a1        a2        a3        a4
         63        62         1         2       0.0       0.0       0.0       0.0

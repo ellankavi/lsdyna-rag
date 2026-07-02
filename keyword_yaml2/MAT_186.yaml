@@ -1,0 +1,140 @@
+keyword: '*MAT_186'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number or label must be specified.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: ROFLG
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag for whether density is specified per unit area or volume:\nEQ.0:\tSpecified density is\
+      \ per unit volume(default).\nEQ.1 : Specified density is per unit area for controlling the mass\
+      \ of cohesive elements with an initial volume of zero."
+  - name: INTFAIL
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: "The number of integration points required for the cohesive element to be deleted. The value\
+      \ of INTFAIL may range from 1 to 4 with 1 the recommended value.\nLT.0.0:\tEmploys a Newton - Cotes\
+      \ integration scheme and the element will be deleted when | INTFAIL | integration points have failed.\n\
+      EQ.0.0 : Employs a Newton - Cotes integration scheme and the element will not be deleted even if\
+      \ it satisfies the failure criterion.\nGT.0.0 : Employs a Gauss integration scheme and the element\
+      \ will be deleted when INTFAIL integration points have failed."
+  - name: TES
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Type of effective separation parameter (ESP).
+  - name: TSLC
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: 'Normalized traction-separation load curve ID. The curve must be normalized in both coordinates
+      and must contain at least three points: (0.0, 0.0), (lambda_0, 1.0), and (1.0, 0.0), which represents
+      the origin, the peak and the complete failure, respectively (see Figure 186.1). A platform can exist
+      in the curve like the tri-linear TSLC (see MAT_185).'
+    link: '*DEFINE_CURVE'
+  - name: GIC
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Fracture toughness / energy release rate   for mode I.
+  - name: GIIC
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Fracture toughness / energy release rate   for mode II.
+- card: '2'
+  fields:
+  - name: XMU
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Exponent that appears in the power failure criterion (TES=1.0) or the Benzeggagh-Kenane failure
+      criterion (TES=2.0). Recommended values for XMU are between 1.0 and 2.0.
+  - name: T
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Peak traction in normal direction (mode I).
+  - name: S
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Peak traction in tangential direction (mode II).
+  - name: STFSF
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Penetration stiffness multiplier for compression. Factor = (1.0+STFSF) is used to scale the
+      compressive stiffness, i.e. no scaling is done with STFSF=0.0 (recommended).
+  - name: TSLC2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: 'Normalized traction-separation load curve ID for Mode II. The curve must be normalized in both
+      coordinates and must contain at least three points: (0.0,0.0), (λ_0,1.0), and (1.0,0.0), which represents
+      the origin, the peak and the complete failure, respectively. If not specified, TSLC is used for
+      Mode II behavior as well'
+    link: '*DEFINE_CURVE'
+remarks: 'All three formulations have in common that the traction-separation behavior of this model is
+  mainly given by GI c and T for normal mode I, GII c and S for tangential mode II and an arbitrary normalized
+  traction-separation load curve for both modes (see Figure M186-1). The maximum (or failure) separations
+  are then given by: δI F= GI c ATSLC × T , δII F= GII c ATSLC × S where ATSLC is the area under the normalized
+  traction-separation curve given with TSLC. If TSLC2 is defined δI F= GI c ATSLC × T , δII F= GII c ATSLC2
+  × S Where ATSLC2 is the area under the normalized traction-separation curve given with TSLC2. First
+  and second formulation (TES = 0.0 and TES = 1.0): For mixed-mode behavior, three different formulations
+  are possible (where default TES = 0.0 with XMU = 1.0 is recommended as a first try). Here, the total
+  mixed-mode relative displacement δm is defined as δm= √δI 2 + δII 2 , where δI= δ3 is the separation
+  in normal direction (mode I) and δII= √δ1 2 + δ2 2 is the separation in tangential direction (mode II).
+  See Figure M186-2. The ultimate mixed-mode displacement δF (total failure) for the power law (TES =
+  0.0) is: δF= 1 + β2 ATSLC ⎣ ⎢⎡( T GI c) XMU + (S × β2 GII c ) XMU ⎦ ⎥⎤ − 1 XMU If TSLC2 is defined this
+  changes to: δF= (1 + β2) ⎣ ⎢⎡(ATSLC × T GI c ) XMU + (ATSLC2 × S × β2 GII c ) XMU ⎦ ⎥⎤ − 1 XMU and alternatively
+  for the Benzeggagh-Kenane law [1996] (TES = 1.0): δF= 1 + β2 ATSLC(T + S × β2) ⎣ ⎢⎡GI c+ (GII c−GI c)
+  ( S × β2 T+ S × β2) XMU ⎦ ⎥⎤ Iδ m δ II δ S T 1 β F δ traction F II δ F Iδ 1 2 3 δ Figure M186-2. Mixed
+  mode traction-separation law If TSLC2 is defined this changes to: δF= 1 + β2 ATSLC × T + ATSLC2 × S
+  × β2 ⎣ ⎢⎡GI c+ (GII c−GI c) ( ATSLC2 × S × β2 ATSLC × T+ ATSLC2 × S × β2) XMU ⎦ ⎥⎤ where β= δII/δI is
+  the "mode mixity". The larger the exponent XMU is chosen, the larger the fracture toughness in mixed-mode
+  situations will be. In this model, damage of the interface is considered, i.e. irreversible conditions
+  are enforced with loading/unloading paths coming from/pointing to the origin. This formulation is similar
+  to MAT_COHESIVE_MIXED_MODE (MAT_138), but with the arbitrary tractionseparation law TSLC. Third formulation
+  (TES = 2.0): Here, a dimensionless effective separation parameter λ is used, which grasps for the interaction
+  between relative displacements in normal (δ3 - mode I) and tangential (δ1,δ2 - mode II) directions:
+  λ= ⎷ √√ √ (δ1 δII F) 2 + (δ2 δII F) 2 + ⟨δ3 δI F⟩ 2 where the Mc-Cauley bracket is used to distinguish
+  between tension (δ3 ≥0) and compression (δ3 < 0). δI F and δII F are critical values, representing the
+  maximum separations in the interface in normal and tangential direction . For stress calculation, the
+  normalized traction-separation load curve TSLC is used: t= tmax × t̅(λ). This formulation is similar
+  to MAT_COHESIVE_TH (MAT_185), but with the arbitrary traction-separation law and a damage formulation
+  (i.e. irreversible conditions are enforced with loading/unloading paths coming from/pointing to the
+  orig'
+related:
+- '*DEFINE_CURVE'
+- '*SECTION_SHELL'
+- '*SECTION_SOLID'

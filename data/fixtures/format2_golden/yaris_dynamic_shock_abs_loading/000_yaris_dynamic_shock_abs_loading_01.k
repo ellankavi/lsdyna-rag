@@ -13,7 +13,7 @@ $ PARAMETER cards
 $ ===============
 $
 *PARAMETER
-R tend           3.0
+         R      tend       3.0
 $
 $
 $ ===========================

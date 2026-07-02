@@ -1,0 +1,176 @@
+keyword: '*ICFD_MODEL_POROUS'
+source: pydyna+manual
+purpose: Specify a porous media model.
+cards:
+- card: '1'
+  fields:
+  - name: PMMOID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Porous media model ID.
+  - name: PMID
+    type: I
+    width: 10
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    - '10'
+    - '11'
+    desc: "Porous media model type :\n\tEQ.1 : Isotropic porous media - Ergun Correlation.\n\tEQ.2 : Isotropic\
+      \ porous media - Darcy-Forchheimer model.\n\tEQ.3 : Isotropic porous media - Permeability defined\
+      \ through Pressure-Velocity Data.\n\tEQ.4 : Anisotropic porous media - Fixed local reference frame\
+      \ (See Figure 5-3).\n\tEQ.5 : Anisotropic porous media model - Moving local reference\n\tframe and\
+      \ permeability vector in local reference frame\t(\U0001D465’, \U0001D466’, \U0001D467’) defined\
+      \ by three Pressure-Velocity curves.\n\tEQ.6 : Anisotropic porous media model - Moving local reference\
+      \ frame and permeability vector constant.\n\tEQ.7: Anisotropic porous media model - Moving local\
+      \ reference\n\tframe and permeability vector constant. This model differs\n\tfrom PMID = 6 in the\
+      \ way the local reference frame is moved.\nEQ.8:\tMain parachute model to be used jointly with *MESH_EMBEDSHELL\
+      \ for the parachute surface. Similar to PMID=2. \nEQ.10:\tParachute model to be used jointly with\
+      \ * MESH_EMBEDSHELL where the fabric permeability and Forchheimer factor are computed from the Pressure\
+      \ - Velocity curves of experimental data given by a LOAD_CURVE.Similar to PMID = 3.\nEQ.11 : Parachute\
+      \ model similar to PMID = 8 but pressure gradient is directly defined by coefficients α and β as "
+- card: '2'
+  fields:
+  - name: POR
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Porosity e.
+  - name: PER/THX
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Permeability k if PMID = 1 or 2. Probe Thickness delta x if PMID = 3 or PMID = 5.
+  - name: FF/THY
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Forchheimer factor. To Be defined if PMID = 2. Probe Thickness delta y if PMID = 5.
+  - name: THZ
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Probe Thickness delta z if PMID = 5.
+  - name: PVLCIDX
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Pressure function of Velocity Load Curve ID. To be defined if PMID = 3 and PMID = 5. If PMID
+      = 5, this refers to P-V curve in global X direction..
+    link: '*DEFINE_CURVE'
+  - name: PVLCIDY
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Pressure function of Velocity Load Curve ID. To be defined if PMID = 5. This refers to P-V curve
+      in global Y direction.
+    link: '*DEFINE_CURVE'
+  - name: PVLCIDZ
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Pressure function of Velocity Load Curve ID. To be defined if PMID = 5. This refers to P-V curve
+      in global Z direction.
+    link: '*DEFINE_CURVE'
+- card: '3'
+  fields:
+  - name: KXP'
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: "Permeability vector in local reference frame (x', y', z'). To be defined in PMID = 4, 5, 6\
+      \ or 7. Those values become scale factors if\tPMID = 5."
+  - name: KYP'
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: "Permeability vector in local reference frame (x', y', z'). To be defined in PMID = 4, 5, 6\
+      \ or 7. Those values become scale factors if\tPMID = 5."
+  - name: KZP'
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: "Permeability vector in local reference frame (x', y', z'. To be defined in PMID = 4, 5, 6 or\
+      \ 7. Those values become scale factors if\tPMID = 5."
+- card: '4'
+  fields:
+  - name: P-X/PID1R
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Projection of local permeability vector x' in global reference frame(x, y, z).
+  - name: P-Y/PID2R
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Projection of local permeability vector x' in global reference frame(x, y, z).
+  - name: PROJXP-Z
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Projection of local permeability vector x' in global reference frame(x, y, z).
+  - name: PROJYP-X
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Projection of local permeability vector y' in global reference frame(x, y, z).
+  - name: PROJYP-Y
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Projection of local permeability vector y' in global reference frame(x, y, z).
+  - name: PROJYP-Z
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Projection of local permeability vector y' in global reference frame(x, y, z).
+remarks: '1. Generalized Flow Equations in a Porous Media. Let ε be the porosity and κ be the permeability
+  of the porous media. Then, ε= void volume total volume . ui, the volume averaged velocity field, can
+  then be defined in terms of the fluid velocity field, uif, as: ui= εuif . The generalized flow equations
+  of momentum and mass conservation can be expressed as: ∂ui ∂xi = 0 ρ ε[∂ui ∂t+ ∂ ∂xj ( ∂uiuj ε )] =
+  −1 ε ∂(Pε) ∂xi + μ ε( ∂2ui ∂xj∂xj ) + ρgi−Di where Di are the forces exerted on the fluid by the porous
+  matrix (see Remarks 2 and 3). x'' y'' X Y u Figure 7-3. Anisotropic porous media vectors definition
+  (PMMTYPE = 4, 5, 6, and 7). The vectors X and Y are the global axes; x′ and y′ define system for the
+  primed coordinate(x′, y′, z′). 2. Porous Forces for Isotropic Models. For the isotropic model, the porous
+  forces are a function of the matrix porosity and its permeability. For the isotropic case, three models
+  are available: a) Model 1 (Ergun correlation). Di= μui κ+ 1.75ρ|U| √150√κε3/2 ui b) Model 2 (Darcy-Forcheimer).
+  Di= μui κ+ Fερ|U| √κ ui c) Model 3. Using the ΔP−V experimental data. In this case, it is assumed that
+  the pressure-velocity curve was obtained by applying a pressure difference or pressure drop on both
+  ends of a porous slab of thickness Δx with porous properties κ and ε. It then becomes possible for the
+  solver to fit that experimental curve with a quadratic polynomial of the form ΔP(ux) = αux 2 + βux.
+  Once α and β are known, it is possible to estimate Di. 3. Anisotropic Darcy-Forcheimer Term. The anisotropic
+  (see Figure 0-1) version of the Darcy-Forcheimer term can be written as: Di= μBijμj+ Fε|U|Cijuj Bij=
+  (Kij) −1 Cij= (Kij) −1/2 Here Kij is the anisotropic permeability tensor.'
+related:
+- '*DEFINE_CURVE'
+- '*DEFINE_FUNCTION'
+- '*ICFD_DEFINE_POINT'
+- '*LOAD'
+- '*MESH_EM'
+- '*MESH_EMBEDSHELL'

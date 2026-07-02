@@ -1,0 +1,131 @@
+keyword: '*DEFINE_ALEBAG_INFLATOR'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: INFID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Inflator ID.
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: ' '
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: ' '
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: ' '
+  - name: NGAS
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: Number of Gas components
+  - name: NORIF
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: Number of point source (define below)
+  - name: LCVEL
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Load curve Id for inlet velocity. Used only for ALE phase.
+    link: '*DEFINE_CURVE'
+  - name: LCT
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Load curve ID for temperature
+    link: '*DEFINE_CURVE'
+- card: '2'
+  fields:
+  - name: LCIDM
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Load curve ID for mass flow rate
+    link: '*DEFINE_CURVE'
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 10
+    default: none
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 20
+    default: none
+  - name: MWGAS
+    type: F
+    width: 10
+    position: 30
+    default: '0'
+    desc: Molecular weight of gas components
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 40
+    default: none
+  - name: GASA
+    type: F
+    width: 10
+    position: 50
+    default: '0'
+    desc: First Coefficient of molar heat capacity at constant pressure
+  - name: GASB
+    type: F
+    width: 10
+    position: 60
+    default: '0'
+    desc: Second Coefficient of molar heat capacity at constant pressure
+  - name: GASC
+    type: F
+    width: 10
+    position: 70
+    default: '0'
+    desc: Third Coefficient of molar heat capacity at constant pressure
+- card: '3'
+  fields:
+  - name: NODEID
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Node ID defining the point source
+    link: '*NODE'
+  - name: VECID
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Vector Id defining the direction of flow at the point source
+    link: '*DEFINE_VECTOR'
+  - name: ORIFARE
+    type: F
+    width: 10
+    position: 20
+    default: '0'
+    desc: Orifice area at the point source
+remarks: ''
+related:
+- '*DEFINE_CURVE'
+- '*DEFINE_VECTOR'
+- '*NODE'

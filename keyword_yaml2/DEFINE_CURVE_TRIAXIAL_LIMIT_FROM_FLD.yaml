@@ -1,0 +1,36 @@
+keyword: '*DEFINE_CURVE_TRIAXIAL_LIMIT_FROM_FLD'
+source: pydyna+manual
+purpose: Create a stress triaxial limit curve from a given forming limit diagram (FLD) curve, which can
+  be referred to by material models utilizing a stress triaxial limit curve, such as *MAT_ADD_EROSION
+  or *MAT_260B, or by keywords, such as *CONTROL_- FORMING_ONESTEP. The conversion assumes plane stress
+  and Von-Mises yield criterion. The converted stress triaxial curve can be found in the ".o" file (a
+  scratch file from batch queue run). A related keyword is *DEFINE_CURVE_FLD_FROM_TRIAXI- AL_LIMIT.
+cards:
+- card: '1'
+  fields:
+  - name: LCID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: FLD Load curve ID to be created.
+- card: '2'
+  fields:
+  - name: A1
+    type: F
+    width: 20
+    position: 0
+    default: '0.0'
+    desc: Abscissa values. Only pairs have to be defined.
+  - name: O1
+    type: F
+    width: 20
+    position: 20
+    default: '0.0'
+    desc: Ordinate (function) values. Only pairs have to be defined.
+remarks: ''
+related:
+- '*CONTROL'
+- '*DEFINE_CURVE_FLD_FROM_TRIAXI'
+- '*MAT_260B'
+- '*MAT_ADD_EROSION'

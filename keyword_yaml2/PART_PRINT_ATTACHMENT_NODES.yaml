@@ -1,0 +1,137 @@
+keyword: '*PART_PRINT_ATTACHMENT_NODES'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: TITLE
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: Heading for the part.
+- card: '2'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID.
+  - name: SECID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Section ID defined in *SECTION section.
+    link: '*SECTION'
+  - name: MID
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Material ID defined in *MAT section.
+    link: '*MAT'
+  - name: EOSID
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: Equation of state ID defined in the *EOS section. Nonzero only for solid elements using an equation
+      of state to compute pressure.
+  - name: HGID
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: "Hourglass/bulk viscosity ID defined in *HOURGLASS section. \nEQ.0: default values are used."
+    link: '*HOURGLASS'
+  - name: GRAV
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Part initialization for gravity loading. This option initializes hydrostatic pressure in the
+      part due to gravity acting on an overburden material. This option applies to brick elements only
+      and must be used with the *LOAD_DENSITY_DEPTH option:
+
+      EQ.0: all parts initialized,
+
+      EQ.1: only current material initialized.'
+  - name: ADPOPT
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: "Indicate if this part is adapted or not. See also *CONTROL_ADAPTIVITY.\nLT.0: R-adaptive remeshing\
+      \ for 2-D solids, |ADPOPT| gives the load curve ID that defines the element size as a function of\
+      \ time.\nEQ.0:Adaptive remeshing is inactive for this part ID.\nEQ.1:\th - adaptive for 3D shells\
+      \ and for shell / solid / shell sandwich composites.\nEQ.2 : r - adaptive remeshing for 2D solids,\
+      \ 3D tetrahedrons and 3D EFG.For a more detailed description of 3D r - adaptivity, see Volume IV\
+      \ of the Keyword User’s Manual(Multiscale Solvers).\nEQ.3 : Axisymmetric r - adaptive remeshing\
+      \ for 3D solid(see Remark 6).For a more detailed description of 3D r - adaptivity, see Volume IV\
+      \ of the Keyword User’s Manual(Multiscale Solvers).\nEQ.9 : Passive h - adaptive for 3D shells.The\
+      \ elements in this part will not be split unless their neighboring elements in other parts need\
+      \ to be split more than one level."
+  - name: TMID
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    desc: 'Thermal material property identification defined in the *MAT_THERMAL section. Thermal properties
+      must be specified for all solid, shell, and thick shell parts if a thermal or coupled thermal structual/analysis
+      is being performed. Beams and discrete elements are not considered in thermal analyses.
+
+      EQ.0: defaults to MID.'
+- card: '3'
+  fields:
+  - name: PRBF
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: 'Print flag for RBDOUT and MATSUM files
+
+      EQ.0: default is taken from the keyword *CONTROL_OUTPUT
+
+      EQ.1: write data into RDBOUT file only
+
+      EQ.2: write data into MATSUM file only
+
+      EQ.3: do not write data into RBDOUT AND MATSUM files'
+- card: '4'
+  fields:
+  - name: ANSID
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: 'Attachment node set ID. This option should be used very cautiously and applies only to rigid
+      bodies. The attachment point nodes are updated each cycle whereas other nodes in the rigid body
+      are updated only in the output databases. All loads seen by the rigid body must be applied through
+      this nodal subset or directly to the center of gravity of the rigid body. If the rigid body is in
+      contact this set must include all interacting nodes.
+
+      EQ.0: All nodal updates are skipped for this rigid body. The null option can be used if the rigid
+      body is fixed in space or if the rigid body does not interact with other parts, e.g., the rigid
+      body is only used for some visual purpose (default).'
+    link: '*SET_NODE'
+remarks: ''
+related:
+- '*CONTROL_ADAPTIVITY'
+- '*CONTROL_OUTPUT'
+- '*EOS'
+- '*HOURGLASS'
+- '*LOAD_DENSITY_DEPTH'
+- '*MAT'
+- '*MAT_THERMAL'
+- '*SECTION'
+- '*SET_NODE'

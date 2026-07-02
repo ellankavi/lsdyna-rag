@@ -1,0 +1,217 @@
+keyword: '*MAT_RIGID'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: E
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Young's modulus. Reasonable values have to be chosen for contact analysis (choice of penalty).
+  - name: PR
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Poisson's ratio. Reasonable values have to be chosen for contact analysis (choice of penalty).
+  - name: N
+    type: F
+    width: 10
+    position: 40
+    default: '0'
+    desc: 'MADYMO3D (not CAL3D) coupling flag, n:
+
+      EQ.0: use normal LS-DYNA rigid body updates,
+
+      GT.0: the rigid body is coupled to MADYMO ellipsoid number n,
+
+      LT.0: the rigid body is coupled to MADYMO plane number |n|.'
+  - name: COUPLE
+    type: F
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '-1'
+    - '1'
+    - '2'
+    desc: 'Coupling option if applicable:
+
+      EQ.-1: attach VDA surface in ALIAS (defined in the eighth field) and automatically generate a mesh
+      for viewing the surface in LS-TAURUS.
+
+
+      MADYMO3D/CAL3D coupling option:
+
+      EQ.0: the undeformed geometry input to LS-DYNA corresponds to the local system for MADYMO/CAL3D.
+      The finite element mesh is input,
+
+      EQ.1: the undeformed geometry input to LS-DYNA corresponds to the global system for MADYMO/CAL3D,
+
+      EQ.2: generate a mesh for the ellipsoids and planes internally in LS-DYNA3D.'
+  - name: M
+    type: F
+    width: 10
+    position: 60
+    default: '0'
+    desc: 'MADYMO/CAL3D Coupling option flag:
+
+      EQ.0: use normal LS-DYNA rigid body updates,
+
+      EQ.m: this rigid body corresponds to MADYMO/CAL3D system number m. Rigid body updates are performed
+      by MADYMO/CAL3D.'
+  - name: ALIAS
+    type: A
+    width: 10
+    position: 70
+    default: none
+    desc: VDA surface alias name, see keyword manual Appendix I.
+- card: '2'
+  fields:
+  - name: CMO
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    options:
+    - '0.0'
+    - '-1.0'
+    - '1.0'
+    desc: "Center of mass constraint option, CMO:\nEQ.+1: constraints applied in global directions,\n\
+      EQ.0: no constraints\n EQ.-1: constraints applied in local directions (SPC constraint)."
+  - name: CON1
+    type: F/I
+    width: 10
+    position: 10
+    default: none
+    desc: "Global translational constraint:\nEQ.0: no constraints,\nEQ.1: constrained x displacement,\n\
+      EQ.2: constrained y displacement,\nEQ.3: constrained z displacement,\nEQ.4: constrained x and y\
+      \ displacements, \nEQ.5: constrained y and z displacements,\nEQ.6: constrained z and x displacements,\n\
+      EQ.7: constrained x, y, and z displacements.\n\nIf CM0=-1.0:\nDefine local coordinate system ID.\
+      \ See *DEFINE_ COORDINATE_OPTION: This coordinate system is fixed in time."
+  - name: CON2
+    type: F/I
+    width: 10
+    position: 20
+    default: none
+    desc: "Global rotational constraint:\nEQ.0: no constraints,\nEQ.1: constrained x rotation,\nEQ.2:\
+      \ constrained y rotation,\nEQ.3: constrained z rotation, \nEQ.4: constrained x and y rotations,\n\
+      EQ.5: constrained y and z rotations,\nEQ.6: constrained z and x rotations,\nEQ.7: constrained x,\
+      \ y, and z rotations.\n\nIf CM0=-1.0:\nEQ.000000 no constraint,\nEQ.100000 constrained x translation,\n\
+      EQ.010000 constrained y translation,\nEQ.001000 constrained z translation,\nEQ.000100 constrained\
+      \ x rotation,\nEQ.000010 constrained y rotation,\nEQ.000001 constrained z rotation."
+- card: '3'
+  fields:
+  - name: LCO OR A1
+    type: F/I
+    width: 10
+    position: 0
+    default: none
+    desc: 'EQ.LCO: Local coordinate system number for output. See *DEFINE_COORDINATE,
+
+      EQ.A1: Component of vector a which is fixed in the rigid body which are used for output and the
+      user defined airbag sensor subroutines.'
+  - name: A2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Component of vector a which is fixed in the rigid body which are used for output and the user
+      defined airbag sensor subroutines.
+  - name: A3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Component of vector a which is fixed in the rigid body which are used for output and the user
+      defined airbag sensor subroutines.
+  - name: V1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Component of vector v which is fixed in the rigid body which are used for output and the user
+      defined airbag sensor subroutines.
+  - name: V2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Component of vector v which is fixed in the rigid body which are used for output and the user
+      defined airbag sensor subroutines.
+  - name: V3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Component of vector v which is fixed in the rigid body which are used for output and the user
+      defined airbag sensor subroutines.
+remarks: '1. Rigid Material. The rigid material type 20 provides a convenient way of turning one or more
+  parts comprised of beams, shells, or solid elements into a rigid body. Approximating a deformable body
+  as rigid is a preferred modeling technique in many real world applications. For example, in sheet metal
+  forming problems the tooling can properly and accurately be treated as rigid. In the design of restraint
+  systems the occupant can, for the purposes of early design studies, also be treated as rigid. Elements
+  which are rigid are bypassed in the element processing and no storage is allocated for storing history
+  variables; consequently, the rigid material type is very cost efficient. 2. Parts. Two unique rigid
+  part IDs may not share common nodes unless they are merged together using the rigid body merge option.
+  A rigid body, however, may be made up of disjoint finite element meshes. LS-DYNA assumes this is the
+  case since this is a common practice in setting up tooling meshes in forming problems. All elements
+  which reference a given part ID corresponding to the rigid material should be contiguous, but this is
+  not a requirement. If two disjoint groups of elements on opposite sides of a model are modeled as rigid,
+  separate part IDs should be created for each of the contiguous element groups if each group is to move
+  independently. This requirement arises from the fact that LS-DYNA internally computes the six rigid
+  body degrees-of-freedom for each rigid body (rigid material or set of merged materials), and if disjoint
+  groups of rigid elements use the same part ID, the disjoint groups will move together as one rigid body.
+  3. Inertial Properties. Inertial properties for rigid materials may be defined in either of two ways.
+  By default, the inertial properties are calculated from the geometry of the constituent elements of
+  the rigid material and the density specified for the part ID. Alternatively, the inertial properties
+  and initial velocities for a rigid body may be directly defined, and this overrides data calculated
+  from the material property definition and nodal initial velocity definitions. 4. Contact and Material
+  Constants. Young''s modulus, E, and Poisson''s ratio, υ, are used for determining sliding interface
+  parameters if the rigid body interacts in a contact definition. Realistic values for these constants
+  should be defined since unrealistic values may contribute to numerical problems with contact. 5. Constraints.
+  Constraint directions for rigid materials (CMO equal to +1 or -1) are fixed, that is, not updated, with
+  time. To impose a constraint on a rigid body such that the constraint direction is updated as the rigid
+  body rotates, use *BOUNDARY_PRESCRIBED_MOTION_RIGID_LOCAL. We strongly advise you not to apply nodal
+  constraints, for instance, by *BOUNDARY_SPC_OPTION, to nodes of a rigid body as doing so may compromise
+  the intended constraints in the case of an explicit simulation. Such SPCs will be skipped in an implicit
+  simulation and a warning issued. If the intended constraints are not with respect to the calculated
+  center-of-mass of the rigid body, *CONSTRAINED_JOINT_OPTION may often be used to obtain the desired
+  effect. This approach typically entails defining a second rigid body which is fully constrained and
+  then defining a joint between the two rigid bodies. Another alternative for defining rigid body constraints
+  that are not with respect to the calculated center-of-mass of the rigid body is to manually specify
+  the initial center-of-mass location using *PART_INERTIA. When using *PART_INERTIA, a full set of mass
+  properties must be specified. Note that the dynamic behavior of the rigid body, however, is affected
+  by its mass properties. 6. Coupling with MADYMO. Only basic coupling is available for coupling with
+  MADYMO 5.4.1. The coupling flags (N and M) must match with SYSTEM and ELLIPSOID/PLANE in the MADYMO
+  input file and the coupling option (COUPLE) must be defined. Both basic and extended coupling are available
+  for coupling with MADYMO 6.0.1: a) Basic Coupling. The external reference number (RE) must match the
+  external reference number in the MADYMO XML input file. The coupling option (COUPLE) must be defined.
+  b) Extended Coupling. Under this option MADYMO will handle the contact between the MADYMO and LS-DYNA
+  models. The external reference number (RE) and the coupling option (COUPLE) are not needed. All coupling
+  surfaces that interface with the MADYMO models need to be defined in *CONTACT_COUPLING.'
+related:
+- '*BOUNDARY_PRE'
+- '*BOUNDARY_PRESCRIBED_MOTION_RIGID_LOCAL'
+- '*BOUNDARY_SPC_OPTION'
+- '*CONSTRAINED_JOINT_OPTION'
+- '*CONTACT_COUPLING'
+- '*DEFINE_'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE'
+- '*PART_INERTIA'

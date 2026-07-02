@@ -1,0 +1,38 @@
+keyword: '*FATIGUE_LOADSTEP'
+source: pydyna+manual
+purpose: Define load steps for fatigue analysis.
+cards:
+- card: '1'
+  fields:
+  - name: TSTART
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Start time of current load step
+  - name: TEND
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: End time of current load step
+  - name: TEXPOS
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: "Exposure time of current load step\n\tEQ.0.0:\tset to TEND-TSTART (default)."
+remarks: 1. Fatigue Calculation and Exposure Time. This keyword is applicable to time domain fatigue analysis.
+  For each fatigue load step, LS-DYNA performs a fatigue calculation only for the stress / strain history
+  extracted between TSTART and TEND. The calculated cumulative damage ratio is multiplied by a scale factor
+  (= TEXPOS / (TEND – TSTART)) to provide a cumulative damage ratio for the real load step (for exposure
+  time of TEXPOS). It is assumed that the stress / strain cycles between TSTART and TEND are a good representative
+  of the stress / strain response for the whole exposure time TEXPOS. TEXPOS defined in this Card overrides
+  the same variable defined in Card 3 in the keyword *FATIGUE_{OPTION}. 2. Multiple Load Steps. Card 1
+  can be repeated if there are multiple fatigue load steps. The cumulative damage ratios from each load
+  step are summed up to provide the final cumulative damage ratio to be saved in the binary plot database
+  d3ftg. If initial fatigue damage ratios are defined (by the keyword *INITIAL_FATIGUE_DAMAGE_RATIO),
+  they are also added to the final cumulative damage ratio.
+related:
+- '*FATIGUE'
+- '*INITIAL_FATIGUE_DAMAGE_RATIO'

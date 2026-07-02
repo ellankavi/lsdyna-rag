@@ -1,0 +1,140 @@
+keyword: '*PART_COMPOSITE_TSHELL_LONG'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: TITLE
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: Heading for the part.
+- card: '2'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID.
+  - name: ELFORM
+    type: I
+    width: 10
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '5'
+    desc: 'Element formulation:
+
+      EQ.1: one point reduced integration (default),
+
+      EQ.2: selective reduced 2x2 in plane integration.
+
+      EQ.3: assumed strain 2x2 in plane integration.
+
+      EQ.5:  assumed strain reduced integration.'
+  - name: SHRF
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: 'Shear correction factor which scales the transverse shear stress.  The shell formulations in
+      LS-DYNA, with the exception of the BCIZ and DK elements, are based on a first order shear deformation
+      theory that yields constant transverse shear strains which violates the condition of zero traction
+      on the top and bottom surfaces of the shell.  The shear correction factor is attempt to compensate
+      for this error. '
+  - name: UNUSED
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: UNUSED.
+  - name: UNUSED
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: 'UNUSED. '
+  - name: HGID
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: 'Hourglass/bulk viscosity identification defined in the *HOURGLASS Section:
+
+      EQ.0:  default values are used..'
+    link: '*HOURGLASS'
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: UNUSED.
+  - name: TSHEAR
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag for transverse shear strain distribution (see remarks 3 and 4):\n\tEQ.0: Parabolic,\n\t\
+      EQ.1: Constant through thickness"
+- card: '3'
+  fields:
+  - name: MID1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material ID of integration point i, see *MAT_? Section
+    link: '*MAT'
+  - name: THICK1
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Thickness of integration point .
+  - name: B1
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Material angle of integration point i.
+  - name: TMID1
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Thermal ID
+  - name: PLYID
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Ply ID of integration point i (for post-processing purposes)
+  - name: SHRFAC
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Transverse shear scale factor
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 60
+    default: none
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 70
+    default: none
+remarks: ''
+related:
+- '*HOURGLASS'
+- '*MAT'
+- '*MAT_'

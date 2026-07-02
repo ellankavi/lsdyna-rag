@@ -1,0 +1,90 @@
+keyword: '*EF_CONTROL'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: NPHTON
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: The base number of photons emitted per band per surface per convergence loop.  Note that NPHT
+      from *BOUNDARY_‌RADIATION_‌SET_‌EF_‌CALCULATE also effects the number of photons emitted per surface
+      per band per convergence loop
+  - name: NREFS
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: The maximum number of reflections allowed per photon before LS-DYNA issues a warning
+  - name: NWARNS
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: The maximum number of warnings allowed per surface before the run is aborted
+  - name: NLOST
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: The maximum number of lost photons allowed per surface.  Round off error often causes the loss
+      of photons, so this number ought not to be set too small (usually the default is reasonable).
+  - name: NLOOPS
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: This specifies the maximum number of convergence loops.  If the relative error obtained upon
+      the completion of a run is not within the specified tolerances, LS-DYNA will rerun the model combining
+      the results of all previous runs together with the results of the present run to obtain a more accurate
+      result.  LS-DYNA will rerun the problem NLOOPS times to achieve error margins within the specified
+      tolerances.  If the desired level of convergence is not obtained within NLOOPS iterations LS-DYNA
+      error terminates.
+  - name: ERRODEF
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Specifies that tolerance for convergence of the surface exchange fractions.  This may be overridden
+      on a surface by surface basis with the ERRMAX setting. (see *BOUNDARY_‌RADIATION_‌SET_‌EF_‌CALCULATE)
+  - name: INSEED
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: "Tells LS-DYNA how to obtain an initial seed for the Monte Carlo random number generator.\n\
+      EQ.0:\tuse date and time.\nGT.0 : use INSEED as seed.\nLT.0 : use a default seed."
+- card: '2'
+  fields:
+  - name: NPHTON
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: The base number of photons emitted per band per surface per convergence loop.  Note that NPHT
+      from *BOUNDARY_‌RADIATION_‌SET_‌EF_‌CALCULATE also effects the number of photons emitted per surface
+      per band per convergence loop
+  - name: NREFS
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: The maximum number of reflections allowed per photon before LS-DYNA issues a warning
+  - name: NWARNS
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: The maximum number of warnings allowed per surface before the run is aborted
+  - name: NLOST
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: The maximum number of lost photons allowed per surface.  Round off error often causes the loss
+      of photons, so this number ought not to be set too small (usually the default is reasonable).
+remarks: ''
+related:
+- '*BOUNDARY_'

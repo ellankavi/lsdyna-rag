@@ -1,0 +1,148 @@
+keyword: '*ALE_STRUCTURED_FSI'
+source: pydyna+manual
+purpose: Perform Fluid-Structure Interaction (FSI) between Lagrangian structures modeled by shell/solids
+  and ALE multi-material fluids using a structured ALE mesh (*ALE_STRUCTURED_MESH).
+cards:
+- card: '1'
+  fields:
+  - name: COUPID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Coupling (card) ID number.  If not defined, LS-DYNA will assign an internal coupling ID based
+      on the order of appearance in the input deck.
+  - name: TITLE
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: A description of this coupling definition (A70).
+- card: '2'
+  fields:
+  - name: LSTRSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Set ID defining a part, part set, or segment set ID of the Lagrangian structure (see *PART,
+      *SET_PART or *SET_SEGMENT).
+  - name: ALESID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Set ID defining a part or part set ID of the Structured ALE mesh (see *PART).
+  - name: LSTRSTYP
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Set type of LSTRSID:\n\tEQ.0:\tpart set ID (PSID).\n\tEQ.1:\tpart ID (PID).\n\tEQ.2:\tsegment\
+      \ set ID (SGSID)."
+  - name: ALESTYP
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Set type of ALESID:\n\tEQ.0:\tpart set ID (PSID).\n\tEQ.1:\tpart ID (PID)."
+  - name: '-'
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: -.
+  - name: '-'
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: -.
+  - name: '-'
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: -.
+  - name: MCOUP
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: "Which Multi-material(s) to be coupled (Remark 1):\n\tEQ.0:\tcouple with all multi-material\
+      \ groups,\n\tEQ.-N:\t-N is the ID of *SET_MULTI-MATERIAL_GROUP."
+- card: '3'
+  fields:
+  - name: START
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Start time for coupling.
+  - name: END
+    type: F
+    width: 10
+    position: 10
+    default: 1.0e10
+    desc: End time for coupling.
+  - name: PFAC
+    type: F/I
+    width: 10
+    position: 20
+    default: '0.1'
+    desc: "Penalty factor. PFAC is a scale factor for scaling the estimated stiffness of the interacting(coupling)\
+      \ system.It is used to compute the coupling forces to be distributed on the Lagrangian and ALE parts.\n\
+      \ GT.0:Fraction of estimated critical stiffness.\n LT.1:PFAC must be an integer, and PFAC is a load\
+      \ curve ID. The curve defines the coupling pressure on the axis as a function of the penetration\
+      \ along the axis."
+  - name: FRIC
+    type: F/I
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: "Friction Coefficient.  Friction force is evaluated as normal force multiplied by friction coefficient.\n\
+      GT.0:\tConstant friction coefficient\nEQ. - N : Variable friction coefficient; defined by a TABLE\
+      \ ID = N.The table is to look up the friction coefficient value given a pair of(coupling pressure,\
+      \ relative velocity).."
+  - name: '-'
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: -.
+  - name: FLIP
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "A Lagrangian segment will couple to fluid on only one side of the segment.The assump tion is\
+      \ segment normal points to f luids to be coupl ed. If that is not the case , set flip to 1.\n EQ.0:N\
+      \ o action.\n EQ.1:Flip the segment normal so it points to fluids to be coupled."
+remarks: 1. Multi-Material Coupling Option. MCOUP is used to specify which ALE multi-materials are to
+  be coupled. In a typical simulation we want to prevent some fluid(s) on one side of structure from penetrating
+  through to the other side. In this case, we would pick the AMMGs on one side and list them under * SET_MULTI-MATERIAL_GROUP
+  card. Coupling to all materials as activated by MCOUP = 0 is generally not recommended. LS-DYNA calculates
+  the fluid coupling interface as the surface where the sum of coupled ALE materials occupies a volume
+  fraction equal to 50%. Since MCOUP = 0 couples to all materials, the sum of all coupled ALE materials
+  is, in this case, trivially 100%. Consequently, when MCOUP = 0, there will not be a fluid interface
+  with which to track leakage.
+related:
+- '*ALE_STRUC'
+- '*ALE_STRUCTURED_MESH'
+- '*CONSTRAINED_LA'
+- '*CONSTRAINED_LAGRANGE_IN_SOLID'
+- '*PART'
+- '*SET_MULTI'
+- '*SET_PART'
+- '*SET_SEG'
+- '*SET_SEGMENT'

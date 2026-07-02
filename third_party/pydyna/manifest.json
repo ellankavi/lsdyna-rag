@@ -1,0 +1,3825 @@
+{
+    "WILDCARDS": [
+        {
+            "type": "prefix",
+            "patterns": [
+                "DEFINE",
+                "SECTION",
+                "HOURGLASS",
+                "SENSOR",
+                "SET",
+                "MAT",
+                "EOS"
+            ],
+            "generation-options": {
+                "add-option": [
+                    {
+                        "card-order": "pre/1",
+                        "title-order": 1,
+                        "cards": [
+                            {
+                                "source": "additional-cards",
+                                "card-name": "TITLE"
+                            }
+                        ],
+                        "option-name": "TITLE"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "prefix",
+            "patterns": [
+                "BOUNDARY_PRESCRIBED_MOTION"
+            ],
+            "exclusions": [
+                "BOUNDARY_PRESCRIBED_MOTION_SET_SEGMENT"
+            ],
+            "generation-options": {
+                "conditional-card": [
+                    {
+                        "func": "abs(self.dof) in [9, 10, 11] or self.vad==4",
+                        "ref": "dof_vad_conditional_card"
+                    }
+                ]
+            },
+            "labels": {
+                "dof_vad_conditional_card": 1
+            }
+        },
+        {
+            "type": "exact",
+            "patterns": [
+                "ELEMENT_SHELL_BETA",
+                "ELEMENT_SHELL_THICKNESS",
+                "ELEMENT_SHELL_MCID"
+            ],
+            "generation-options": {
+                "table-card-group": [
+                    {
+                        "refs": [
+                            "elements_card",
+                            "elements_n5_n6_n7_n8_card",
+                            "elements_n5_card"
+                        ],
+                        "overall-name": "elements"
+                    }
+                ],
+                "conditional-card": [
+                    {
+                        "func": "self.elements['n5'].any()",
+                        "ref": "elements_n5_card"
+                    }
+                ]
+            },
+            "labels": {
+                "elements_card": 0,
+                "elements_n5_n6_n7_n8_card": 1,
+                "elements_n5_card": 2
+            }
+        },
+        {
+            "type": "prefix",
+            "patterns": [
+                "BOUNDARY_PRESCRIBED_MOTION_NODE",
+                "BOUNDARY_PRESCRIBED_MOTION_SET",
+                "BOUNDARY_PRESCRIBED_MOTION_SET_SEGMENT",
+                "BOUNDARY_PRESCRIBED_MOTION_RIGID",
+                "BOUNDARY_PRESCRIBED_MOTION_RIGID_LOCAL"
+            ],
+            "exclusions": [
+                "BOUNDARY_PRESCRIBED_MOTION_SET_BOX",
+                "BOUNDARY_PRESCRIBED_MOTION_SET_EDGE_UVW",
+                "BOUNDARY_PRESCRIBED_MOTION_SET_FACE_XYZ",
+                "BOUNDARY_PRESCRIBED_MOTION_SET_LINE",
+                "BOUNDARY_PRESCRIBED_MOTION_SET_POINT_UVW",
+                "BOUNDARY_PRESCRIBED_MOTION_SET_LINE"
+            ],
+            "generation-options": {
+                "add-option": [
+                    {
+                        "card-order": "pre/2",
+                        "title-order": 1,
+                        "cards": [
+                            {
+                                "source": "additional-cards",
+                                "card-name": "ID_HEADING"
+                            }
+                        ],
+                        "option-name": "ID"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "prefix",
+            "patterns": [
+                "BOUNDARY_SPC_NODE",
+                "BOUNDARY_SPC_SET"
+            ],
+            "generation-options": {
+                "add-option": [
+                    {
+                        "card-order": "pre/2",
+                        "title-order": 1,
+                        "cards": [
+                            {
+                                "source": "additional-cards",
+                                "card-name": "ID_HEADING"
+                            }
+                        ],
+                        "option-name": "ID"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "prefix",
+            "patterns": [
+                "CONSTRAINED_NODAL_RIGID_BODY"
+            ],
+            "generation-options": {
+                "add-option": [
+                    {
+                        "card-order": "pre/1",
+                        "title-order": 1,
+                        "cards": [
+                            {
+                                "source": "additional-cards",
+                                "card-name": "TITLE"
+                            }
+                        ],
+                        "option-name": "TITLE"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "prefix",
+            "patterns": [
+                "CONTACT_FORCE_TRANSDUCER"
+            ],
+            "generation-options": {
+                "replace-card": [
+                    {
+                        "card": {
+                            "source": "additional-cards",
+                            "card-name": "BLANK"
+                        },
+                        "ref": "blank_card_1"
+                    },
+                    {
+                        "card": {
+                            "source": "additional-cards",
+                            "card-name": "BLANK"
+                        },
+                        "ref": "blank_card_2"
+                    }
+                ]
+            },
+            "labels": {
+                "blank_card_1": 1,
+                "blank_card_2": 2
+            }
+        },
+        {
+            "type": "prefix",
+            "patterns": [
+                "CONTACT_FORCE_TRANSDUCER"
+            ],
+            "generation-options": {
+                "add-option": [
+                    {
+                        "card-order": "pre/2",
+                        "title-order": 1,
+                        "cards": [
+                            {
+                                "source": "additional-cards",
+                                "card-name": "CONTACT_ID"
+                            }
+                        ],
+                        "option-name": "ID"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "prefix",
+            "patterns": [
+                "CONTACT"
+            ],
+            "exclusions": [
+                "CONTACT_ADD_WEAR",
+                "CONTACT_AUTO_MOVE",
+                "CONTACT_COUPLING",
+                "CONTACT_ENTITY",
+                "CONTACT_EXCLUDE_INTERACTION",
+                "CONTACT_FORCE_TRANSDUCER",
+                "CONTACT_GEBOND",
+                "CONTACT_GUIDED_CABLE",
+                "CONTACT_INTERIOR",
+                "CONTACT_RIGID_SURFACE",
+                "CONTACT_SPG",
+                "CONTACT_1D",
+                "CONTACT_2D"
+            ],
+            "generation-options": {
+                "add-option": [
+                    {
+                        "card-order": "pre/2",
+                        "title-order": 1,
+                        "cards": [
+                            {
+                                "source": "additional-cards",
+                                "card-name": "CONTACT_ID"
+                            }
+                        ],
+                        "option-name": "ID"
+                    },
+                    {
+                        "card-order": "pre/1",
+                        "title-order": 2,
+                        "cards": [
+                            {
+                                "source": "additional-cards",
+                                "card-name": "CONTACT_MPP_1"
+                            },
+                            {
+                                "source": "additional-cards",
+                                "card-name": "CONTACT_MPP_2"
+                            }
+                        ],
+                        "option-name": "MPP"
+                    },
+                    {
+                        "card-order": "post/1",
+                        "title-order": 0,
+                        "cards": [
+                            {
+                                "source": "additional-cards",
+                                "card-name": "CONTACT_CARD_A"
+                            }
+                        ],
+                        "option-name": "A"
+                    },
+                    {
+                        "card-order": "post/2",
+                        "title-order": 0,
+                        "cards": [
+                            {
+                                "source": "additional-cards",
+                                "card-name": "CONTACT_CARD_B"
+                            }
+                        ],
+                        "option-name": "B"
+                    },
+                    {
+                        "card-order": "post/3",
+                        "title-order": 0,
+                        "cards": [
+                            {
+                                "source": "additional-cards",
+                                "card-name": "CONTACT_CARD_C"
+                            }
+                        ],
+                        "option-name": "C"
+                    },
+                    {
+                        "card-order": "post/4",
+                        "title-order": 0,
+                        "cards": [
+                            {
+                                "source": "additional-cards",
+                                "card-name": "CONTACT_CARD_D"
+                            }
+                        ],
+                        "option-name": "D"
+                    },
+                    {
+                        "card-order": "post/5",
+                        "title-order": 0,
+                        "cards": [
+                            {
+                                "source": "additional-cards",
+                                "card-name": "CONTACT_CARD_E"
+                            }
+                        ],
+                        "option-name": "E"
+                    },
+                    {
+                        "card-order": "post/6",
+                        "title-order": 0,
+                        "cards": [
+                            {
+                                "source": "additional-cards",
+                                "card-name": "CONTACT_CARD_F"
+                            }
+                        ],
+                        "option-name": "F"
+                    },
+                    {
+                        "card-order": "post/7",
+                        "title-order": 0,
+                        "cards": [
+                            {
+                                "source": "additional-cards",
+                                "card-name": "CONTACT_CARD_G"
+                            }
+                        ],
+                        "option-name": "G"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "prefix",
+            "patterns": [
+                "RIGIDWALL_GEOMETRIC",
+                "RIGIDWALL_PLANAR"
+            ],
+            "generation-options": {
+                "skip-card": [
+                    {
+                        "ref": "id_title_card"
+                    }
+                ],
+                "add-option": [
+                    {
+                        "card-order": "pre/2",
+                        "title-order": 1,
+                        "cards": [
+                            {
+                                "source": "additional-cards",
+                                "card-name": "ID_TITLE"
+                            }
+                        ],
+                        "option-name": "ID"
+                    }
+                ]
+            },
+            "labels": {
+                "id_title_card": 0
+            }
+        }
+    ],
+    "CONSTRAINED_BEAM_IN_SOLID": {
+        "generation-options": {
+            "add-option": [
+                {
+                    "card-order": "pre/1",
+                    "title-order": 1,
+                    "cards": [
+                        {
+                            "source": "kwd-data",
+                            "keyword-name": "CONSTRAINED_BEAM_IN_SOLID",
+                            "card-index": 0
+                        }
+                    ],
+                    "option-name": "ID"
+                },
+                {
+                    "card-order": "pre/1",
+                    "title-order": 1,
+                    "cards": [
+                        {
+                            "source": "kwd-data",
+                            "keyword-name": "CONSTRAINED_BEAM_IN_SOLID",
+                            "card-index": 0
+                        }
+                    ],
+                    "option-name": "TITLE"
+                }
+            ],
+            "shared-field": [
+                {
+                    "name": "COUPID",
+                    "cards": [
+                        -2,
+                        -3
+                    ]
+                },
+                {
+                    "name": "TITLE",
+                    "cards": [
+                        -2,
+                        -3
+                    ]
+                }
+            ],
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ],
+            "override-field": [
+                {
+                    "name": "ncoup ",
+                    "new-name": "ncoup",
+                    "ref": "ncoup_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0,
+            "ncoup_card": 1
+        }
+    },
+    "DEFINE_TABLE": {
+        "generation-options": {
+            "series-card": [
+                {
+                    "name": "points",
+                    "card-size": 1,
+                    "element-width": 20,
+                    "type": "float",
+                    "help": "Interpolation points for subsequent DEFINE_CURVE keywords.",
+                    "ref": "points_card"
+                }
+            ]
+        },
+        "labels": {
+            "points_card": 1
+        }
+    },
+    "DEFINE_SENSOR_FORCE": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "sensors",
+                    "ref": "sensor_card"
+                }
+            ]
+        },
+        "labels": {
+            "sensor_card": 0
+        }
+    },
+    "DEFINE_SENSOR_FORCE_UPDATE": {
+        "generation-options": {
+            "table-card-group": [
+                {
+                    "refs": [
+                        "sensor_card",
+                        "update_card"
+                    ],
+                    "overall-name": "sensors",
+                    "key-field": "sensid"
+                }
+            ]
+        },
+        "labels": {
+            "sensor_card": 0,
+            "update_card": 1
+        }
+    },
+    "DEFINE_TABLE_2D": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "table",
+                    "ref": "table_data_card"
+                }
+            ]
+        },
+        "labels": {
+            "table_data_card": 1
+        }
+    },
+    "DEFINE_TRANSFORMATION": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "transforms",
+                    "ref": "transforms_card"
+                }
+            ]
+        },
+        "labels": {
+            "transforms_card": 1
+        }
+    },
+    "PARAMETER_PARAMETER": {
+        "generation-options": {
+            "series-card": [
+                {
+                    "name": "parameters",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "type": "struct",
+                    "struct-info": {
+                        "name": "Parameter",
+                        "fields": [
+                            {
+                                "name": "name",
+                                "type": "str"
+                            },
+                            {
+                                "name": "val",
+                                "type": "str"
+                            }
+                        ]
+                    },
+                    "help": "Parameters.",
+                    "ref": "parameters_card"
+                }
+            ]
+        },
+        "labels": {
+            "parameters_card": 0
+        }
+    },
+    "PARAMETER_LOCAL": {
+        "generation-options": {
+            "series-card": [
+                {
+                    "name": "parameters",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "type": "struct",
+                    "struct-info": {
+                        "name": "Parameter",
+                        "fields": [
+                            {
+                                "name": "name",
+                                "type": "str"
+                            },
+                            {
+                                "name": "val",
+                                "type": "str"
+                            }
+                        ]
+                    },
+                    "help": "Parameters.",
+                    "ref": "parameters_card"
+                }
+            ]
+        },
+        "labels": {
+            "parameters_card": 0
+        }
+    },
+    "PARAMETER_EXPRESSION": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "parameters",
+                    "ref": "parameters_card"
+                }
+            ]
+        },
+        "labels": {
+            "parameters_card": 0
+        }
+    },
+    "PARAMETER_EXPRESSION_LOCAL": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "parameters",
+                    "ref": "parameters_card"
+                }
+            ]
+        },
+        "labels": {
+            "parameters_card": 0
+        }
+    },
+    "INCLUDE_INCLUDE": {
+        "generation-options": {
+            "external-card-implementation": [
+                {
+                    "ref": "include_card",
+                    "card": {
+                        "source": "include_card",
+                        "card-name": "IncludeCard"
+                    },
+                    "mixin": "IncludeCardMixin"
+                }
+            ]
+        },
+        "labels": {
+            "include_card": 0
+        }
+    },
+    "INCLUDE_PATH": {
+        "generation-options": {
+            "external-card-implementation": [
+                {
+                    "ref": "include_card",
+                    "card": {
+                        "source": "include_card",
+                        "card-name": "IncludeCard"
+                    },
+                    "mixin": "IncludeCardMixin"
+                }
+            ]
+        },
+        "labels": {
+            "include_card": 0
+        }
+    },
+    "PART_PART": {
+        "generation-options": {
+            "replace-card": [
+                {
+                    "card": {
+                        "source": "additional-cards",
+                        "card-name": "HEADING"
+                    },
+                    "ref": "heading_card"
+                }
+            ],
+            "table-card-group": [
+                {
+                    "refs": [
+                        "heading_card",
+                        "part_data_card"
+                    ],
+                    "overall-name": "parts",
+                    "key-field": "pid"
+                }
+            ]
+        },
+        "labels": {
+            "heading_card": 0,
+            "part_data_card": 1
+        }
+    },
+    "HOURGLASS_HOURGLASS": {
+        "generation-options": {
+            "card-set": [
+                {
+                    "source-refs": [
+                        "hourglass_card"
+                    ],
+                    "source-options": [
+                        0
+                    ],
+                    "target-ref": "hourglass_card",
+                    "name": "HourglassCardSet"
+                }
+            ]
+        },
+        "labels": {
+            "hourglass_card": 0
+        }
+    },
+    "CONTACT_AUTOMATIC_SINGLE_SURFACE": {
+        "generation-options": {
+            "insert-card": [
+                {
+                    "before": "surface_card",
+                    "card": {
+                        "source": "additional-cards",
+                        "card-name": "CONTACT_CARD_1"
+                    },
+                    "label": "contact_card_1"
+                },
+                {
+                    "after": "contact_card_1",
+                    "card": {
+                        "source": "additional-cards",
+                        "card-name": "CONTACT_CARD_2"
+                    },
+                    "label": "contact_card_2"
+                },
+                {
+                    "after": "contact_card_2",
+                    "card": {
+                        "source": "additional-cards",
+                        "card-name": "CONTACT_CARD_3"
+                    },
+                    "label": "contact_card_3"
+                }
+            ],
+            "skip-card": [
+                {
+                    "ref": "surface_card"
+                },
+                {
+                    "ref": "friction_card"
+                },
+                {
+                    "ref": "scale_factor_card"
+                }
+            ]
+        },
+        "comment": "CONTACT_AUTOMATIC_SINGLE_SURFACE is basically defined by hand... everything is overridden.",
+        "labels": {
+            "surface_card": 0,
+            "friction_card": 1,
+            "scale_factor_card": 2
+        }
+    },
+    "CONTROL_IMPLICIT_AUTO": {
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "self.iauto == 3",
+                    "ref": "step_size_limits_card"
+                }
+            ]
+        },
+        "labels": {
+            "step_size_limits_card": 1
+        }
+    },
+    "CONTROL_IMPLICIT_EIGENVALUE": {
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "(self.eigmth in [101, 102, 111]) or (self.isolid != 0 or self.ibeam != 0 or self.ishell != 0 or self.itshell != 0 or self.mstres != 0 or self.evdump != None or self.mstrscl != 0.001)",
+                    "ref": "solid_beam_shell_options_card"
+                },
+                {
+                    "func": "self.eigmth == 101",
+                    "ref": "eigmth_101_params_card"
+                },
+                {
+                    "func": "self.eigmth == 102",
+                    "ref": "eigmth_102_params_card"
+                },
+                {
+                    "func": "self.eigmth == 111",
+                    "ref": "eigmth_111_params_card"
+                }
+            ]
+        },
+        "labels": {
+            "solid_beam_shell_options_card": 1,
+            "eigmth_101_params_card": 2,
+            "eigmth_102_params_card": 3,
+            "eigmth_111_params_card": 4
+        }
+    },
+    "CONTROL_IMPLICIT_DYNAMICS": {
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "self.alpha <= -1",
+                    "ref": "panel_orientation_card"
+                }
+            ]
+        },
+        "labels": {
+            "panel_orientation_card": 1
+        }
+    },
+    "CONTROL_IMPLICIT_SOLVER": {
+        "generation-options": {
+            "override-field": [
+                {
+                    "name": "absmem",
+                    "position": 20,
+                    "ref": "absmem_card"
+                }
+            ]
+        },
+        "labels": {
+            "absmem_card": 2
+        }
+    },
+    "CONTROL_IMPLICIT_SOLUTION": {
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "self.dnorm < 0",
+                    "ref": "tolerance_override_card"
+                }
+            ]
+        },
+        "labels": {
+            "tolerance_override_card": 2
+        }
+    },
+    "SECTION_BEAM": {
+        "labels": {
+            "main_card": 0,
+            "dimensions_card": 1,
+            "inertia_card": 2,
+            "truss_card": 3,
+            "integrated_thickness_card": 4,
+            "discrete_beam_card": 5,
+            "mat146_discrete_card": 6,
+            "discrete_dof_card": 7,
+            "spotweld_thickness_card": 8,
+            "duplicate_inertia_card": 9
+        },
+        "generation-options": {
+            "card-set": [
+                {
+                    "source-refs": [
+                        "main_card",
+                        "dimensions_card",
+                        "inertia_card",
+                        "truss_card",
+                        "integrated_thickness_card",
+                        "discrete_beam_card",
+                        "spotweld_thickness_card"
+                    ],
+                    "source-options": [0],
+                    "target-ref": "main_card",
+                    "name": "SectionBeamCardSet"
+                }
+            ],
+            "skip-card": [
+                {
+                    "ref": "mat146_discrete_card"
+                },
+                {
+                    "ref": "discrete_dof_card"
+                },
+                {
+                    "ref": "duplicate_inertia_card"
+                }
+            ],
+            "conditional-card": [
+                {
+                    "func": "self.elform in [1,11]",
+                    "ref": "dimensions_card"
+                },
+                {
+                    "func": "self.elform in [2,12,13]",
+                    "ref": "inertia_card"
+                },
+                {
+                    "func": "self.elform == 3",
+                    "ref": "truss_card"
+                },
+                {
+                    "func": "self.elform in [4,5]",
+                    "ref": "integrated_thickness_card"
+                },
+                {
+                    "func": "self.elform == 6",
+                    "ref": "discrete_beam_card"
+                },
+                {
+                    "func": "self.elform == 9",
+                    "ref": "spotweld_thickness_card"
+                }
+            ]
+        },
+        "comment": "card 6 (mat146_discrete_card) is skipped because of the condition for mat 146 - which we cannot easily check here. Maybe that can be handled in a subclass. card 7 (discrete_dof_card) is skipped because its a duplicate of card 4. card 9 (duplicate_inertia_card) is skipped because its a duplicate of card 2"
+    },
+    "COMMENT_COMMENT": {
+        "action": "generate",
+        "generation-options": {
+            "text-card": [
+                {
+                    "ref": "comment_card",
+                    "name": "comment"
+                }
+            ]
+        },
+        "labels": {
+            "comment_card": 0
+        }
+    },
+    "DEFINE_FUNCTION": {
+        "action": "generate",
+        "generation-options": {
+            "text-card": [
+                {
+                    "ref": "function_card",
+                    "name": "function"
+                }
+            ]
+        },
+        "labels": {
+            "function_card": 1
+        }
+    },
+    "ELEMENT_SOLID_ORTHO (ten nodes format)": {
+        "action": "skip"
+    },
+    "SECTION_SHELL_MISC": {
+        "action": "skip",
+        "comment": "SECTION_SHELL_MISC is handled as an option for SECTION_SHELL"
+    },
+    "SECTION_SHELL": {
+        "generation-options": {
+            "add-option": [
+                {
+                    "card-order": {"position": "main", "after": "shell_card_2"},
+                    "title-order": 1,
+                    "cards": [
+                        {
+                            "source": "kwd-data",
+                            "keyword-name": "SECTION_SHELL_MISC",
+                            "card-index": 2,
+                            "target_ref": "misc_card"
+                        }
+                    ],
+                    "option-name": "MISC"
+                }
+            ],
+            "card-set": [
+                {
+                    "source-refs": [
+                        "shell_card_1",
+                        "shell_card_2",
+                        "angle_card",
+                        "user_integration_card",
+                        "integration_points_card",
+                        "pi_card"
+                    ],
+                    "source-options": [0],
+                    "target-ref": "shell_card_1",
+                    "name": "SectionShellCardSet"
+                }
+            ],
+            "reorder-card": [
+                {
+                    "order": [
+                        0,
+                        1,
+                        4,
+                        2,
+                        3,
+                        5
+                    ]
+                }
+            ],
+            "series-card": [
+                {
+                    "name": "angle",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "length-func": "2 if self.nip == 0 else self.nip",
+                    "active-func": "self.icomp == 1",
+                    "type": "float",
+                    "help": "dynamic array of beta-i: material angle at ith-integration point.",
+                    "ref": "angle_card"
+                },
+                {
+                    "name": "pi",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "length-func": "self.lmc",
+                    "active-func": "self.elform in [101, 102, 103, 104, 105]",
+                    "type": "float",
+                    "help": "dynamic array of LMC property parameters.",
+                    "ref": "pi_card"
+                }
+            ],
+            "conditional-card": [
+                {
+                    "func": "self.elform in [101, 102, 103, 104, 105]",
+                    "ref": "user_integration_card"
+                }
+            ],
+            "table-card": [
+                {
+                    "property-name": "integration_points",
+                    "length-func": "self.nipp",
+                    "active-func": "self.elform in [101, 102, 103, 104, 105]",
+                    "ref": "integration_points_card"
+                }
+            ]
+        },
+        "comment": "a mix of conditional, variable length, and table cards, all in a card set",
+        "labels": {
+            "shell_card_1": 0,
+            "shell_card_2": 1,
+            "user_integration_card": 2,
+            "integration_points_card": 3,
+            "angle_card": 4,
+            "pi_card": 5
+        }
+    },
+    "CONTROL_MPP_DECOMPOSITION_TRANSFORMATION": {
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "not self.transformation.empty and self.transformation['type'].iloc[-1] in ['VEC3', 'C2R', 'S2R', 'MAT']",
+                    "ref": "extended_vector_card"
+                }
+            ],
+            "table-card-group": [
+                {
+                    "refs": [
+                        "transformation_card",
+                        "extended_vector_card"
+                    ],
+                    "overall-name": "transformation"
+                }
+            ]
+        },
+        "labels": {
+            "transformation_card": 0,
+            "extended_vector_card": 1
+        }
+    },
+    "CONTROL_SHELL": {
+        "generation-options": {
+            "cascading-card": [
+                {
+                    "start": 1,
+                    "end": 4
+                }
+            ]
+        }
+    },
+    "CONTROL_TIMESTEP": {
+        "alias": "CONTROL_TIME_STEP",
+        "generation-options": {
+            "cascading-card": [
+                {
+                    "start": 1,
+                    "end": 2
+                }
+            ]
+        }
+    },
+    "CONTROL_REFERENCE_CONFIGURAION": {
+        "type": "multiple",
+        "generations": [
+            {
+                "keyword": "CONTROL_REFERENCE_CONFIGURATION",
+                "source-keyword": "CONTROL_REFERENCE_CONFIGURAION"
+            }
+        ]
+    },
+    "IGA_FACE_XYZ": {
+        "generation-options": {
+            "series-card": [
+                {
+                    "name": "brid",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "type": "int",
+                    "help": "boundary representation IDs.",
+                    "ref": "brep_card"
+                }
+            ]
+        },
+        "labels": {
+            "brep_card": 1
+        }
+    },
+    "IGA_1D_BREP": {
+        "generation-options": {
+            "series-card": [
+                {
+                    "name": "eid",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "type": "int",
+                    "help": "Parametric Edge IDs.",
+                    "ref": "edge_card"
+                }
+            ]
+        },
+        "labels": {
+            "edge_card": 1
+        }
+    },
+    "IGA_1D_NURBS_UVW": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "knots",
+                    "length-func": "math.ceil((self.nr+self.pr+1)/4)",
+                    "active-func": "self.unir==0",
+                    "ref": "knot_vector_unir_eq_0_card"
+                },
+                {
+                    "property-name": "points",
+                    "length-func": "self.nr",
+                    "ref": "control_point_weight_card"
+                }
+            ],
+            "conditional-card": [
+                {
+                    "func": "self.unir!=0",
+                    "ref": "knot_vector_unir_ne_0_card"
+                }
+            ],
+            "additional-imports": [
+                {
+                    "name": "math"
+                }
+            ]
+        },
+        "labels": {
+            "knot_vector_unir_eq_0_card": 2,
+            "knot_vector_unir_ne_0_card": 3,
+            "control_point_weight_card": 4
+        }
+    },
+    "IGA_1D_NURBS_XYZ": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "knots",
+                    "length-func": "math.ceil((self.nr+self.pr+1)/4)",
+                    "active-func": "self.unir==0",
+                    "ref": "knot_vector_unir_eq_0_card"
+                },
+                {
+                    "property-name": "points",
+                    "length-func": "self.nr",
+                    "ref": "control_point_weight_card"
+                }
+            ],
+            "conditional-card": [
+                {
+                    "func": "self.unir!=0",
+                    "ref": "knot_vector_unir_ne_0_card"
+                }
+            ],
+            "additional-imports": [
+                {
+                    "name": "math"
+                }
+            ]
+        },
+        "labels": {
+            "knot_vector_unir_eq_0_card": 2,
+            "knot_vector_unir_ne_0_card": 3,
+            "control_point_weight_card": 4
+        }
+    },
+    "IGA_2D_NURBS_UVW": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "r_knots",
+                    "length-func": "math.ceil((self.nr+self.pr+1)/4)",
+                    "active-func": "self.unir==0",
+                    "ref": "r_knot_vector_unir_eq_0_card"
+                },
+                {
+                    "property-name": "s_knots",
+                    "length-func": "math.ceil((self.ns+self.ps+1)/4)",
+                    "active-func": "self.unis==0",
+                    "ref": "s_knot_vector_unis_eq_0_card"
+                },
+                {
+                    "property-name": "points",
+                    "length-func": "self.nr*self.ns",
+                    "ref": "control_point_weight_card"
+                }
+            ],
+            "conditional-card": [
+                {
+                    "func": "self.unir!=0",
+                    "ref": "r_knot_vector_unir_ne_0_card"
+                },
+                {
+                    "func": "self.unis!=0",
+                    "ref": "s_knot_vector_unis_ne_0_card"
+                }
+            ],
+            "additional-imports": [
+                {
+                    "name": "math"
+                }
+            ]
+        },
+        "labels": {
+            "r_knot_vector_unir_eq_0_card": 2,
+            "r_knot_vector_unir_ne_0_card": 3,
+            "s_knot_vector_unis_eq_0_card": 4,
+            "s_knot_vector_unis_ne_0_card": 5,
+            "control_point_weight_card": 6
+        }
+    },
+    "IGA_2D_NURBS_XYZ": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "r_knots",
+                    "length-func": "math.ceil((self.nr+self.pr+1)/4)",
+                    "active-func": "self.unir==0",
+                    "ref": "r_knot_vector_unir_eq_0_card"
+                },
+                {
+                    "property-name": "s_knots",
+                    "length-func": "math.ceil((self.ns+self.ps+1)/4)",
+                    "active-func": "self.unis==0",
+                    "ref": "s_knot_vector_unis_eq_0_card"
+                },
+                {
+                    "property-name": "points",
+                    "length-func": "self.nr*self.ns",
+                    "ref": "control_point_weight_card"
+                }
+            ],
+            "conditional-card": [
+                {
+                    "func": "self.unir!=0",
+                    "ref": "r_knot_vector_unir_ne_0_card"
+                },
+                {
+                    "func": "self.unis!=0",
+                    "ref": "s_knot_vector_unis_ne_0_card"
+                }
+            ],
+            "additional-imports": [
+                {
+                    "name": "math"
+                }
+            ]
+        },
+        "labels": {
+            "r_knot_vector_unir_eq_0_card": 2,
+            "r_knot_vector_unir_ne_0_card": 3,
+            "s_knot_vector_unis_eq_0_card": 4,
+            "s_knot_vector_unis_ne_0_card": 5,
+            "control_point_weight_card": 6
+        }
+    },
+    "SET_IGA_POINT_UVW": {
+        "generation-options": {
+            "series-card": [
+                {
+                    "name": "points",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "type": "int",
+                    "help": "Parametric point IDs.",
+                    "ref": "point_ids_card"
+                }
+            ]
+        },
+        "labels": {
+            "point_ids_card": 1
+        }
+    },
+    "SECTION_TSHELL": {
+        "classname": "SectionTShell",
+        "generation-options": {
+            "card-set": [
+                {
+                    "source-refs": [
+                        "main_card",
+                        "bi_card"
+                    ],
+                    "source-options": [0],
+                    "target-ref": "main_card",
+                    "name": "SectionTshellCardSet"
+                }
+            ],
+            "series-card": [
+                {
+                    "name": "bi",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "length-func": "self.nip",
+                    "active-func": "self.icomp == 1",
+                    "type": "float",
+                    "help": "dynamic array of beta-i: material angle at ith-integration point.",
+                    "ref": "bi_card"
+                }
+            ],
+            "add-mixin": [
+                {
+                    "source": "ansys.dyna.core.lib.mixins.section_tshell_validation",
+                    "name": "SectionTShellValidationMixin"
+                }
+            ]
+        },
+        "labels": {
+            "main_card": 0,
+            "bi_card": 1
+        }
+    },
+    "DEFINE_CONTACT_VOLUME": {
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "self.type==0",
+                    "ref": "box_type_card"
+                },
+                {
+                    "func": "self.type==1",
+                    "ref": "cylinder_type_card"
+                },
+                {
+                    "func": "self.type==2",
+                    "ref": "sphere_type_card"
+                }
+            ],
+            "shared-field": [
+                {
+                    "name": "RINNER",
+                    "cards": [
+                        2,
+                        3
+                    ]
+                },
+                {
+                    "name": "ROUTER",
+                    "cards": [
+                        2,
+                        3
+                    ]
+                }
+            ]
+        },
+        "comment": "some union properties are needed",
+        "labels": {
+            "box_type_card": 1,
+            "cylinder_type_card": 2,
+            "sphere_type_card": 3
+        }
+    },
+    "ELEMENT_BEAM_ORIENTATION": {
+        "generation-options": {
+            "table-card-group": [
+                {
+                    "refs": [
+                        "beam_card",
+                        "orientation_card"
+                    ],
+                    "overall-name": "elements"
+                }
+            ]
+        },
+        "labels": {
+            "beam_card": 0,
+            "orientation_card": 1
+        }
+    },
+    "ELEMENT_MASS_PART": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "elements",
+                    "ref": "elements_card"
+                }
+            ]
+        },
+        "labels": {
+            "elements_card": 0
+        }
+    },
+    "ELEMENT_MASS_PART_SET": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "elements",
+                    "ref": "elements_card"
+                }
+            ],
+            "add-field": [
+                {
+                    "ref": "elements_card",
+                    "fields": [
+                        {
+                            "name": "LCID",
+                            "type": "integer",
+                            "position": 40,
+                            "width": 8,
+                            "default": null,
+                            "link": 19,
+                            "help": "Optional load curve ID to scale the added mass at time = 0. The curve defines the scale factor as a function versus time and must start at unity at t=0. Applies to deformable bodies only."
+                        },
+                        {
+                            "name": "MWD",
+                            "type": "integer",
+                            "position": 48,
+                            "width": 8,
+                            "default": null,
+                            "help": "Optional flag for mass-weighted distribution. EQ.0: distributed by area (shell) / volume (solid). EQ.1: distributed by mass weighted area x density x thickness (shell) / volume x density (solid)."
+                        }
+                    ]
+                }
+            ]
+        },
+        "labels": {
+            "elements_card": 0
+        }
+    },
+    "ELEMENT_SOLID_ORTHO": {
+        "action": "manual",
+        "generation-options": {
+            "table-card-group": [
+                {
+                    "refs": [
+                        "element_card_1",
+                        "element_card_2",
+                        "element_card_3"
+                    ],
+                    "overall-name": "elements"
+                }
+            ]
+        },
+        "labels": {
+            "element_card_1": 0,
+            "element_card_2": 1,
+            "element_card_3": 2
+        }
+    },
+    "SECTION_SOLID": {
+        "generation-options": {
+            "card-set": [
+                {
+                    "source-refs": [
+                        "main_card",
+                        "user_element_card",
+                        "integration_points_card",
+                        "pi_card"
+                    ],
+                    "source-options": [0],
+                    "target-ref": "main_card",
+                    "name": "SectionSolidCardSet"
+                }
+            ],
+            "table-card": [
+                {
+                    "property-name": "integration_points",
+                    "length-func": "self.nip",
+                    "active-func": "self.nip and self.elform in [101, 102, 103, 104, 105]",
+                    "ref": "integration_points_card"
+                }
+            ],
+            "conditional-card": [
+                {
+                    "func": "self.elform in [101, 102, 103, 104, 105]",
+                    "ref": "user_element_card"
+                }
+            ],
+            "override-field": [
+                {
+                    "name": "nip",
+                    "default": 0,
+                    "ref": "user_element_card"
+                },
+                {
+                    "name": "nxdof",
+                    "default": 0,
+                    "ref": "user_element_card"
+                },
+                {
+                    "name": "lmc",
+                    "default": 0,
+                    "ref": "user_element_card"
+                },
+                {
+                    "name": "nhsv",
+                    "default": 0,
+                    "ref": "user_element_card"
+                }
+            ],
+            "series-card": [
+                {
+                    "name": "pi",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "length-func": "self.lmc",
+                    "active-func": "self.elform in [101, 102, 103, 104, 105]",
+                    "type": "float",
+                    "help": "dynamic array of LMC property parameters.",
+                    "ref": "pi_card"
+                }
+            ]
+        },
+        "labels": {
+            "main_card": 0,
+            "user_element_card": 1,
+            "integration_points_card": 2,
+            "pi_card": 3
+        }
+    },
+    "DEFINE_CURVE": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "curves",
+                    "ref": "curves_card"
+                }
+            ],
+            "add-mixin": [
+                {
+                    "source": "ansys.dyna.core.lib.mixins.curve_plotting",
+                    "name": "CurvePlottingMixin"
+                }
+            ]
+        },
+        "labels": {
+            "curves_card": 1
+        }
+    },
+    "EM_EP_CELLMODEL_TENTUSSCHER": {
+        "generation-options": {
+            "rename-property": [
+                {
+                    "ref": "constants_card",
+                    "name": "r",
+                    "property-name": "gas_constant",
+                    "description": "gas constant"
+                },
+                {
+                    "ref": "constants_card",
+                    "name": "f",
+                    "property-name": "faraday_constant",
+                    "description": "Faraday constant"
+                }
+            ]
+        },
+        "labels": {
+            "constants_card": 1
+        }
+    },
+    "MAT_NULL": {
+        "type": "multiple",
+        "generations": [
+            {
+                "keyword": "MAT_NULL",
+                "source-keyword": "MAT_NULL"
+            },
+            {
+                "keyword": "MAT_009",
+                "source-keyword": "MAT_NULL"
+            }
+        ]
+    },
+    "MAT_034": {
+        "alias": "MAT_FABRIC",
+        "generation-options": {
+            "insert-card": [
+                {
+                    "after": "card_3",
+                    "card": {
+                        "source": "additional-cards",
+                        "card-name": "MAT_FABRIC_CARD_4"
+                    },
+                    "label": "card_4"
+                }
+            ],
+            "conditional-card": [
+                {
+                    "func": "self.fvopt<0",
+                    "ref": "card_4"
+                },
+                {
+                    "func": "self.form in [4,14,-14]",
+                    "ref": "card_7"
+                },
+                {
+                    "func": "self.form==-14",
+                    "ref": "card_8"
+                }
+            ]
+        },
+        "labels": {
+            "card_1": 0,
+            "card_2": 1,
+            "card_3": 2,
+            "card_5": 3,
+            "card_6": 4,
+            "card_7": 5,
+            "card_8": 6
+        }
+    },
+    "MAT_058": {
+        "alias": "MAT_LAMINATED_COMPOSITE_FABRIC",
+        "generation-options": {
+            "override-field": [
+                {
+                    "name": "lcefs",
+                    "position": 50,
+                    "ref": "lcefs_card"
+                }
+            ]
+        },
+        "labels": {
+            "lcefs_card": 8
+        }
+    },
+    "MAT_058_SOLID": {
+        "alias": "MAT_LAMINATED_COMPOSITE_FABRIC_SOLID",
+        "generation-options": {
+            "override-field": [
+                {
+                    "name": "lcefs",
+                    "position": 50,
+                    "ref": "lcefs_card"
+                }
+            ]
+        },
+        "labels": {
+            "lcefs_card": 11
+        }
+    },
+    "MAT_077_H": {
+        "alias": "MAT_HYPERELASTIC_RUBBER",
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "self.pr and self.pr < 0",
+                    "ref": "hysteresis_card"
+                },
+                {
+                    "func": "self.n > 0",
+                    "ref": "ogden_parameters_card"
+                },
+                {
+                    "func": "self.n == 0",
+                    "ref": "mooney_rivlin_card"
+                }
+            ],
+            "table-card": [
+                {
+                    "property-name": "constants",
+                    "ref": "constants_card"
+                }
+            ]
+        },
+        "labels": {
+            "hysteresis_card": 1,
+            "ogden_parameters_card": 2,
+            "mooney_rivlin_card": 3,
+            "constants_card": 4
+        }
+    },
+    "MAT_077_O": {
+        "alias": "MAT_OGDEN_RUBBER",
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "self.pr and self.pr < 0",
+                    "ref": "hysteresis_card"
+                },
+                {
+                    "func": "self.n > 0",
+                    "ref": "ogden_parameters_card"
+                },
+                {
+                    "func": "self.n == 0 or self.n == -1",
+                    "ref": "mu_parameters_card"
+                },
+                {
+                    "func": "self.n == 0 or self.n == -1",
+                    "ref": "alpha_parameters_card"
+                }
+            ],
+            "table-card": [
+                {
+                    "property-name": "constants",
+                    "ref": "constants_card"
+                }
+            ],
+            "override-field": [
+                {
+                    "name": "n",
+                    "options": [
+                        "-1",
+                        "0",
+                        "1",
+                        "2",
+                        "3",
+                        "4",
+                        "5",
+                        "6",
+                        "7",
+                        "8"
+                    ],
+                    "ref": "n_card"
+                }
+            ]
+        },
+        "labels": {
+            "hysteresis_card": 1,
+            "ogden_parameters_card": 2,
+            "mu_parameters_card": 3,
+            "alpha_parameters_card": 4,
+            "constants_card": 5,
+            "n_card": 0
+        }
+    },
+    "MAT_MODIFIED_JOHNSON_COOK": {
+        "alias": "MAT_107"
+    },
+    "MAT_MA_MODIFIED_PIECEWISE_LINEAR_PLASTICITY_PRESTRAIN": {
+        "type": "multiple",
+        "generations": [
+            {
+                "keyword": "MAT_MODIFIED_PIECEWISE_LINEAR_PLASTICITY_PRESTRAIN",
+                "source-keyword": "MAT_MA_MODIFIED_PIECEWISE_LINEAR_PLASTICITY_PRESTRAIN"
+            }
+        ]
+    },
+    "MAT_124": {
+        "alias": "MAT_PLASTICITY_COMPRESSION_TENSION",
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "constants",
+                    "ref": "constants_card"
+                }
+            ]
+        },
+        "labels": {
+            "constants_card": 4
+        }
+    },
+    "MAT_181": {
+        "alias": "MAT_SIMPLIFIED_RUBBER/FOAM",
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "ogden_card"
+                }
+            ],
+            "table-card": [
+                {
+                    "property-name": "constants",
+                    "ref": "constants_card"
+                }
+            ]
+        },
+        "labels": {
+            "ogden_card": 2,
+            "constants_card": 4
+        }
+    },
+    "MAT_SIMPLIFIED_RUBBER/FOAM_WITH_FAILURE": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "constants",
+                    "ref": "constants_card"
+                }
+            ]
+        },
+        "labels": {
+            "constants_card": 4
+        }
+    },
+    "MAT_SIMPLIFIED_RUBBER/FOAM_LOG_LOG_INTERPOLATION": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "constants",
+                    "ref": "constants_card"
+                }
+            ]
+        },
+        "labels": {
+            "constants_card": 3
+        }
+    },
+    "MAT_SIMPLIFIED_RUBBER/FOAM_WITH_FAILURE_LOG_LOG_INTERPOLATION": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "constants",
+                    "ref": "constants_card"
+                }
+            ]
+        },
+        "labels": {
+            "constants_card": 4
+        }
+    },
+    "MAT_SIMPLIFIED_RUBBER/FOAM_LOG_LOG_INTERPOLATION_WITH_FAILURE": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "constants",
+                    "ref": "constants_card"
+                }
+            ]
+        },
+        "labels": {
+            "constants_card": 4
+        }
+    },
+    "MAT_138": {
+        "alias": "MAT_COHESIVE_MIXED_MODE",
+        "generation-options": {
+            "override-field": [
+                {
+                    "name": "roflg",
+                    "type": "integer",
+                    "default": 0,
+                    "ref": "roflg_card"
+                }
+            ]
+        },
+        "labels": {
+            "roflg_card": 0
+        }
+    },
+    "MAT_196": {
+        "alias": "MAT_GENERAL_SPRING_DISCRETE_BEAM",
+        "generation-options": {
+            "table-card-group": [
+                {
+                    "refs": [
+                        "spring_stiffness_card",
+                        "spring_damping_card"
+                    ],
+                    "overall-name": "springs"
+                }
+            ]
+        },
+        "labels": {
+            "spring_stiffness_card": 1,
+            "spring_damping_card": 2
+        }
+    },
+    "MAT_023": {
+        "alias": "MAT_TEMPERATURE_DEPENDENT_ORTHOTROPIC",
+        "generation-options": {
+            "table-card-group": [
+                {
+                    "refs": [
+                        "temperature_card_1",
+                        "temperature_card_2"
+                    ],
+                    "overall-name": "temperature_points"
+                }
+            ]
+        },
+        "labels": {
+            "temperature_card_1": 3,
+            "temperature_card_2": 4
+        }
+    },
+    "MAT_295": {
+        "alias": "MAT_ANISOTROPIC_HYPERELASTIC",
+        "generation-options": {
+            "override-field": [
+                {
+                    "name": "title",
+                    "readonly": true,
+                    "ref": "title_card"
+                },
+                {
+                    "name": "title",
+                    "readonly": true,
+                    "ref": "activation_header_card"
+                },
+                {
+                    "name": "title",
+                    "readonly": true,
+                    "ref": "actype_header_card"
+                }
+            ],
+            "rename-property": [
+                {
+                    "ref": "title_card",
+                    "name": "title",
+                    "property-name": "isotropic_title"
+                },
+                {
+                    "ref": "activation_header_card",
+                    "name": "title",
+                    "property-name": "anisotropic_title"
+                },
+                {
+                    "ref": "actype_header_card",
+                    "name": "title",
+                    "property-name": "active_title"
+                },
+                {
+                    "ref": "intype_1_k_card",
+                    "name": "k1",
+                    "property-name": "coupling_k1"
+                },
+                {
+                    "ref": "intype_1_k_card",
+                    "name": "k2",
+                    "property-name": "coupling_k2"
+                },
+                {
+                    "ref": "fiber_vector_card",
+                    "name": "beta",
+                    "property-name": "material_angle_beta"
+                }
+            ],
+            "conditional-card": [
+                {
+                    "func": "self.itype and abs(self.itype) == 1",
+                    "ref": "ogden_mu_card"
+                },
+                {
+                    "func": "self.itype and abs(self.itype) == 1",
+                    "ref": "ogden_alpha_card"
+                },
+                {
+                    "func": "self.itype and abs(self.itype) == 2",
+                    "ref": "polynomial_c_card"
+                },
+                {
+                    "func": "self.itype and abs(self.itype) == 3",
+                    "ref": "yeoh_k_card"
+                },
+                {
+                    "func": "self.atype and abs(self.atype) == 1",
+                    "ref": "activation_header_card"
+                },
+                {
+                    "func": "self.atype and abs(self.atype) == 1 and self.intype == 1",
+                    "ref": "intype_1_k_card"
+                },
+                {
+                    "func": "self.atype and abs(self.atype) == 1 and self.actype in [1,2,3,4,5]",
+                    "ref": "actype_header_card"
+                },
+                {
+                    "func": "self.atype and abs(self.atype) == 1 and self.actype in [1,2]",
+                    "ref": "actype_1_2_calcium_card"
+                },
+                {
+                    "func": "self.atype and abs(self.atype) == 1 and self.actype == 1",
+                    "ref": "actype_1_kinetics_card"
+                },
+                {
+                    "func": "self.atype and abs(self.atype) == 1 and self.actype == 2",
+                    "ref": "actype_2_kinetics_card"
+                },
+                {
+                    "func": "self.atype and abs(self.atype) == 1 and self.actype == 3",
+                    "ref": "actype_3_calcium_card"
+                },
+                {
+                    "func": "self.atype and abs(self.atype) == 1 and self.actype == 4",
+                    "ref": "actype_4_calcium_card"
+                },
+                {
+                    "func": "self.atype and abs(self.atype) == 1 and self.actype == 4",
+                    "ref": "actype_4_kinetics_card"
+                },
+                {
+                    "func": "self.atype and abs(self.atype) == 1 and self.actype == 5",
+                    "ref": "actype_5_ids_card"
+                },
+                {
+                    "func": "self.atype and abs(self.atype) == 1",
+                    "ref": "fiber_position_card"
+                },
+                {
+                    "func": "self.atype and abs(self.atype) == 1",
+                    "ref": "fiber_vector_card"
+                }
+            ],
+            "card-set": [
+                {
+                    "source-refs": [
+                        "fiber_header_card",
+                        "fiber_type1_card",
+                        "fiber_type2_card"
+                    ],
+                    "target-ref": "fiber_header_card",
+                    "name": "FiberFamily",
+                    "length-func": "self.nf or 0",
+                    "active-func": "self.atype and abs(self.atype) == 1",
+                    "items-name": "fiber_families",
+                    "discriminator": {
+                        "field": "ftype",
+                        "cards-with-field": [
+                            1,
+                            2
+                        ]
+                    },
+                    "internal-conditionals": [
+                        {
+                            "index": 1,
+                            "func": "self.ftype == 1"
+                        },
+                        {
+                            "index": 2,
+                            "func": "self.ftype == 2"
+                        }
+                    ],
+                    "shared-fields": [
+                        {
+                            "name": "ftype",
+                            "card-indices": [
+                                1,
+                                2
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "shared-field": [
+                {
+                    "name": "ETA",
+                    "cards": [
+                        12,
+                        13,
+                        15
+                    ]
+                },
+                {
+                    "name": "F",
+                    "cards": [
+                        13,
+                        14
+                    ]
+                },
+                {
+                    "name": "SIGMAX",
+                    "cards": [
+                        13,
+                        14
+                    ]
+                },
+                {
+                    "name": "N",
+                    "cards": [
+                        10,
+                        13,
+                        14
+                    ]
+                },
+                {
+                    "name": "CA2ION50",
+                    "cards": [
+                        13,
+                        14
+                    ]
+                },
+                {
+                    "name": "CA2ION",
+                    "cards": [
+                        10,
+                        13
+                    ]
+                },
+                {
+                    "name": "T0",
+                    "cards": [
+                        10,
+                        13,
+                        14
+                    ]
+                },
+                {
+                    "name": "L",
+                    "cards": [
+                        11,
+                        12,
+                        13,
+                        15
+                    ]
+                }
+            ]
+        },
+        "comment": "union properties (issue #34), ftype there makes the lambdas work in the duplicate card entries",
+        "labels": {
+            "ogden_mu_card": 2,
+            "ogden_alpha_card": 3,
+            "polynomial_c_card": 4,
+            "yeoh_k_card": 5,
+            "activation_header_card": 6,
+            "fiber_header_card": 7,
+            "fiber_type1_card": 8,
+            "fiber_type2_card": 9,
+            "intype_1_k_card": 10,
+            "actype_header_card": 11,
+            "actype_1_2_calcium_card": 12,
+            "actype_1_kinetics_card": 13,
+            "actype_2_kinetics_card": 14,
+            "actype_3_calcium_card": 15,
+            "actype_4_calcium_card": 16,
+            "actype_4_kinetics_card": 17,
+            "actype_5_ids_card": 18,
+            "fiber_position_card": 19,
+            "fiber_vector_card": 20,
+            "title_card": 1
+        }
+    },
+    "ALE_COUPLING_NODAL_CONSTRAINT": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "ALE_STRUCTURED_MESH_CONTROL_POINTS": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "control_points",
+                    "ref": "control_points_card"
+                }
+            ]
+        },
+        "labels": {
+            "control_points_card": 1
+        }
+    },
+    "LOAD_SEGMENT": {
+        "type": "multiple",
+        "generations": [
+            {
+                "keyword": "LOAD_SEGMENT",
+                "generation-options": {
+                    "skip-card": [
+                        {
+                            "ref": "id_title_card"
+                        }
+                    ]
+                },
+                "labels": {
+                    "id_title_card": 0
+                }
+            },
+            {
+                "keyword": "LOAD_SEGMENT_ID",
+                "source-keyword": "LOAD_SEGMENT"
+            }
+        ]
+    },
+    "LOAD_SEGMENT_SET": {
+        "type": "multiple",
+        "generations": [
+            {
+                "keyword": "LOAD_SEGMENT_SET",
+                "generation-options": {
+                    "skip-card": [
+                        {
+                            "ref": "id_title_card"
+                        }
+                    ]
+                },
+                "labels": {
+                    "id_title_card": 0
+                }
+            },
+            {
+                "keyword": "LOAD_SEGMENT_SET_ID",
+                "source-keyword": "LOAD_SEGMENT_SET"
+            }
+        ]
+    },
+    "AIRBAG_ADIABATIC_GAS_MODEL": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_FLUID_AND_GAS": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_HYBRID": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_HYBRID_JETTING": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_HYBRID_JETTING_CM": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_HYBRID_CHEMKIN": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_LINEAR_FLUID": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_LOAD_CURVE": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_PARTICLE": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ],
+            "conditional-card": [
+                {
+                    "func": "self._cards[2].has_nondefault_values()",
+                    "ref": "tstop_card"
+                },
+                {
+                    "func": "self._cards[3].has_nondefault_values()",
+                    "ref": "sfiair4_card"
+                },
+                {
+                    "func": "self.unit == 3",
+                    "ref": "unit_conversion_card"
+                }
+            ],
+            "table-card-group": [
+                {
+                    "refs": [
+                        "uniform_pressure_card",
+                        "part_data_card"
+                    ],
+                    "overall-name": "parts_data",
+                    "length-func": "self.npdata or 0"
+                }
+            ],
+            "table-card": [
+                {
+                    "property-name": "vents",
+                    "length-func": "self.nvent or 0",
+                    "ref": "vent_card"
+                },
+                {
+                    "property-name": "gas_components",
+                    "length-func": "self.ngas or 0",
+                    "ref": "gas_component_card"
+                },
+                {
+                    "property-name": "orifices",
+                    "length-func": "self.norif or 0",
+                    "ref": "orifice_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0,
+            "tstop_card": 3,
+            "sfiair4_card": 4,
+            "unit_conversion_card": 5,
+            "uniform_pressure_card": 7,
+            "part_data_card": 8,
+            "vent_card": 9,
+            "gas_component_card": 11,
+            "orifice_card": 12
+        }
+    },
+    "AIRBAG_PARTICLE_DECOMPOSITION": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_PARTICLE_DECOMPOSITION_INFLATION": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_PARTICLE_DECOMPOSITION_INFLATION_SEGMENT": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_PARTICLE_DECOMPOSITION_MOLEFRACTION": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_PARTICLE_DECOMPOSITION_MOLEFRACTION_SEGMENT": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_PARTICLE_DECOMPOSITION_SEGMENT": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_PARTICLE_INFLATION": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_PARTICLE_INFLATION_SEGMENT": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_PARTICLE_MOLEFRACTION": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_PARTICLE_MOLEFRACTION_SEGMENT": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_SIMPLE_AIRBAG_MODEL": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_SIMPLE_PRESSURE_VOLUME": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_WANG_NEFSKE": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_WANG_NEFSKE_POP": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_WANG_NEFSKE_JETTING": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_WANG_NEFSKE_JETTING_CM": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_WANG_NEFSKE_JETTING_POP": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_WANG_NEFSKE_JETTING_POP_CM": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_WANG_NEFSKE_MULTIPLE_JETTING": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_WANG_NEFSKE_MULTIPLE_JETTING_CM": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_WANG_NEFSKE_MULTIPLE_JETTING_POP": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "AIRBAG_WANG_NEFSKE_MULTIPLE_JETTING_POP_CM": {
+        "generation-options": {
+            "skip-card": [
+                {
+                    "ref": "id_title_card"
+                }
+            ]
+        },
+        "labels": {
+            "id_title_card": 0
+        }
+    },
+    "INITIAL_STRAIN_SHELL": {
+        "generation-options": {
+            "insert-card": [
+                {
+                    "after": "strain_card_1",
+                    "card": {
+                        "source": "additional-cards",
+                        "card-name": "INITIAL_STRAIN_SHELL_LARGE"
+                    },
+                    "label": "large_strain_card"
+                },
+                {
+                    "after": "large_strain_card",
+                    "card": {
+                        "source": "additional-cards",
+                        "card-name": "INITIAL_STRAIN_SHELL_LARGE_CARD2"
+                    },
+                    "label": "large_strain_card_2"
+                }
+            ],
+            "card-set": [
+                {
+                    "source-refs": [
+                        "strain_card_1"
+                    ],
+                    "target-ref": "strain_card_1",
+                    "target-name": "InitialStrainShellCardSet",
+                    "name": "InitialStrainShellLargeCardSet",
+                    "length-func": "self.nplane * self.nthick if (self.nplane and self.nthick) else 2",
+                    "active-func": "self.large == None or self.large == 0",
+                    "item-name": "strain",
+                    "items-name": "strains"
+                },
+                {
+                    "source-refs": [
+                        "large_strain_card",
+                        "large_strain_card_2"
+                    ],
+                    "target-ref": "large_strain_card",
+                    "target-name": "InitialStrainShellCardSet",
+                    "name": "InitialStrainShellLargeCardSetLarge",
+                    "length-func": "self.nplane * self.nthick if (self.nplane and self.nthick) else 2",
+                    "active-func": "self.large == 1",
+                    "item-name": "large_strain",
+                    "items-name": "large_strains"
+                },
+                {
+                    "source-refs": [
+                        "strain_card_0"
+                    ],
+                    "target-ref": "strain_card_0",
+                    "name": "InitialStrainShellCardSet"
+                }
+            ]
+        },
+        "labels": {
+            "strain_card_0": 0,
+            "strain_card_1": 1
+        }
+    },
+    "INITIAL_STRESS_SHELL": {
+        "generation-options": {
+            "insert-card": [
+                {
+                    "after": "hisv_card",
+                    "card": {
+                        "source": "additional-cards",
+                        "card-name": "INITIAL_STRESS_SHELL_LARGE_CARD1"
+                    },
+                    "label": "large_stress_card_1"
+                },
+                {
+                    "after": "large_stress_card_1",
+                    "card": {
+                        "source": "additional-cards",
+                        "card-name": "INITIAL_STRESS_SHELL_LARGE_CARD2"
+                    },
+                    "label": "large_stress_card_2"
+                },
+                {
+                    "after": "large_stress_card_2",
+                    "card": {
+                        "source": "additional-cards",
+                        "card-name": "INITIAL_STRESS_SHELL_LARGE_HISV"
+                    },
+                    "label": "large_hisv_card"
+                }
+            ],
+            "card-set": [
+                {
+                    "source-refs": [
+                        "stress_card",
+                        "hisv_card"
+                    ],
+                    "target-ref": "stress_card",
+                    "target-name": "InitialStressShellCardSet",
+                    "name": "InitialStressShellThicknessLargeCardSet",
+                    "length-func": "self.nplane * self.nthick if (self.nplane and self.nthick) else 2",
+                    "active-func": "self.large == None or self.large == 0",
+                    "item-name": "set",
+                    "items-name": "sets"
+                },
+                {
+                    "source-refs": [
+                        "large_stress_card_1",
+                        "large_stress_card_2",
+                        "large_hisv_card"
+                    ],
+                    "target-ref": "hisv_card",
+                    "target-name": "InitialStressShellCardSet",
+                    "name": "InitialStressShellThicknessLargeCardSetLarge",
+                    "length-func": "self.nplane * self.nthick if (self.nplane and self.nthick) else 2",
+                    "active-func": "self.large == 1",
+                    "item-name": "large_set",
+                    "items-name": "large_sets"
+                },
+                {
+                    "source-refs": [
+                        "element_card"
+                    ],
+                    "target-ref": "element_card",
+                    "name": "InitialStressShellCardSet"
+                }
+            ],
+            "series-card": [
+                {
+                    "name": "hisv",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "type": "float",
+                    "help": "dynamic array of history variables",
+                    "length-func": "self.parent.nhisv",
+                    "active-func": "self.parent.large == None or self.parent.large == 0",
+                    "ref": "hisv_card"
+                },
+                {
+                    "name": "hisv",
+                    "card-size": 5,
+                    "element-width": 20,
+                    "type": "float",
+                    "help": "dynamic array of history variables",
+                    "length-func": "self.parent.nhisv",
+                    "active-func": "self.parent.large == 1",
+                    "ref": "large_hisv_card"
+                }
+            ]
+        },
+        "labels": {
+            "hisv_card": 2,
+            "element_card": 0,
+            "stress_card": 1
+        }
+    },
+    "INITIAL_TEMPERATURE_NODE": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "nodes",
+                    "ref": "nodes_card"
+                }
+            ]
+        },
+        "labels": {
+            "nodes_card": 0
+        }
+    },
+    "INITIAL_TEMPERATURE_SET": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "sets",
+                    "ref": "sets_card"
+                }
+            ]
+        },
+        "labels": {
+            "sets_card": 0
+        }
+    },
+    "ELEMENT_SHELL": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "elements",
+                    "ref": "elements_card"
+                }
+            ]
+        },
+        "labels": {
+            "elements_card": 0
+        }
+    },
+    "ELEMENT_TSHELL": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "elements",
+                    "ref": "elements_card"
+                }
+            ]
+        },
+        "labels": {
+            "elements_card": 0
+        }
+    },
+    "ELEMENT_SOLID": {
+        "action": "manual",
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "elements",
+                    "ref": "elements_card"
+                }
+            ]
+        },
+        "labels": {
+            "elements_card": 0
+        }
+    },
+    "NODE_NODE": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "nodes",
+                    "ref": "nodes_card"
+                }
+            ]
+        },
+        "labels": {
+            "nodes_card": 0
+        }
+    },
+    "SET_SEGMENT": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "segments",
+                    "ref": "segments_card"
+                }
+            ]
+        },
+        "labels": {
+            "segments_card": 1
+        }
+    },
+    "DEFINE_SD_ORIENTATION": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "vectors",
+                    "ref": "vectors_card"
+                }
+            ]
+        },
+        "labels": {
+            "vectors_card": 0
+        }
+    },
+    "ELEMENT_BEAM": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "elements",
+                    "ref": "elements_card"
+                }
+            ]
+        },
+        "labels": {
+            "elements_card": 0
+        }
+    },
+    "ELEMENT_DISCRETE": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "elements",
+                    "ref": "elements_card"
+                }
+            ]
+        },
+        "labels": {
+            "elements_card": 0
+        }
+    },
+    "BOUNDARY_SPC_NODE": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "nodes",
+                    "ref": "nodes_card"
+                }
+            ]
+        },
+        "labels": {
+            "nodes_card": 0
+        }
+    },
+    "DATABASE_BINARY_D3DUMP": {
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "self._cards[1].has_nondefault_values()",
+                    "ref": "ioopt_card"
+                }
+            ]
+        },
+        "labels": {
+            "ioopt_card": 1
+        }
+    },
+    "DATABASE_BINARY_D3PART": {
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "self._cards[1].has_nondefault_values()",
+                    "ref": "d3part_card"
+                }
+            ]
+        },
+        "labels": {
+            "d3part_card": 1
+        }
+    },
+    "DATABASE_BINARY_D3PLOT": {
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "self._cards[1].has_nondefault_values()",
+                    "ref": "d3plot_card"
+                }
+            ]
+        },
+        "labels": {
+            "d3plot_card": 1
+        }
+    },
+    "DATABASE_BINARY_INTFOR": {
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "self._cards[1].has_nondefault_values()",
+                    "ref": "ioopt_card"
+                }
+            ]
+        },
+        "labels": {
+            "ioopt_card": 1
+        }
+    },
+    "DATABASE_CROSS_SECTION_SET": {
+        "generation-options": {
+             "add-option": [
+                {
+                    "card-order": "pre/1",
+                    "title-order": 1,
+                    "cards": [
+                        {
+                            "source": "additional-cards",
+                            "card-name": "CROSS_SECTION_ID"
+                        }
+                    ],
+                    "option-name": "ID"
+                }
+            ],
+            "skip-card": [
+                {
+                    "ref": "heading_card"
+                }
+            ]
+        },
+        "labels": {
+            "heading_card": 0
+        }
+    },
+    "DATABASE_CROSS_SECTION_PLANE": {
+        "generation-options": {
+             "add-option": [
+                {
+                    "card-order": "pre/1",
+                    "title-order": 1,
+                    "cards": [
+                        {
+                            "source": "additional-cards",
+                            "card-name": "CROSS_SECTION_ID"
+                        }
+                    ],
+                    "option-name": "ID"
+                }
+            ],
+            "skip-card": [
+                {
+                    "ref": "heading_card"
+                }
+            ]
+        },
+        "labels": {
+            "heading_card": 0
+        }
+    },
+    "SET_NODE_ADD": {
+        "generation-options": {
+            "series-card": [
+                {
+                    "name": "nodes",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "type": "int",
+                    "help": "dynamic array of node ids.",
+                    "ref": "nodes_card"
+                }
+            ]
+        },
+        "labels": {
+            "nodes_card": 1
+        }
+    },
+    "INITIAL_VELOCITY": {
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "self.nsidex > 0",
+                    "ref": "extended_velocity_card"
+                }
+            ]
+        },
+        "labels": {
+            "extended_velocity_card": 2
+        }
+    },
+    "SET_NODE_INTERSECT": {
+        "generation-options": {
+            "series-card": [
+                {
+                    "name": "nodes",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "type": "int",
+                    "help": "dynamic array of node ids.",
+                    "ref": "nodes_card"
+                }
+            ]
+        },
+        "labels": {
+            "nodes_card": 1
+        }
+    },
+    "SET_NODE_LIST": {
+        "alias": "SET_NODE",
+        "generation-options": {
+            "series-card": [
+                {
+                    "name": "nodes",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "type": "int",
+                    "help": "dynamic array of node ids.",
+                    "ref": "nodes_card"
+                }
+            ]
+        },
+        "labels": {
+            "nodes_card": 1
+        }
+    },
+    "SET_SEGMENT_ADD": {
+        "generation-options": {
+            "series-card": [
+                {
+                    "name": "sets",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "type": "int",
+                    "help": "dynamic array of set segment ids.",
+                    "ref": "sets_card"
+                }
+            ]
+        },
+        "labels": {
+            "sets_card": 1
+        }
+    },
+    "SET_PART_ADD": {
+        "generation-options": {
+            "series-card": [
+                {
+                    "name": "parts",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "type": "int",
+                    "help": "dynamic array of part set ids.",
+                    "ref": "parts_card"
+                }
+            ]
+        },
+        "labels": {
+            "parts_card": 1
+        }
+    },
+    "SET_PART": {
+        "generation-options": {
+            "series-card": [
+                {
+                    "name": "parts",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "type": "int",
+                    "help": "dynamic array of part ids.",
+                    "ref": "parts_card"
+                }
+            ]
+        },
+        "labels": {
+            "parts_card": 1
+        }
+    },
+    "SET_PART_LIST": {
+        "generation-options": {
+            "series-card": [
+                {
+                    "name": "parts",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "type": "int",
+                    "help": "dynamic array of part ids.",
+                    "ref": "parts_card"
+                }
+            ]
+        },
+        "labels": {
+            "parts_card": 1
+        }
+    },
+    "SET_PART_LIST_COLLECT": {
+        "generation-options": {
+            "series-card": [
+                {
+                    "name": "parts",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "type": "int",
+                    "help": "dynamic array of part ids.",
+                    "ref": "parts_card"
+                }
+            ]
+        },
+        "labels": {
+            "parts_card": 1
+        }
+    },
+    "SET_PART_LIST_GENERATE": {
+        "generation-options": {
+            "series-card": [
+                {
+                    "name": "block_ranges",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "type": "struct",
+                    "struct-info": {
+                        "name": "BlockRange",
+                        "fields": [
+                            {
+                                "name": "bbeg",
+                                "type": "int"
+                            },
+                            {
+                                "name": "bend",
+                                "type": "int"
+                            }
+                        ]
+                    },
+                    "help": "Block ranges.",
+                    "ref": "block_ranges_card"
+                }
+            ]
+        },
+        "labels": {
+            "block_ranges_card": 1
+        }
+    },
+    "SET_BEAM": {
+        "generation-options": {
+            "series-card": [
+                {
+                    "name": "element",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "type": "int",
+                    "help": "dynamic array of beam element ids.",
+                    "ref": "element_card"
+                }
+            ]
+        },
+        "labels": {
+            "element_card": 1
+        }
+    },
+    "SET_BEAM_ADD": {
+        "generation-options": {
+            "series-card": [
+                {
+                    "name": "beams",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "type": "int",
+                    "help": "dynamic array of beam set ids.",
+                    "ref": "beams_card"
+                }
+            ]
+        },
+        "labels": {
+            "beams_card": 1
+        }
+    },
+    "SET_BEAM_INTERSECT": {
+        "generation-options": {
+            "series-card": [
+                {
+                    "name": "beams",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "type": "int",
+                    "help": "dynamic array of beam set ids.",
+                    "ref": "beams_card"
+                }
+            ]
+        },
+        "labels": {
+            "beams_card": 1
+        }
+    },
+    "SET_BOX": {
+        "generation-options": {
+            "series-card": [
+                {
+                    "name": "box",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "type": "int",
+                    "help": "dynamic array of box set ids.",
+                    "ref": "box_card"
+                }
+            ]
+        },
+        "labels": {
+            "box_card": 1
+        }
+    },
+    "SET_SHELL_ADD": {
+        "generation-options": {
+            "series-card": [
+                {
+                    "name": "shells",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "type": "int",
+                    "help": "dynamic array of shell set ids.",
+                    "ref": "shells_card"
+                }
+            ]
+        },
+        "labels": {
+            "shells_card": 1
+        }
+    },
+    "SET_SHELL_INTERSECT": {
+        "generation-options": {
+            "series-card": [
+                {
+                    "name": "shells",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "type": "int",
+                    "help": "dynamic array of shell set ids.",
+                    "ref": "shells_card"
+                }
+            ]
+        },
+        "labels": {
+            "shells_card": 1
+        }
+    },
+    "SET_SHELL_LIST": {
+        "generation-options": {
+            "series-card": [
+                {
+                    "name": "shells",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "type": "int",
+                    "help": "static array of shell ids",
+                    "ref": "shells_card"
+                }
+            ]
+        },
+        "labels": {
+            "shells_card": 1
+        }
+    },
+    "MESH_NODE": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "nodes",
+                    "ref": "nodes_card"
+                }
+            ]
+        },
+        "labels": {
+            "nodes_card": 0
+        }
+    },
+    "MESH_SURFACE_NODE": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "nodes",
+                    "ref": "nodes_card"
+                }
+            ]
+        },
+        "labels": {
+            "nodes_card": 0
+        }
+    },
+    "MESH_SURFACE_ELEMENT": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "elements",
+                    "ref": "elements_card"
+                }
+            ]
+        },
+        "labels": {
+            "elements_card": 0
+        }
+    },
+    "ICFD_DATABASE_FLUX": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "boundaries",
+                    "ref": "boundaries_card"
+                }
+            ]
+        },
+        "labels": {
+            "boundaries_card": 0
+        }
+    },
+    "ICFD_BOUNDARY_FREESLIP": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "boundaries",
+                    "ref": "boundaries_card"
+                }
+            ]
+        },
+        "labels": {
+            "boundaries_card": 0
+        }
+    },
+    "ICFD_BOUNDARY_NONSLIP": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "boundaries",
+                    "ref": "boundaries_card"
+                }
+            ]
+        },
+        "labels": {
+            "boundaries_card": 0
+        }
+    },
+    "ICFD_BOUNDARY_FSI": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "boundaries",
+                    "ref": "boundaries_card"
+                }
+            ]
+        },
+        "labels": {
+            "boundaries_card": 0
+        }
+    },
+    "ICFD_BOUNDARY_FSI_EXCLUDE": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "boundaries",
+                    "ref": "boundaries_card"
+                }
+            ]
+        },
+        "labels": {
+            "boundaries_card": 0
+        }
+    },
+    "ICFD_BOUNDARY_PRESCRIBED_PRE": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "boundaries",
+                    "ref": "boundaries_card"
+                }
+            ]
+        },
+        "labels": {
+            "boundaries_card": 0
+        }
+    },
+    "ICFD_PART": {
+        "generation-options": {
+            "add-option": [
+                {
+                    "card-order": "pre/1",
+                    "title-order": 1,
+                    "cards": [
+                        {
+                            "source": "additional-cards",
+                            "card-name": "TITLE"
+                        }
+                    ],
+                    "option-name": "TITLE"
+                }
+            ],
+            "table-card": [
+                {
+                    "property-name": "nodes",
+                    "ref": "nodes_card"
+                }
+            ]
+        },
+        "labels": {
+            "nodes_card": 0
+        }
+    },
+    "ICFD_PART_VOL": {
+        "generation-options": {
+            "add-option": [
+                {
+                    "card-order": "pre/1",
+                    "title-order": 1,
+                    "cards": [
+                        {
+                            "source": "additional-cards",
+                            "card-name": "TITLE"
+                        }
+                    ],
+                    "option-name": "TITLE"
+                }
+            ],
+            "table-card": [
+                {
+                    "property-name": "nodes",
+                    "ref": "nodes_card"
+                }
+            ]
+        },
+        "labels": {
+            "nodes_card": 1
+        }
+    },
+    "CONSTRAINED_ADAPTIVITY": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "constrains",
+                    "ref": "constrains_card"
+                }
+            ]
+        },
+        "labels": {
+            "constrains_card": 0
+        }
+    },
+    "CONSTRAINED_NODAL_RIGID_BODY": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "constrained_nodal_rigid_bodies",
+                    "ref": "constrained_nodal_rigid_bodies_card"
+                }
+            ]
+        },
+        "labels": {
+            "constrained_nodal_rigid_bodies_card": 0
+        }
+    },
+    "CONSTRAINED_NODAL_RIGID_BODY_INERTIA": {
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "self.ircs and self.ircs == 1",
+                    "ref": "local_coords_card"
+                }
+            ]
+        },
+        "labels": {
+            "local_coords_card": 4
+        }
+    },
+    "CONSTRAINED_RIGID_BODIES": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "pairs",
+                    "ref": "pairs_card"
+                }
+            ]
+        },
+        "labels": {
+            "pairs_card": 0
+        }
+    },
+    "CONSTRAINED_RIVET": {
+        "generation-options": {
+            "add-option": [
+                {
+                    "card-order": "pre/1",
+                    "title-order": 1,
+                    "cards": [
+                        {
+                            "source": "additional-cards",
+                            "card-name": "ID"
+                        }
+                    ],
+                    "option-name": "ID"
+                }
+            ],
+            "skip-card": [
+                {
+                    "ref": "rid_card"
+                }
+            ]
+        },
+        "labels": {
+            "rid_card": 0
+        }
+    },
+    "MESH_VOLUME": {
+        "generation-options": {
+            "series-card": [
+                {
+                    "name": "elements",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "type": "int",
+                    "help": "dynamic array of surface element ids.",
+                    "ref": "elements_card"
+                }
+            ]
+        },
+        "labels": {
+            "elements_card": 1
+        }
+    },
+    "MESH_EMBEDSHELL": {
+        "generation-options": {
+            "series-card": [
+                {
+                    "name": "elements",
+                    "card-size": 8,
+                    "element-width": 10,
+                    "type": "int",
+                    "help": "dynamic array of surface element ids.",
+                    "ref": "elements_card"
+                }
+            ]
+        },
+        "labels": {
+            "elements_card": 1
+        }
+    },
+    "ICFD_CONTROL_TURBULENCE": {
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "self.tmod==1",
+                    "ref": "tmod_1_params_card"
+                },
+                {
+                    "func": "self.tmod==2 or self.tmod==3",
+                    "ref": "tmod_2_3_params_card"
+                },
+                {
+                    "func": "self.tmod==4",
+                    "ref": "tmod_4_cs_card"
+                },
+                {
+                    "func": "self.tmod==4",
+                    "ref": "tmod_4_coefficients_card"
+                },
+                {
+                    "func": "self.tmod==5",
+                    "ref": "tmod_5_params_card"
+                }
+            ],
+            "shared-field": [
+                {
+                    "name": "Ccut",
+                    "cards": [
+                        1,
+                        4
+                    ]
+                }
+            ]
+        },
+        "labels": {
+            "tmod_1_params_card": 1,
+            "tmod_2_3_params_card": 2,
+            "tmod_4_cs_card": 3,
+            "tmod_4_coefficients_card": 4,
+            "tmod_5_params_card": 5
+        }
+    },
+    "ELEMENT_SOLID (ten nodes format)": {
+        "action": "skip"
+    },
+    "LOAD_NODE_POINT": {
+        "generation-options": {
+            "table-card": [
+                {
+                    "property-name": "nodes",
+                    "ref": "nodes_card"
+                }
+            ]
+        },
+        "labels": {
+            "nodes_card": 0
+        }
+    },
+    "EM_ISOPOTENTIAL_CONNECT": {
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "self.contype == 6",
+                    "ref": "rlc_circuit_card"
+                }
+            ]
+        },
+        "labels": {
+            "rlc_circuit_card": 1
+        }
+    },
+    "EM_RANDLES_BATMAC": {
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "self.rdltype > 1",
+                    "ref": "temperature_coefficients_card"
+                }
+            ]
+        },
+        "labels": {
+            "temperature_coefficients_card": 3
+        }
+    },
+    "EM_RANDLES_MESHLESS": {
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "self.rdltype > 1",
+                    "ref": "temperature_coefficients_card"
+                }
+            ]
+        },
+        "labels": {
+            "temperature_coefficients_card": 3
+        }
+    },
+    "EM_RANDLES_SOLID": {
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "self.rdltype > 1",
+                    "ref": "temperature_coefficients_card"
+                }
+            ]
+        },
+        "labels": {
+            "temperature_coefficients_card": 3
+        }
+    },
+    "EM_RANDLES_TSHELL": {
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "self.rdltype > 1",
+                    "ref": "temperature_coefficients_card"
+                }
+            ]
+        },
+        "labels": {
+            "temperature_coefficients_card": 3
+        }
+    },
+    "CONTACT_AUTOMATIC_SURFACE_TO_SURFACE_TIEBREAK": {
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "self.option in [13, 14]",
+                    "ref": "g1c_card"
+                },
+                {
+                    "func": "self.option in [13, 14]",
+                    "ref": "g2c_card"
+                }
+            ]
+        },
+        "labels": {
+            "g1c_card": 4,
+            "g2c_card": 5
+        }
+    },
+    "CONTACT_AUTOMATIC_ONE_WAY_SURFACE_TO_SURFACE_TIEBREAK": {
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "self.option in [13, 14]",
+                    "ref": "g1c_card"
+                },
+                {
+                    "func": "self.option in [13, 14]",
+                    "ref": "g2c_card"
+                }
+            ]
+        },
+        "labels": {
+            "g1c_card": 4,
+            "g2c_card": 5
+        }
+    },
+    "CONTACT_AUTOMATIC_SINGLE_SURFACE_TIEBREAK": {
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "self.option in [13, 14]",
+                    "ref": "g1c_card"
+                },
+                {
+                    "func": "self.option in [13, 14]",
+                    "ref": "g2c_card"
+                }
+            ]
+        },
+        "labels": {
+            "g1c_card": 4,
+            "g2c_card": 5
+        }
+    },
+    "CONTACT_AUTOMATIC_SINGLE_SURFACE_TIEBREAK_BEAM_OFFSET": {
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "self.option in [13, 14]",
+                    "ref": "g1c_card"
+                },
+                {
+                    "func": "self.option in [13, 14]",
+                    "ref": "g2c_card"
+                }
+            ]
+        },
+        "labels": {
+            "g1c_card": 4,
+            "g2c_card": 5
+        }
+    },
+    "CONTACT_AUTOMATIC_GENERAL_TIEBREAK": {
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "self.option in [13, 14]",
+                    "ref": "g1c_card"
+                },
+                {
+                    "func": "self.option in [13, 14]",
+                    "ref": "g2c_card"
+                }
+            ]
+        },
+        "labels": {
+            "g1c_card": 4,
+            "g2c_card": 5
+        }
+    },
+    "CONTACT_AUTOMATIC_GENERAL_TIEBREAK_BEAM_OFFSET": {
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "self.option in [13, 14]",
+                    "ref": "g1c_card"
+                },
+                {
+                    "func": "self.option in [13, 14]",
+                    "ref": "g2c_card"
+                }
+            ]
+        },
+        "labels": {
+            "g1c_card": 4,
+            "g2c_card": 5
+        }
+    },
+    "CONTACT_AUTOMATIC_SURFACE_TO_SURFACE_TIEBREAK_DAMPING": {
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "self.option in [13, 14]",
+                    "ref": "g1c_card"
+                },
+                {
+                    "func": "self.option in [13, 14]",
+                    "ref": "g2c_card"
+                }
+            ]
+        },
+        "labels": {
+            "g1c_card": 5,
+            "g2c_card": 6
+        }
+    },
+    "CONTACT_AUTOMATIC_ONE_WAY_SURFACE_TO_SURFACE_TIEBREAK_DAMPING": {
+        "generation-options": {
+            "conditional-card": [
+                {
+                    "func": "self.option in [13, 14]",
+                    "ref": "g1c_card"
+                },
+                {
+                    "func": "self.option in [13, 14]",
+                    "ref": "g2c_card"
+                }
+            ]
+        },
+        "labels": {
+            "g1c_card": 5,
+            "g2c_card": 6
+        }
+    }
+}

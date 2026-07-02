@@ -1,0 +1,754 @@
+keyword: '*AIRBAG_PARTICLE_MPP_DECOMPOSITION_SEGMENT_TIME_ID'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: SX
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Scale factor for X direction use for MPP decomposition of particle domain.
+  - name: SY
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Scale factor for Y direction use for MPP decomposition of particle domain.
+  - name: SZ
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Scale factor for Z direction use for MPP decomposition of particle domain.
+- card: '2'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Optional Airbag ID.
+  - name: TITLE
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: Airbag id descriptor. It is suggested that unique descriptions be used.
+- card: '3'
+  fields:
+  - name: BIRTH
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Scale factor for X direction use for MPP decomposition of particle domain.
+  - name: DEATH
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Scale factor for Y direction use for MPP decomposition of particle domain.
+- card: '4'
+  fields:
+  - name: SID1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part or part set ID defining the complete airbag.
+  - name: STYPE1
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Set type:
+
+      EQ.0: Part
+
+      EQ.1: Part set.'
+  - name: SID2
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: Part or part set ID defining internal parts of the airbag.
+  - name: STYPE2
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Set type:\nEQ.0: Part\nEQ.1: Part set.\nEQ.2:\tNumber of parts to read (Not recommended for\
+      \ general use)"
+  - name: BLOCK
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: "Blocking.  Block must be set to a two-digit number \"BLOCK\"=\"M\"x10+\"N\",\nThe 10’s digit\
+      \ controls the treatment of particles that escape due to deleted elements (particles are always\
+      \ tracked and marked).\nM.EQ.0:\tActive particle method which causes particles to be put back into\
+      \ the bag.\nM.EQ.1:\tParticles are leaked through vents. See Remark 3.  \nThe 1’s digit controls\
+      \ the treatment of leakage.\nN.EQ.0:\tAlways consider porosity leakage without considering blockage\
+      \ due to contact.\nN.EQ.1:\tCheck if airbag node is in contact or not. If yes, 1/4 (quad) or 1/3\
+      \ (tri) of the segment surface will not have porosity leakage due to contact.\nN.EQ.2:\tSame as\
+      \ 1 but no blockage for external vents\nN.EQ.3:\tSame as 1 but no blockage for internal vents\n\
+      N.EQ.4:\tSame as 1 but no blockage for all vents."
+  - name: NPDATA
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: Number of parts or part sets data.
+  - name: FRIC
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: "Friction factor F_r if -1.0 < FRIC ≤ 1.0.  Otherwise,\nLE.-1.0:\t|\"FRIC\" | is the curve ID\
+      \ which defines F_r as a function of the part pressure.\nGT.1.0:\tFRIC is the *DEFINE_FUNCTION ID\
+      \ that defines F_r.  See Remark 2"
+  - name: IRDP
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Dynamically scaling of particle radius
+
+      EQ.0: Off
+
+      EQ.1: On'
+- card: '5'
+  fields:
+  - name: SEGSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: ID for a segment set.  The segments define the volume and should belong to the parts from SID1.
+    link: '*SET_SEGMENT'
+- card: '6'
+  fields:
+  - name: NP
+    type: I
+    width: 10
+    position: 0
+    default: '200000'
+    desc: Number of particles (Default 200,000).
+  - name: UNIT
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Unit system\nEQ.0: kg-mm-ms-K\nEQ.1: SI-units\nEQ.2: tonne-mm-s-K.\nEQ.3:\tUser defined units\
+      \ (see Remark 11)"
+  - name: VISFLG
+    type: I
+    width: 10
+    position: 20
+    default: '1'
+    options:
+    - '1'
+    - '0'
+    - '2'
+    - '3'
+    desc: 'Visible particles(only support CPM database, see remark 6)
+
+      EQ.0: Default to 1
+
+      EQ.1: Output particle''s coordinates, velocities, mass, radius, spin energy,
+
+      translational energy
+
+      EQ.2: Output reduce data set with corrdinates only
+
+      EQ.3: Supress CPM database.'
+  - name: TATM
+    type: F
+    width: 10
+    position: 30
+    default: '293'
+    desc: Atmospheric temperature (Default 293K).
+  - name: PATM
+    type: F
+    width: 10
+    position: 40
+    default: '1'
+    desc: Atmospheric pressure (Default 1ATM).
+  - name: NVENT
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: Number of vent hole parts or part sets.
+  - name: TEND
+    type: F
+    width: 10
+    position: 60
+    default: 1.0E10
+    desc: Time when all particles (NP) have entered bag (Default 1.0e10).
+  - name: TSW
+    type: F
+    width: 10
+    position: 70
+    default: 1.0E10
+    desc: Time for switch to control volume calculation (Default 1.0e10).
+- card: '7'
+  fields:
+  - name: TSTOP
+    type: F
+    width: 9
+    position: 1
+    default: 1e11
+    desc: Time at which front tracking switches from IAIR = 4 to IAIR = 2.
+  - name: TSMTH
+    type: F
+    width: 10
+    position: 10
+    default: '1.0'
+    desc: "To avoid sudden jumps in the pressure signal during switching,\n the front tracking is tapered\
+      \ during a transition period.\n  The default time of 1.0 millisecond will be applied if this value\
+      \ is set to zero"
+  - name: OCCUP
+    type: F
+    width: 10
+    position: 20
+    default: '0.1'
+    desc: "Particles occupy OCCUP percent of the airbag’s volume.  The default value of OCCUP is 10%.\
+      \ \n This field can be used to balance computational cost and signal quality.  OCCUP ranges from\
+      \ 0.001 to 0.1.."
+  - name: REBL
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "If the option is ON, all energy stored from damping will be evenly distributed as vibrational\
+      \ energy to all particles.\n  This improves the pressure calculation in certain applications.\n\
+      EQ.0:\tOff (Default)\nEQ.1:\tOn."
+  - name: SIDSV
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Part set ID for internal shell part.  The volume formed by this internal shell part will be
+      excluded from the bag volume.  These internal parts must have consistent orientation to get correct
+      excluded volume.
+    link: '*SET_PART'
+  - name: PSID1
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Part set ID for external parts which have normal pointed outward.  This option is usually used
+      with airbag integrity check while there are two CPM bags connected with bag interaction.  Therefore,
+      one of the bag can have the correct shell orientation but the share parts for the second bag will
+      have wrong orientation.  This option will automatically flip the parts defined in this set in the
+      second bag during integrity checking.
+    link: '*SET_PART'
+  - name: TSPLIT
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Start time to activate particle splitting algorithm. See Remark 15.
+  - name: SFFDC
+    type: F
+    width: 10
+    position: 70
+    default: '1.0'
+    desc: Scale factor for the force decay constant.  SFFDC has a range of . The default value is 1.0.  The
+      value given here will replaced the values from *CONTROL_CPM
+- card: '8'
+  fields:
+  - name: SFIAIR4
+    type: F
+    width: 9
+    position: 1
+    default: '1.0'
+    desc: 'Scale factor for the ratio of initial air particles to inflator gas particles for IAIR = 4.
+
+      Smaller values weaken the effect of gas front tracking.'
+  - name: IDFRIC
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Direction of P2F impact force: \nEQ.0:\tNo change(default)\nEQ.1 : The force is applied in\
+      \ the segment normal direction"
+- card: '9'
+  fields:
+  - name: ' '
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: .
+  - name: Mass
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Conversion factor from current unit to MKS unit.  For example, if the current unit is using
+      kg-mm-ms, the input should be 1.0, 0.001, 0.001.
+  - name: ' '
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: .
+  - name: Time
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Conversion factor from current unit to MKS unit.  For example, if the current unit is using
+      kg-mm-ms, the input should be 1.0, 0.001, 0.001.
+  - name: ' '
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: .
+  - name: Length
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Conversion factor from current unit to MKS unit.  For example, if the current unit is using
+      kg-mm-ms, the input should be 1.0, 0.001, 0.001.
+- card: '10'
+  fields:
+  - name: IAIR
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: "Initial gas inside bag considered:\n\tEQ.0:\tNo\n\tEQ.1:\tYes, using control volume method.\n\
+      \tEQ.-1:\tYes, using control volume method. In this case ambient air enters the bag when PATM is\
+      \ greater than bag pressure.\n\tEQ.2:\tYes, using the particle method.\n\tEQ.4:\tYes, using the\
+      \ particle method.  Initial air particles are used for the gas front tracking algorithm,\n but they\
+      \ do not apply forces when they collide with a segment.\n  Instead, a uniform pressure is applied\
+      \ to the airbag based on the ratio of air and inflator particles.\n In this case NPRLX must be negative\
+      \ so that forces are not applied by the initial air. "
+  - name: NGAS
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Number of gas components.
+  - name: NORIF
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Number of orifices.
+  - name: NID1
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: NID1-NID3, Three nodes defining a moving coordinate system for the direction of flow through
+      the gas inlet nozzles (Default fixed system).
+    link: '*NODE'
+  - name: NID2
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: NID1-NID3, Three nodes defining a moving coordinate system for the direction of flow through
+      the gas inlet nozzles (Default fixed system).
+    link: '*NODE'
+  - name: NID3
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: NID1-NID3, Three nodes defining a moving coordinate system for the direction of flow through
+      the gas inlet nozzles (Default fixed system).
+    link: '*NODE'
+  - name: CHM
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: Chamber ID used in *DEFINE_CPM_CHAMBER.
+  - name: CD_EXT
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: 'Drag coefficient for external air. If the value is not zero, the inertial effect
+
+      from external air will be considered and forces will be applied in the normal
+
+      direction on the exterior airbag surface.'
+- card: '11'
+  fields:
+  - name: SIDUP
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "Part or part set ID defining the internal parts that pressure will be applied to.\n  This internal\
+      \ structure acts as a valve to control the external vent hole area.\n  Pressure will be applied\
+      \ only after switch to UP (uniform pressure) using TSW."
+  - name: STYUP
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Set defining internal parts will be applied pressure\nSet type EQ.0: Part \nEQ.1: Part set."
+  - name: PFRAC
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: "Part or part set ID defining the internal parts that pressure will be applied to. \n This internal\
+      \ structure acts as a valve to control the external vent hole area.\n  Pressure will be applied\
+      \ only after switch to UP (uniform pressure) using TSW."
+  - name: LINKING
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: "Part ID of an internal part that is coupled to the external vent definition. \n  The minimum\
+      \ area of this part or the vent hole will be used for actual venting area."
+- card: '12'
+  fields:
+  - name: SIDH
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part or part set ID defining part data.
+  - name: STYPEH
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Set type EQ.0: Part \nEQ.1: Part set.\nEQ.2: part and HCONV is the *DEFINE_CPM_NPDATA ID\n\
+      EQ.3: part set and HCONV is the * DEFINE_CPM_NPDATA ID"
+  - name: HCONV
+    type: F/I
+    width: 10
+    position: 20
+    default: none
+    desc: "Heat convection coefficient used to calculate heat loss from the airbag external surface to\
+      \ ambient (W/K/m2).\n See *AIRBAG_HYBRID developments (Resp. P.O. Marklund).\nLT.0:\t|HCONV | is\
+      \ a load curve ID defines heat convection coefficient as a function of time.\nWhen STYPEH is greater\
+      \ than 1, HCONV is an integer of *DEFINE_CPM_NPDATA ID."
+    link: '*DEFINE_CURVE'
+  - name: PFRIC
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Friction factor.
+  - name: SDFBLK
+    type: F
+    width: 10
+    position: 40
+    default: '1.0'
+    desc: Scale down factor for blockage factor (Default=1, no scale down). The val-id factor will be
+      (0,1]. If 0, it will set to 1.
+  - name: KP
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Thermal conductivity of the part.
+  - name: INIP
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Place initial air particles on surface.\nEQ.0:\tyes (default)\nEQ.1:\tno\nThis feature exclude\
+      \ surfaces from initial particle placement.  This option is useful for preventing particles from\
+      \ being trapped between adjacent fabric layers.."
+  - name: CP
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Specific heat (see Remark 16).
+- card: '13'
+  fields:
+  - name: SID3
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part or part set ID defining vent holes.
+  - name: STYPE3
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Set type:\nEQ.0: Part\nEQ.1: Part set which each part being treated separately.\nEQ.2:\tPart\
+      \ set and all parts are treated as one vent.  See Remark 13"
+  - name: C23
+    type: F/I
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: "GE.0:\tVent hole coefficient, a parameter of Wang-Nefske leakage.  A value between 0.0 and\
+      \ 1.0 can be input.  See Remark 1.\nLT.0:\tID for *DEFINE_CPM_VENT."
+  - name: LCTC23
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Load curve defining vent hole coefficient as a function of time.  LCTC23 can be defined through
+      *DEFINE_CURVE_FUNCTION.  If omitted, a curve equal to 1.0 used.
+    link: '*DEFINE_CURVE'
+  - name: LCPC23
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Load curve defining vent hole coefficient as a function of pressure.  If omitted a curve equal
+      to 1.0 is used..
+    link: '*DEFINE_CURVE'
+  - name: ENH_V
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Enhanced venting option. See Remark 8.\nEQ.0:\tOff (default)\nEQ.1:\tOn\nEQ.2:\tTwo way flow\
+      \ for internal vent; treated as hole for external vent ."
+  - name: PPOP
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Pressure difference between interior and ambient pressure (PATM) to open the vent holes.  Once
+      the vents are open, they will stay open.
+- card: '14'
+  fields:
+  - name: PAIR
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Initial pressure inside bag .
+  - name: TAIR
+    type: F
+    width: 10
+    position: 10
+    default: '0'
+    desc: Initial temperature inside bag .
+  - name: XMAIR
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: "Molar mass of gas initially inside bag.\nLT.0:\t-XMAIR references the ID of a *DEFINE_CPM_GAS_PROPERTIES\
+      \ keyword that defines the gas thermodynamic properties.\n  Note that AAIR, BAIR, and CAIR are ignored"
+  - name: AAIR
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Constant, linear, and quadratic heat capacity parameters.
+  - name: BAIR
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Constant, linear, and quadratic heat capacity parameters.
+  - name: CAIR
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Constant, linear, and quadratic heat capacity parameters.
+  - name: NPAIR
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: Number of particle for air.
+  - name: NPRLX
+    type: A
+    width: 10
+    position: 70
+    default: '0'
+    desc: "Number of cycles to reach thermal equilibrium.  See Remark 6.\nLT.0:\tIf more than 50% of the\
+      \ collision to fabric is from initial air particles, the contact force will not apply to the fabric\
+      \ segment in order to keep its original shape.\nIf the number contains “.”, “e” or “E”, NPRLX will\
+      \ treated as an end time rather than as a cycle count."
+- card: '15'
+  fields:
+  - name: LCMi
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "Mass flow rate curve for gas component i, unless the MOLEFRACTION option is used. \n If the\
+      \ MOLEFRACTION option is used, then it is the time dependent molar fraction of the total flow for\
+      \ gas component i."
+    link: '*DEFINE_CURVE'
+  - name: LCTi
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Temperature curve for gas component i.
+    link: '*DEFINE_CURVE'
+  - name: XMi
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: "Molar mass of gas component i.\nLT.0:\tthe absolute value of XMi references the ID of a *DEFINE_‌CPM_‌GAS_‌PROPERTIES\
+      \ keyword that defines the gas thermodynamic properties.\n Note that Ai, Bi, and Ci are ignored"
+  - name: Ai
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Constant, linear, and quadratic heat capacity parameters for gas component i.
+  - name: Bi
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Constant, linear, and quadratic heat capacity parameters for gas component i.
+  - name: Ci
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Constant, linear, and quadratic heat capacity parameters for gas component i.
+  - name: INFGi
+    type: I
+    width: 10
+    position: 60
+    default: '1'
+    desc: Inflator ID that this gas component belongs to (Default 1).
+- card: '16'
+  fields:
+  - name: NIDi
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Node ID/Shell ID defining the location of nozzle i.
+    link: '*NODE'
+  - name: ANi
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Area of nozzle i (Default all nozzles are given the same area).
+  - name: VDi
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "GT.0:\tVector ID.  Initial direction of gas inflow at nozzle i.\nLT.0:\tValues in the NIDi\
+      \ fields are interpreted as shell IDs.  See Remark 12.\nEQ.-1:\tdirection of gas inflow is using\
+      \ shell normal\nEQ.-2:\tdirection of gas inflow is in reversed shell normal."
+    link: '*DEFINE_VECTOR'
+  - name: CAi
+    type: F
+    width: 10
+    position: 30
+    default: '30.0'
+    desc: Cone angle in degrees (defaults to30°). This option is used only when IANG is equal to 1.
+  - name: INFOi
+    type: I
+    width: 10
+    position: 40
+    default: '1'
+    desc: Inflator ID for this orifice.  (default = 1).
+  - name: IMOM
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Inflator reaction forces
+
+      EQ.0: Off
+
+      EQ.1: On'
+  - name: IANG
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Activation for cone angle to use for friction calibration(should not use in the normal runs)
+
+      EQ.0: Off(Default)
+
+      EQ.1: On.'
+  - name: CHM_ID
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: 'Chamber ID where the inflator node resides.  Chambers are defined using the *DEFINE_CPM_CHAMBER
+      keyword. '
+remarks: ''
+related:
+- '*AIRBAG_HYBRID'
+- '*CONTROL_CPM'
+- '*DEFINE_'
+- '*DEFINE_CPM_CHAMBER'
+- '*DEFINE_CPM_GAS_PROPERTIES'
+- '*DEFINE_CPM_NPDATA'
+- '*DEFINE_CPM_VENT'
+- '*DEFINE_CURVE'
+- '*DEFINE_CURVE_FUNCTION'
+- '*DEFINE_FUNCTION'
+- '*DEFINE_VECTOR'
+- '*NODE'
+- '*SET_PART'
+- '*SET_SEGMENT'

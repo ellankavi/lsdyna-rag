@@ -1,0 +1,106 @@
+keyword: '*DEFINE_CURVE_5434A'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: LCID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: 'Load curve ID. Tables (see *DEFINE_TABLE) and load curves may not share common ID''s. LS-DYNA3D
+      allows load curve ID''s and table ID''s to be used interchangeably. A unique number has to be defined.
+      Note: The magnitude of LCID is restricted to 5 significant digits. This limitation will be removed
+      in a future release of LS-DYNA3D.'
+  - name: SIDR
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Stress initialization by dynamic relaxation:
+
+      EQ.0: load curve used in transient analysis only or for other applications,
+
+      EQ.1: load curve used in stress initialization but not transient analysis,
+
+      EQ.2: load curve applies to both initialization and transient analysis.'
+  - name: SFA
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: 'Scale factor for abcissa value. This is useful for simple modifications.
+
+      EQ.0.0: default set to 1.0.'
+  - name: SFO
+    type: F
+    width: 10
+    position: 30
+    default: '1.0'
+    desc: 'Scale factor for ordinate value (function). This is useful for simple modifications.
+
+      EQ.0.0: default set to 1.0.'
+  - name: OFFA
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Offset for abcissa values.
+  - name: OFFO
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Offset for ordinate values (function).
+  - name: DATTYP
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '-2'
+    - '6'
+    - '-100'
+    desc: "Data type.This affects how offsets are applied.\nEQ.-2:for fabric stress vs. strain curves(*MAT_FABRIC)as\
+      \ described below.Thickness flag for norminal stress calculation.\nEQ.0:general case for time dependent\
+      \ curves,force versus displacement curves and stress strain curves.\nEQ.1:for general (x,y) data\
+      \ curves whose abscissa values do not increase monotonically.\nEQ.6:for general (r,s) data(coordinates\
+      \ in a 2D parametric space) whose values do not increase momotonically.Use for definition of trimming\
+      \ polygons for trimmed NURBS(*ELEMENT_SHELL_NURBS_PATCH,NL.GT.0).\nEQ.-100:\tfor defining the proxy,\
+      \ α, from experiments for the chemical shrinkage coefficient as a function of temperature (see *MAT_ADD_CHEM_SHRINKAGE\
+      \ for details)"
+  - name: LCINT
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    desc: The number of discretization intervals to use for this curve. If 0 is input, the value of LCINT
+      from *CONTROL_SOLUTION will be used.
+- card: '2'
+  fields:
+  - name: A1
+    type: F
+    width: 20
+    position: 0
+    default: '0.0'
+    desc: Abscissa values. Only pairs have to be defined.
+  - name: O1
+    type: F
+    width: 20
+    position: 20
+    default: '0.0'
+    desc: Ordinate (function) values. Only pairs have to be defined.
+remarks: ''
+related:
+- '*CONTROL_SOLUTION'
+- '*DEFINE_TABLE'
+- '*ELEMENT_SHELL_NURBS_PATCH'
+- '*MAT_ADD_CHEM_SHRINKAGE'
+- '*MAT_FABRIC'

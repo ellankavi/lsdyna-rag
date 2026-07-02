@@ -1,0 +1,92 @@
+keyword: '*DEFINE_REGION'
+source: pydyna+manual
+purpose: Define a volume of space, optionally in a local coordinate system.
+cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Region ID.
+  - name: TITLE
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: Title for this region.
+- card: '2'
+  fields:
+  - name: TYPE
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Region type:\n\tEQ.0: Box\n\tEQ.1: Sphere or spherical shell\n\tEQ.2: Cylinder or cylindrical\
+      \ shell, infinite or finite in length\n\tEQ.3: Ellipsoid."
+  - name: CID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: "Optional local coordinate system ID. If given, all the following\n\tinput parameters will be\
+      \ interpreted in this coordinate system."
+    link: '*DEFINE_COORDINATE_SYSTEM'
+  - name: MOVE
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag to specify whether the region moves:\nEQ.0:\tRegion is stationary.\nEQ.1 : Region moves\
+      \ to follow the local origin and rotates with the local coordinate system(see CID).."
+- card: '3'
+  fields:
+  - name: XMN
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Lower x limit of box.
+  - name: XMX
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Upper x limit of box.
+  - name: YMN
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Lower y limit of box.
+  - name: YMX
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Upper y limit of box.
+  - name: ZMN
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Lower z limit of box.
+  - name: ZMX
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Upper z limit of box.
+remarks: ''
+related:
+- '*DEFINE'
+- '*DEFINE_COORDINATE_SYSTEM'

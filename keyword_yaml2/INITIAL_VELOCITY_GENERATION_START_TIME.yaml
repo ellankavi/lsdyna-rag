@@ -1,0 +1,21 @@
+keyword: '*INITIAL_VELOCITY_GENERATION_START_TIME'
+source: pydyna+manual
+purpose: Define a time to initialize velocities after time zero. Time zero starts after dynamic relaxation
+  if used for initialization.
+cards:
+- card: '1'
+  fields:
+  - name: STIME
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Start time.
+remarks: 1. One Start Time. Only one *INITIAL_VELOCITY_GENERATION_START_- TIME can be specified. Multiple
+  start times are not allowed. 2. Using Start Time. All *INITIAL_VELOCITY_GENERATION commands adhere to
+  the start time provided the requirement is met that at least one of those commands has PHASE set to
+  1. 3. Velocities of Other Nodes. When *INITIAL_VELOCITY_GENERATION_- START_TIME is active, nodes that
+  are not part of the initial velocity generation definitions will be re-initialized with velocities as
+  they were at t= 0.
+related:
+- '*INITIAL_VELOCITY_GENERATION_START'

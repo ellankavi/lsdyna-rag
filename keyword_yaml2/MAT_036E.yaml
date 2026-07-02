@@ -1,0 +1,242 @@
+keyword: '*MAT_036E'
+source: pydyna+manual
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: MID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: RO
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Mass density.
+  - name: E
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Young's modulus.
+  - name: PR
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Poisson's ratio.
+- card: '2'
+  fields:
+  - name: LCH00
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "Load curve defining uniaxial stress vs. uniaxial strain in the given direction\n\t(XX is either\
+      \ 00, 45, 90). The exact definition is discussed in the Remarks\n\tbelow. LCH00 must be defined,\
+      \ the other defaults to LCH00 if not defined."
+    link: '*DEFINE_CURVE'
+  - name: LCH45
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: "Load curve defining uniaxial stress vs. uniaxial strain in the given direction\n\t(XX is either\
+      \ 00, 45, 90). The exact definition is discussed in the Remarks\n\tbelow. LCH00 must be defined,\
+      \ the other defaults to LCH00 if not defined."
+    link: '*DEFINE_CURVE'
+  - name: LCH90
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "Load curve defining uniaxial stress vs. uniaxial strain in the given direction\n\t(XX is either\
+      \ 00, 45, 90). The exact definition is discussed in the Remarks\n\tbelow. LCH00 must be defined,\
+      \ the other defaults to LCH00 if not defined."
+    link: '*DEFINE_CURVE'
+  - name: LCHBI
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: "Load curve defining biaxial stress vs. biaxial strain, see discussion in the\n\tRemarks below\
+      \ for a definition. If not defined this is determined from\n\tLCH00 and the initial R-values to\
+      \ yield a response close to the standard 3-parameter Barlat model."
+    link: '*DEFINE_CURVE'
+  - name: LCHSH
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: "Load curve defining shear stress vs. shear strain, see discussion in the\n\tRemarks below for\
+      \ a definition. If not defined this is ignored to yield a\n\tresponse close to the standard 3-parameter\
+      \ Barlat model."
+    link: '*DEFINE_CURVE'
+- card: '3'
+  fields:
+  - name: LCR00
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "Load curve defining standard R-value vs. uniaxial strain in the given\n\tdirection (XX is either\
+      \ 00, 45, 90). The exact definition is discussed in the\n\tRemarks below. Default is a constant\
+      \ R-value of 1.0, a negative input will\n\tresult in a constant R-value of –LCRXX."
+    link: '*DEFINE_CURVE'
+  - name: LCR45
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: "Load curve defining standard R-value vs. uniaxial strain in the given\n\tdirection (XX is either\
+      \ 00, 45, 90). The exact definition is discussed in the\n\tRemarks below. Default is a constant\
+      \ R-value of 1.0, a negative input will\n\tresult in a constant R-value of –LCRXX."
+    link: '*DEFINE_CURVE'
+  - name: LCR90
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "Load curve defining standard R-value vs. uniaxial strain in the given\n\tdirection (XX is either\
+      \ 00, 45, 90). The exact definition is discussed in the\n\tRemarks below. Default is a constant\
+      \ R-value of 1.0, a negative input will\n\tresult in a constant R-value of –LCRXX."
+    link: '*DEFINE_CURVE'
+  - name: LCRBI
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: "Load curve defining biaxial R-value vs. biaxial strain, see discussion in the\n\tRemarks below\
+      \ for a definition. Default is a constant R-value of 1.0, a\n\tnegative input will result in a constant\
+      \ R-value of –LCRBI."
+    link: '*DEFINE_CURVE'
+  - name: LCRSH
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: "Load curve defining shear R-value vs. shear strain, see discussion in the\n\tRemarks below\
+      \ for a definition. Default is a constant R-value of 1.0, a\n\tnegative input will result in a constant\
+      \ R-value of –LCRSH."
+    link: '*DEFINE_CURVE'
+  - name: M
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: "Barlat flow exponent, \x02, must be an integer value."
+- card: '4'
+  fields:
+  - name: AOPT
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: "Material axes option:\nEQ.0.0: locally orthotropic with material axes determined by\n\telement\
+      \ nodes 1, 2, and 4, as with *DEFINE_COORDINATE_NODES, and then rotated about the shell element\
+      \ normal by the angle BETA.\n\tEQ.2.0: globally orthotropic with material axes determined by vectors\
+      \ defined below, as with *DEFINE_COORDI_NATE_VECTOR.\n\tEQ.3.0: locally orthotropic material axes\
+      \ determined by rotating the material axes about the element normal by an angle,\n\tBETA, from a\
+      \ line in the plane of the element defined by\tthe cross product of the vector v with the element\
+      \ normal.\n\tLT.0.0: the absolute value of AOPT is a coordinate system ID number (CID on *DEFINE_COORDINATE_NODES,\n\
+      \t*DEFINE_COORDINATE_SYSTEM or *DEFINE_COOR_DINATE_VECTOR). Available with the R3 release of Version\
+      \ 971 and later."
+- card: '5'
+  fields:
+  - name: '-'
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: '-'
+  - name: '-'
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: '-'
+  - name: '-'
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: '-'
+  - name: A1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Component of vector a for AOPT = 2.
+  - name: A2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Component of vector a for AOPT = 2.
+  - name: A3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Component of vector a for AOPT = 2.
+- card: '6'
+  fields:
+  - name: V1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Component of vector v for AOPT = 3.
+  - name: V2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Component of vector v for AOPT = 3.
+  - name: V3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Component of vector v for AOPT = 3.
+  - name: D1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Component of vector d for AOPT = 2.
+  - name: D2
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Component of vector d for AOPT = 2.
+  - name: D3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Component of vector d for AOPT = 2.
+  - name: BETA
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Material angle in degrees for AOPT = 3, which may be overridden on the element card, see *ELEMENT_SHELL.
+remarks: ''
+related:
+- '*DEFINE_CO'
+- '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_COORDI_NATE_VECTOR'
+- '*DEFINE_COOR_DINATE_VECTOR'
+- '*DEFINE_CURVE'
+- '*ELEMENT_SHELL'
+- '*ELEMENT_SHELL_BETA'
+- '*MAT_3'
+- '*MAT_EXTENDED_3'
+- '*PART'

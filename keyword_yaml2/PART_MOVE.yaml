@@ -1,0 +1,71 @@
+keyword: '*PART_MOVE'
+source: pydyna+manual
+purpose: Translate a part by an incremental displacement in either a local or global coordinate system
+  or by a distance along a defined vector. This option currently applies to parts defined by either shell
+  or solid elements. All nodal points of the given part ID are moved. Care must be observed since parts
+  that share boundary nodes with the part being moved must also be moved to avoid severe mesh distortions
+  – the variable IFSET can be used to handle the situation.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 8
+    position: 0
+    default: none
+    desc: Part id or Part Set id
+  - name: XMOV
+    type: F
+    width: 16
+    position: 8
+    default: none
+    desc: Move shell part set, in the x-direction by the incremental distance, XMOV.
+  - name: YMOV
+    type: F
+    width: 16
+    position: 24
+    default: none
+    desc: Move shell part set, in the y-direction by the incremental distance, YMOV.
+  - name: ZMOV
+    type: F
+    width: 16
+    position: 40
+    default: none
+    desc: Move shell part set, in the z-direction by the incremental distance, ZMOV.
+  - name: CID
+    type: I
+    width: 8
+    position: 56
+    default: '0'
+    desc: 'Coordinate system ID to define incremental displacement in local coordinate system.  All displacements,
+      XMOV, YMOV, and ZMOV, are with respect to CID.
+
+      EQ.0: global'
+  - name: IFSET
+    type: I
+    width: 8
+    position: 64
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'part move flag: 0: part id; 1: part set id'
+remarks: '1. Multiple Parts. IFSET addresses the movement of multiple parts that share common boundary
+  nodes, such as tailor-welded blanks. This field allows for all parts in a part set to move simultaneously.
+  2. Draw Beads. Draw beads can be modeled as beam elements that move the same distance and direction
+  as either the die or punch, depending on the draw types. 3. Supported Keywords. Keywords *SET_PART_COLLECT
+  and *SET_PART_- ADD are supported. Example: The example partial deck given below automatically positions
+  all tools in a toggle draw of a decklid inner, with a tailor welded blank consisting of PID 1 and PID5,
+  as shown in Figure 33-1. The keyword *CONTROL_FORMING_AUTOPOSITION_PARAMETER_- SET calculates where
+  to position various part sets as follows: a) the tailor-welded blank part set ID 1 is to be positioned
+  in the global Z- direction on top of the lower die cavity (part set ID 4); b) the binder (part set ID
+  3) is to be positioned on top of the blank; c) the upper punch (part set ID 2) is to be positioned on
+  top of the blank. The three positioning distances for the blank, upper binder and upper punch are calculated
+  and stored in variables &blnkmv, &upbinmv, and &uppunmv, respectively. The keyword *PART_MOVE, with
+  IFSET set to 1, is responsible for moving the three part sets, using the three corresponding positioning
+  variables.'
+related:
+- '*CONTROL_FORMING_AUTOPOSITION_PARAMETER_SET'
+- '*PARAMETER'
+- '*SET_PART_COLLECT'
+- '*SET_PART_LIST'

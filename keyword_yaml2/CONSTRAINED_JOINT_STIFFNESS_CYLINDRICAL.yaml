@@ -1,0 +1,232 @@
+keyword: '*CONSTRAINED_JOINT_STIFFNESS_CYLINDRICAL'
+source: pydyna+manual
+purpose: Define optional rotational, translational or cylindrical joint stiffness for joints defined by
+  *CONSTRAINED_JOINT_OPTION. These definitions apply to all joints even though degrees of freedom that
+  are considered in the joint stiffness capability may be constrained out in some joint types. The energy
+  that is dissipated with the joint stiffness option is written for each joint in joint force file with
+  the default name, jntforc. In the global energy balance this energy is included with the energy of the
+  discrete elements, that is, the springs and dampers.
+cards:
+- card: '1'
+  fields:
+  - name: JSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Joint stiffness ID.
+  - name: PIDA
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Part ID for rigid body A, see *PART.
+    link: '*PART'
+  - name: PIDB
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Part ID for rigid body B, see *PART.
+    link: '*PART'
+  - name: CIDA
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Coordinate ID for rigid body A, see *DEFINE_COORDINATE_OPTION.
+    link: '*DEFINE_COORDINATE_SYSTEM'
+  - name: CIDB
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: 'Coordinate ID for rigid body B.
+
+      If zero, the coordinate ID for rigid body A is used (default).See *DEFINE_COORDINATE_OPTION.'
+    link: '*DEFINE_COORDINATE_SYSTEM'
+  - name: JID
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Joint ID for the joint reaction forces. If zero, tables can t be used in place of load curves
+      for defining the frictional moments.
+- card: '2'
+  fields:
+  - name: LCIDR
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: "Load curve ID for r-force as a function of r-distance between the origins of \nCIDAand CIDB.See\
+      \ * DEFINE_CURVE.\nEQ.0: The applied force is set to 0.0."
+    link: '*DEFINE_CURVE'
+  - name: '-'
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: -.
+  - name: LCIDZ
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: "Load curve ID for z-force as a function of z-distance between the origins of \nCIDAand CIDB.See\
+      \ * DEFINE_CURVE.\nEQ.0: The applied force is set to 0.0."
+    link: '*DEFINE_CURVE'
+  - name: DLCIDR
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: "Load curve or table ID for r-damping force as a function of rate of\n r-distance per unit timeand\
+      \ optionally r - distance(if table) between the\norigins of CIDAand CIDB.See * DEFINE_CURVE or *DEFINE_TABLE.\n\
+      EQ.0: Damping is not considered."
+    link: '*DEFINE_CURVE'
+  - name: DLCIDP
+    type: I
+    width: 10
+    position: 40
+    default: '0'
+    desc: "Load curve or table ID for p-damping force as a function of rate of \np-distance per unit timeand\
+      \ optionally r - distance(if table) between the\norigins of CIDAand CIDB.See * DEFINE_CURVE or *DEFINE_TABLE.\n\
+      \ EQ.0: Damping is not considered."
+    link: '*DEFINE_CURVE'
+  - name: DLCIDZ
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: "Load curve or table ID for z-damping force as a function of rate of \nz-distance per unit timeand\
+      \ optionally r - distance(if table) between the\norigins of CIDAand CIDB.See * DEFINE_CURVE or *DEFINE_TABLE.\n\
+      EQ.0: Damping is not considered."
+    link: '*DEFINE_CURVE'
+  - name: LCIDT
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: "Load curve ID for theta-moment as a function of angle theta between the \nz-directions of CIDAand\
+      \ CIDB.See * DEFINE_CURVE.\nEQ.0: The applied moment is set to 0.0."
+    link: '*DEFINE_CURVE'
+  - name: DLCIDT
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    desc: "Load curve ID for theta-moment as a function of rate of angle theta between the \nz-directions\
+      \ of CIDAand CIDB.See * DEFINE_CURVE.\nEQ.0: The applied moment is set to 0.0."
+    link: '*DEFINE_CURVE'
+- card: '3'
+  fields:
+  - name: ESR
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: 'Elastic stiffness for friction and stop displacement for r-translation. See Figure 0 - 3.
+
+      EQ.0.0: Friction and stop angles are inactive for r - translation.'
+  - name: FFR
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: "Frictional force limiting value for r-translation. This option may also be \nthought of as\
+      \ an elastic - plastic spring.See Figure 0 - 3.\nEQ.0.0: Friction is inactive for r - translation.\n\
+      LT.0 : -FFR is the load curve ID defining the yield force as a function r - translation."
+  - name: '-'
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: -.
+  - name: '-'
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: -.
+  - name: ESZ
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: "Elastic stiffness for friction and stop displacement for z-translation. \nEQ.0.0: Friction\
+      \ and stop angles are inactive for z - translation."
+  - name: FFZ
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: 'Frictional force limiting value for 𝑧-translation. This option may also be thought of as an
+      elastic - plastic spring.
+
+      EQ.0.0: Friction is inactive for z - translation.
+
+      LT.0 : -FFZ is the load curve ID defining the yield force as a function of z - translation.'
+  - name: RAD1
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Radius of pin, must be strictly positive.
+  - name: RAD2
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: Radius of hole, must be strictly larger than RAD1 to model a play in the connection.
+- card: '4'
+  fields:
+  - name: '-'
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: -.
+  - name: PSDR
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Stop displacement for r-translation. Ignored if zero.
+  - name: '-'
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: -.
+  - name: '-'
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: -.
+  - name: NSDZ
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Stop displacement for negative z-translation. Ignored if zero.
+  - name: PSDZ
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Stop displacement for positive z-translation. Ignored if zero.
+remarks: ''
+related:
+- '*CONSTRAINED_JOINT_OPTION'
+- '*CONSTRAINED_JOINT_REVOLUTE'
+- '*CONSTRAINED_JOINT_STIFFNESS_GENERALIZED'
+- '*CONSTRAINED_JOINT_STIFFNESS_OPTION'
+- '*CONTROL_RIGID'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_OPTION'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_CURVE'
+- '*DEFINE_TABLE'
+- '*PART'

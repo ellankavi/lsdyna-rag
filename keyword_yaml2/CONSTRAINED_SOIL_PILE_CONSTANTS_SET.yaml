@@ -1,0 +1,303 @@
+keyword: '*CONSTRAINED_SOIL_PILE_CONSTANTS_SET'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: PBSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: 'Part set ID containing beam elements for coupling (the piles). '
+    link: '*SET_PART'
+  - name: DIAM
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: 'Pile diameter (optional). If zero or blank, the pile diameter will be taken automatically from
+      the section properties of the beam element. '
+  - name: '-'
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: unused.
+  - name: PIDNS
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: "ID for automatically generated part containing visualization elements for perpendicular and\
+      \ axial coupling.\n If not specified, LS-DYNA will assign a part ID. See Remarks 14 and 15."
+    link: '*PART'
+  - name: PIDNB
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: "ID for automatically generated part containing visualization elements for base coupling.\n\
+      \ If not specified, LS-DYNA will assign a part ID. See Remarks 14 and 15."
+    link: '*PART'
+  - name: ERROR
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Action taken if any coupling point is not constrained within a soil element:\nEQ.0:\tStop with\
+      \ an error message.\nEQ.1 : Warn and continue.."
+  - name: NRING
+    type: I
+    width: 10
+    position: 60
+    default: '1'
+    desc: "Number of coupling points around circumference at each pile node:\nEQ.1:\tOne coupling point\
+      \ coincident with pile node\nGT.1 : NRING coupling points equally spaced around the circumference\
+      \ of the pile."
+  - name: NRINGB
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Number of extra rings of coupling points on base, in addition to those around the pile circumference.
+      By default, NRINGB is chosen automatically to distribute the base stress as uniformly as possible
+      .
+- card: '2'
+  fields:
+  - name: DAMP
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: 'Optional damping coefficient for Axial coupling (stress/velocity units). An additional axial
+      coupling shear stress equal to DAMP times the axial velocity of the pile relative to the soil will
+      be generated. '
+  - name: LOCAL
+    type: I
+    width: 10
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    desc: "Flag to identify which free end of a pile is treated as the Base: \nEQ.1:\tEnd with the most\
+      \ negative global Z - coordinate\nEQ.2 : End which is Node 1 of the attached beam element topology."
+- card: '3'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: 'Part SET ID (depending on OPTION2) containing solid elements for coupling (the soil). '
+    link: '*SET_PART'
+  - name: ACU
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Constant term in depth-dependence formula. Units of stress..
+  - name: BCU
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Coefficient on relative Z-coordinate in depth-dependence formula. Units of stress/length. Note
+      that soil strengths (and therefore coupling properties) generally increase with depth, meaning they
+      increase with an increasingly negative Z-coordinate. Therefore, this term is usually negative..
+  - name: LCCU
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Optional load curve ID giving stress (stress units) as a function of relative Z-coordinate (length
+      units). If defined, LCCU overrides ACU and BCU. Note that “increasing depth” corresponds to “increasingly
+      negative relative Z-coordinate”..
+  - name: ASTIFFS
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Generic stiffness term. Units of stress / length.
+  - name: BSTIFFS
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Generic Z-coordinate-dependent stiffness term. Units of stress / length2.
+  - name: ASTIFFB
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Base stiffness. Units of stress / length.
+  - name: ZREF
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: 'Reference Z-coordinate to calculate “relative Z-coordinate”. '
+- card: '4'
+  fields:
+  - name: KBCON
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Base coupling, constant term (stress units)
+  - name: KBCU
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Base coupling, coefficient for Cu  (dimensionless).
+  - name: KBSX
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Base coupling, coefficient for effective global X-stress (dimensionless).
+  - name: KBSY
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Base coupling, coefficient for effective global Y-stress (dimensionless).
+  - name: KBSZ
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Base coupling, coefficient for effective global Z-stress (dimensionless).
+  - name: BSTFAC
+    type: F
+    width: 10
+    position: 50
+    default: '1.0'
+    desc: Base coupling, factor on elastic stiffness (dimensionless).
+  - name: BHYPER
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Base coupling, hyperbolic curve limit (dimensionless).
+  - name: BLC
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Base coupling, load curve ID for dimensionless factor on stress as a function of displacement
+      .
+    link: '*PART'
+- card: '5'
+  fields:
+  - name: KVCON
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Axial coupling, constant term (stress units)
+  - name: KVCU
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Axial coupling, coefficient for Cu  (dimensionless).
+  - name: KVSX
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Axial coupling, coefficient for effective global X-stress (dimensionless).
+  - name: KVSY
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Axial coupling, coefficient for effective global Y-stress (dimensionless).
+  - name: KVSZ
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Axial coupling, coefficient for effective global Z-stress (dimensionless).
+  - name: VSTFAC
+    type: F
+    width: 10
+    position: 50
+    default: '1.0'
+    desc: Axial coupling, factor on elastic stiffness (dimensionless).
+  - name: VHYPER
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Axial coupling, hyperbolic curve limit (dimensionless).
+  - name: VLC
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Axial coupling, load curve ID for dimensionless factor on stress as a function of displacement
+      .
+    link: '*DEFINE_CURVE'
+- card: '6'
+  fields:
+  - name: KHCON
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Perpendicular coupling, constant term (stress units)
+  - name: KHCU
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Perpendicular coupling, coefficient for Cu  (dimensionless).
+  - name: KHSX
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Perpendicular coupling, coefficient for effective global X-stress (dimensionless).
+  - name: KHSY
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Perpendicular coupling, coefficient for effective global Y-stress (dimensionless).
+  - name: KHSZ
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Perpendicular coupling, coefficient for effective global Z-stress (dimensionless).
+  - name: HSTFAC
+    type: F
+    width: 10
+    position: 50
+    default: '1.0'
+    desc: Perpendicular coupling, factor on elastic stiffness (dimensionless).
+  - name: HHYPER
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Perpendicular coupling, hyperbolic curve limit (dimensionless).
+  - name: HLC
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Perpendicular coupling, load curve ID for dimensionless factor on stress as a function of displacement
+      .
+remarks: ''
+related:
+- '*DEFINE_CURVE'
+- '*PART'
+- '*SET_PART'

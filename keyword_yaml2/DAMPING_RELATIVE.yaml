@@ -1,0 +1,61 @@
+keyword: '*DAMPING_RELATIVE'
+source: pydyna+manual
+purpose: Apply damping relative to the motion of a rigid body. For example, it could damp the deformation
+  of a rotating tire relative to the wheel without damping the rotating motion.
+cards:
+- card: '1'
+  fields:
+  - name: CDAMP
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Fraction of critical damping.
+  - name: FREQ
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Frequency at which CDAMP is to apply (cycles per unit time, e.g., Hz if time unit is seconds).
+  - name: PIDRB
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: Part ID of rigid body, see *PART. Motion relative to this rigid body will be damped.
+    link: '*PART'
+  - name: PSID
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: Part set ID. The requested damping is applied only to the parts in the set.
+    link: '*SET_PART'
+  - name: DV2
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Optional constant for velocity-squared term
+  - name: LCID
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: ID of curve that defines fraction of critical damping vs. time. CDAMP will be ignored if LCID
+      is non-zero.
+    link: '*DEFINE_CURVE'
+remarks: '1. Model Description. This feature provides damping of vibrations for objects that are moving
+  through space. The vibrations are damped, but not the rigid body motion. This is achieved by calculating
+  the velocity of each node relative to that of a rigid body, and applying a damping force proportional
+  to that velocity. The forces are reacted onto the rigid body such that overall momentum is conserved.
+  It is intended that the rigid body is embedded within the moving object. 2. Damping. Vibrations at frequencies
+  below FREQ are damped by more than CDAMP, while those at frequencies above FREQ are damped by less than
+  CDAMP. It is recommended that FREQ be set to the frequency of the lowest mode of vibration. 3. Damping
+  Force. The damping force of each node is calculated as follows: F = − (Dmv) – (DV2 × mv2) , where D
+  = 4π× CDAMP × FREQ, m is the mass of the node, and v is the velocity of the node relative to the velocity
+  of a point on the rigid body at the same coordinates as the node.'
+related:
+- '*DEFINE_CURVE'
+- '*PART'
+- '*SET_PART'

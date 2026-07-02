@@ -1,0 +1,255 @@
+keyword: '*ELEMENT_BEAM_ORIENTATION_OFFSET'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: EID
+    type: I
+    width: 8
+    position: 0
+    default: none
+    desc: Element ID. A unique number must be used.
+  - name: PID
+    type: I
+    width: 8
+    position: 8
+    default: none
+    desc: Part ID.
+    link: '*PART'
+  - name: N1
+    type: I
+    width: 8
+    position: 16
+    default: none
+    desc: Nodal point 1.
+    link: '*NODE'
+  - name: N2
+    type: I
+    width: 8
+    position: 24
+    default: none
+    desc: Nodal point 2. This node is optional for the spot weld, beam type 9, since if it not defined
+      it will be created automatically and given a nonconfliciting nodal point ID. Nodes N1 and N2 are
+      automatically positioned for the spot weld beam element.
+    link: '*NODE'
+  - name: N3
+    type: I
+    width: 8
+    position: 32
+    default: none
+    desc: Nodal point 3, the third node, N3, is optional for beam type 3,6,7,8,and 9, if the latter, type
+      9, has a non-circular cross section. The third node is used for the discrete beam, type 6, if and
+      only if SCOOR is set to 2.0 in the *SECTION_BEAM input, but even in this case it is optional.
+    link: '*NODE'
+  - name: RT1
+    type: I
+    width: 8
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    desc: 'Release conditions for translations at node N1.
+
+      EQ.0: no translational degrees-of-freedom are released,
+
+      EQ.1: x-translational degree-of-freedom,
+
+      EQ.2: y-translational degree-of-freedom,
+
+      EQ.3: z-translational degree-of-freedom,
+
+      EQ.4: x and y-translational degrees-of-freedom,
+
+      EQ.5: y and z-translational degrees-of-freedom,
+
+      EQ.6: z and x-translational degrees-of-freedom,
+
+      EQ.7: x, y, and z-translational degrees-of-freedom.
+
+      This option does not apply to the spot weld, beam type 9.'
+  - name: RR1
+    type: I
+    width: 8
+    position: 48
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    desc: 'Release conditions for rotations at node N1.
+
+      EQ.0: no rotational degrees-of-freedom are released,
+
+      EQ.1: x-rotational degree-of-freedom,
+
+      EQ.2: y-rotational degree-of-freedom,
+
+      EQ.3: z-rotational degree-of-freedom,
+
+      EQ.4: x and y-rotational degrees-of-freedom,
+
+      EQ.5: y and z-rotational degrees-of-freedom,
+
+      EQ.6: z and x-rotational degrees-of-freedom,
+
+      EQ.7: x, y, and z-rotational degrees-of-freedom.
+
+      This option does not apply to the spot weld, beam type 9.'
+  - name: RT2
+    type: I
+    width: 8
+    position: 56
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    desc: 'Release conditions for translations at node N2.
+
+      EQ.0: no translational degrees-of-freedom are released,
+
+      EQ.1: x-translational degree-of-freedom,
+
+      EQ.2: y-translational degree-of-freedom,
+
+      EQ.3: z-translational degree-of-freedom,
+
+      EQ.4: x and y-translational degrees-of-freedom,
+
+      EQ.5: y and z-translational degrees-of-freedom,
+
+      EQ.6: z and x-translational degrees-of-freedom,
+
+      EQ.7: x, y, and z-translational degrees-of-freedom.
+
+      This option does not apply to the spot weld, beam type 9.'
+  - name: RR2
+    type: I
+    width: 8
+    position: 64
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    desc: 'Release conditions for rotations at node N2.
+
+      EQ.0: no rotational degrees-of-freedom are released,
+
+      EQ.1: x-rotational degree-of-freedom,
+
+      EQ.2: y-rotational degree-of-freedom,
+
+      EQ.3: z-rotational degree-of-freedom,
+
+      EQ.4: x and y-rotational degrees-of-freedom,
+
+      EQ.5: y and z-rotational degrees-of-freedom,
+
+      EQ.6: z and x-rotational degrees-of-freedom,
+
+      EQ.7: x, y, and z-rotational degrees-of-freedom.
+
+      This option does not apply to the spot weld, beam type 9.'
+  - name: LOCAL
+    type: I
+    width: 8
+    position: 72
+    default: '2'
+    options:
+    - '2'
+    - '1'
+    desc: 'Coordinate system
+
+      EQ.1-global system
+
+      EQ.2-Local system (default).'
+- card: '2'
+  fields:
+  - name: VX
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: "Coordinates of an orientation vector relative to node N1. In this\n\t\tcase, the orientation\
+      \ vector points to a virtual third node, so the\n\tfield N3 should be left undefined."
+  - name: VY
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: "Coordinates of an orientation vector relative to node N1. In this\n\tcase, the orientation\
+      \ vector points to a virtual third node, so the\n\tfield N3 should be left undefined."
+  - name: VZ
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: "Coordinates of an orientation vector relative to node N1. In this\n\t\tcase, the orientation\
+      \ vector points to a virtual third node, so the\n\tfield N3 should be left undefined."
+- card: '3'
+  fields:
+  - name: WX1
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Offset vector at modal point N1.
+  - name: WY1
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Offset vector at modal point N1.
+  - name: WZ1
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Offset vector at modal point N1.
+  - name: WX2
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Offset vector at modal point N2.
+  - name: WY2
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Offset vector at modal point N2.
+  - name: WZ2
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Offset vector at modal point N2.
+remarks: ''
+related:
+- '*NODE'
+- '*PART'
+- '*SECTION_BEAM'

@@ -1,0 +1,77 @@
+keyword: '*CONTROL_IMPLICIT_DYNAMIC'
+source: pydyna
+purpose: ''
+cards:
+- card: '1'
+  fields:
+  - name: IMASS
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: 'Implicit analysis type:
+
+      LT.0: curve ID=(-IMASS) used to control amount of implicit dynamic effect applied to the analysis.
+      TDYBIR, TDYDTH and TDYBUR are ignored with this option
+
+      EQ.0: static analysis
+
+      EQ.1: dynamic analysis using Newmark time integration.
+
+      EQ.2: dynamic analysis by modal superposition following the solution of the eigenvalue problem.
+
+      EQ.3: dynamic analysis by modal superposition using the eigenvalue solution in d3eigv files that
+      are in the runtime directory.'
+  - name: GAMMA
+    type: F
+    width: 10
+    position: 10
+    default: '0.50'
+    desc: Newmark time integration constant (default = 0.50).
+  - name: BETA
+    type: F
+    width: 10
+    position: 20
+    default: '0.25'
+    desc: Newmark time integration constant (default = 0.25).
+  - name: TDYBIR
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Birth time for application of dynamic terms.
+  - name: TDYDTH
+    type: F
+    width: 10
+    position: 40
+    default: '1.0E+28'
+    desc: Death time for application of dynamic terms.
+  - name: TDYBUR
+    type: F
+    width: 10
+    position: 50
+    default: '1.0E+28'
+    desc: Burial time for application of dynamic terms.
+  - name: IRATE
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: 'Rate effects switch:
+
+      EQ.-1: rate effects are on in constitutive models even in implicit statics
+
+      EQ.0: rate effects are on in constitutive models, except implicit statics
+
+      EQ.1: rate effects are off in constitutive models
+
+      EQ.2: rate effects are off in constitutive models for both explicit and implicit'
+  - name: ALPHA
+    type: F
+    width: 10
+    position: 70
+    default: '0'
+    desc: "Composite time integration constant (see Remark 2). \nGT.0: Bathe composite scheme is activated\n\
+      LT.0.AND.GT. - 1 : HHT scheme is activated\nLE. - 1 : Specify part sets for finite rotational dynamics"
+remarks: ''
+related: []
