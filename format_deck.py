@@ -26,6 +26,7 @@ import shutil
 import sys
 
 from rag import KnowledgeBase
+from validate_deck import VARIABLE_LAYER_KEYWORDS, card_absent, field_value
 
 DEFAULT_WIDTH = 10
 
@@ -354,6 +355,8 @@ def format_deck(path: str, kb: KnowledgeBase,
     active: dict | None = None
     active_idx: int | None = None
     cards0_heading = False   # pydyna keyword whose card 0 is a TITLE/HEADING line
+    part_ircs = ""           # IRCS of the current *PART_INERTIA part
+    rest_verbatim = False    # past the first part of a composite/stacked block
     cur_kw: str = ""
     next_search = 0
 
@@ -381,6 +384,8 @@ def format_deck(path: str, kb: KnowledgeBase,
             # keywords model a leading TITLE/HEADING card. The old KB bakes
             # headings into card 1, so it is left exactly as before.
             cards0_heading = src_pydyna and bool(cards) and _is_heading_card(cards[0])
+            part_ircs = ""
+            rest_verbatim = False
             next_search = 0
             out.append(raw)
             continue
@@ -424,6 +429,10 @@ def format_deck(path: str, kb: KnowledgeBase,
         mesh = _mesh_widths(cur_kw, raw) if cur_kw else None
         if mesh is not None:
             formatted = _realign_data(raw, mesh, ["I"] * len(mesh))
+        elif rest_verbatim:
+            # Composite/stacked layers repeat a variable number of times, so after
+            # the first part a title can't be told from a layer line: leave as is.
+            formatted = raw
         else:
             # pydyna keywords whose card 0 is a TITLE/HEADING (e.g. *PART) list
             # repeating card groups: each entity is one title line (card 0, wide-A,
@@ -440,7 +449,16 @@ def format_deck(path: str, kb: KnowledgeBase,
             else:
                 formatted = raw
             if cards0_heading and active_idx is not None and cards:
-                active_idx = (active_idx + 1) % len(cards)
+                # Advance to the next card of this part. *PART_INERTIA's XL card
+                # only exists when IRCS = 1; after the last card a new part starts.
+                part_ircs = field_value(formatted, active, "IRCS") or part_ircs
+                active_idx += 1
+                if active_idx < len(cards) and card_absent(cards[active_idx], part_ircs):
+                    active_idx += 1
+                if active_idx >= len(cards):
+                    active_idx = 0
+                    part_ircs = ""
+                    rest_verbatim = cur_kw.startswith(VARIABLE_LAYER_KEYWORDS)
         out.append(formatted)
         # The one reliable "this line is wrong" signal the formatter can give
         # without full multi-card tracking: an LS-DYNA card must fit in 80

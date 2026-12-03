@@ -126,53 +126,111 @@ def validate_block(blk: KeywordBlock, data: dict | None) -> list[Issue]:
             skip_prefix_lines += 1
             kw_stripped = kw_stripped[:-len(suffix)]
 
-    # pydyna KB models an inherent leading TITLE/HEADING (e.g. *PART) as its own
-    # card of a single wide-A field. That card consumes one data line (the part
-    # name) and is NOT the card to type-check — advance past it to the first
-    # real data card. (Old PDF KB baked the heading into card 1, so this is a
-    # no-op there: gated on source ``pydyna``.)
+    # Some keywords start with a title line (a single wide text card). For the
+    # *PART family a block holds one or more parts, each written as: title line,
+    # then its data cards — check every part. For other keywords skip the title
+    # line(s) and check the first data card.
+    has_title = (str(data.get("source", "")).startswith("pydyna")
+                 and _is_heading_card(cards[0]))
+    if has_title and is_part_keyword(blk.keyword):
+        return issues + _check_parts(blk, cards, skip_prefix_lines)
+
     card_idx = 0
-    if str(data.get("source", "")).startswith("pydyna"):
+    if has_title:
         while card_idx < len(cards) and _is_heading_card(cards[card_idx]):
             card_idx += 1
             skip_prefix_lines += 1
     if card_idx >= len(cards):
         return issues
 
-    first_card = cards[card_idx]
-    fields = first_card.get("fields") or []
-    if not fields or not blk.data_lines:
+    card = cards[card_idx]
+    if not card.get("fields") or len(blk.data_lines) <= skip_prefix_lines:
         return issues
-
-    n_expected = len(fields)
-    widths = [int(f.get("width") or DEFAULT_FIELD_WIDTH) for f in fields]
-
-    if len(blk.data_lines) <= skip_prefix_lines:
-        return issues
-
     line_no, line = blk.data_lines[skip_prefix_lines]
+    return issues + _check_line(line_no, line, card, blk.keyword)
+
+
+def is_part_keyword(keyword: str) -> bool:
+    kw = keyword.upper()
+    return kw == "*PART" or kw.startswith("*PART_")
+
+
+def _check_line(line_no: int, line: str, card: dict, keyword: str) -> list[Issue]:
+    """Type-check one data line against one card."""
+    issues: list[Issue] = []
+    fields = card.get("fields") or []
 
     if "," in line:
         # Free-format (comma-separated). Field count check only.
         parts = [p.strip() for p in line.split(",")]
-        if len(parts) < n_expected:
-            issues.append(Issue("warn", line_no, blk.keyword,
-                                f"free-format card has {len(parts)} value(s), schema expects {n_expected}"))
-        for f, val in zip(fields, parts):
-            err = _check_value(val, f.get("type", ""))
-            if err:
-                issues.append(Issue("error", line_no, blk.keyword,
-                                    f"field {f.get('name')} ({f.get('type')}): {err}"))
-        return issues
+        if len(parts) < len(fields):
+            issues.append(Issue("warn", line_no, keyword,
+                                f"free-format card has {len(parts)} value(s), schema expects {len(fields)}"))
+        values = parts
+    else:
+        # Fixed-width. Widths come from the YAML (10 for most cards, 8/16 for mesh).
+        widths = [int(f.get("width") or DEFAULT_FIELD_WIDTH) for f in fields]
+        values = _split_fixed(line, widths)
 
-    # Fixed-width path. Widths come from YAML; mesh keywords like *NODE use
-    # 8/16/16/16/8/8/8, *ELEMENT_* use I8s, most others use 10s.
-    chunks = _split_fixed(line, widths)
-    for f, raw in zip(fields, chunks):
+    for f, raw in zip(fields, values):
         err = _check_value(raw, f.get("type", ""))
         if err:
-            issues.append(Issue("error", line_no, blk.keyword,
+            issues.append(Issue("error", line_no, keyword,
                                 f"field {f.get('name')} ({f.get('type')}): {err}"))
+    return issues
+
+
+def field_value(line: str, card: dict, name: str) -> str:
+    """Raw text of field `name` on a data line of `card` (fixed or free format)."""
+    fields = card.get("fields") or []
+    if "," in line:
+        values = [p.strip() for p in line.split(",")]
+    else:
+        values = _split_fixed(line, [int(f.get("width") or DEFAULT_FIELD_WIDTH) for f in fields])
+    for f, raw in zip(fields, values):
+        if f.get("name") == name:
+            return raw.strip()
+    return ""
+
+
+# Keywords whose last card repeats a variable number of times (composite layers,
+# stacked-element layers). The next part's title can't be told apart from another
+# layer line, so only the first part of these blocks is handled.
+VARIABLE_LAYER_KEYWORDS = ("*PART_COMPOSITE", "*PART_STACKED_ELEMENTS")
+
+
+def card_absent(card: dict, ircs: str) -> bool:
+    """*PART_INERTIA's XL/YL/ZL card is only present when the part's IRCS = 1."""
+    names = [f.get("name") for f in card.get("fields") or []]
+    return names[:1] == ["XL"] and ircs != "1"
+
+
+def _check_parts(blk: KeywordBlock, cards: list[dict], start: int) -> list[Issue]:
+    """Check every part in a *PART-style block.
+
+    Each part is a title line (free text, never checked) followed by one line per
+    remaining card. Blank lines count as a card (all defaults). *PART_INERTIA's
+    XL/YL/ZL card is only present when that part's IRCS = 1.
+    """
+    issues: list[Issue] = []
+    lines = blk.data_lines
+    first_part_only = blk.keyword.upper().startswith(VARIABLE_LAYER_KEYWORDS)
+    i = start
+    while i < len(lines):
+        ircs = ""
+        for card in cards:
+            if i >= len(lines):
+                break
+            if card_absent(card, ircs):
+                continue
+            line_no, line = lines[i]
+            i += 1
+            if _is_heading_card(card):
+                continue
+            issues += _check_line(line_no, line, card, blk.keyword)
+            ircs = field_value(line, card, "IRCS") or ircs
+        if first_part_only:
+            break
     return issues
 
 
