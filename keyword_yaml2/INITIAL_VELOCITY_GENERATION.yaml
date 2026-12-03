@@ -1,4 +1,5 @@
 keyword: '*INITIAL_VELOCITY_GENERATION'
+category: INITIAL
 source: pydyna+manual
 purpose: Define initial velocities for rotating and translating bodies.
 cards:
@@ -9,10 +10,10 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Part ID, part set ID, or node set ID.If zero, STYP is ignored,and all velocities are set. \n\
-      WARNING for if IVATN = 0: If a part ID of a rigid body is specified, only the nodes that belong\
-      \ to elements of the rigid body are initialized.Nodes added with* CONSTRAINED_EXTRA_NODES are not\
-      \ initialized.Set IVATN = 1 to initialize velocities of constrained nodes and parts.."
+    desc: "Part ID, part set ID, or node set ID.If zero, STYP is ignored,and all velocities are set. \nWARNING
+      for if IVATN = 0: If a part ID of a rigid body is specified, only the nodes that belong to elements
+      of the rigid body are initialized.Nodes added with* CONSTRAINED_EXTRA_NODES are not initialized.Set
+      IVATN = 1 to initialize velocities of constrained nodes and parts.."
   - name: STYP
     type: I
     width: 10
@@ -61,9 +62,9 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Flag for setting the initial velocities of constrained nodes and parts: \nEQ.0 : Constrained\
-      \ parts are ignored. \nEQ.1 : Constrained parts and nodes constrained to parts will be assigned\
-      \ initial velocities like the part to which they are constrained.."
+    desc: "Flag for setting the initial velocities of constrained nodes and parts: \nEQ.0 : Constrained
+      parts are ignored. \nEQ.1 : Constrained parts and nodes constrained to parts will be assigned initial
+      velocities like the part to which they are constrained.."
   - name: ICID
     type: I
     width: 10
@@ -123,12 +124,12 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Flag determining basis for initialization of velocity.  \nEQ.0:\tInitial velocities are applied\
-      \ at t = 0 of the regular transient phase of the analysis and are based on the undeformed geometry.Rigid\
-      \ bodies whose velocities are initialized using this keyword should always use PHASE = 0.\nEQ.1\
-      \ : Initial velocities of deformable bodies are based on geometry that includes deformation incurred\
-      \ prior to the application of the initial velocities.That deformation could be due to a dynamic\
-      \ relaxation phase or due to a nonzero start time specified with *INITIAL_VELOCITY_GENERATION_START_TIME."
+    desc: "Flag determining basis for initialization of velocity.  \nEQ.0:\tInitial velocities are applied
+      at t = 0 of the regular transient phase of the analysis and are based on the undeformed geometry.Rigid
+      bodies whose velocities are initialized using this keyword should always use PHASE = 0.\nEQ.1 :
+      Initial velocities of deformable bodies are based on geometry that includes deformation incurred
+      prior to the application of the initial velocities.That deformation could be due to a dynamic relaxation
+      phase or due to a nonzero start time specified with *INITIAL_VELOCITY_GENERATION_START_TIME."
   - name: IRIGID
     type: I
     width: 10

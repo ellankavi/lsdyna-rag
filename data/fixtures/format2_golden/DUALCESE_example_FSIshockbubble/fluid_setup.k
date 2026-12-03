@@ -64,7 +64,7 @@ $ Setup fluid properties
 $
 *DUALCESE_PART_MULTIPHASE
 $      pid ReactinID EosSet_id       mid  FSI-type MOVMSHALG 
-         1        11       ibm
+         1                  11                 ibm
 *DUALCESE_EOS_SET
 $    Setid inert_eosid reactant_eosid product_eosid
         11         5         6

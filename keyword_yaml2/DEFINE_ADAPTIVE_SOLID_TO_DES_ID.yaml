@@ -1,6 +1,12 @@
 keyword: '*DEFINE_ADAPTIVE_SOLID_TO_DES_ID'
+category: DEFINE
 source: pydyna
-purpose: ''
+purpose: 'Adaptively transform a Lagrangian solid part or part set to DES (Discrete Element Sphere) particles
+  (elements) when the Lagrangian solid elements comprising those parts fail. One or more DES particles
+  will be generated for each failed element as debris. The DES particles replacing the failed element
+  inherit the properties of the failed solid element including mass and kinematical state. The available
+  options include: <BLANK> ID ID Card. Additional card for the ID keyword option. Optional 1 2 3 4 5 6
+  7 8 Variable DID HEADING Type I A70 Default none none'
 cards:
 - card: '1'
   fields:
@@ -46,9 +52,9 @@ cards:
     - '1'
     - '2'
     - '3'
-    desc: "Adaptive option for hexahedral elements. For tetrahedral and\npentahedral elements, see Remark\
-      \ 1:\nEQ.1: Adapt one solid element to one discrete element,\n\tEQ.2: Adapt one solid element to\
-      \ 8 discrete elements,\n\tEQ.3: Adapt one solid element to 27 discrete elements."
+    desc: "Adaptive option for hexahedral elements. For tetrahedral and\npentahedral elements, see Remark
+      1:\nEQ.1: Adapt one solid element to one discrete element,\n\tEQ.2: Adapt one solid element to 8
+      discrete elements,\n\tEQ.3: Adapt one solid element to 27 discrete elements."
   - name: IPDES
     type: I
     width: 10
@@ -78,8 +84,8 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Allow user output generated discrete element nodes and DES properties toa keyword file.\nEQ.0:\t\
-      No output. (Default)\nEQ.1:\tWrite data under filename, desvfill.inc."
+    desc: "Allow user output generated discrete element nodes and DES properties toa keyword file.\nEQ.0:\tNo
+      output. (Default)\nEQ.1:\tWrite data under filename, desvfill.inc."
   - name: IBOND
     type: I
     width: 10
@@ -88,8 +94,8 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Allow user define bonds between DES generated from the same solid element.\nEQ.0:\tNo bonds.\
-      \ (Default)\nEQ.1:\tBonds generated, need to define Card 2."
+    desc: "Allow user define bonds between DES generated from the same solid element.\nEQ.0:\tNo bonds.
+      (Default)\nEQ.1:\tBonds generated, need to define Card 2."
 - card: '3'
   fields:
   - name: PBN
@@ -133,3 +139,4 @@ related:
 - '*DEFINE_DE_BOND'
 - '*PART'
 - '*SECTION'
+purpose_inherited_from: '*DEFINE_ADAPTIVE_SOLID_TO_DES'

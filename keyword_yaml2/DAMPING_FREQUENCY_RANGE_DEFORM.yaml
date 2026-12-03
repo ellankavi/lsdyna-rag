@@ -1,6 +1,11 @@
 keyword: '*DAMPING_FREQUENCY_RANGE_DEFORM'
+category: DAMPING
 source: pydyna
-purpose: ''
+purpose: 'This feature provides approximately constant damping (that is, frequencyindependent) over a
+  range of frequencies. It applies to explicit analysis and to timeintegrated implicit dynamic analysis
+  (IMASS = 1 on *CONTROL_IMPLICIT_DYN- AMICS) but not to any of the implicit analysis types that use modal
+  superposition or those that work in the frequency domain. Available OPTIONS are: <BLANK> Applies damping
+  to global motion DEFORM Applies damping to element deformation'
 cards:
 - card: '1'
   fields:
@@ -53,10 +58,11 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Method used for internal calculation of damping constants: \nEQ.0:\titerative(more accurate)\n\
-      EQ.1 : approximate(same as R9 and previous versions) "
+    desc: "Method used for internal calculation of damping constants: \nEQ.0:\titerative(more accurate)\nEQ.1
+      : approximate(same as R9 and previous versions) "
 remarks: ''
 related:
 - '*DAMPING_FREQUENCY_RANGE'
 - '*PART'
 - '*SET_PART'
+purpose_inherited_from: '*DAMPING_FREQUENCY_RANGE'

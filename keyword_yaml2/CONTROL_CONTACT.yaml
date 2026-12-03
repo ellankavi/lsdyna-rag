@@ -1,4 +1,5 @@
 keyword: '*CONTROL_CONTACT'
+category: CONTROL
 source: pydyna+manual
 purpose: Change defaults for computation with contact surfaces.
 cards:
@@ -15,16 +16,16 @@ cards:
     width: 10
     position: 10
     default: none
-    desc: "Scale factor for rigid wall penalties, which treat nodal points interacting with rigid walls,\
-      \ RWPNAL.  The penalties are set so that an absolute value of unity should be optimal; however,\
-      \ this penalty value may be very problem dependent.  If rigid/deformable materials switching is\
-      \ used, this option should be used if the switched materials are interacting with rigid walls.\n\
-      In case you have IGA parts in your model, please see Remark 10.\nLT.0.0:\tAll nodes are treated\
-      \ by the penalty method.This is set to - 1.0 for implicit calculations.Since seven(7) variables\
-      \ are stored for each slave node, only the nodes that may interact with the wall should be included\
-      \ in the node list.\nEQ.0.0 : The constraint method is used and nodal points which belong to rigid\
-      \ bodies are not considered.\nGT.0.0 : Rigid bodies nodes are treated by the penalty method and\
-      \ all other nodes are treated by the constraint method."
+    desc: "Scale factor for rigid wall penalties, which treat nodal points interacting with rigid walls,
+      RWPNAL.  The penalties are set so that an absolute value of unity should be optimal; however, this
+      penalty value may be very problem dependent.  If rigid/deformable materials switching is used, this
+      option should be used if the switched materials are interacting with rigid walls.\nIn case you have
+      IGA parts in your model, please see Remark 10.\nLT.0.0:\tAll nodes are treated by the penalty method.This
+      is set to - 1.0 for implicit calculations.Since seven(7) variables are stored for each slave node,
+      only the nodes that may interact with the wall should be included in the node list.\nEQ.0.0 : The
+      constraint method is used and nodal points which belong to rigid bodies are not considered.\nGT.0.0
+      : Rigid bodies nodes are treated by the penalty method and all other nodes are treated by the constraint
+      method."
   - name: ISLCHK
     type: I
     width: 10
@@ -127,12 +128,12 @@ cards:
     - '0'
     - '1'
     - '2'
-    desc: "Treatment of the mass of eroded nodes in contact. This option effects all contact types where\
-      \ nodes are removed after surrounding elements fail. Generally, the removal of eroded nodes makes\
-      \ the calculation more stable; however, in problems where erosion is important the reduction of\
-      \ mass will lead to incorrect results. \nEQ.0: eroding nodes are removed from the calculation. \n\
-      EQ.1: eroding nodes of solid elements are retained and continue to be active in contact. \nEQ.2:\
-      \ the eroding nodes of solid and shell elements are retained and continue to be active in contact."
+    desc: "Treatment of the mass of eroded nodes in contact. This option effects all contact types where
+      nodes are removed after surrounding elements fail. Generally, the removal of eroded nodes makes
+      the calculation more stable; however, in problems where erosion is important the reduction of mass
+      will lead to incorrect results. \nEQ.0: eroding nodes are removed from the calculation. \nEQ.1:
+      eroding nodes of solid elements are retained and continue to be active in contact. \nEQ.2: the eroding
+      nodes of solid and shell elements are retained and continue to be active in contact."
 - card: '2'
   fields:
   - name: USRSTR
@@ -272,13 +273,12 @@ cards:
     - '0'
     - '1'
     - '2'
-    desc: "Ignore initial penetrations in the *CONTACT_AUTOMATIC options. This option can also be specified\
-      \ for each interface on the third optional card under the keyword, *CONTACT. The value defined here\
-      \ will be the default. \nEQ.0: Move nodes to eliminate initial penetrations in the model definition.\
-      \ \nEQ.1: Allow initial penetrations to exist by tracking the initial penetrations.\nEQ.2: Allow\
-      \ initial penetrations to exist by tracking the initial penetrations. However, penetration warning\
-      \ messages are printed with the original coordinates and the recommended coordinates of each slave\
-      \ node given."
+    desc: "Ignore initial penetrations in the *CONTACT_AUTOMATIC options. This option can also be specified
+      for each interface on the third optional card under the keyword, *CONTACT. The value defined here
+      will be the default. \nEQ.0: Move nodes to eliminate initial penetrations in the model definition.
+      \nEQ.1: Allow initial penetrations to exist by tracking the initial penetrations.\nEQ.2: Allow initial
+      penetrations to exist by tracking the initial penetrations. However, penetration warning messages
+      are printed with the original coordinates and the recommended coordinates of each slave node given."
   - name: FRCENG
     type: I
     width: 10
@@ -287,8 +287,8 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Flag to activate the calculation of frictional sliding energy: \nEQ.0: do not calculate, \n\
-      EQ.1: calculation frictional energy in contact."
+    desc: "Flag to activate the calculation of frictional sliding energy: \nEQ.0: do not calculate, \nEQ.1:
+      calculation frictional energy in contact."
   - name: SKIPRWG
     type: I
     width: 10
@@ -297,9 +297,9 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Flag not to display stationary rigid wall by default. \nEQ.0:  generate 4 extra nodes and 1\
-      \ shell element to visulize stationary planar rigid wall. \nEQ.1:  do not generate stationary rigid\
-      \ wall."
+    desc: "Flag not to display stationary rigid wall by default. \nEQ.0:  generate 4 extra nodes and 1
+      shell element to visulize stationary planar rigid wall. \nEQ.1:  do not generate stationary rigid
+      wall."
   - name: OUTSEG
     type: I
     width: 10
@@ -308,9 +308,9 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Flag to output each spot weld slave node and its master segment for contact type: *CONTACT_SPOTWELD\
-      \ into the D3HSP file. \nEQ.0: no, do not write out this information. \nEQ.1: yes, write out this\
-      \ information."
+    desc: "Flag to output each spot weld slave node and its master segment for contact type: *CONTACT_SPOTWELD
+      into the D3HSP file. \nEQ.0: no, do not write out this information. \nEQ.1: yes, write out this
+      information."
   - name: SPOTSTP
     type: I
     width: 10
@@ -321,22 +321,22 @@ cards:
     - '1'
     - '2'
     - '3'
-    desc: "If a spot weld node (related to a *MAT_SPOTWELD beam) cannot be fouind on a master segment,\
-      \ should an error termination occur? \nEQ.0: no, print warning message and continue calculation.\
-      \ \nEQ.1: yes, print error message and terminate.\nEQ.2: no, delete the weld, print a message, and\
-      \ continue,\nEQ.3: no, keep the weld: (This is not recommended as it can lead to instabilities.)"
+    desc: "If a spot weld node (related to a *MAT_SPOTWELD beam) cannot be fouind on a master segment,
+      should an error termination occur? \nEQ.0: no, print warning message and continue calculation. \nEQ.1:
+      yes, print error message and terminate.\nEQ.2: no, delete the weld, print a message, and continue,\nEQ.3:
+      no, keep the weld: (This is not recommended as it can lead to instabilities.)"
   - name: SPOTDEL
     type: I
     width: 10
     position: 50
     default: '0'
-    desc: "If a spot weld node of a spot weld beam is attached to a shell element, which fails and is\
-      \ deleted, then the attached spot weld beam element is deleted if this flag is on. There is a small\
-      \ cost penalty realted to this option on non-vector processors. On vector processors, however, this\
-      \ option can significantly slow down the calculation if many weld elements fail since the vector\
-      \ lengths are reduced. \nEQ.0: no, do not delete the beam element, \nEQ.1: yes, delete the beam\
-      \ elements when the attached shell fails.\nGT.1: delete the SPR when SPOTDEL nodes are attached\
-      \ to failed elements in the search radius."
+    desc: "If a spot weld node of a spot weld beam is attached to a shell element, which fails and is
+      deleted, then the attached spot weld beam element is deleted if this flag is on. There is a small
+      cost penalty realted to this option on non-vector processors. On vector processors, however, this
+      option can significantly slow down the calculation if many weld elements fail since the vector lengths
+      are reduced. \nEQ.0: no, do not delete the beam element, \nEQ.1: yes, delete the beam elements when
+      the attached shell fails.\nGT.1: delete the SPR when SPOTDEL nodes are attached to failed elements
+      in the search radius."
   - name: SPOTHIN
     type: F
     width: 10
@@ -351,11 +351,11 @@ cards:
     width: 10
     position: 0
     default: '0'
-    desc: "Symmetry plane default for automatic segment generation when contact is defined by part IDs:\n\
-      LT.0:\t is a node set on the symmetry boundary, supported and recommended for Mortar contact. \n\
-      This will allow for a correct treatment of segments close to the symmetry face/edge. See Remark\
-      \ 8\nEQ.0: Off. \nEQ.1: do not include faces whith normal boundary constraints ( e.g. segments of\
-      \ brick elements on a symmetry plane."
+    desc: "Symmetry plane default for automatic segment generation when contact is defined by part IDs:\nLT.0:\t
+      is a node set on the symmetry boundary, supported and recommended for Mortar contact. \nThis will
+      allow for a correct treatment of segments close to the symmetry face/edge. See Remark 8\nEQ.0: Off.
+      \nEQ.1: do not include faces whith normal boundary constraints ( e.g. segments of brick elements
+      on a symmetry plane."
   - name: NSEROD
     type: I
     width: 10
@@ -364,8 +364,8 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Flag to use one way node to surface erosion: \nEQ.0: use two-way algorithm \nEQ.1: use one-way\
-      \ algorithm."
+    desc: "Flag to use one way node to surface erosion: \nEQ.0: use two-way algorithm \nEQ.1: use one-way
+      algorithm."
   - name: RWGAPS
     type: I
     width: 10
@@ -374,8 +374,8 @@ cards:
     options:
     - '1'
     - '2'
-    desc: "Flag to add rigid wall gap stiffness, see parameter RWGDTH below.\nEQ.1:  add gap stiffness.\
-      \ \nEQ.2:  do not add gap stiffness"
+    desc: "Flag to add rigid wall gap stiffness, see parameter RWGDTH below.\nEQ.1:  add gap stiffness.
+      \nEQ.2:  do not add gap stiffness"
   - name: RWGDTH
     type: F
     width: 10
@@ -404,9 +404,9 @@ cards:
     width: 10
     position: 60
     default: '0.0'
-    desc: "Spot weld radius scale factor for neighbor segment thinning:EQ.0:\tNeighbor segments are not\
-      \ thinned(default).GT.0 : The radius of a spot weld is scaled by SWRADF when searching for close\
-      \ neighbor segments to thin."
+    desc: "Spot weld radius scale factor for neighbor segment thinning:EQ.0:\tNeighbor segments are not
+      thinned(default).GT.0 : The radius of a spot weld is scaled by SWRADF when searching for close neighbor
+      segments to thin."
   - name: ITHOFF
     type: I
     width: 10
@@ -430,9 +430,9 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Flag for assuming edge shape for shells when measuring penetration.\n\tThis is available for\
-      \ segment based contact (see SOFT on *CONTACT)\n\tEQ.0: Shell edges are assumed round (default),\n\
-      \tEQ.1: Shell edges are assumed square and are flush with the nodes."
+    desc: "Flag for assuming edge shape for shells when measuring penetration.\n\tThis is available for
+      segment based contact (see SOFT on *CONTACT)\n\tEQ.0: Shell edges are assumed round (default),\n\tEQ.1:
+      Shell edges are assumed square and are flush with the nodes."
   - name: PSTIFF
     type: I
     width: 10
@@ -470,11 +470,11 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Tied constraint offset contact update option.\nEQ.0: Update velocities and displacements from\
-      \ accelerations\nEQ.1: Update velocities and acclelerations from displacements. This\noption is\
-      \ recommended only when there are large angle changes\nwhere the default does not maintain a constant\
-      \ offset to a small\ntolerance. This latter option is not as stable as the default and may\n\trequire\
-      \ additional damping for stability. See *CONTROL_BULK_VISCOSITY and *DAMPING_PART_STIFFNESS."
+    desc: "Tied constraint offset contact update option.\nEQ.0: Update velocities and displacements from
+      accelerations\nEQ.1: Update velocities and acclelerations from displacements. This\noption is recommended
+      only when there are large angle changes\nwhere the default does not maintain a constant offset to
+      a small\ntolerance. This latter option is not as stable as the default and may\n\trequire additional
+      damping for stability. See *CONTROL_BULK_VISCOSITY and *DAMPING_PART_STIFFNESS."
   - name: FTALL
     type: I
     width: 10

@@ -184,17 +184,17 @@ $#    nsid       cid      dofx      dofy      dofz     dofrx     dofry     dofrz
  100200300                   1         1         1         1         1         1
 *SET_NODE_ADD
 $#     sid       da1       da2       da3       da4    solver      
- 100200300      MECH
+ 100200300                                              MECH
 $#   nsid1     nsid2     nsid3     nsid4     nsid5     nsid6     nsid7     nsid8
  100200301 100200302                                                            
 *SET_NODE_LIST_GENERATE
 $#     sid       da1       da2       da3       da4    solver      
- 100200301      MECH
+ 100200301                                              MECH
 $#   b1beg     b1end     b2beg     b2end     b3beg     b3end     b4beg     b4end
    1000000   1009999   2000000   2009999   3000000   3009999                    
 *SET_NODE_GENERAL
 $#     sid       da1       da2       da3       da4    solver      
- 100200302      MECH
+ 100200302                                              MECH
 $#  option        e1        e2        e3        e4        e5        e6        e7
       PART  10110000  10111000  20120000
       PART  20120000  20121000  20122000
@@ -209,7 +209,7 @@ $#      xc        yc        zc        nx        ny        nz     phase    irigid
                                                                                 
 *SET_PART_LIST_GENERATE
 $#     sid       da1       da2       da3       da4    solver      
- 101201301      MECH
+ 101201301                                              MECH
 $#   b1beg     b1end     b2beg     b2end     b3beg     b3end     b4beg     b4end
   10100000  10199999  20100000  20199999  30100000  30199999                    
 $

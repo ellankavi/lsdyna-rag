@@ -1,4 +1,5 @@
 keyword: '*CONSTRAINED_RIGID_BODIES'
+category: CONSTRAINED
 source: pydyna+manual
 purpose: Merge two rigid bodies. One rigid body, called the slave rigid body, is merged to another one,
   called the master rigid body. This command applies to parts comprised of *MAT_RIGID but not to nodal
@@ -26,13 +27,12 @@ cards:
     width: 10
     position: 20
     default: none
-    desc: "This flag is meaningful if and only if the inertia properties of the lead part, PIDL, are defined\
-      \ in *PART_‌INERTIA.  See Remark 1.\nEQ.1:\tUpdate the center - of - gravity, the translational\
-      \ mass,and the inertia matrix of PIDL to reflect its merging with the constrained rigid body(PIDC).\n\
-      EQ.0 : The merged PIDC will not affect the properties defined in * PART_‌INERTIA for PIDL since\
-      \ the properties are assumed to already account for merged parts.If the properties are not defined\
-      \ in a* PART_‌INERTIA definition, the inertia properties of PIDC will be computed from its nodal\
-      \ masses."
+    desc: "This flag is meaningful if and only if the inertia properties of the lead part, PIDL, are defined
+      in *PART_‌INERTIA.  See Remark 1.\nEQ.1:\tUpdate the center - of - gravity, the translational mass,and
+      the inertia matrix of PIDL to reflect its merging with the constrained rigid body(PIDC).\nEQ.0 :
+      The merged PIDC will not affect the properties defined in * PART_‌INERTIA for PIDL since the properties
+      are assumed to already account for merged parts.If the properties are not defined in a* PART_‌INERTIA
+      definition, the inertia properties of PIDC will be computed from its nodal masses."
 remarks: '1. Inertial Properties. The slave rigid body is merged to the master rigid body. The inertial
   properties computed by LS-DYNA are based on the combination of the master rigid body plus all the rigid
   bodies which are slaved to it unless the inertial properties of the master rigid body are defined via

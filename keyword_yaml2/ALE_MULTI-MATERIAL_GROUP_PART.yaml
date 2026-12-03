@@ -1,6 +1,12 @@
 keyword: '*ALE_MULTI-MATERIAL_GROUP_PART'
+category: ALE
 source: pydyna
-purpose: ''
+purpose: This command defines the appropriate ALE material groupings for interface reconstruction when
+  two or more ALE Multi-Material Groups (AMMG) are present in a model. This card is required when ELFORM
+  = 11 in the *SECTION_SOLID card or when ALEFORM = 11 in *SECTION_ALE1D or *SECTION_ALE2D. Each data
+  line represents one ALE multi-material group (AMMG), with the first line referring to AMMGID 1, second
+  line AMMGID 2, etc. Each AMMG represents one unique "fluid" which may undergo interaction with any Lagrangian
+  structure in the model.
 cards:
 - card: '1'
   fields:
@@ -14,3 +20,4 @@ cards:
 remarks: ''
 related:
 - '*PART'
+purpose_inherited_from: '*ALE_MULTI-MATERIAL_GROUP'

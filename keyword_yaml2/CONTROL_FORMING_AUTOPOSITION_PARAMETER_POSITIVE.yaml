@@ -1,6 +1,12 @@
 keyword: '*CONTROL_FORMING_AUTOPOSITION_PARAMETER_POSITIVE'
+category: CONTROL
 source: pydyna
-purpose: ''
+purpose: 'The purpose of this keyword is to calculate the minimum required separation distances among
+  forming tools for initial tool and blank positioning in metal forming simulation. It is applicable to
+  sheet blanks with shell and solid elements. It does not, actually, move the part; for that, see *PART_MOVE.
+  NOTE: This keyword requires that the model begins in its home position. While processing this card,
+  LS-DYNA moves the parts to match the auto-position results so that auto-position operations correctly
+  compose. Upon completion of the auto-positioning phase, the parts are returned to their home positions.'
 cards:
 - card: '1'
   fields:
@@ -16,9 +22,9 @@ cards:
     width: 10
     position: 10
     default: none
-    desc: "Coordinate ID set with *DEFINE_COORDINATE_SYSTEM or *DEFINE_COORDINATE_VECTOR. The default\
-      \ is the global coordinate system. \nLT.0: | CID | is vector ID giving the direction the part will\
-      \ be moved"
+    desc: "Coordinate ID set with *DEFINE_COORDINATE_SYSTEM or *DEFINE_COORDINATE_VECTOR. The default
+      is the global coordinate system. \nLT.0: | CID | is vector ID giving the direction the part will
+      be moved"
     link: '*DEFINE_COORDINATE_SYSTEM'
   - name: DIR
     type: I
@@ -29,8 +35,8 @@ cards:
     - '1'
     - '2'
     - '3'
-    desc: "Direction that the part will be moved \t\n.EQ.1:  x direction\t\n.EQ.2:  y direction\t\n.EQ.3:\
-      \  z direction"
+    desc: "Direction that the part will be moved \t\n.EQ.1:  x direction\t\n.EQ.2:  y direction\t\n.EQ.3:
+      \ z direction"
   - name: MPID
     type: I
     width: 10
@@ -71,3 +77,4 @@ related:
 - '*DEFINE_COORDINATE_SYSTEM'
 - '*DEFINE_COORDINATE_VECTOR'
 - '*PART'
+purpose_inherited_from: '*CONTROL_FORMING_AUTOPOSITION_PARAMETER'

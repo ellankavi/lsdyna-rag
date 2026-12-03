@@ -1,4 +1,5 @@
 keyword: '*CONTROL_THERMAL_SOLVER'
+category: CONTROL
 source: pydyna+manual
 purpose: Set options for the thermal solution in a thermal only or coupled structuralthermal analysis.
   The control card, *CONTROL_SOLUTION, is also required.
@@ -50,14 +51,14 @@ cards:
     - '18'
     - '19'
     - '30'
-    desc: "Thermal analysis solver type (see Remarks 1 and 2):\nEQ.11:\tDirect solver\nEQ.12 : Diagonal\
-      \ scaling(default for MPP) conjugate gradient iterative\nEQ.13 : Symmetric Gauss - Seidel conjugate\
-      \ gradient iterative\nEQ.14 : SSOR conjugate gradient iterative\nEQ.15 : ILDLT0(incomplete factorization)\
-      \ conjugate gradient iterative\nEQ.16 : Modified ILDLT0(incomplete factorization) conjugate gradient\
-      \ iterative\nEQ.17 : GMRES solver for conjugate heat transfer problems\nEQ.18 : ILDLT(T) (incomplete\
-      \ factorization with threshold pivoting)\nEQ.19 : Preconditioned conjugate gradient with MUMPS(see\
-      \ Remark Error!Reference source not found.in * CONTROL_IMPlICIT_SOLVER)\nEQ.30 : Direct nonsymmetric\
-      \ factorization"
+    desc: "Thermal analysis solver type (see Remarks 1 and 2):\nEQ.11:\tDirect solver\nEQ.12 : Diagonal
+      scaling(default for MPP) conjugate gradient iterative\nEQ.13 : Symmetric Gauss - Seidel conjugate
+      gradient iterative\nEQ.14 : SSOR conjugate gradient iterative\nEQ.15 : ILDLT0(incomplete factorization)
+      conjugate gradient iterative\nEQ.16 : Modified ILDLT0(incomplete factorization) conjugate gradient
+      iterative\nEQ.17 : GMRES solver for conjugate heat transfer problems\nEQ.18 : ILDLT(T) (incomplete
+      factorization with threshold pivoting)\nEQ.19 : Preconditioned conjugate gradient with MUMPS(see
+      Remark Error!Reference source not found.in * CONTROL_IMPlICIT_SOLVER)\nEQ.30 : Direct nonsymmetric
+      factorization"
   - name: '-'
     type: I
     width: 10
@@ -102,8 +103,8 @@ cards:
     - '0'
     - '1'
     - '2'
-    desc: "Output message level  (For SOLVER > 10)\n\tEQ.0:no output (default),\n\tEQ.1:summary information,\n\
-      \tEQ.2:detailed information, use only for debugging."
+    desc: "Output message level  (For SOLVER > 10)\n\tEQ.0:no output (default),\n\tEQ.1:summary information,\n\tEQ.2:detailed
+      information, use only for debugging."
   - name: MAXITR
     type: I
     width: 10
@@ -121,15 +122,15 @@ cards:
     width: 10
     position: 30
     default: '1.0E-06'
-    desc: "Relative convergence tolerance.  Replaces CGTOL for SOLVER >11.\n\tEQ.0.0:use default value\
-      \ 1.e-06."
+    desc: "Relative convergence tolerance.  Replaces CGTOL for SOLVER >11.\n\tEQ.0.0:use default value
+      1.e-06."
   - name: OMEGA
     type: F
     width: 10
     position: 40
     default: '0.0'
-    desc: "Relaxation parameter omega for SOLVER 14 and 16.\n\tEQ.0.0:use default value 1.0 for Solver\
-      \ 14, use default value 0.0 for Solver 16.."
+    desc: "Relaxation parameter omega for SOLVER 14 and 16.\n\tEQ.0.0:use default value 1.0 for Solver
+      14, use default value 0.0 for Solver 16.."
   - name: UNUSED
     type: I
     width: 10
@@ -147,12 +148,12 @@ cards:
     width: 10
     position: 70
     default: '1.0'
-    desc: "Thermal Speedup Factor. This factor multiplies all thermal parameters with units of time in\
-      \ the denominator (e.g., thermal conductivity, convection heat transfer coefficients). It is used\
-      \ to artificially time scale the problem. \nEQ.0.0:\tDefault value 1.0,\nLT.0.0 : | TSF | is a load\
-      \ curve ID.Curve defines speedup factor as a function of time.\nIts main use is in metal stamping.If\
-      \ the velocity of the stamping punch is artificially increased by 1000, then set TSF = 1000 to scale\
-      \ the thermal parameters."
+    desc: "Thermal Speedup Factor. This factor multiplies all thermal parameters with units of time in
+      the denominator (e.g., thermal conductivity, convection heat transfer coefficients). It is used
+      to artificially time scale the problem. \nEQ.0.0:\tDefault value 1.0,\nLT.0.0 : | TSF | is a load
+      curve ID.Curve defines speedup factor as a function of time.\nIts main use is in metal stamping.If
+      the velocity of the stamping punch is artificially increased by 1000, then set TSF = 1000 to scale
+      the thermal parameters."
 - card: '3'
   fields:
   - name: MXDMP
@@ -160,8 +161,8 @@ cards:
     width: 10
     position: 0
     default: '0'
-    desc: "Matrix Dumping for SOLVER > 11\n\tEQ.0:\tNo Dumping\n\tGT.0:\tDump using ASCII format every\
-      \ MXDMP time steps.\n\tLT.0:\tDump using binary format every |MXDMP| time steps."
+    desc: "Matrix Dumping for SOLVER > 11\n\tEQ.0:\tNo Dumping\n\tGT.0:\tDump using ASCII format every
+      MXDMP time steps.\n\tLT.0:\tDump using binary format every |MXDMP| time steps."
   - name: DTVF
     type: F
     width: 10
@@ -177,14 +178,14 @@ cards:
     - '0'
     - '1'
     - '2'
-    desc: "Variable thermal density for solid elements in a coupled thermal - structural analysis.Setting\
-      \ VARDEN to 1 or 2 will adjust the material density in the thermal solver to account for changes\
-      \ in element volume, for example, due to material compaction, thermal expansion, etc.In applications\
-      \ where volume changes are small, the default is recommended.\nEQ.0:\tThermal density remains constant\
-      \ and equal to TRO as given in * MAT_THERMAL_option(default).\nEQ.1 : Thermal density varies to\
-      \ account for change in volume.If an equation of state(*EOS) is used, the initial internal energy\
-      \ specified therein is taken into account.\nEQ.2 : Thermal density varies to account for change\
-      \ in volume.The initial internal energy is not considered."
+    desc: "Variable thermal density for solid elements in a coupled thermal - structural analysis.Setting
+      VARDEN to 1 or 2 will adjust the material density in the thermal solver to account for changes in
+      element volume, for example, due to material compaction, thermal expansion, etc.In applications
+      where volume changes are small, the default is recommended.\nEQ.0:\tThermal density remains constant
+      and equal to TRO as given in * MAT_THERMAL_option(default).\nEQ.1 : Thermal density varies to account
+      for change in volume.If an equation of state(*EOS) is used, the initial internal energy specified
+      therein is taken into account.\nEQ.2 : Thermal density varies to account for change in volume.The
+      initial internal energy is not considered."
   - name: '-'
     type: I
     width: 10

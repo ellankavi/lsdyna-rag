@@ -1,6 +1,10 @@
 keyword: '*DUALCESE_PART_MULTIPHASE'
+category: DUALCESE
 source: pydyna
-purpose: ''
+purpose: Define dual CESE solver parts, i.e., connect dual CESE material and EOS information. It also
+  provides a means to restrict the type of solver used on a region of a dual CESE mesh. That is, an immersed
+  boundary FSI solver, a moving mesh FSI solver, or a non-FSI Eulerian solver can be specified for just
+  this part.
 cards:
 - card: '1'
   fields:
@@ -33,9 +37,9 @@ cards:
     width: 10
     position: 40
     default: none
-    desc: "FSI type to use on this part:\nEQ.<BLANK>:\tIf left blank, no FSI is performed.\nEQ.IBM:\t\
-      Immersed boundary FSI solver\nEQ.MOVMESH:\tMoving mesh FSI solver(FSITYPE = MMM may also be used\
-      \ for the same effect)"
+    desc: "FSI type to use on this part:\nEQ.<BLANK>:\tIf left blank, no FSI is performed.\nEQ.IBM:\tImmersed
+      boundary FSI solver\nEQ.MOVMESH:\tMoving mesh FSI solver(FSITYPE = MMM may also be used for the
+      same effect)"
   - name: MMSHID
     type: I
     width: 10
@@ -50,3 +54,4 @@ related:
 - '*DUALCESE_MAT_'
 - '*DUALCESE_PART'
 - '*DUALCESE_REACTION_RATE_'
+purpose_inherited_from: '*DUALCESE_PART'

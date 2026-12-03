@@ -8,8 +8,63 @@ Goal: a compiled, closed-source, single-binary LS-DYNA assistant (Rust) that
 runs where Claude isn't permitted (company laptop / ollama), grounded in the
 per-keyword YAML KB + a structured index of the user's actual deck.
 
-> ▶ **NEXT SESSION: read this file first.** Everything below "Done" is green,
-> tested, and committed as of 2026-06-29. Pick up at "Open work / Next up".
+> ▶ **NEXT SESSION: read this file first.** Pick up at "KB migration — next steps"
+> (2026-07-02, the active workstream) or "Next up" for the older backlog.
+
+---
+
+## 🔵 KB migration to pydyna (ACTIVE — 2026-07-02)
+
+Adopting Ansys **pydyna `kwd.json`** (MIT) as the authoritative keyword KB so we
+track the LS-DYNA developer's own definitions (exact `position`/`width`,
+enumerated `options`, per-field `link`). Full plan + rationale in
+`FORMATTER_NOTES.md`; details in `KB_MIGRATION_HANDOFF.md`.
+
+### Done this workstream (validated in Python + ported to Rust; awaiting your git commit)
+- Vendored pydyna @ commit `591617659` under `third_party/pydyna/` (kwd.json,
+  manifest, additional-cards, LICENSE, NOTICE).
+- `build_kb_from_pydyna.py` → `keyword_yaml2/` (3168 kw, 60294 fields, options,
+  resolved links; no `category`/`pages`). `merge_our_metadata.py` pasted
+  purpose/remarks/related onto 2008 overlaps. `notes_overlay.py` → `keyword_notes/`.
+- `find_yaml`: `double` (\*NODE→NODE_NODE, \*PART→PART_PART) + `alias`
+  (\*SET_PART→SET_PART_LIST) resolution. 128/141 decks resolve (old KB: 123).
+- Validator: skips leading TITLE/HEADING card → type-checks the real data card
+  (now catches e.g. `PID (I): got '1.0'`).
+- Formatter: comment lines emitted verbatim (never realigned); positional
+  (title,data) cycling aligns \*PART-style repeating data lines.
+- **Default KB flipped to `keyword_yaml2`** (Rust CLI + Python). Regenerated
+  format/validate goldens; `cargo test` green (12 tests).
+
+### KB migration — next steps (in order)
+1. **Rebuild artifacts on your machine:** `cargo build --release`, then
+   `./target/release/dyna_rag build` to re-embed `data/vectors.bin` from
+   `keyword_yaml2/` (the fastembed step the assistant sandbox can't run). Until
+   then `/search` is stale (vectors still old-KB). **git commit** the migration.
+2. **Regolden explain + model-index against the new KB.** `explain_prompt_golden`,
+   `model_index_golden`, `embed_golden`, `retrieval_golden` are still old-KB, and
+   `tests_phase3/4/5.rs` pin `keyword_yaml`. Point them at `keyword_yaml2`,
+   regenerate, and confirm the diffs are sensible. Drop `category`/`pages` from
+   `docs.rs` embedding text (now empty). This makes ALL runtime paths consistent.
+3. **Validate against `options` (new capability).** Enumerated flag fields (5,796)
+   now carry valid values — flag out-of-range values (e.g. `SIDTYP` must be 0/1).
+   Multi-card validation is now feasible via exact positions.
+4. **Retire `WIDTH_OVERRIDES` / mesh-width hacks** in the formatter in favor of the
+   schema's `position`/`width` (the big payoff pydyna unlocks). Re-check the mesh
+   path can be simplified now that widths are authoritative.
+5. **Decide old-KB retirement.** `keyword_yaml/` + the PDF parser are still present
+   (explain/model referenced them until step 2). Once step 2 lands, remove them
+   (and Vol I/II/III PDFs) or keep the parser only if page numbers are ever wanted.
+6. **Later:** embed the frozen base KB in the binary + on-disk `keyword_notes/`
+   overlay (ties into the "Frozen + extensible KB" idea below).
+
+### KB migration — known limitations / deferred
+- `/format` aligns columns but **cannot fix a wrong value** (e.g. `1.0`→`1` for an
+  integer PID) — that's the validator's job to flag and the user's to correct.
+- Link-id resolution uses only pydyna's documented `LinkIdentity` subset;
+  undocumented/negative ids are left unresolved (help-text `*KEYWORD` mining fills
+  `related`). Revisit if per-field `link` needs to be more complete.
+- 13/141 decks still don't fully resolve (DUALCESE chemistry absent from provided
+  data; a `*KEYWORD_ID` variant; `*PART_UNKNOWN`; `*PARTS` typo) — edge cases.
 
 ---
 

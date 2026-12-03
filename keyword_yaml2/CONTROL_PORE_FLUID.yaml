@@ -1,4 +1,5 @@
 keyword: '*CONTROL_PORE_FLUID'
+category: CONTROL
 source: pydyna+manual
 purpose: Set parameters for pore water pressure calculations.
 cards:
@@ -17,10 +18,10 @@ cards:
     - '4'
     - '5'
     - '6'
-    desc: "Analysis type for pore water pressure calculations:\nEQ.0:  No pore water pressure calculation.\n\
-      EQ.1:  Undrained analysis,\nEQ.2:  Drained analysis,\nEQ.3:  Time dependent consolidation (coupled)\n\
-      EQ.4:  Consolidate to steady state (uncoupled)\nEQ.5:  Drained in dynamic relaxation, undrained\
-      \ in transient. \nEQ.6:  As 4 but do not check convergence, continue to end time ."
+    desc: "Analysis type for pore water pressure calculations:\nEQ.0:  No pore water pressure calculation.\nEQ.1:
+      \ Undrained analysis,\nEQ.2:  Drained analysis,\nEQ.3:  Time dependent consolidation (coupled)\nEQ.4:
+      \ Consolidate to steady state (uncoupled)\nEQ.5:  Drained in dynamic relaxation, undrained in transient.
+      \nEQ.6:  As 4 but do not check convergence, continue to end time ."
   - name: ' '
     type: F
     width: 10
@@ -68,9 +69,9 @@ cards:
     width: 10
     position: 70
     default: '1.0'
-    desc: "Initial Time Magnification factor on seepage (ATYPE=3,4 only).  \nGT.0:   Factor (can be used\
-      \ with automatic control, see TARG, FMIN, FMAX).\nLT.0:  Load Curve ID (see *DEFINE_CURVE) giving\
-      \ Time Magnification Factor versus analysis time.  "
+    desc: "Initial Time Magnification factor on seepage (ATYPE=3,4 only).  \nGT.0:   Factor (can be used
+      with automatic control, see TARG, FMIN, FMAX).\nLT.0:  Load Curve ID (see *DEFINE_CURVE) giving
+      Time Magnification Factor versus analysis time.  "
 - card: '2'
   fields:
   - name: TARG
@@ -98,8 +99,8 @@ cards:
     width: 10
     position: 30
     default: '0.0'
-    desc: "Analysis type for pore water pressure calculations (see Remark 1):\nEQ.0.0:\tTied contacts\
-      \ act as impermeable membranes,\nEQ.1.0 : Fluid may flow freely through tied contacts."
+    desc: "Analysis type for pore water pressure calculations (see Remark 1):\nEQ.0.0:\tTied contacts
+      act as impermeable membranes,\nEQ.1.0 : Fluid may flow freely through tied contacts."
   - name: CONV
     type: F
     width: 10
@@ -134,8 +135,8 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Flag for interpretation of time (see Time Factoring):\nEQ.0:\tTime means analysis time,\nEQ.1\
-      \ : Time means event time.."
+    desc: "Flag for interpretation of time (see Time Factoring):\nEQ.0:\tTime means analysis time,\nEQ.1
+      : Time means event time.."
 remarks: '1. Tied Contacts. By default, the mesh discontinuity at a tied contact will act as a barrier
   to fluid flow. If the flag FTIED is set to 1.0, then pore fluid will be transmitted across tied nodes
   in tied contacts (*CONTACT_TIED_SURFACE_- TO_SURFACE and *CONTACT_TIED_NODES_TO_SURFACE, including OFFSET

@@ -1,4 +1,5 @@
 keyword: '*CONSTRAINED_LAGRANGE_IN_SOLID'
+category: CONSTRAINED
 source: pydyna+manual
 purpose: This command provides the coupling mechanism for modeling Fluid- Structure Interaction (FSI).
   The structure can be constructed from Lagrangian shell and/or solid entities. The multi-material fluids
@@ -90,20 +91,20 @@ cards:
     - '6'
     - '11'
     - '12'
-    desc: "Fluid-Structure coupling method. CTYPEs(1, and 2) are not supported in MPP.\nEQ.1:\tConstrained\
-      \ acceleration.\nEQ.2:\tConstrained acceleration and velocity (default, see Remark 3).\nEQ.3:\t\
-      Constrained acceleration and velocity, normal direction only.\nEQ.4:\tPenalty coupling for shell\
-      \  and solid elements (without erosion).\nNOTE:\tFor RIGID Lagrangian Structure PARTS a penalty\
-      \ coupling method (CTYPE = 4) must be used.\n\t\tEQ.5:\tPenalty coupling allowing erosion in the\
-      \ Lagrangian entities.\n\t\tEQ.6:\tPenalty coupling designed for airbag modeling which\n\t\tautomatically\
-      \ controls the DIREC parameter internally.\n  It is equivalent to setting {CTYPE = 4; DIREC = 1}\
-      \ for unfolded region;\n and {CTYPE = 4; DIREC = 2} for folded region.\n For both cases: {ILEAK = 2;\
-      \ FRCMIN = 0.3}.\n\t\tEQ.11:\tCoupling designed to couple Lagrangian porous shell to ALE material.\n\
-      \  When this option is used, THKF, the 7th column parameter of optional Card 4a\n and the first\
-      \ 2 parameters of optional Card 4b must be defined.\n See *LOAD_‌BODY_‌POROUS and Remark 13 below.\n\
-      \t\tEQ.12:\tCoupling designed to couple Lagrangian porous solid to ALE material.\n  When this option\
-      \ is used, Ai & Bi parameters of optional Card 4b must be defined (Card 4a must be defined but can\
-      \ be blank).\n  See *LOAD_‌BODY_‌POROUS and Remark 14 below."
+    desc: "Fluid-Structure coupling method. CTYPEs(1, and 2) are not supported in MPP.\nEQ.1:\tConstrained
+      acceleration.\nEQ.2:\tConstrained acceleration and velocity (default, see Remark 3).\nEQ.3:\tConstrained
+      acceleration and velocity, normal direction only.\nEQ.4:\tPenalty coupling for shell  and solid
+      elements (without erosion).\nNOTE:\tFor RIGID Lagrangian Structure PARTS a penalty coupling method
+      (CTYPE = 4) must be used.\n\t\tEQ.5:\tPenalty coupling allowing erosion in the Lagrangian entities.\n\t\tEQ.6:\tPenalty
+      coupling designed for airbag modeling which\n\t\tautomatically controls the DIREC parameter internally.\n
+      \ It is equivalent to setting {CTYPE = 4; DIREC = 1} for unfolded region;\n and {CTYPE = 4; DIREC = 2}
+      for folded region.\n For both cases: {ILEAK = 2; FRCMIN = 0.3}.\n\t\tEQ.11:\tCoupling designed to
+      couple Lagrangian porous shell to ALE material.\n  When this option is used, THKF, the 7th column
+      parameter of optional Card 4a\n and the first 2 parameters of optional Card 4b must be defined.\n
+      See *LOAD_‌BODY_‌POROUS and Remark 13 below.\n\t\tEQ.12:\tCoupling designed to couple Lagrangian
+      porous solid to ALE material.\n  When this option is used, Ai & Bi parameters of optional Card 4b
+      must be defined (Card 4a must be defined but can be blank).\n  See *LOAD_‌BODY_‌POROUS and Remark 14
+      below."
   - name: DIREC
     type: I
     width: 10
@@ -159,12 +160,12 @@ cards:
     width: 10
     position: 20
     default: '0.1'
-    desc: "For Ctype 4,5 or 6.Penalty factor.  PFAC is a scale factor for scaling the estimated stiffness\
-      \ of the interacting (coupling) system.  It is used to compute the coupling forces to be distributed\
-      \ on the Lagrangian and ALE parts\nGT.0:\tFraction of estimated critical stiffness.\nLT.0 : PFAC\
-      \ must be an integer,and PFAC is a load curve ID.The curve defines the coupling pressure on the\
-      \ y - axis as a function of the penetration along the x - axis.  (See How to Correct Leakage)\n\
-      For CTYPE = 11 or 12\nTime step factor"
+    desc: "For Ctype 4,5 or 6.Penalty factor.  PFAC is a scale factor for scaling the estimated stiffness
+      of the interacting (coupling) system.  It is used to compute the coupling forces to be distributed
+      on the Lagrangian and ALE parts\nGT.0:\tFraction of estimated critical stiffness.\nLT.0 : PFAC must
+      be an integer,and PFAC is a load curve ID.The curve defines the coupling pressure on the y - axis
+      as a function of the penetration along the x - axis.  (See How to Correct Leakage)\nFor CTYPE =
+      11 or 12\nTime step factor"
   - name: FRIC
     type: F
     width: 10
@@ -192,9 +193,9 @@ cards:
     width: 10
     position: 60
     default: '0'
-    desc: "Penality spring direction(DIREC 1 and 2 ):\nEQ.0:Normal vectors are interpolated from nodal\
-      \ normals. (default).\nEQ.1:\tNormal vectors are interpolated from segment normals.This is sometimes\
-      \ a little more robust for sharp Lagrangian corners,and folds."
+    desc: "Penality spring direction(DIREC 1 and 2 ):\nEQ.0:Normal vectors are interpolated from nodal
+      normals. (default).\nEQ.1:\tNormal vectors are interpolated from segment normals.This is sometimes
+      a little more robust for sharp Lagrangian corners,and folds."
   - name: DAMP
     type: F
     width: 10
@@ -215,9 +216,9 @@ cards:
     width: 10
     position: 10
     default: none
-    desc: "The absolute value is minimum air gap in heat transfer, h_min (See Remark 8).\nLT.0.0:\tTurn\
-      \ on constraint based thermal nodal coupling between LAG structure and ALE fluids.\nGE.0.0 : Minimum\
-      \ air gap.If zero, default to 10 - 6."
+    desc: "The absolute value is minimum air gap in heat transfer, h_min (See Remark 8).\nLT.0.0:\tTurn
+      on constraint based thermal nodal coupling between LAG structure and ALE fluids.\nGE.0.0 : Minimum
+      air gap.If zero, default to 10 - 6."
   - name: HMAX
     type: F
     width: 10
@@ -233,9 +234,9 @@ cards:
     - '0'
     - '1'
     - '2'
-    desc: "Coupling leakage control flag : \nEQ.0: None(default),\nEQ.1: Weak,leakage control is turned\
-      \ off if penetrating volume fraction > FRCMIN + 0.2 \nEQ.2: Strong.with improved energy consideration.\
-      \  Leakage control is turned off if penetrating volume fraction > FRCMIN + 0.4"
+    desc: "Coupling leakage control flag : \nEQ.0: None(default),\nEQ.1: Weak,leakage control is turned
+      off if penetrating volume fraction > FRCMIN + 0.2 \nEQ.2: Strong.with improved energy consideration.
+      \ Leakage control is turned off if penetrating volume fraction > FRCMIN + 0.4"
   - name: PLEAK
     type: F
     width: 10
@@ -286,10 +287,10 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Initial penetration check flag (only for CTYPE=4, Remark 13): \tEQ.0: Do not check for initial\
-      \ penetration.EQ.1: Check and save initial ALE material penetration across a Lagrangian surface\
-      \ (d0), but do not activate coupling at t=0.  In subsequent steps (t>0) the actual penetration is\
-      \ computed as follows actual penetration \t= total penetration ¨C initial penetration da=dT ¨C d0"
+    desc: "Initial penetration check flag (only for CTYPE=4, Remark 13): \tEQ.0: Do not check for initial
+      penetration.EQ.1: Check and save initial ALE material penetration across a Lagrangian surface (d0),
+      but do not activate coupling at t=0.  In subsequent steps (t>0) the actual penetration is computed
+      as follows actual penetration \t= total penetration ¨C initial penetration da=dT ¨C d0"
   - name: INTFORC
     type: I
     width: 10
@@ -298,14 +299,14 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "A flag to turn on or off (0=OFF or 1=ON) the output of ALE coupling pressure and forces on\
-      \ the Lagrangian segments (or surfaces).  Note that the coupling pressures and forces are computed\
-      \ based on the ALE fluid penetrations and coupling stiffness of the system.  When (1) INTFORC=1\
-      \ and (2) a *DATABASE_BINARY_FSIFOR (DBF) card is defined, LS-DYNA writes out the segment coupling\
-      \ pressure and forces to the binary interface force file for contour plotting.  This interface force\
-      \ file is activated by executing ls971 as follows (3):\t ls971 i=inputfilename.k   h=interfaceforcefilename\
-      \ The time interval between output is defined by  dt  in the DBF card.  To plot the binary data\
-      \ in this file: lsprepost interfaceforcefilename."
+    desc: "A flag to turn on or off (0=OFF or 1=ON) the output of ALE coupling pressure and forces on
+      the Lagrangian segments (or surfaces).  Note that the coupling pressures and forces are computed
+      based on the ALE fluid penetrations and coupling stiffness of the system.  When (1) INTFORC=1 and
+      (2) a *DATABASE_BINARY_FSIFOR (DBF) card is defined, LS-DYNA writes out the segment coupling pressure
+      and forces to the binary interface force file for contour plotting.  This interface force file is
+      activated by executing ls971 as follows (3):\t ls971 i=inputfilename.k   h=interfaceforcefilename
+      The time interval between output is defined by  dt  in the DBF card.  To plot the binary data in
+      this file: lsprepost interfaceforcefilename."
   - name: IALESOF
     type: I
     width: 10
@@ -323,9 +324,9 @@ cards:
     width: 10
     position: 40
     default: '0.0'
-    desc: "A Lagrange multiplier factor with a range between 0.0 and 0.05 may be defined.  A typical value\
-      \ may be 0.01.  This should never be greater than 0.1. \tEQ.0: OFF (default).GT.0: Turn ON the Lagrange-multiplier\
-      \ method and use LAGMUL as a coefficient for scaling the penalty factor"
+    desc: "A Lagrange multiplier factor with a range between 0.0 and 0.05 may be defined.  A typical value
+      may be 0.01.  This should never be greater than 0.1. \tEQ.0: OFF (default).GT.0: Turn ON the Lagrange-multiplier
+      method and use LAGMUL as a coefficient for scaling the penalty factor"
   - name: PFACMM
     type: I
     width: 10
@@ -344,12 +345,12 @@ cards:
     width: 10
     position: 60
     default: '0.0'
-    desc: "(For all CTYPE choices except 11) A flag to account for the coupling thickness of the Lagrangian\
-      \ shell part.  LT.0: Use positive value of |THKF| for coupling segment thickness.EQ.0: Do not consider\
-      \ coupling segment thickness.GT.0: Coupling segment thickness scale factor.\t\tFor CTYPE=11 case\
-      \ (see Remark 14):  This thickness is required for volume calculation.GT.0: (Fabric) Thickness scale\
-      \ factor.  The base shell thickness is taken from the *PART definition.LT.0: User-defined (Fabric)\
-      \ thickness.  The fabric thickness is set to |THKF|."
+    desc: "(For all CTYPE choices except 11) A flag to account for the coupling thickness of the Lagrangian
+      shell part.  LT.0: Use positive value of |THKF| for coupling segment thickness.EQ.0: Do not consider
+      coupling segment thickness.GT.0: Coupling segment thickness scale factor.\t\tFor CTYPE=11 case (see
+      Remark 14):  This thickness is required for volume calculation.GT.0: (Fabric) Thickness scale factor.
+      \ The base shell thickness is taken from the *PART definition.LT.0: User-defined (Fabric) thickness.
+      \ The fabric thickness is set to |THKF|."
 - card: '6'
   fields:
   - name: A1
@@ -364,9 +365,9 @@ cards:
     width: 10
     position: 10
     default: none
-    desc: " Inertial coefficient for the porous flow Ergun equation (see Remark 14).\tFor CTYPE=11, B1\
-      \ = Bn = coefficient for normal-to-segment direction.\t\tFor CTYPE=12: B1 = Bx = coefficient for\
-      \ global X-direction"
+    desc: " Inertial coefficient for the porous flow Ergun equation (see Remark 14).\tFor CTYPE=11, B1
+      = Bn = coefficient for normal-to-segment direction.\t\tFor CTYPE=12: B1 = Bx = coefficient for global
+      X-direction"
   - name: A2
     type: F
     width: 10
@@ -393,8 +394,8 @@ cards:
     width: 10
     position: 50
     default: none
-    desc: "Inertial coefficient for the porous flow Ergun equation (see Remark 14).\tFor CTYPE=12: B3\
-      \ = Bz = coefficient for global Z-direction "
+    desc: "Inertial coefficient for the porous flow Ergun equation (see Remark 14).\tFor CTYPE=12: B3
+      = Bz = coefficient for global Z-direction "
   - name: ' '
     type: I
     width: 10

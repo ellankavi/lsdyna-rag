@@ -1,4 +1,5 @@
 keyword: '*DEFINE_DE_HBOND'
+category: DEFINE
 source: pydyna+manual
 purpose: To define a heterogeneous bond model for discrete element sphere (DES). (This command, along
   with *INTERFACE_DE_HBOND, are no longer being developed.)
@@ -77,19 +78,18 @@ cards:
     width: 10
     position: 20
     default: none
-    desc: "Critical fracture energy release rate for volumetric deformation due\n to the hydrostatic pressure.\
-      \ Special Cases:\n EQ.0: A zero value specifies an infinite energy release rate for unbreakable\
-      \ bonds.\n LT.0: A negative value defines the energy release rate under volumetric\n compression\
-      \ (i.e. positive pressure) and FRGS defined\n below is used under volumetric expansion (i.e. negative\
-      \ pressure)."
+    desc: "Critical fracture energy release rate for volumetric deformation due\n to the hydrostatic pressure.
+      Special Cases:\n EQ.0: A zero value specifies an infinite energy release rate for unbreakable bonds.\n
+      LT.0: A negative value defines the energy release rate under volumetric\n compression (i.e. positive
+      pressure) and FRGS defined\n below is used under volumetric expansion (i.e. negative pressure)."
   - name: FRGS
     type: F
     width: 10
     position: 30
     default: none
-    desc: "Critical fracture energy release rate for shear deformation. Special Cases:\n EQ.0: A zero\
-      \ value specifies an infinite energy release rate for unbreakable bonds. \nFRGK.LT.0: See description\
-      \ for FRGK."
+    desc: "Critical fracture energy release rate for shear deformation. Special Cases:\n EQ.0: A zero
+      value specifies an infinite energy release rate for unbreakable bonds. \nFRGK.LT.0: See description
+      for FRGK."
   - name: BONDR
     type: F
     width: 10
@@ -107,12 +107,11 @@ cards:
     width: 10
     position: 60
     default: '1.0'
-    desc: "Continuous parameter for damage model.EQ.1.0: The bond breaks if the fracture energy in the\
-      \ bond\n\treaches the critical value. Microdamage is not calculated.\n\t¦Å (0.5,1): Microdamage\
-      \ effects being once the fracture energy\treaches DMGxFMG[K,S]. Upon the onset of microdamage,\n\
-      \tthe computed damage ratio will increase (monotonically) as the fracture energy grows. Bond\n\t\
-      weakening from microdamage is modeled by reducing the bond stiffness in proportion to the damage\
-      \ ratio."
+    desc: "Continuous parameter for damage model.EQ.1.0: The bond breaks if the fracture energy in the
+      bond\n\treaches the critical value. Microdamage is not calculated.\n\t¦Å (0.5,1): Microdamage effects
+      being once the fracture energy\treaches DMGxFMG[K,S]. Upon the onset of microdamage,\n\tthe computed
+      damage ratio will increase (monotonically) as the fracture energy grows. Bond\n\tweakening from
+      microdamage is modeled by reducing the bond stiffness in proportion to the damage ratio."
   - name: FRMDL
     type: I
     width: 10
@@ -125,18 +124,18 @@ cards:
     - '4'
     - '5'
     - '6'
-    desc: "Fracture model:\n\tEQ.1: Fracture energy of shear deformation is calculated based on deviatoric\
-      \ stresses.\n EQ.2: Fracture energy of shear deformation is calculated based on deviatoric stresses,\
-      \ excluding the axial component (along the bond).\n\tEQ.3,4: Same as 1&2, respectively, but FRGK\
-      \ and FRGS are read\n as the total failure energy density and will be converted to the corresponding\
-      \ critical fracture energy release rate.\n The total failure energy density is calculated as the\
-      \ total area under uniaxial tension stress-strain curve.\n\tEQ.5,6: Same as 3&4, respectively, as\
-      \ FRGK and FRGS are read\n\tas the total failure energy density but will not be converted. Instead,\
-      \ the failure energy within the bond will be\n calculated. Models 1&2 are more suitable for brittle\
-      \ materials, and Models 5&6\n\tare easier for ductile materials. Models 3&4 can be used for moderately\
-      \ ductile fracture accordingly.\nThis is the default fracture model and applied to all DES parts,\
-      \ even if they have different material models. More fracture models can be\ndefined for different\
-      \ materials by specifying an interface ID (ITFID) in the optional card."
+    desc: "Fracture model:\n\tEQ.1: Fracture energy of shear deformation is calculated based on deviatoric
+      stresses.\n EQ.2: Fracture energy of shear deformation is calculated based on deviatoric stresses,
+      excluding the axial component (along the bond).\n\tEQ.3,4: Same as 1&2, respectively, but FRGK and
+      FRGS are read\n as the total failure energy density and will be converted to the corresponding critical
+      fracture energy release rate.\n The total failure energy density is calculated as the total area
+      under uniaxial tension stress-strain curve.\n\tEQ.5,6: Same as 3&4, respectively, as FRGK and FRGS
+      are read\n\tas the total failure energy density but will not be converted. Instead, the failure
+      energy within the bond will be\n calculated. Models 1&2 are more suitable for brittle materials,
+      and Models 5&6\n\tare easier for ductile materials. Models 3&4 can be used for moderately ductile
+      fracture accordingly.\nThis is the default fracture model and applied to all DES parts, even if
+      they have different material models. More fracture models can be\ndefined for different materials
+      by specifying an interface ID (ITFID) in the optional card."
 - card: '3'
   fields:
   - name: PRECRK
@@ -165,8 +164,8 @@ cards:
     width: 10
     position: 30
     default: '0'
-    desc: "ID of the interface *INTERFACE_DE_HBOND, which defines\n different failure models for the heterogeneous\
-      \ bonds within each part and between two parts respectively "
+    desc: "ID of the interface *INTERFACE_DE_HBOND, which defines\n different failure models for the heterogeneous
+      bonds within each part and between two parts respectively "
 remarks: ''
 related:
 - '*INTERFACE_DE_HBOND'

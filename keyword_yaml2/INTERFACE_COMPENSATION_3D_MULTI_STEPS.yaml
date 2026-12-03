@@ -1,4 +1,5 @@
 keyword: '*INTERFACE_COMPENSATION_3D_MULTI_STEPS'
+category: INTERFACE
 source: pydyna+manual
 purpose: 'The springback compensation module is implemented to automatically modify the rigid tools to
   compensate for the springback deviations. Since springback compensation is not a linear problem, an
@@ -34,32 +35,32 @@ cards:
     width: 10
     position: 10
     default: '5.0'
-    desc: "The smooth level parameter controls the smoothness of the modified\n\tsurfaces. A large value\
-      \ makes the surface smoother. Typically the value ranges from 5 to 10. If spring back is large,\
-      \ the transition\n\tregion is expected to be large. However, by using a smaller value of SL, the\
-      \ region of transition can be reduced."
+    desc: "The smooth level parameter controls the smoothness of the modified\n\tsurfaces. A large value
+      makes the surface smoother. Typically the value ranges from 5 to 10. If spring back is large, the
+      transition\n\tregion is expected to be large. However, by using a smaller value of SL, the region
+      of transition can be reduced."
   - name: SF
     type: F
     width: 10
     position: 20
     default: '0.75'
-    desc: "Shape compensation scale factor. The value scales the spring back\n\tamount of the blank and\
-      \ the scaled amount is used to compensate\tthe tooling.\n\tGT.0: compensate in the opposite direction\
-      \ of the spring back;\n\tLT.0: compensate in the punch moving direction (for undercut).\n\t\tThis\
-      \ scale factor scales how much of the shape deviation is\n\t\tcompensated. For example, if 10 mm\
-      \ of spring back is predicted,\n\t\tand the scale factor is chosen as 0.75, then the compensation\
-      \ in the\n\t\topposite direction will only be 7.5 mm.\n\t\tExperience shows that the best scale\
-      \ factor for reaching a converged\n\t\tsolution (within part tolerance) is case dependent. In some\
-      \ cases, a\n\t\tscale factor range of 0.5 to 0.75 is best; while in others, larger values\n\t\t\
-      are indicated. Sometimes, the best value can be larger than 1.1.\n\t\tNote that within an automatic\
-      \ compensation loop, this factor does\t\tnot need to be varied.\n\t\tSince it is impossible to choose\
-      \ the best value for each application up\n\t\tfront 0.75 is recommended for the first attempt. If\
-      \ the spring back\n\t\tcannot be effectively compensated and the calculation diverges, the\n\t\t\
-      factor can be moved upward or downward to obtain a converged\n\t\tsolution, or more iterations must\
-      \ be used with the initial trial value\nto compensate the remaining shape deviation.\n\t\tFor channel\
-      \ shaped parts that have a twisting mode of spring back,\n\t\tthe scale factor is more important.\
-      \ It was found that a small change\n\t\tof the tool shape might change the twisting mode. If this\
-      \ occurs,\n\t\tusing a small value (<0.5) is suggested."
+    desc: "Shape compensation scale factor. The value scales the spring back\n\tamount of the blank and
+      the scaled amount is used to compensate\tthe tooling.\n\tGT.0: compensate in the opposite direction
+      of the spring back;\n\tLT.0: compensate in the punch moving direction (for undercut).\n\t\tThis
+      scale factor scales how much of the shape deviation is\n\t\tcompensated. For example, if 10 mm of
+      spring back is predicted,\n\t\tand the scale factor is chosen as 0.75, then the compensation in
+      the\n\t\topposite direction will only be 7.5 mm.\n\t\tExperience shows that the best scale factor
+      for reaching a converged\n\t\tsolution (within part tolerance) is case dependent. In some cases,
+      a\n\t\tscale factor range of 0.5 to 0.75 is best; while in others, larger values\n\t\tare indicated.
+      Sometimes, the best value can be larger than 1.1.\n\t\tNote that within an automatic compensation
+      loop, this factor does\t\tnot need to be varied.\n\t\tSince it is impossible to choose the best
+      value for each application up\n\t\tfront 0.75 is recommended for the first attempt. If the spring
+      back\n\t\tcannot be effectively compensated and the calculation diverges, the\n\t\tfactor can be
+      moved upward or downward to obtain a converged\n\t\tsolution, or more iterations must be used with
+      the initial trial value\nto compensate the remaining shape deviation.\n\t\tFor channel shaped parts
+      that have a twisting mode of spring back,\n\t\tthe scale factor is more important. It was found
+      that a small change\n\t\tof the tool shape might change the twisting mode. If this occurs,\n\t\tusing
+      a small value (<0.5) is suggested."
   - name: ELREF
     type: I
     width: 10
@@ -68,8 +69,8 @@ cards:
     options:
     - '1'
     - '2'
-    desc: "Element refinement option:\n\tEQ.1: special element refinement is used with the tool elements\
-      \ (default);\n\tEQ.2: special element refinement is turned off."
+    desc: "Element refinement option:\n\tEQ.1: special element refinement is used with the tool elements
+      (default);\n\tEQ.2: special element refinement is turned off."
   - name: PSIDP
     type: F
     width: 10

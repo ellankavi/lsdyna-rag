@@ -1,4 +1,5 @@
 keyword: '*DEFINE_CPM_VENT'
+category: DEFINE
 source: pydyna+manual
 purpose: To define extended vent hole options.
 cards:
@@ -62,11 +63,11 @@ cards:
     width: 10
     position: 70
     default: none
-    desc: "Directional venting:\nEQ.1:\tIn shell normal\nEQ.2:\tAgainst shell normal\nOne-way venting:\n\
-      EQ.10:\tIn shell normal\nEQ.20:\tAgainst shell normal\nSpecial vent option::\nEQ.100:\tEnable compression\
-      \ seal vent. Vent area is adjusted according to the formula below. See Remark 1.A_\nEQ.200:\tEnable\
-      \ push-out vent. Particle remains active while going through this external vent within the range\
-      \ of 2 times of its characteristic length"
+    desc: "Directional venting:\nEQ.1:\tIn shell normal\nEQ.2:\tAgainst shell normal\nOne-way venting:\nEQ.10:\tIn
+      shell normal\nEQ.20:\tAgainst shell normal\nSpecial vent option::\nEQ.100:\tEnable compression seal
+      vent. Vent area is adjusted according to the formula below. See Remark 1.A_\nEQ.200:\tEnable push-out
+      vent. Particle remains active while going through this external vent within the range of 2 times
+      of its characteristic length"
 - card: '2'
   fields:
   - name: JT
@@ -97,8 +98,8 @@ cards:
     width: 10
     position: 20
     default: none
-    desc: "JT's downstream condition part ID/chamber ID \nEQ.0: airbag's PATM will be used for downstream\
-      \ pressure"
+    desc: "JT's downstream condition part ID/chamber ID \nEQ.0: airbag's PATM will be used for downstream
+      pressure"
     link: '*PART'
   - name: IOPT1
     type: I
@@ -154,10 +155,10 @@ cards:
     width: 10
     position: 60
     default: '0.0'
-    desc: "Cone angle in degrees. Particle goes through this vent will be redirection based on this angle.\
-      \  This option is only valid with internal vent.\nGT.0:\tcone angle (maximum 270)\nEQ.0: disabled\
-      \ (Default)\nEQ.-1: direction follows the vent normal \nEQ.-2: direction follows local coordinates\
-      \ system defined by the following three nodes"
+    desc: "Cone angle in degrees. Particle goes through this vent will be redirection based on this angle.
+      \ This option is only valid with internal vent.\nGT.0:\tcone angle (maximum 270)\nEQ.0: disabled
+      (Default)\nEQ.-1: direction follows the vent normal \nEQ.-2: direction follows local coordinates
+      system defined by the following three nodes"
   - name: LCRED
     type: I
     width: 10
@@ -204,11 +205,11 @@ cards:
     width: 10
     position: 40
     default: none
-    desc: "|PSETPV | is a part set ID for internal airbag parts that interact with the push-out vent (IOPT\
-      \ = 200). The sign determines where the ambient pressure is applied:\nGT.0:\tAmbient pressure is\
-      \ applied to elements in these parts that are at least a distance of SFPV×CL  away from the vent.\n\
-      LT.0 : Ambient pressure is applied to elements in these parts that are within a distance of SFPV×CL\
-      \  of the vent."
+    desc: "|PSETPV | is a part set ID for internal airbag parts that interact with the push-out vent (IOPT
+      = 200). The sign determines where the ambient pressure is applied:\nGT.0:\tAmbient pressure is applied
+      to elements in these parts that are at least a distance of SFPV×CL  away from the vent.\nLT.0 :
+      Ambient pressure is applied to elements in these parts that are within a distance of SFPV×CL  of
+      the vent."
   - name: SFPV
     type: I
     width: 10
@@ -228,8 +229,8 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Node/Node Set for applying vent reaction force\nGT.0:\tNode ID\nLT.0 : Node Set ID.The average\
-      \ force is evenly applied among the nodes in the node set."
+    desc: "Node/Node Set for applying vent reaction force\nGT.0:\tNode ID\nLT.0 : Node Set ID.The average
+      force is evenly applied among the nodes in the node set."
 remarks: '1. Compression Seal Vent Model. In order to evaluate bag state variables correctly, the CPM
   domain needs to be a closed surface for the volume to be well-defined. If the model contains a flap
   vent which is free to open and close, this option will correctly maintain the bag''s integrity. 2. VANG

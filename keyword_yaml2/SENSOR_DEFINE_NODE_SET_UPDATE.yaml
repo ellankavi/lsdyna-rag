@@ -1,6 +1,10 @@
 keyword: '*SENSOR_DEFINE_NODE_SET_UPDATE'
+category: SENSOR
 source: pydyna
-purpose: ''
+purpose: Define an accelerometer type sensor or temperature sensor. a) Accelerometer Sensor. For an accelerometer
+  sensor, this feature outputs the relative linear acceleration, velocity, or relative coordinate of Node
+  1 with respect to Node 2 along vector VID. b) Temperature Sensor. For a temperature sensor, this feature
+  outputs the temperature.
 cards:
 - card: '1'
   fields:
@@ -65,8 +69,7 @@ cards:
     - VEL
     - COORD
     - TEMP
-    desc: "Output component type:\nEQ.ACC:\tacceleration\nEQ.VEL:\tvelocity\nEQ.COORD: Coordinate\nEQ.TEMP:\t\
-      Temperature"
+    desc: "Output component type:\nEQ.ACC:\tacceleration\nEQ.VEL:\tvelocity\nEQ.COORD: Coordinate\nEQ.TEMP:\tTemperature"
   - name: SETOPT
     type: A
     width: 10
@@ -77,10 +80,10 @@ cards:
     - MAX
     - MIN
     - SUM
-    desc: "Option to process set of data when SET option is specified.  When SETOPT is specified, a single\
-      \ value will be reported.  The single reported value could be:\nEQ.AVG:\tthe average value of the\
-      \ dataset\nEQ.MAX:\tthe maximum value of the dataset\nEQ.MIN:\tthe minimum value of the dataset\n\
-      EQ.SUM:\tthe sum of the dataset."
+    desc: "Option to process set of data when SET option is specified.  When SETOPT is specified, a single
+      value will be reported.  The single reported value could be:\nEQ.AVG:\tthe average value of the
+      dataset\nEQ.MAX:\tthe maximum value of the dataset\nEQ.MIN:\tthe minimum value of the dataset\nEQ.SUM:\tthe
+      sum of the dataset."
 - card: '2'
   fields:
   - name: BIRTH
@@ -106,3 +109,4 @@ remarks: ''
 related:
 - '*DEFINE_'
 - '*SET_NODE'
+purpose_inherited_from: '*SENSOR_DEFINE_NODE_SET'

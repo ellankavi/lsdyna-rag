@@ -158,8 +158,13 @@ def _realign_data(line: str, widths: list[int], types: list[str]) -> str:
         sparse fields — a value that sits in field 7 with fields 1-6 blank
         stays in field 7. Detected when every slice's stripped content holds
         at most one whitespace-free token AND the line fits in sum(widths).
-      - **Tokenise mode** (fallback): when the line is misaligned (slice
-        produces a chunk with interior whitespace, or the line overflows the
+        A line whose fields are cleanly separated but not all flush to their
+        column's right edge (e.g. a value typed into DTMIN one column short)
+        is right-justified *per field* — the value stays in its own field
+        rather than being repacked leftward.
+      - **Tokenise mode** (fallback): when the line is misaligned so a value
+        can no longer be attributed to a single field (a slice holds two
+        tokens, a value straddles a field boundary, or the line overflows the
         expected total width), repack tokens left-to-right into the widths.
         Loses sparse positioning, but rescues LLM-mangled lines.
 
@@ -193,26 +198,47 @@ def _realign_data(line: str, widths: list[int], types: list[str]) -> str:
     if len(core) <= total:
         padded = core.ljust(total)
         pos = 0
-        slice_ok = True
+        slice_ok = True          # every populated slice: single token, flush-right
+        clean = True             # every populated slice: single token (maybe not flush)
+        per_field: list[tuple[int, str | None]] = []
         for w in widths:
             seg = padded[pos:pos + w]
             pos += w
             stripped = seg.strip()
             if not stripped:
+                per_field.append((w, None))
                 continue
             # A clean slice holds exactly one whitespace-free token...
             if any(c.isspace() for c in stripped):
+                clean = False
                 slice_ok = False
                 break
-            # ...and that token must sit flush against the slice's right edge,
-            # i.e. no trailing whitespace inside the slice. A trailing space
-            # means the value isn't right-justified to its field column.
+            per_field.append((w, stripped))
+            # ...and, to be already well-formed, that token must sit flush
+            # against the slice's right edge (no trailing whitespace inside the
+            # slice). A trailing space means the value isn't right-justified to
+            # its field column — fixable in place without moving it to another
+            # field, so we don't break here (unlike interior whitespace).
             if seg[-1] == " ":
                 slice_ok = False
-                break
         if slice_ok:
             # Already well-formed — preserve byte-for-byte (idempotent).
             return line
+        if clean:
+            # Fields are cleanly separated but at least one value isn't flush to
+            # its field's right edge. Right-justify each value *within its own
+            # field*, fixing the misalignment while preserving sparse positioning
+            # (a value in field 3 stays in field 3 — never repacked leftward).
+            # Only trust this when slicing recovered exactly the same token
+            # sequence as a plain split; otherwise a value straddled a field
+            # boundary and must not be chopped — fall through to tokenise.
+            toks = [t for _, t in per_field if t is not None]
+            if toks == line.split():
+                last = max(i for i, (_, t) in enumerate(per_field) if t is not None)
+                return "".join(
+                    ("" if t is None else t).rjust(w)
+                    for w, t in per_field[:last + 1]
+                )
 
     # Tokenise fallback for misaligned / overflowing lines.
     tokens = line.split()

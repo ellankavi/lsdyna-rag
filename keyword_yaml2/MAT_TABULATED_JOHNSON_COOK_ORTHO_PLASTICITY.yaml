@@ -1,4 +1,5 @@
 keyword: '*MAT_TABULATED_JOHNSON_COOK_ORTHO_PLASTICITY'
+category: MAT
 source: pydyna+manual
 purpose: ''
 cards:
@@ -148,9 +149,9 @@ cards:
     width: 10
     position: 40
     default: '0'
-    desc: "Flag to specify abscissa for LCCR, LCCT, LCSR, LCST:\nEQ.0.0:\tCompressive and shear yields\
-      \ are given in a function of plastic strain (default).\nEQ.1.0:\tCompressive and shear strain are\
-      \ given in function of effective plastic strain."
+    desc: "Flag to specify abscissa for LCCR, LCCT, LCSR, LCST:\nEQ.0.0:\tCompressive and shear yields
+      are given in a function of plastic strain (default).\nEQ.1.0:\tCompressive and shear strain are
+      given in function of effective plastic strain."
   - name: SFIEPM
     type: I
     width: 10
@@ -168,23 +169,23 @@ cards:
     width: 10
     position: 70
     default: none
-    desc: "Material axes option (see MAT_OPTIONTROPIC_ELASTIC, particularly the Material Directions section,\
-      \ for details):\nEQ.0.0:\tLocally orthotropic with material axes determined by element nodes 1,\
-      \ 2,and 4, as with* DEFINE_COORDINATE_NODES.\nEQ.1.0 : Locally orthotropic with material axes determined\
-      \ by a point, P, in spaceand the global location of the element center; this is the a - direction.\n\
-      EQ.2.0:\tGlobally orthotropic with material axes determined by vectors defined below, as with* DEFINE_COORDINATE_VECTOR\n\
-      EQ.3.0 : Locally orthotropic material axes determined by a vector v and the normal vector to the\
-      \ plane of the element.The plane of a solid element is the midsurface between the inner surface\
-      \ and outer surface defined by the first four nodes and the last four nodes of the connectivity\
-      \ of the element, respectively.Thus, AOPT = 3 is only available for hexahedrons.a is determined\
-      \ by taking the cross product of v with the normal vector, b is determined by taking the cross product\
-      \ of the normal vector with a,and c is the normal vector.Then aand b are rotated about c by an angle.The\
-      \ angle may be set in the keyword input for the element or in the input for this keyword(see MANGLE).Note\
-      \ that the material axes may be switched depending on the choice of MACF.The switch may occur before\
-      \ or after applying the angle depending on the value of MACF.\nEQ.4.0 : Locally orthotropic in a\
-      \ cylindrical coordinate system with the material axes determined by a vector v,and an originating\
-      \ point, P, which define the centerline axis.\nLT.0.0 : The absolute value of AOPT is a coordinate\
-      \ system ID number(CID on * DEFINE_COORDINATE_OPTION)."
+    desc: "Material axes option (see MAT_OPTIONTROPIC_ELASTIC, particularly the Material Directions section,
+      for details):\nEQ.0.0:\tLocally orthotropic with material axes determined by element nodes 1, 2,and
+      4, as with* DEFINE_COORDINATE_NODES.\nEQ.1.0 : Locally orthotropic with material axes determined
+      by a point, P, in spaceand the global location of the element center; this is the a - direction.\nEQ.2.0:\tGlobally
+      orthotropic with material axes determined by vectors defined below, as with* DEFINE_COORDINATE_VECTOR\nEQ.3.0
+      : Locally orthotropic material axes determined by a vector v and the normal vector to the plane
+      of the element.The plane of a solid element is the midsurface between the inner surface and outer
+      surface defined by the first four nodes and the last four nodes of the connectivity of the element,
+      respectively.Thus, AOPT = 3 is only available for hexahedrons.a is determined by taking the cross
+      product of v with the normal vector, b is determined by taking the cross product of the normal vector
+      with a,and c is the normal vector.Then aand b are rotated about c by an angle.The angle may be set
+      in the keyword input for the element or in the input for this keyword(see MANGLE).Note that the
+      material axes may be switched depending on the choice of MACF.The switch may occur before or after
+      applying the angle depending on the value of MACF.\nEQ.4.0 : Locally orthotropic in a cylindrical
+      coordinate system with the material axes determined by a vector v,and an originating point, P, which
+      define the centerline axis.\nLT.0.0 : The absolute value of AOPT is a coordinate system ID number(CID
+      on * DEFINE_COORDINATE_OPTION)."
 - card: '4'
   fields:
   - name: LCT90R
@@ -334,16 +335,16 @@ cards:
     - '-3'
     - '-2'
     - '-1'
-    desc: "Material axes change flag for solid elements:\nEQ. - 4:\tSwitch material axes b and c before\
-      \ BETA or MANGLE rotation\nEQ. - 3 : Switch material axes a and c before BETA or MANGLE rotation\n\
-      EQ. - 2 : Switch material axes a and b before BETA or MANGLE rotation\nEQ.1 : No change, default\n\
-      EQ.2 : Switch material axes a and b after BETA or MANGLE rotation\nEQ.3 : Switch material axes a\
-      \ and c after BETA or MANGLE rotation\nEQ.4 : Switch material axes b and c after BETA or MANGLE\
-      \ rotation\nFigure Error!Reference source not found.indicates when LS - DYNA applies MACF during\
-      \ the process to obtain the final material axes.If BETA on * ELEMENT_SOLID_{OPTION} is defined,\
-      \ then BETA is used for the rotation for all AOPT options.Otherwise, for AOPT = 3, MANGLE input\
-      \ on Card 3 rotates the axes.For all other values of AOPT, the material axes will be switched as\
-      \ specified by MACF, but no rotation will be performed."
+    desc: "Material axes change flag for solid elements:\nEQ. - 4:\tSwitch material axes b and c before
+      BETA or MANGLE rotation\nEQ. - 3 : Switch material axes a and c before BETA or MANGLE rotation\nEQ.
+      - 2 : Switch material axes a and b before BETA or MANGLE rotation\nEQ.1 : No change, default\nEQ.2
+      : Switch material axes a and b after BETA or MANGLE rotation\nEQ.3 : Switch material axes a and
+      c after BETA or MANGLE rotation\nEQ.4 : Switch material axes b and c after BETA or MANGLE rotation\nFigure
+      Error!Reference source not found.indicates when LS - DYNA applies MACF during the process to obtain
+      the final material axes.If BETA on * ELEMENT_SOLID_{OPTION} is defined, then BETA is used for the
+      rotation for all AOPT options.Otherwise, for AOPT = 3, MANGLE input on Card 3 rotates the axes.For
+      all other values of AOPT, the material axes will be switched as specified by MACF, but no rotation
+      will be performed."
 - card: '7'
   fields:
   - name: V1

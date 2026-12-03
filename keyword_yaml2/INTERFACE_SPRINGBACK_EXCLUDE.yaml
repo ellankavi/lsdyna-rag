@@ -1,6 +1,16 @@
 keyword: '*INTERFACE_SPRINGBACK_EXCLUDE'
+category: INTERFACE
 source: pydyna
-purpose: ''
+purpose: This keyword causes LS-DYNA to, upon termination, write the final state of the system to an output
+  file so that the results can be used as input for other subsequent calculations, such as trimming, springback,
+  flanging, and hemming. Also, if a sense switch "swb", "swc", or "swd" is issued while the analysis is
+  in progress, the current state will be written to an output file (see "SENSE SWITCH CONTROLS" in the
+  Getting Started section for details). In addition to the analysis results, the output can optionally
+  contain additional nodal constraints. The keyword name, which contains SPRING- BACK, is due to historical
+  reasons as this feature is not limited to springback applications. All the options, except SEAMLESS,
+  are used to control the output of the forming information. With the SEAMLESS option, LS-DYNA will automatically
+  run the springback analysis after the termination time of the explicit or implicit dynamic analysis.
+  See Remarks for Seamless Springback for more details.
 cards:
 - card: '1'
   fields:
@@ -12,3 +22,4 @@ cards:
     desc: Exclude cards and their associated data will not be output.
 remarks: ''
 related: []
+purpose_inherited_from: '*INTERFACE_SPRINGBACK'

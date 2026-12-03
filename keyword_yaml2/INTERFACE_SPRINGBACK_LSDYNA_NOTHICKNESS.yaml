@@ -1,6 +1,10 @@
 keyword: '*INTERFACE_SPRINGBACK_LSDYNA_NOTHICKNESS'
+category: INTERFACE
 source: pydyna
-purpose: ''
+purpose: Define a material subset for output to a stress initialization file dynain. The dynain file contains
+  keyword commands that can be included in a subsequent input deck to initialize deformation, stress,
+  and strain in parts. This file can be used, for example, to do an implicit springback analysis after
+  an explicit forming analysis.
 cards:
 - card: '1'
   fields:
@@ -77,8 +81,8 @@ cards:
     width: 10
     position: 60
     default: none
-    desc: "Flag to carry over reference quantities, for hyperelastic materials and such.\nEQ.0:\tdefault,\
-      \ do not output.\nEQ.1:\toutput reference coordinates and nodal masses."
+    desc: "Flag to carry over reference quantities, for hyperelastic materials and such.\nEQ.0:\tdefault,
+      do not output.\nEQ.1:\toutput reference coordinates and nodal masses."
   - name: INTSTRN
     type: I
     width: 10
@@ -103,8 +107,8 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Output of solid element data as\nEQ.0:\t*ELEMENT_SOLID, or\nEQ.1:\t*ELEMENT_SOLID_ORTHO(only\
-      \ for anisotropic material)."
+    desc: "Output of solid element data as\nEQ.0:\t*ELEMENT_SOLID, or\nEQ.1:\t*ELEMENT_SOLID_ORTHO(only
+      for anisotropic material)."
   - name: NCYC
     type: I
     width: 10
@@ -119,9 +123,9 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Flag for splitting of the dynain file (only for ASCII format).\nEQ.0:\tdynain file written\
-      \ in one piece.\nEQ.1:\tOutput is divided into two files, dynain_geo including the geometry data\
-      \ and dynain_ini including initial stresses and strains."
+    desc: "Flag for splitting of the dynain file (only for ASCII format).\nEQ.0:\tdynain file written
+      in one piece.\nEQ.1:\tOutput is divided into two files, dynain_geo including the geometry data and
+      dynain_ini including initial stresses and strains."
   - name: NDFLAG
     type: I
     width: 10
@@ -154,8 +158,8 @@ cards:
     width: 10
     position: 60
     default: none
-    desc: "Output hourglass state, only valid for FTYPE=3: \nEQ.0:\tdefault, do not output.\nEQ.1:\toutput\
-      \ hourglass stresses for carrying over to next simulation."
+    desc: "Output hourglass state, only valid for FTYPE=3: \nEQ.0:\tdefault, do not output.\nEQ.1:\toutput
+      hourglass stresses for carrying over to next simulation."
 - card: '3'
   fields:
   - name: NID
@@ -235,3 +239,4 @@ related:
 - '*INITIAL_STRESS_SHELL'
 - '*NODE'
 - '*SET_PART'
+purpose_inherited_from: '*INTERFACE_SPRINGBACK_LSDYNA'

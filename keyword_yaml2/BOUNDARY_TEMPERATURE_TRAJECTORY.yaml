@@ -1,4 +1,5 @@
 keyword: '*BOUNDARY_TEMPERATURE_TRAJECTORY'
+category: BOUNDARY
 source: pydyna+manual
 purpose: Apply a temperature boundary condition on nodes enclosed in either a cylindrical or rectangular
   prism volume moving along a trajectory. The center of the volume moves along the trajectory defined
@@ -26,39 +27,39 @@ cards:
     width: 10
     position: 20
     default: none
-    desc: "Node set defining the path of the moving volume.  The moving volume travels along the path\
-      \ at speed SPD1.\n  The nodes are traversed according to their order in the node set.  See Remark\
-      \ 1."
+    desc: "Node set defining the path of the moving volume.  The moving volume travels along the path
+      at speed SPD1.\n  The nodes are traversed according to their order in the node set.  See Remark
+      1."
     link: '*SET_NODE'
   - name: SPD1
     type: F
     width: 10
     position: 30
     default: none
-    desc: "Speed of the moving volume on the trajectory:\n\tGT.0.0:\tConstant speed\n\tLT.0.0:\t is a\
-      \ load curve ID defining the speed as a function of time."
+    desc: "Speed of the moving volume on the trajectory:\n\tGT.0.0:\tConstant speed\n\tLT.0.0:\t is a
+      load curve ID defining the speed as a function of time."
   - name: NSID2
     type: I
     width: 10
     position: 40
     default: none
-    desc: "Node or segment set that specifies the orientation of the moving volume's center axis.\n\t\
-      GT.0:\tNSID2 together with SPD2 define a curve in the same way that NSID1 and SPD1 define a curve.\n\
-      \ Orientation of the moving volume's center axis is defined as a vector pointing from the current\
-      \ position on NSID2 to the current position on NSID1.\n\tEQ.0:\tThe moving volume's center axis\
-      \ is oriented as  input on Card?4.\n\tLT.0:\t specifies a segment set.  The moving volume's center\
-      \ axis is aligned with normals to segments in this set.\n  To ensure that the axis orientation can\
-      \ be unambiguously determined at each point of the nodal path,\n LS-DYNA requires that each pair\
-      \ of consecutive nodes in NSID1 must both be in at least one segment of.\n  When the center of the\
-      \ moving volume is.\non a node that is part of more than one segment in |NSID2|, the direction is\
-      \ determined by averaging the adjacent segment normals."
+    desc: "Node or segment set that specifies the orientation of the moving volume's center axis.\n\tGT.0:\tNSID2
+      together with SPD2 define a curve in the same way that NSID1 and SPD1 define a curve.\n Orientation
+      of the moving volume's center axis is defined as a vector pointing from the current position on
+      NSID2 to the current position on NSID1.\n\tEQ.0:\tThe moving volume's center axis is oriented as
+      \ input on Card?4.\n\tLT.0:\t specifies a segment set.  The moving volume's center axis is aligned
+      with normals to segments in this set.\n  To ensure that the axis orientation can be unambiguously
+      determined at each point of the nodal path,\n LS-DYNA requires that each pair of consecutive nodes
+      in NSID1 must both be in at least one segment of.\n  When the center of the moving volume is.\non
+      a node that is part of more than one segment in |NSID2|, the direction is determined by averaging
+      the adjacent segment normals."
   - name: SPD2
     type: F
     width: 10
     position: 50
     default: none
-    desc: "Speed of reference point in NSID2 (ignored unless NSID2 > 0)\n\tGT.0:\tconstant speed\n\tLT.0:\t\
-      \ |SPD2| is a load curve ID defining the speed as a function of time.."
+    desc: "Speed of reference point in NSID2 (ignored unless NSID2 > 0)\n\tGT.0:\tconstant speed\n\tLT.0:\t
+      |SPD2| is a load curve ID defining the speed as a function of time.."
   - name: '-'
     type: I
     width: 10
@@ -70,8 +71,8 @@ cards:
     width: 10
     position: 70
     default: '0'
-    desc: "Defines if SPD1 and SPD2 are relative or absolute speeds in thermo-mechanical coupled analysis.\n\
-      \tEQ.0:\tabsolute speeds\n\tEQ.1:\trelative speeds with respect to underlying structures."
+    desc: "Defines if SPD1 and SPD2 are relative or absolute speeds in thermo-mechanical coupled analysis.\n\tEQ.0:\tabsolute
+      speeds\n\tEQ.1:\trelative speeds with respect to underlying structures."
 - card: '2'
   fields:
   - name: IFORM
@@ -82,15 +83,15 @@ cards:
     options:
     - '1'
     - '2'
-    desc: "Geometric description of the moving volume:\n\tEQ.1:\tcylindrical volume\n\tEQ.2:\trectangular\
-      \ prism volume."
+    desc: "Geometric description of the moving volume:\n\tEQ.1:\tcylindrical volume\n\tEQ.2:\trectangular
+      prism volume."
   - name: LCID
     type: I
     width: 10
     position: 10
     default: none
-    desc: "Load curve ID for temperature as a function of time\n\tEQ.0:\ttemperature is a constant defined\
-      \ by the value TMULT."
+    desc: "Load curve ID for temperature as a function of time\n\tEQ.0:\ttemperature is a constant defined
+      by the value TMULT."
     link: '*DEFINE_CURVE'
   - name: TMULT
     type: F
@@ -141,57 +142,57 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Parameters defining the moving volume's geometry.\n The meaning of each parameter depends on\
-      \ field IFORM.  See Remark 3 for details."
+    desc: "Parameters defining the moving volume's geometry.\n The meaning of each parameter depends on
+      field IFORM.  See Remark 3 for details."
   - name: P2
     type: F
     width: 10
     position: 10
     default: none
-    desc: "Parameters defining the moving volume's geometry.\n The meaning of each parameter depends on\
-      \ field IFORM.  See Remark 3 for details."
+    desc: "Parameters defining the moving volume's geometry.\n The meaning of each parameter depends on
+      field IFORM.  See Remark 3 for details."
   - name: P3
     type: F
     width: 10
     position: 20
     default: none
-    desc: "Parameters defining the moving volume's geometry.\n The meaning of each parameter depends on\
-      \ field IFORM.  See Remark 3 for details."
+    desc: "Parameters defining the moving volume's geometry.\n The meaning of each parameter depends on
+      field IFORM.  See Remark 3 for details."
   - name: P4
     type: F
     width: 10
     position: 30
     default: none
-    desc: "Parameters defining the moving volume's geometry.\n The meaning of each parameter depends on\
-      \ field IFORM.  See Remark 3 for details."
+    desc: "Parameters defining the moving volume's geometry.\n The meaning of each parameter depends on
+      field IFORM.  See Remark 3 for details."
   - name: P5
     type: F
     width: 10
     position: 40
     default: none
-    desc: "Parameters defining the moving volume's geometry.\n The meaning of each parameter depends on\
-      \ field IFORM.  See Remark 3 for details."
+    desc: "Parameters defining the moving volume's geometry.\n The meaning of each parameter depends on
+      field IFORM.  See Remark 3 for details."
   - name: P6
     type: F
     width: 10
     position: 50
     default: none
-    desc: "Parameters defining the moving volume's geometry.\n The meaning of each parameter depends on\
-      \ field IFORM.  See Remark 3 for details."
+    desc: "Parameters defining the moving volume's geometry.\n The meaning of each parameter depends on
+      field IFORM.  See Remark 3 for details."
   - name: P7
     type: F
     width: 10
     position: 60
     default: none
-    desc: "Parameters defining the moving volume's geometry.\n The meaning of each parameter depends on\
-      \ field IFORM.  See Remark 3 for details."
+    desc: "Parameters defining the moving volume's geometry.\n The meaning of each parameter depends on
+      field IFORM.  See Remark 3 for details."
   - name: P8
     type: F
     width: 10
     position: 70
     default: none
-    desc: "Parameters defining the moving volume's geometry.\n The meaning of each parameter depends on\
-      \ field IFORM.  See Remark 3 for details."
+    desc: "Parameters defining the moving volume's geometry.\n The meaning of each parameter depends on
+      field IFORM.  See Remark 3 for details."
 - card: '4'
   fields:
   - name: TX

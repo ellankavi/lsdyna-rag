@@ -1,4 +1,5 @@
 keyword: '*CONSTRAINED_BEAM_IN_SOLID'
+category: CONSTRAINED
 source: pydyna+manual
 purpose: 'This keyword provides either constraint-based or penalty-based coupling between beams embedded
   in solid or thick shell elements. For shells embedded in solid or thick shell elements; see *CONSTRAINED_SHELL_IN_SOLID.
@@ -118,22 +119,22 @@ cards:
     width: 10
     position: 0
     default: '0.0'
-    desc: "Start time to activate the coupling\nLT.0:\tStart time is set to |START|.  When negative, start\
-      \ time is followed during the dynamic relaxation phase of the calculation.  After dynamic relaxation\
-      \ has completed, coupling is activated regardless of the value of END.EQ.0:\tStart time is inactive,\
-      \ meaning coupling is always active\nGT.0 : If END = -9999, START is interpreted as the curve or\
-      \ table ID defining multiple pairs of start - time and end - time.Otherwise, if END > 0, start time\
-      \ applies both duringand after dynamic relaxation."
+    desc: "Start time to activate the coupling\nLT.0:\tStart time is set to |START|.  When negative, start
+      time is followed during the dynamic relaxation phase of the calculation.  After dynamic relaxation
+      has completed, coupling is activated regardless of the value of END.EQ.0:\tStart time is inactive,
+      meaning coupling is always active\nGT.0 : If END = -9999, START is interpreted as the curve or table
+      ID defining multiple pairs of start - time and end - time.Otherwise, if END > 0, start time applies
+      both duringand after dynamic relaxation."
   - name: END
     type: F
     width: 10
     position: 10
     default: 10E20
-    desc: "End time to deactive the coupling\nLT.0:\tIf END = -9999, START is interpreted as the curve\
-      \ or table ID defining multiple pairs of start-time and end-time.  Otherwise, negative END indicates\
-      \ that coupling is inactive during dynamic relaxation.  After dynamic relaxation the start and end\
-      \ times are followed and set to |START| and |END|, respectively.EQ.0:\tEND defaults to 1020.\nGT.0\
-      \ : END sets the time at which the coupling is deactivated."
+    desc: "End time to deactive the coupling\nLT.0:\tIf END = -9999, START is interpreted as the curve
+      or table ID defining multiple pairs of start-time and end-time.  Otherwise, negative END indicates
+      that coupling is inactive during dynamic relaxation.  After dynamic relaxation the start and end
+      times are followed and set to |START| and |END|, respectively.EQ.0:\tEND defaults to 1020.\nGT.0
+      : END sets the time at which the coupling is deactivated."
   - name: ''
     type: I
     width: 10
@@ -173,12 +174,11 @@ cards:
     width: 10
     position: 70
     default: none
-    desc: "Interval distance. This field is designed to deal with beam elements having a wide variation\
-      \ in lengths.\n  Coupling points are generated at an interval of length equal to XINT.\n  Hence\
-      \ the number of coupling points in a beam element is no longer a fixed number (NCOUP),\n but rather\
-      \ variable, depending on the length of the beam element.\nThis field can be used together with NCOUP.\n\
-      \  In that case, in each element, we will take the larger number of coupling points from these two\
-      \ options."
+    desc: "Interval distance. This field is designed to deal with beam elements having a wide variation
+      in lengths.\n  Coupling points are generated at an interval of length equal to XINT.\n  Hence the
+      number of coupling points in a beam element is no longer a fixed number (NCOUP),\n but rather variable,
+      depending on the length of the beam element.\nThis field can be used together with NCOUP.\n  In
+      that case, in each element, we will take the larger number of coupling points from these two options."
 remarks: '1. Rigid Body. The solid part cannot be defined as rigid body. If the solid part shares nodes
   with rigid bodies and constraint-based coupling is used, make sure rebars are not buried in elements
   which contain rigid body nodes. This is because constraint-based coupling distribute/collet momentum/force

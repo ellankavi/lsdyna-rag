@@ -1,4 +1,5 @@
 keyword: '*MAT_MODIFIED_HONEYCOMB'
+category: MAT
 source: pydyna+manual
 purpose: ''
 cards:
@@ -66,80 +67,79 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: " Load curve ID, see *DEFINE_CURVE,\n LCA<0:Yield stress as a function of the angle off the\
-      \ material axis in degrees.\n LCA>0:sigma-aa versus normal strain component aa. For the corotational\
-      \ solid elements, types 0 and 9, engineering strain is expected, but for all other solid element\
-      \ formulations a logarithmic strain is expected."
+    desc: " Load curve ID, see *DEFINE_CURVE,\n LCA<0:Yield stress as a function of the angle off the
+      material axis in degrees.\n LCA>0:sigma-aa versus normal strain component aa. For the corotational
+      solid elements, types 0 and 9, engineering strain is expected, but for all other solid element formulations
+      a logarithmic strain is expected."
     link: '*DEFINE_CURVE'
   - name: LCB
     type: I
     width: 10
     position: 10
     default: '0'
-    desc: " Load curve ID, see *DEFINE_CURVE,\n LCA<0:Strong axis hardening stress as a function of the\
-      \ volumetric strain.\n LCA>0:sigma-bb versus normal strain component bb. For the cor otational solid\
-      \ elements, types 0 and 9, engineering strain is expected, but for all other solid element formulations\
-      \ a logarithmic strain is expected(default: LCB=LCA)."
+    desc: " Load curve ID, see *DEFINE_CURVE,\n LCA<0:Strong axis hardening stress as a function of the
+      volumetric strain.\n LCA>0:sigma-bb versus normal strain component bb. For the cor otational solid
+      elements, types 0 and 9, engineering strain is expected, but for all other solid element formulations
+      a logarithmic strain is expected(default: LCB=LCA)."
     link: '*DEFINE_CURVE'
   - name: LCC
     type: I
     width: 10
     position: 20
     default: '0'
-    desc: " Load curve ID, see *DEFINE_CURVE,\n LCA<0:Weak axis hardening stress as a function of the\
-      \ volumetric strain.\n LCA>0:sigma-cc versus normal strain component cc. For the cor otational solid\
-      \ elements, types 0 and 9, engineering strain is expected, but for all other solid element formulations\
-      \ a logarithmic strain is expected(default: LCC=LCA)."
+    desc: " Load curve ID, see *DEFINE_CURVE,\n LCA<0:Weak axis hardening stress as a function of the
+      volumetric strain.\n LCA>0:sigma-cc versus normal strain component cc. For the cor otational solid
+      elements, types 0 and 9, engineering strain is expected, but for all other solid element formulations
+      a logarithmic strain is expected(default: LCC=LCA)."
     link: '*DEFINE_CURVE'
   - name: LCS
     type: I
     width: 10
     position: 30
     default: '0'
-    desc: " Load curve ID, see *DEFINE_CURVE,\n LCA<0:Damage curve giving shear stress multiplier as function\
-      \ of the shear strain component. This curve definition is optional and may be used if damage is\
-      \ desired. if SHDFLG=0 (the dafault), the damage value multiplies the stress every time step and\
-      \ the stress is updated incrementally. The damage curve should be set to unity until failure begins.\
-      \ After failure the value should drop to 0.999 or 0.99 or any number between zero and one depending\
-      \ on how many steps are needed to zero the stress. Alternatively, if SHDFLG=1.0, the damage value\
-      \ is treated as a factor that scales the shear stress component to the undamaged value.\n LCA>0:shear\
-      \ stress versus shear strain. For the corotational solid elements, types 0 and 9, engineering strain\
-      \ is expected, but for all other solid element formulations a shear strain based on the deformed\
-      \ configuration is used. (default LCS=LCA). Each component of shear stress may have its own load\
-      \ curve."
+    desc: " Load curve ID, see *DEFINE_CURVE,\n LCA<0:Damage curve giving shear stress multiplier as function
+      of the shear strain component. This curve definition is optional and may be used if damage is desired.
+      if SHDFLG=0 (the dafault), the damage value multiplies the stress every time step and the stress
+      is updated incrementally. The damage curve should be set to unity until failure begins. After failure
+      the value should drop to 0.999 or 0.99 or any number between zero and one depending on how many
+      steps are needed to zero the stress. Alternatively, if SHDFLG=1.0, the damage value is treated as
+      a factor that scales the shear stress component to the undamaged value.\n LCA>0:shear stress versus
+      shear strain. For the corotational solid elements, types 0 and 9, engineering strain is expected,
+      but for all other solid element formulations a shear strain based on the deformed configuration
+      is used. (default LCS=LCA). Each component of shear stress may have its own load curve."
     link: '*DEFINE_CURVE'
   - name: LCAB
     type: I
     width: 10
     position: 40
     default: '0'
-    desc: " Load curve ID, see *DEFINE_CURVE,\n LCA<0:Damage curve giving ab-stress multiplier as a function\
-      \ of the ab-shear strain component. This curve definition is optional and may be used if damage\
-      \ is desired. See LCS above.\n LCA>0:sigma-ab versus shear strain-ab. For the corotational solid\
-      \ elements, types 0 and 9, engineering strain is expected, but for all other solid element formulations\
-      \ a shear strain based on the deformed configuration is used. (default LCAB=LCS)."
+    desc: " Load curve ID, see *DEFINE_CURVE,\n LCA<0:Damage curve giving ab-stress multiplier as a function
+      of the ab-shear strain component. This curve definition is optional and may be used if damage is
+      desired. See LCS above.\n LCA>0:sigma-ab versus shear strain-ab. For the corotational solid elements,
+      types 0 and 9, engineering strain is expected, but for all other solid element formulations a shear
+      strain based on the deformed configuration is used. (default LCAB=LCS)."
     link: '*DEFINE_CURVE'
   - name: LCBC
     type: I
     width: 10
     position: 50
     default: '0'
-    desc: " Load curve ID, see *DEFINE_CURVE,\n LCA<0:Damage curve giving bc-shear stress multiplier as\
-      \ a function of the bc-shear strain component. This curve definition is optional and may be used\
-      \ if damage is desired. See LCS above.\n LCA>0:sigma-bc versus shear strain-bc. For the corotational\
-      \ solid elements, types 0 and 9, engineering strain is expected, but for all other solid element\
-      \ formulations a shear strain based on the deformed configuration is used. (default LCBC=LCS)."
+    desc: " Load curve ID, see *DEFINE_CURVE,\n LCA<0:Damage curve giving bc-shear stress multiplier as
+      a function of the bc-shear strain component. This curve definition is optional and may be used if
+      damage is desired. See LCS above.\n LCA>0:sigma-bc versus shear strain-bc. For the corotational
+      solid elements, types 0 and 9, engineering strain is expected, but for all other solid element formulations
+      a shear strain based on the deformed configuration is used. (default LCBC=LCS)."
     link: '*DEFINE_CURVE'
   - name: LCCA
     type: I
     width: 10
     position: 60
     default: '0'
-    desc: " Load curve ID, see *DEFINE_CURVE,\n LCA<0:Damage curve giving ca-shear stress multiplier as\
-      \ a function of the ca-shear strain component. This curve definition is optional and may be used\
-      \ if damage is desired. See LCS above.\n LCA>0:sigma-ca versus shear strain-ca. For the corotational\
-      \ solid elements, types 0 and 9, engineering strain is expected, but for all other solid element\
-      \ formulations a shear strain based on the deformed configuration is used. (default LCCA=LCS)."
+    desc: " Load curve ID, see *DEFINE_CURVE,\n LCA<0:Damage curve giving ca-shear stress multiplier as
+      a function of the ca-shear strain component. This curve definition is optional and may be used if
+      damage is desired. See LCS above.\n LCA>0:sigma-ca versus shear strain-ca. For the corotational
+      solid elements, types 0 and 9, engineering strain is expected, but for all other solid element formulations
+      a shear strain based on the deformed configuration is used. (default LCCA=LCS)."
     link: '*DEFINE_CURVE'
   - name: LCSR
     type: I
@@ -192,25 +192,25 @@ cards:
     width: 10
     position: 60
     default: none
-    desc: "Material axes option (see MAT_OPTIONTROPIC_ELASTIC, particularly the Material Directions section,\
-      \ for details):\nEQ.0.0:\tLocally orthotropic with material axes determined by element nodes 1,\
-      \ 2,and 4, as with* DEFINE_COORDINATE_NODES.For shells only, the material axes are then rotated\
-      \ about the normal vector to the surface of the shell by the angle BETA.\nEQ.1.0 : Locally orthotropic\
-      \ with material axes determined by a point, P, in spaceand the global location of the element center;\
-      \ this is the a - direction.This option is for solid elements only.\nEQ.2.0:\tGlobally orthotropic\
-      \ with material axes determined by vectors defined below, as with* DEFINE_COORDINATE_VECTOR\nEQ.3.0\
-      \ : Locally orthotropic material axes determined by a vector v and the normal vector to the plane\
-      \ of the element.The plane of a solid element is the midsurface between the inner surface and outer\
-      \ surface defined by the first four nodes and the last four nodes of the connectivity of the element,\
-      \ respectively.Thus, for solid elements, AOPT = 3 is only available for hexahedrons.a is determined\
-      \ by taking the cross product of v with the normal vector, b is determined by taking the cross product\
-      \ of the normal vector with a,and c is the normal vector.Then aand b are rotated about c by an angle\
-      \ BETA.BETA may be set in the keyword input for the element or in the input for this keyword.Note\
-      \ that for solids, the material axes may be switched depending on the choice of MACF.The switch\
-      \ may occur before or after applying BETA depending on the value of MACF.\nEQ.4.0 : Locally orthotropic\
-      \ in a cylindrical coordinate system with the material axes determined by a vector v,and an originating\
-      \ point, P, which define the centerline axis.This option is for solid elements only.\nLT.0.0 : The\
-      \ absolute value of AOPT is a coordinate system ID number(CID on * DEFINE_COORDINATE_OPTION)."
+    desc: "Material axes option (see MAT_OPTIONTROPIC_ELASTIC, particularly the Material Directions section,
+      for details):\nEQ.0.0:\tLocally orthotropic with material axes determined by element nodes 1, 2,and
+      4, as with* DEFINE_COORDINATE_NODES.For shells only, the material axes are then rotated about the
+      normal vector to the surface of the shell by the angle BETA.\nEQ.1.0 : Locally orthotropic with
+      material axes determined by a point, P, in spaceand the global location of the element center; this
+      is the a - direction.This option is for solid elements only.\nEQ.2.0:\tGlobally orthotropic with
+      material axes determined by vectors defined below, as with* DEFINE_COORDINATE_VECTOR\nEQ.3.0 : Locally
+      orthotropic material axes determined by a vector v and the normal vector to the plane of the element.The
+      plane of a solid element is the midsurface between the inner surface and outer surface defined by
+      the first four nodes and the last four nodes of the connectivity of the element, respectively.Thus,
+      for solid elements, AOPT = 3 is only available for hexahedrons.a is determined by taking the cross
+      product of v with the normal vector, b is determined by taking the cross product of the normal vector
+      with a,and c is the normal vector.Then aand b are rotated about c by an angle BETA.BETA may be set
+      in the keyword input for the element or in the input for this keyword.Note that for solids, the
+      material axes may be switched depending on the choice of MACF.The switch may occur before or after
+      applying BETA depending on the value of MACF.\nEQ.4.0 : Locally orthotropic in a cylindrical coordinate
+      system with the material axes determined by a vector v,and an originating point, P, which define
+      the centerline axis.This option is for solid elements only.\nLT.0.0 : The absolute value of AOPT
+      is a coordinate system ID number(CID on * DEFINE_COORDINATE_OPTION)."
   - name: MACF
     type: I
     width: 10
@@ -339,9 +339,9 @@ cards:
     options:
     - '0.0'
     - '1.0'
-    desc: "Flag defining treatment of damage from curves LCS, LCAB, LCBC and LCCA (relevant only when\
-      \ LCA<0)\n EQ.0.0: Damage reduces shear stress every time step,\n EQ.1.0: Damage=(shear stress)/(undsamged\
-      \ shear stress)"
+    desc: "Flag defining treatment of damage from curves LCS, LCAB, LCBC and LCCA (relevant only when
+      LCA<0)\n EQ.0.0: Damage reduces shear stress every time step,\n EQ.1.0: Damage=(shear stress)/(undsamged
+      shear stress)"
 - card: '6'
   fields:
   - name: V1

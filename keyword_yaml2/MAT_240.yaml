@@ -1,4 +1,5 @@
 keyword: '*MAT_240'
+category: MAT
 source: pydyna+manual
 purpose: ''
 cards:
@@ -32,12 +33,12 @@ cards:
     width: 10
     position: 30
     default: none
-    desc: "The number of integration points required for the cohesive element to be deleted. The value\
-      \ of INTFAIL may range from 1 to 4 with 1 the recommended value.\nLT.0.0:\tEmploys a Newton - Cotes\
-      \ integration scheme. The element will be deleted when | INTFAIL | integration points have failed.\n\
-      EQ.0.0 : Employs a Newton - Cotes integration scheme. The element will not be deleted even if it\
-      \ satisfies the failure criterion.\nGT.0.0 : Employs a Gauss integration scheme. The element will\
-      \ be deleted when INTFAIL integration points have failed."
+    desc: "The number of integration points required for the cohesive element to be deleted. The value
+      of INTFAIL may range from 1 to 4 with 1 the recommended value.\nLT.0.0:\tEmploys a Newton - Cotes
+      integration scheme. The element will be deleted when | INTFAIL | integration points have failed.\nEQ.0.0
+      : Employs a Newton - Cotes integration scheme. The element will not be deleted even if it satisfies
+      the failure criterion.\nGT.0.0 : Employs a Gauss integration scheme. The element will be deleted
+      when INTFAIL integration points have failed."
   - name: EMOD
     type: F
     width: 10
@@ -63,10 +64,10 @@ cards:
     width: 10
     position: 70
     default: '0.0'
-    desc: "Yield and damage initiation criterion:\nEQ.0.0:\tquadratic nominal stress(default)\nEQ.1.0\
-      \ : maximum nominal stress.\nEQ.2.0:\tmaximum nominal stress ( same as INICRT=1.0). Additionally\
-      \ flags outputting the maximum strain as history variable #15\nLT.0.0: mixed mode with flexible\
-      \ exponent | INICRT |"
+    desc: "Yield and damage initiation criterion:\nEQ.0.0:\tquadratic nominal stress(default)\nEQ.1.0
+      : maximum nominal stress.\nEQ.2.0:\tmaximum nominal stress ( same as INICRT=1.0). Additionally flags
+      outputting the maximum strain as history variable #15\nLT.0.0: mixed mode with flexible exponent
+      | INICRT |"
 - card: '2'
   fields:
   - name: G1C_0
@@ -99,8 +100,8 @@ cards:
     width: 10
     position: 40
     default: none
-    desc: "Parameter T1, only considered if T0 < 0:\n\tGT.0.0: Quadratic logarithmic model\n\tLT.0.0:\
-      \ Linear logarithmic model."
+    desc: "Parameter T1, only considered if T0 < 0:\n\tGT.0.0: Quadratic logarithmic model\n\tLT.0.0:
+      Linear logarithmic model."
   - name: EDOT_T
     type: F
     width: 10
@@ -129,8 +130,8 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "GT.0.0: Energy release rate GIIC in Mode II\n\tLE.0.0: Lower bound value of rate-dependent\
-      \ GIIC."
+    desc: "GT.0.0: Energy release rate GIIC in Mode II\n\tLE.0.0: Lower bound value of rate-dependent
+      GIIC."
   - name: G2C_INF
     type: F
     width: 10
@@ -155,8 +156,8 @@ cards:
     width: 10
     position: 40
     default: none
-    desc: "Parameter S1, only considered if S0<0:\n\tGT.0.0: Quadratic logarithmic model is applied\n\t\
-      LT.0.0: Linear logarithmic model is applied."
+    desc: "Parameter S1, only considered if S0<0:\n\tGT.0.0: Quadratic logarithmic model is applied\n\tLT.0.0:
+      Linear logarithmic model is applied."
   - name: EDOT_S
     type: F
     width: 10
@@ -185,10 +186,9 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Smoothing factor on the equivalent strain rate using an exponential moving average method:\n\
-      This option invokes a modified handling of strain rates, see Remarks.\nGT.0.0:\tRFILTF applied on\
-      \ the equivalent plastic strain rate\nLT.0.0 : | RFILTF | applied on the equivalent total strain\
-      \ rate"
+    desc: "Smoothing factor on the equivalent strain rate using an exponential moving average method:\nThis
+      option invokes a modified handling of strain rates, see Remarks.\nGT.0.0:\tRFILTF applied on the
+      equivalent plastic strain rate\nLT.0.0 : | RFILTF | applied on the equivalent total strain rate"
 remarks: 'The model is a tri-linear elastic-ideally plastic Cohesive Zone Model, developed by Marzi et
   al. [2009]. It looks similar to *MAT_185 but considers effects of plasticity and rate-dependency. Since
   the entire separation at failure is plastic, no brittle fracture behavior can be modeled with this material

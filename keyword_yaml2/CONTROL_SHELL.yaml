@@ -1,4 +1,5 @@
 keyword: '*CONTROL_SHELL'
+category: CONTROL
 source: pydyna+manual
 purpose: Provide controls for computing shell response.
 cards:
@@ -33,13 +34,13 @@ cards:
     width: 10
     position: 20
     default: '-1'
-    desc: "Shell normal update option.  This option affects the Hughes-Liu, Belytschko-Wong-Chiang, and\
-      \ the Belytschko-Tsay shell formultions. The latter is affected if and only if the warping stiffness\
-      \ option is active, i.e. BWC=1. IRNXX must be set to 2 to invoke the top or bottom surface as the\
-      \ reference surface for the Hughes-Liu shell elements. \nEQ.-2: unique nodal fibers which are incrementally\
-      \ updated based on the nodal rotation at the location of the fiber, \nEQ.-1: recompute fiber directions\
-      \ each cycle, \nEQ.0: default set to -1, \nEQ.1: compute on restarts, \nEQ.n: compute every n cycles\
-      \ (Hughes-Liu shells only)."
+    desc: "Shell normal update option.  This option affects the Hughes-Liu, Belytschko-Wong-Chiang, and
+      the Belytschko-Tsay shell formultions. The latter is affected if and only if the warping stiffness
+      option is active, i.e. BWC=1. IRNXX must be set to 2 to invoke the top or bottom surface as the
+      reference surface for the Hughes-Liu shell elements. \nEQ.-2: unique nodal fibers which are incrementally
+      updated based on the nodal rotation at the location of the fiber, \nEQ.-1: recompute fiber directions
+      each cycle, \nEQ.0: default set to -1, \nEQ.1: compute on restarts, \nEQ.n: compute every n cycles
+      (Hughes-Liu shells only)."
   - name: ISTUPD
     type: I
     width: 10
@@ -94,20 +95,20 @@ cards:
     - '17'
     - '18'
     - '20'
-    desc: "Default shell theory: \nEQ.1: Hughes-Liu,\nEQ.2: Belytschko-Tsay (default),\nEQ.3: BCIZ triangular\
-      \ shell (not recommended),\nEQ.4: Co triangular shell,\nEQ.5: Belytschko-Tsay membrane,\nEQ.6: S/R\
-      \ Hughes Liu,\nEQ.7: S/R co-rotational Hughes Liu,\nEQ.8: Belytschko-Leviathan shell,\nEQ.9: fully\
-      \ integrated Belytschko-Tsay membrane,\nEQ.10: Belytschko-Wong-Chiang,\nEQ.11: Fast (co-rotational)\
-      \ Hughes-Liu.\nEQ.12: Plane stress (x-y plane),\nEQ.13: Plane strain (x-y plane),\nEQ.14: Axisymmetric\
-      \ solid (y-axis of symmetry) - area weighted,\nEQ.15: Axisymmetric solid (y-axis of symmetry) -\
-      \ volume weighted\nEQ.16: Fully integrated shell element (very fast)\nEQ.17: Discrete Kirchhoff\
-      \ triangular shell (DKT)\nEQ.18: Discrete Kirchhoff linear shell either quadrilateral or triangular\n\
-      EQ.20: C0 linear shell element with drilling stiffness. \nFor the 2D axisymmetric solid elements,\
-      \ high explosive applications work best with the area weighted approach and structural applications\
-      \ work best with the volume weighted approach. The volume weighted approach can lead to problems\
-      \ along the axis of symmetry under very large deformations.  Often the symmetry condition is not\
-      \ obeyed, and the elements will kink along the axis. The volume weigthed approach must be used if\
-      \ 2D shell elements are used in the mesh. Type 14 and 15 elements cannot be mixed in the same calculation."
+    desc: "Default shell theory: \nEQ.1: Hughes-Liu,\nEQ.2: Belytschko-Tsay (default),\nEQ.3: BCIZ triangular
+      shell (not recommended),\nEQ.4: Co triangular shell,\nEQ.5: Belytschko-Tsay membrane,\nEQ.6: S/R
+      Hughes Liu,\nEQ.7: S/R co-rotational Hughes Liu,\nEQ.8: Belytschko-Leviathan shell,\nEQ.9: fully
+      integrated Belytschko-Tsay membrane,\nEQ.10: Belytschko-Wong-Chiang,\nEQ.11: Fast (co-rotational)
+      Hughes-Liu.\nEQ.12: Plane stress (x-y plane),\nEQ.13: Plane strain (x-y plane),\nEQ.14: Axisymmetric
+      solid (y-axis of symmetry) - area weighted,\nEQ.15: Axisymmetric solid (y-axis of symmetry) - volume
+      weighted\nEQ.16: Fully integrated shell element (very fast)\nEQ.17: Discrete Kirchhoff triangular
+      shell (DKT)\nEQ.18: Discrete Kirchhoff linear shell either quadrilateral or triangular\nEQ.20: C0
+      linear shell element with drilling stiffness. \nFor the 2D axisymmetric solid elements, high explosive
+      applications work best with the area weighted approach and structural applications work best with
+      the volume weighted approach. The volume weighted approach can lead to problems along the axis of
+      symmetry under very large deformations.  Often the symmetry condition is not obeyed, and the elements
+      will kink along the axis. The volume weigthed approach must be used if 2D shell elements are used
+      in the mesh. Type 14 and 15 elements cannot be mixed in the same calculation."
   - name: BWC
     type: I
     width: 10
@@ -130,9 +131,9 @@ cards:
     - '1'
     - '2'
     - '3'
-    desc: "Plane stress plasticity option (applies to materials 3, 18, 19, and 24):\nEQ.1: iterative plasticity\
-      \ with 3 secant iterations (default), \nEQ.2: full iterative plasticity,\nEQ.3: radial return noniterative\
-      \ plasticity. May lead to false results and has to be used with great care."
+    desc: "Plane stress plasticity option (applies to materials 3, 18, 19, and 24):\nEQ.1: iterative plasticity
+      with 3 secant iterations (default), \nEQ.2: full iterative plasticity,\nEQ.3: radial return noniterative
+      plasticity. May lead to false results and has to be used with great care."
   - name: PROJ
     type: I
     width: 10
@@ -175,24 +176,24 @@ cards:
     width: 10
     position: 20
     default: '0'
-    desc: "For composite shells with material types:\n*MAT_COMPOSITE_DAMAGE \n*MAT_ENHANCED_COMPOSITE_DAMAGE.\
-      \ \nIf this flag is set laminated shell theory is used. Lamination theory is applied to correct\
-      \ for the assumption of a uniform constant shear strain through the thickness of the shell. Unless\
-      \ this correction is applied, the stiffness of the shell can be grossly incorrect if there are drastic\
-      \ differences in the elastic constants from ply to ply, especially for sandwich type shells. Generally,\
-      \ without this correction the results are too stiff. For the discrete Kirchhoff shell elements,\
-      \ which do not consider transverse shear, this option is ignored.\nEQ.0: do not update shear corrections,\n\
-      EQ.1: activate laminated shell theory."
+    desc: "For composite shells with material types:\n*MAT_COMPOSITE_DAMAGE \n*MAT_ENHANCED_COMPOSITE_DAMAGE.
+      \nIf this flag is set laminated shell theory is used. Lamination theory is applied to correct for
+      the assumption of a uniform constant shear strain through the thickness of the shell. Unless this
+      correction is applied, the stiffness of the shell can be grossly incorrect if there are drastic
+      differences in the elastic constants from ply to ply, especially for sandwich type shells. Generally,
+      without this correction the results are too stiff. For the discrete Kirchhoff shell elements, which
+      do not consider transverse shear, this option is ignored.\nEQ.0: do not update shear corrections,\nEQ.1:
+      activate laminated shell theory."
   - name: CSTYP6
     type: I
     width: 10
     position: 30
     default: '1'
-    desc: "Coordinate system for the type 6 shell element. The default system computes a unique local\
-      \ system at each inplane point. The uniform local system computes just one system used throughout\
-      \ the shell element. This involves fewer calculations and is therefore more efficient. The change\
-      \ of systems has a slight effect on results; therefore, the older method less efficient method is\
-      \ the default. \nEQ.1:  variable local coordinate system  (default), \nEQ.2:  uniform local system."
+    desc: "Coordinate system for the type 6 shell element. The default system computes a unique local
+      system at each inplane point. The uniform local system computes just one system used throughout
+      the shell element. This involves fewer calculations and is therefore more efficient. The change
+      of systems has a slight effect on results; therefore, the older method less efficient method is
+      the default. \nEQ.1:  variable local coordinate system  (default), \nEQ.2:  uniform local system."
   - name: THSHEL
     type: I
     width: 10
@@ -207,11 +208,11 @@ cards:
     width: 10
     position: 0
     default: '0'
-    desc: "|PSSTUPD| is the optional shell part set ID specifying which part ID's have or do not have\
-      \ their thickness updated.  The shell thickness update by default applies to all shell elements\
-      \ in the mesh.  Generally, this part set ID is not needed.\nLT.0: these shell parts are excluded\
-      \ from the shell thickness update  \nEQ.0: all deformable shells have their thickness updated  \n\
-      GT.0: these shell parts are included in the shell thickness update "
+    desc: "|PSSTUPD| is the optional shell part set ID specifying which part ID's have or do not have
+      their thickness updated.  The shell thickness update by default applies to all shell elements in
+      the mesh.  Generally, this part set ID is not needed.\nLT.0: these shell parts are excluded from
+      the shell thickness update  \nEQ.0: all deformable shells have their thickness updated  \nGT.0:
+      these shell parts are included in the shell thickness update "
   - name: SIDT4TU
     type: I
     width: 10
@@ -294,31 +295,31 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Flag to check for highly distorted under-integrated shell elements, print a\n\tmessage, and\
-      \ delete the element or terminate. Generally, this flag is not\n\tneeded for one point elements\
-      \ that do not use the warping stiffness. A\n\tdistorted element is one where a negative Jacobian\
-      \ exist within the\n\tdomain of the shell, not just at integration points. The checks are made\n\
-      \taway from the CPU requirements for one point elements. If nonzero,\n\tNFAIL1 can be changed in\
-      \ a restart.\n\tEQ.1: print message and delete element.\n\tEQ.2: print message, write D3DUMP file,\
-      \ and terminate\n\tGT.2: print message and delete element. When NFAIL1 elements\n\tare deleted then\
-      \ write D3DUMP file and terminate. These NFAIL1\n\tfailed elements also include all shell elements\
-      \ that failed for other\n\treasons than distortion. Before the D3DUMP file is written, NFAIL1\n\t\
-      is doubled, so the run can immediately be continued if desired."
+    desc: "Flag to check for highly distorted under-integrated shell elements, print a\n\tmessage, and
+      delete the element or terminate. Generally, this flag is not\n\tneeded for one point elements that
+      do not use the warping stiffness. A\n\tdistorted element is one where a negative Jacobian exist
+      within the\n\tdomain of the shell, not just at integration points. The checks are made\n\taway from
+      the CPU requirements for one point elements. If nonzero,\n\tNFAIL1 can be changed in a restart.\n\tEQ.1:
+      print message and delete element.\n\tEQ.2: print message, write D3DUMP file, and terminate\n\tGT.2:
+      print message and delete element. When NFAIL1 elements\n\tare deleted then write D3DUMP file and
+      terminate. These NFAIL1\n\tfailed elements also include all shell elements that failed for other\n\treasons
+      than distortion. Before the D3DUMP file is written, NFAIL1\n\tis doubled, so the run can immediately
+      be continued if desired."
   - name: NFAIL4
     type: I
     width: 10
     position: 10
     default: none
-    desc: "Flag to check for highly distorted fully-integrated shell elements, print a\n\tmessage and\
-      \ delete the element or terminate. Generally, this flag is\n\trecommended. A distorted element is\
-      \ one where a negative Jacobian\n\texist within the domain of the shell, not just at integration\
-      \ points. The\n\tchecks are made away from the integration points to enable the bad\n\telements\
-      \ to be deleted before an instability leading to an error\n\ttermination occurs. If nonzero, NFAIL1\
-      \ can be changed in a restart.\n\tEQ.1: print message and delete element.\n\tEQ.2: print message,\
-      \ write D3DUMP file, and terminate\n\tGT.2: print message and delete element. When NFAIL4 elements\n\
-      \tare deleted then write D3DUMP file and terminate. These NFAIL4\n\tfailed elements also include\
-      \ all shell elements that failed for other\n\treasons than distortion. Before the D3DUMP file is\
-      \ written,\n\tNFAIL4 is doubled, so the run can immediately be continued if\n\tdesired."
+    desc: "Flag to check for highly distorted fully-integrated shell elements, print a\n\tmessage and
+      delete the element or terminate. Generally, this flag is\n\trecommended. A distorted element is
+      one where a negative Jacobian\n\texist within the domain of the shell, not just at integration points.
+      The\n\tchecks are made away from the integration points to enable the bad\n\telements to be deleted
+      before an instability leading to an error\n\ttermination occurs. If nonzero, NFAIL1 can be changed
+      in a restart.\n\tEQ.1: print message and delete element.\n\tEQ.2: print message, write D3DUMP file,
+      and terminate\n\tGT.2: print message and delete element. When NFAIL4 elements\n\tare deleted then
+      write D3DUMP file and terminate. These NFAIL4\n\tfailed elements also include all shell elements
+      that failed for other\n\treasons than distortion. Before the D3DUMP file is written,\n\tNFAIL4 is
+      doubled, so the run can immediately be continued if\n\tdesired."
   - name: PSNFAIL
     type: I
     width: 10
@@ -335,9 +336,9 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Flag to keep the contact segments of failed shell elements in the\n\tcalculation. The contact\
-      \ segments of the failed shells remain active\n\tuntil a node shared by the segments has no active\
-      \ shells attached. Only\n\tthen are the segments deleted..\n\tEQ.0: Inactive\n\tEQ.1: Active."
+    desc: "Flag to keep the contact segments of failed shell elements in the\n\tcalculation. The contact
+      segments of the failed shells remain active\n\tuntil a node shared by the segments has no active
+      shells attached. Only\n\tthen are the segments deleted..\n\tEQ.0: Inactive\n\tEQ.1: Active."
   - name: DELFR
     type: I
     width: 10
@@ -348,12 +349,11 @@ cards:
     - '1'
     - '2'
     - '3'
-    desc: "Flag to delete shell elements whose neighboring shell elements have failed; consequently, the\
-      \ shell is detached from the structure and moving freely in space.  This condition is checked if\
-      \ NFAIL1 or NFAIL4 are nonzero.\nEQ.0:\tInactive\nEQ.1:\tIsolated elements are deleted.\nEQ.2:\t\
-      QuadrilateralIsolated quadrilateral elements that are isolated and triangular elements that are\
-      \ connected by only one node are deleted.\nEQ.3:\tElements that are either isolated or connected\
-      \ by only one node are deleted."
+    desc: "Flag to delete shell elements whose neighboring shell elements have failed; consequently, the
+      shell is detached from the structure and moving freely in space.  This condition is checked if NFAIL1
+      or NFAIL4 are nonzero.\nEQ.0:\tInactive\nEQ.1:\tIsolated elements are deleted.\nEQ.2:\tQuadrilateralIsolated
+      quadrilateral elements that are isolated and triangular elements that are connected by only one
+      node are deleted.\nEQ.3:\tElements that are either isolated or connected by only one node are deleted."
   - name: DRCPSID
     type: I
     width: 10
@@ -375,9 +375,9 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Flag for behavior in case of unwanted interpolation/extrapolation of\n\tinitial stresses from\
-      \ *INITIAL_STRESS_SHELL.\n\tEQ.0: Only warning is written, calculation continues (default).\n\t\
-      EQ.1: Error exit, calculation stops."
+    desc: "Flag for behavior in case of unwanted interpolation/extrapolation of\n\tinitial stresses from
+      *INITIAL_STRESS_SHELL.\n\tEQ.0: Only warning is written, calculation continues (default).\n\tEQ.1:
+      Error exit, calculation stops."
 - card: '5'
   fields:
   - name: DRCMTH
@@ -388,19 +388,19 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Drilling rotation constraint method. Options to choose how drilling kinematics are determined.\
-      \ \nEQ.0:\tGeneralized drilling strain rate at shell element nodes involving drill rotation at the\
-      \ specific node plus\n the translational velocities of two adjacent nodes.See more details in Erhart\
-      \ and Borrvall[2013].\nEQ.1 : Direct use of the spin tensor(e.g.see section 21 in the LS - DYNA\
-      \ Theory Manual) with respect to the shell\n element normal direction, numerically integrated at\
-      \ element level.A similar approach is described in Kanok - Nukulchai[1979]."
+    desc: "Drilling rotation constraint method. Options to choose how drilling kinematics are determined.
+      \nEQ.0:\tGeneralized drilling strain rate at shell element nodes involving drill rotation at the
+      specific node plus\n the translational velocities of two adjacent nodes.See more details in Erhart
+      and Borrvall[2013].\nEQ.1 : Direct use of the spin tensor(e.g.see section 21 in the LS - DYNA Theory
+      Manual) with respect to the shell\n element normal direction, numerically integrated at element
+      level.A similar approach is described in Kanok - Nukulchai[1979]."
   - name: LISPSID
     type: I
     width: 10
     position: 10
     default: '0'
-    desc: "Part set ID related to *INITIAL_STRESS_SHELL. For all parts in this set, \nthe initial stress\
-      \ components SIGXX, SIGYY, ..., SIGZX are defined in the local (element) coordinate system."
+    desc: "Part set ID related to *INITIAL_STRESS_SHELL. For all parts in this set, \nthe initial stress
+      components SIGXX, SIGYY, ..., SIGZX are defined in the local (element) coordinate system."
     link: '*SET_PART'
   - name: NLOCDT
     type: I
@@ -410,14 +410,14 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Flag for time step handling for shell elements with offset. If the shell reference surface\
-      \ is offset by NLOC (*SECTION_SHELL) or OFFSET (*ELEMENT_SHELL), the time step size of those shell\
-      \ elements is reduced to fix instabilities. The reduction of the time step size is based on numerical\
-      \ tests which show a dependence on the offset distance and the ratio of shell thickness to edge\
-      \ length (T/L).\nEQ.0:\tReduce time step size up to 10 % to avoid instabilities.Care has to be taken\
-      \ since a smaller time step will lead to larger masses due to mass scaling.\nEQ.1 : No reduction\
-      \ of time step to restore prior behavior if necessary.Instabilities were most likely observed for\
-      \ aspect ratios of T / L > 0.5"
+    desc: "Flag for time step handling for shell elements with offset. If the shell reference surface
+      is offset by NLOC (*SECTION_SHELL) or OFFSET (*ELEMENT_SHELL), the time step size of those shell
+      elements is reduced to fix instabilities. The reduction of the time step size is based on numerical
+      tests which show a dependence on the offset distance and the ratio of shell thickness to edge length
+      (T/L).\nEQ.0:\tReduce time step size up to 10 % to avoid instabilities.Care has to be taken since
+      a smaller time step will lead to larger masses due to mass scaling.\nEQ.1 : No reduction of time
+      step to restore prior behavior if necessary.Instabilities were most likely observed for aspect ratios
+      of T / L > 0.5"
 remarks: ''
 related:
 - '*CONTACT'

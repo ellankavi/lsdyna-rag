@@ -1,4 +1,5 @@
 keyword: '*MAT_B01'
+category: MAT
 source: pydyna+manual
 purpose: ''
 cards:
@@ -45,11 +46,11 @@ cards:
     - '0.0'
     - '1.0'
     - '2.0'
-    desc: "Optional compressive stress elimination option which applies to shell elements only (default\
-      \ 0.0):\nEQ.0.0:\teliminate compressive stresses in shell fabric\nEQ.1.0:\tdon't eliminate compressive\
-      \ stresses.  This option should not be used if retractors and sliprings are present in the model.\n\
-      EQ.2.0:\twhether or not compressive stress is eliminated is decided by ls-dyna automatically, recommended\
-      \ for shell belt. "
+    desc: "Optional compressive stress elimination option which applies to shell elements only (default
+      0.0):\nEQ.0.0:\teliminate compressive stresses in shell fabric\nEQ.1.0:\tdon't eliminate compressive
+      stresses.  This option should not be used if retractors and sliprings are present in the model.\nEQ.2.0:\twhether
+      or not compressive stress is eliminated is decided by ls-dyna automatically, recommended for shell
+      belt. "
   - name: DAMP
     type: F
     width: 10
@@ -130,19 +131,19 @@ cards:
     width: 10
     position: 20
     default: none
-    desc: "Young's modulus of coat material for FORM=-14, see *MAT_FABRIC for details.\n  The coat material\
-      \ is assumed to be elastic, therefore there is no need to define its yield stress, see SCOAT of\
-      \ *MAT_FABRIC.\nEQ.0.0:\tECOAT is the Young's modulus determined by LS-DYNA.\nGT.0.0:\tECOAT is\
-      \ the Young's modulus to be used for coat material.\nLT.0.0:\t|ECOAT| is the ratio of coat material's\
-      \ Young's modulus to that of the fabric shell which is determined by LS-DYNA."
+    desc: "Young's modulus of coat material for FORM=-14, see *MAT_FABRIC for details.\n  The coat material
+      is assumed to be elastic, therefore there is no need to define its yield stress, see SCOAT of *MAT_FABRIC.\nEQ.0.0:\tECOAT
+      is the Young's modulus determined by LS-DYNA.\nGT.0.0:\tECOAT is the Young's modulus to be used
+      for coat material.\nLT.0.0:\t|ECOAT| is the ratio of coat material's Young's modulus to that of
+      the fabric shell which is determined by LS-DYNA."
   - name: TCOAT
     type: F
     width: 10
     position: 30
     default: none
-    desc: "Thickness of coat material for FORM=-14, see *MAT_FABRIC for details.\nGT.0.0:\tTCOAT is the\
-      \ thickness of the coat material.\nLT.0.0:\t|TCOAT| is the ratio of coat material's thickness to\
-      \ that of the fabric shell defined in the related *SECTION_SHELL. "
+    desc: "Thickness of coat material for FORM=-14, see *MAT_FABRIC for details.\nGT.0.0:\tTCOAT is the
+      thickness of the coat material.\nLT.0.0:\t|TCOAT| is the ratio of coat material's thickness to that
+      of the fabric shell defined in the related *SECTION_SHELL. "
   - name: SCOAT
     type: F
     width: 10
@@ -186,10 +187,10 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Shear modulus in the ab direction. Set to a very small value for an \nisotropic elastic material,\
-      \ see * MAT_FABRIC.If defined to be zero, a\ndefault value of EA / (2 * (1 + PRBA)) will be used\
-      \ where EA is the\nYoung's modulus along the longitudinal direction and is set to 1 % of the\nYoung's\
-      \ modulus determined by LS - DYNA according to the loading curve, LLCID"
+    desc: "Shear modulus in the ab direction. Set to a very small value for an \nisotropic elastic material,
+      see * MAT_FABRIC.If defined to be zero, a\ndefault value of EA / (2 * (1 + PRBA)) will be used where
+      EA is the\nYoung's modulus along the longitudinal direction and is set to 1 % of the\nYoung's modulus
+      determined by LS - DYNA according to the loading curve, LLCID"
 remarks: '1. Loading and Unloading. Each belt material defines stretch characteristics and mass properties
   for a set of belt elements. The user enters a load curve for loading, the points of which are (Strain,
   Force). Strain is defined as engineering strain, that is, Strain = current length initial length −1.0

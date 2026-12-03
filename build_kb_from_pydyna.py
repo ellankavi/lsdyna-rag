@@ -116,6 +116,15 @@ def convert_field(f: dict, related: set) -> dict:
     return out
 
 
+def derive_category(name: str) -> str:
+    """Category = the keyword's first underscore-delimited token (MAT, SET,
+    CONTROL, CONTACT, …). pydyna carries no category, but the first token is the
+    LS-DYNA chapter/family and is what the old PDF-derived KB used. Restores the
+    ``--category`` filter, which is dead when every record has an empty category.
+    """
+    return name.split("_", 1)[0] if name else ""
+
+
 def convert_keyword(name: str, cards: list) -> dict:
     """Build one keyword's YAML dict from its pydyna card list."""
     related: set = set()
@@ -131,6 +140,7 @@ def convert_keyword(name: str, cards: list) -> dict:
     related.discard(kw)  # never list self
     doc = {
         "keyword": kw,
+        "category": derive_category(name),   # derived from first token
         "source": "pydyna",
         "purpose": "",            # ADDITION slot, filled by merge step
         "cards": out_cards,
@@ -164,6 +174,7 @@ def main() -> int:
     n_with_links = 0
     filename_map = {}   # keyword name -> filename stem, only when they differ
     used_files = {}     # detect collisions after sanitizing
+    skipped = []        # (name, reason) — keywords that produced no usable YAML
     for name, cards in kwd.items():
         doc = convert_keyword(name, cards)
         n_cards += len(doc["cards"])
@@ -180,11 +191,18 @@ def main() -> int:
         if stem in used_files:
             sys.exit(f"filename collision: {name!r} and {used_files[stem]!r} -> {stem}")
         used_files[stem] = name
+
+        # Serialize first, then guard: never write a 0-byte/None YAML. A blank
+        # file matched *exactly* by find_yaml silently shadows every fallback
+        # (this is how *SET_BEAM.yaml became empty and vanished from retrieval).
+        text = yaml.safe_dump(doc, sort_keys=False, allow_unicode=True,
+                              default_flow_style=False, width=100)
+        if not text or not text.strip() or not doc.get("cards"):
+            skipped.append((name, "empty serialization or no cards"))
+            continue
         if not args.check:
             path = OUT_DIR / f"{stem}.yaml"
-            with path.open("w") as fh:
-                yaml.safe_dump(doc, fh, sort_keys=False, allow_unicode=True,
-                               default_flow_style=False, width=100)
+            path.write_text(text, encoding="utf-8")
         n_written += 1
 
     print(f"keywords: {n_written}  cards: {n_cards}  fields: {n_fields}")
@@ -201,6 +219,27 @@ def main() -> int:
         if stale:
             print(f"WARNING: {len(stale)} stale file(s) not in current KB "
                   f"(delete manually): {stale[:10]}{' ...' if len(stale) > 10 else ''}")
+
+    if skipped:
+        print(f"\nERROR: skipped {len(skipped)} keyword(s) that produced no "
+              f"usable YAML — investigate before shipping:")
+        for name, reason in skipped:
+            print(f"  - {name}: {reason}")
+        return 1
+
+    # KB sanity check (never ship a broken KB). Import lazily so --check and a
+    # missing lint script don't block the converter.
+    if not args.check:
+        try:
+            from lint_kb import lint
+        except ImportError:
+            print("NOTE: lint_kb.py not found — skipping KB sanity check")
+        else:
+            problems = lint(OUT_DIR)
+            if problems:
+                print(f"\nERROR: KB lint found {len(problems)} problem(s); "
+                      f"see report above.")
+                return 1
     return 0
 
 

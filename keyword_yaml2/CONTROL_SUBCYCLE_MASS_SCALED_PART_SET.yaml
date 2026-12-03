@@ -1,6 +1,29 @@
 keyword: '*CONTROL_SUBCYCLE_MASS_SCALED_PART_SET'
+category: CONTROL
 source: pydyna
-purpose: ''
+purpose: 'This keyword is used to activate subcycling or mass scaling (multiscale). The common characteristic
+  of both methods is that the time step varies from element to element, thereby eliminating unnecessary
+  stepping on more slowly evolving portions of the model. These techniques are suited for reducing the
+  computational cost for models involving large spatial variation in mesh density and/or material characteristics.
+  Subcycling is described in the LS-DYNA Theory Manual and in detail in Borrvall et.al. [2014] and may
+  be seen as an alternative to using selective mass scaling, see the keyword *CONTROL_TIMESTEP. This keyword
+  comes in two variations: 1. Subcycling. Plain subcycling is activated by the *CONTROL_SUBCY- CLE_{K}_{L}
+  variant of this keyword. This form of the card should not be included more than once. It may be used
+  in conjunction with mass scaling to limit the time step characteristics. For subcycling, time steps
+  for integration are determined automatically from the characteristic properties of the elements in the
+  model, with the restriction that the ratio between the largest and smallest time step is limited by
+  K. Furthermore, L determines the relative time step at which external forces such as contacts and loads
+  are calculated For example, *CONTROL_SUBCYCLE_16_4 limits the largest explicit integration time step
+  to at most 16 times the smallest. Contact forces are evaluated every 4 time steps. The defaults are
+  K= 16 and L= 1, and L cannot be specified larger than K. This option may be used without mass scaling
+  activated but internally elements may still be slightly mass scaled to maintain computational efficiency.
+  2. Mass Scaling/Multiscale. For a multiscale simulation, mass scaling is mandatory and the time steps
+  are directly specified in the input. The specified parts (see the PID field) or part sets (see the PSID
+  field) run at the time step specified in the TS field. All other elements evolve with a time step set
+  by |DT2MS|, which is set on *CONTROL_TIMESTEP card. This feature was motivated by automotive crash simulation,
+  wherein it is common for a small subset of solid elements to limit the time step size. With this card
+  the finely meshed parts (consisting of solid elements) can be made to run with a smaller time step through
+  mass scaling so that the rest of the vehicle can run with a time step size of |DT2MS|.'
 cards:
 - card: '1'
   fields:
@@ -18,3 +41,4 @@ cards:
     desc: Time step size at which mass scaling is invoked for the PSID
 remarks: ''
 related: []
+purpose_inherited_from: '*CONTROL_SUBCYCLE'

@@ -1,4 +1,5 @@
 keyword: '*FREQUENCY_DOMAIN_SSD_FATIGUE'
+category: FREQUENCY
 source: pydyna+manual
 purpose: Compute steady state dynamic response due to given spectrum of harmonic excitations. When the
   FATIGUE option is applied, LS-DYNA also calculates the cumulative fatigue damage ratio. When the FRF
@@ -43,8 +44,8 @@ cards:
     - '0'
     - '1'
     - '2'
-    desc: "Restart option.\n    EQ.0: A new modal analysis is performed,\n    EQ.1: Restart with d3eigv,\n\
-      \    EQ.2: Restart with \"modeshp\" binary scratch file."
+    desc: "Restart option.\n    EQ.0: A new modal analysis is performed,\n    EQ.1: Restart with d3eigv,\n
+      \   EQ.2: Restart with \"modeshp\" binary scratch file."
   - name: RESTDP
     type: I
     width: 10
@@ -62,8 +63,8 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Load Curve definition flag.\n  EQ.0: load curves are given as amplitude / phase angle,\n  EQ.1:\
-      \ load curves are given as real / imaginary components."
+    desc: "Load Curve definition flag.\n  EQ.0: load curves are given as amplitude / phase angle,\n  EQ.1:
+      load curves are given as real / imaginary components."
   - name: RELATV
     type: I
     width: 10
@@ -72,8 +73,8 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Flag for displacement, velocity and acceleration results:\n EQ.0: absolute values are requested,\n\
-      \ EQ.1: relative values are requested (for VAD = 2, 3 and 4 only)."
+    desc: "Flag for displacement, velocity and acceleration results:\n EQ.0: absolute values are requested,\n
+      EQ.1: relative values are requested (for VAD = 2, 3 and 4 only)."
 - card: '2'
   fields:
   - name: DAMPF
@@ -94,8 +95,8 @@ cards:
     width: 10
     position: 20
     default: '0'
-    desc: "Type of load curve defining modal damping coefficient\n    EQ.0: Abscissa value defines frequency,\n\
-      \    EQ.1: Abscissa value defines mode number."
+    desc: "Type of load curve defining modal damping coefficient\n    EQ.0: Abscissa value defines frequency,\n
+      \   EQ.1: Abscissa value defines mode number."
   - name: DMPMAS
     type: F
     width: 10
@@ -116,9 +117,9 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Damping flag:\n EQ.0: use modal damping coefficient ζ,defined by DAMPF, or LCDAM, or Rayleigh\
-      \ damping defined by DMPMAS and DMPSTF in this card.\n EQ.1: use damping defined by *DAMPING_PART_MASS\
-      \ and *DAMPING_PART_STIFFNESS."
+    desc: "Damping flag:\n EQ.0: use modal damping coefficient ζ,defined by DAMPF, or LCDAM, or Rayleigh
+      damping defined by DMPMAS and DMPSTF in this card.\n EQ.1: use damping defined by *DAMPING_PART_MASS
+      and *DAMPING_PART_STIFFNESS."
 - card: '3'
   fields:
   - name: UNUSED
@@ -140,9 +141,9 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Memory flag:\n EQ.0: modal superposition will be performed in-core. This is helpful to speed\
-      \ up the simulation.\n EQ.1: modal superposition will be performed out-of-core. This is needed for\
-      \ some large scale problems which require huge memory (beyond the memory available)."
+    desc: "Memory flag:\n EQ.0: modal superposition will be performed in-core. This is helpful to speed
+      up the simulation.\n EQ.1: modal superposition will be performed out-of-core. This is needed for
+      some large scale problems which require huge memory (beyond the memory available)."
   - name: NERP
     type: I
     width: 10
@@ -158,8 +159,8 @@ cards:
     - '0'
     - '1'
     - '2'
-    desc: "Stress used in fatigue analysis:\n EQ.0: Von Mises stress,\n EQ.1: Maximum principal stress,\n\
-      \ EQ.2: Maximum shear stress."
+    desc: "Stress used in fatigue analysis:\n EQ.0: Von Mises stress,\n EQ.1: Maximum principal stress,\n
+      EQ.2: Maximum shear stress."
   - name: NOUT
     type: I
     width: 10
@@ -178,10 +179,9 @@ cards:
     - '2'
     - '3'
     - '-2'
-    desc: "Type of NOUT:\n    EQ.0: part set ID (not implemented),\n    EQ.1: part ID (not implemented),\n\
-      \    EQ.2: segment set ID,\n    EQ.3: node set ID\n    EQ.-2: segment set ID which mismatches with\
-      \ acoustic boundary nodes. Mapping of velocity or acceleration to the acoustic boundary nodes is\
-      \ performed."
+    desc: "Type of NOUT:\n    EQ.0: part set ID (not implemented),\n    EQ.1: part ID (not implemented),\n
+      \   EQ.2: segment set ID,\n    EQ.3: node set ID\n    EQ.-2: segment set ID which mismatches with
+      acoustic boundary nodes. Mapping of velocity or acceleration to the acoustic boundary nodes is performed."
   - name: NOVA
     type: I
     width: 10
@@ -219,12 +219,12 @@ cards:
     - '2'
     - '3'
     - '4'
-    desc: "Applicable degrees-of-freedom for excitation input(ignored if VAD=1).\n    EQ. 1: x-translational\
-      \ degree-of-freedom x-rotational degree-of-freedom (for torque excitation, VAD=8),\n    EQ. 2: y-translational\
-      \ degree-of-freedom or y-rotational degree-of-freedom (for torque excitation, VAD=8),\n    EQ. 3:\
-      \ z-translational degree-of-freedom or z-rotational degree-of-freedom (for torque excitation, VAD=8),\n\
-      \    EQ. 4: translational movement in direction given by vector VID or rotational movement with\
-      \ axis given by vector VID (for torque excitation, VAD=8)."
+    desc: "Applicable degrees-of-freedom for excitation input(ignored if VAD=1).\n    EQ. 1: x-translational
+      degree-of-freedom x-rotational degree-of-freedom (for torque excitation, VAD=8),\n    EQ. 2: y-translational
+      degree-of-freedom or y-rotational degree-of-freedom (for torque excitation, VAD=8),\n    EQ. 3:
+      z-translational degree-of-freedom or z-rotational degree-of-freedom (for torque excitation, VAD=8),\n
+      \   EQ. 4: translational movement in direction given by vector VID or rotational movement with axis
+      given by vector VID (for torque excitation, VAD=8)."
   - name: VAD
     type: I
     width: 10
@@ -246,14 +246,14 @@ cards:
     - '12'
     - '13'
     - '14'
-    desc: "Excitation input type:\n    EQ.0: nodal force,\n    EQ.1: pressure\n    EQ.2: base velocity,\n\
-      \    EQ.3: base acceleration,\n    EQ.4: base displacement,\n    EQ.5: enforced velocity by large\
-      \ mass method (see remark 10),\n    EQ.6: enforced acceleration by large mass method (see remark\
-      \ 10),\n    EQ.7: enforced displacement by large mass method (see remark 10).\n    EQ.8: torque.\n\
-      \    EQ.9: base angular velocity,\n    EQ.10: base angular acceleration,\n    EQ.11: base angular\
-      \ displacement.\n    EQ.12: enforced velocity (for DIRECT type keyword options only)\n    EQ.13:\
-      \ enforced acceleration (for DIRECT type keyword options only)\n    EQ.14: enforced displacement\
-      \ (for DIRECT type keyword options only)"
+    desc: "Excitation input type:\n    EQ.0: nodal force,\n    EQ.1: pressure\n    EQ.2: base velocity,\n
+      \   EQ.3: base acceleration,\n    EQ.4: base displacement,\n    EQ.5: enforced velocity by large
+      mass method (see remark 10),\n    EQ.6: enforced acceleration by large mass method (see remark 10),\n
+      \   EQ.7: enforced displacement by large mass method (see remark 10).\n    EQ.8: torque.\n    EQ.9:
+      base angular velocity,\n    EQ.10: base angular acceleration,\n    EQ.11: base angular displacement.\n
+      \   EQ.12: enforced velocity (for DIRECT type keyword options only)\n    EQ.13: enforced acceleration
+      (for DIRECT type keyword options only)\n    EQ.14: enforced displacement (for DIRECT type keyword
+      options only)"
   - name: LC1
     type: I
     width: 10

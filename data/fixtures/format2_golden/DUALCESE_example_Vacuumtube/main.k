@@ -44,7 +44,7 @@ $ Handle output of state, time-history,  and restart data
 $
 *DATABASE_BINARY_D3PLOT
 $  dt/cycl      lcdt      beam     npltc
-    0.1e-2         0
+    0.1e-2                   0
 $  0.4e-3                  0
 *DATABASE_BINARY_D3DUMP
 $  dt/cycl      lcdt      beam     npltc

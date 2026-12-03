@@ -1,4 +1,5 @@
 keyword: '*BOUNDARY_ALE_MAPPING'
+category: BOUNDARY
 source: pydyna+manual
 purpose: This card maps ALE data histories from a previous run to a region of elements. Data are read
   or written in a mapping file called by the prompt "map=" on the command line (see Remarks 4 and 5).
@@ -23,8 +24,8 @@ cards:
     - '1'
     - '2'
     - '3'
-    desc: "Type of \"ID\" (see remark 1):\n\tEQ.0: part set ID.\n\tEQ.1: part ID.\n\tEQ.2: shell set ID.\n\
-      \tEQ.3: solid set ID."
+    desc: "Type of \"ID\" (see remark 1):\n\tEQ.0: part set ID.\n\tEQ.1: part ID.\n\tEQ.2: shell set ID.\n\tEQ.3:
+      solid set ID."
   - name: AMMSID
     type: I
     width: 10
@@ -36,34 +37,33 @@ cards:
     width: 10
     position: 30
     default: none
-    desc: "Type of volume containing the selected elements for the mapping.\n\tThe absolute value of IVOLTYPE\
-      \ indicates the type of volume and\n\tthe sign indicates whether the data is being read of written.\
-      \ Volume Type\n\t|IVOLTYP|.EQ.1: Spherical surface with thickness (THICK).\n\t|IVOLTYP|.EQ.2: Box.\n\
-      \t|IVOLTYP|.EQ.3: Cylindrical surface with thickness (THICK)\n\t|IVOLTYP|.EQ.4: All the elements\
-      \ defined by ID. Read/Write\n\tIVOLTYP.LT.0: data from the mapping file are read for the elements\
-      \ of this volume.\n\tIVOLTYP.GT.0: data from the elements of this volume are written in the mapping\
-      \ file."
+    desc: "Type of volume containing the selected elements for the mapping.\n\tThe absolute value of IVOLTYPE
+      indicates the type of volume and\n\tthe sign indicates whether the data is being read of written.
+      Volume Type\n\t|IVOLTYP|.EQ.1: Spherical surface with thickness (THICK).\n\t|IVOLTYP|.EQ.2: Box.\n\t|IVOLTYP|.EQ.3:
+      Cylindrical surface with thickness (THICK)\n\t|IVOLTYP|.EQ.4: All the elements defined by ID. Read/Write\n\tIVOLTYP.LT.0:
+      data from the mapping file are read for the elements of this volume.\n\tIVOLTYP.GT.0: data from
+      the elements of this volume are written in the mapping file."
   - name: BIRTH
     type: F
     width: 10
     position: 40
     default: '0.0'
-    desc: "Birth time to write or read the mapping file. If a mapping file is\n\twritten, the next run\
-      \ reading this file will begin at time BIRTH if this parameter for this next run is not larger."
+    desc: "Birth time to write or read the mapping file. If a mapping file is\n\twritten, the next run
+      reading this file will begin at time BIRTH if this parameter for this next run is not larger."
   - name: DEATH
     type: F
     width: 10
     position: 50
     default: 1e20
-    desc: "Death time to write or read the mapping file. If a mapping file is\n written, the next run\
-      \ will stop to read this file at time DEATH if this parameter for this next run is not smaller."
+    desc: "Death time to write or read the mapping file. If a mapping file is\n written, the next run
+      will stop to read this file at time DEATH if this parameter for this next run is not smaller."
   - name: DTOUT
     type: F
     width: 10
     position: 60
     default: none
-    desc: "Time interval between outputs in the mapping file. This parameter\n\tis only used to write\
-      \ in the mapping file"
+    desc: "Time interval between outputs in the mapping file. This parameter\n\tis only used to write
+      in the mapping file"
   - name: INI
     type: I
     width: 10
@@ -72,9 +72,9 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Flag to initialize all the ALE domain of the next run:\n\tEQ.0: No initialization\n\tEQ.1:\
-      \ Initialization. *INITIAL_ALE_MAPPING will have to be in\n\tthe input deck of the next run to read\
-      \ the data from the\n\tmapping file. The initial time of the next run will be BIRTH"
+    desc: "Flag to initialize all the ALE domain of the next run:\n\tEQ.0: No initialization\n\tEQ.1:
+      Initialization. *INITIAL_ALE_MAPPING will have to be in\n\tthe input deck of the next run to read
+      the data from the\n\tmapping file. The initial time of the next run will be BIRTH"
 - card: '2'
   fields:
   - name: THICK
@@ -94,49 +94,49 @@ cards:
     width: 10
     position: 20
     default: '0.0'
-    desc: "If abs(IVOLTYP).EQ.1: X1 is the X-coordinate of the sphere center \nIf abs(IVOLTYP).EQ.2: X1\
-      \ is the X-coordinate of the boxs minimum point.\nIf abs(IVOLTYP).EQ.3: X1 is the X-coordinate of\
-      \ a point on the cylinders axis.\nIf abs(IVOLTYP).EQ.4: ignored"
+    desc: "If abs(IVOLTYP).EQ.1: X1 is the X-coordinate of the sphere center \nIf abs(IVOLTYP).EQ.2: X1
+      is the X-coordinate of the boxs minimum point.\nIf abs(IVOLTYP).EQ.3: X1 is the X-coordinate of
+      a point on the cylinders axis.\nIf abs(IVOLTYP).EQ.4: ignored"
   - name: Y1
     type: F
     width: 10
     position: 30
     default: '0.0'
-    desc: "If abs(IVOLTYP).EQ.1: Y1 is the Y-coordinate of the sphere center \nIf abs(IVOLTYP).EQ.2: Y1\
-      \ is the Y-coordinate of the boxs minimum point.\nIf abs(IVOLTYP).EQ.3: Y1 is the Y-coordinate of\
-      \ a point on the cylinders axis.\nIf abs(IVOLTYP).EQ.4: ignored"
+    desc: "If abs(IVOLTYP).EQ.1: Y1 is the Y-coordinate of the sphere center \nIf abs(IVOLTYP).EQ.2: Y1
+      is the Y-coordinate of the boxs minimum point.\nIf abs(IVOLTYP).EQ.3: Y1 is the Y-coordinate of
+      a point on the cylinders axis.\nIf abs(IVOLTYP).EQ.4: ignored"
   - name: Z1
     type: F
     width: 10
     position: 40
     default: '0.0'
-    desc: "If abs(IVOLTYP).EQ.1: Z1 is the Z-coordinate of the sphere center \nIf abs(IVOLTYP).EQ.2: Z1\
-      \ is the Z-coordinate of the boxs minimum point.\nIf abs(IVOLTYP).EQ.3: Z1 is the Z-coordinate of\
-      \ a point on the cylinders axis.\nIf abs(IVOLTYP).EQ.4: ignored"
+    desc: "If abs(IVOLTYP).EQ.1: Z1 is the Z-coordinate of the sphere center \nIf abs(IVOLTYP).EQ.2: Z1
+      is the Z-coordinate of the boxs minimum point.\nIf abs(IVOLTYP).EQ.3: Z1 is the Z-coordinate of
+      a point on the cylinders axis.\nIf abs(IVOLTYP).EQ.4: ignored"
   - name: X2
     type: F
     width: 10
     position: 50
     default: '0.0'
-    desc: "If abs(IVOLTYP).EQ.1: ignored \nIf abs(IVOLTYP).EQ.2: X2 is the X-coordinate of the boxs maximum\
-      \ point.\nIf abs(IVOLTYP).EQ.3: X2 is the X-coordinate of a vector parallel to the cylinders axis..\n\
-      If abs(IVOLTYP).EQ.4: ignored"
+    desc: "If abs(IVOLTYP).EQ.1: ignored \nIf abs(IVOLTYP).EQ.2: X2 is the X-coordinate of the boxs maximum
+      point.\nIf abs(IVOLTYP).EQ.3: X2 is the X-coordinate of a vector parallel to the cylinders axis..\nIf
+      abs(IVOLTYP).EQ.4: ignored"
   - name: Y2
     type: F
     width: 10
     position: 60
     default: '0.0'
-    desc: "If abs(IVOLTYP).EQ.1: ignored \nIf abs(IVOLTYP).EQ.2: Y2 is the Y-coordinate of the boxs maximum\
-      \ point.\nIf abs(IVOLTYP).EQ.3: Y2 is the Y-coordinate of a vector parallel to the cylinders axis..\n\
-      If abs(IVOLTYP).EQ.4: ignored"
+    desc: "If abs(IVOLTYP).EQ.1: ignored \nIf abs(IVOLTYP).EQ.2: Y2 is the Y-coordinate of the boxs maximum
+      point.\nIf abs(IVOLTYP).EQ.3: Y2 is the Y-coordinate of a vector parallel to the cylinders axis..\nIf
+      abs(IVOLTYP).EQ.4: ignored"
   - name: Z2
     type: F
     width: 10
     position: 70
     default: '0.0'
-    desc: "If abs(IVOLTYP).EQ.1: ignored \nIf abs(IVOLTYP).EQ.2: Z2 is the X-coordinate of the boxs maximum\
-      \ point.\nIf abs(IVOLTYP).EQ.3: Z2 is the Z-coordinate of a vector parallel to the cylinders axis..\n\
-      If abs(IVOLTYP).EQ.4: ignored"
+    desc: "If abs(IVOLTYP).EQ.1: ignored \nIf abs(IVOLTYP).EQ.2: Z2 is the X-coordinate of the boxs maximum
+      point.\nIf abs(IVOLTYP).EQ.3: Z2 is the Z-coordinate of a vector parallel to the cylinders axis..\nIf
+      abs(IVOLTYP).EQ.4: ignored"
 - card: '3'
   fields:
   - name: X0

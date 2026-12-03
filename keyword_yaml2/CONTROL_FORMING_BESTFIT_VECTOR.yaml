@@ -1,4 +1,5 @@
 keyword: '*CONTROL_FORMING_BESTFIT_VECTOR'
+category: CONTROL
 source: pydyna+manual
 purpose: Rigidly move a part to the target using an iterative least-squares method so that they maximally
   coincide. This feature can be used to assess the accuracy of the springback prediction in sheet metal
@@ -17,8 +18,8 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Best fit program activation flag:\nIFIT.EQ.0:\tdo not perform best-fit.\nIFIT.EQ.1:\tactivate\
-      \ the best-fit program."
+    desc: "Best fit program activation flag:\nIFIT.EQ.0:\tdo not perform best-fit.\nIFIT.EQ.1:\tactivate
+      the best-fit program."
   - name: NSKIP
     type: I
     width: 10
@@ -37,11 +38,11 @@ cards:
     - '0'
     - '1'
     - '2'
-    desc: "Separation distance calculation flag:\nGAPONLY.EQ.0:\tperform best-fit, calculate separation\
-      \ distances between the two best-fitted mesh parts.\nGAPONLY.EQ.1:\tno best-fit, just calculate\
-      \ separation distances between the two existing mesh parts.\nGAPONLY.EQ.2:\tUser is responsible\
-      \ to move the parts closer in distance and orientation, in situation where target and source are\
-      \ not similar in shape.  Also see NSETS and NSETT (recommended method)."
+    desc: "Separation distance calculation flag:\nGAPONLY.EQ.0:\tperform best-fit, calculate separation
+      distances between the two best-fitted mesh parts.\nGAPONLY.EQ.1:\tno best-fit, just calculate separation
+      distances between the two existing mesh parts.\nGAPONLY.EQ.2:\tUser is responsible to move the parts
+      closer in distance and orientation, in situation where target and source are not similar in shape.
+      \ Also see NSETS and NSETT (recommended method)."
   - name: IFAST
     type: I
     width: 10
@@ -50,21 +51,21 @@ cards:
     options:
     - '1'
     - '0'
-    desc: "Computing performance optimization flag:\nIFAST.EQ.0:\tno computing speed optimization.\nIFAST.EQ.1:\t\
-      activate computing speed optimization, and is recommended."
+    desc: "Computing performance optimization flag:\nIFAST.EQ.0:\tno computing speed optimization.\nIFAST.EQ.1:\tactivate
+      computing speed optimization, and is recommended."
   - name: IFSET
     type: I
     width: 10
     position: 40
     default: '0'
-    desc: "Optional flag to define a node set to be included or excluded in the best fitting.  The node\
-      \ set can be defined in a file that also includes the part to be best fitted to the target mesh.\
-      \  Only keyword cards *NODE, *ELEMENT_SHELL and *CONSTRAINED_ADAPTIVITY (if applicable) need to\
-      \ be present in the file. The file can be included in an input deck (Example 1) using *INCLUDE.\
-      \  A node set can be defined using LS-PrePost via menu options Model→CreEnt→Set Data→*SET_NODE→Cre.\
-      \ \nIFSET.EQ.0:\tall nodes in the included file will be best fitted.\nIFSET.GT.0:\tthe input value\
-      \ is a node set ID; only the nodes in the set will be best fitted.\nIFSET.LT.0:\tthe absolute value\
-      \ is a node set ID; all nodes excluding those in the set will be best fitted."
+    desc: "Optional flag to define a node set to be included or excluded in the best fitting.  The node
+      set can be defined in a file that also includes the part to be best fitted to the target mesh.  Only
+      keyword cards *NODE, *ELEMENT_SHELL and *CONSTRAINED_ADAPTIVITY (if applicable) need to be present
+      in the file. The file can be included in an input deck (Example 1) using *INCLUDE.  A node set can
+      be defined using LS-PrePost via menu options Model→CreEnt→Set Data→*SET_NODE→Cre. \nIFSET.EQ.0:\tall
+      nodes in the included file will be best fitted.\nIFSET.GT.0:\tthe input value is a node set ID;
+      only the nodes in the set will be best fitted.\nIFSET.LT.0:\tthe absolute value is a node set ID;
+      all nodes excluding those in the set will be best fitted."
   - name: NSETS
     type: I
     width: 10

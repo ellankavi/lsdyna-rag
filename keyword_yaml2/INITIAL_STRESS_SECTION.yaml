@@ -1,4 +1,5 @@
 keyword: '*INITIAL_STRESS_SECTION'
+category: INITIAL
 source: pydyna+manual
 purpose: Initialize (pre-load) the stress normal to a plane intersecting the model using a curve (*DEFINE_CURVE).
   The initialization is applied to a set of solid elements that are specified using the *DATABASE_CROSS_SECTION
@@ -73,15 +74,14 @@ cards:
     width: 10
     position: 60
     default: '0'
-    desc: "Artificial stiffness. Simulates additional linearly elastic \"ghost\" elements in the cross\
-      \ section.\n These elements prevent mesh distortion by stiffening up the structure. \nGT.0:\tload\
-      \ curve ID defining stiffness fraction as a function of time.\nThe stiffness of the ghost elements\
-      \ is the load curve value times the stiffness of the material in the part.\nSince the ghost element\
-      \ stress counteracts the preload stress the fraction should be low(1% or less).\nThe total section\
-      \ stress is the preload stress minus the ghost element stress.\nLT.0 : |ISTIFF| is the load curve\
-      \ ID for the stiffness fraction as a function of time.\nThe preload stress is here automatically\
-      \ adjusted(-/+10 % of original prestress values) such that the total section stress corresponds\
-      \ to the curve in LCID."
+    desc: "Artificial stiffness. Simulates additional linearly elastic \"ghost\" elements in the cross
+      section.\n These elements prevent mesh distortion by stiffening up the structure. \nGT.0:\tload
+      curve ID defining stiffness fraction as a function of time.\nThe stiffness of the ghost elements
+      is the load curve value times the stiffness of the material in the part.\nSince the ghost element
+      stress counteracts the preload stress the fraction should be low(1% or less).\nThe total section
+      stress is the preload stress minus the ghost element stress.\nLT.0 : |ISTIFF| is the load curve
+      ID for the stiffness fraction as a function of time.\nThe preload stress is here automatically adjusted(-/+10
+      % of original prestress values) such that the total section stress corresponds to the curve in LCID."
     link: '*DEFINE_CURVE'
 remarks: ''
 related:

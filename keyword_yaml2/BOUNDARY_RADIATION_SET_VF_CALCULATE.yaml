@@ -1,6 +1,9 @@
 keyword: '*BOUNDARY_RADIATION_SET_VF_CALCULATE'
+category: BOUNDARY
 source: pydyna+manual
-purpose: ''
+purpose: Apply a radiation boundary condition on a SEGMENT_SET to transfer heat between the segment set
+  and the environment. Include the following 2 cards for each set. Setting TYPE = 1 on Card 1 below indicates
+  that the segment transfers energy to the environment.
 cards:
 - card: '1'
   fields:
@@ -45,8 +48,8 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Flag indicating if this surface blocks the view between any other 2 surfaces.\t\nEQ.0: no blocking\
-      \ (default)\n\tEQ.1: blocking."
+    desc: "Flag indicating if this surface blocks the view between any other 2 surfaces.\t\nEQ.0: no blocking
+      (default)\n\tEQ.1: blocking."
   - name: NINT
     type: I
     width: 10
@@ -64,9 +67,9 @@ cards:
     - '8'
     - '9'
     - '10'
-    desc: "Number of integration points for viewfactor calculation.\n\tEQ.0: LS-DYNA determines the number\
-      \ of integration points based on the segment size and separation distance\n\t1 <= NINT <= 10: User\
-      \ specified number."
+    desc: "Number of integration points for viewfactor calculation.\n\tEQ.0: LS-DYNA determines the number
+      of integration points based on the segment size and separation distance\n\t1 <= NINT <= 10: User
+      specified number."
 - card: '2'
   fields:
   - name: SELCID
@@ -97,3 +100,4 @@ related:
 - '*BOUNDARY_RADIATION_SET_VF_READ'
 - '*DEFINE_CURVE'
 - '*SET_SEGMENT'
+purpose_inherited_from: '*BOUNDARY_RADIATION_SET'

@@ -1,4 +1,5 @@
 keyword: '*CONTROL_ADAPTIVE'
+category: CONTROL
 source: pydyna+manual
 purpose: Activate adaptive meshing for applications, such as sheet metal forming or bulk metal forming.
   The field ADPOPT in *PART identifies the part(s) whose mesh to be adapted, and to some existent the
@@ -32,24 +33,23 @@ cards:
     - '7'
     - '8'
     - '-8'
-    desc: "Adaptive options:\nEQ.1: angle change in degrees per adaptive refinement relative to the surrounding\
-      \ elements for each element to be refined (default).\nEQ.2: total angle change in degrees relative\
-      \ to the surrounding element for each element to be refined.\nAdapts when the shell error in the\
-      \ energy norm, Δe, exceeds ADPTOL/100 times the mean energy norm within the part.\nEQ.7: 3D r-adaptive\
-      \ remeshing for solid elements.  Tetrahedrons are used in the adaptive remeshing process (solid\
-      \ formulation 10 or 13, or if EFG, formulation 42), or in the case of 3D axisymmetry (orbital) adaptivity,\
-      \ hexahedral and pentahedral elements are used in the adaptive remeshing.  A completely new mesh\
-      \ is generated which is initialized from the old mesh using a least squares approximation.  The\
-      \ mesh size is currently based on the minimum and maximum edge lengths defined on the *CONTROL_REMESHING\
-      \ keyword input.  This option remains under development, and we are not sure of its reliability\
-      \ on complex geometries. \nEQ.8/-8: 2D r-adaptive remeshing for plane stress, plane strain, and\
-      \ axisymmetric continuum elements,that is, shell formulations 12 through 15.\n A completely new\
-      \ mesh is generated which is initialized from the old mesh using a least squares approximation.\n\
-      The mesh size is currently based on the value, ADPTOL, which gives the characteristic element size.\n\
-      This option is based on earlier work by Dick and Harris[1992].\nIf ADPTYP is negative, then self-contacting\
-      \ material will not be merged together.\nThe self-merging is often preferred since it eliminates\
-      \ sharp folds in the boundary;\n however, if the sharp fold is being simulated, unexpected results\
-      \ are generated."
+    desc: "Adaptive options:\nEQ.1: angle change in degrees per adaptive refinement relative to the surrounding
+      elements for each element to be refined (default).\nEQ.2: total angle change in degrees relative
+      to the surrounding element for each element to be refined.\nAdapts when the shell error in the energy
+      norm, Δe, exceeds ADPTOL/100 times the mean energy norm within the part.\nEQ.7: 3D r-adaptive remeshing
+      for solid elements.  Tetrahedrons are used in the adaptive remeshing process (solid formulation
+      10 or 13, or if EFG, formulation 42), or in the case of 3D axisymmetry (orbital) adaptivity, hexahedral
+      and pentahedral elements are used in the adaptive remeshing.  A completely new mesh is generated
+      which is initialized from the old mesh using a least squares approximation.  The mesh size is currently
+      based on the minimum and maximum edge lengths defined on the *CONTROL_REMESHING keyword input.  This
+      option remains under development, and we are not sure of its reliability on complex geometries.
+      \nEQ.8/-8: 2D r-adaptive remeshing for plane stress, plane strain, and axisymmetric continuum elements,that
+      is, shell formulations 12 through 15.\n A completely new mesh is generated which is initialized
+      from the old mesh using a least squares approximation.\nThe mesh size is currently based on the
+      value, ADPTOL, which gives the characteristic element size.\nThis option is based on earlier work
+      by Dick and Harris[1992].\nIf ADPTYP is negative, then self-contacting material will not be merged
+      together.\nThe self-merging is often preferred since it eliminates sharp folds in the boundary;\n
+      however, if the sharp fold is being simulated, unexpected results are generated."
   - name: MAXLVL
     type: I
     width: 10
@@ -236,9 +236,9 @@ cards:
     width: 10
     position: 0
     default: '110.0'
-    desc: "Limit angle for corner nodes  \nGT.0.0:\tLimit angle is CNLA and simplified boundary lines\
-      \ for straight sections are used as remeshing basis.\nLT.0.0:\tLimit angle is |CNLA| and accurate\
-      \ boundary lines are used as remeshing basis (recommended)."
+    desc: "Limit angle for corner nodes  \nGT.0.0:\tLimit angle is CNLA and simplified boundary lines
+      for straight sections are used as remeshing basis.\nLT.0.0:\tLimit angle is |CNLA| and accurate
+      boundary lines are used as remeshing basis (recommended)."
   - name: '-'
     type: I
     width: 10
@@ -262,31 +262,30 @@ cards:
     width: 10
     position: 40
     default: '0'
-    desc: "3-digit number, as \"XYY\", where \"X\" and \"YY\" define the options for the recovery techniques\
-      \ and the error estimators, respectively.\nFor X:\n\tEQ.0: superconvergent patch recovery (SPR)\
-      \ (default);\n\tEQ.1: the least square fit of the stress to the nodes (Global L2);\nEQ.2: error\
-      \ density SPR;\nEQ.3: self-weighted SPR\nFor YY:\nEQ.00: energy norm (default)\nEQ.01: Cauchy sigma_x\n\
-      EQ.02: sigma_y\nEQ.03: sigma_z\nEQ.04: tau_xy\nEQ.05: tau_yz\nEQ.06: tau_zx\nEQ.07: effective plastic\
-      \ strain, eps_ep\nEQ.08: pressure\nEQ.09: von Mises\nEQ.10: principal deviator stress s11\nEQ.11:\
-      \ S22\nEQ.12: S33\n\tEQ.13: Tresca\n\tEQ.14: principal stress sigma_11\nEQ.15: sigma_22\nEQ.16:\
-      \ sigma_33\nEQ.20: user subroutine \"uadpval\" to extract the numerical solutions for recovery,\
-      \ and \"uadpnorm\" to provide an error estimator"
+    desc: "3-digit number, as \"XYY\", where \"X\" and \"YY\" define the options for the recovery techniques
+      and the error estimators, respectively.\nFor X:\n\tEQ.0: superconvergent patch recovery (SPR) (default);\n\tEQ.1:
+      the least square fit of the stress to the nodes (Global L2);\nEQ.2: error density SPR;\nEQ.3: self-weighted
+      SPR\nFor YY:\nEQ.00: energy norm (default)\nEQ.01: Cauchy sigma_x\nEQ.02: sigma_y\nEQ.03: sigma_z\nEQ.04:
+      tau_xy\nEQ.05: tau_yz\nEQ.06: tau_zx\nEQ.07: effective plastic strain, eps_ep\nEQ.08: pressure\nEQ.09:
+      von Mises\nEQ.10: principal deviator stress s11\nEQ.11: S22\nEQ.12: S33\n\tEQ.13: Tresca\n\tEQ.14:
+      principal stress sigma_11\nEQ.15: sigma_22\nEQ.16: sigma_33\nEQ.20: user subroutine \"uadpval\"
+      to extract the numerical solutions for recovery, and \"uadpnorm\" to provide an error estimator"
   - name: D3TRACE
     type: I
     width: 10
     position: 50
     default: '0'
-    desc: "Flag that is either 0 or 1. If set to 1 then a d3plot state will be output\n\tjust before and\
-      \ after an adaptive step even though it may not be\nrequested. The reason for wanting to do this\
-      \ is to allow the LS-PrePost particle trace algorithm to work in the case of adaptivity."
+    desc: "Flag that is either 0 or 1. If set to 1 then a d3plot state will be output\n\tjust before and
+      after an adaptive step even though it may not be\nrequested. The reason for wanting to do this is
+      to allow the LS-PrePost particle trace algorithm to work in the case of adaptivity."
   - name: IADPCF
     type: I
     width: 10
     position: 60
     default: '0'
-    desc: "Flag to enable adaptive user control files:\nEQ.0:\tNo user control files\nEQ.1 : Perform run\
-      \ - time control on 3D adaptivity through control files\nSee details of this option in Manual Volume\
-      \ IV : Multiscale Solvers"
+    desc: "Flag to enable adaptive user control files:\nEQ.0:\tNo user control files\nEQ.1 : Perform run
+      - time control on 3D adaptivity through control files\nSee details of this option in Manual Volume
+      IV : Multiscale Solvers"
   - name: IFSAND
     type: I
     width: 10

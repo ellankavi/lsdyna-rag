@@ -1,6 +1,15 @@
 keyword: '*INITIAL_STRAIN_SHELL_IGA'
+category: INITIAL
 source: pydyna
-purpose: ''
+purpose: Initialize strain tensor for a shell element. This option is primarily for multistage metal forming
+  operations where the accumulated strain is of interest. These strain tensors are defined at the inner
+  and outer integration points and are used for post-processing only. There is no interpolation with this
+  option and the strains are defined in the global Cartesian coordinate system. The *DATABASE_EXTENT_BINA-
+  RY flag STRFLG must be set to unity for this option to work. When the keyword option is blank, the strains
+  at all the integration points can be defined by providing nonzero NPLANE and NTHICK and setting INTOUT
+  flag of *DATABASE_EXTENT_BINARY to either "STRAIN" or "ALL." Card Sets. Define as many shell elements
+  in this section as desired, one set of cards per element. The input is assumed to terminate when a new
+  keyword is detected.
 cards:
 - card: '1'
   fields:
@@ -102,3 +111,4 @@ cards:
     desc: The thickness value at in-plane integration point
 remarks: ''
 related: []
+purpose_inherited_from: '*INITIAL_STRAIN_SHELL'

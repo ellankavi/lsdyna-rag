@@ -19,7 +19,7 @@ $ Handle output of state and restart data
 $
 *DATABASE_BINARY_D3PLOT
 $  dt/cycl      lcdt      beam     npltc
-     2.e-5         0
+     2.e-5                   0
 *DATABASE_BINARY_D3DUMP
 $  dt/cycl      lcdt      beam     npltc
      10000

@@ -1,6 +1,14 @@
 keyword: '*DATABASE_EXTENT_SSSTAT_ID'
+category: DATABASE
 source: pydyna
-purpose: ''
+purpose: This command defines one or more subsystems. A subsystem is simply a set of parts, grouped for
+  convenience. The ASCII output file ssstat provides histories of energy (kinetic, internal, hourglass)
+  and momentum (x, y, and z) for each subsystem. The ssstat file is thus similar to glstat and matsum.
+  But whereas glstat provides data for the whole model and matsum provides data for each individual part,
+  ssstat provides data for each subsystem. The output interval for the ssstat file is given using *DATABASE_SSSTAT.
+  To also include histories of subsystem mass properties in the ssstat file, use *DATABASE_SSSTAT_MASS_PROPERTIES.
+  For *DATABASE_EXTENT_SSSTAT without the ID option, the following card(s) applies. Define as many cards
+  as necessary. Define one part set ID per subsystem, up to 8 subsystems per card.
 cards:
 - card: '1'
   fields:
@@ -20,3 +28,4 @@ cards:
 remarks: ''
 related:
 - '*SET_PART'
+purpose_inherited_from: '*DATABASE_EXTENT_SSSTAT'

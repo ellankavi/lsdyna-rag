@@ -64,7 +64,7 @@ $
 *DUALCESE_PART_MULTIPHASE
 $      pid ReactinID EosSet_id       mid  FSI-type MOVMSHALG 
 $         1      3           11
-         1         3        11       ibm
+         1         3        11                 ibm
 *DUALCESE_EOS_SET
 $    Setid inert_eosid react_eosid product_eosid
         11         5         6         7

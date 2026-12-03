@@ -174,7 +174,7 @@ def deck_title(blocks: List[KeywordBlock]) -> str:
 # ---------------------------------------------------------------------------
 
 
-def summarize(path: str, yaml_dir: str = "keyword_yaml"):
+def summarize(path: str, yaml_dir: str = "keyword_yaml2"):
     blocks = parse_keyfile(path)
     print(f"\n{'=' * 78}")
     print(f"DECK: {path}")

@@ -1,6 +1,22 @@
 keyword: '*CONSTRAINED_SPOTWELD_FILTERED_FORCE'
+category: CONSTRAINED
 source: pydyna
-purpose: ''
+purpose: 'Define massless spot welds between non-contiguous nodal pairs. The spot weld is a rigid beam
+  that connects the nodal points of the nodal pairs; thus, nodal rotations and displacements are coupled.
+  The spot welds must be connected to nodes having rotary inertias, that is, beams or shells. If this
+  is not the case, for example, if the nodes belong to solid elements, use the option: *CONSTRAINED_RIVET.
+  During implicit calculations this case is treated like a rivet, constraining only the displacements.
+  Note that shell elements do not have rotary stiffness in the normal direction and, therefore, this component
+  cannot be transmitted. Spot welded nodes must not have the same coordinates. Coincident nodes in a spot
+  weld can be handled by the *CONSTRAINED_NODAL_RIGID_BODY option. Brittle and ductile failures are supported
+  by this model. Brittle failure is based on the resultant forces acting on the weld, and ductile failure
+  is based on the average plastic strain value of the shell elements which include the spot welded node.
+  Spot welds, which are connected to massless nodes, are automatically deleted in the initialization phase
+  and a warning message is printed in the messag file and the d3hsp file. WARNING: The accelerations of
+  spot welded nodes are output as zero into the various databases, but if the accelerations of spot welded
+  nodes are required, use either the *CONSTRAINED_- GENERALIZED_WELD or the *CONSTRAINED_NODAL_RIGID_BODY
+  input. However, if the output interval is frequent enough, accurate acceleration time histories can
+  be obtained from the velocity time history by differentiation in the post-processing phase.'
 cards:
 - card: '1'
   fields:
@@ -79,3 +95,4 @@ cards:
 remarks: ''
 related:
 - '*NODE'
+purpose_inherited_from: '*CONSTRAINED_SPOTWELD'

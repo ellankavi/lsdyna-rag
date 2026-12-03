@@ -33,7 +33,7 @@ $# iptrack   bsortfq    unused     track   initier    parmax    unused  beampart
 $#    ssid      msid     sstyp     mstyp    sboxid    mboxid       spr       mpr
        910         0         2         2                             1         1
 $#      fs        fd        dc        vc       vdc    penchk        bt        dt
-       0.0      60.0         0       0.0       0.0
+                                     0.0      60.0         0       0.0       0.0
 $#     sfs       sfm       sst       mst      sfst      sfmt       fsf       vsf
       1E-6      1E-6
          1

@@ -1,4 +1,5 @@
 keyword: '*DATABASE_TRACER_GENERAL'
+category: DATABASE
 source: pydyna+manual
 purpose: 'Output histories for any solids, beams, shells, or thick shells in which the tracer, which is
   a node, is located. The histories are saved into a binary file: trcrgal_binout. These histories include
@@ -20,8 +21,8 @@ cards:
     width: 10
     position: 10
     default: '0'
-    desc: "Element ID that controls the tracer motion (see Remarks 1 and 2)\n\tGT.0: Data are output for\
-      \ ELEM\n\tLT.0: Data are not output for ELEM."
+    desc: "Element ID that controls the tracer motion (see Remarks 1 and 2)\n\tGT.0: Data are output for
+      ELEM\n\tLT.0: Data are not output for ELEM."
   - name: TYPM
     type: I
     width: 10
@@ -42,9 +43,9 @@ cards:
     - '0'
     - '1'
     - '2'
-    desc: "Flag to define how the tracer moves (see Remark 1):\n\tEQ.0: the tracer does not move with\
-      \ ELEM\n\tEQ.1: the tracer velocity is interpolated from ELEM nodal velocities\n\tEQ.2: the tracer\
-      \ position is interpolated from ELEM nodal positions."
+    desc: "Flag to define how the tracer moves (see Remark 1):\n\tEQ.0: the tracer does not move with
+      ELEM\n\tEQ.1: the tracer velocity is interpolated from ELEM nodal velocities\n\tEQ.2: the tracer
+      position is interpolated from ELEM nodal positions."
   - name: SET
     type: I
     width: 10
@@ -96,11 +97,10 @@ cards:
     width: 10
     position: 0
     default: '0'
-    desc: "Variable location in trcrgal_binout to be replaced with the variable specified in the VAREPL\
-      \ field:\n\tEQ.4:\t-velocity\n\tEQ.5:\t-velocity \n\tEQ.6:\t-velocity\n\tEQ.7:\t-stress \n\tEQ.8:\t\
-      -stress \n\tEQ.9:\t-stress \n\tEQ.10:\t-stress \n\tEQ.11:\t-stress \n\tEQ.12:\t-stress \n\tEQ.13:\t\
-      plastic strain \n\tEQ.14:\tnodal mass \n\tEQ.15:\tundefined\n\tGE.16 and LE.30:\tother auxiliary\
-      \ variables"
+    desc: "Variable location in trcrgal_binout to be replaced with the variable specified in the VAREPL
+      field:\n\tEQ.4:\t-velocity\n\tEQ.5:\t-velocity \n\tEQ.6:\t-velocity\n\tEQ.7:\t-stress \n\tEQ.8:\t-stress
+      \n\tEQ.9:\t-stress \n\tEQ.10:\t-stress \n\tEQ.11:\t-stress \n\tEQ.12:\t-stress \n\tEQ.13:\tplastic
+      strain \n\tEQ.14:\tnodal mass \n\tEQ.15:\tundefined\n\tGE.16 and LE.30:\tother auxiliary variables"
   - name: VAREPL
     type: I
     width: 10
@@ -115,10 +115,10 @@ cards:
     - '5'
     - '6'
     - '7'
-    desc: "Data to be output to the trcrgal_binout file instead of the variable located at VARLOC.  The\
-      \ interpretation of VAREPL is enumerated in the following list:\n\tEQ.1:\t-acceleration\n\tEQ.2:\t\
-      - acceleration\n\tEQ.3:\t- acceleration\n\tEQ.4:\tnodal temperature \nEQ.5:\tdensity \n\tEQ.6:\t\
-      compression ratio \n\tEQ.7:\tpressure."
+    desc: "Data to be output to the trcrgal_binout file instead of the variable located at VARLOC.  The
+      interpretation of VAREPL is enumerated in the following list:\n\tEQ.1:\t-acceleration\n\tEQ.2:\t-
+      acceleration\n\tEQ.3:\t- acceleration\n\tEQ.4:\tnodal temperature \nEQ.5:\tdensity \n\tEQ.6:\tcompression
+      ratio \n\tEQ.7:\tpressure."
 remarks: '1. NODE, ELEM and MOVE. A node represents the tracer. The initial location of the tracer is
   given by the nodal coordinates of the node defined in *NODE like for any node. If NODE = 0 and ELEM
   is defined, a node is added at the center of the element ELEM. If NODE is defined and ELEM = 0, the

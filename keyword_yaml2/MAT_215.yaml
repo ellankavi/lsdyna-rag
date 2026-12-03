@@ -1,4 +1,5 @@
 keyword: '*MAT_215'
+category: MAT
 source: pydyna+manual
 purpose: ''
 cards:
@@ -65,17 +66,17 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Option for fiber failure\n\tEQ.0: only visualization (equivalent fiber stresses)\n\tEQ.1: active\
-      \ (equivalent fiber stresses."
+    desc: "Option for fiber failure\n\tEQ.0: only visualization (equivalent fiber stresses)\n\tEQ.1: active
+      (equivalent fiber stresses."
   - name: NUMINT
     type: F
     width: 10
     position: 70
     default: '1.0'
-    desc: "Number of failed integration points prior to element deletion.\n LT.0.0: Only for shells. |NUMINT|\
-      \ is the percentage of\n\tintegration points which must exceed the failure criterion before element\
-      \ fails. For shell formulations with 4 integration\n\tpoints per layer, the layer is considered\
-      \ failed if any of the integration points in the layer fails."
+    desc: "Number of failed integration points prior to element deletion.\n LT.0.0: Only for shells. |NUMINT|
+      is the percentage of\n\tintegration points which must exceed the failure criterion before element
+      fails. For shell formulations with 4 integration\n\tpoints per layer, the layer is considered failed
+      if any of the integration points in the layer fails."
 - card: '2'
   fields:
   - name: AOPT
@@ -83,26 +84,25 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description):\nEQ.0.0:\t\
-      Locally orthotropic with material axes determined by element nodes.For shells only, the material\
-      \ axes are then rotated about the normal vector to the surface of the shell by the angle BETA.\n\
-      EQ.1.0 : Locally orthotropic with material axes determined by a point, P, in spaceand the global\
-      \ location of the element center.This option is for solid elements only.\nEQ.2.0 : Globally orthotropic\
-      \ with material axes determined by vectors defined below\nEQ.3.0 : Locally orthotropic material\
-      \ axes determined by a vector v and the normal vector to the plane of the element.The plane of a\
-      \ solid element is the midsurface between the inner surface and outer surface defined by the first\
-      \ four nodes and the last four nodes of the connectivity of the element, respectively.Thus, for\
-      \ solid elements, AOPT = 3 is only available for hexahedrons.a is determined by taking the cross\
-      \ product of v with the normal vector, b is determined by taking the cross product of the normal\
-      \ vector with a,and c is the normal vector.Then aand b are rotated about c by an angle BETA.BETA\
-      \ may be set in the keyword input for the element or in the input for this keyword.Note that for\
-      \ solids, the material axes may be switched depending on the choice of MACF.The switch may occur\
-      \ before or after applying BETA depending on the value of MACF.\nEQ.4.0 : Locally orthotropic in\
-      \ cylindrical coordinate system with the material axes determined by a vector, v,and an originating\
-      \ point, P, defining the centerline axis.This option is for solid elements only.\nLT.0.0 : The absolute\
-      \ value of AOPT is a coordinate system ID number(CID on * DEFINE_COORDINATE_NODES, *DEFINE_COORDINATE_SYSTEM\
-      \ or *DEFINE - _COORDINATE_VECTOR).\nThe fiber orientation information may be overwritten using*\
-      \ INITIAL_STRESS_(T)SHELL / SOLID"
+    desc: "Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description):\nEQ.0.0:\tLocally
+      orthotropic with material axes determined by element nodes.For shells only, the material axes are
+      then rotated about the normal vector to the surface of the shell by the angle BETA.\nEQ.1.0 : Locally
+      orthotropic with material axes determined by a point, P, in spaceand the global location of the
+      element center.This option is for solid elements only.\nEQ.2.0 : Globally orthotropic with material
+      axes determined by vectors defined below\nEQ.3.0 : Locally orthotropic material axes determined
+      by a vector v and the normal vector to the plane of the element.The plane of a solid element is
+      the midsurface between the inner surface and outer surface defined by the first four nodes and the
+      last four nodes of the connectivity of the element, respectively.Thus, for solid elements, AOPT
+      = 3 is only available for hexahedrons.a is determined by taking the cross product of v with the
+      normal vector, b is determined by taking the cross product of the normal vector with a,and c is
+      the normal vector.Then aand b are rotated about c by an angle BETA.BETA may be set in the keyword
+      input for the element or in the input for this keyword.Note that for solids, the material axes may
+      be switched depending on the choice of MACF.The switch may occur before or after applying BETA depending
+      on the value of MACF.\nEQ.4.0 : Locally orthotropic in cylindrical coordinate system with the material
+      axes determined by a vector, v,and an originating point, P, defining the centerline axis.This option
+      is for solid elements only.\nLT.0.0 : The absolute value of AOPT is a coordinate system ID number(CID
+      on * DEFINE_COORDINATE_NODES, *DEFINE_COORDINATE_SYSTEM or *DEFINE - _COORDINATE_VECTOR).\nThe fiber
+      orientation information may be overwritten using* INITIAL_STRESS_(T)SHELL / SOLID"
   - name: MACF
     type: I
     width: 10
@@ -116,15 +116,15 @@ cards:
     - '-3'
     - '4'
     - '-4'
-    desc: "Material axes change flag for solid elements:\nEQ. - 4:\tSwitch material axes b and c before\
-      \ BETA rotation\nEQ. - 3 : Switch material axes a and c before BETA rotation\nEQ. - 2 : Switch material\
-      \ axes a and b before BETA rotation\nEQ.1 : No change, default\nEQ.2 : Switch material axes a and\
-      \ b after BETA rotation\nEQ.3 : Switch material axes a and c after BETA rotation\nEQ.4 : Switch\
-      \ material axes b and c after BETA rotation\nFigure Error!Reference source not found.indicates when\
-      \ LS - DYNA applies MACF during the process to obtain the final material axes.If BETA on * ELEMENT_SOLID_{OPTION}\
-      \ is defined, then that BETA is used for the rotation for all AOPT options.Otherwise, if AOPT =\
-      \ 3, the BETA input on Card 3 rotates the axes.For all other values of AOPT, the material axes will\
-      \ be switched as specified by MACF, but no BETA rotation will be performed"
+    desc: "Material axes change flag for solid elements:\nEQ. - 4:\tSwitch material axes b and c before
+      BETA rotation\nEQ. - 3 : Switch material axes a and c before BETA rotation\nEQ. - 2 : Switch material
+      axes a and b before BETA rotation\nEQ.1 : No change, default\nEQ.2 : Switch material axes a and
+      b after BETA rotation\nEQ.3 : Switch material axes a and c after BETA rotation\nEQ.4 : Switch material
+      axes b and c after BETA rotation\nFigure Error!Reference source not found.indicates when LS - DYNA
+      applies MACF during the process to obtain the final material axes.If BETA on * ELEMENT_SOLID_{OPTION}
+      is defined, then that BETA is used for the rotation for all AOPT options.Otherwise, if AOPT = 3,
+      the BETA input on Card 3 rotates the axes.For all other values of AOPT, the material axes will be
+      switched as specified by MACF, but no BETA rotation will be performed"
   - name: XP
     type: F
     width: 10
@@ -204,8 +204,8 @@ cards:
     width: 10
     position: 60
     default: none
-    desc: "Material angle in degrees for AOPT = 3, may be overwritten on the element card, see\n\t*ELEMENT_(T)SHELL_BETA\
-      \ or *ELEMENT_SOLID_ORTHO.."
+    desc: "Material angle in degrees for AOPT = 3, may be overwritten on the element card, see\n\t*ELEMENT_(T)SHELL_BETA
+      or *ELEMENT_SOLID_ORTHO.."
 - card: '4'
   fields:
   - name: FVF
@@ -403,8 +403,8 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Load curve ID or Table ID for defining effective stress versus\n\teffective plastic strain\
-      \ in tension of matrix material (Table to include strain-rate effects, viscoplastic formulation)."
+    desc: "Load curve ID or Table ID for defining effective stress versus\n\teffective plastic strain
+      in tension of matrix material (Table to include strain-rate effects, viscoplastic formulation)."
     link: '*DEFINE_CURVE'
   - name: UNUSED
     type: I
@@ -429,22 +429,21 @@ cards:
     width: 10
     position: 40
     default: none
-    desc: "Damage initiation parameter (ductile) shells:\n Load curve ID representing plastic strain at\
-      \ onset of damage as function of stress triaxiality.\n\t\tor Table ID representing plastic strain\
-      \ at onset of damage as function of stress triaxiality and plastic strain rate.\nsolids: Load curve\
-      \ ID representing plastic strain at onset of damage as function of stress triaxiality.\n\t\tor Table\
-      \ ID representing plastic strain at onset of damage as function of stress triaxiality and lode angle.\n\
-      \t\tor Table3D ID representing plastic strain at onset of damage as\n\t\tfunction of stress triaxiality,\
-      \ lode angle and plastic strain rate.."
+    desc: "Damage initiation parameter (ductile) shells:\n Load curve ID representing plastic strain at
+      onset of damage as function of stress triaxiality.\n\t\tor Table ID representing plastic strain
+      at onset of damage as function of stress triaxiality and plastic strain rate.\nsolids: Load curve
+      ID representing plastic strain at onset of damage as function of stress triaxiality.\n\t\tor Table
+      ID representing plastic strain at onset of damage as function of stress triaxiality and lode angle.\n\t\tor
+      Table3D ID representing plastic strain at onset of damage as\n\t\tfunction of stress triaxiality,
+      lode angle and plastic strain rate.."
     link: '*DEFINE_CURVE'
   - name: UPF
     type: F/I
     width: 10
     position: 50
     default: none
-    desc: "Damage evolution parameter\n\tGT.0.0: plastic displacement at failure, \U0001D462\U0001D453\
-      \t\U0001D45D\n\tLT.0.0: |UPF| is a table ID for \U0001D462\U0001D453 \U0001D45D as a function of\
-      \ triaxiality and\tdamage."
+    desc: "Damage evolution parameter\n\tGT.0.0: plastic displacement at failure, \U0001D462\U0001D453\t\U0001D45D\n\tLT.0.0:
+      |UPF| is a table ID for \U0001D462\U0001D453 \U0001D45D as a function of triaxiality and\tdamage."
   - name: UNUSED
     type: I
     width: 10

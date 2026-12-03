@@ -1,6 +1,12 @@
 keyword: '*CONTROL_FORMING_AUTOPOSITION_PARAMETER_SET_POSITIVE'
+category: CONTROL
 source: pydyna
-purpose: ''
+purpose: 'The purpose of this keyword is to calculate the minimum required separation distances among
+  forming tools for initial tool and blank positioning in metal forming simulation. It is applicable to
+  sheet blanks with shell and solid elements. It does not, actually, move the part; for that, see *PART_MOVE.
+  NOTE: This keyword requires that the model begins in its home position. While processing this card,
+  LS-DYNA moves the parts to match the auto-position results so that auto-position operations correctly
+  compose. Upon completion of the auto-positioning phase, the parts are returned to their home positions.'
 cards:
 - card: '1'
   fields:
@@ -27,8 +33,8 @@ cards:
     - '1'
     - '2'
     - '3'
-    desc: "Direction that the part will be moved \t\n.EQ.1:  x direction\t\n.EQ.2:  y direction\t\n.EQ.3:\
-      \  z direction"
+    desc: "Direction that the part will be moved \t\n.EQ.1:  x direction\t\n.EQ.2:  y direction\t\n.EQ.3:
+      \ z direction"
   - name: MPSID
     type: I
     width: 10
@@ -68,3 +74,4 @@ remarks: ''
 related:
 - '*DEFINE_COORDINATE_SYSTEM'
 - '*SET_PART'
+purpose_inherited_from: '*CONTROL_FORMING_AUTOPOSITION_PARAMETER_SET'

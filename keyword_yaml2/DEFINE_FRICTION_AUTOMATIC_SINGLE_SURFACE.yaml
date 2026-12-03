@@ -1,6 +1,11 @@
 keyword: '*DEFINE_FRICTION_AUTOMATIC_SINGLE_SURFACE'
+category: DEFINE
 source: pydyna
-purpose: ''
+purpose: 'Define friction coefficients between parts for use with the contact options: SINGLE_SURFACE
+  AIRBAG_SINGLE_SURFACE AUTOMATIC_GENERAL AUTOMATIC_SINGLE_SURFACE AUTOMATIC_SINGLE_SURFACE_MORTAR AUTOMATIC_NODES_TO_SURFACE
+  AUTOMATIC_SURFACE_TO_SURFACE AUTOMATIC_SURFACE_TO_SURFACE_MORTAR AUTOMATIC_ONE_WAY_SURFACE_TO_SURFACE
+  ERODING_SINGLE_SURFACE The input ends at the next keyword ("*"). Default friction values are used for
+  any part ID pair that is not defined.'
 cards:
 - card: '1'
   fields:
@@ -52,9 +57,9 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Flag to check for non-existing parts, or part sets (PIDi, PIDj) on Card 2.\nEQ.0:\tExistence\
-      \ of parts or part sets is checked,and an error occurs when any is missing(default).\nEQ.1 : Existence\
-      \ of parts or part sets is checked and lines with non - existent parts will be ignored.."
+    desc: "Flag to check for non-existing parts, or part sets (PIDi, PIDj) on Card 2.\nEQ.0:\tExistence
+      of parts or part sets is checked,and an error occurs when any is missing(default).\nEQ.1 : Existence
+      of parts or part sets is checked and lines with non - existent parts will be ignored.."
 - card: '2'
   fields:
   - name: PID_I
@@ -110,3 +115,4 @@ cards:
 remarks: ''
 related:
 - '*PART'
+purpose_inherited_from: '*DEFINE_FRICTION'

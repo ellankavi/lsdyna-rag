@@ -1,6 +1,12 @@
 keyword: '*CONSTRAINED_COORDINATE_LOCAL'
+category: CONSTRAINED
 source: pydyna
-purpose: ''
+purpose: Define constraints on position coordinates for springback simulations. With the frequent application
+  of an adaptive mesh in stamping simulations, nodes needed for springback constraints are often unavailable
+  until the last process simulation before springback is complete, making defining the springback constraints
+  in the beginning of the simulation process setup impossible. On the other hand, if the nodes are available,
+  their positions may not be exactly at the desired locations required for springback constraints. With
+  this keyword, it is possible to define constraints in both scenarios.
 cards:
 - card: '1'
   fields:
@@ -25,8 +31,8 @@ cards:
     - '1'
     - '2'
     - '3'
-    desc: "Applicable degrees-of-freedom being constrained:\n\tEQ. 1: x translational degree-of-freedom,\n\
-      \tEQ. 2: y translational degree-of-freedom,\n\tEQ. 3: z translational degree-of-freedom."
+    desc: "Applicable degrees-of-freedom being constrained:\n\tEQ. 1: x translational degree-of-freedom,\n\tEQ.
+      2: y translational degree-of-freedom,\n\tEQ. 3: z translational degree-of-freedom."
   - name: X
     type: F
     width: 10
@@ -55,3 +61,4 @@ cards:
 remarks: ''
 related:
 - '*DEFINE_COORDINATE_SYSTEM'
+purpose_inherited_from: '*CONSTRAINED_COORDINATE'

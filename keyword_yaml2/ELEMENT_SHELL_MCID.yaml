@@ -1,6 +1,25 @@
 keyword: '*ELEMENT_SHELL_MCID'
+category: ELEMENT
 source: pydyna
-purpose: ''
+purpose: Define three, four, six, and eight node elements including 3D shells, membranes, 2D plane stress,
+  plane strain, and axisymmetric solids. The type of the element and its formulation is specified through
+  the part ID (see *PART) and the section ID (see *SECTION_SHELL). Also, the thickness of each element
+  can be specified when applicable on the element cards or else a default thickness value is used from
+  the section definition. For orthotropic and anisotropic materials, a local material angle (variable
+  BETA) can be defined which is cumulative with the integration point angles specified in *SECTION_- SHELL,
+  *PART_COMPOSITE, *ELEMENT_SHELL_COMPOSITE, or *ELEMENT_- SHELL_COMPOSITE_LONG. Alternatively, the material
+  coordinate system can be defined as the projection of a local coordinate system, MCID, onto the shell.
+  An offset option, OFFSET, is available for moving the shell reference surface from the nodal points
+  that define the shell. The COMPOSITE or COMPOSITE_LONG option allows an arbitrary number of integration
+  points across the thickness of shells sharing the same part ID. This is independent of thickness defined
+  in *SECTION_SHELL. To maintain a direct association of through-thickness integration point numbers with
+  physical plies in the case where the number of plies varies from element to element, see Remark 12.
+  The option, SHL4_TO_SHL8, converts 3 node triangular and 4 node quadrilateral shell elements to 6 node
+  triangular and 8 node quadrilateral quadratic shell elements, respectively, by the addition of mid-side
+  nodal points. See Remark 9 below. For the shell formulation that uses additional nodal degrees-of-freedom,
+  the option DOF is available to connect the nodes of the shell to corresponding scalar nodes. Four scalar
+  nodes are required for element type 25 to model the thickness changes that require 2 additional degrees-of-freedom
+  per shell node. Defining these nodes is optional; if left undefined, they will be automatically created.
 cards:
 - card: '1'
   fields:
@@ -132,3 +151,4 @@ remarks: ''
 related:
 - '*NODE'
 - '*PART'
+purpose_inherited_from: '*ELEMENT_SHELL'

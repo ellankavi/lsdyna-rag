@@ -1,6 +1,12 @@
 keyword: '*BOUNDARY_ACOUSTIC_COUPLING_SPECTRAL'
+category: BOUNDARY
 source: pydyna
-purpose: ''
+purpose: This keyword provides fluid-structure coupling when the fluid is modeled with *MAT_ACOUSTIC and
+  solid formulation 8 or 14, and the nodes of the fluid at the fluid-structure interface are not merged/shared
+  with nodes of the structure. If acoustic fluid exists on one side of a structural surface and the nodes
+  of the fluid and structure are merged/shared at the interface, this keyword is not required. Coupling
+  between an acoustic fluid and a structural surface occurs automatically when nodes are shared at the
+  interface.
 cards:
 - card: '1'
   fields:
@@ -21,3 +27,4 @@ cards:
 remarks: ''
 related:
 - '*SET_SEGMENT'
+purpose_inherited_from: '*BOUNDARY_ACOUSTIC_COUPLING'

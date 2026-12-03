@@ -1,6 +1,13 @@
 keyword: '*INITIAL_STRAIN_SOLID_SET'
+category: INITIAL
 source: pydyna
-purpose: ''
+purpose: 'Initialize strain tensor at element center. This keyword can be used for multistage metal forming
+  operations where the accumulated strain is of interest. These strain tensors are defined at the element
+  center and are used for post-processing only. The strains are defined in the global Cartesian coordinate
+  system. The *DATABASE_EXTENT_BINARY flag STRFLG must be set to unity for this keyword to work. This
+  capability is not available for the cohesive element since it is based on displacements, not strains.
+  Card Sets. Define as many solid elements in this section as desired: one pair of cards per element.
+  The input is assumed to terminate when a new keyword ("*") card is detected.'
 cards:
 - card: '1'
   fields:
@@ -52,3 +59,4 @@ cards:
 remarks: ''
 related:
 - '*SET_SOLID'
+purpose_inherited_from: '*INITIAL_STRAIN_SOLID'

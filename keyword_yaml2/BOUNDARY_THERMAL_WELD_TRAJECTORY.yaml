@@ -1,4 +1,5 @@
 keyword: '*BOUNDARY_THERMAL_WELD_TRAJECTORY'
+category: BOUNDARY
 source: pydyna+manual
 purpose: Define a moving heat source to model welding of solid or shell structures. Motion of the source
   is described by a nodal path and a prescribed velocity on this path. This keyword is applicable in coupled
@@ -39,26 +40,25 @@ cards:
     width: 10
     position: 30
     default: none
-    desc: "Speed of the heat source on the weld trajectory\nGT.0.0:\tconstant speed\nLT.0.0 : is a load\
-      \ curve ID defining weld speed as a function of  time."
+    desc: "Speed of the heat source on the weld trajectory\nGT.0.0:\tconstant speed\nLT.0.0 : is a load
+      curve ID defining weld speed as a function of  time."
   - name: NSID2
     type: I
     width: 10
     position: 40
     default: none
-    desc: "ID of second node set or segment setcontaining information for the weld source aiming direction\
-      \ (see Remark 2)\n\tGT.0:\tSID2 refers to a sorted node set, the order of which defines the direction\
-      \ of the trajectory. The heat source is aimed from current position in SID2to current position in\
-      \ the weld trajectory.\n\tEQ.0:\tbeam aiming direction is (tx, ty, tz) input on optional card4.\n\
-      \tLT.0: \t|SID2| is a segment set. The heat source is aiming in normal direction to segments in\
-      \ the set."
+    desc: "ID of second node set or segment setcontaining information for the weld source aiming direction
+      (see Remark 2)\n\tGT.0:\tSID2 refers to a sorted node set, the order of which defines the direction
+      of the trajectory. The heat source is aimed from current position in SID2to current position in
+      the weld trajectory.\n\tEQ.0:\tbeam aiming direction is (tx, ty, tz) input on optional card4.\n\tLT.0:
+      \t|SID2| is a segment set. The heat source is aiming in normal direction to segments in the set."
   - name: SPD2
     type: F
     width: 10
     position: 50
     default: none
-    desc: "Speed of reference point in NSID2 (ignored unless NSID2 > 0)\nGT.0:\tconstant speed\nLT.0 :\
-      \ is a load curve ID defining weld speed as a function of  time."
+    desc: "Speed of reference point in NSID2 (ignored unless NSID2 > 0)\nGT.0:\tconstant speed\nLT.0 :
+      is a load curve ID defining weld speed as a function of  time."
   - name: NCYC
     type: I
     width: 10
@@ -74,8 +74,8 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Defines if VEL1 and VEL2 are relative or absolute velocities in coupled simulations\n\tEQ.0:\t\
-      absolute velocities\n\tEQ.1:\trelative velocities with respect to underlying structure."
+    desc: "Defines if VEL1 and VEL2 are relative or absolute velocities in coupled simulations\n\tEQ.0:\tabsolute
+      velocities\n\tEQ.1:\trelative velocities with respect to underlying structure."
 - card: '2'
   fields:
   - name: IFORM
@@ -89,10 +89,10 @@ cards:
     - '3'
     - '4'
     - '5'
-    desc: "Geometry description for energy rate density distribution (see Remark 4):\n EQ.1: Goldak-type\
-      \ heat source\n EQ.2: double ellipsoidal heat source with constant density\n EQ.3: double conical\
-      \ heat source with constant density\n EQ.4: frustum-shaped heat source with constant density.\n\
-      \ EQ.5: user-defined function"
+    desc: "Geometry description for energy rate density distribution (see Remark 4):\n EQ.1: Goldak-type
+      heat source\n EQ.2: double ellipsoidal heat source with constant density\n EQ.3: double conical
+      heat source with constant density\n EQ.4: frustum-shaped heat source with constant density.\n EQ.5:
+      user-defined function"
   - name: LCID
     type: I
     width: 10
@@ -105,8 +105,8 @@ cards:
     width: 10
     position: 20
     default: none
-    desc: "Curve multiplier for weld energy input rate [energy/time] \n\tLT.0:\ttake absolute value and\
-      \ accurate integration of heat using integration cells with edge length DISC"
+    desc: "Curve multiplier for weld energy input rate [energy/time] \n\tLT.0:\ttake absolute value and
+      accurate integration of heat using integration cells with edge length DISC"
   - name: LCROT
     type: I
     width: 10
@@ -142,8 +142,8 @@ cards:
     width: 10
     position: 70
     default: none
-    desc: "Flag for heat input enforcement option.  If set, the nodal heat input is scaled\n such that\
-      \ the resulting heat inputs equals the user input as given by Q and LCID."
+    desc: "Flag for heat input enforcement option.  If set, the nodal heat input is scaled\n such that
+      the resulting heat inputs equals the user input as given by Q and LCID."
 - card: '3'
   fields:
   - name: P1

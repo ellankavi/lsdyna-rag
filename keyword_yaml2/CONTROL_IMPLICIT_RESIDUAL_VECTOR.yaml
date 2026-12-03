@@ -1,4 +1,5 @@
 keyword: '*CONTROL_IMPLICIT_RESIDUAL_VECTOR'
+category: CONTROL
 source: pydyna+manual
 purpose: Activate and control the computations of residual vectors. Residual vectors are the linear response
   of a model to a specified load which is then orthogonalized to a set of eigenmodes and any previously
@@ -13,26 +14,26 @@ cards:
     width: 10
     position: 0
     default: '0'
-    desc: "Residual vector control flag:\n\tEQ.0:\tdo not compute residual vectors.\n\tGT.0:\tcompute\
-      \ residual vectors."
+    desc: "Residual vector control flag:\n\tEQ.0:\tdo not compute residual vectors.\n\tGT.0:\tcompute
+      residual vectors."
   - name: NEIG
     type: I
     width: 10
     position: 10
     default: '0'
-    desc: "Number of eigenmodes to compute for the purpose of orthogonalizing the computed load:\n\tEQ.0:\t\
-      read the eigenmodes from the file Eigen_‌Vectors which is the file used to for dumping eignevectors;\
-      \ see EVDUMP on *CONTROL_‌IMPLICIT_‌EIGENVALUE.\n\tGT.0:\tcompute NEIG eigenmodes."
+    desc: "Number of eigenmodes to compute for the purpose of orthogonalizing the computed load:\n\tEQ.0:\tread
+      the eigenmodes from the file Eigen_‌Vectors which is the file used to for dumping eignevectors;
+      see EVDUMP on *CONTROL_‌IMPLICIT_‌EIGENVALUE.\n\tGT.0:\tcompute NEIG eigenmodes."
   - name: IFORMAT
     type: I
     width: 10
     position: 20
     default: '0'
-    desc: "Format for processing eigenmodes:\n If NEIG = 0\n\tif IRESVEC > 0:\n\tread from Eigen_Vectors\
-      \ when NEIG = 0:\n\tLT.0:\tfile is in binary format.\n\tGT.0:\tfile is in ASCII format.\n  \tNote\
-      \ that if IRSEVEC > 0 and NEIG = 0, IFORMAT = 0 is not allowed.\nIf NEIG > 0:\n\tEQ.0:\tdo not dump\
-      \ the computed eigenmodes.  \n\t\tLT.0:\tdump the computed eigenmodes in binary format.\n\t\tGT.0:\t\
-      dump the computed eignemodes in ASCII format.  "
+    desc: "Format for processing eigenmodes:\n If NEIG = 0\n\tif IRESVEC > 0:\n\tread from Eigen_Vectors
+      when NEIG = 0:\n\tLT.0:\tfile is in binary format.\n\tGT.0:\tfile is in ASCII format.\n  \tNote
+      that if IRSEVEC > 0 and NEIG = 0, IFORMAT = 0 is not allowed.\nIf NEIG > 0:\n\tEQ.0:\tdo not dump
+      the computed eigenmodes.  \n\t\tLT.0:\tdump the computed eigenmodes in binary format.\n\t\tGT.0:\tdump
+      the computed eignemodes in ASCII format.  "
 - card: '2'
   fields:
   - name: RV_FILENAM

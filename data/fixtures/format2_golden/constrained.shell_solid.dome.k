@@ -18,7 +18,7 @@ $...>....1....>....2....>....3....>....4....>....5....>....6....>....7....>....8
 $
 *CONTROL_TERMINATION
 $   endtim    endcyc     dtmin    endneg    endmas
-    0.0004
+    0.0004              1.0e-3
 $
 *CONTROL_OUTPUT
 $    npopt    neecho    nrefup    iaccop     opifs    ipnint    ikedit

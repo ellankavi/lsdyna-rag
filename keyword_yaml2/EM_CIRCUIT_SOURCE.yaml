@@ -1,6 +1,7 @@
 keyword: '*EM_CIRCUIT_SOURCE'
+category: EM
 source: pydyna
-purpose: ''
+purpose: Define an electrical circuit.
 cards:
 - card: '1'
   fields:
@@ -23,12 +24,12 @@ cards:
     - '12'
     - '21'
     - '22'
-    desc: "Circuit type:\n    EQ.1: Imposed current vs time defined by a load curve.\n    EQ.2: Imposed\
-      \ voltage vs time defined by a load curve.\n    EQ.3: R,L,C,V0 circuit.\n    EQ.11: Imposed current\
-      \ defined by an amplitude A, frequency F and initial time t0 : I = Asin[2*PI*F*(t-t0)].\n    EQ.12:\
-      \ Imposed voltage defined by an amplitude A, frequency F and initial time t0 : V = Asin[2*PI*F*(t-t0)].\n\
-      \    EQ.21: Imposed current defined by a load curve over one period and a frequency F.\n    EQ.22:\
-      \ Imposed voltage defined by a load curve over one period and a frequency F."
+    desc: "Circuit type:\n    EQ.1: Imposed current vs time defined by a load curve.\n    EQ.2: Imposed
+      voltage vs time defined by a load curve.\n    EQ.3: R,L,C,V0 circuit.\n    EQ.11: Imposed current
+      defined by an amplitude A, frequency F and initial time t0 : I = Asin[2*PI*F*(t-t0)].\n    EQ.12:
+      Imposed voltage defined by an amplitude A, frequency F and initial time t0 : V = Asin[2*PI*F*(t-t0)].\n
+      \   EQ.21: Imposed current defined by a load curve over one period and a frequency F.\n    EQ.22:
+      Imposed voltage defined by a load curve over one period and a frequency F."
   - name: LCID
     type: I
     width: 10
@@ -41,22 +42,22 @@ cards:
     width: 10
     position: 30
     default: none
-    desc: "Value of the circuit resistance for CIRCTYP.EQ.3.\n Value of the Frequency for CIRCTYP.EQ.11,12,21\
-      \ or 22."
+    desc: "Value of the circuit resistance for CIRCTYP.EQ.3.\n Value of the Frequency for CIRCTYP.EQ.11,12,21
+      or 22."
   - name: L/A
     type: F
     width: 10
     position: 40
     default: none
-    desc: "Value of the circuit inductance for CIRCTYP.EQ.3\n Value of the Amplitude for CIRCTYP.EQ.11\
-      \ or 12\n"
+    desc: "Value of the circuit inductance for CIRCTYP.EQ.3\n Value of the Amplitude for CIRCTYP.EQ.11
+      or 12\n"
   - name: C/t0
     type: F
     width: 10
     position: 50
     default: none
-    desc: "Value of the circuit capacity for CIRCTYP.EQ.3\n Value of the initial time t0 for CIRCTYP.EQ.11\
-      \ or 12\n"
+    desc: "Value of the circuit capacity for CIRCTYP.EQ.3\n Value of the initial time t0 for CIRCTYP.EQ.11
+      or 12\n"
   - name: V0
     type: F
     width: 10
@@ -76,10 +77,10 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Segment set ID for the current. It uses the orientation given by the\n    normal of the segments.\
-      \ To use the opposite orientation, use a '-' (minus) sign in front of the segment set id.\n    CIRCTYP.EQ.1/11/21:\
-      \ The current is imposed through this segment set\n    CIRCTYP.EQ.3: The current needed by the circuit\
-      \ equations is measured  through this segment set\n."
+    desc: "Segment set ID for the current. It uses the orientation given by the\n    normal of the segments.
+      To use the opposite orientation, use a '-' (minus) sign in front of the segment set id.\n    CIRCTYP.EQ.1/11/21:
+      The current is imposed through this segment set\n    CIRCTYP.EQ.3: The current needed by the circuit
+      equations is measured  through this segment set\n."
     link: '*SET_SEGMENT'
   - name: SIDVIN
     type: I
@@ -112,3 +113,4 @@ related:
 - '*PART'
 - '*PI'
 - '*SET_SEGMENT'
+purpose_inherited_from: '*EM_CIRCUIT'

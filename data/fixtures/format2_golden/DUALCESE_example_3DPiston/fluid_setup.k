@@ -48,7 +48,7 @@ $      pid       mid     eosid  FSI-type MOVMSHALG
          1         4         3       MMM        21
 *DUALCESE_CONTROL_MESH_MOV
 $       ID      IALG     NITER RELERRTOL  MXDISP_R
-        21         9     1.e-3
+        21         9                         1.e-3
 *DUALCESE_MAT_GAS
 $      mid        c1        c2      prnd
          4  1.458e-6     110.4      0.72

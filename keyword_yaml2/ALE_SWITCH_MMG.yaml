@@ -1,4 +1,5 @@
 keyword: '*ALE_SWITCH_MMG'
+category: ALE
 source: pydyna+manual
 purpose: This card changes a fraction of an ALE multi-material-group (AMMGID) into another group. The
   fraction is to be specified by a *DEFINE_FUNCTION function. The function take as many arguments as there
@@ -11,59 +12,58 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "This is the AMMG-SID before the switch. The AMMG-SID\n\tcorresponds to the SID defined on a\
-      \ *SET_MULTI-MATERIAL_GROUP_LIST (SMMGL) card.\n This SID refers to one or more AMMGs."
+    desc: "This is the AMMG-SID before the switch. The AMMG-SID\n\tcorresponds to the SID defined on a
+      *SET_MULTI-MATERIAL_GROUP_LIST (SMMGL) card.\n This SID refers to one or more AMMGs."
   - name: TO_MMG
     type: I
     width: 10
     position: 10
     default: none
-    desc: "This is the AMMG-SID after the switch. The AMMG-SID\n\tcorresponds to the SID defined on a\
-      \ *SET_MULTI-MATERIAL_GROUP_LIST (SMMGL) card.\n This SID refers to one or more AMMGs."
+    desc: "This is the AMMG-SID after the switch. The AMMG-SID\n\tcorresponds to the SID defined on a
+      *SET_MULTI-MATERIAL_GROUP_LIST (SMMGL) card.\n This SID refers to one or more AMMGs."
   - name: IDFUNC
     type: I
     width: 10
     position: 20
     default: none
-    desc: "ID of a *DEFINE_FUNCTION function. This function determines\n\tthe material fraction to be\
-      \ switched."
+    desc: "ID of a *DEFINE_FUNCTION function. This function determines\n\tthe material fraction to be
+      switched."
   - name: IDSEGSET
     type: I
     width: 10
     position: 30
     default: '0'
-    desc: "ID of *SEGMENT_SET that is used to pass geometric properties to\n\tthe function specified by\
-      \ IDFUNC. This field is optional.\n\tThe segment center positions and normal vectors are computed.\n\
-      \tFor each ALE element, this data is passed to the function\n\tIDFUNC for the segment the closest\
-      \ to the element center."
+    desc: "ID of *SEGMENT_SET that is used to pass geometric properties to\n\tthe function specified by
+      IDFUNC. This field is optional.\n\tThe segment center positions and normal vectors are computed.\n\tFor
+      each ALE element, this data is passed to the function\n\tIDFUNC for the segment the closest to the
+      element center."
     link: '*SET_SEGMENT'
   - name: IDSLDSET
     type: I
     width: 10
     position: 40
     default: '0'
-    desc: "The ID of a *SOLID_SET specifying which elements are affected\n\tby this particular instance\
-      \ of the *ALE_SWITCH_MMG keyword.\n\tThis field is optional. If undefined, *ALE_SWITCH_MMG affects\n\
-      \tall ALE elements. The element centers are computed and can be\n\tused as variables in the function\
-      \ IDFUNC."
+    desc: "The ID of a *SOLID_SET specifying which elements are affected\n\tby this particular instance
+      of the *ALE_SWITCH_MMG keyword.\n\tThis field is optional. If undefined, *ALE_SWITCH_MMG affects\n\tall
+      ALE elements. The element centers are computed and can be\n\tused as variables in the function IDFUNC."
     link: '*SET_SOLID'
   - name: NCYCSEG
     type: I
     width: 10
     position: 50
     default: '50'
-    desc: "Number of cycles between each update of the segment centers\n\tand normal vectors (if a segment\
-      \ set is defined). For each update,\n\ta bucket sort is applied to find the closest segment to each\
-      \ ALE\n\telement. If the segment nodes are fully constrained, the segment\n\tcenters and normal\
-      \ vectors are computed only one time."
+    desc: "Number of cycles between each update of the segment centers\n\tand normal vectors (if a segment
+      set is defined). For each update,\n\ta bucket sort is applied to find the closest segment to each
+      ALE\n\telement. If the segment nodes are fully constrained, the segment\n\tcenters and normal vectors
+      are computed only one time."
   - name: NCYCSLD
     type: I
     width: 10
     position: 60
     default: '50'
-    desc: "Number of cycles between each update of the ALE element\n\tcenters. For each update, a bucket\
-      \ sort is applied to find the\n\tclosest segment to each ALE element. If the element nodes does\n\
-      \tnot move (as with AFAC = -1 in *CONTROL_ALE) the element\n\tcenters are computed exactly once."
+    desc: "Number of cycles between each update of the ALE element\n\tcenters. For each update, a bucket
+      sort is applied to find the\n\tclosest segment to each ALE element. If the element nodes does\n\tnot
+      move (as with AFAC = -1 in *CONTROL_ALE) the element\n\tcenters are computed exactly once."
 - card: '2'
   fields:
   - name: VAR1
@@ -71,241 +71,241 @@ cards:
     width: 10
     position: 0
     default: '0'
-    desc: "Variable rank in the following list (See Remark 2):\n\tEQ.0: See Remark 3\n\tEQ.1: ....-stress\
-      \ for FR_MMG\n\tEQ.2: ....-stress for FR_MMG\n\tEQ.3: ....-stress for FR_MMG\n\tEQ.4: ....-stress\
-      \ for FR_MMG\n\tEQ.5: ....-stress for FR_MMG\n\tEQ.6: ....-stress for FR_MMG\n\tEQ.7: plastic strain\
-      \ for FR_MMG\n\tEQ.8: internal energy for FR_MMG\n\tEQ.9: bulk viscosity for FR_MMG\n\tEQ.10: volume\
-      \ from previous cycle for FR_MMG\n\tGE.11 and LE.20: other auxiliary variables for FR_MMG\n\tGE.21\
-      \ and LE.40: auxiliary variables for TO_MMG (xx-stress, ...)\n\tEQ.41: mass for FR_MMG\n\tEQ.42:\
-      \ mass for TO_MMG\n\tEQ.43: volume fraction for FR_MMG\n\tEQ.44: volume fraction for TO_MMG\n\t\
-      EQ.45: material volume for FR_MMG\n\tEQ.46: material volume for TO_MMG\n\tEQ.47: time\n\tEQ.48:\
-      \ cycle\n\tEQ.49: x-position of the ALE element center\n\tEQ.50: y-position of the ALE element center\n\
-      \tEQ.51: z-position of the ALE element center\n\tEQ.52: x-position of the segment center\n\tEQ.53:\
-      \ y-position of the segment center\n\tEQ.54: \U0001D467-position of the segment center\n\tEQ.55:\
-      \ x-component of the segment normal\n\tEQ.56: y-component of the segment normal\n\tEQ.57: z-component\
-      \ of the segment normal\n\tGE.58 and LE.65: x-positions of the ALE nodes\n\tGE.66 and LE.69: x-positions\
-      \ of the segment nodes\n\tGE.70 and LE.77: y-positions of the ALE nodes\n\tGE.79 and LE.81: y-positions\
-      \ of the segment nodes\n\tGE.83 and LE.89: z-positions of the ALE nodes\n\tGE.90 and LE.93: z-positions\
-      \ of the segment nodes\n\tGE.94 and LE.101: x-velocities of the ALE nodes\n\tGE.102 and LE.105:\
-      \ ..-velocities of the segment nodes\n\tGE.106 and LE.113: ..-velocities of the ALE nodes\n\tGE.114\
-      \ and LE.117: ..-velocities of the segment nodes\n\tGE.118 and LE.125: ..-velocities of the ALE\
-      \ nodes\n\tGE.126 and LE.129: ..-velocities of the segment nodes\n\tGE.130 and LE.137: x-accelerations\
-      \ of the ALE nodes\n\tGE.138 and LE.141: x-accelerations of the segment nodes\n\tGE.142 and LE.149:\
-      \ y-accelerations of the ALE nodes\n\tGE.150 and LE.153: y-accelerations of the segment nodes\n\t\
-      GE.154 and LE.161: z-accelerations of the ALE nodes\n\tGE.162 and LE.165: z-accelerations of the\
-      \ segment nodes\n\tGE.166 and LE.173: masses of the ALE nodes\n\tGE.174 and LE.177: masses of the\
-      \ segment nodes\n\tEQ.178: rank of the variable updated by the function (See Remark 4)\n\tEQ.179:\
-      \ rank of the multi-material group in the set\n\tEQ.180: time step."
+    desc: "Variable rank in the following list (See Remark 2):\n\tEQ.0: See Remark 3\n\tEQ.1: ....-stress
+      for FR_MMG\n\tEQ.2: ....-stress for FR_MMG\n\tEQ.3: ....-stress for FR_MMG\n\tEQ.4: ....-stress
+      for FR_MMG\n\tEQ.5: ....-stress for FR_MMG\n\tEQ.6: ....-stress for FR_MMG\n\tEQ.7: plastic strain
+      for FR_MMG\n\tEQ.8: internal energy for FR_MMG\n\tEQ.9: bulk viscosity for FR_MMG\n\tEQ.10: volume
+      from previous cycle for FR_MMG\n\tGE.11 and LE.20: other auxiliary variables for FR_MMG\n\tGE.21
+      and LE.40: auxiliary variables for TO_MMG (xx-stress, ...)\n\tEQ.41: mass for FR_MMG\n\tEQ.42: mass
+      for TO_MMG\n\tEQ.43: volume fraction for FR_MMG\n\tEQ.44: volume fraction for TO_MMG\n\tEQ.45: material
+      volume for FR_MMG\n\tEQ.46: material volume for TO_MMG\n\tEQ.47: time\n\tEQ.48: cycle\n\tEQ.49:
+      x-position of the ALE element center\n\tEQ.50: y-position of the ALE element center\n\tEQ.51: z-position
+      of the ALE element center\n\tEQ.52: x-position of the segment center\n\tEQ.53: y-position of the
+      segment center\n\tEQ.54: \U0001D467-position of the segment center\n\tEQ.55: x-component of the
+      segment normal\n\tEQ.56: y-component of the segment normal\n\tEQ.57: z-component of the segment
+      normal\n\tGE.58 and LE.65: x-positions of the ALE nodes\n\tGE.66 and LE.69: x-positions of the segment
+      nodes\n\tGE.70 and LE.77: y-positions of the ALE nodes\n\tGE.79 and LE.81: y-positions of the segment
+      nodes\n\tGE.83 and LE.89: z-positions of the ALE nodes\n\tGE.90 and LE.93: z-positions of the segment
+      nodes\n\tGE.94 and LE.101: x-velocities of the ALE nodes\n\tGE.102 and LE.105: ..-velocities of
+      the segment nodes\n\tGE.106 and LE.113: ..-velocities of the ALE nodes\n\tGE.114 and LE.117: ..-velocities
+      of the segment nodes\n\tGE.118 and LE.125: ..-velocities of the ALE nodes\n\tGE.126 and LE.129:
+      ..-velocities of the segment nodes\n\tGE.130 and LE.137: x-accelerations of the ALE nodes\n\tGE.138
+      and LE.141: x-accelerations of the segment nodes\n\tGE.142 and LE.149: y-accelerations of the ALE
+      nodes\n\tGE.150 and LE.153: y-accelerations of the segment nodes\n\tGE.154 and LE.161: z-accelerations
+      of the ALE nodes\n\tGE.162 and LE.165: z-accelerations of the segment nodes\n\tGE.166 and LE.173:
+      masses of the ALE nodes\n\tGE.174 and LE.177: masses of the segment nodes\n\tEQ.178: rank of the
+      variable updated by the function (See Remark 4)\n\tEQ.179: rank of the multi-material group in the
+      set\n\tEQ.180: time step."
   - name: VAR2
     type: I
     width: 10
     position: 10
     default: '0'
-    desc: "Variable rank in the following list (See Remark 2):\n\tEQ.0: See Remark 3\n\tEQ.1: ....-stress\
-      \ for FR_MMG\n\tEQ.2: ....-stress for FR_MMG\n\tEQ.3: ....-stress for FR_MMG\n\tEQ.4: ....-stress\
-      \ for FR_MMG\n\tEQ.5: ....-stress for FR_MMG\n\tEQ.6: ....-stress for FR_MMG\n\tEQ.7: plastic strain\
-      \ for FR_MMG\n\tEQ.8: internal energy for FR_MMG\n\tEQ.9: bulk viscosity for FR_MMG\n\tEQ.10: volume\
-      \ from previous cycle for FR_MMG\n\tGE.11 and LE.20: other auxiliary variables for FR_MMG\n\tGE.21\
-      \ and LE.40: auxiliary variables for TO_MMG (xx-stress, ...)\n\tEQ.41: mass for FR_MMG\n\tEQ.42:\
-      \ mass for TO_MMG\n\tEQ.43: volume fraction for FR_MMG\n\tEQ.44: volume fraction for TO_MMG\n\t\
-      EQ.45: material volume for FR_MMG\n\tEQ.46: material volume for TO_MMG\n\tEQ.47: time\n\tEQ.48:\
-      \ cycle\n\tEQ.49: x-position of the ALE element center\n\tEQ.50: y-position of the ALE element center\n\
-      \tEQ.51: z-position of the ALE element center\n\tEQ.52: x-position of the segment center\n\tEQ.53:\
-      \ y-position of the segment center\n\tEQ.54: \U0001D467-position of the segment center\n\tEQ.55:\
-      \ x-component of the segment normal\n\tEQ.56: y-component of the segment normal\n\tEQ.57: z-component\
-      \ of the segment normal\n\tGE.58 and LE.65: x-positions of the ALE nodes\n\tGE.66 and LE.69: x-positions\
-      \ of the segment nodes\n\tGE.70 and LE.77: y-positions of the ALE nodes\n\tGE.79 and LE.81: y-positions\
-      \ of the segment nodes\n\tGE.83 and LE.89: z-positions of the ALE nodes\n\tGE.90 and LE.93: z-positions\
-      \ of the segment nodes\n\tGE.94 and LE.101: x-velocities of the ALE nodes\n\tGE.102 and LE.105:\
-      \ ..-velocities of the segment nodes\n\tGE.106 and LE.113: ..-velocities of the ALE nodes\n\tGE.114\
-      \ and LE.117: ..-velocities of the segment nodes\n\tGE.118 and LE.125: ..-velocities of the ALE\
-      \ nodes\n\tGE.126 and LE.129: ..-velocities of the segment nodes\n\tGE.130 and LE.137: x-accelerations\
-      \ of the ALE nodes\n\tGE.138 and LE.141: x-accelerations of the segment nodes\n\tGE.142 and LE.149:\
-      \ y-accelerations of the ALE nodes\n\tGE.150 and LE.153: y-accelerations of the segment nodes\n\t\
-      GE.154 and LE.161: z-accelerations of the ALE nodes\n\tGE.162 and LE.165: z-accelerations of the\
-      \ segment nodes\n\tGE.166 and LE.173: masses of the ALE nodes\n\tGE.174 and LE.177: masses of the\
-      \ segment nodes\n\tEQ.178: rank of the variable updated by the function (See Remark 4)\n\tEQ.179:\
-      \ rank of the multi-material group in the set\n\tEQ.180: time step."
+    desc: "Variable rank in the following list (See Remark 2):\n\tEQ.0: See Remark 3\n\tEQ.1: ....-stress
+      for FR_MMG\n\tEQ.2: ....-stress for FR_MMG\n\tEQ.3: ....-stress for FR_MMG\n\tEQ.4: ....-stress
+      for FR_MMG\n\tEQ.5: ....-stress for FR_MMG\n\tEQ.6: ....-stress for FR_MMG\n\tEQ.7: plastic strain
+      for FR_MMG\n\tEQ.8: internal energy for FR_MMG\n\tEQ.9: bulk viscosity for FR_MMG\n\tEQ.10: volume
+      from previous cycle for FR_MMG\n\tGE.11 and LE.20: other auxiliary variables for FR_MMG\n\tGE.21
+      and LE.40: auxiliary variables for TO_MMG (xx-stress, ...)\n\tEQ.41: mass for FR_MMG\n\tEQ.42: mass
+      for TO_MMG\n\tEQ.43: volume fraction for FR_MMG\n\tEQ.44: volume fraction for TO_MMG\n\tEQ.45: material
+      volume for FR_MMG\n\tEQ.46: material volume for TO_MMG\n\tEQ.47: time\n\tEQ.48: cycle\n\tEQ.49:
+      x-position of the ALE element center\n\tEQ.50: y-position of the ALE element center\n\tEQ.51: z-position
+      of the ALE element center\n\tEQ.52: x-position of the segment center\n\tEQ.53: y-position of the
+      segment center\n\tEQ.54: \U0001D467-position of the segment center\n\tEQ.55: x-component of the
+      segment normal\n\tEQ.56: y-component of the segment normal\n\tEQ.57: z-component of the segment
+      normal\n\tGE.58 and LE.65: x-positions of the ALE nodes\n\tGE.66 and LE.69: x-positions of the segment
+      nodes\n\tGE.70 and LE.77: y-positions of the ALE nodes\n\tGE.79 and LE.81: y-positions of the segment
+      nodes\n\tGE.83 and LE.89: z-positions of the ALE nodes\n\tGE.90 and LE.93: z-positions of the segment
+      nodes\n\tGE.94 and LE.101: x-velocities of the ALE nodes\n\tGE.102 and LE.105: ..-velocities of
+      the segment nodes\n\tGE.106 and LE.113: ..-velocities of the ALE nodes\n\tGE.114 and LE.117: ..-velocities
+      of the segment nodes\n\tGE.118 and LE.125: ..-velocities of the ALE nodes\n\tGE.126 and LE.129:
+      ..-velocities of the segment nodes\n\tGE.130 and LE.137: x-accelerations of the ALE nodes\n\tGE.138
+      and LE.141: x-accelerations of the segment nodes\n\tGE.142 and LE.149: y-accelerations of the ALE
+      nodes\n\tGE.150 and LE.153: y-accelerations of the segment nodes\n\tGE.154 and LE.161: z-accelerations
+      of the ALE nodes\n\tGE.162 and LE.165: z-accelerations of the segment nodes\n\tGE.166 and LE.173:
+      masses of the ALE nodes\n\tGE.174 and LE.177: masses of the segment nodes\n\tEQ.178: rank of the
+      variable updated by the function (See Remark 4)\n\tEQ.179: rank of the multi-material group in the
+      set\n\tEQ.180: time step."
   - name: VAR3
     type: I
     width: 10
     position: 20
     default: '0'
-    desc: "Variable rank in the following list (See Remark 2):\n\tEQ.0: See Remark 3\n\tEQ.1: ....-stress\
-      \ for FR_MMG\n\tEQ.2: ....-stress for FR_MMG\n\tEQ.3: ....-stress for FR_MMG\n\tEQ.4: ....-stress\
-      \ for FR_MMG\n\tEQ.5: ....-stress for FR_MMG\n\tEQ.6: ....-stress for FR_MMG\n\tEQ.7: plastic strain\
-      \ for FR_MMG\n\tEQ.8: internal energy for FR_MMG\n\tEQ.9: bulk viscosity for FR_MMG\n\tEQ.10: volume\
-      \ from previous cycle for FR_MMG\n\tGE.11 and LE.20: other auxiliary variables for FR_MMG\n\tGE.21\
-      \ and LE.40: auxiliary variables for TO_MMG (xx-stress, ...)\n\tEQ.41: mass for FR_MMG\n\tEQ.42:\
-      \ mass for TO_MMG\n\tEQ.43: volume fraction for FR_MMG\n\tEQ.44: volume fraction for TO_MMG\n\t\
-      EQ.45: material volume for FR_MMG\n\tEQ.46: material volume for TO_MMG\n\tEQ.47: time\n\tEQ.48:\
-      \ cycle\n\tEQ.49: x-position of the ALE element center\n\tEQ.50: y-position of the ALE element center\n\
-      \tEQ.51: z-position of the ALE element center\n\tEQ.52: x-position of the segment center\n\tEQ.53:\
-      \ y-position of the segment center\n\tEQ.54: \U0001D467-position of the segment center\n\tEQ.55:\
-      \ x-component of the segment normal\n\tEQ.56: y-component of the segment normal\n\tEQ.57: z-component\
-      \ of the segment normal\n\tGE.58 and LE.65: x-positions of the ALE nodes\n\tGE.66 and LE.69: x-positions\
-      \ of the segment nodes\n\tGE.70 and LE.77: y-positions of the ALE nodes\n\tGE.79 and LE.81: y-positions\
-      \ of the segment nodes\n\tGE.83 and LE.89: z-positions of the ALE nodes\n\tGE.90 and LE.93: z-positions\
-      \ of the segment nodes\n\tGE.94 and LE.101: x-velocities of the ALE nodes\n\tGE.102 and LE.105:\
-      \ ..-velocities of the segment nodes\n\tGE.106 and LE.113: ..-velocities of the ALE nodes\n\tGE.114\
-      \ and LE.117: ..-velocities of the segment nodes\n\tGE.118 and LE.125: ..-velocities of the ALE\
-      \ nodes\n\tGE.126 and LE.129: ..-velocities of the segment nodes\n\tGE.130 and LE.137: x-accelerations\
-      \ of the ALE nodes\n\tGE.138 and LE.141: x-accelerations of the segment nodes\n\tGE.142 and LE.149:\
-      \ y-accelerations of the ALE nodes\n\tGE.150 and LE.153: y-accelerations of the segment nodes\n\t\
-      GE.154 and LE.161: z-accelerations of the ALE nodes\n\tGE.162 and LE.165: z-accelerations of the\
-      \ segment nodes\n\tGE.166 and LE.173: masses of the ALE nodes\n\tGE.174 and LE.177: masses of the\
-      \ segment nodes\n\tEQ.178: rank of the variable updated by the function (See Remark 4)\n\tEQ.179:\
-      \ rank of the multi-material group in the set\n\tEQ.180: time step."
+    desc: "Variable rank in the following list (See Remark 2):\n\tEQ.0: See Remark 3\n\tEQ.1: ....-stress
+      for FR_MMG\n\tEQ.2: ....-stress for FR_MMG\n\tEQ.3: ....-stress for FR_MMG\n\tEQ.4: ....-stress
+      for FR_MMG\n\tEQ.5: ....-stress for FR_MMG\n\tEQ.6: ....-stress for FR_MMG\n\tEQ.7: plastic strain
+      for FR_MMG\n\tEQ.8: internal energy for FR_MMG\n\tEQ.9: bulk viscosity for FR_MMG\n\tEQ.10: volume
+      from previous cycle for FR_MMG\n\tGE.11 and LE.20: other auxiliary variables for FR_MMG\n\tGE.21
+      and LE.40: auxiliary variables for TO_MMG (xx-stress, ...)\n\tEQ.41: mass for FR_MMG\n\tEQ.42: mass
+      for TO_MMG\n\tEQ.43: volume fraction for FR_MMG\n\tEQ.44: volume fraction for TO_MMG\n\tEQ.45: material
+      volume for FR_MMG\n\tEQ.46: material volume for TO_MMG\n\tEQ.47: time\n\tEQ.48: cycle\n\tEQ.49:
+      x-position of the ALE element center\n\tEQ.50: y-position of the ALE element center\n\tEQ.51: z-position
+      of the ALE element center\n\tEQ.52: x-position of the segment center\n\tEQ.53: y-position of the
+      segment center\n\tEQ.54: \U0001D467-position of the segment center\n\tEQ.55: x-component of the
+      segment normal\n\tEQ.56: y-component of the segment normal\n\tEQ.57: z-component of the segment
+      normal\n\tGE.58 and LE.65: x-positions of the ALE nodes\n\tGE.66 and LE.69: x-positions of the segment
+      nodes\n\tGE.70 and LE.77: y-positions of the ALE nodes\n\tGE.79 and LE.81: y-positions of the segment
+      nodes\n\tGE.83 and LE.89: z-positions of the ALE nodes\n\tGE.90 and LE.93: z-positions of the segment
+      nodes\n\tGE.94 and LE.101: x-velocities of the ALE nodes\n\tGE.102 and LE.105: ..-velocities of
+      the segment nodes\n\tGE.106 and LE.113: ..-velocities of the ALE nodes\n\tGE.114 and LE.117: ..-velocities
+      of the segment nodes\n\tGE.118 and LE.125: ..-velocities of the ALE nodes\n\tGE.126 and LE.129:
+      ..-velocities of the segment nodes\n\tGE.130 and LE.137: x-accelerations of the ALE nodes\n\tGE.138
+      and LE.141: x-accelerations of the segment nodes\n\tGE.142 and LE.149: y-accelerations of the ALE
+      nodes\n\tGE.150 and LE.153: y-accelerations of the segment nodes\n\tGE.154 and LE.161: z-accelerations
+      of the ALE nodes\n\tGE.162 and LE.165: z-accelerations of the segment nodes\n\tGE.166 and LE.173:
+      masses of the ALE nodes\n\tGE.174 and LE.177: masses of the segment nodes\n\tEQ.178: rank of the
+      variable updated by the function (See Remark 4)\n\tEQ.179: rank of the multi-material group in the
+      set\n\tEQ.180: time step."
   - name: VAR4
     type: I
     width: 10
     position: 30
     default: '0'
-    desc: "Variable rank in the following list (See Remark 2):\n\tEQ.0: See Remark 3\n\tEQ.1: ....-stress\
-      \ for FR_MMG\n\tEQ.2: ....-stress for FR_MMG\n\tEQ.3: ....-stress for FR_MMG\n\tEQ.4: ....-stress\
-      \ for FR_MMG\n\tEQ.5: ....-stress for FR_MMG\n\tEQ.6: ....-stress for FR_MMG\n\tEQ.7: plastic strain\
-      \ for FR_MMG\n\tEQ.8: internal energy for FR_MMG\n\tEQ.9: bulk viscosity for FR_MMG\n\tEQ.10: volume\
-      \ from previous cycle for FR_MMG\n\tGE.11 and LE.20: other auxiliary variables for FR_MMG\n\tGE.21\
-      \ and LE.40: auxiliary variables for TO_MMG (xx-stress, ...)\n\tEQ.41: mass for FR_MMG\n\tEQ.42:\
-      \ mass for TO_MMG\n\tEQ.43: volume fraction for FR_MMG\n\tEQ.44: volume fraction for TO_MMG\n\t\
-      EQ.45: material volume for FR_MMG\n\tEQ.46: material volume for TO_MMG\n\tEQ.47: time\n\tEQ.48:\
-      \ cycle\n\tEQ.49: x-position of the ALE element center\n\tEQ.50: y-position of the ALE element center\n\
-      \tEQ.51: z-position of the ALE element center\n\tEQ.52: x-position of the segment center\n\tEQ.53:\
-      \ y-position of the segment center\n\tEQ.54: \U0001D467-position of the segment center\n\tEQ.55:\
-      \ x-component of the segment normal\n\tEQ.56: y-component of the segment normal\n\tEQ.57: z-component\
-      \ of the segment normal\n\tGE.58 and LE.65: x-positions of the ALE nodes\n\tGE.66 and LE.69: x-positions\
-      \ of the segment nodes\n\tGE.70 and LE.77: y-positions of the ALE nodes\n\tGE.79 and LE.81: y-positions\
-      \ of the segment nodes\n\tGE.83 and LE.89: z-positions of the ALE nodes\n\tGE.90 and LE.93: z-positions\
-      \ of the segment nodes\n\tGE.94 and LE.101: x-velocities of the ALE nodes\n\tGE.102 and LE.105:\
-      \ ..-velocities of the segment nodes\n\tGE.106 and LE.113: ..-velocities of the ALE nodes\n\tGE.114\
-      \ and LE.117: ..-velocities of the segment nodes\n\tGE.118 and LE.125: ..-velocities of the ALE\
-      \ nodes\n\tGE.126 and LE.129: ..-velocities of the segment nodes\n\tGE.130 and LE.137: x-accelerations\
-      \ of the ALE nodes\n\tGE.138 and LE.141: x-accelerations of the segment nodes\n\tGE.142 and LE.149:\
-      \ y-accelerations of the ALE nodes\n\tGE.150 and LE.153: y-accelerations of the segment nodes\n\t\
-      GE.154 and LE.161: z-accelerations of the ALE nodes\n\tGE.162 and LE.165: z-accelerations of the\
-      \ segment nodes\n\tGE.166 and LE.173: masses of the ALE nodes\n\tGE.174 and LE.177: masses of the\
-      \ segment nodes\n\tEQ.178: rank of the variable updated by the function (See Remark 4)\n\tEQ.179:\
-      \ rank of the multi-material group in the set\n\tEQ.180: time step."
+    desc: "Variable rank in the following list (See Remark 2):\n\tEQ.0: See Remark 3\n\tEQ.1: ....-stress
+      for FR_MMG\n\tEQ.2: ....-stress for FR_MMG\n\tEQ.3: ....-stress for FR_MMG\n\tEQ.4: ....-stress
+      for FR_MMG\n\tEQ.5: ....-stress for FR_MMG\n\tEQ.6: ....-stress for FR_MMG\n\tEQ.7: plastic strain
+      for FR_MMG\n\tEQ.8: internal energy for FR_MMG\n\tEQ.9: bulk viscosity for FR_MMG\n\tEQ.10: volume
+      from previous cycle for FR_MMG\n\tGE.11 and LE.20: other auxiliary variables for FR_MMG\n\tGE.21
+      and LE.40: auxiliary variables for TO_MMG (xx-stress, ...)\n\tEQ.41: mass for FR_MMG\n\tEQ.42: mass
+      for TO_MMG\n\tEQ.43: volume fraction for FR_MMG\n\tEQ.44: volume fraction for TO_MMG\n\tEQ.45: material
+      volume for FR_MMG\n\tEQ.46: material volume for TO_MMG\n\tEQ.47: time\n\tEQ.48: cycle\n\tEQ.49:
+      x-position of the ALE element center\n\tEQ.50: y-position of the ALE element center\n\tEQ.51: z-position
+      of the ALE element center\n\tEQ.52: x-position of the segment center\n\tEQ.53: y-position of the
+      segment center\n\tEQ.54: \U0001D467-position of the segment center\n\tEQ.55: x-component of the
+      segment normal\n\tEQ.56: y-component of the segment normal\n\tEQ.57: z-component of the segment
+      normal\n\tGE.58 and LE.65: x-positions of the ALE nodes\n\tGE.66 and LE.69: x-positions of the segment
+      nodes\n\tGE.70 and LE.77: y-positions of the ALE nodes\n\tGE.79 and LE.81: y-positions of the segment
+      nodes\n\tGE.83 and LE.89: z-positions of the ALE nodes\n\tGE.90 and LE.93: z-positions of the segment
+      nodes\n\tGE.94 and LE.101: x-velocities of the ALE nodes\n\tGE.102 and LE.105: ..-velocities of
+      the segment nodes\n\tGE.106 and LE.113: ..-velocities of the ALE nodes\n\tGE.114 and LE.117: ..-velocities
+      of the segment nodes\n\tGE.118 and LE.125: ..-velocities of the ALE nodes\n\tGE.126 and LE.129:
+      ..-velocities of the segment nodes\n\tGE.130 and LE.137: x-accelerations of the ALE nodes\n\tGE.138
+      and LE.141: x-accelerations of the segment nodes\n\tGE.142 and LE.149: y-accelerations of the ALE
+      nodes\n\tGE.150 and LE.153: y-accelerations of the segment nodes\n\tGE.154 and LE.161: z-accelerations
+      of the ALE nodes\n\tGE.162 and LE.165: z-accelerations of the segment nodes\n\tGE.166 and LE.173:
+      masses of the ALE nodes\n\tGE.174 and LE.177: masses of the segment nodes\n\tEQ.178: rank of the
+      variable updated by the function (See Remark 4)\n\tEQ.179: rank of the multi-material group in the
+      set\n\tEQ.180: time step."
   - name: VAR5
     type: I
     width: 10
     position: 40
     default: '0'
-    desc: "Variable rank in the following list (See Remark 2):\n\tEQ.0: See Remark 3\n\tEQ.1: ....-stress\
-      \ for FR_MMG\n\tEQ.2: ....-stress for FR_MMG\n\tEQ.3: ....-stress for FR_MMG\n\tEQ.4: ....-stress\
-      \ for FR_MMG\n\tEQ.5: ....-stress for FR_MMG\n\tEQ.6: ....-stress for FR_MMG\n\tEQ.7: plastic strain\
-      \ for FR_MMG\n\tEQ.8: internal energy for FR_MMG\n\tEQ.9: bulk viscosity for FR_MMG\n\tEQ.10: volume\
-      \ from previous cycle for FR_MMG\n\tGE.11 and LE.20: other auxiliary variables for FR_MMG\n\tGE.21\
-      \ and LE.40: auxiliary variables for TO_MMG (xx-stress, ...)\n\tEQ.41: mass for FR_MMG\n\tEQ.42:\
-      \ mass for TO_MMG\n\tEQ.43: volume fraction for FR_MMG\n\tEQ.44: volume fraction for TO_MMG\n\t\
-      EQ.45: material volume for FR_MMG\n\tEQ.46: material volume for TO_MMG\n\tEQ.47: time\n\tEQ.48:\
-      \ cycle\n\tEQ.49: x-position of the ALE element center\n\tEQ.50: y-position of the ALE element center\n\
-      \tEQ.51: z-position of the ALE element center\n\tEQ.52: x-position of the segment center\n\tEQ.53:\
-      \ y-position of the segment center\n\tEQ.54: \U0001D467-position of the segment center\n\tEQ.55:\
-      \ x-component of the segment normal\n\tEQ.56: y-component of the segment normal\n\tEQ.57: z-component\
-      \ of the segment normal\n\tGE.58 and LE.65: x-positions of the ALE nodes\n\tGE.66 and LE.69: x-positions\
-      \ of the segment nodes\n\tGE.70 and LE.77: y-positions of the ALE nodes\n\tGE.79 and LE.81: y-positions\
-      \ of the segment nodes\n\tGE.83 and LE.89: z-positions of the ALE nodes\n\tGE.90 and LE.93: z-positions\
-      \ of the segment nodes\n\tGE.94 and LE.101: x-velocities of the ALE nodes\n\tGE.102 and LE.105:\
-      \ ..-velocities of the segment nodes\n\tGE.106 and LE.113: ..-velocities of the ALE nodes\n\tGE.114\
-      \ and LE.117: ..-velocities of the segment nodes\n\tGE.118 and LE.125: ..-velocities of the ALE\
-      \ nodes\n\tGE.126 and LE.129: ..-velocities of the segment nodes\n\tGE.130 and LE.137: x-accelerations\
-      \ of the ALE nodes\n\tGE.138 and LE.141: x-accelerations of the segment nodes\n\tGE.142 and LE.149:\
-      \ y-accelerations of the ALE nodes\n\tGE.150 and LE.153: y-accelerations of the segment nodes\n\t\
-      GE.154 and LE.161: z-accelerations of the ALE nodes\n\tGE.162 and LE.165: z-accelerations of the\
-      \ segment nodes\n\tGE.166 and LE.173: masses of the ALE nodes\n\tGE.174 and LE.177: masses of the\
-      \ segment nodes\n\tEQ.178: rank of the variable updated by the function (See Remark 4)\n\tEQ.179:\
-      \ rank of the multi-material group in the set\n\tEQ.180: time step."
+    desc: "Variable rank in the following list (See Remark 2):\n\tEQ.0: See Remark 3\n\tEQ.1: ....-stress
+      for FR_MMG\n\tEQ.2: ....-stress for FR_MMG\n\tEQ.3: ....-stress for FR_MMG\n\tEQ.4: ....-stress
+      for FR_MMG\n\tEQ.5: ....-stress for FR_MMG\n\tEQ.6: ....-stress for FR_MMG\n\tEQ.7: plastic strain
+      for FR_MMG\n\tEQ.8: internal energy for FR_MMG\n\tEQ.9: bulk viscosity for FR_MMG\n\tEQ.10: volume
+      from previous cycle for FR_MMG\n\tGE.11 and LE.20: other auxiliary variables for FR_MMG\n\tGE.21
+      and LE.40: auxiliary variables for TO_MMG (xx-stress, ...)\n\tEQ.41: mass for FR_MMG\n\tEQ.42: mass
+      for TO_MMG\n\tEQ.43: volume fraction for FR_MMG\n\tEQ.44: volume fraction for TO_MMG\n\tEQ.45: material
+      volume for FR_MMG\n\tEQ.46: material volume for TO_MMG\n\tEQ.47: time\n\tEQ.48: cycle\n\tEQ.49:
+      x-position of the ALE element center\n\tEQ.50: y-position of the ALE element center\n\tEQ.51: z-position
+      of the ALE element center\n\tEQ.52: x-position of the segment center\n\tEQ.53: y-position of the
+      segment center\n\tEQ.54: \U0001D467-position of the segment center\n\tEQ.55: x-component of the
+      segment normal\n\tEQ.56: y-component of the segment normal\n\tEQ.57: z-component of the segment
+      normal\n\tGE.58 and LE.65: x-positions of the ALE nodes\n\tGE.66 and LE.69: x-positions of the segment
+      nodes\n\tGE.70 and LE.77: y-positions of the ALE nodes\n\tGE.79 and LE.81: y-positions of the segment
+      nodes\n\tGE.83 and LE.89: z-positions of the ALE nodes\n\tGE.90 and LE.93: z-positions of the segment
+      nodes\n\tGE.94 and LE.101: x-velocities of the ALE nodes\n\tGE.102 and LE.105: ..-velocities of
+      the segment nodes\n\tGE.106 and LE.113: ..-velocities of the ALE nodes\n\tGE.114 and LE.117: ..-velocities
+      of the segment nodes\n\tGE.118 and LE.125: ..-velocities of the ALE nodes\n\tGE.126 and LE.129:
+      ..-velocities of the segment nodes\n\tGE.130 and LE.137: x-accelerations of the ALE nodes\n\tGE.138
+      and LE.141: x-accelerations of the segment nodes\n\tGE.142 and LE.149: y-accelerations of the ALE
+      nodes\n\tGE.150 and LE.153: y-accelerations of the segment nodes\n\tGE.154 and LE.161: z-accelerations
+      of the ALE nodes\n\tGE.162 and LE.165: z-accelerations of the segment nodes\n\tGE.166 and LE.173:
+      masses of the ALE nodes\n\tGE.174 and LE.177: masses of the segment nodes\n\tEQ.178: rank of the
+      variable updated by the function (See Remark 4)\n\tEQ.179: rank of the multi-material group in the
+      set\n\tEQ.180: time step."
   - name: VAR6
     type: I
     width: 10
     position: 50
     default: '0'
-    desc: "Variable rank in the following list (See Remark 2):\n\tEQ.0: See Remark 3\n\tEQ.1: ....-stress\
-      \ for FR_MMG\n\tEQ.2: ....-stress for FR_MMG\n\tEQ.3: ....-stress for FR_MMG\n\tEQ.4: ....-stress\
-      \ for FR_MMG\n\tEQ.5: ....-stress for FR_MMG\n\tEQ.6: ....-stress for FR_MMG\n\tEQ.7: plastic strain\
-      \ for FR_MMG\n\tEQ.8: internal energy for FR_MMG\n\tEQ.9: bulk viscosity for FR_MMG\n\tEQ.10: volume\
-      \ from previous cycle for FR_MMG\n\tGE.11 and LE.20: other auxiliary variables for FR_MMG\n\tGE.21\
-      \ and LE.40: auxiliary variables for TO_MMG (xx-stress, ...)\n\tEQ.41: mass for FR_MMG\n\tEQ.42:\
-      \ mass for TO_MMG\n\tEQ.43: volume fraction for FR_MMG\n\tEQ.44: volume fraction for TO_MMG\n\t\
-      EQ.45: material volume for FR_MMG\n\tEQ.46: material volume for TO_MMG\n\tEQ.47: time\n\tEQ.48:\
-      \ cycle\n\tEQ.49: x-position of the ALE element center\n\tEQ.50: y-position of the ALE element center\n\
-      \tEQ.51: z-position of the ALE element center\n\tEQ.52: x-position of the segment center\n\tEQ.53:\
-      \ y-position of the segment center\n\tEQ.54: \U0001D467-position of the segment center\n\tEQ.55:\
-      \ x-component of the segment normal\n\tEQ.56: y-component of the segment normal\n\tEQ.57: z-component\
-      \ of the segment normal\n\tGE.58 and LE.65: x-positions of the ALE nodes\n\tGE.66 and LE.69: x-positions\
-      \ of the segment nodes\n\tGE.70 and LE.77: y-positions of the ALE nodes\n\tGE.79 and LE.81: y-positions\
-      \ of the segment nodes\n\tGE.83 and LE.89: z-positions of the ALE nodes\n\tGE.90 and LE.93: z-positions\
-      \ of the segment nodes\n\tGE.94 and LE.101: x-velocities of the ALE nodes\n\tGE.102 and LE.105:\
-      \ ..-velocities of the segment nodes\n\tGE.106 and LE.113: ..-velocities of the ALE nodes\n\tGE.114\
-      \ and LE.117: ..-velocities of the segment nodes\n\tGE.118 and LE.125: ..-velocities of the ALE\
-      \ nodes\n\tGE.126 and LE.129: ..-velocities of the segment nodes\n\tGE.130 and LE.137: x-accelerations\
-      \ of the ALE nodes\n\tGE.138 and LE.141: x-accelerations of the segment nodes\n\tGE.142 and LE.149:\
-      \ y-accelerations of the ALE nodes\n\tGE.150 and LE.153: y-accelerations of the segment nodes\n\t\
-      GE.154 and LE.161: z-accelerations of the ALE nodes\n\tGE.162 and LE.165: z-accelerations of the\
-      \ segment nodes\n\tGE.166 and LE.173: masses of the ALE nodes\n\tGE.174 and LE.177: masses of the\
-      \ segment nodes\n\tEQ.178: rank of the variable updated by the function (See Remark 4)\n\tEQ.179:\
-      \ rank of the multi-material group in the set\n\tEQ.180: time step."
+    desc: "Variable rank in the following list (See Remark 2):\n\tEQ.0: See Remark 3\n\tEQ.1: ....-stress
+      for FR_MMG\n\tEQ.2: ....-stress for FR_MMG\n\tEQ.3: ....-stress for FR_MMG\n\tEQ.4: ....-stress
+      for FR_MMG\n\tEQ.5: ....-stress for FR_MMG\n\tEQ.6: ....-stress for FR_MMG\n\tEQ.7: plastic strain
+      for FR_MMG\n\tEQ.8: internal energy for FR_MMG\n\tEQ.9: bulk viscosity for FR_MMG\n\tEQ.10: volume
+      from previous cycle for FR_MMG\n\tGE.11 and LE.20: other auxiliary variables for FR_MMG\n\tGE.21
+      and LE.40: auxiliary variables for TO_MMG (xx-stress, ...)\n\tEQ.41: mass for FR_MMG\n\tEQ.42: mass
+      for TO_MMG\n\tEQ.43: volume fraction for FR_MMG\n\tEQ.44: volume fraction for TO_MMG\n\tEQ.45: material
+      volume for FR_MMG\n\tEQ.46: material volume for TO_MMG\n\tEQ.47: time\n\tEQ.48: cycle\n\tEQ.49:
+      x-position of the ALE element center\n\tEQ.50: y-position of the ALE element center\n\tEQ.51: z-position
+      of the ALE element center\n\tEQ.52: x-position of the segment center\n\tEQ.53: y-position of the
+      segment center\n\tEQ.54: \U0001D467-position of the segment center\n\tEQ.55: x-component of the
+      segment normal\n\tEQ.56: y-component of the segment normal\n\tEQ.57: z-component of the segment
+      normal\n\tGE.58 and LE.65: x-positions of the ALE nodes\n\tGE.66 and LE.69: x-positions of the segment
+      nodes\n\tGE.70 and LE.77: y-positions of the ALE nodes\n\tGE.79 and LE.81: y-positions of the segment
+      nodes\n\tGE.83 and LE.89: z-positions of the ALE nodes\n\tGE.90 and LE.93: z-positions of the segment
+      nodes\n\tGE.94 and LE.101: x-velocities of the ALE nodes\n\tGE.102 and LE.105: ..-velocities of
+      the segment nodes\n\tGE.106 and LE.113: ..-velocities of the ALE nodes\n\tGE.114 and LE.117: ..-velocities
+      of the segment nodes\n\tGE.118 and LE.125: ..-velocities of the ALE nodes\n\tGE.126 and LE.129:
+      ..-velocities of the segment nodes\n\tGE.130 and LE.137: x-accelerations of the ALE nodes\n\tGE.138
+      and LE.141: x-accelerations of the segment nodes\n\tGE.142 and LE.149: y-accelerations of the ALE
+      nodes\n\tGE.150 and LE.153: y-accelerations of the segment nodes\n\tGE.154 and LE.161: z-accelerations
+      of the ALE nodes\n\tGE.162 and LE.165: z-accelerations of the segment nodes\n\tGE.166 and LE.173:
+      masses of the ALE nodes\n\tGE.174 and LE.177: masses of the segment nodes\n\tEQ.178: rank of the
+      variable updated by the function (See Remark 4)\n\tEQ.179: rank of the multi-material group in the
+      set\n\tEQ.180: time step."
   - name: VAR7
     type: I
     width: 10
     position: 60
     default: '0'
-    desc: "Variable rank in the following list (See Remark 2):\n\tEQ.0: See Remark 3\n\tEQ.1: ....-stress\
-      \ for FR_MMG\n\tEQ.2: ....-stress for FR_MMG\n\tEQ.3: ....-stress for FR_MMG\n\tEQ.4: ....-stress\
-      \ for FR_MMG\n\tEQ.5: ....-stress for FR_MMG\n\tEQ.6: ....-stress for FR_MMG\n\tEQ.7: plastic strain\
-      \ for FR_MMG\n\tEQ.8: internal energy for FR_MMG\n\tEQ.9: bulk viscosity for FR_MMG\n\tEQ.10: volume\
-      \ from previous cycle for FR_MMG\n\tGE.11 and LE.20: other auxiliary variables for FR_MMG\n\tGE.21\
-      \ and LE.40: auxiliary variables for TO_MMG (xx-stress, ...)\n\tEQ.41: mass for FR_MMG\n\tEQ.42:\
-      \ mass for TO_MMG\n\tEQ.43: volume fraction for FR_MMG\n\tEQ.44: volume fraction for TO_MMG\n\t\
-      EQ.45: material volume for FR_MMG\n\tEQ.46: material volume for TO_MMG\n\tEQ.47: time\n\tEQ.48:\
-      \ cycle\n\tEQ.49: x-position of the ALE element center\n\tEQ.50: y-position of the ALE element center\n\
-      \tEQ.51: z-position of the ALE element center\n\tEQ.52: x-position of the segment center\n\tEQ.53:\
-      \ y-position of the segment center\n\tEQ.54: \U0001D467-position of the segment center\n\tEQ.55:\
-      \ x-component of the segment normal\n\tEQ.56: y-component of the segment normal\n\tEQ.57: z-component\
-      \ of the segment normal\n\tGE.58 and LE.65: x-positions of the ALE nodes\n\tGE.66 and LE.69: x-positions\
-      \ of the segment nodes\n\tGE.70 and LE.77: y-positions of the ALE nodes\n\tGE.79 and LE.81: y-positions\
-      \ of the segment nodes\n\tGE.83 and LE.89: z-positions of the ALE nodes\n\tGE.90 and LE.93: z-positions\
-      \ of the segment nodes\n\tGE.94 and LE.101: x-velocities of the ALE nodes\n\tGE.102 and LE.105:\
-      \ ..-velocities of the segment nodes\n\tGE.106 and LE.113: ..-velocities of the ALE nodes\n\tGE.114\
-      \ and LE.117: ..-velocities of the segment nodes\n\tGE.118 and LE.125: ..-velocities of the ALE\
-      \ nodes\n\tGE.126 and LE.129: ..-velocities of the segment nodes\n\tGE.130 and LE.137: x-accelerations\
-      \ of the ALE nodes\n\tGE.138 and LE.141: x-accelerations of the segment nodes\n\tGE.142 and LE.149:\
-      \ y-accelerations of the ALE nodes\n\tGE.150 and LE.153: y-accelerations of the segment nodes\n\t\
-      GE.154 and LE.161: z-accelerations of the ALE nodes\n\tGE.162 and LE.165: z-accelerations of the\
-      \ segment nodes\n\tGE.166 and LE.173: masses of the ALE nodes\n\tGE.174 and LE.177: masses of the\
-      \ segment nodes\n\tEQ.178: rank of the variable updated by the function (See Remark 4)\n\tEQ.179:\
-      \ rank of the multi-material group in the set\n\tEQ.180: time step."
+    desc: "Variable rank in the following list (See Remark 2):\n\tEQ.0: See Remark 3\n\tEQ.1: ....-stress
+      for FR_MMG\n\tEQ.2: ....-stress for FR_MMG\n\tEQ.3: ....-stress for FR_MMG\n\tEQ.4: ....-stress
+      for FR_MMG\n\tEQ.5: ....-stress for FR_MMG\n\tEQ.6: ....-stress for FR_MMG\n\tEQ.7: plastic strain
+      for FR_MMG\n\tEQ.8: internal energy for FR_MMG\n\tEQ.9: bulk viscosity for FR_MMG\n\tEQ.10: volume
+      from previous cycle for FR_MMG\n\tGE.11 and LE.20: other auxiliary variables for FR_MMG\n\tGE.21
+      and LE.40: auxiliary variables for TO_MMG (xx-stress, ...)\n\tEQ.41: mass for FR_MMG\n\tEQ.42: mass
+      for TO_MMG\n\tEQ.43: volume fraction for FR_MMG\n\tEQ.44: volume fraction for TO_MMG\n\tEQ.45: material
+      volume for FR_MMG\n\tEQ.46: material volume for TO_MMG\n\tEQ.47: time\n\tEQ.48: cycle\n\tEQ.49:
+      x-position of the ALE element center\n\tEQ.50: y-position of the ALE element center\n\tEQ.51: z-position
+      of the ALE element center\n\tEQ.52: x-position of the segment center\n\tEQ.53: y-position of the
+      segment center\n\tEQ.54: \U0001D467-position of the segment center\n\tEQ.55: x-component of the
+      segment normal\n\tEQ.56: y-component of the segment normal\n\tEQ.57: z-component of the segment
+      normal\n\tGE.58 and LE.65: x-positions of the ALE nodes\n\tGE.66 and LE.69: x-positions of the segment
+      nodes\n\tGE.70 and LE.77: y-positions of the ALE nodes\n\tGE.79 and LE.81: y-positions of the segment
+      nodes\n\tGE.83 and LE.89: z-positions of the ALE nodes\n\tGE.90 and LE.93: z-positions of the segment
+      nodes\n\tGE.94 and LE.101: x-velocities of the ALE nodes\n\tGE.102 and LE.105: ..-velocities of
+      the segment nodes\n\tGE.106 and LE.113: ..-velocities of the ALE nodes\n\tGE.114 and LE.117: ..-velocities
+      of the segment nodes\n\tGE.118 and LE.125: ..-velocities of the ALE nodes\n\tGE.126 and LE.129:
+      ..-velocities of the segment nodes\n\tGE.130 and LE.137: x-accelerations of the ALE nodes\n\tGE.138
+      and LE.141: x-accelerations of the segment nodes\n\tGE.142 and LE.149: y-accelerations of the ALE
+      nodes\n\tGE.150 and LE.153: y-accelerations of the segment nodes\n\tGE.154 and LE.161: z-accelerations
+      of the ALE nodes\n\tGE.162 and LE.165: z-accelerations of the segment nodes\n\tGE.166 and LE.173:
+      masses of the ALE nodes\n\tGE.174 and LE.177: masses of the segment nodes\n\tEQ.178: rank of the
+      variable updated by the function (See Remark 4)\n\tEQ.179: rank of the multi-material group in the
+      set\n\tEQ.180: time step."
   - name: VAR8
     type: I
     width: 10
     position: 70
     default: '0'
-    desc: "Variable rank in the following list (See Remark 2):\n\tEQ.0: See Remark 3\n\tEQ.1: ....-stress\
-      \ for FR_MMG\n\tEQ.2: ....-stress for FR_MMG\n\tEQ.3: ....-stress for FR_MMG\n\tEQ.4: ....-stress\
-      \ for FR_MMG\n\tEQ.5: ....-stress for FR_MMG\n\tEQ.6: ....-stress for FR_MMG\n\tEQ.7: plastic strain\
-      \ for FR_MMG\n\tEQ.8: internal energy for FR_MMG\n\tEQ.9: bulk viscosity for FR_MMG\n\tEQ.10: volume\
-      \ from previous cycle for FR_MMG\n\tGE.11 and LE.20: other auxiliary variables for FR_MMG\n\tGE.21\
-      \ and LE.40: auxiliary variables for TO_MMG (xx-stress, ...)\n\tEQ.41: mass for FR_MMG\n\tEQ.42:\
-      \ mass for TO_MMG\n\tEQ.43: volume fraction for FR_MMG\n\tEQ.44: volume fraction for TO_MMG\n\t\
-      EQ.45: material volume for FR_MMG\n\tEQ.46: material volume for TO_MMG\n\tEQ.47: time\n\tEQ.48:\
-      \ cycle\n\tEQ.49: x-position of the ALE element center\n\tEQ.50: y-position of the ALE element center\n\
-      \tEQ.51: z-position of the ALE element center\n\tEQ.52: x-position of the segment center\n\tEQ.53:\
-      \ y-position of the segment center\n\tEQ.54: \U0001D467-position of the segment center\n\tEQ.55:\
-      \ x-component of the segment normal\n\tEQ.56: y-component of the segment normal\n\tEQ.57: z-component\
-      \ of the segment normal\n\tGE.58 and LE.65: x-positions of the ALE nodes\n\tGE.66 and LE.69: x-positions\
-      \ of the segment nodes\n\tGE.70 and LE.77: y-positions of the ALE nodes\n\tGE.79 and LE.81: y-positions\
-      \ of the segment nodes\n\tGE.83 and LE.89: z-positions of the ALE nodes\n\tGE.90 and LE.93: z-positions\
-      \ of the segment nodes\n\tGE.94 and LE.101: x-velocities of the ALE nodes\n\tGE.102 and LE.105:\
-      \ ..-velocities of the segment nodes\n\tGE.106 and LE.113: ..-velocities of the ALE nodes\n\tGE.114\
-      \ and LE.117: ..-velocities of the segment nodes\n\tGE.118 and LE.125: ..-velocities of the ALE\
-      \ nodes\n\tGE.126 and LE.129: ..-velocities of the segment nodes\n\tGE.130 and LE.137: x-accelerations\
-      \ of the ALE nodes\n\tGE.138 and LE.141: x-accelerations of the segment nodes\n\tGE.142 and LE.149:\
-      \ y-accelerations of the ALE nodes\n\tGE.150 and LE.153: y-accelerations of the segment nodes\n\t\
-      GE.154 and LE.161: z-accelerations of the ALE nodes\n\tGE.162 and LE.165: z-accelerations of the\
-      \ segment nodes\n\tGE.166 and LE.173: masses of the ALE nodes\n\tGE.174 and LE.177: masses of the\
-      \ segment nodes\n\tEQ.178: rank of the variable updated by the function (See Remark 4)\n\tEQ.179:\
-      \ rank of the multi-material group in the set\n\tEQ.180: time step."
+    desc: "Variable rank in the following list (See Remark 2):\n\tEQ.0: See Remark 3\n\tEQ.1: ....-stress
+      for FR_MMG\n\tEQ.2: ....-stress for FR_MMG\n\tEQ.3: ....-stress for FR_MMG\n\tEQ.4: ....-stress
+      for FR_MMG\n\tEQ.5: ....-stress for FR_MMG\n\tEQ.6: ....-stress for FR_MMG\n\tEQ.7: plastic strain
+      for FR_MMG\n\tEQ.8: internal energy for FR_MMG\n\tEQ.9: bulk viscosity for FR_MMG\n\tEQ.10: volume
+      from previous cycle for FR_MMG\n\tGE.11 and LE.20: other auxiliary variables for FR_MMG\n\tGE.21
+      and LE.40: auxiliary variables for TO_MMG (xx-stress, ...)\n\tEQ.41: mass for FR_MMG\n\tEQ.42: mass
+      for TO_MMG\n\tEQ.43: volume fraction for FR_MMG\n\tEQ.44: volume fraction for TO_MMG\n\tEQ.45: material
+      volume for FR_MMG\n\tEQ.46: material volume for TO_MMG\n\tEQ.47: time\n\tEQ.48: cycle\n\tEQ.49:
+      x-position of the ALE element center\n\tEQ.50: y-position of the ALE element center\n\tEQ.51: z-position
+      of the ALE element center\n\tEQ.52: x-position of the segment center\n\tEQ.53: y-position of the
+      segment center\n\tEQ.54: \U0001D467-position of the segment center\n\tEQ.55: x-component of the
+      segment normal\n\tEQ.56: y-component of the segment normal\n\tEQ.57: z-component of the segment
+      normal\n\tGE.58 and LE.65: x-positions of the ALE nodes\n\tGE.66 and LE.69: x-positions of the segment
+      nodes\n\tGE.70 and LE.77: y-positions of the ALE nodes\n\tGE.79 and LE.81: y-positions of the segment
+      nodes\n\tGE.83 and LE.89: z-positions of the ALE nodes\n\tGE.90 and LE.93: z-positions of the segment
+      nodes\n\tGE.94 and LE.101: x-velocities of the ALE nodes\n\tGE.102 and LE.105: ..-velocities of
+      the segment nodes\n\tGE.106 and LE.113: ..-velocities of the ALE nodes\n\tGE.114 and LE.117: ..-velocities
+      of the segment nodes\n\tGE.118 and LE.125: ..-velocities of the ALE nodes\n\tGE.126 and LE.129:
+      ..-velocities of the segment nodes\n\tGE.130 and LE.137: x-accelerations of the ALE nodes\n\tGE.138
+      and LE.141: x-accelerations of the segment nodes\n\tGE.142 and LE.149: y-accelerations of the ALE
+      nodes\n\tGE.150 and LE.153: y-accelerations of the segment nodes\n\tGE.154 and LE.161: z-accelerations
+      of the ALE nodes\n\tGE.162 and LE.165: z-accelerations of the segment nodes\n\tGE.166 and LE.173:
+      masses of the ALE nodes\n\tGE.174 and LE.177: masses of the segment nodes\n\tEQ.178: rank of the
+      variable updated by the function (See Remark 4)\n\tEQ.179: rank of the multi-material group in the
+      set\n\tEQ.180: time step."
 remarks: '1. Mapping. The multi-material group sets that are specified by the fields FR_- MMG and TO_MMG
   must be of the same length. Multi-material groups are switched so that, for instance, the fourth multi-material
   group in the set FR_- MMG is mapped to the fourth multi-material group in the set TO_MMG. (see Example

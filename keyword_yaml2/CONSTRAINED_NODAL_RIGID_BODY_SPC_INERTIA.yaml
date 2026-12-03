@@ -1,6 +1,11 @@
 keyword: '*CONSTRAINED_NODAL_RIGID_BODY_SPC_INERTIA'
+category: CONSTRAINED
 source: pydyna
-purpose: ''
+purpose: Define a nodal rigid body which is a rigid body that consists of defined nodes. If the INERTIA
+  option is not used, then the inertia tensor is computed from the nodal masses. Mass properties are determined
+  from the nodal masses and coordinates. Arbitrary motion of this rigid body is allowed. If the INERTIA
+  option is used, constant translational and rotational velocities can be defined in a global or local
+  coordinate system.
 cards:
 - card: '1'
   fields:
@@ -43,11 +48,11 @@ cards:
     width: 10
     position: 40
     default: '0'
-    desc: "Print flag.  For nodal rigid bodies the following values apply:\nEQ.1:\tWrite data into rbdout.\n\
-      EQ.2 : Do not write data into rbdout.\nExcept for in the case of two - noded rigid bodies, IPRT(if\
-      \ 0 or unset) defaults to the value of IPRTF in* CONTROL_OUTPUT.For two - noded rigid bodies, printing\
-      \ is suppressed(IPRT = 2) unless IPRT is set to 1.  This is to avoid excessively large rbdout files\
-      \ when the model contains many two - noded welds."
+    desc: "Print flag.  For nodal rigid bodies the following values apply:\nEQ.1:\tWrite data into rbdout.\nEQ.2
+      : Do not write data into rbdout.\nExcept for in the case of two - noded rigid bodies, IPRT(if 0
+      or unset) defaults to the value of IPRTF in* CONTROL_OUTPUT.For two - noded rigid bodies, printing
+      is suppressed(IPRT = 2) unless IPRT is set to 1.  This is to avoid excessively large rbdout files
+      when the model contains many two - noded welds."
   - name: DRFLAG
     type: I
     width: 10
@@ -69,16 +74,16 @@ cards:
     - '5'
     - '6'
     - '7'
-    desc: "Displacement release flag for all nodes except the first node in the definition. \nEQ.-7: release\
-      \ x, y, and z displacement in global system, \nEQ.-6: release z and x displacement in global system,\
-      \ \nEQ.-5: release y and z displacement in global system, \nEQ.-4: release x and y displacement\
-      \ in global system, \nEQ.-3: release z displacement in global system, \nEQ.-2: release y displacement\
-      \ in global system,\nEQ.-1: release x displacement in global system, \nEQ. 0: off for rigid body\
-      \ behavior, \nEQ. 1: release x displacement in rigid body local system, \nEQ. 2: release y displacement\
-      \ in rigid body local system, \nEQ. 3: release z displacement in rigid body local system, \nEQ.\
-      \ 4: release x and y displacement in rigid body local system, \nEQ. 5: release y and z displacement\
-      \ in rigid body local system, \nEQ. 6: release z and x displacement in rigid body local system,\
-      \ \nEQ. 7: release x, y, and z displacement in rigid body local system"
+    desc: "Displacement release flag for all nodes except the first node in the definition. \nEQ.-7: release
+      x, y, and z displacement in global system, \nEQ.-6: release z and x displacement in global system,
+      \nEQ.-5: release y and z displacement in global system, \nEQ.-4: release x and y displacement in
+      global system, \nEQ.-3: release z displacement in global system, \nEQ.-2: release y displacement
+      in global system,\nEQ.-1: release x displacement in global system, \nEQ. 0: off for rigid body behavior,
+      \nEQ. 1: release x displacement in rigid body local system, \nEQ. 2: release y displacement in rigid
+      body local system, \nEQ. 3: release z displacement in rigid body local system, \nEQ. 4: release
+      x and y displacement in rigid body local system, \nEQ. 5: release y and z displacement in rigid
+      body local system, \nEQ. 6: release z and x displacement in rigid body local system, \nEQ. 7: release
+      x, y, and z displacement in rigid body local system"
   - name: RRFLAG
     type: I
     width: 10
@@ -100,16 +105,15 @@ cards:
     - '5'
     - '6'
     - '7'
-    desc: "Rotation release flag for all nodes except the first node in the definition. \nEQ.-7: release\
-      \ x, y, and z rotations in global system, \nEQ.-6: release z and x rotations in global system, \n\
-      EQ.-5: release y and z rotations in global system, \nEQ.-4: release x and y rotations in global\
-      \ system, \nEQ.-3: release z rotation in global system, \nEQ.-2: release y rotation in global system,\
-      \ \nEQ.-1: release x rotation in global system, \nEQ. 0: off for rigid body behavior, \nEQ. 1: release\
-      \ x rotation in rigid body local system, \nEQ. 2: release y rotation in rigid body local system,\
-      \ \nEQ. 3: release z rotation in rigid body local system, \nEQ. 4: release x and y rotations in\
-      \ rigid body local system, \nEQ. 5: release y and z rotations in rigid body local system, \nEQ.\
-      \ 6: release z and x rotations in rigid body local system, \nEQ. 7: release x, y, and z rotations\
-      \ in rigid body local system,"
+    desc: "Rotation release flag for all nodes except the first node in the definition. \nEQ.-7: release
+      x, y, and z rotations in global system, \nEQ.-6: release z and x rotations in global system, \nEQ.-5:
+      release y and z rotations in global system, \nEQ.-4: release x and y rotations in global system,
+      \nEQ.-3: release z rotation in global system, \nEQ.-2: release y rotation in global system, \nEQ.-1:
+      release x rotation in global system, \nEQ. 0: off for rigid body behavior, \nEQ. 1: release x rotation
+      in rigid body local system, \nEQ. 2: release y rotation in rigid body local system, \nEQ. 3: release
+      z rotation in rigid body local system, \nEQ. 4: release x and y rotations in rigid body local system,
+      \nEQ. 5: release y and z rotations in rigid body local system, \nEQ. 6: release z and x rotations
+      in rigid body local system, \nEQ. 7: release x, y, and z rotations in rigid body local system,"
 - card: '2'
   fields:
   - name: CMO
@@ -121,32 +125,32 @@ cards:
     - '0.0'
     - '-1.0'
     - '1.0'
-    desc: "Center of mass constraint option, CMO: \nEQ.+1.0: constraints applied in global directions,\
-      \ \nEQ. 0.0: no constraints, \nEQ. -1.0: constraints applied in local directions (SPC constraint)."
+    desc: "Center of mass constraint option, CMO: \nEQ.+1.0: constraints applied in global directions,
+      \nEQ. 0.0: no constraints, \nEQ. -1.0: constraints applied in local directions (SPC constraint)."
   - name: CON1
     type: F/I
     width: 10
     position: 10
     default: '0'
-    desc: "First constraint parameter: \nIf CMO=+1.0, then specify global translational constraint: \n\
-      EQ.0: no constraints, \nEQ.1: constrained x displacement, \nEQ.2: constrained y displacement, \n\
-      EQ.3: constrained z displacement, \nEQ.4: constrained x and y displacements, \nEQ.5: constrained\
-      \ y and z displacements, \nEQ.6: constrained z and x displacements, \nEQ.7: constrained x, y, and\
-      \ z displacements. \nIf CM0=-1.0, then specify local coordinate system ID. See *DEFINE_ COORDINATE_OPTION:\
-      \ This coordinate system is fixed in time."
+    desc: "First constraint parameter: \nIf CMO=+1.0, then specify global translational constraint: \nEQ.0:
+      no constraints, \nEQ.1: constrained x displacement, \nEQ.2: constrained y displacement, \nEQ.3:
+      constrained z displacement, \nEQ.4: constrained x and y displacements, \nEQ.5: constrained y and
+      z displacements, \nEQ.6: constrained z and x displacements, \nEQ.7: constrained x, y, and z displacements.
+      \nIf CM0=-1.0, then specify local coordinate system ID. See *DEFINE_ COORDINATE_OPTION: This coordinate
+      system is fixed in time."
   - name: CON2
     type: F/I
     width: 10
     position: 20
     default: '0'
-    desc: "If CMO=+1.0, then specify global rotational constraint: \nEQ.0: no constraints, \nEQ.1: constrained\
-      \ x rotation, \nEQ.2: constrained y rotation, \nEQ.3: constrained z rotation, \nEQ.4: constrained\
-      \ x and y rotations, \nEQ.5: constrained y and z rotations, \nEQ.6: constrained z and x rotations,\
-      \ \nEQ.7: constrained x, y, and z rotations. \nIf CM0=-1.0, then specify local (SPC) constraint:\
-      \ \nEQ.000000 no constraint, \nEQ.100000 constrained x translation, \nEQ.010000 constrained y translation,\
-      \ \nEQ.001000 constrained z translation, \nEQ.000100 constrained x rotation, \nEQ.000010 constrained\
-      \ y rotation, \nEQ.000001 constrained z rotation. \nAny combination of local constraints can be\
-      \ achieved by adding the number 1 into the corresponding column."
+    desc: "If CMO=+1.0, then specify global rotational constraint: \nEQ.0: no constraints, \nEQ.1: constrained
+      x rotation, \nEQ.2: constrained y rotation, \nEQ.3: constrained z rotation, \nEQ.4: constrained
+      x and y rotations, \nEQ.5: constrained y and z rotations, \nEQ.6: constrained z and x rotations,
+      \nEQ.7: constrained x, y, and z rotations. \nIf CM0=-1.0, then specify local (SPC) constraint: \nEQ.000000
+      no constraint, \nEQ.100000 constrained x translation, \nEQ.010000 constrained y translation, \nEQ.001000
+      constrained z translation, \nEQ.000100 constrained x rotation, \nEQ.000010 constrained y rotation,
+      \nEQ.000001 constrained z rotation. \nAny combination of local constraints can be achieved by adding
+      the number 1 into the corresponding column."
 - card: '3'
   fields:
   - name: XC
@@ -326,3 +330,4 @@ related:
 - '*DEFINE_COORDINATE_SYSTEM'
 - '*NODE'
 - '*SET_NODE'
+purpose_inherited_from: '*CONSTRAINED_NODAL_RIGID_BODY_SPC'

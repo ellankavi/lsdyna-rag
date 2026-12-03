@@ -1,4 +1,5 @@
 keyword: '*MAT_GENERALIZED_PHASE_CHANGE'
+category: MAT
 source: pydyna+manual
 purpose: ''
 cards:
@@ -15,7 +16,7 @@ cards:
     width: 10
     position: 10
     default: none
-    desc: Mass density 𝜌.
+    desc: "Mass density \U0001D70C."
   - name: N
     type: I
     width: 10
@@ -27,17 +28,17 @@ cards:
     width: 10
     position: 30
     default: none
-    desc: "Youngs' modulus:\n\tGT.0.0: constant value is used\n\tLT.0.0: LCID or TABID. Temperature dependent\
-      \ Youngs' modulus given by load curve ID = -E or a Table\n\tID = -E. Use TABID to describe temperature\
-      \ dependent modulus for each phase individually."
+    desc: "Youngs' modulus:\n\tGT.0.0: constant value is used\n\tLT.0.0: LCID or TABID. Temperature dependent
+      Youngs' modulus given by load curve ID = -E or a Table\n\tID = -E. Use TABID to describe temperature
+      dependent modulus for each phase individually."
   - name: PR
     type: F/I
     width: 10
     position: 40
     default: none
-    desc: "Poisson's modulus:\n\tGT.0.0: constant value is used\n\tLT.0.0: LCID or TABID. Temperature\
-      \ dependent Posson's ratio given by load curve ID = -E or a Table ID = -E.\n\tUse TABID to describe\
-      \ temperature dependent parameter for each phase individually.."
+    desc: "Poisson's modulus:\n\tGT.0.0: constant value is used\n\tLT.0.0: LCID or TABID. Temperature
+      dependent Posson's ratio given by load curve ID = -E or a Table ID = -E.\n\tUse TABID to describe
+      temperature dependent parameter for each phase individually.."
   - name: MIX
     type: I
     width: 10
@@ -59,10 +60,10 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Temperature start for simple linear annealing.  See Remark 4.\nIF TASTAR.gt.0 and TAEND.eq.0,\
-      \ an enhanced annealing algorithm is used.In that case, TASTAR is interpreted as anneal optionand\
-      \ an additional card is required.Possible values for the extended anneal option are\nEQ.1:\tlinear\
-      \ annealing\nEQ.2 : JMAK"
+    desc: "Temperature start for simple linear annealing.  See Remark 4.\nIF TASTAR.gt.0 and TAEND.eq.0,
+      an enhanced annealing algorithm is used.In that case, TASTAR is interpreted as anneal optionand
+      an additional card is required.Possible values for the extended anneal option are\nEQ.1:\tlinear
+      annealing\nEQ.2 : JMAK"
   - name: TEND
     type: F
     width: 10
@@ -75,9 +76,9 @@ cards:
     width: 10
     position: 20
     default: none
-    desc: "Coefficient of thermal expansion:\n\tGT.0.0: constant value is used\n\tLT.0.0: LCID or TABID.\
-      \ Temperature dependent CTE given\tby load curve ID = -CTE or a Table ID = -CTE. Use\n\tTable ID\
-      \ to describe temperature dependent CTE for\teach phase individually."
+    desc: "Coefficient of thermal expansion:\n\tGT.0.0: constant value is used\n\tLT.0.0: LCID or TABID.
+      Temperature dependent CTE given\tby load curve ID = -CTE or a Table ID = -CTE. Use\n\tTable ID to
+      describe temperature dependent CTE for\teach phase individually."
   - name: UNUSED
     type: I
     width: 10
@@ -169,84 +170,84 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Table ID to define the phase transformation model as a function of source phase and target\
-      \ phase.  The values in *DEFINE_TABLE are the phase numbers before transformation.  The curves referenced\
-      \ by the table specify transformation model (ordinate) as a function of phase number after transformation.\n\
-      LT.0:\ttransformation model used in heating\nEQ.0 : no transformation\nGT.0 : transformation model\
-      \ is used in cooling\nThere is a variety of possible transformation models which can be specified\
-      \ as ordinate values of the curves :\nEQ.1 : Koinstinen - Marburger\nEQ.2 : Johnson - Mehl - Avrami\
-      \ - Kolmogorov(JMAK)\nEQ.3 : Akerstrom(only for cooling)\nEQ.4 : Oddy(only for heating)\nEQ.5 :\
-      \ Phase Recovery I(only for heating)\nEQ.6 : Phase Recovery II(only for heating)\nEQ.7 : Parabolic\
-      \ Dissolution I(only for heating)\nEQ.8 : Parabolic Dissolution II(only for heating)\nEQ.9 : extended\
-      \ Koinstinen - Marburger(only for cooling)\nEQ.12 : JMAK for both coolingand heating"
+    desc: "Table ID to define the phase transformation model as a function of source phase and target
+      phase.  The values in *DEFINE_TABLE are the phase numbers before transformation.  The curves referenced
+      by the table specify transformation model (ordinate) as a function of phase number after transformation.\nLT.0:\ttransformation
+      model used in heating\nEQ.0 : no transformation\nGT.0 : transformation model is used in cooling\nThere
+      is a variety of possible transformation models which can be specified as ordinate values of the
+      curves :\nEQ.1 : Koinstinen - Marburger\nEQ.2 : Johnson - Mehl - Avrami - Kolmogorov(JMAK)\nEQ.3
+      : Akerstrom(only for cooling)\nEQ.4 : Oddy(only for heating)\nEQ.5 : Phase Recovery I(only for heating)\nEQ.6
+      : Phase Recovery II(only for heating)\nEQ.7 : Parabolic Dissolution I(only for heating)\nEQ.8 :
+      Parabolic Dissolution II(only for heating)\nEQ.9 : extended Koinstinen - Marburger(only for cooling)\nEQ.12
+      : JMAK for both coolingand heating"
   - name: PTSTR
     type: I
     width: 10
     position: 10
     default: none
-    desc: "Table ID to define start temperatures for the transformations as\n\tfunction of source phase\
-      \ and target phase. The values in\n\t*DEFINE_TABLE are the phase numbers before transformation\n\
-      \t(source phase). The curves referenced by the table specify start\n\ttemperature (ordinate) versus\
-      \ phase number after transformation\t(abscissa)."
+    desc: "Table ID to define start temperatures for the transformations as\n\tfunction of source phase
+      and target phase. The values in\n\t*DEFINE_TABLE are the phase numbers before transformation\n\t(source
+      phase). The curves referenced by the table specify start\n\ttemperature (ordinate) versus phase
+      number after transformation\t(abscissa)."
   - name: PTEND
     type: I
     width: 10
     position: 20
     default: none
-    desc: "Table ID to define end temperatures for the transformations as\n\tfunction of source phase\
-      \ and target phase. The values in\n\t*DEFINE_TABLE are the phase numbers before transformation\n\
-      \t(source phase). The curves referenced by the table specify end\n\ttemperature (ordinate) versus\
-      \ phase number after transformation\t(abscissa)."
+    desc: "Table ID to define end temperatures for the transformations as\n\tfunction of source phase
+      and target phase. The values in\n\t*DEFINE_TABLE are the phase numbers before transformation\n\t(source
+      phase). The curves referenced by the table specify end\n\ttemperature (ordinate) versus phase number
+      after transformation\t(abscissa)."
   - name: PTX1
     type: I
     width: 10
     position: 30
     default: none
-    desc: "Table ID defining the i-th scalar-valued phase transformation\n\tparameter as function of source\
-      \ phase and target phase (see\n\tdescription of transformation models below to see which\n\tparameters\
-      \ apply). The values in *DEFINE_TABLE are the phase\n\tnumbers before transformation (source phase).\
-      \ The curves\n\treferenced by the table specify scalar parameter (ordinate) versus\n\tphase number\
-      \ after transformation (abscissa)."
+    desc: "Table ID defining the i-th scalar-valued phase transformation\n\tparameter as function of source
+      phase and target phase (see\n\tdescription of transformation models below to see which\n\tparameters
+      apply). The values in *DEFINE_TABLE are the phase\n\tnumbers before transformation (source phase).
+      The curves\n\treferenced by the table specify scalar parameter (ordinate) versus\n\tphase number
+      after transformation (abscissa)."
   - name: PTX2
     type: I
     width: 10
     position: 40
     default: none
-    desc: "Table ID defining the i-th scalar-valued phase transformation\n\tparameter as function of source\
-      \ phase and target phase (see\n\tdescription of transformation models below to see which\n\tparameters\
-      \ apply). The values in *DEFINE_TABLE are the phase\n\tnumbers before transformation (source phase).\
-      \ The curves\n\treferenced by the table specify scalar parameter (ordinate) versus\n\tphase number\
-      \ after transformation (abscissa)."
+    desc: "Table ID defining the i-th scalar-valued phase transformation\n\tparameter as function of source
+      phase and target phase (see\n\tdescription of transformation models below to see which\n\tparameters
+      apply). The values in *DEFINE_TABLE are the phase\n\tnumbers before transformation (source phase).
+      The curves\n\treferenced by the table specify scalar parameter (ordinate) versus\n\tphase number
+      after transformation (abscissa)."
   - name: PTX3
     type: I
     width: 10
     position: 50
     default: none
-    desc: "Table ID defining the i-th scalar-valued phase transformation\n\tparameter as function of source\
-      \ phase and target phase (see\n\tdescription of transformation models below to see which\n\tparameters\
-      \ apply). The values in *DEFINE_TABLE are the phase\n\tnumbers before transformation (source phase).\
-      \ The curves\n\treferenced by the table specify scalar parameter (ordinate) versus\n\tphase number\
-      \ after transformation (abscissa)."
+    desc: "Table ID defining the i-th scalar-valued phase transformation\n\tparameter as function of source
+      phase and target phase (see\n\tdescription of transformation models below to see which\n\tparameters
+      apply). The values in *DEFINE_TABLE are the phase\n\tnumbers before transformation (source phase).
+      The curves\n\treferenced by the table specify scalar parameter (ordinate) versus\n\tphase number
+      after transformation (abscissa)."
   - name: PTX4
     type: I
     width: 10
     position: 60
     default: none
-    desc: "Table ID defining the i-th scalar-valued phase transformation\n\tparameter as function of source\
-      \ phase and target phase (see\n\tdescription of transformation models below to see which\n\tparameters\
-      \ apply). The values in *DEFINE_TABLE are the phase\n\tnumbers before transformation (source phase).\
-      \ The curves\n\treferenced by the table specify scalar parameter (ordinate) versus\n\tphase number\
-      \ after transformation (abscissa)."
+    desc: "Table ID defining the i-th scalar-valued phase transformation\n\tparameter as function of source
+      phase and target phase (see\n\tdescription of transformation models below to see which\n\tparameters
+      apply). The values in *DEFINE_TABLE are the phase\n\tnumbers before transformation (source phase).
+      The curves\n\treferenced by the table specify scalar parameter (ordinate) versus\n\tphase number
+      after transformation (abscissa)."
   - name: PTX5
     type: I
     width: 10
     position: 70
     default: none
-    desc: "Table ID defining the i-th scalar-valued phase transformation\n\tparameter as function of source\
-      \ phase and target phase (see\n\tdescription of transformation models below to see which\n\tparameters\
-      \ apply). The values in *DEFINE_TABLE are the phase\n\tnumbers before transformation (source phase).\
-      \ The curves\n\treferenced by the table specify scalar parameter (ordinate) versus\n\tphase number\
-      \ after transformation (abscissa)."
+    desc: "Table ID defining the i-th scalar-valued phase transformation\n\tparameter as function of source
+      phase and target phase (see\n\tdescription of transformation models below to see which\n\tparameters
+      apply). The values in *DEFINE_TABLE are the phase\n\tnumbers before transformation (source phase).
+      The curves\n\treferenced by the table specify scalar parameter (ordinate) versus\n\tphase number
+      after transformation (abscissa)."
 - card: '5'
   fields:
   - name: PTTAB1
@@ -254,78 +255,78 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Table ID of 3D table defining the i-th tabulated phase transformation\n\tparameter as function\
-      \ of source phase and target phase (see\n\tdescription of transformation models below to see which\n\
-      \tparameters apply). The values in *DEFINE_TABLE_3D are the\n\tphase numbers before transformation\
-      \ (source phase). The values in\n\tthe 2D tables referenced by *DEFINE_TABLE_3D are the phase\n\t\
-      number after transformation. The curves referenced by the 2D\n\ttables specify tabulated parameter\
-      \ (ordinate) versus either\n\ttemperature or temperature rate (abscissa)."
+    desc: "Table ID of 3D table defining the i-th tabulated phase transformation\n\tparameter as function
+      of source phase and target phase (see\n\tdescription of transformation models below to see which\n\tparameters
+      apply). The values in *DEFINE_TABLE_3D are the\n\tphase numbers before transformation (source phase).
+      The values in\n\tthe 2D tables referenced by *DEFINE_TABLE_3D are the phase\n\tnumber after transformation.
+      The curves referenced by the 2D\n\ttables specify tabulated parameter (ordinate) versus either\n\ttemperature
+      or temperature rate (abscissa)."
   - name: PTTAB2
     type: I
     width: 10
     position: 10
     default: none
-    desc: "Table ID of 3D table defining the i-th tabulated phase transformation\n\tparameter as function\
-      \ of source phase and target phase (see\n\tdescription of transformation models below to see which\n\
-      \tparameters apply). The values in *DEFINE_TABLE_3D are the\n\tphase numbers before transformation\
-      \ (source phase). The values in\n\tthe 2D tables referenced by *DEFINE_TABLE_3D are the phase\n\t\
-      number after transformation. The curves referenced by the 2D\n\ttables specify tabulated parameter\
-      \ (ordinate) versus either\n\ttemperature or temperature rate (abscissa)."
+    desc: "Table ID of 3D table defining the i-th tabulated phase transformation\n\tparameter as function
+      of source phase and target phase (see\n\tdescription of transformation models below to see which\n\tparameters
+      apply). The values in *DEFINE_TABLE_3D are the\n\tphase numbers before transformation (source phase).
+      The values in\n\tthe 2D tables referenced by *DEFINE_TABLE_3D are the phase\n\tnumber after transformation.
+      The curves referenced by the 2D\n\ttables specify tabulated parameter (ordinate) versus either\n\ttemperature
+      or temperature rate (abscissa)."
   - name: PTTAB3
     type: I
     width: 10
     position: 20
     default: none
-    desc: "Table ID of 3D table defining the i-th tabulated phase transformation\n\tparameter as function\
-      \ of source phase and target phase (see\n\tdescription of transformation models below to see which\n\
-      \tparameters apply). The values in *DEFINE_TABLE_3D are the\n\tphase numbers before transformation\
-      \ (source phase). The values in\n\tthe 2D tables referenced by *DEFINE_TABLE_3D are the phase\n\t\
-      number after transformation. The curves referenced by the 2D\n\ttables specify tabulated parameter\
-      \ (ordinate) versus either\n\ttemperature or temperature rate (abscissa)."
+    desc: "Table ID of 3D table defining the i-th tabulated phase transformation\n\tparameter as function
+      of source phase and target phase (see\n\tdescription of transformation models below to see which\n\tparameters
+      apply). The values in *DEFINE_TABLE_3D are the\n\tphase numbers before transformation (source phase).
+      The values in\n\tthe 2D tables referenced by *DEFINE_TABLE_3D are the phase\n\tnumber after transformation.
+      The curves referenced by the 2D\n\ttables specify tabulated parameter (ordinate) versus either\n\ttemperature
+      or temperature rate (abscissa)."
   - name: PTTAB4
     type: I
     width: 10
     position: 30
     default: none
-    desc: "Table ID of 3D table defining the i-th tabulated phase transformation\n\tparameter as function\
-      \ of source phase and target phase (see\n\tdescription of transformation models below to see which\n\
-      \tparameters apply). The values in *DEFINE_TABLE_3D are the\n\tphase numbers before transformation\
-      \ (source phase). The values in\n\tthe 2D tables referenced by *DEFINE_TABLE_3D are the phase\n\t\
-      number after transformation. The curves referenced by the 2D\n\ttables specify tabulated parameter\
-      \ (ordinate) versus either\n\ttemperature or temperature rate (abscissa)."
+    desc: "Table ID of 3D table defining the i-th tabulated phase transformation\n\tparameter as function
+      of source phase and target phase (see\n\tdescription of transformation models below to see which\n\tparameters
+      apply). The values in *DEFINE_TABLE_3D are the\n\tphase numbers before transformation (source phase).
+      The values in\n\tthe 2D tables referenced by *DEFINE_TABLE_3D are the phase\n\tnumber after transformation.
+      The curves referenced by the 2D\n\ttables specify tabulated parameter (ordinate) versus either\n\ttemperature
+      or temperature rate (abscissa)."
   - name: PTTAB5
     type: I
     width: 10
     position: 40
     default: none
-    desc: "Table ID of 3D table defining the i-th tabulated phase transformation\n\tparameter as function\
-      \ of source phase and target phase (see\n\tdescription of transformation models below to see which\n\
-      \tparameters apply). The values in *DEFINE_TABLE_3D are the\n\tphase numbers before transformation\
-      \ (source phase). The values in\n\tthe 2D tables referenced by *DEFINE_TABLE_3D are the phase\n\t\
-      number after transformation. The curves referenced by the 2D\n\ttables specify tabulated parameter\
-      \ (ordinate) versus either\n\ttemperature or temperature rate (abscissa)."
+    desc: "Table ID of 3D table defining the i-th tabulated phase transformation\n\tparameter as function
+      of source phase and target phase (see\n\tdescription of transformation models below to see which\n\tparameters
+      apply). The values in *DEFINE_TABLE_3D are the\n\tphase numbers before transformation (source phase).
+      The values in\n\tthe 2D tables referenced by *DEFINE_TABLE_3D are the phase\n\tnumber after transformation.
+      The curves referenced by the 2D\n\ttables specify tabulated parameter (ordinate) versus either\n\ttemperature
+      or temperature rate (abscissa)."
   - name: PTTAB6
     type: I
     width: 10
     position: 50
     default: none
-    desc: "Table ID of 3D table defining the i-th tabulated phase transformation\n\tparameter as function\
-      \ of source phase and target phase (see\n\tdescription of transformation models below to see which\n\
-      \tparameters apply). The values in *DEFINE_TABLE_3D are the\n\tphase numbers before transformation\
-      \ (source phase). The values in\n\tthe 2D tables referenced by *DEFINE_TABLE_3D are the phase\n\t\
-      number after transformation. The curves referenced by the 2D\n\ttables specify tabulated parameter\
-      \ (ordinate) versus either\n\ttemperature or temperature rate (abscissa)."
+    desc: "Table ID of 3D table defining the i-th tabulated phase transformation\n\tparameter as function
+      of source phase and target phase (see\n\tdescription of transformation models below to see which\n\tparameters
+      apply). The values in *DEFINE_TABLE_3D are the\n\tphase numbers before transformation (source phase).
+      The values in\n\tthe 2D tables referenced by *DEFINE_TABLE_3D are the phase\n\tnumber after transformation.
+      The curves referenced by the 2D\n\ttables specify tabulated parameter (ordinate) versus either\n\ttemperature
+      or temperature rate (abscissa)."
   - name: PTTAB7
     type: I
     width: 10
     position: 60
     default: none
-    desc: "Table ID of 3D table defining the i-th tabulated phase transformation\n\tparameter as function\
-      \ of source phase and target phase (see\n\tdescription of transformation models below to see which\n\
-      \tparameters apply). The values in *DEFINE_TABLE_3D are the\n\tphase numbers before transformation\
-      \ (source phase). The values in\n\tthe 2D tables referenced by *DEFINE_TABLE_3D are the phase\n\t\
-      number after transformation. The curves referenced by the 2D\n\ttables specify tabulated parameter\
-      \ (ordinate) versus either\n\ttemperature or temperature rate (abscissa)."
+    desc: "Table ID of 3D table defining the i-th tabulated phase transformation\n\tparameter as function
+      of source phase and target phase (see\n\tdescription of transformation models below to see which\n\tparameters
+      apply). The values in *DEFINE_TABLE_3D are the\n\tphase numbers before transformation (source phase).
+      The values in\n\tthe 2D tables referenced by *DEFINE_TABLE_3D are the phase\n\tnumber after transformation.
+      The curves referenced by the 2D\n\ttables specify tabulated parameter (ordinate) versus either\n\ttemperature
+      or temperature rate (abscissa)."
 - card: '6'
   fields:
   - name: PTEPS
@@ -333,15 +334,15 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Table ID containing transformation induced strains as function of\n\tsource phase and target\
-      \ phase."
+    desc: "Table ID containing transformation induced strains as function of\n\tsource phase and target
+      phase."
   - name: PTRIP
     type: I
     width: 10
     position: 10
     default: none
-    desc: "Flag for transformation induced plasticity (TRIP). Algorithm active\n\tfor positive value of\
-      \ PTRIP."
+    desc: "Flag for transformation induced plasticity (TRIP). Algorithm active\n\tfor positive value of
+      PTRIP."
   - name: PTLAT
     type: I
     width: 10

@@ -1,6 +1,11 @@
 keyword: '*LOAD_SEISMIC_SSI_POINT_ID'
+category: LOAD
 source: pydyna
-purpose: ''
+purpose: Apply earthquake load due to free-field earthquake ground motion at certain locations — defined
+  by either nodes or coordinates — on a soil-structure interface, for use in earthquake soil-structure
+  interaction analysis. The specified motions are used to compute a set of effective forces in the soil
+  elements adjacent to the soil-structure interface, according to the effective seismic input–domain reduction
+  method [Bielak and Christiano (1984)].
 cards:
 - card: '1'
   fields:
@@ -115,12 +120,13 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Specification of ground motions GMX, GMY, GMZ:     \nEQ.0: ground motions are specified as\
-      \ acceleration load curves. See *DEFINE_CURVE\nEQ.1: Both ground accelerations and velocities specified\
-      \ using *DEFINE_GROUND_MOTION\n."
+    desc: "Specification of ground motions GMX, GMY, GMZ:     \nEQ.0: ground motions are specified as
+      acceleration load curves. See *DEFINE_CURVE\nEQ.1: Both ground accelerations and velocities specified
+      using *DEFINE_GROUND_MOTION\n."
 remarks: ''
 related:
 - '*DEFINE_COORDINATE_SYSTEM'
 - '*DEFINE_CURVE'
 - '*DEFINE_GROUND_MOTION'
 - '*INTERFACE_SSI_ID'
+purpose_inherited_from: '*LOAD_SEISMIC_SSI_POINT'

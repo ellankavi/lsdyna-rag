@@ -1,4 +1,5 @@
 keyword: '*DEFINE_CURVE'
+category: DEFINE
 source: pydyna+manual
 purpose: Define a curve [for example, load (ordinate value) as a function of time (abscissa value)], often
   loosely referred to as a load curve. The ordinate may represent something other than a load however,
@@ -76,14 +77,14 @@ cards:
     - '-2'
     - '6'
     - '-100'
-    desc: "Data type.This affects how offsets are applied.\nEQ.-2:for fabric stress vs. strain curves(*MAT_FABRIC)as\
-      \ described below.Thickness flag for norminal stress calculation.\nEQ.0:general case for time dependent\
-      \ curves,force versus displacement curves and stress strain curves.\nEQ.1:for general (x,y) data\
-      \ curves whose abscissa values do not increase monotonically.\nEQ.6:for general (r,s) data(coordinates\
-      \ in a 2D parametric space) whose values do not increase momotonically.Use for definition of trimming\
-      \ polygons for trimmed NURBS(*ELEMENT_SHELL_NURBS_PATCH,NL.GT.0).\nEQ.-100:\tfor defining the proxy,\
-      \ α, from experiments for the chemical shrinkage coefficient as a function of temperature (see *MAT_ADD_CHEM_SHRINKAGE\
-      \ for details)"
+    desc: "Data type.This affects how offsets are applied.\nEQ.-2:for fabric stress vs. strain curves(*MAT_FABRIC)as
+      described below.Thickness flag for norminal stress calculation.\nEQ.0:general case for time dependent
+      curves,force versus displacement curves and stress strain curves.\nEQ.1:for general (x,y) data curves
+      whose abscissa values do not increase monotonically.\nEQ.6:for general (r,s) data(coordinates in
+      a 2D parametric space) whose values do not increase momotonically.Use for definition of trimming
+      polygons for trimmed NURBS(*ELEMENT_SHELL_NURBS_PATCH,NL.GT.0).\nEQ.-100:\tfor defining the proxy,
+      α, from experiments for the chemical shrinkage coefficient as a function of temperature (see *MAT_ADD_CHEM_SHRINKAGE
+      for details)"
   - name: LCINT
     type: I
     width: 10
@@ -138,10 +139,26 @@ remarks: '1. Warning Concerning Rediscretization. For constitutive models, unles
   is redefined. See *CHANGE_CURVE_DEFINITION in the restart section.'
 related:
 - '*CHANGE_CURVE_DEFINITION'
+- '*COMPENSATION_CONSTRAINT_BEGIN'
+- '*COMPENSATION_CONSTRAINT_END'
 - '*CONTROL_DYNAMIC_RELAXATION'
 - '*CONTROL_OUTPUT'
 - '*CONTROL_SOLUTION'
+- '*DEFINE_CURVE_COMPENSATION_CONSTRAINT_BEGIN'
+- '*DEFINE_CURVE_COMPENSATION_CONSTRAINT_END'
 - '*DEFINE_TABLE'
 - '*ELEMENT_SHELL_NURBS_PATCH'
+- '*END'
+- '*INCLUDE_COMPEN'
+- '*INCLUDE_COMPENSATION_BLANK_AFTER_SPRINGBACK'
+- '*INCLUDE_COMPENSATION_BLANK_BEFORE_SPRINGBACK'
+- '*INCLUDE_COMPENSATION_COMPENSATED_SHAPE'
+- '*INCLUDE_COMPENSATION_CURRENT_TOOLS'
+- '*INCLUDE_COMPENSATION_CURVE'
+- '*INCLUDE_COMPENSATION_DESIRED_BLANK_SHAPE'
+- '*INTERFACE_COMPENSATION_NEW'
+- '*KEYWORD'
 - '*MAT_ADD_CHEM_SHRINKAGE'
 - '*MAT_FABRIC'
+- '*SET_PART_LIST'
+- '*TITLE'

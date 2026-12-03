@@ -1,4 +1,5 @@
 keyword: '*DEFINE_POROUS_LAGRANGIAN'
+category: DEFINE
 source: pydyna+manual
 purpose: The *DEFINE_POROUS_ALE card defines the Ergun porous coefficients for ALE elements. It is to
   be used with *LOAD_BODY_POROUS. This card with the LAGRANGIAN option, *DEFINE_POROUS_LAGRANGIAN, defines
@@ -12,21 +13,19 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "EIDBEG, EIDEND > 0: Range of thick porous element IDs. These are solids in 3D and shells in\
-      \ 2D.\n\tEIDBEG, EIDEND < 0: Range of thin porous element IDs.\tThese are shells in 3D and beams\
-      \ in 2D.\n The ALE option does not support thin porous elements.\n\tEIDBEG > 0, EIDEND = 0: EIDBEG\
-      \ is a set of thick porous\n\telements\n\tEIDBEG > 0, EIDEND < 0: EIDBEG is a set of thin porous\
-      \ elements."
+    desc: "EIDBEG, EIDEND > 0: Range of thick porous element IDs. These are solids in 3D and shells in
+      2D.\n\tEIDBEG, EIDEND < 0: Range of thin porous element IDs.\tThese are shells in 3D and beams in
+      2D.\n The ALE option does not support thin porous elements.\n\tEIDBEG > 0, EIDEND = 0: EIDBEG is
+      a set of thick porous\n\telements\n\tEIDBEG > 0, EIDEND < 0: EIDBEG is a set of thin porous elements."
   - name: EIDEND
     type: I
     width: 10
     position: 10
     default: '0'
-    desc: "EIDBEG, EIDEND > 0: Range of thick porous element IDs. These are solids in 3D and shells in\
-      \ 2D.\n\tEIDBEG, EIDEND < 0: Range of thin porous element IDs.\tThese are shells in 3D and beams\
-      \ in 2D.\n The ALE option does not support thin porous elements.\n\tEIDBEG > 0, EIDEND = 0: EIDBEG\
-      \ is a set of thick porous\n\telements\n\tEIDBEG > 0, EIDEND < 0: EIDBEG is a set of thin porous\
-      \ elements."
+    desc: "EIDBEG, EIDEND > 0: Range of thick porous element IDs. These are solids in 3D and shells in
+      2D.\n\tEIDBEG, EIDEND < 0: Range of thin porous element IDs.\tThese are shells in 3D and beams in
+      2D.\n The ALE option does not support thin porous elements.\n\tEIDBEG > 0, EIDEND = 0: EIDBEG is
+      a set of thick porous\n\telements\n\tEIDBEG > 0, EIDEND < 0: EIDBEG is a set of thin porous elements."
   - name: LOCAL
     type: I
     width: 10
@@ -35,41 +34,41 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Flag to activate an element coordinate system:\n\tEQ.0: The forces are applied in the global\
-      \ directions.\n\tEQ.1: The forces are applied in a local system attached to the\n\telement. The\
-      \ system is consistent with DIREC = 1 and\n\tCTYPE = 12 in *CONSTRAINED_LAGRANGE_IN_SOLID.\n\tFor\
-      \ CTYPE = 11, LOCAL is always 1 and the \U0001D465-axis is\n\taligned with the element normal while\
-      \ the \U0001D466-axis passes\n\tthrough the element center and the first node in the element\n\t\
-      connectivity (*ELEMENT_BEAM in 2D or *ELEMENT_SHELL in 3D)."
+    desc: "Flag to activate an element coordinate system:\n\tEQ.0: The forces are applied in the global
+      directions.\n\tEQ.1: The forces are applied in a local system attached to the\n\telement. The system
+      is consistent with DIREC = 1 and\n\tCTYPE = 12 in *CONSTRAINED_LAGRANGE_IN_SOLID.\n\tFor CTYPE =
+      11, LOCAL is always 1 and the \U0001D465-axis is\n\taligned with the element normal while the \U0001D466-axis
+      passes\n\tthrough the element center and the first node in the element\n\tconnectivity (*ELEMENT_BEAM
+      in 2D or *ELEMENT_SHELL in 3D)."
   - name: VECID1
     type: I
     width: 10
     position: 30
     default: '0'
-    desc: "*DEFINE_VECTOR IDs to define a specific coordinate system. VECID1\n\tand VECID2 give the \U0001D465\
-      - and \U0001D466-direction respectively. The \U0001D467-\n\tvector is a cross product of VECID1\
-      \ and VECID2. If this latter is not\n\torthogonal to VECID1, its direction will be corrected with\
-      \ a crossproduct\n\tof \U0001D467- and \U0001D465-vectors. The vectors are stored as isoparametric\n\
-      \tlocations to update their directions if the element deforms or rotates."
+    desc: "*DEFINE_VECTOR IDs to define a specific coordinate system. VECID1\n\tand VECID2 give the \U0001D465-
+      and \U0001D466-direction respectively. The \U0001D467-\n\tvector is a cross product of VECID1 and
+      VECID2. If this latter is not\n\torthogonal to VECID1, its direction will be corrected with a crossproduct\n\tof
+      \U0001D467- and \U0001D465-vectors. The vectors are stored as isoparametric\n\tlocations to update
+      their directions if the element deforms or rotates."
     link: '*DEFINE_VECTOR'
   - name: VECID2
     type: I
     width: 10
     position: 40
     default: '0'
-    desc: "*DEFINE_VECTOR IDs to define a specific coordinate system. VECID1\n\tand VECID2 give the \U0001D465\
-      - and \U0001D466-direction respectively. The \U0001D467-\n\tvector is a cross product of VECID1\
-      \ and VECID2. If this latter is not\n\torthogonal to VECID1, its direction will be corrected with\
-      \ a crossproduct\n\tof \U0001D467- and \U0001D465-vectors. The vectors are stored as isoparametric\n\
-      \tlocations to update their directions if the element deforms or rotates."
+    desc: "*DEFINE_VECTOR IDs to define a specific coordinate system. VECID1\n\tand VECID2 give the \U0001D465-
+      and \U0001D466-direction respectively. The \U0001D467-\n\tvector is a cross product of VECID1 and
+      VECID2. If this latter is not\n\torthogonal to VECID1, its direction will be corrected with a crossproduct\n\tof
+      \U0001D467- and \U0001D465-vectors. The vectors are stored as isoparametric\n\tlocations to update
+      their directions if the element deforms or rotates."
     link: '*DEFINE_VECTOR'
   - name: USERDEF
     type: I
     width: 10
     position: 50
     default: '0'
-    desc: "Flag to compute Aij and Bij with a user defined routine in the file\n\tdyn21.F called lagpor_getab_userdef.\
-      \ The file is part of the general package usermat.."
+    desc: "Flag to compute Aij and Bij with a user defined routine in the file\n\tdyn21.F called lagpor_getab_userdef.
+      The file is part of the general package usermat.."
 - card: '2'
   fields:
   - name: Axx

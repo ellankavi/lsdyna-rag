@@ -1,6 +1,15 @@
 keyword: '*BOUNDARY_PRESCRIBED_MOTION_SET_EDGE_UVW'
+category: BOUNDARY
 source: pydyna
-purpose: ''
+purpose: Define an imposed nodal motion (velocity, acceleration, or displacement) on a node or a set of
+  nodes. Velocities and displacements can also be imposed on rigid bodies. If the local option is active,
+  the motion is prescribed with respect to the local coordinate system for the rigid body; see field LCO
+  of keyword *MAT_RIGID. Translational nodal velocity and acceleration specifications for rigid body nodes
+  are allowed and are applied as described at the end of this section. For nodes on rigid bodies use the
+  NODE option. Do not use the NODE option in r-adaptive problems since the node IDs may change during
+  the adaptive step. The SET_LINE option allows a node set to be generated including existing nodes and
+  new nodes created from h-adaptive mesh refinement along the straight line connecting two specified nodes
+  to be included in prescribed boundary conditions.
 cards:
 - card: '1'
   fields:
@@ -90,9 +99,9 @@ cards:
     - '2'
     - '3'
     - '4'
-    desc: "Velocity/Acceleration/Displacement flag:\nEQ.0: velocity(rigid bodies and nodes),\nEQ.1: acceleration(nodes\
-      \ only),\nEQ.2: displacement(rigid bodies and nodes).\nEQ.3: velocity versus displacement(rigid\
-      \ bodies), \nEQ.4: relative displacement(rigid bodies only)"
+    desc: "Velocity/Acceleration/Displacement flag:\nEQ.0: velocity(rigid bodies and nodes),\nEQ.1: acceleration(nodes
+      only),\nEQ.2: displacement(rigid bodies and nodes).\nEQ.3: velocity versus displacement(rigid bodies),
+      \nEQ.4: relative displacement(rigid bodies only)"
   - name: LCID
     type: I
     width: 10
@@ -190,3 +199,4 @@ related:
 - '*DEFINE_VECTOR'
 - '*NODE'
 - '*SET_IGA_EDGE_UVW'
+purpose_inherited_from: '*BOUNDARY_PRESCRIBED_MOTION_SET'

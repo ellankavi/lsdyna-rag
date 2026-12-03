@@ -1,4 +1,5 @@
 keyword: '*MAT_119'
+category: MAT
 source: pydyna+manual
 purpose: ''
 cards:
@@ -21,28 +22,27 @@ cards:
     width: 10
     position: 20
     default: none
-    desc: "Translational stiffness for IUNLD = 2.0.  However, if IFLAG = 2, then it is the translational\
-      \ stiffness for unloading along the local r-axis.\n  If left blank, a value calculated by LS-DYNA\
-      \ will be used."
+    desc: "Translational stiffness for IUNLD = 2.0.  However, if IFLAG = 2, then it is the translational
+      stiffness for unloading along the local r-axis.\n  If left blank, a value calculated by LS-DYNA
+      will be used."
   - name: KR
     type: F
     width: 10
     position: 30
     default: none
-    desc: "Rotational stiffness for IUNLD = 2.0.  However, if IFLAG =‌ 2, then KR is the rotational stiffness\
-      \ for unloading along the local r-axis.\n  If left blank, a value calculated by LS-DYNA will be\
-      \ used"
+    desc: "Rotational stiffness for IUNLD = 2.0.  However, if IFLAG =‌ 2, then KR is the rotational stiffness
+      for unloading along the local r-axis.\n  If left blank, a value calculated by LS-DYNA will be used"
   - name: IUNLD
     type: I
     width: 10
     position: 40
     default: none
-    desc: "Unloading option (see Figure 0-1):\nEQ.0.0:\tloading and unloading follow loading curve\nEQ.1.0:\t\
-      loading follows loading curve, unloading follows unloading curve. The unloading curve ID if undefined\
-      \ is taken as the loading curve.\nEQ.2.0:\tloading follows loading curve, unloading follows unloading\
-      \ stiffness, KT or KR, to the unloading curve.\n  The loading and unloading curves may only intersect\
-      \ at the origin of the axes.\nEQ.3.0:\tquadratic unloading from peak displacement value to a permanent\
-      \ offset."
+    desc: "Unloading option (see Figure 0-1):\nEQ.0.0:\tloading and unloading follow loading curve\nEQ.1.0:\tloading
+      follows loading curve, unloading follows unloading curve. The unloading curve ID if undefined is
+      taken as the loading curve.\nEQ.2.0:\tloading follows loading curve, unloading follows unloading
+      stiffness, KT or KR, to the unloading curve.\n  The loading and unloading curves may only intersect
+      at the origin of the axes.\nEQ.3.0:\tquadratic unloading from peak displacement value to a permanent
+      offset."
   - name: OFFSET
     type: F
     width: 10
@@ -68,9 +68,9 @@ cards:
     - '0'
     - '1'
     - '2'
-    desc: "Formulation flag:\nEQ.0:\tdisplacement formulation which is used in all other models\nEQ.1:\t\
-      linear strain formulation.  The displacements and velocities are divided by the initial length of\
-      \ the beam.\nEQ.2:\ta displacement formulation to simulate the buckling behavior of crushable frames."
+    desc: "Formulation flag:\nEQ.0:\tdisplacement formulation which is used in all other models\nEQ.1:\tlinear
+      strain formulation.  The displacements and velocities are divided by the initial length of the beam.\nEQ.2:\ta
+      displacement formulation to simulate the buckling behavior of crushable frames."
 - card: '2'
   fields:
   - name: LCIDTR
@@ -78,11 +78,11 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Load curve ID defining translational force resultant along local r-axis versus relative translational\
-      \ displacement. \nIf zero, no stiffness related forces are generated for this degree of freedom.\
-      \ The loading curves must be defined from the most negative displacement to the most positive displacement.\
-      \  The force does not need to increase montonically. The curves in this input are linearly extrapolated\
-      \ when the displacement range falls outside the curve definition."
+    desc: "Load curve ID defining translational force resultant along local r-axis versus relative translational
+      displacement. \nIf zero, no stiffness related forces are generated for this degree of freedom. The
+      loading curves must be defined from the most negative displacement to the most positive displacement.
+      \ The force does not need to increase montonically. The curves in this input are linearly extrapolated
+      when the displacement range falls outside the curve definition."
     link: '*DEFINE_CURVE'
   - name: LCIDTS
     type: I
@@ -105,30 +105,30 @@ cards:
     width: 10
     position: 30
     default: none
-    desc: "Load curve for rotational moment resultant about the local r-axis:\nIFLAG.NE.2:\tload curve\
-      \ ID defining rotational moment resultant about local r-axis as a function of relative rotational\
-      \ displacement\nIFLAG.EQ.2:\tload curve ID defining rotational moment resultant about local r-axis\
-      \ as a function of relative rotational displacement at node 2."
+    desc: "Load curve for rotational moment resultant about the local r-axis:\nIFLAG.NE.2:\tload curve
+      ID defining rotational moment resultant about local r-axis as a function of relative rotational
+      displacement\nIFLAG.EQ.2:\tload curve ID defining rotational moment resultant about local r-axis
+      as a function of relative rotational displacement at node 2."
     link: '*DEFINE_CURVE'
   - name: LCIDRS
     type: I
     width: 10
     position: 40
     default: none
-    desc: "Load curve for rotational moment resultant about local r-axis:\nIFLAG.NE.2:\tload curve ID\
-      \ defining rotational moment resultant about local r-axis as a function of relative rotational displacement\n\
-      IFLAG.EQ.2:\tload curve ID defining rotational moment resultant about local r-axis as a function\
-      \ of relative rotational displacement at node 2."
+    desc: "Load curve for rotational moment resultant about local r-axis:\nIFLAG.NE.2:\tload curve ID
+      defining rotational moment resultant about local r-axis as a function of relative rotational displacement\nIFLAG.EQ.2:\tload
+      curve ID defining rotational moment resultant about local r-axis as a function of relative rotational
+      displacement at node 2."
     link: '*DEFINE_CURVE'
   - name: LCIDRT
     type: I
     width: 10
     position: 50
     default: none
-    desc: "Load curve for rotational moment resultant about local -axis:\nIFLAG.NE.2:\tload curve ID defining\
-      \ rotational moment resultant about local s-axis as a function of relative rotational displacement\n\
-      IFLAG.EQ.2:\tload curve ID defining rotational moment resultant about local s-axis as a function\
-      \ of relative rotational displacement at node 2."
+    desc: "Load curve for rotational moment resultant about local -axis:\nIFLAG.NE.2:\tload curve ID defining
+      rotational moment resultant about local s-axis as a function of relative rotational displacement\nIFLAG.EQ.2:\tload
+      curve ID defining rotational moment resultant about local s-axis as a function of relative rotational
+      displacement at node 2."
     link: '*DEFINE_CURVE'
 - card: '3'
   fields:
@@ -137,14 +137,13 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Load curve ID defining translational force resultant along local r-axis as a function of relative\
-      \ translational displacement during unloading.\n  The force values defined by this curve must increase\
-      \ monotonically from the most negative displacement to the most positive displacement.\n  For IUNLD = 1.0,\
-      \ the slope of this curve must equal or exceed the loading curve for stability reasons.  This is\
-      \ not the case for IUNLD = 2.0.\n   For loading and unloading to follow the same path simply set\
-      \ LCIDTUR = LCIDTR.  For options IUNLD = 0.0 or 3.0 the unloading curve is not required.\n  For\
-      \ IUNLD = 2.0, if LCIDTUR is left blank or zero, the default is to use the same curve for unloading\
-      \ as for loading."
+    desc: "Load curve ID defining translational force resultant along local r-axis as a function of relative
+      translational displacement during unloading.\n  The force values defined by this curve must increase
+      monotonically from the most negative displacement to the most positive displacement.\n  For IUNLD = 1.0,
+      the slope of this curve must equal or exceed the loading curve for stability reasons.  This is not
+      the case for IUNLD = 2.0.\n   For loading and unloading to follow the same path simply set LCIDTUR = LCIDTR.
+      \ For options IUNLD = 0.0 or 3.0 the unloading curve is not required.\n  For IUNLD = 2.0, if LCIDTUR
+      is left blank or zero, the default is to use the same curve for unloading as for loading."
     link: '*DEFINE_CURVE'
   - name: LCIDTUS
     type: I
@@ -175,21 +174,21 @@ cards:
     width: 10
     position: 40
     default: none
-    desc: "Load curve for rotational moment resultant about local s-axis:\nIFLAG.NE.2:\tload curve ID\
-      \ defining rotational moment resultant about local s-axis as a function of relative rotational displacement\
-      \ during unloading\nIFLAG.EQ.2:\tload curve ID defining rotational moment resultant about local\
-      \ s-axis as a function of relative rotational displacement during unloading at node 2."
+    desc: "Load curve for rotational moment resultant about local s-axis:\nIFLAG.NE.2:\tload curve ID
+      defining rotational moment resultant about local s-axis as a function of relative rotational displacement
+      during unloading\nIFLAG.EQ.2:\tload curve ID defining rotational moment resultant about local s-axis
+      as a function of relative rotational displacement during unloading at node 2."
     link: '*DEFINE_CURVE'
   - name: LCIDRUT
     type: I
     width: 10
     position: 50
     default: none
-    desc: "Load curve ID defining rotational moment resultant about local -axis:  \nIFLAG.NE.2:\tload\
-      \ curve ID defining rotational moment resultant about local -axis as a function of relative rotational\
-      \ displacement during unloading.  If zero, no viscous forces are generated for this degree of freedom\n\
-      IFLAG.EQ.2:\tload curve ID defining rotational moment resultant about local -axis as a function\
-      \ of relative rotational displacement during unloading at node 2."
+    desc: "Load curve ID defining rotational moment resultant about local -axis:  \nIFLAG.NE.2:\tload
+      curve ID defining rotational moment resultant about local -axis as a function of relative rotational
+      displacement during unloading.  If zero, no viscous forces are generated for this degree of freedom\nIFLAG.EQ.2:\tload
+      curve ID defining rotational moment resultant about local -axis as a function of relative rotational
+      displacement during unloading at node 2."
     link: '*DEFINE_CURVE'
 - card: '4'
   fields:
@@ -198,48 +197,48 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Load curve ID defining translational damping force resultant along local r-\x1Eaxis as a function\
-      \ of relative translational velocity."
+    desc: "Load curve ID defining translational damping force resultant along local r-\x1Eaxis as a function
+      of relative translational velocity."
     link: '*DEFINE_CURVE'
   - name: LCIDTDS
     type: I
     width: 10
     position: 10
     default: none
-    desc: "Load curve ID defining translational damping force resultant along local \x1Es-axis as a function\
-      \ relative translational velocity."
+    desc: "Load curve ID defining translational damping force resultant along local \x1Es-axis as a function
+      relative translational velocity."
     link: '*DEFINE_CURVE'
   - name: LCIDTDT
     type: I
     width: 10
     position: 20
     default: none
-    desc: "Load curve ID defining translational damping force resultant along local \x1Et-axis as a function\
-      \ of relative translational velocity."
+    desc: "Load curve ID defining translational damping force resultant along local \x1Et-axis as a function
+      of relative translational velocity."
     link: '*DEFINE_CURVE'
   - name: LCIDRDR
     type: I
     width: 10
     position: 30
     default: none
-    desc: "Load curve ID defining rotational damping moment resultant about local \x1Er-axis as a function\
-      \ of relative rotational velocity."
+    desc: "Load curve ID defining rotational damping moment resultant about local \x1Er-axis as a function
+      of relative rotational velocity."
     link: '*DEFINE_CURVE'
   - name: LCIDRDS
     type: I
     width: 10
     position: 40
     default: none
-    desc: "Load curve ID defining rotational damping moment resultant about local \x1Es-axis as a function\
-      \ of relative rotational velocity."
+    desc: "Load curve ID defining rotational damping moment resultant about local \x1Es-axis as a function
+      of relative rotational velocity."
     link: '*DEFINE_CURVE'
   - name: LCIDRDT
     type: I
     width: 10
     position: 50
     default: none
-    desc: "Load curve ID defining rotational damping moment resultant about local \x1Et-axis as a function\
-      \ of relative rotational velocity."
+    desc: "Load curve ID defining rotational damping moment resultant about local \x1Et-axis as a function
+      of relative rotational velocity."
     link: '*DEFINE_CURVE'
 - card: '5'
   fields:
@@ -340,9 +339,9 @@ cards:
     width: 10
     position: 60
     default: none
-    desc: "Failure criterion (see Remark 1):\nEQ.0.0:\ttwo separate criteria, one for negative displacements\
-      \ and rotations, another for positive displacements and rotations \nEQ.1.0:\tone criterion that\
-      \ considers both positive and negative displacements and rotations."
+    desc: "Failure criterion (see Remark 1):\nEQ.0.0:\ttwo separate criteria, one for negative displacements
+      and rotations, another for positive displacements and rotations \nEQ.1.0:\tone criterion that considers
+      both positive and negative displacements and rotations."
 - card: '7'
   fields:
   - name: UCFAILR

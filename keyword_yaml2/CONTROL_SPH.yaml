@@ -1,4 +1,5 @@
 keyword: '*CONTROL_SPH'
+category: CONTROL
 source: pydyna+manual
 purpose: Provide controls relating to SPH (Smooth Particle Hydrodynamics).
 cards:
@@ -67,14 +68,14 @@ cards:
     - '13'
     - '15'
     - '16'
-    desc: "Particle approximation theory (Remark 2):\nEQ.0:\tdefault formulation\nEQ.1 : renormalization\
-      \ approximation\nEQ.2 : symmetric formulation\nEQ.3 : symmetric renormalized approximation\nEQ.4\
-      \ : tensor formulation\nEQ.5 : fluid particle approximation\nEQ.6 : fluid particle with renormalization\
-      \ approximation\nEQ.7 : total Lagrangian formulation\nEQ.8 : total Lagrangian formulation with renormalization\n\
-      EQ.9 : adaptive SPH formulation(ASPH) with anisotropic smoothing tensor(Remark 2g)\nEQ.10 : renormalization\
-      \ approximation for adaptive SPH formulation(ASPH) with anisotropic smoothing tensor\nEQ.12 : moving\
-      \ least - squares based formulation(MPP only, see Remark 2e)\nEQ.13 : implicit incompressible formulation.\
-      \ (MPP only).\nEQ.15 : enhanced fluid formulation\nEQ.16 : enhanced fluid formulation with renormalization"
+    desc: "Particle approximation theory (Remark 2):\nEQ.0:\tdefault formulation\nEQ.1 : renormalization
+      approximation\nEQ.2 : symmetric formulation\nEQ.3 : symmetric renormalized approximation\nEQ.4 :
+      tensor formulation\nEQ.5 : fluid particle approximation\nEQ.6 : fluid particle with renormalization
+      approximation\nEQ.7 : total Lagrangian formulation\nEQ.8 : total Lagrangian formulation with renormalization\nEQ.9
+      : adaptive SPH formulation(ASPH) with anisotropic smoothing tensor(Remark 2g)\nEQ.10 : renormalization
+      approximation for adaptive SPH formulation(ASPH) with anisotropic smoothing tensor\nEQ.12 : moving
+      least - squares based formulation(MPP only, see Remark 2e)\nEQ.13 : implicit incompressible formulation.
+      (MPP only).\nEQ.15 : enhanced fluid formulation\nEQ.16 : enhanced fluid formulation with renormalization"
   - name: START
     type: F
     width: 10
@@ -99,9 +100,9 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Defines the computation of the particle approximation between two different SPH parts: \nEQ.\
-      \ 0: Particle approximation is defined (default), \nEQ. 1: Particle approximation is not computed.\
-      \ Two different SPH materials will not interact with each others and penetration is allowed."
+    desc: "Defines the computation of the particle approximation between two different SPH parts: \nEQ.
+      0: Particle approximation is defined (default), \nEQ. 1: Particle approximation is not computed.
+      Two different SPH materials will not interact with each others and penetration is allowed."
   - name: DERIV
     type: I
     width: 10
@@ -151,12 +152,12 @@ cards:
     - '1'
     - '2'
     - '3'
-    desc: "Deactivation control for SPH particles:\nEQ.0: Particles remain active.\nEQ.1: SPH particles\
-      \ are deactivated and stress states are set to 0 when erosion criteria are satisfied.\nEQ.2:  SPH\
-      \ particles are totally deactivated and stress states are set to 0 when erosion criteria are satisfied.\
-      \  See Remark 3. \nEQ.3:  SPH particles are totally deactivated and stress states are set to 0 when\
-      \ erosion criteria are satisfied If an EOS is defined, the volumetric response is unaffected.  See\
-      \ Remark 3"
+    desc: "Deactivation control for SPH particles:\nEQ.0: Particles remain active.\nEQ.1: SPH particles
+      are deactivated and stress states are set to 0 when erosion criteria are satisfied.\nEQ.2:  SPH
+      particles are totally deactivated and stress states are set to 0 when erosion criteria are satisfied.
+      \ See Remark 3. \nEQ.3:  SPH particles are totally deactivated and stress states are set to 0 when
+      erosion criteria are satisfied If an EOS is defined, the volumetric response is unaffected.  See
+      Remark 3"
   - name: ICONT
     type: I
     width: 10
@@ -203,10 +204,10 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Contact thickness option:\nEQ.0:\tthe contact thickness is set to zero(default).\nEQ.1 : the\
-      \ contact thickness is automatically calculated based on the volume of each SPH particle.\nThis\
-      \ contact thickness calculation is ignored if a non - zero contact thickness for slave surface(SST)\
-      \ is provided by the contact card."
+    desc: "Contact thickness option:\nEQ.0:\tthe contact thickness is set to zero(default).\nEQ.1 : the
+      contact thickness is automatically calculated based on the volume of each SPH particle.\nThis contact
+      thickness calculation is ignored if a non - zero contact thickness for slave surface(SST) is provided
+      by the contact card."
   - name: ISTAB
     type: I
     width: 10
@@ -215,8 +216,8 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Stabilization type, only used when IFORM = 12: \nEQ.0:\tincremental stabilization(default).Adequate\
-      \ for most materials.\nEQ.1 : total stabilization.Only recommended for hyperelastic materials."
+    desc: "Stabilization type, only used when IFORM = 12: \nEQ.0:\tincremental stabilization(default).Adequate
+      for most materials.\nEQ.1 : total stabilization.Only recommended for hyperelastic materials."
   - name: QL
     type: F
     width: 10
@@ -237,8 +238,8 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "For the implicit solver, sort and move SPH nodes from *NODE list to the end of the list. \n\
-      EQ.0:\tno sorting(default)\nEQ.1 : perform sorting."
+    desc: "For the implicit solver, sort and move SPH nodes from *NODE list to the end of the list. \nEQ.0:\tno
+      sorting(default)\nEQ.1 : perform sorting."
   - name: ISHIFT
     type: I
     width: 10
@@ -247,10 +248,10 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Flag for applying the shifting algorithm to SPH particles (available from R13.0). With the\
-      \ shifting algorithm, particles are advanced and then shifted slightly across streamlines. This\
-      \ process reduces particle clustering in the maximum compression and stretching directions.\nEQ.0:\t\
-      Do not apply shifting algorithm applied(default).\nEQ.1:\tApply shifting algorithm applied."
+    desc: "Flag for applying the shifting algorithm to SPH particles (available from R13.0). With the
+      shifting algorithm, particles are advanced and then shifted slightly across streamlines. This process
+      reduces particle clustering in the maximum compression and stretching directions.\nEQ.0:\tDo not
+      apply shifting algorithm applied(default).\nEQ.1:\tApply shifting algorithm applied."
 remarks: '1. NMNEIGH. NMNEIGH is used to determine the initial memory allocation for the SPH arrays. Its
   value can be positive or negative. If NMNEIGH is positive, memory allocation is dynamic such that the
   number of neighboring particles is initially equal to NMNEIGH but that number is subsequently allowed

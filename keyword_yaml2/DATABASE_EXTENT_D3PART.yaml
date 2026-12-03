@@ -1,4 +1,5 @@
 keyword: '*DATABASE_EXTENT_D3PART'
+category: DATABASE
 source: pydyna+manual
 purpose: ''
 cards:
@@ -9,42 +10,42 @@ cards:
     width: 10
     position: 0
     default: '0'
-    desc: "Number of additional integration point history variables written to the\n\tbinary database\
-      \ for solid elements. The integration point data is written\n\tin the same order that it is stored\
-      \ in memory-each material model has its\n\town history variables that are stored. For user defined\
-      \ materials it is\n\timportant to store the history data that is needed for plotting before the\n\
-      \tdata which is not of interest."
+    desc: "Number of additional integration point history variables written to the\n\tbinary database
+      for solid elements. The integration point data is written\n\tin the same order that it is stored
+      in memory-each material model has its\n\town history variables that are stored. For user defined
+      materials it is\n\timportant to store the history data that is needed for plotting before the\n\tdata
+      which is not of interest."
   - name: NEIPS
     type: I
     width: 10
     position: 10
     default: '0'
-    desc: "Number of additional integration point history variables written to the\n\tbinary database\
-      \ for both shell and thick shell elements for each\n\tintegration point, see NEIPH above."
+    desc: "Number of additional integration point history variables written to the\n\tbinary database
+      for both shell and thick shell elements for each\n\tintegration point, see NEIPH above."
   - name: MAXINT
     type: I
     width: 10
     position: 20
     default: '3'
-    desc: "Number of shell integration points written to the binary database, see\n\talso *INTEGRATION_SHELL.\
-      \ If the default value of 3 is used then\n\tresults are output for the outermost (top) and innermost\
-      \ (bottom)\n\tintegration points together with results for the neutral axis. If MAXINT\n\tis set\
-      \ to 3 and the element has 1 integration point then all three results\n\twill be the same. If a\
-      \ value other than 3 is used then results for the first\n\tMAXINT integration points in the element\
-      \ will be output. Note: If the\n\telement has an even number of integration points and MAXINT is\
-      \ not\n\tset to 3 then you will not get mid-surface results. See Remarks below.\n\tIf MAXINT is\
-      \ set to a negative number, MAXINT integration points are\n\toutput for each in plane integration\
-      \ point location and no averaging is\n\tused. This can greatly increase the size of the binary databases\n\
-      \tD3PLOT, D3THDT, and D3PART."
+    desc: "Number of shell integration points written to the binary database, see\n\talso *INTEGRATION_SHELL.
+      If the default value of 3 is used then\n\tresults are output for the outermost (top) and innermost
+      (bottom)\n\tintegration points together with results for the neutral axis. If MAXINT\n\tis set to
+      3 and the element has 1 integration point then all three results\n\twill be the same. If a value
+      other than 3 is used then results for the first\n\tMAXINT integration points in the element will
+      be output. Note: If the\n\telement has an even number of integration points and MAXINT is not\n\tset
+      to 3 then you will not get mid-surface results. See Remarks below.\n\tIf MAXINT is set to a negative
+      number, MAXINT integration points are\n\toutput for each in plane integration point location and
+      no averaging is\n\tused. This can greatly increase the size of the binary databases\n\tD3PLOT, D3THDT,
+      and D3PART."
   - name: STRFLG
     type: I
     width: 10
     position: 30
     default: '0'
-    desc: "Set to 1 to dump strain tensors for solid, shell and thick shell elements\n\tfor plotting by\
-      \ LS-PREPOST and ASCII file ELOUT. For shell and\n\t\tthick shell elements two tensors are written,\
-      \ one at the innermost and\n\t\tone at the outermost integration point. For solid elements a single\
-      \ strain\n\t\ttensor is written."
+    desc: "Set to 1 to dump strain tensors for solid, shell and thick shell elements\n\tfor plotting by
+      LS-PREPOST and ASCII file ELOUT. For shell and\n\t\tthick shell elements two tensors are written,
+      one at the innermost and\n\t\tone at the outermost integration point. For solid elements a single
+      strain\n\t\ttensor is written."
   - name: SIGFLG
     type: I
     width: 10
@@ -153,8 +154,8 @@ cards:
     - '1'
     - '2'
     - '3'
-    desc: "Output shell element time step, mass or added mass:\nEQ.1: off (default),\nEQ.2: out time step\
-      \ size,\nEQ.3: output mass, added mass, or time step size. \n(See Remark 3 in user's manual)."
+    desc: "Output shell element time step, mass or added mass:\nEQ.1: off (default),\nEQ.2: out time step
+      size,\nEQ.3: output mass, added mass, or time step size. \n(See Remark 3 in user's manual)."
 - card: '3'
   fields:
   - name: NINTSLD
@@ -162,10 +163,10 @@ cards:
     width: 10
     position: 0
     default: '1'
-    desc: "Number of solid element integration points written to the LS-DYNA\n\tdatabase. The default\
-      \ value is 1. For solids with multiple integration\n\tpoints NINTSLD may be set to 8. Currently,\
-      \ no other values for\n\tNINTSLD are allowed. For solids with multiple integration points, an\n\t\
-      average value is output if NINTSLD is set to 1."
+    desc: "Number of solid element integration points written to the LS-DYNA\n\tdatabase. The default
+      value is 1. For solids with multiple integration\n\tpoints NINTSLD may be set to 8. Currently, no
+      other values for\n\tNINTSLD are allowed. For solids with multiple integration points, an\n\taverage
+      value is output if NINTSLD is set to 1."
 remarks: 1. MAXINT. If the default value of 3 is used, then results are output for the outermost (top)
   and innermost (bottom) integration points together with results for the neutral axis. If MAXINT is set
   to 3 and the element has 1 integration point, then all three results will be the same. If a value other

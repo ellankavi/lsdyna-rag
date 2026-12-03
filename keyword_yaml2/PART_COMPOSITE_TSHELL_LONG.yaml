@@ -1,6 +1,13 @@
 keyword: '*PART_COMPOSITE_TSHELL_LONG'
+category: PART
 source: pydyna
-purpose: ''
+purpose: The following input provides a simplified method of defining a composite material model for shell
+  elements and thick shell (TSHELL) elements that eliminates the need for user defined integration rules
+  and part ID's for each composite layer. When *PART_COMPOSITE is used, a section definition, *SECTION_SHELL
+  or *SECTION_- TSHELL, and integration rule definition, *INTEGRATION_SHELL, are unnecessary. Using *PART_COMPOSITE,
+  the user specifies layer thicknesses, and integration points reside at the mid-points of layers. Integration
+  is by the trapezoidal rule. So while *PART_COMPOSITE is more straightforward than *INTEGRATION_SHELL,
+  it does not offer the same generality as *INTEGRATION_SHELL in terms of defining an integration rule.
 cards:
 - card: '1'
   fields:
@@ -82,8 +89,8 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Flag for transverse shear strain distribution (see remarks 3 and 4):\n\tEQ.0: Parabolic,\n\t\
-      EQ.1: Constant through thickness"
+    desc: "Flag for transverse shear strain distribution (see remarks 3 and 4):\n\tEQ.0: Parabolic,\n\tEQ.1:
+      Constant through thickness"
 - card: '3'
   fields:
   - name: MID1
@@ -138,3 +145,4 @@ related:
 - '*HOURGLASS'
 - '*MAT'
 - '*MAT_'
+purpose_inherited_from: '*PART_COMPOSITE_TSHELL'

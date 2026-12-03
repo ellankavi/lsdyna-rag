@@ -1,6 +1,9 @@
 keyword: '*INCLUDE_STAMPED_PART_MATRIX'
+category: INCLUDE
 source: pydyna
-purpose: ''
+purpose: Map the plastic strain and thickness distribution of a shell part or part set from a stamping
+  simulation (source part or part) to a shell part or part set in a crash model (target part or part set).
+  This keyword only applies to shell elements.
 cards:
 - card: '1'
   fields:
@@ -31,8 +34,8 @@ cards:
     - '0'
     - '1'
     - '2'
-    desc: "Thickness remap:\nEQ.0: map thickness\nEQ.1: do not map thickness\nEQ.2:\tAverage value inside\
-      \ a circle defined by RMAX"
+    desc: "Thickness remap:\nEQ.0: map thickness\nEQ.1: do not map thickness\nEQ.2:\tAverage value inside
+      a circle defined by RMAX"
   - name: PSTRN
     type: I
     width: 10
@@ -42,8 +45,8 @@ cards:
     - '0'
     - '1'
     - '2'
-    desc: "Plastic strain remap:\nEQ.0: map plastic strain\nEQ.1: do not plastic strain\nEQ.2:\tAverage\
-      \ value inside a circle defined by RMAX"
+    desc: "Plastic strain remap:\nEQ.0: map plastic strain\nEQ.1: do not plastic strain\nEQ.2:\tAverage
+      value inside a circle defined by RMAX"
   - name: STRAIN
     type: I
     width: 10
@@ -68,10 +71,10 @@ cards:
     - '2'
     - '-1'
     - '-3'
-    desc: "Stress tensor remap:\nEQ.0: map stress tensorand history variables\nEQ.1:do not map stress\
-      \ tensor. only history varibales\nEQ.2:\tDo not map stress tensor or history variables\nEQ. - 1:\t\
-      Map stress tensor in an internal large format(binary files)\nEQ. - 3 : Do not map stress tensor\
-      \ in an internal large format, only history variables(binary files)"
+    desc: "Stress tensor remap:\nEQ.0: map stress tensorand history variables\nEQ.1:do not map stress
+      tensor. only history varibales\nEQ.2:\tDo not map stress tensor or history variables\nEQ. - 1:\tMap
+      stress tensor in an internal large format(binary files)\nEQ. - 3 : Do not map stress tensor in an
+      internal large format, only history variables(binary files)"
   - name: INCOUT
     type: I
     width: 10
@@ -82,11 +85,11 @@ cards:
     - '1'
     - '2'
     - '3'
-    desc: "Save mapped data:\nEQ.1:\tSave the mapped data for the part / part set(PID) to a file called\
-      \ dyna.inc.This option is useful for when the mapped data may be required in a future simulation.\n\
-      EQ.2 : Save the mapped data for the specified part or part set(PID) to a file called dynain_‌xx(xx\
-      \ is the part or part set ID).\nEQ.3 : Save the mapped data for the specified part or part set(PID)\
-      \ to a file called nastran_‌xx(in nastran format).xx is the part or part set ID."
+    desc: "Save mapped data:\nEQ.1:\tSave the mapped data for the part / part set(PID) to a file called
+      dyna.inc.This option is useful for when the mapped data may be required in a future simulation.\nEQ.2
+      : Save the mapped data for the specified part or part set(PID) to a file called dynain_‌xx(xx is
+      the part or part set ID).\nEQ.3 : Save the mapped data for the specified part or part set(PID) to
+      a file called nastran_‌xx(in nastran format).xx is the part or part set ID."
   - name: '-'
     type: I
     width: 10
@@ -193,9 +196,9 @@ cards:
     - '2'
     - '3'
     - '4'
-    desc: "Symmetric switch\nEQ.0:no symetric mapping\nEQ.1: yz plane symmetric mapping\n EQ.2: zx plane\
-      \ symmetric mapping\nEQ.3: zx and yz planes symmetric mapping\nEQ.4: user defined symmetric plane\
-      \ mapping"
+    desc: "Symmetric switch\nEQ.0:no symetric mapping\nEQ.1: yz plane symmetric mapping\n EQ.2: zx plane
+      symmetric mapping\nEQ.3: zx and yz planes symmetric mapping\nEQ.4: user defined symmetric plane
+      mapping"
   - name: IAFTER
     type: I
     width: 10
@@ -233,8 +236,8 @@ cards:
     width: 10
     position: 50
     default: none
-    desc: "Optional output of stamped part after transformation(s)\nEQ.0:\tNo output is written.\nNE.0\
-      \ : Keyword output file “srcmsh_‌<ISRCOUT>” is created"
+    desc: "Optional output of stamped part after transformation(s)\nEQ.0:\tNo output is written.\nNE.0
+      : Keyword output file “srcmsh_‌<ISRCOUT>” is created"
 - card: '7'
   fields:
   - name: X01
@@ -296,3 +299,4 @@ cards:
 remarks: ''
 related:
 - '*PART'
+purpose_inherited_from: '*INCLUDE_STAMPED_PART'

@@ -1,6 +1,8 @@
 keyword: '*SENSOR_DEFINE_ELEMENT_SET_UPDATE'
+category: SENSOR
 source: pydyna
-purpose: ''
+purpose: Define a strain gage type element sensor that checks the stress, strain, or resultant force of
+  an element or element set.
 cards:
 - card: '1'
   fields:
@@ -20,16 +22,16 @@ cards:
     - SHELL
     - SOLID
     - DISC-ELE
-    desc: "Element type:\nEQ.BEAM\t: \tbeam element set.\nEQ.SHELL:\tshell element set\nEQ.SOLID:\tsolid\
-      \ element set\nEQ.DISC-ELE:\tdiscrete element set."
+    desc: "Element type:\nEQ.BEAM\t: \tbeam element set.\nEQ.SHELL:\tshell element set\nEQ.SOLID:\tsolid
+      element set\nEQ.DISC-ELE:\tdiscrete element set."
   - name: ELEMID
     type: I
     width: 10
     position: 20
     default: none
-    desc: "Element ID or element set ID when the SET keyword option is active. \nIn the case of the SET\
-      \ keyword option with SETOPT not defined, determining the status of a related* SENSOR_SWITCH depends\
-      \ on the sign of ELEMID"
+    desc: "Element ID or element set ID when the SET keyword option is active. \nIn the case of the SET
+      keyword option with SETOPT not defined, determining the status of a related* SENSOR_SWITCH depends
+      on the sign of ELEMID"
   - name: COMP
     type: A
     width: 10
@@ -46,11 +48,11 @@ cards:
     - '  '
     - SHEARS
     - SHEART
-    desc: "Element type:\nEQ.XX: \t\tx-normal component for shells and solids\nEQ.YY:\t\ty-normal component\
-      \ for shells and solids\nEQ.ZZ:\t\tz-normal component for shells and solids\nEQ.XY:\t\txy-shear\
-      \ component for shells and solids\nEQ.YZ:\t\tyz-shear component for shells and solids\nEQ.ZX:\t\t\
-      zx-shear component for shells and solids\nEQ:AXIAL:\taxial\nEQ:SHEARS:\tlocal s-direction\nEQ:SHEART:\t\
-      local t-direction\nEQ:               : \tleave blank for discrete elements"
+    desc: "Element type:\nEQ.XX: \t\tx-normal component for shells and solids\nEQ.YY:\t\ty-normal component
+      for shells and solids\nEQ.ZZ:\t\tz-normal component for shells and solids\nEQ.XY:\t\txy-shear component
+      for shells and solids\nEQ.YZ:\t\tyz-shear component for shells and solids\nEQ.ZX:\t\tzx-shear component
+      for shells and solids\nEQ:AXIAL:\taxial\nEQ:SHEARS:\tlocal s-direction\nEQ:SHEART:\tlocal t-direction\nEQ:
+      \              : \tleave blank for discrete elements"
   - name: CTYPE
     type: A
     width: 10
@@ -63,10 +65,10 @@ cards:
     - MOMENT
     - DLEN
     - FAIL
-    desc: "Component type:\nEQ.STRAIN: \tstrain component for shells and solids\nEQ.STRESS:\tstress component\
-      \ for shells and solids\nEQ.FORCE:\tforce resultants for beams\nEQ.MOMENT:\tmoment resultants for\
-      \ beams\nEQ.FORCE:\tdiscrete element force\nEQ.DLEN:\tchange in length for discrete element\nEQ.FAIL:\t\
-      failure of element, sensor value = 1 when element fails, = 0 otherwise."
+    desc: "Component type:\nEQ.STRAIN: \tstrain component for shells and solids\nEQ.STRESS:\tstress component
+      for shells and solids\nEQ.FORCE:\tforce resultants for beams\nEQ.MOMENT:\tmoment resultants for
+      beams\nEQ.FORCE:\tdiscrete element force\nEQ.DLEN:\tchange in length for discrete element\nEQ.FAIL:\tfailure
+      of element, sensor value = 1 when element fails, = 0 otherwise."
   - name: LAYER
     type: A
     width: 10
@@ -104,10 +106,10 @@ cards:
     - MAX
     - MIN
     - SUM
-    desc: "Option to process set of data when SET option is specified.If you set SETOPT, then ELEMID must\
-      \ be greater than 0. When SETOPT is defined, a single value will be reported.  The single reported\
-      \ value could be:\n\tEQ.AVG: the average value of the dataset\n\tEQ.MAX: the maximum value of the\
-      \ dataset\n\tEQ.MIN: the minimum value of the dataset\n\tEQ.SUM: the sum of the dataset."
+    desc: "Option to process set of data when SET option is specified.If you set SETOPT, then ELEMID must
+      be greater than 0. When SETOPT is defined, a single value will be reported.  The single reported
+      value could be:\n\tEQ.AVG: the average value of the dataset\n\tEQ.MAX: the maximum value of the
+      dataset\n\tEQ.MIN: the minimum value of the dataset\n\tEQ.SUM: the sum of the dataset."
 - card: '3'
   fields:
   - name: BIRTH
@@ -131,3 +133,4 @@ cards:
       a function of time.
 remarks: ''
 related: []
+purpose_inherited_from: '*SENSOR_DEFINE_ELEMENT_SET'

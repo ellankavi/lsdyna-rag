@@ -1,4 +1,5 @@
 keyword: '*CONTROL_REFINE_ALE2D'
+category: CONTROL
 source: pydyna+manual
 purpose: Refine ALE quadrilateral shell elements locally. Each parent element is replaced by 4 child elements
   with a volume equal to 1/4th the parent volume. If only the 1st card is defined, the refinement occurs
@@ -26,9 +27,9 @@ cards:
     - '3'
     - '4'
     - '5'
-    desc: "Set type:\n\tEQ.0: ALE Part Set,\n\tEQ.1: ALE Part,\n\tEQ.2: Lagrangian Part Set coupled to\
-      \ ALE (see Remarks 1 and 2),\n\tEQ.3: Lagrangian Part coupled to ALE (see Remarks 1 and 2),\n\t\
-      EQ.4: Lagrangian Shell Set coupled to ALE (see Remarks 1 and 2),\n\tEQ.5: ALE shell Set."
+    desc: "Set type:\n\tEQ.0: ALE Part Set,\n\tEQ.1: ALE Part,\n\tEQ.2: Lagrangian Part Set coupled to
+      ALE (see Remarks 1 and 2),\n\tEQ.3: Lagrangian Part coupled to ALE (see Remarks 1 and 2),\n\tEQ.4:
+      Lagrangian Shell Set coupled to ALE (see Remarks 1 and 2),\n\tEQ.5: ALE shell Set."
   - name: NLVL
     type: I
     width: 10
@@ -40,9 +41,9 @@ cards:
     width: 10
     position: 30
     default: '0'
-    desc: "Multi-Material Set ID (see Remark 4):\n\tLT.0: only ALE elements with all the multi-material\
-      \ groups listed in\n\t*SET_MULTI_MATERIAL_GROUP_LIST can be refined (or re\tmoved otherwise)\n\t\
-      GT.0: ALE elements with at least one of the multi-material groups\n\tcan be refined (or removed)."
+    desc: "Multi-Material Set ID (see Remark 4):\n\tLT.0: only ALE elements with all the multi-material
+      groups listed in\n\t*SET_MULTI_MATERIAL_GROUP_LIST can be refined (or re\tmoved otherwise)\n\tGT.0:
+      ALE elements with at least one of the multi-material groups\n\tcan be refined (or removed)."
   - name: IBOX
     type: I
     width: 10
@@ -63,8 +64,8 @@ cards:
     width: 10
     position: 0
     default: '0'
-    desc: "Total number of ALE elements to refine (see Remark 5):\n\tGT.0: The number is given by |NTOTRF|\
-      \ * 4 ** (NLVL-1) (see Remark 2)\n\tEQ.0: NTOTRF = number of shell elements / 100."
+    desc: "Total number of ALE elements to refine (see Remark 5):\n\tGT.0: The number is given by |NTOTRF|
+      * 4 ** (NLVL-1) (see Remark 2)\n\tEQ.0: NTOTRF = number of shell elements / 100."
   - name: NCYCRF
     type: F
     width: 10
@@ -82,11 +83,11 @@ cards:
     - '2'
     - '3'
     - '5'
-    desc: "Refinement criterion(a negative CRITRF reverses the conditions below):\n\tEQ.0: static refinement\
-      \ (as if only the 1st card is defined),\n\tEQ.1: Pressure (if pressure > VALRF),\n\tEQ.2: Relative\
-      \ Volume (if V/Vo < VALRF) ,\n\tEQ.3: Volume Fraction (if Volume fraction > VALRF),\n\tEQ.5: User\
-      \ defined criterion. The fortran routine al2rfn_criteria5 in the\n\tfile dynrfn_user.f should be\
-      \ used to develop the criterion. The file is\n\tpart of the general package usermat."
+    desc: "Refinement criterion(a negative CRITRF reverses the conditions below):\n\tEQ.0: static refinement
+      (as if only the 1st card is defined),\n\tEQ.1: Pressure (if pressure > VALRF),\n\tEQ.2: Relative
+      Volume (if V/Vo < VALRF) ,\n\tEQ.3: Volume Fraction (if Volume fraction > VALRF),\n\tEQ.5: User
+      defined criterion. The fortran routine al2rfn_criteria5 in the\n\tfile dynrfn_user.f should be used
+      to develop the criterion. The file is\n\tpart of the general package usermat."
   - name: VALRF
     type: F
     width: 10
@@ -119,8 +120,8 @@ cards:
     width: 10
     position: 0
     default: '0'
-    desc: "Maximum number of child clusters to remove (see Remark 5):\n\tLT.0: for the whole run,\n\t\
-      GT.0: every NCYCRM cycles."
+    desc: "Maximum number of child clusters to remove (see Remark 5):\n\tLT.0: for the whole run,\n\tGT.0:
+      every NCYCRM cycles."
   - name: NCYCRM
     type: F
     width: 10
@@ -139,11 +140,11 @@ cards:
     - '3'
     - '4'
     - '5'
-    desc: "Deletion criterion(a negative CRITRM reverses the conditions below):\n\tEQ.0: no deletion (as\
-      \ if only the 1st and 2nd card are defined),\n\tEQ.1: Pressure (if pressure < VALRM),\n\tEQ.2: Relative\
-      \ Volume (if V/Vo > VALRM) ,\n\tEQ.3: Volume Fraction (if Volume fraction < VALRM),\n\tEQ.5: User\
-      \ defined criterion. The fortran routine alermv_criteria5 in\n\tthe file dynrfn_user.f should be\
-      \ used to develop the criterion. The file is\n\tpart of the general package usermat."
+    desc: "Deletion criterion(a negative CRITRM reverses the conditions below):\n\tEQ.0: no deletion (as
+      if only the 1st and 2nd card are defined),\n\tEQ.1: Pressure (if pressure < VALRM),\n\tEQ.2: Relative
+      Volume (if V/Vo > VALRM) ,\n\tEQ.3: Volume Fraction (if Volume fraction < VALRM),\n\tEQ.5: User
+      defined criterion. The fortran routine alermv_criteria5 in\n\tthe file dynrfn_user.f should be used
+      to develop the criterion. The file is\n\tpart of the general package usermat."
   - name: VALRM
     type: F
     width: 10
@@ -155,8 +156,8 @@ cards:
     width: 10
     position: 40
     default: '0.0'
-    desc: "Time to begin the deletion.\n\tLT.0: |BEGRM| represents a critical percent of NTOTRF below\n\
-      \twhich the deletion should begin (0.0 < |BEGRM| < 1.0). (See Remark 8)."
+    desc: "Time to begin the deletion.\n\tLT.0: |BEGRM| represents a critical percent of NTOTRF below\n\twhich
+      the deletion should begin (0.0 < |BEGRM| < 1.0). (See Remark 8)."
   - name: ENDRM
     type: F
     width: 10

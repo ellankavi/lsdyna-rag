@@ -1,4 +1,5 @@
 keyword: '*MAT_UHS_STEEL'
+category: MAT
 source: pydyna+manual
 purpose: ''
 cards:
@@ -104,11 +105,11 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Load curve or Table ID for austenite hardening.\n IF LCID input yield stress versus effective\
-      \ plastic strain. IF TABID.\nGT.0: 2D table. Input temperatures as table values and hardening curves\
-      \ as targets\n\tfor those temperatures (see *DEFINE_TABLE) IF TABID.\nLT.0: 3D table. Input temperatures\
-      \ as main table values and strain rates as values\n\t\tfor the sub tables, and hardening curves\
-      \ as targets for those strain rates."
+    desc: "Load curve or Table ID for austenite hardening.\n IF LCID input yield stress versus effective
+      plastic strain. IF TABID.\nGT.0: 2D table. Input temperatures as table values and hardening curves
+      as targets\n\tfor those temperatures (see *DEFINE_TABLE) IF TABID.\nLT.0: 3D table. Input temperatures
+      as main table values and strain rates as values\n\t\tfor the sub tables, and hardening curves as
+      targets for those strain rates."
     link: '*DEFINE_CURVE'
   - name: LCY2
     type: I
@@ -424,8 +425,8 @@ cards:
     width: 10
     position: 40
     default: none
-    desc: "Effective strain rate parameter C.\nSTRC.LT.0.0: load curve id = -STRC \nSTRC.GT.0.0: constant\
-      \ value\nSTRC.EQ.0.0: strain rate NOT active"
+    desc: "Effective strain rate parameter C.\nSTRC.LT.0.0: load curve id = -STRC \nSTRC.GT.0.0: constant
+      value\nSTRC.EQ.0.0: strain rate NOT active"
   - name: STRP
     type: F
     width: 10
@@ -473,9 +474,9 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "If a heating process is initiated at t = 0 this\nparameters sets the initial amount of austenite\
-      \ in the blank. If heating is\n\tactivated at t > 0 during a simulation this value is ignored. Note\
-      \ that,\n\tAUST + FERR + PEAR + BAIN + MART\t= 1.0."
+    desc: "If a heating process is initiated at t = 0 this\nparameters sets the initial amount of austenite
+      in the blank. If heating is\n\tactivated at t > 0 during a simulation this value is ignored. Note
+      that,\n\tAUST + FERR + PEAR + BAIN + MART\t= 1.0."
   - name: FERR
     type: F
     width: 10
@@ -511,14 +512,14 @@ cards:
     width: 10
     position: 60
     default: none
-    desc: "Grain growth activation energy (J/mol)\n\tdivided by the universal gas constant. Q/R where\
-      \ R = 8.314472 (J/mol K)."
+    desc: "Grain growth activation energy (J/mol)\n\tdivided by the universal gas constant. Q/R where
+      R = 8.314472 (J/mol K)."
   - name: TAU1
     type: F
     width: 10
     position: 70
     default: '2.08E+8'
-    desc: Empirical grain growth parameter 𝑐1 describing the function τ(T).
+    desc: "Empirical grain growth parameter \U0001D4501 describing the function τ(T)."
 - card: '9'
   fields:
   - name: GRA
@@ -532,8 +533,8 @@ cards:
     width: 10
     position: 10
     default: '7520.'
-    desc: "Grain growth parameter B. A table of\n\trecommended values of GRA and GRB is included in Remark\
-      \ 7."
+    desc: "Grain growth parameter B. A table of\n\trecommended values of GRA and GRB is included in Remark
+      7."
   - name: EXPA
     type: F
     width: 10
@@ -570,7 +571,7 @@ cards:
     width: 10
     position: 70
     default: '4.806'
-    desc: Empirical grain growth parameter 𝑐2 describing the function τ(T).
+    desc: "Empirical grain growth parameter \U0001D4502 describing the function τ(T)."
 - card: '10'
   fields:
   - name: FS
@@ -578,9 +579,9 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Manual start temperature Ferrite\n\tGT.0.0: Same temperature is used for heating and cooling.\n\
-      \tLT.0.0: Curve ID: Different start temperatures for cooling and heating given by load curve\n\t\
-      ID = -FS. First ordinate value is used for cooling, last ordinate value for heating."
+    desc: "Manual start temperature Ferrite\n\tGT.0.0: Same temperature is used for heating and cooling.\n\tLT.0.0:
+      Curve ID: Different start temperatures for cooling and heating given by load curve\n\tID = -FS.
+      First ordinate value is used for cooling, last ordinate value for heating."
   - name: PS
     type: F
     width: 10
@@ -604,33 +605,33 @@ cards:
     width: 10
     position: 40
     default: none
-    desc: "Describes the increase of martensite start temperature for cooling due to applied stress.\n\
-      \tLT.0: Load Curve ID describes MSIG as a function of triaxiality (pressure /\teffective stress).\n\
-      \tMS* = MS + MSIG x SIGMAeff."
+    desc: "Describes the increase of martensite start temperature for cooling due to applied stress.\n\tLT.0:
+      Load Curve ID describes MSIG as a function of triaxiality (pressure /\teffective stress).\n\tMS*
+      = MS + MSIG x SIGMAeff."
     link: '*DEFINE_CURVE'
   - name: LCEPS23
     type: I
     width: 10
     position: 50
     default: none
-    desc: "Load Curve ID dependent on plastic strain\n\tthat scales the activation energy QR2 and QR3.\n\
-      QRx = Qx x CEPS23(\U0001D700pl) / R"
+    desc: "Load Curve ID dependent on plastic strain\n\tthat scales the activation energy QR2 and QR3.\nQRx
+      = Qx x CEPS23(\U0001D700pl) / R"
     link: '*DEFINE_CURVE'
   - name: LCEPS4
     type: I
     width: 10
     position: 60
     default: none
-    desc: "Load Curve ID dependent on plastic strain that scales the activation energy QR4.n\tQR4 = Q4\
-      \ x LCEPS4(\U0001D700pl) / R."
+    desc: "Load Curve ID dependent on plastic strain that scales the activation energy QR4.n\tQR4 = Q4
+      x LCEPS4(\U0001D700pl) / R."
     link: '*DEFINE_CURVE'
   - name: LCEPS5
     type: I
     width: 10
     position: 70
     default: none
-    desc: "Load Curve ID which describe the increase\n of the martensite start temperature for cooling\
-      \ as a function of plastic strain.\n\tMS* = MS + MSIG x \U0001D70Eeff + LCEPS5(\U0001D700pl)."
+    desc: "Load Curve ID which describe the increase\n of the martensite start temperature for cooling
+      as a function of plastic strain.\n\tMS* = MS + MSIG x \U0001D70Eeff + LCEPS5(\U0001D700pl)."
     link: '*DEFINE_CURVE'
 - card: '11'
   fields:

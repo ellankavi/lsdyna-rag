@@ -1,4 +1,5 @@
 keyword: '*CONTROL_FORMING_AUTOCHECK'
+category: CONTROL
 source: pydyna+manual
 purpose: This keyword detects and corrects flaws in the mesh for the rigid body that models the tooling.
   Among its diagnostics are checks for duplicated elements, overlapping elements, skinny/long elements,
@@ -14,14 +15,14 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Tool mesh checking/fixing flag:\nICHECK.EQ.0:\tDo not activate mesh checking/fixing feature.\n\
-      ICHECK.EQ.1:\tActivate comprehensive mesh check and fix those problematic tool meshes which cause\
-      \ unreasonable forming results and/or error termination.  The keyword with this variable only can\
-      \ be inserted in any regular forming simulation; the simulation will continue after tool mesh checking/fixing\
-      \ is done, see Example 1.  The fixed tool meshes can be viewed and recovered from the resulting\
-      \ D3PLOT files.  If the termination time is set to “0.0” or the keyword *CONTROL_TERMINATION is\
-      \ absent all together, the simulation will terminate as soon as  “checking/fixing” is completed,\
-      \ and fixed tool meshes can be extracted from the D3PLOT files."
+    desc: "Tool mesh checking/fixing flag:\nICHECK.EQ.0:\tDo not activate mesh checking/fixing feature.\nICHECK.EQ.1:\tActivate
+      comprehensive mesh check and fix those problematic tool meshes which cause unreasonable forming
+      results and/or error termination.  The keyword with this variable only can be inserted in any regular
+      forming simulation; the simulation will continue after tool mesh checking/fixing is done, see Example
+      1.  The fixed tool meshes can be viewed and recovered from the resulting D3PLOT files.  If the termination
+      time is set to “0.0” or the keyword *CONTROL_TERMINATION is absent all together, the simulation
+      will terminate as soon as  “checking/fixing” is completed, and fixed tool meshes can be extracted
+      from the D3PLOT files."
   - name: IGD
     type: I
     width: 10
@@ -36,27 +37,27 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Tool mesh offset flag. Note this variable works only when IOUTPUT is defined.  When ICHECK\
-      \ is set to “1”: \nIOFFSET.EQ.0:\tDo not offset rigid tool mesh.  The sheet blank does not need\
-      \ to be present.  IOUTPUT must be defined.  All corresponding files for defined IOUTPUT=1~4 will\
-      \ still be output; however, both rigid_offset.inc and rigid_offset_before.inc will be the same –\
-      \ the checked and fixed tool mesh file without offset.  See Example 2.\nIOFFSET.EQ.1:\tPerform rigid\
-      \ tool mesh offset using the variable MST (see Figure 0-1) defined in *CONTACT_FORMING.... The blank\
-      \ must be defined and positioned completely above or below the rigid tool to be offset.  Both part\
-      \ ID and part SID (MSTYP) can be used in defining the MSID.  IOUTPUT must also be defined."
+    desc: "Tool mesh offset flag. Note this variable works only when IOUTPUT is defined.  When ICHECK
+      is set to “1”: \nIOFFSET.EQ.0:\tDo not offset rigid tool mesh.  The sheet blank does not need to
+      be present.  IOUTPUT must be defined.  All corresponding files for defined IOUTPUT=1~4 will still
+      be output; however, both rigid_offset.inc and rigid_offset_before.inc will be the same – the checked
+      and fixed tool mesh file without offset.  See Example 2.\nIOFFSET.EQ.1:\tPerform rigid tool mesh
+      offset using the variable MST (see Figure 0-1) defined in *CONTACT_FORMING.... The blank must be
+      defined and positioned completely above or below the rigid tool to be offset.  Both part ID and
+      part SID (MSTYP) can be used in defining the MSID.  IOUTPUT must also be defined."
   - name: IOUTPUTP
     type: I
     width: 10
     position: 30
     default: none
-    desc: "Output option flag:\nIOUTPUT.EQ.1:\tOutput offset rigid tool meshes into a keyword file rigid_offset.inc,\
-      \ and terminates the simulation.\nIOUTPUT.EQ.2:\tOutput offset rigid tool meshes as well as nodes\
-      \ used to define draw beads into a keyword file rigid_offset.inc, and terminates the simulation.\
-      \  See Example 4. \nIOUTPUT.EQ.3:\tOutput checked/fixed tool as well as offset rigid tool meshes\
-      \ into two separate keyword files, rigid_offset_before.inc, and rigid_offset.inc, respectively,\
-      \ and terminates the simulation.  See Example 3. \nIOUTPUT.EQ.4:\tOutput checked/fixed tool meshes,\
-      \ offset rigid tool meshes as well as the nodes used to define draw beads into two separate keyword\
-      \ files, rigid_offset_before.inc, and rigid_offset.inc, respectively, and terminates the simulation."
+    desc: "Output option flag:\nIOUTPUT.EQ.1:\tOutput offset rigid tool meshes into a keyword file rigid_offset.inc,
+      and terminates the simulation.\nIOUTPUT.EQ.2:\tOutput offset rigid tool meshes as well as nodes
+      used to define draw beads into a keyword file rigid_offset.inc, and terminates the simulation.  See
+      Example 4. \nIOUTPUT.EQ.3:\tOutput checked/fixed tool as well as offset rigid tool meshes into two
+      separate keyword files, rigid_offset_before.inc, and rigid_offset.inc, respectively, and terminates
+      the simulation.  See Example 3. \nIOUTPUT.EQ.4:\tOutput checked/fixed tool meshes, offset rigid
+      tool meshes as well as the nodes used to define draw beads into two separate keyword files, rigid_offset_before.inc,
+      and rigid_offset.inc, respectively, and terminates the simulation."
 remarks: 'In sheet metal forming, tools are typically modelled as rigid bodies, and their meshes are prepared
   from CAD (IGES or STEP) files according to the following procedure: 1. The user imports the CAD data
   into a preprocessor, such as LS-PrePost. 2. The preprocessor automatically generates a mesh. LS-PrePost

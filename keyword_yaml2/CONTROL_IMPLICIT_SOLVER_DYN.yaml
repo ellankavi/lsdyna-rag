@@ -1,4 +1,5 @@
 keyword: '*CONTROL_IMPLICIT_SOLVER_DYN'
+category: CONTROL
 source: pydyna+manual
 purpose: These optional cards apply to implicit calculations. The linear equation solver performs the
   CPU-intensive stiffness matrix inversion (see also *CONTROL_IMPLIC- IT_GENERAL). The DYN option allows
@@ -22,12 +23,12 @@ cards:
     - '30'
     - '90'
     - '6'
-    desc: "Linear equation solver method (see Remarks below).\n\tEQ.2:\tParallel multi-frontal sparse\
-      \ solver (default)\n\tEQ.22:\titerative, CG with diagonal preconditioner\n\tEQ.23:\titerative, CG\
-      \ with SGS preconditioner\n\tEQ.24:\titerative, CG with SSOR preconditioner\n\tEQ.25:\titerative,\
-      \ CG with modified ILDLTD preconditioner\n\tEQ.26:\titerative, CG with modified ILDLTO preconditioner\
-      \ that requires extra storage\n\tEQ.30 Parallel direct/hybrid solver MUMPS \nEQ.90:\tUser Supplied\
-      \ Linear Equation Solver SMP only:\n\tEQ.6:\tBCSLIB-EXT, direct, sparse, double precision"
+    desc: "Linear equation solver method (see Remarks below).\n\tEQ.2:\tParallel multi-frontal sparse
+      solver (default)\n\tEQ.22:\titerative, CG with diagonal preconditioner\n\tEQ.23:\titerative, CG
+      with SGS preconditioner\n\tEQ.24:\titerative, CG with SSOR preconditioner\n\tEQ.25:\titerative,
+      CG with modified ILDLTD preconditioner\n\tEQ.26:\titerative, CG with modified ILDLTO preconditioner
+      that requires extra storage\n\tEQ.30 Parallel direct/hybrid solver MUMPS \nEQ.90:\tUser Supplied
+      Linear Equation Solver SMP only:\n\tEQ.6:\tBCSLIB-EXT, direct, sparse, double precision"
   - name: LPRINT
     type: I
     width: 10
@@ -38,10 +39,10 @@ cards:
     - '1'
     - '2'
     - '3'
-    desc: "Linear solver print flag controls screen and message file output (see Remarks below).\n\tEQ.0:\t\
-      no printing\n\tEQ.1:\toutput summary statistics on memory, cpu requirements\n\tEQ.2:\tmore statistics\n\
-      \tEQ.3:\teven more statistics and debug checking\n\tDuring execution, use the interactive command\
-      \ \"<ctrl-c>lprint\" to toggle this print flag between 0 and 1."
+    desc: "Linear solver print flag controls screen and message file output (see Remarks below).\n\tEQ.0:\tno
+      printing\n\tEQ.1:\toutput summary statistics on memory, cpu requirements\n\tEQ.2:\tmore statistics\n\tEQ.3:\teven
+      more statistics and debug checking\n\tDuring execution, use the interactive command \"<ctrl-c>lprint\"
+      to toggle this print flag between 0 and 1."
   - name: NEGEV
     type: I
     width: 10
@@ -50,9 +51,9 @@ cards:
     options:
     - '2'
     - '1'
-    desc: "Negative eigenvalue flag.  Selects procedure when negative eigenvalues are detected during\
-      \ stiffness matrix inversion (see Remarks below).\n\tEQ.1:\tstop, or retry step if auto step control\
-      \ is active\n\tEQ.2:\tprint warning message, try to continue (default)"
+    desc: "Negative eigenvalue flag.  Selects procedure when negative eigenvalues are detected during
+      stiffness matrix inversion (see Remarks below).\n\tEQ.1:\tstop, or retry step if auto step control
+      is active\n\tEQ.2:\tprint warning message, try to continue (default)"
   - name: ORDER
     type: I
     width: 10
@@ -63,8 +64,8 @@ cards:
     - '1'
     - '2'
     - '4'
-    desc: "Ordering option (see Remarks below)\n\tEQ.0:\tMethod set automatically by LS-DYNA\n\tEQ.1:\t\
-      MMD, Multiple Minimum Degree.\n\tEQ.2:\tMetis\n\tEQ.4:\tLSGpart."
+    desc: "Ordering option (see Remarks below)\n\tEQ.0:\tMethod set automatically by LS-DYNA\n\tEQ.1:\tMMD,
+      Multiple Minimum Degree.\n\tEQ.2:\tMetis\n\tEQ.4:\tLSGpart."
   - name: DRCM
     type: I
     width: 10
@@ -75,20 +76,20 @@ cards:
     - '1'
     - '2'
     - '3'
-    desc: "Drilling rotation constraint method for shells (see Remarks below).\n\tEQ.1:\tadd drilling\
-      \ stiffness (old Version 970 method)\n\tEQ.2:\tsame as 4 below\n\tEQ.3:\tadd no drilling stiffness\n\
-      \tEQ.4:\tadd drilling stiffness (improved method) (default)."
+    desc: "Drilling rotation constraint method for shells (see Remarks below).\n\tEQ.1:\tadd drilling
+      stiffness (old Version 970 method)\n\tEQ.2:\tsame as 4 below\n\tEQ.3:\tadd no drilling stiffness\n\tEQ.4:\tadd
+      drilling stiffness (improved method) (default)."
   - name: DRCPRM
     type: F
     width: 10
     position: 50
     default: none
-    desc: "Drilling rotation constraint parameter for shells. This parameter scales the drilling stiffness.\
-      \  \nFor the old method (DRCM = 1) the default value of DRCPRM is 1.0 for linear analysis, \n100.0\
-      \ for nonlinear implicit analysis, and either 1.E-12 or 1.E-8 for eigenvalue analysis depending\
-      \ on the shell element type.  \nFor eigenvalue analysis, the input value for DRCPRM is ignored.\
-      \  For the improved method (default, DRCM = 4), \nthe default value of DRCPRM is as described above\
-      \ for the old method except default DRCPRM is 1.0 for nonlinear implicit analysis."
+    desc: "Drilling rotation constraint parameter for shells. This parameter scales the drilling stiffness.
+      \ \nFor the old method (DRCM = 1) the default value of DRCPRM is 1.0 for linear analysis, \n100.0
+      for nonlinear implicit analysis, and either 1.E-12 or 1.E-8 for eigenvalue analysis depending on
+      the shell element type.  \nFor eigenvalue analysis, the input value for DRCPRM is ignored.  For
+      the improved method (default, DRCM = 4), \nthe default value of DRCPRM is as described above for
+      the old method except default DRCPRM is 1.0 for nonlinear implicit analysis."
   - name: AUTOSPC
     type: I
     width: 10
@@ -97,18 +98,18 @@ cards:
     options:
     - '1'
     - '2'
-    desc: "Automatic Constraint Scan flag\n\tEQ.1:\tscan the assembled stiffness matrix looking for unconstrained,\
-      \ unattached degrees of freedom. \n Generate additional constraints as necessary to avoid negative\
-      \ eigenvalues.\n\tEQ.2:\tdo not add constraints."
+    desc: "Automatic Constraint Scan flag\n\tEQ.1:\tscan the assembled stiffness matrix looking for unconstrained,
+      unattached degrees of freedom. \n Generate additional constraints as necessary to avoid negative
+      eigenvalues.\n\tEQ.2:\tdo not add constraints."
   - name: AUTOTOL
     type: F
     width: 10
     position: 70
     default: none
-    desc: "AUTOSPC tolerance.  The test for singularity is the ratio of the smallest singular value and\
-      \ the largest singular value.  \nIf this ratio is less than AUTOTOL, then the triple of columns\
-      \ is declared singular and a constraint is generated.  \nDefault values in single and double precision\
-      \ are 1e-4 and 10e-8, respectively."
+    desc: "AUTOSPC tolerance.  The test for singularity is the ratio of the smallest singular value and
+      the largest singular value.  \nIf this ratio is less than AUTOTOL, then the triple of columns is
+      declared singular and a constraint is generated.  \nDefault values in single and double precision
+      are 1e-4 and 10e-8, respectively."
 - card: '2'
   fields:
   - name: LCPACK
@@ -119,28 +120,28 @@ cards:
     options:
     - '2'
     - '3'
-    desc: "Matrix assembly package:\n\tEQ.2:\tDefault.\n\tEQ.3:\tSame as 2, but incorporates a non-symmetric\
-      \ linear solver; see Remarks below"
+    desc: "Matrix assembly package:\n\tEQ.2:\tDefault.\n\tEQ.3:\tSame as 2, but incorporates a non-symmetric
+      linear solver; see Remarks below"
   - name: MTXDMP
     type: I
     width: 10
     position: 10
     default: '0'
-    desc: "Matrix and right-hand-side dumping.  LS-DYNA has the option of dumping the globally assembled\
-      \ stiffness matrix and right-hand-side vectors files in Harwell-Boeing sparse matrix format. \n\
-      \ Such output may be useful for comparing to other linear equation solution packages.\n\tEQ.0:\t\
-      No dumping\n\tGT.0:\tDump all matrices and right-hand-side vectors every MTXDMP time steps.  \n\
-      Output is written as ASCII text and the involved filenames are of the following form:\tK_xxxx_yyy.mtx.rb\n\
-      \t\tThis file contains the stiffness matrix at step xxxx, iteration yyy.\t\tM_xxxx_yyy.mtx.rb\n\t\
-      \tThis file contains the mass matrix at step xxxx, iteration yyy.  Only for eigenvalue analysis.\t\
-      \tW_xxxx_yyy.mtx.rb\n\t\tThis file contains the damping matrix at step xxxx, iteration yyy.  Only\
-      \ for simulations with damping. K_xxxx_yyy_zzz.rhs.rb\n\t\tThis file contains the right hand side\
-      \ at step xxxx, iteration yyy, where yyyis the iteration at which a stiffness matrix is formed;\
-      \ and zzz is the cumulative iteration number for the step. \n The values of yyy and zzz don’t always\
-      \ coincide because the stiffness matrix is not necessarily reformed every iteration. Node_Data_xxxx_yyy\n\
-      \t\tThis file maps stiffness matrix to nodes and provides nodal coordinates.\n\t\tLT.0:\tLike positive\
-      \ values of MTXDMP but dumped data is binary.\n\t\tEQ.|9999|:\tSimulation is terminated after dumping\
-      \ matrices and right hand side prior to factorization"
+    desc: "Matrix and right-hand-side dumping.  LS-DYNA has the option of dumping the globally assembled
+      stiffness matrix and right-hand-side vectors files in Harwell-Boeing sparse matrix format. \n Such
+      output may be useful for comparing to other linear equation solution packages.\n\tEQ.0:\tNo dumping\n\tGT.0:\tDump
+      all matrices and right-hand-side vectors every MTXDMP time steps.  \nOutput is written as ASCII
+      text and the involved filenames are of the following form:\tK_xxxx_yyy.mtx.rb\n\t\tThis file contains
+      the stiffness matrix at step xxxx, iteration yyy.\t\tM_xxxx_yyy.mtx.rb\n\t\tThis file contains the
+      mass matrix at step xxxx, iteration yyy.  Only for eigenvalue analysis.\t\tW_xxxx_yyy.mtx.rb\n\t\tThis
+      file contains the damping matrix at step xxxx, iteration yyy.  Only for simulations with damping.
+      K_xxxx_yyy_zzz.rhs.rb\n\t\tThis file contains the right hand side at step xxxx, iteration yyy, where
+      yyyis the iteration at which a stiffness matrix is formed; and zzz is the cumulative iteration number
+      for the step. \n The values of yyy and zzz don’t always coincide because the stiffness matrix is
+      not necessarily reformed every iteration. Node_Data_xxxx_yyy\n\t\tThis file maps stiffness matrix
+      to nodes and provides nodal coordinates.\n\t\tLT.0:\tLike positive values of MTXDMP but dumped data
+      is binary.\n\t\tEQ.|9999|:\tSimulation is terminated after dumping matrices and right hand side
+      prior to factorization"
   - name: IPARM1
     type: I
     width: 10
@@ -185,25 +186,25 @@ cards:
     width: 10
     position: 0
     default: '0'
-    desc: "Flag for dumping elemental stiffness and mass matrices:\n\tEQ.0:\tNo dumping\n\tGT.0:\tDump\
-      \ all elemental matrices every EMXDMP time steps. \n Output is written as ASCII text and the involved\
-      \ filenames are of the following form: ElmStfMtx_xxxx_yyy\n\t\tThis file contains the elemental\
-      \ stiffness matrix at step xxxx, iteration yyy. ElmMssMtx_xxxx_yyy\n\t\tThis file contains the elemental\
-      \ mass matrix at step xxxx, iteration yyy.\n\t\tLT.0:\tLike positive values of MTXDMP but dumped\
-      \ data is binary.\n\t\tEQ.|9999|:\tSimulation is terminated after dumping matrices and right hand\
-      \ side prior to factorization"
+    desc: "Flag for dumping elemental stiffness and mass matrices:\n\tEQ.0:\tNo dumping\n\tGT.0:\tDump
+      all elemental matrices every EMXDMP time steps. \n Output is written as ASCII text and the involved
+      filenames are of the following form: ElmStfMtx_xxxx_yyy\n\t\tThis file contains the elemental stiffness
+      matrix at step xxxx, iteration yyy. ElmMssMtx_xxxx_yyy\n\t\tThis file contains the elemental mass
+      matrix at step xxxx, iteration yyy.\n\t\tLT.0:\tLike positive values of MTXDMP but dumped data is
+      binary.\n\t\tEQ.|9999|:\tSimulation is terminated after dumping matrices and right hand side prior
+      to factorization"
   - name: RDCMEM
     type: F
     width: 10
     position: 10
     default: '0.85'
-    desc: "Starting with LS-DYNA R11, the memory for linear algebra has been moved from static memory\
-      \ allocation to dynamic memory allocation.\n  For implicit applications we have found that some\
-      \ operating systems are not “robust” when queried about how much dynamic memory is free.\n  This\
-      \ factor caps the amount of dynamic memory requested for linear algebra applications to RDCMEM times\
-      \ the amount that the operating system declares available. \n 0.85 seems to work well for most systems.\
-      \ If you are using a workstation and starting up other applications while running LS-DYNA, you may\
-      \ need to use a number like 0.50"
+    desc: "Starting with LS-DYNA R11, the memory for linear algebra has been moved from static memory
+      allocation to dynamic memory allocation.\n  For implicit applications we have found that some operating
+      systems are not “robust” when queried about how much dynamic memory is free.\n  This factor caps
+      the amount of dynamic memory requested for linear algebra applications to RDCMEM times the amount
+      that the operating system declares available. \n 0.85 seems to work well for most systems. If you
+      are using a workstation and starting up other applications while running LS-DYNA, you may need to
+      use a number like 0.50"
   - name: ABSMEM
     type: F
     width: 10

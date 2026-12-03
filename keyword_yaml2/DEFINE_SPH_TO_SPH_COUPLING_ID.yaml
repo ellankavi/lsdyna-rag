@@ -1,6 +1,12 @@
 keyword: '*DEFINE_SPH_TO_SPH_COUPLING_ID'
+category: DEFINE
 source: pydyna
-purpose: ''
+purpose: 'Define a penalty-based, node-to-node contact for particles of SPH parts. Note that this contact
+  type is an alternative to inter-part particle interaction by "particle approximation;" see the field
+  CONT in *CONTROL_SPH and the INTERACTION option of *SECTION_SPH. Card Sets: Each set consists of a Card
+  1 and may include an additional Card 2. Unless the card following Card 1 contains an "&" in its first
+  column, the optional card is not read. Provide as many sets as necessary. This input terminates at the
+  next keyword ("*") card.'
 cards:
 - card: '1'
   fields:
@@ -85,3 +91,4 @@ cards:
       based on the nodal mass and the global time step size.'
 remarks: ''
 related: []
+purpose_inherited_from: '*DEFINE_SPH_TO_SPH_COUPLING'

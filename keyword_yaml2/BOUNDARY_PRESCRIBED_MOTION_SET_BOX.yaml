@@ -1,4 +1,5 @@
 keyword: '*BOUNDARY_PRESCRIBED_MOTION_SET_BOX'
+category: BOUNDARY
 source: pydyna+manual
 purpose: Define an imposed nodal motion (velocity, acceleration, or displacement) on a node or a set of
   nodes. Velocities and displacements can also be imposed on rigid bodies. If the local option is active,
@@ -43,23 +44,22 @@ cards:
     - '11'
     - '-11'
     - '12'
-    desc: "Applicable degrees-of-freedom:\nEQ.0: Not valid, please use any of the other available options,\n\
-      EQ.1: x-translational DOF,\nEQ.2: y-translational DOF,\nEQ.3: z-translational DOF,\nEQ.4: translational\
-      \ motion only in direction given by the VID. Movement on plane normal to the vector is permitted,\n\
-      EQ.-4: Same as 4, except translation on the plane normal to the vector is NOT permitted,\nEQ.5:\
-      \ x-rotational DOF,\nEQ.6: y-rotational DOF,\nEQ.7: z-rotational DOF,\nEQ.8: rotational motion about\
-      \ an axis which is passing through the center-of-gravity of the node, node set, or rigid body and\
-      \ is parallel to vector VID.  Rotation about the normal axes is permitted,\nEQ.-8:rotational motion\
-      \ about an axis which is passing through the center-of-gravity of the node or node set and is parallel\
-      \ to vector VID.  Rotation about the normal axes is not permitted.  This option does not apply to\
-      \ rigid bodies.,\nEQ.9: y/z DOF for node rotating about the x-axis at location (OFFSET1,OFFSET2)\
-      \ in the yz-plane, point (y,z). Radial motion is NOT permitted,\nEQ.-9: Same as 9, except radial\
-      \ motion is permitted,\nEQ.10: z/x DOF for node rotating about the y-axis at location (OFFSET1,OFFSET2)\
-      \ in the zx-plane, point(z,x). Radial motion is NOT permitted,\nEQ.-10:Same as  10, except radial\
-      \ motion is permitted,\nEQ.11: x/y DOF for node rotating about the z-axis at location (OFFSET1,OFFSET2)\
-      \ in the xy-plane, point (x,y). Radial motion is NOT permitted,\nEQ.-11: Same as 11, except radial\
-      \ motion is permitted.\nEQ.12:\tTranslational motion in direction given by the normals to the segments.\
-      \  Applicable to SET_‌SEGMENT option only"
+    desc: "Applicable degrees-of-freedom:\nEQ.0: Not valid, please use any of the other available options,\nEQ.1:
+      x-translational DOF,\nEQ.2: y-translational DOF,\nEQ.3: z-translational DOF,\nEQ.4: translational
+      motion only in direction given by the VID. Movement on plane normal to the vector is permitted,\nEQ.-4:
+      Same as 4, except translation on the plane normal to the vector is NOT permitted,\nEQ.5: x-rotational
+      DOF,\nEQ.6: y-rotational DOF,\nEQ.7: z-rotational DOF,\nEQ.8: rotational motion about an axis which
+      is passing through the center-of-gravity of the node, node set, or rigid body and is parallel to
+      vector VID.  Rotation about the normal axes is permitted,\nEQ.-8:rotational motion about an axis
+      which is passing through the center-of-gravity of the node or node set and is parallel to vector
+      VID.  Rotation about the normal axes is not permitted.  This option does not apply to rigid bodies.,\nEQ.9:
+      y/z DOF for node rotating about the x-axis at location (OFFSET1,OFFSET2) in the yz-plane, point
+      (y,z). Radial motion is NOT permitted,\nEQ.-9: Same as 9, except radial motion is permitted,\nEQ.10:
+      z/x DOF for node rotating about the y-axis at location (OFFSET1,OFFSET2) in the zx-plane, point(z,x).
+      Radial motion is NOT permitted,\nEQ.-10:Same as  10, except radial motion is permitted,\nEQ.11:
+      x/y DOF for node rotating about the z-axis at location (OFFSET1,OFFSET2) in the xy-plane, point
+      (x,y). Radial motion is NOT permitted,\nEQ.-11: Same as 11, except radial motion is permitted.\nEQ.12:\tTranslational
+      motion in direction given by the normals to the segments.  Applicable to SET_‌SEGMENT option only"
   - name: VAD
     type: I
     width: 10
@@ -71,9 +71,9 @@ cards:
     - '2'
     - '3'
     - '4'
-    desc: "Velocity/Acceleration/Displacement flag:\nEQ.0: velocity(rigid bodies and nodes),\nEQ.1: acceleration(nodes\
-      \ only),\nEQ.2: displacement(rigid bodies and nodes).\nEQ.3: velocity versus displacement(rigid\
-      \ bodies), \nEQ.4: relative displacement(rigid bodies only)"
+    desc: "Velocity/Acceleration/Displacement flag:\nEQ.0: velocity(rigid bodies and nodes),\nEQ.1: acceleration(nodes
+      only),\nEQ.2: displacement(rigid bodies and nodes).\nEQ.3: velocity versus displacement(rigid bodies),
+      \nEQ.4: relative displacement(rigid bodies only)"
   - name: LCID
     type: I
     width: 10
@@ -116,8 +116,8 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "A box ID defining a box region in space in which the constraint is activated. Only the nodes\
-      \ falling inside the box will be applied the\tprescribed motion."
+    desc: "A box ID defining a box region in space in which the constraint is activated. Only the nodes
+      falling inside the box will be applied the\tprescribed motion."
     link: '*DEFINE_BOX'
   - name: TOFFSET
     type: I
@@ -127,21 +127,21 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Time offset flag for the SET_BOX option:\n\tEQ.1: the time value of the load curve, LCID, will\
-      \ be offset by the\n\ttime when the node enters the box,\n\tEQ.0: no time offset is applied to LCID"
+    desc: "Time offset flag for the SET_BOX option:\n\tEQ.1: the time value of the load curve, LCID, will
+      be offset by the\n\ttime when the node enters the box,\n\tEQ.0: no time offset is applied to LCID"
   - name: LCBCHK
     type: I
     width: 10
     position: 20
     default: '0'
-    desc: "Optional load curve allowing more flexible and efficient use of SET_BOX option. Instead of\
-      \ performing box-check at every time\n\tstep, discrete box-check times could be given as x-values\
-      \ of LCBCHK. LCBCHKs y-values specify corresponding death times.\n\tFor example, a curve with points\
-      \ (20, 30) and (50, 70) will result in two box checks. The first will occur at 20, and the prescribed\
-      \ motion\n\twill be active from 20 to 30. The second will occur at 50, and the prescribed motion\
-      \ will be active from 50 to 70. A y-value of  0 \n\tmeans the prescribed motion will stay active\
-      \ until next box-check. For example, an additional 3 rd point of (90, 0) will lead to another\n\t\
-      box-check at 90, and the prescribed motion will be active from 90 until the end of the simulation.."
+    desc: "Optional load curve allowing more flexible and efficient use of SET_BOX option. Instead of
+      performing box-check at every time\n\tstep, discrete box-check times could be given as x-values
+      of LCBCHK. LCBCHKs y-values specify corresponding death times.\n\tFor example, a curve with points
+      (20, 30) and (50, 70) will result in two box checks. The first will occur at 20, and the prescribed
+      motion\n\twill be active from 20 to 30. The second will occur at 50, and the prescribed motion will
+      be active from 50 to 70. A y-value of  0 \n\tmeans the prescribed motion will stay active until
+      next box-check. For example, an additional 3 rd point of (90, 0) will lead to another\n\tbox-check
+      at 90, and the prescribed motion will be active from 90 until the end of the simulation.."
 - card: '3'
   fields:
   - name: OFFSET1

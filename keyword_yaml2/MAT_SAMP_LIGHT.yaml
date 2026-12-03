@@ -1,4 +1,5 @@
 keyword: '*MAT_SAMP_LIGHT'
+category: MAT
 source: pydyna+manual
 purpose: 'This is a slimmed-down form of Material Type 187. In contrast to the original SAMP-1 the options
   here are limited to rate independent or rate dependent flow in tension and compression as well as constant
@@ -69,24 +70,24 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Load curve or table ID giving the yield stress as a function of plastic strain.\n   These curves\
-      \ should be obtained from quasi-static and (optionally) dynamic uniaxial tensile tests.\n  This\
-      \ input is mandatory.  If LCID-T is a table ID, the table values are effective strain rates\n, and\
-      \ a curve of yield stress versus plastic strain must be given for each of those strain rates.\n\
-      \  If the first value in the table is negative, LS-DYNA assumes that all the table values represent\
-      \ the natural logarithm of effective strain rate.\n When the highest effective strain rate is several\
-      \ orders of magnitude greater than the lowest strain rate,\n it is recommended that the natural\
-      \ log of strain rate be input in the table."
+    desc: "Load curve or table ID giving the yield stress as a function of plastic strain.\n   These curves
+      should be obtained from quasi-static and (optionally) dynamic uniaxial tensile tests.\n  This input
+      is mandatory.  If LCID-T is a table ID, the table values are effective strain rates\n, and a curve
+      of yield stress versus plastic strain must be given for each of those strain rates.\n  If the first
+      value in the table is negative, LS-DYNA assumes that all the table values represent the natural
+      logarithm of effective strain rate.\n When the highest effective strain rate is several orders of
+      magnitude greater than the lowest strain rate,\n it is recommended that the natural log of strain
+      rate be input in the table."
     link: '*DEFINE_CURVE'
   - name: LCID_C
     type: I
     width: 10
     position: 10
     default: '0'
-    desc: "Optional load curve (or table) ID giving the yield stress as a function of plastic strain (and\
-      \ strain rate).\n  This curve (or table) should be obtained from uniaxial compression tests.\n If\
-      \ LCID-C is defined as a curve and LCID-T given as a table, then the rate dependence from the tension\
-      \ table is adopted in compression as well"
+    desc: "Optional load curve (or table) ID giving the yield stress as a function of plastic strain (and
+      strain rate).\n  This curve (or table) should be obtained from uniaxial compression tests.\n If
+      LCID-C is defined as a curve and LCID-T given as a table, then the rate dependence from the tension
+      table is adopted in compression as well"
     link: '*DEFINE_CURVE'
   - name: CTFLG
     type: I
@@ -96,10 +97,10 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Curve treatment flag (for LCID-T, LCID-C, and LCID-\nEQ.0:\tRediscretized curves are used(default).We\
-      \ recommend usingIt is recommended to use this option together with an appropriate value of LCINT\
-      \ for accurate resolution of the curves(see * DEFINE_CURVE and *CONTROL_SOLUTION).\nEQ.1 : Original\
-      \ curve values from the input are used."
+    desc: "Curve treatment flag (for LCID-T, LCID-C, and LCID-\nEQ.0:\tRediscretized curves are used(default).We
+      recommend usingIt is recommended to use this option together with an appropriate value of LCINT
+      for accurate resolution of the curves(see * DEFINE_CURVE and *CONTROL_SOLUTION).\nEQ.1 : Original
+      curve values from the input are used."
   - name: RATEOP
     type: I
     width: 10
@@ -108,9 +109,9 @@ cards:
     options:
     - '0'
     - '2'
-    desc: "Calculation of effective strain rate option:\nEQ.0:\tOriginal method for calculating the effective\
-      \ strain rate\nEQ.2 : Improved method for calculating the effective strain rate.This method gives\
-      \ a slightly closer match to* MAT_SAMP - 1 and is thus recommended"
+    desc: "Calculation of effective strain rate option:\nEQ.0:\tOriginal method for calculating the effective
+      strain rate\nEQ.2 : Improved method for calculating the effective strain rate.This method gives
+      a slightly closer match to* MAT_SAMP - 1 and is thus recommended"
   - name: NUEP
     type: F
     width: 10
@@ -123,10 +124,10 @@ cards:
     width: 10
     position: 50
     default: '0'
-    desc: "Load curve ID giving the plastic Poisson's ratio as a function of an equivalent plastic strain\
-      \ measure during uniaxial tensile and uniaxial compressive testing.The plastic strain measure on\
-      \ the abscissa is negative for compression and positive for tension.\n It is important to cover\
-      \ both tension and compression.  If LCID-P is given, NUEP is ignored"
+    desc: "Load curve ID giving the plastic Poisson's ratio as a function of an equivalent plastic strain
+      measure during uniaxial tensile and uniaxial compressive testing.The plastic strain measure on the
+      abscissa is negative for compression and positive for tension.\n It is important to cover both tension
+      and compression.  If LCID-P is given, NUEP is ignored"
     link: '*DEFINE_CURVE'
   - name: RFILTF
     type: F

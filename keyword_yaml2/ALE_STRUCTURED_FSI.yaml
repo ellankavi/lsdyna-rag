@@ -1,4 +1,5 @@
 keyword: '*ALE_STRUCTURED_FSI'
+category: ALE
 source: pydyna+manual
 purpose: Perform Fluid-Structure Interaction (FSI) between Lagrangian structures modeled by shell/solids
   and ALE multi-material fluids using a structured ALE mesh (*ALE_STRUCTURED_MESH).
@@ -42,8 +43,8 @@ cards:
     - '0'
     - '1'
     - '2'
-    desc: "Set type of LSTRSID:\n\tEQ.0:\tpart set ID (PSID).\n\tEQ.1:\tpart ID (PID).\n\tEQ.2:\tsegment\
-      \ set ID (SGSID)."
+    desc: "Set type of LSTRSID:\n\tEQ.0:\tpart set ID (PSID).\n\tEQ.1:\tpart ID (PID).\n\tEQ.2:\tsegment
+      set ID (SGSID)."
   - name: ALESTYP
     type: I
     width: 10
@@ -76,8 +77,8 @@ cards:
     width: 10
     position: 70
     default: none
-    desc: "Which Multi-material(s) to be coupled (Remark 1):\n\tEQ.0:\tcouple with all multi-material\
-      \ groups,\n\tEQ.-N:\t-N is the ID of *SET_MULTI-MATERIAL_GROUP."
+    desc: "Which Multi-material(s) to be coupled (Remark 1):\n\tEQ.0:\tcouple with all multi-material
+      groups,\n\tEQ.-N:\t-N is the ID of *SET_MULTI-MATERIAL_GROUP."
 - card: '3'
   fields:
   - name: START
@@ -97,20 +98,19 @@ cards:
     width: 10
     position: 20
     default: '0.1'
-    desc: "Penalty factor. PFAC is a scale factor for scaling the estimated stiffness of the interacting(coupling)\
-      \ system.It is used to compute the coupling forces to be distributed on the Lagrangian and ALE parts.\n\
-      \ GT.0:Fraction of estimated critical stiffness.\n LT.1:PFAC must be an integer, and PFAC is a load\
-      \ curve ID. The curve defines the coupling pressure on the axis as a function of the penetration\
-      \ along the axis."
+    desc: "Penalty factor. PFAC is a scale factor for scaling the estimated stiffness of the interacting(coupling)
+      system.It is used to compute the coupling forces to be distributed on the Lagrangian and ALE parts.\n
+      GT.0:Fraction of estimated critical stiffness.\n LT.1:PFAC must be an integer, and PFAC is a load
+      curve ID. The curve defines the coupling pressure on the axis as a function of the penetration along
+      the axis."
   - name: FRIC
     type: F/I
     width: 10
     position: 30
     default: '0.0'
-    desc: "Friction Coefficient.  Friction force is evaluated as normal force multiplied by friction coefficient.\n\
-      GT.0:\tConstant friction coefficient\nEQ. - N : Variable friction coefficient; defined by a TABLE\
-      \ ID = N.The table is to look up the friction coefficient value given a pair of(coupling pressure,\
-      \ relative velocity).."
+    desc: "Friction Coefficient.  Friction force is evaluated as normal force multiplied by friction coefficient.\nGT.0:\tConstant
+      friction coefficient\nEQ. - N : Variable friction coefficient; defined by a TABLE ID = N.The table
+      is to look up the friction coefficient value given a pair of(coupling pressure, relative velocity).."
   - name: '-'
     type: I
     width: 10
@@ -125,9 +125,9 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "A Lagrangian segment will couple to fluid on only one side of the segment.The assump tion is\
-      \ segment normal points to f luids to be coupl ed. If that is not the case , set flip to 1.\n EQ.0:N\
-      \ o action.\n EQ.1:Flip the segment normal so it points to fluids to be coupled."
+    desc: "A Lagrangian segment will couple to fluid on only one side of the segment.The assump tion is
+      segment normal points to f luids to be coupl ed. If that is not the case , set flip to 1.\n EQ.0:N
+      o action.\n EQ.1:Flip the segment normal so it points to fluids to be coupled."
 remarks: 1. Multi-Material Coupling Option. MCOUP is used to specify which ALE multi-materials are to
   be coupled. In a typical simulation we want to prevent some fluid(s) on one side of structure from penetrating
   through to the other side. In this case, we would pick the AMMGs on one side and list them under * SET_MULTI-MATERIAL_GROUP

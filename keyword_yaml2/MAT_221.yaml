@@ -1,4 +1,5 @@
 keyword: '*MAT_221'
+category: MAT
 source: pydyna+manual
 purpose: ''
 cards:
@@ -83,24 +84,24 @@ cards:
     width: 10
     position: 40
     default: none
-    desc: "Material axes option (see MAT_OPTIONTROPIC_ELASTIC, particularly the Material Directions section,\
-      \ for details):\nEQ.0.0:\tLocally orthotropic with material axes determined by element nodes 1,\
-      \ 2,and 4, as with* DEFINE_COORDINATE_NODES.\nEQ.1.0 : Locally orthotropic with material axes determined\
-      \ by a point, P, in spaceand the global location of the element center; this is the a - direction.This\
-      \ option is for solid elements only.\nEQ.2.0:\tGlobally orthotropic with material axes determined\
-      \ by vectors defined below, as with* DEFINE_COORDINATE_VECTOR\nEQ.3.0 : Locally orthotropic material\
-      \ axes determined by a vector v and the normal vector to the plane of the element.The plane of a\
-      \ solid element is the midsurface between the inner surface and outer surface defined by the first\
-      \ four nodes and the last four nodes of the connectivity of the element, respectively.Thus, for\
-      \ solid elements, AOPT = 3 is only available for hexahedrons.a is determined by taking the cross\
-      \ product of v with the normal vector, b is determined by taking the cross product of the normal\
-      \ vector with a,and c is the normal vector.Then aand b are rotated about c by an angle BETA.BETA\
-      \ may be set in the keyword input for the element or in the input for this keyword.Note that for\
-      \ solids, the material axes may be switched depending on the choice of MACF.The switch may occur\
-      \ before or after applying BETA depending on the value of MACF.\nEQ.4.0 : Locally orthotropic in\
-      \ a cylindrical coordinate system with the material axes determined by a vector v,and an originating\
-      \ point, P, which define the centerline axis.This option is for solid elements only.\nLT.0.0 : The\
-      \ absolute value of AOPT is a coordinate system ID number(CID on * DEFINE_COORDINATE_OPTION)"
+    desc: "Material axes option (see MAT_OPTIONTROPIC_ELASTIC, particularly the Material Directions section,
+      for details):\nEQ.0.0:\tLocally orthotropic with material axes determined by element nodes 1, 2,and
+      4, as with* DEFINE_COORDINATE_NODES.\nEQ.1.0 : Locally orthotropic with material axes determined
+      by a point, P, in spaceand the global location of the element center; this is the a - direction.This
+      option is for solid elements only.\nEQ.2.0:\tGlobally orthotropic with material axes determined
+      by vectors defined below, as with* DEFINE_COORDINATE_VECTOR\nEQ.3.0 : Locally orthotropic material
+      axes determined by a vector v and the normal vector to the plane of the element.The plane of a solid
+      element is the midsurface between the inner surface and outer surface defined by the first four
+      nodes and the last four nodes of the connectivity of the element, respectively.Thus, for solid elements,
+      AOPT = 3 is only available for hexahedrons.a is determined by taking the cross product of v with
+      the normal vector, b is determined by taking the cross product of the normal vector with a,and c
+      is the normal vector.Then aand b are rotated about c by an angle BETA.BETA may be set in the keyword
+      input for the element or in the input for this keyword.Note that for solids, the material axes may
+      be switched depending on the choice of MACF.The switch may occur before or after applying BETA depending
+      on the value of MACF.\nEQ.4.0 : Locally orthotropic in a cylindrical coordinate system with the
+      material axes determined by a vector v,and an originating point, P, which define the centerline
+      axis.This option is for solid elements only.\nLT.0.0 : The absolute value of AOPT is a coordinate
+      system ID number(CID on * DEFINE_COORDINATE_OPTION)"
   - name: MACF
     type: I
     width: 10
@@ -114,15 +115,15 @@ cards:
     - '-2'
     - '-3'
     - '-4'
-    desc: "Material axes change flag for solid elements:\nEQ. - 4:\tSwitch material axes b and c before\
-      \ BETA rotation\nEQ. - 3 : Switch material axes a and c before BETA rotation\nEQ. - 2 : Switch material\
-      \ axes a and b before BETA rotation\nEQ.1 : No change, default\nEQ.2 : Switch material axes a and\
-      \ b after BETA rotation\nEQ.3 : Switch material axes a and c after BETA rotation\nEQ.4 : Switch\
-      \ material axes b and c after BETA rotation\nFigure Error!Reference source not found.indicates when\
-      \ LS - DYNA applies MACF during the process to obtain the final material axes.If BETA on * ELEMENT_SOLID_{OPTION}\
-      \ is defined, then that BETA is used for the rotation for all AOPT options.Otherwise, if AOPT =\
-      \ 3, the BETA input on Card 4 rotates the axes.For all other values of AOPT, the material axes will\
-      \ be switched as specified by MACF, but no BETA rotation will be performed."
+    desc: "Material axes change flag for solid elements:\nEQ. - 4:\tSwitch material axes b and c before
+      BETA rotation\nEQ. - 3 : Switch material axes a and c before BETA rotation\nEQ. - 2 : Switch material
+      axes a and b before BETA rotation\nEQ.1 : No change, default\nEQ.2 : Switch material axes a and
+      b after BETA rotation\nEQ.3 : Switch material axes a and c after BETA rotation\nEQ.4 : Switch material
+      axes b and c after BETA rotation\nFigure Error!Reference source not found.indicates when LS - DYNA
+      applies MACF during the process to obtain the final material axes.If BETA on * ELEMENT_SOLID_{OPTION}
+      is defined, then that BETA is used for the rotation for all AOPT options.Otherwise, if AOPT = 3,
+      the BETA input on Card 4 rotates the axes.For all other values of AOPT, the material axes will be
+      switched as specified by MACF, but no BETA rotation will be performed."
 - card: '3'
   fields:
   - name: XP
@@ -223,21 +224,20 @@ cards:
     - '7'
     - '8'
     - '9'
-    desc: "Failure and erosion flag:\n\tEQ. 0: No failure (default)\n\tEQ. 1: Failure as soon as one failure\
-      \ criterion is reached in all\n\tintegration points\n\tEQ. 2: Failure as soon as one failure criterion\
-      \ is reached in at least\n\tone integration point\n\tEQ. 3: Failure as soon as a tension or compression\
-      \ failure criterion\n\tin the a-direction is reached for one integration point\n\tEQ. 4: Failure\
-      \ as soon as a tension or compression failure criterion\n\tin the b-direction is reached for one\
-      \ integration point\n\tEQ. 5: Failure as soon as a tension or compression failure criterion\n\t\
-      in the c-direction is reached for one integration point\n\tEQ. 6: Failure as soon as tension or\
-      \ compression failure criteria in\n\tboth the a- and b-directions are reached at a single integration\n\
-      \tpoint or at 2 different integration points\n\tEQ. 7: Failure as soon as tension or compression\
-      \ failure criteria in\n\tboth the b- and c-directions are reached at a single integration\n\tpoint\
-      \ or at 2 different integration points\n\tEQ. 8: Failure as soon as tension or compression failure\
-      \ criteria in\n\tboth the a- and c-directions are reached at a single integration\n\tpoint or at\
-      \ 2 different integration points\n\tEQ. 9: Failure as soon as tension or compression failure criteria\
-      \ in\n\tthe 3 directions are reached at a single integration point or at\n\tdifferent integration\
-      \ points."
+    desc: "Failure and erosion flag:\n\tEQ. 0: No failure (default)\n\tEQ. 1: Failure as soon as one failure
+      criterion is reached in all\n\tintegration points\n\tEQ. 2: Failure as soon as one failure criterion
+      is reached in at least\n\tone integration point\n\tEQ. 3: Failure as soon as a tension or compression
+      failure criterion\n\tin the a-direction is reached for one integration point\n\tEQ. 4: Failure as
+      soon as a tension or compression failure criterion\n\tin the b-direction is reached for one integration
+      point\n\tEQ. 5: Failure as soon as a tension or compression failure criterion\n\tin the c-direction
+      is reached for one integration point\n\tEQ. 6: Failure as soon as tension or compression failure
+      criteria in\n\tboth the a- and b-directions are reached at a single integration\n\tpoint or at 2
+      different integration points\n\tEQ. 7: Failure as soon as tension or compression failure criteria
+      in\n\tboth the b- and c-directions are reached at a single integration\n\tpoint or at 2 different
+      integration points\n\tEQ. 8: Failure as soon as tension or compression failure criteria in\n\tboth
+      the a- and c-directions are reached at a single integration\n\tpoint or at 2 different integration
+      points\n\tEQ. 9: Failure as soon as tension or compression failure criteria in\n\tthe 3 directions
+      are reached at a single integration point or at\n\tdifferent integration points."
   - name: NDAM
     type: I
     width: 10
@@ -247,8 +247,8 @@ cards:
     - '0'
     - '1'
     - '2'
-    desc: "Damage flag:\n\tEQ. 0: No damage (default)\n\tEQ. 1: Damage in tension only (null for compression)\n\
-      \tEQ. 2: Damage in tension and compression."
+    desc: "Damage flag:\n\tEQ. 0: No damage (default)\n\tEQ. 1: Damage in tension only (null for compression)\n\tEQ.
+      2: Damage in tension and compression."
   - name: EPS1TF
     type: F
     width: 10

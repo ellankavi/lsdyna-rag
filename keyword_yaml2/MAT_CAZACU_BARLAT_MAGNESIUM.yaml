@@ -1,4 +1,5 @@
 keyword: '*MAT_CAZACU_BARLAT_MAGNESIUM'
+category: MAT
 source: pydyna+manual
 purpose: ''
 cards:
@@ -215,8 +216,8 @@ cards:
     width: 10
     position: 70
     default: none
-    desc: "Material parameter (see card 5 pos.8) \nFIT.EQ.1.0 or EQ.2.0: yield stress for the balanced\
-      \ biaxial tension test \nFIT.EQ.0.0: material parameter c44"
+    desc: "Material parameter (see card 5 pos.8) \nFIT.EQ.1.0 or EQ.2.0: yield stress for the balanced
+      biaxial tension test \nFIT.EQ.0.0: material parameter c44"
 - card: '4'
   fields:
   - name: 'XP '
@@ -308,14 +309,14 @@ cards:
     - '0.1'
     - '1.0'
     - '2.0'
-    desc: "Flag for parameter identification algorithm: \nEQ.0.0: No parameter identification routine\
-      \ is used. The variables K, C11, C22, C33, C44, C12, C13 and C23 are interpreted as material parameters.\
-      \ \nEQ.1.0: Parameter fit is used. The variables C11, C22, C33, C44 and K are interpreted as yield\
-      \ stresses in the 00, 45, 90 degree directions, the balanced biaxial tension and the 00 degree compression,\
-      \ respectively. NOTE: it is recommended to always check the d3hsp file to see the fitted parameters\
-      \ before complex jobs are submitted.\nEQ.2.0: Same as EQ.1.0 but also produce contour plots of the\
-      \ yield surface. For each material three LS-PrePost ready xy-datafiles are created; Contour1_x,\
-      \ Contour2_x and Contour3_x where xequal the material numbers."
+    desc: "Flag for parameter identification algorithm: \nEQ.0.0: No parameter identification routine
+      is used. The variables K, C11, C22, C33, C44, C12, C13 and C23 are interpreted as material parameters.
+      \nEQ.1.0: Parameter fit is used. The variables C11, C22, C33, C44 and K are interpreted as yield
+      stresses in the 00, 45, 90 degree directions, the balanced biaxial tension and the 00 degree compression,
+      respectively. NOTE: it is recommended to always check the d3hsp file to see the fitted parameters
+      before complex jobs are submitted.\nEQ.2.0: Same as EQ.1.0 but also produce contour plots of the
+      yield surface. For each material three LS-PrePost ready xy-datafiles are created; Contour1_x, Contour2_x
+      and Contour3_x where xequal the material numbers."
 - card: '6'
   fields:
   - name: LC1ID
@@ -323,66 +324,65 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Load curve ID giving equivalent plastic strain to failure as a\n\tfunction of stress triaxiality\
-      \ or a table ID giving plastic strain to\n\tfailure as a function of Lode parameter and stress triaxiality\
-      \ (solids)"
+    desc: "Load curve ID giving equivalent plastic strain to failure as a\n\tfunction of stress triaxiality
+      or a table ID giving plastic strain to\n\tfailure as a function of Lode parameter and stress triaxiality
+      (solids)"
     link: '*DEFINE_CURVE'
   - name: LC2ID
     type: I
     width: 10
     position: 10
     default: none
-    desc: "Load curve ID giving equivalent plastic strain to failure as a\n\tfunction of equivalent plastic\
-      \ strain rate, the failure strain will be\n\tcomputed as the product of the values on LC1ID and\
-      \ LC2ID"
+    desc: "Load curve ID giving equivalent plastic strain to failure as a\n\tfunction of equivalent plastic
+      strain rate, the failure strain will be\n\tcomputed as the product of the values on LC1ID and LC2ID"
     link: '*DEFINE_CURVE'
   - name: NUMINT
     type: I
     width: 10
     position: 20
     default: none
-    desc: "Number of through thickness integration points which must fail\n\tbefore the element is deleted\
-      \ (inactive for solid elements"
+    desc: "Number of through thickness integration points which must fail\n\tbefore the element is deleted
+      (inactive for solid elements"
   - name: LCCID
     type: I
     width: 10
     position: 30
     default: none
-    desc: "Load curve ID giving effective stress in function of plastic strain\n\tobtained from a compression\
-      \ stress, input of this load curve will\n\tactivate distortional hardening and is NOT compatible\
-      \ with the use of strain rate effects"
+    desc: "Load curve ID giving effective stress in function of plastic strain\n\tobtained from a compression
+      stress, input of this load curve will\n\tactivate distortional hardening and is NOT compatible with
+      the use of strain rate effects"
     link: '*DEFINE_CURVE'
   - name: ICFLAG
     type: I
     width: 10
     position: 40
     default: none
-    desc: "Automated input conversion flag. \nEQ.0 then the load\n\tcurves provided under LCID and LCCID\
-      \ contain Cazacu-Barlat\n\teffective stress as a function of energy conjugate plastic strain. If\n\
-      EQ.1 then both load curves are given in terms of von\n\tMises stress versus equivalent plastic strain"
+    desc: "Automated input conversion flag. \nEQ.0 then the load\n\tcurves provided under LCID and LCCID
+      contain Cazacu-Barlat\n\teffective stress as a function of energy conjugate plastic strain. If\nEQ.1
+      then both load curves are given in terms of von\n\tMises stress versus equivalent plastic strain"
   - name: IDFLAG
     type: I
     width: 10
     position: 50
     default: none
-    desc: "Damage flag. \nEQ.0 the failure model is of the Johnson\n\tCook type and requires LC1ID and\
-      \ LC2ID as additional input. If\nEQ.1 the failure model is of the Gurson type and requires\n\tLC3ID\
-      \ and EPSFG as additional input"
+    desc: "Damage flag. \nEQ.0 the failure model is of the Johnson\n\tCook type and requires LC1ID and
+      LC2ID as additional input. If\nEQ.1 the failure model is of the Gurson type and requires\n\tLC3ID
+      and EPSFG as additional input"
   - name: LC3ID
     type: I
     width: 10
     position: 60
     default: none
-    desc: "Load curve giving the critical void fraction of the Gurson model\n\tas a function of the plastic\
-      \ strain to failure measured in the uniaxial tensile test"
+    desc: "Load curve giving the critical void fraction of the Gurson model\n\tas a function of the plastic
+      strain to failure measured in the uniaxial tensile test"
     link: '*DEFINE_CURVE'
   - name: EPSFG
     type: F
     width: 10
     position: 70
     default: none
-    desc: "Plastic strain to failure measured in the uniaxial tensile test, this\n\tvalue is used by the\
-      \ Gurson type failure model only."
+    desc: "Plastic strain to failure measured in the uniaxial tensile test, this\n\tvalue is used by the
+      Gurson type failure model only."
 remarks: 'This material model (*MAT_CAZACU_BARLAT) aims to model materials with strength differential
   and orthotropic behavior under plane stress. The yield condition includes a parameter k that describes
   the asymmetry between yield in tension and compression. Moreover, to include the anisotropic behavior

@@ -1,4 +1,5 @@
 keyword: '*MAT_FABRIC'
+category: MAT
 source: pydyna+manual
 purpose: ''
 cards:
@@ -120,15 +121,14 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Material axes option:\nEQ.0.0: locally orthotropic with material axes determined by\n\telement\
-      \ nodes 1, 2, and 4, as with *DEFINE_COORDINATE_NODES, and then rotated about the shell element\
-      \ normal by the angle BETA.\n\tEQ.2.0: globally orthotropic with material axes determined by vectors\
-      \ defined below, as with *DEFINE_COORDI_NATE_VECTOR.\n\tEQ.3.0: locally orthotropic material axes\
-      \ determined by rotating the material axes about the element normal by an angle,\n\tBETA, from a\
-      \ line in the plane of the element defined by\tthe cross product of the vector v with the element\
-      \ normal.\n\tLT.0.0: the absolute value of AOPT is a coordinate system ID number (CID on *DEFINE_COORDINATE_NODES,\n\
-      \t*DEFINE_COORDINATE_SYSTEM or *DEFINE_COOR_DINATE_VECTOR). Available with the R3 release of Version\
-      \ 971 and later."
+    desc: "Material axes option:\nEQ.0.0: locally orthotropic with material axes determined by\n\telement
+      nodes 1, 2, and 4, as with *DEFINE_COORDINATE_NODES, and then rotated about the shell element normal
+      by the angle BETA.\n\tEQ.2.0: globally orthotropic with material axes determined by vectors defined
+      below, as with *DEFINE_COORDI_NATE_VECTOR.\n\tEQ.3.0: locally orthotropic material axes determined
+      by rotating the material axes about the element normal by an angle,\n\tBETA, from a line in the
+      plane of the element defined by\tthe cross product of the vector v with the element normal.\n\tLT.0.0:
+      the absolute value of AOPT is a coordinate system ID number (CID on *DEFINE_COORDINATE_NODES,\n\t*DEFINE_COORDINATE_SYSTEM
+      or *DEFINE_COOR_DINATE_VECTOR). Available with the R3 release of Version 971 and later."
   - name: FLC
     type: F/I
     width: 10
@@ -207,29 +207,29 @@ cards:
     width: 10
     position: 60
     default: '0'
-    desc: "Fabric venting option. \nEQ. 1: Wang-Nefske formulas for venting through an orifice are used.\
-      \ Blockage is not considered. \nEQ. 2: Wang-Nefske formulas for venting through an orifice are used.\
-      \ Blockage of venting area due to contact is considered. \nEQ. 3: Leakage formulas of Graefe, Krummheuer,\
-      \ and Siejak [1990] are used. Blockage is not considered. \nEQ. 4: Leakage formulas of Graefe, Krummheuer,\
-      \ and Siejak [1990] are used. Blockage of venting area due to contact is considered. \nEQ. 5: Leakage\
-      \ formulas based on flow through a porous media are used. Blockage is not considered. \nEQ. 6: Leakage\
-      \ formulas based on flow through a porous media are used. Blockage of venting area due to contact\
-      \ is considered. \nEQ. 7: Leakage is based on gas volume outflow versus pressure load curve. Blockage\
-      \ is not considered. Absolute pressure is used in the porous-velocity-versus-pressure load curve,\
-      \ given as FAC in the *MAT_FABRIC card. \nEQ. 8: Leakage is based on gas volume outflow versus pressure\
-      \ load curve. Blockage of venting or porous area due to contact is considered. Absolute pressure\
-      \ is used in the porous-velocity-versus-pressure load curve, given as FAC in the *MAT_FABRIC card.\n\
-      LT.0:\t|FVOPT| defines the same fabric venting options as above, but a new formula for the leakage\
-      \ area is used to replace the element area. See Remark 16."
+    desc: "Fabric venting option. \nEQ. 1: Wang-Nefske formulas for venting through an orifice are used.
+      Blockage is not considered. \nEQ. 2: Wang-Nefske formulas for venting through an orifice are used.
+      Blockage of venting area due to contact is considered. \nEQ. 3: Leakage formulas of Graefe, Krummheuer,
+      and Siejak [1990] are used. Blockage is not considered. \nEQ. 4: Leakage formulas of Graefe, Krummheuer,
+      and Siejak [1990] are used. Blockage of venting area due to contact is considered. \nEQ. 5: Leakage
+      formulas based on flow through a porous media are used. Blockage is not considered. \nEQ. 6: Leakage
+      formulas based on flow through a porous media are used. Blockage of venting area due to contact
+      is considered. \nEQ. 7: Leakage is based on gas volume outflow versus pressure load curve. Blockage
+      is not considered. Absolute pressure is used in the porous-velocity-versus-pressure load curve,
+      given as FAC in the *MAT_FABRIC card. \nEQ. 8: Leakage is based on gas volume outflow versus pressure
+      load curve. Blockage of venting or porous area due to contact is considered. Absolute pressure is
+      used in the porous-velocity-versus-pressure load curve, given as FAC in the *MAT_FABRIC card.\nLT.0:\t|FVOPT|
+      defines the same fabric venting options as above, but a new formula for the leakage area is used
+      to replace the element area. See Remark 16."
   - name: TSRFAC
     type: F/I
     width: 10
     position: 70
     default: '0'
-    desc: "Tensile stress cutoff reduction factor: \nLT.0: |TSRFAC| is the load curve ID of the curve\
-      \ defining TSRFAC versus time.\nGT.0 and LT.1:\tTSRFAC applied from time 0.\nGE.1:\tTSRFAC is the\
-      \ ID of a curve that defines TSRFAC versus time using an alternate method (not available for FORM=0\
-      \ or 1)."
+    desc: "Tensile stress cutoff reduction factor: \nLT.0: |TSRFAC| is the load curve ID of the curve
+      defining TSRFAC versus time.\nGT.0 and LT.1:\tTSRFAC applied from time 0.\nGE.1:\tTSRFAC is the
+      ID of a curve that defines TSRFAC versus time using an alternate method (not available for FORM=0
+      or 1)."
 - card: '4'
   fields:
   - name: UNUSED
@@ -242,9 +242,9 @@ cards:
     width: 10
     position: 10
     default: none
-    desc: "Material dependent birth time of airbag reference geometry. Nonzero\n RGBRTH overwrites the\
-      \ birth time defined in the *AIRBAG_REFERENCE_GEOMETRY_BIRTH section. RGBRTH also applies to\nreference\
-      \ geometry defined by *AIRBAG_SHELL_REFERENCE_GEOMETRY"
+    desc: "Material dependent birth time of airbag reference geometry. Nonzero\n RGBRTH overwrites the
+      birth time defined in the *AIRBAG_REFERENCE_GEOMETRY_BIRTH section. RGBRTH also applies to\nreference
+      geometry defined by *AIRBAG_SHELL_REFERENCE_GEOMETRY"
   - name: A0REF
     type: I
     width: 10
@@ -253,9 +253,9 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Calculation option of initial area, A0, used for airbag porosity leakage calculation.\nEQ.0.:\t\
-      default.  Use the initial geometry defined in *NODE.\nEQ.1.:\tUse the reference geometry defined\
-      \ in *AIRBAG_REFERENCE_GEOMETRY or *AIRBAG_SHELL_REFERENCE_GEOMETRY."
+    desc: "Calculation option of initial area, A0, used for airbag porosity leakage calculation.\nEQ.0.:\tdefault.
+      \ Use the initial geometry defined in *NODE.\nEQ.1.:\tUse the reference geometry defined in *AIRBAG_REFERENCE_GEOMETRY
+      or *AIRBAG_SHELL_REFERENCE_GEOMETRY."
   - name: A1
     type: F
     width: 10

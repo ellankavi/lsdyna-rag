@@ -1,6 +1,18 @@
 keyword: '*ELEMENT_TSHELL_COMPOSITE_BETA'
+category: ELEMENT
 source: pydyna
-purpose: ''
+purpose: Define an eight node thick shell element which is available with either fully reduced or selectively
+  reduced integration rules. Thick shell formulations 1, 2, and 6 are plane stress elements that can be
+  used as an alternative to the 4 node shell elements in cases where an 8-node element is desired. Thick
+  shell formulations 3, 5 and 7 are layered solids with 3D stress updates. Formulation 5, 6, and 7 are
+  based on an enhanced strain. The number of through-thickness integration points is specified by the
+  user. For orthotropic and anisotropic materials, a local material angle (variable BETA) can be defined
+  which is cumulative with the integration point angles specified in *SECTION_- TSHELL or *PART_COMPOSITE_TSHELL.
+  The COMPOSITE option for *ELEMENT_TSHELL allows a unique stack of integration points for each element
+  sharing the same part ID and is available only when combined with *PART. The COMPOSITE option is not
+  available in combination with *PART_- COMPOSITE_TSHELL. To maintain a direct association of through-thickness
+  integration point numbers with physical plies in the case where the number of plies varies from element
+  to element, see Remark 5.
 cards:
 - card: '1'
   fields:
@@ -104,8 +116,8 @@ cards:
     width: 16
     position: 64
     default: '0.0'
-    desc: "Orthotropic material base offset angle (see remark 4). The angle is \ngiven in degrees. If\
-      \ blank the default is set to zero"
+    desc: "Orthotropic material base offset angle (see remark 4). The angle is \ngiven in degrees. If
+      blank the default is set to zero"
 - card: '3'
   fields:
   - name: MID1
@@ -157,3 +169,4 @@ related:
 - '*MAT'
 - '*NODE'
 - '*PART'
+purpose_inherited_from: '*ELEMENT_TSHELL_COMPOSITE'

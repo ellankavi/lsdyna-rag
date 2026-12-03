@@ -127,7 +127,7 @@ $     nsid    nsidex     boxid
          1
 $        f         f         f         f         f         f
 $       vx        vy        vz       vxr       vyr       vzr
-     &velo
+                         &velo
 *SET_NODE_LIST
 $        i         f         f         f         f
 $      sid       da1       da2       da3       da4

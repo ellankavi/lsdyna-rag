@@ -1,6 +1,8 @@
 keyword: '*SENSOR_SWITCH_SHELL_TO_VENT'
-source: pydyna
-purpose: ''
+category: SENSOR
+source: pydyna+manual
+purpose: This command compares the value of a sensor, *SENSOR_DEFINE or *SENSOR_DEFINE_CALC-MATH, to a
+  given criterion to check if the switch condition is met. It output a logic value of TRUE or FALSE.
 cards:
 - card: '1'
   fields:
@@ -24,8 +26,8 @@ cards:
     width: 10
     position: 20
     default: '0.7'
-    desc: "Vent Coefficient (Default = 0.7)\n\tLT.0: User defined load curve ID. The vent coefficient\
-      \ will be\n\tdetermined by this pressure-vent_coeff curve."
+    desc: "Vent Coefficient (Default = 0.7)\n\tLT.0: User defined load curve ID. The vent coefficient
+      will be\n\tdetermined by this pressure-vent_coeff curve."
   - name: AMAX
     type: F
     width: 10
@@ -52,8 +54,12 @@ cards:
     width: 10
     position: 20
     default: '0.7'
-    desc: "Vent Coefficient (Default = C23)\n\tLT.0: User defined load curve ID. The vent coefficient\
-      \ will be\n\tdetermined by this pressure-vent_coeff curve."
+    desc: "Vent Coefficient (Default = C23)\n\tLT.0: User defined load curve ID. The vent coefficient
+      will be\n\tdetermined by this pressure-vent_coeff curve."
 remarks: ''
 related:
+- '*AIRBAG_PARTICLE'
+- '*SENSOR'
 - '*SET_SHELL_LIST'
+- '*SHELL_LIST'
+purpose_inherited_from: '*SENSOR_SWITCH'

@@ -1,4 +1,5 @@
 keyword: '*FREQUENCY_DOMAIN_ACOUSTIC_FEM'
+category: FREQUENCY
 source: pydyna+manual
 purpose: Define an interior acoustic problem and solve the problem with a frequency domain finite element
   method. When the EIGENVALUE option is used, LS-DYNA computes eigenvalues and eigenvectors of the acoustic
@@ -17,8 +18,8 @@ cards:
     width: 10
     position: 10
     default: none
-    desc: "Sound speed of the fluid.\n GT.0: real constant sound speed.\n LT.0: |C| is the load curve\
-      \ ID,which defines the frequency dependent complex sound speed.See *FREQUENCY_DOMAIN_ACOUSTIC_SOUND_SPEED."
+    desc: "Sound speed of the fluid.\n GT.0: real constant sound speed.\n LT.0: |C| is the load curve
+      ID,which defines the frequency dependent complex sound speed.See *FREQUENCY_DOMAIN_ACOUSTIC_SOUND_SPEED."
   - name: FMIN
     type: F
     width: 10
@@ -73,8 +74,8 @@ cards:
     - '2'
     - '3'
     - '4'
-    desc: "FFT windows (Default=0):\nEQ.0:\tRectangular window.\nEQ.1:\tHanning window.\nEQ.2:\tHamming\
-      \ window.\nEQ.3:\tBlackman window.\nEQ.4:\tRaised cosine window."
+    desc: "FFT windows (Default=0):\nEQ.0:\tRectangular window.\nEQ.1:\tHanning window.\nEQ.2:\tHamming
+      window.\nEQ.3:\tBlackman window.\nEQ.4:\tRaised cosine window."
   - name: MIXDMP
     type: I
     width: 10
@@ -83,9 +84,9 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Acoustic stiffness and mass matrices dumping (when using the option EIGENVALUE):\nEQ.0:\tno\
-      \ dumping.\nEQ.1:\tdumping globally assembled acoustic stiffness and mass matrices in Harwell-Boeing\
-      \ sparse matrix format."
+    desc: "Acoustic stiffness and mass matrices dumping (when using the option EIGENVALUE):\nEQ.0:\tno
+      dumping.\nEQ.1:\tdumping globally assembled acoustic stiffness and mass matrices in Harwell-Boeing
+      sparse matrix format."
 - card: '3'
   fields:
   - name: PID
@@ -122,8 +123,8 @@ cards:
     - '1'
     - '2'
     - '3'
-    desc: "Set type:\n EQ.0: part, see *PART.\n EQ.1: part set, see *SET_PART.\n EQ.2: segment set, see\
-      \ *SET_SEGMENT.\n EQ.3: node set, see *SET_NODE."
+    desc: "Set type:\n EQ.0: part, see *PART.\n EQ.1: part set, see *SET_PART.\n EQ.2: segment set, see
+      *SET_SEGMENT.\n EQ.3: node set, see *SET_NODE."
   - name: VAD
     type: I
     width: 10
@@ -143,14 +144,14 @@ cards:
     - '42'
     - '51'
     - '52'
-    desc: "Boundary condition flag:\n EQ.0: velocity by steady state dynamics (SSD).\n EQ.1: velocity\
-      \ by transient analysis.\n EQ.2: opening(zero pressure).\n EQ.11: velocity by LCID1 (amplitude)\
-      \ and LCID2 (phase).\n EQ.12: velocity by LCID1 (real) and LCID2 (imaginary).\n EQ.21: acceleration\
-      \ by LCID1 (amplitude) and LCID2 (phase).\n EQ.22: acceleration by LCID1 (real) and LCID2 (imaginary).\n\
-      \ EQ.31: displacement by LCID1 (amplitude) and LCID2 (phase).\n EQ.32: displacement by LCID1 (real)\
-      \ and LCID2 (imaginary).\n EQ.41: impedance by LCID1 (amplitude) and LCID2 (phase).\n EQ.42: impedance\
-      \ by LCID1 (real) and LCID2 (imaginary).\n EQ.51: pressure by LCID1 (amplitude) and LCID2 (phase).\n\
-      \ EQ.52: pressure by LCID1 (real) and LCID2 (imaginary)."
+    desc: "Boundary condition flag:\n EQ.0: velocity by steady state dynamics (SSD).\n EQ.1: velocity
+      by transient analysis.\n EQ.2: opening(zero pressure).\n EQ.11: velocity by LCID1 (amplitude) and
+      LCID2 (phase).\n EQ.12: velocity by LCID1 (real) and LCID2 (imaginary).\n EQ.21: acceleration by
+      LCID1 (amplitude) and LCID2 (phase).\n EQ.22: acceleration by LCID1 (real) and LCID2 (imaginary).\n
+      EQ.31: displacement by LCID1 (amplitude) and LCID2 (phase).\n EQ.32: displacement by LCID1 (real)
+      and LCID2 (imaginary).\n EQ.41: impedance by LCID1 (amplitude) and LCID2 (phase).\n EQ.42: impedance
+      by LCID1 (real) and LCID2 (imaginary).\n EQ.51: pressure by LCID1 (amplitude) and LCID2 (phase).\n
+      EQ.52: pressure by LCID1 (real) and LCID2 (imaginary)."
   - name: DOF
     type: I
     width: 10
@@ -163,10 +164,10 @@ cards:
     - '3'
     - '4'
     - '5'
-    desc: "Applicable degrees-of-freedom:\n EQ.0: determined by steady state dynamics.\n EQ.1: x-translational\
-      \ degree-of-freedom,\n EQ.2: y-translational degree-of-freedom,\n EQ.3: z-translational degree-of-freedom,\n\
-      \ EQ.4: translational motion in direction given by VID,\n EQ.5: normal direction of the element\
-      \ or segment."
+    desc: "Applicable degrees-of-freedom:\n EQ.0: determined by steady state dynamics.\n EQ.1: x-translational
+      degree-of-freedom,\n EQ.2: y-translational degree-of-freedom,\n EQ.3: z-translational degree-of-freedom,\n
+      EQ.4: translational motion in direction given by VID,\n EQ.5: normal direction of the element or
+      segment."
   - name: LCID1
     type: I
     width: 10
@@ -218,10 +219,10 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Flag for output files(default=0):\n EQ.0: Press_Pa(magnitude of pressure vs.frequency),Press_dB(sound\
-      \ pressure level vs.frequency) are provided.\n EQ.1: Press_Pa_real(real part of pressure vs.frequency)\
-      \ and Press_Pa_imag(imaginary part of pressure vs.frequency) are provided,in addition to Press_Pa,\
-      \ Press_dB."
+    desc: "Flag for output files(default=0):\n EQ.0: Press_Pa(magnitude of pressure vs.frequency),Press_dB(sound
+      pressure level vs.frequency) are provided.\n EQ.1: Press_Pa_real(real part of pressure vs.frequency)
+      and Press_Pa_imag(imaginary part of pressure vs.frequency) are provided,in addition to Press_Pa,
+      Press_dB."
   - name: DBA
     type: I
     width: 10
@@ -233,10 +234,10 @@ cards:
     - '2'
     - '3'
     - '4'
-    desc: "Flag for writing out weighted SPL files with different weighting options.\nEQ.0:\tNo writing\
-      \ out weighted SPL files.\nEQ.1:\twrite out Press_dB(A) by using A-weighting.\nEQ.2:\twrite out\
-      \ Press_dB(B) by using B-weighting.\nEQ.3:\twrite out Press_dB(C) by using C-weighting.\nEQ.4:\t\
-      write out Press_dB(D) by using D-weighting."
+    desc: "Flag for writing out weighted SPL files with different weighting options.\nEQ.0:\tNo writing
+      out weighted SPL files.\nEQ.1:\twrite out Press_dB(A) by using A-weighting.\nEQ.2:\twrite out Press_dB(B)
+      by using B-weighting.\nEQ.3:\twrite out Press_dB(C) by using C-weighting.\nEQ.4:\twrite out Press_dB(D)
+      by using D-weighting."
 remarks: 1. Acoustic Problem. This command solves the interior acoustic problems which is governed by
   Helmholtz equation ∇2p+ k2p= 0 with the boundary condition ∂p∂n ⁄ = −iωρvn, where p is the acoustic
   pressure; k= ω/c is the wave number; ω is the round frequency; c is the acoustic wave speed (sound speed);

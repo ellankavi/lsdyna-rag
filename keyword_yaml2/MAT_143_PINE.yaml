@@ -1,4 +1,5 @@
 keyword: '*MAT_143_PINE'
+category: MAT
 source: pydyna+manual
 purpose: ''
 cards:
@@ -34,10 +35,10 @@ cards:
     width: 10
     position: 30
     default: '1'
-    desc: "Number of plasticity algorithm iterations.  The default is one iteration. \nGE.0:\tOriginal\
-      \ plasticity iteration developed by Murray [2002].\nLT.0:\tPlasticity iteration (return mapping)\
-      \ with non-associated flow direction for perpendicular yielding. The absolute value of ITERS is\
-      \ used as number of plasticity algorithm iterations."
+    desc: "Number of plasticity algorithm iterations.  The default is one iteration. \nGE.0:\tOriginal
+      plasticity iteration developed by Murray [2002].\nLT.0:\tPlasticity iteration (return mapping) with
+      non-associated flow direction for perpendicular yielding. The absolute value of ITERS is used as
+      number of plasticity algorithm iterations."
   - name: IRATE
     type: I
     width: 10
@@ -47,10 +48,10 @@ cards:
     - '0'
     - '1'
     - '2'
-    desc: "Rate effects option:\nEQ.0. Rate effects model turned off (default).\nEQ.1. Rate effects model\
-      \ turned on.on with the original rate dependence described by Murray [2002]. \nEQ.2:\tRate effects\
-      \ model turned on with Johnson-Cook like rate dependence of the strength parameters, as described\
-      \ below in the remarks. Only works in combination with ITERS.LT.0 and OPTION=<BLANK>.."
+    desc: "Rate effects option:\nEQ.0. Rate effects model turned off (default).\nEQ.1. Rate effects model
+      turned on.on with the original rate dependence described by Murray [2002]. \nEQ.2:\tRate effects
+      model turned on with Johnson-Cook like rate dependence of the strength parameters, as described
+      below in the remarks. Only works in combination with ITERS.LT.0 and OPTION=<BLANK>.."
   - name: GHARD
     type: F
     width: 10
@@ -105,14 +106,14 @@ cards:
     width: 10
     position: 20
     default: none
-    desc: "Quality factor options. These quality factors reduce the clear wood tension, shear, and compression\
-      \ strengths as a function of grade.\nEQ. 1: Grade 1, 1D, 2, 2D.\nPredefined strength reduction factors\
-      \ are:\nPine: Qual_T=0.47 in tension/shear.\n      Qual_C=0.63 in compression.\nFir: Qual_T=0.040\
-      \ in tension/shear.\n    Qual_C=0.73 in compression.\nEQ.-1: DS-65 or SEl STR (pine and fir).\n\
-      Predefined strength reduction factors are:\nQual_T=0.80 in tension/shear.\nQual_C=0.93 in compression.\n\
-      EQ.-2: Clear wood.\nNo strength reduction factors are applied:\nQual_T=1.0.\nQual_C=1.0.\nGT.0:\
-      \ User defined quality factor in tension. Values between 0 and 1 are expected. Values greater than\
-      \ one are allowed, but not be realistic."
+    desc: "Quality factor options. These quality factors reduce the clear wood tension, shear, and compression
+      strengths as a function of grade.\nEQ. 1: Grade 1, 1D, 2, 2D.\nPredefined strength reduction factors
+      are:\nPine: Qual_T=0.47 in tension/shear.\n      Qual_C=0.63 in compression.\nFir: Qual_T=0.040
+      in tension/shear.\n    Qual_C=0.73 in compression.\nEQ.-1: DS-65 or SEl STR (pine and fir).\nPredefined
+      strength reduction factors are:\nQual_T=0.80 in tension/shear.\nQual_C=0.93 in compression.\nEQ.-2:
+      Clear wood.\nNo strength reduction factors are applied:\nQual_T=1.0.\nQual_C=1.0.\nGT.0: User defined
+      quality factor in tension. Values between 0 and 1 are expected. Values greater than one are allowed,
+      but not be realistic."
   - name: QUAL_C
     type: F
     width: 10
@@ -160,25 +161,25 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Material axes option (see MAT_OPTIONTROPIC_ELASTIC, particularly the Material Directions section,\
-      \ for details):\nEQ.0.0:\tLocally orthotropic with material axes determined by element nodes 1,\
-      \ 2,and 4, as with* DEFINE_COORDINATE_NODES.For shells only, the material axes are then rotated\
-      \ about the normal vector to the surface of the shell by the angle BETA.\nEQ.1.0 : Locally orthotropic\
-      \ with material axes determined by a point, P, in spaceand the global location of the element center;\
-      \ this is the a - direction.This option is for solid elements only.\nEQ.2.0:\tGlobally orthotropic\
-      \ with material axes determined by vectors defined below, as with* DEFINE_COORDINATE_VECTOR\nEQ.3.0\
-      \ : Locally orthotropic material axes determined by a vector v and the normal vector to the plane\
-      \ of the element.The plane of a solid element is the midsurface between the inner surface and outer\
-      \ surface defined by the first four nodes and the last four nodes of the connectivity of the element,\
-      \ respectively.Thus, for solid elements, AOPT = 3 is only available for hexahedrons.a is determined\
-      \ by taking the cross product of v with the normal vector, b is determined by taking the cross product\
-      \ of the normal vector with a,and c is the normal vector.Then aand b are rotated about c by an angle\
-      \ BETA.BETA may be set in the keyword input for the element or in the input for this keyword.Note\
-      \ that for solids, the material axes may be switched depending on the choice of MACF.The switch\
-      \ may occur before or after applying BETA depending on the value of MACF.\nEQ.4.0 : Locally orthotropic\
-      \ in a cylindrical coordinate system with the material axes determined by a vector v,and an originating\
-      \ point, P, which define the centerline axis.This option is for solid elements only.\nLT.0.0 : The\
-      \ absolute value of AOPT is a coordinate system ID number(CID on * DEFINE_COORDINATE_OPTION)."
+    desc: "Material axes option (see MAT_OPTIONTROPIC_ELASTIC, particularly the Material Directions section,
+      for details):\nEQ.0.0:\tLocally orthotropic with material axes determined by element nodes 1, 2,and
+      4, as with* DEFINE_COORDINATE_NODES.For shells only, the material axes are then rotated about the
+      normal vector to the surface of the shell by the angle BETA.\nEQ.1.0 : Locally orthotropic with
+      material axes determined by a point, P, in spaceand the global location of the element center; this
+      is the a - direction.This option is for solid elements only.\nEQ.2.0:\tGlobally orthotropic with
+      material axes determined by vectors defined below, as with* DEFINE_COORDINATE_VECTOR\nEQ.3.0 : Locally
+      orthotropic material axes determined by a vector v and the normal vector to the plane of the element.The
+      plane of a solid element is the midsurface between the inner surface and outer surface defined by
+      the first four nodes and the last four nodes of the connectivity of the element, respectively.Thus,
+      for solid elements, AOPT = 3 is only available for hexahedrons.a is determined by taking the cross
+      product of v with the normal vector, b is determined by taking the cross product of the normal vector
+      with a,and c is the normal vector.Then aand b are rotated about c by an angle BETA.BETA may be set
+      in the keyword input for the element or in the input for this keyword.Note that for solids, the
+      material axes may be switched depending on the choice of MACF.The switch may occur before or after
+      applying BETA depending on the value of MACF.\nEQ.4.0 : Locally orthotropic in a cylindrical coordinate
+      system with the material axes determined by a vector v,and an originating point, P, which define
+      the centerline axis.This option is for solid elements only.\nLT.0.0 : The absolute value of AOPT
+      is a coordinate system ID number(CID on * DEFINE_COORDINATE_OPTION)."
 - card: '4'
   fields:
   - name: XP

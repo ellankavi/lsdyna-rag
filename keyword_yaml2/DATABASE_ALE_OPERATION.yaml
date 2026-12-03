@@ -1,6 +1,9 @@
 keyword: '*DATABASE_ALE_OPERATION'
+category: DATABASE
 source: pydyna
-purpose: ''
+purpose: For each ALE group (or material), this card controls the output for element time-history variables
+  (in a tabular format that can be plotted in LS-PrePost by using the XYPlot button). It can also control
+  d3plot output for ALE elements (see Remark 3).
 cards:
 - card: '1'
   fields:
@@ -21,13 +24,12 @@ cards:
     width: 10
     position: 20
     default: '1'
-    desc: "File output flag. WRT must be a two digit number:WRT = L + M×10 \nThe 1 digit controls the\
-      \ replacement of the history variable number HISVN in d3plot :\nL.EQ.1 : For each ALE element in\
-      \ the mesh, replace the values of the history variable with values computed by the function FCT\n\
-      L.EQ.0 : Do not modify d3plot.\nThe 10s digit controls the history output of values computed by\
-      \ the function FCT :\nM.EQ.1 : For each ALE element in the set SETID, write.xy file that stores\
-      \ values computed by FCT at a frequency DT. (See Remarks 3 and 4.)\nM.EQ.0 : Do not output this\
-      \ history file."
+    desc: "File output flag. WRT must be a two digit number:WRT = L + M×10 \nThe 1 digit controls the
+      replacement of the history variable number HISVN in d3plot :\nL.EQ.1 : For each ALE element in the
+      mesh, replace the values of the history variable with values computed by the function FCT\nL.EQ.0
+      : Do not modify d3plot.\nThe 10s digit controls the history output of values computed by the function
+      FCT :\nM.EQ.1 : For each ALE element in the set SETID, write.xy file that stores values computed
+      by FCT at a frequency DT. (See Remarks 3 and 4.)\nM.EQ.0 : Do not output this history file."
 - card: '2'
   fields:
   - name: DT
@@ -51,99 +53,92 @@ cards:
     width: 10
     position: 0
     default: '0'
-    desc: "Arguments that can be included in function FCT (see Remark 1):\nEQ.1:\txx - stress\nEQ.2 :\
-      \ yy - stress\nEQ.3 : zz - stress\nEQ.4 : xy - stress\nEQ.5 : yz - stress\nEQ.6 : zx - stress\n\
-      EQ.7 : Plastic strain\nEQ.8 : Internal energy\nEQ.9 : Bulk viscosity\nEQ.10 : Previous volume\n\
-      EQ.11 : Mass\nEQ.12 : Volume\nEQ.13 : Nodal x - positions\nEQ.14 : Nodal y - positions\nEQ.15 :\
-      \ Nodal z - positions\nEQ.16 : Nodal x - velocities\nEQ.17 : Nodal y - velocities\nEQ.18 : Nodal\
-      \ z - velocities\nEQ.19 : Nodal x - accelerations\nEQ.20 : Nodal y - accelerations\nEQ.21 : Nodal\
-      \ z - accelerations"
+    desc: "Arguments that can be included in function FCT (see Remark 1):\nEQ.1:\txx - stress\nEQ.2 :
+      yy - stress\nEQ.3 : zz - stress\nEQ.4 : xy - stress\nEQ.5 : yz - stress\nEQ.6 : zx - stress\nEQ.7
+      : Plastic strain\nEQ.8 : Internal energy\nEQ.9 : Bulk viscosity\nEQ.10 : Previous volume\nEQ.11
+      : Mass\nEQ.12 : Volume\nEQ.13 : Nodal x - positions\nEQ.14 : Nodal y - positions\nEQ.15 : Nodal
+      z - positions\nEQ.16 : Nodal x - velocities\nEQ.17 : Nodal y - velocities\nEQ.18 : Nodal z - velocities\nEQ.19
+      : Nodal x - accelerations\nEQ.20 : Nodal y - accelerations\nEQ.21 : Nodal z - accelerations"
   - name: VAR
     type: I
     width: 10
     position: 10
     default: '0'
-    desc: "Arguments that can be included in function FCT (see Remark 1):\nEQ.1:\txx - stress\nEQ.2 :\
-      \ yy - stress\nEQ.3 : zz - stress\nEQ.4 : xy - stress\nEQ.5 : yz - stress\nEQ.6 : zx - stress\n\
-      EQ.7 : Plastic strain\nEQ.8 : Internal energy\nEQ.9 : Bulk viscosity\nEQ.10 : Previous volume\n\
-      EQ.11 : Mass\nEQ.12 : Volume\nEQ.13 : Nodal x - positions\nEQ.14 : Nodal y - positions\nEQ.15 :\
-      \ Nodal z - positions\nEQ.16 : Nodal x - velocities\nEQ.17 : Nodal y - velocities\nEQ.18 : Nodal\
-      \ z - velocities\nEQ.19 : Nodal x - accelerations\nEQ.20 : Nodal y - accelerations\nEQ.21 : Nodal\
-      \ z - accelerations"
+    desc: "Arguments that can be included in function FCT (see Remark 1):\nEQ.1:\txx - stress\nEQ.2 :
+      yy - stress\nEQ.3 : zz - stress\nEQ.4 : xy - stress\nEQ.5 : yz - stress\nEQ.6 : zx - stress\nEQ.7
+      : Plastic strain\nEQ.8 : Internal energy\nEQ.9 : Bulk viscosity\nEQ.10 : Previous volume\nEQ.11
+      : Mass\nEQ.12 : Volume\nEQ.13 : Nodal x - positions\nEQ.14 : Nodal y - positions\nEQ.15 : Nodal
+      z - positions\nEQ.16 : Nodal x - velocities\nEQ.17 : Nodal y - velocities\nEQ.18 : Nodal z - velocities\nEQ.19
+      : Nodal x - accelerations\nEQ.20 : Nodal y - accelerations\nEQ.21 : Nodal z - accelerations"
   - name: VAR
     type: I
     width: 10
     position: 20
     default: '0'
-    desc: "Arguments that can be included in function FCT (see Remark 1):\nEQ.1:\txx - stress\nEQ.2 :\
-      \ yy - stress\nEQ.3 : zz - stress\nEQ.4 : xy - stress\nEQ.5 : yz - stress\nEQ.6 : zx - stress\n\
-      EQ.7 : Plastic strain\nEQ.8 : Internal energy\nEQ.9 : Bulk viscosity\nEQ.10 : Previous volume\n\
-      EQ.11 : Mass\nEQ.12 : Volume\nEQ.13 : Nodal x - positions\nEQ.14 : Nodal y - positions\nEQ.15 :\
-      \ Nodal z - positions\nEQ.16 : Nodal x - velocities\nEQ.17 : Nodal y - velocities\nEQ.18 : Nodal\
-      \ z - velocities\nEQ.19 : Nodal x - accelerations\nEQ.20 : Nodal y - accelerations\nEQ.21 : Nodal\
-      \ z - accelerations"
+    desc: "Arguments that can be included in function FCT (see Remark 1):\nEQ.1:\txx - stress\nEQ.2 :
+      yy - stress\nEQ.3 : zz - stress\nEQ.4 : xy - stress\nEQ.5 : yz - stress\nEQ.6 : zx - stress\nEQ.7
+      : Plastic strain\nEQ.8 : Internal energy\nEQ.9 : Bulk viscosity\nEQ.10 : Previous volume\nEQ.11
+      : Mass\nEQ.12 : Volume\nEQ.13 : Nodal x - positions\nEQ.14 : Nodal y - positions\nEQ.15 : Nodal
+      z - positions\nEQ.16 : Nodal x - velocities\nEQ.17 : Nodal y - velocities\nEQ.18 : Nodal z - velocities\nEQ.19
+      : Nodal x - accelerations\nEQ.20 : Nodal y - accelerations\nEQ.21 : Nodal z - accelerations"
   - name: VAR
     type: I
     width: 10
     position: 30
     default: '0'
-    desc: "Arguments that can be included in function FCT (see Remark 1):\nEQ.1:\txx - stress\nEQ.2 :\
-      \ yy - stress\nEQ.3 : zz - stress\nEQ.4 : xy - stress\nEQ.5 : yz - stress\nEQ.6 : zx - stress\n\
-      EQ.7 : Plastic strain\nEQ.8 : Internal energy\nEQ.9 : Bulk viscosity\nEQ.10 : Previous volume\n\
-      EQ.11 : Mass\nEQ.12 : Volume\nEQ.13 : Nodal x - positions\nEQ.14 : Nodal y - positions\nEQ.15 :\
-      \ Nodal z - positions\nEQ.16 : Nodal x - velocities\nEQ.17 : Nodal y - velocities\nEQ.18 : Nodal\
-      \ z - velocities\nEQ.19 : Nodal x - accelerations\nEQ.20 : Nodal y - accelerations\nEQ.21 : Nodal\
-      \ z - accelerations"
+    desc: "Arguments that can be included in function FCT (see Remark 1):\nEQ.1:\txx - stress\nEQ.2 :
+      yy - stress\nEQ.3 : zz - stress\nEQ.4 : xy - stress\nEQ.5 : yz - stress\nEQ.6 : zx - stress\nEQ.7
+      : Plastic strain\nEQ.8 : Internal energy\nEQ.9 : Bulk viscosity\nEQ.10 : Previous volume\nEQ.11
+      : Mass\nEQ.12 : Volume\nEQ.13 : Nodal x - positions\nEQ.14 : Nodal y - positions\nEQ.15 : Nodal
+      z - positions\nEQ.16 : Nodal x - velocities\nEQ.17 : Nodal y - velocities\nEQ.18 : Nodal z - velocities\nEQ.19
+      : Nodal x - accelerations\nEQ.20 : Nodal y - accelerations\nEQ.21 : Nodal z - accelerations"
   - name: VAR
     type: I
     width: 10
     position: 40
     default: '0'
-    desc: "Arguments that can be included in function FCT (see Remark 1):\nEQ.1:\txx - stress\nEQ.2 :\
-      \ yy - stress\nEQ.3 : zz - stress\nEQ.4 : xy - stress\nEQ.5 : yz - stress\nEQ.6 : zx - stress\n\
-      EQ.7 : Plastic strain\nEQ.8 : Internal energy\nEQ.9 : Bulk viscosity\nEQ.10 : Previous volume\n\
-      EQ.11 : Mass\nEQ.12 : Volume\nEQ.13 : Nodal x - positions\nEQ.14 : Nodal y - positions\nEQ.15 :\
-      \ Nodal z - positions\nEQ.16 : Nodal x - velocities\nEQ.17 : Nodal y - velocities\nEQ.18 : Nodal\
-      \ z - velocities\nEQ.19 : Nodal x - accelerations\nEQ.20 : Nodal y - accelerations\nEQ.21 : Nodal\
-      \ z - accelerations"
+    desc: "Arguments that can be included in function FCT (see Remark 1):\nEQ.1:\txx - stress\nEQ.2 :
+      yy - stress\nEQ.3 : zz - stress\nEQ.4 : xy - stress\nEQ.5 : yz - stress\nEQ.6 : zx - stress\nEQ.7
+      : Plastic strain\nEQ.8 : Internal energy\nEQ.9 : Bulk viscosity\nEQ.10 : Previous volume\nEQ.11
+      : Mass\nEQ.12 : Volume\nEQ.13 : Nodal x - positions\nEQ.14 : Nodal y - positions\nEQ.15 : Nodal
+      z - positions\nEQ.16 : Nodal x - velocities\nEQ.17 : Nodal y - velocities\nEQ.18 : Nodal z - velocities\nEQ.19
+      : Nodal x - accelerations\nEQ.20 : Nodal y - accelerations\nEQ.21 : Nodal z - accelerations"
   - name: VAR
     type: I
     width: 10
     position: 50
     default: '0'
-    desc: "Arguments that can be included in function FCT (see Remark 1):\nEQ.1:\txx - stress\nEQ.2 :\
-      \ yy - stress\nEQ.3 : zz - stress\nEQ.4 : xy - stress\nEQ.5 : yz - stress\nEQ.6 : zx - stress\n\
-      EQ.7 : Plastic strain\nEQ.8 : Internal energy\nEQ.9 : Bulk viscosity\nEQ.10 : Previous volume\n\
-      EQ.11 : Mass\nEQ.12 : Volume\nEQ.13 : Nodal x - positions\nEQ.14 : Nodal y - positions\nEQ.15 :\
-      \ Nodal z - positions\nEQ.16 : Nodal x - velocities\nEQ.17 : Nodal y - velocities\nEQ.18 : Nodal\
-      \ z - velocities\nEQ.19 : Nodal x - accelerations\nEQ.20 : Nodal y - accelerations\nEQ.21 : Nodal\
-      \ z - accelerations"
+    desc: "Arguments that can be included in function FCT (see Remark 1):\nEQ.1:\txx - stress\nEQ.2 :
+      yy - stress\nEQ.3 : zz - stress\nEQ.4 : xy - stress\nEQ.5 : yz - stress\nEQ.6 : zx - stress\nEQ.7
+      : Plastic strain\nEQ.8 : Internal energy\nEQ.9 : Bulk viscosity\nEQ.10 : Previous volume\nEQ.11
+      : Mass\nEQ.12 : Volume\nEQ.13 : Nodal x - positions\nEQ.14 : Nodal y - positions\nEQ.15 : Nodal
+      z - positions\nEQ.16 : Nodal x - velocities\nEQ.17 : Nodal y - velocities\nEQ.18 : Nodal z - velocities\nEQ.19
+      : Nodal x - accelerations\nEQ.20 : Nodal y - accelerations\nEQ.21 : Nodal z - accelerations"
   - name: VAR
     type: I
     width: 10
     position: 60
     default: '0'
-    desc: "Arguments that can be included in function FCT (see Remark 1):\nEQ.1:\txx - stress\nEQ.2 :\
-      \ yy - stress\nEQ.3 : zz - stress\nEQ.4 : xy - stress\nEQ.5 : yz - stress\nEQ.6 : zx - stress\n\
-      EQ.7 : Plastic strain\nEQ.8 : Internal energy\nEQ.9 : Bulk viscosity\nEQ.10 : Previous volume\n\
-      EQ.11 : Mass\nEQ.12 : Volume\nEQ.13 : Nodal x - positions\nEQ.14 : Nodal y - positions\nEQ.15 :\
-      \ Nodal z - positions\nEQ.16 : Nodal x - velocities\nEQ.17 : Nodal y - velocities\nEQ.18 : Nodal\
-      \ z - velocities\nEQ.19 : Nodal x - accelerations\nEQ.20 : Nodal y - accelerations\nEQ.21 : Nodal\
-      \ z - accelerations"
+    desc: "Arguments that can be included in function FCT (see Remark 1):\nEQ.1:\txx - stress\nEQ.2 :
+      yy - stress\nEQ.3 : zz - stress\nEQ.4 : xy - stress\nEQ.5 : yz - stress\nEQ.6 : zx - stress\nEQ.7
+      : Plastic strain\nEQ.8 : Internal energy\nEQ.9 : Bulk viscosity\nEQ.10 : Previous volume\nEQ.11
+      : Mass\nEQ.12 : Volume\nEQ.13 : Nodal x - positions\nEQ.14 : Nodal y - positions\nEQ.15 : Nodal
+      z - positions\nEQ.16 : Nodal x - velocities\nEQ.17 : Nodal y - velocities\nEQ.18 : Nodal z - velocities\nEQ.19
+      : Nodal x - accelerations\nEQ.20 : Nodal y - accelerations\nEQ.21 : Nodal z - accelerations"
   - name: VAR
     type: I
     width: 10
     position: 70
     default: '0'
-    desc: "Arguments that can be included in function FCT (see Remark 1):\nEQ.1:\txx - stress\nEQ.2 :\
-      \ yy - stress\nEQ.3 : zz - stress\nEQ.4 : xy - stress\nEQ.5 : yz - stress\nEQ.6 : zx - stress\n\
-      EQ.7 : Plastic strain\nEQ.8 : Internal energy\nEQ.9 : Bulk viscosity\nEQ.10 : Previous volume\n\
-      EQ.11 : Mass\nEQ.12 : Volume\nEQ.13 : Nodal x - positions\nEQ.14 : Nodal y - positions\nEQ.15 :\
-      \ Nodal z - positions\nEQ.16 : Nodal x - velocities\nEQ.17 : Nodal y - velocities\nEQ.18 : Nodal\
-      \ z - velocities\nEQ.19 : Nodal x - accelerations\nEQ.20 : Nodal y - accelerations\nEQ.21 : Nodal\
-      \ z - accelerations"
+    desc: "Arguments that can be included in function FCT (see Remark 1):\nEQ.1:\txx - stress\nEQ.2 :
+      yy - stress\nEQ.3 : zz - stress\nEQ.4 : xy - stress\nEQ.5 : yz - stress\nEQ.6 : zx - stress\nEQ.7
+      : Plastic strain\nEQ.8 : Internal energy\nEQ.9 : Bulk viscosity\nEQ.10 : Previous volume\nEQ.11
+      : Mass\nEQ.12 : Volume\nEQ.13 : Nodal x - positions\nEQ.14 : Nodal y - positions\nEQ.15 : Nodal
+      z - positions\nEQ.16 : Nodal x - velocities\nEQ.17 : Nodal y - velocities\nEQ.18 : Nodal z - velocities\nEQ.19
+      : Nodal x - accelerations\nEQ.20 : Nodal y - accelerations\nEQ.21 : Nodal z - accelerations"
 remarks: ''
 related:
 - '*DEFINE_FUNCTION'
 - '*SECTION_ALE2D'
 - '*SECTION_SOLID'
+purpose_inherited_from: '*DATABASE_ALE'

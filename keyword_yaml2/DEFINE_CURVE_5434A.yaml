@@ -1,6 +1,15 @@
 keyword: '*DEFINE_CURVE_5434A'
-source: pydyna
-purpose: ''
+category: DEFINE
+source: pydyna+manual
+purpose: Define a curve [for example, load (ordinate value) as a function of time (abscissa value)], often
+  loosely referred to as a load curve. The ordinate may represent something other than a load however,
+  as in the case of curves for constitutive models. For most constitutive models, *DEFINE_CURVE curves
+  are rediscretized internally with equal intervals along the abscissa for fast evaluation. Rediscretization
+  is not used when evaluating loading conditions such as pressures, concentrated forces, or displacement
+  boundary conditions (see Remark 1 for more details). The curve rediscretization algorithm was enhanced
+  for the 2005 release of version 970. In certain cases the new load-curve routines changed the final
+  results enough to disrupt benchmarks. For validated models, such as barriers and occupants, requiring
+  numerical consistency, there are keyword options for reverting to the older algorithms.
 cards:
 - card: '1'
   fields:
@@ -68,14 +77,14 @@ cards:
     - '-2'
     - '6'
     - '-100'
-    desc: "Data type.This affects how offsets are applied.\nEQ.-2:for fabric stress vs. strain curves(*MAT_FABRIC)as\
-      \ described below.Thickness flag for norminal stress calculation.\nEQ.0:general case for time dependent\
-      \ curves,force versus displacement curves and stress strain curves.\nEQ.1:for general (x,y) data\
-      \ curves whose abscissa values do not increase monotonically.\nEQ.6:for general (r,s) data(coordinates\
-      \ in a 2D parametric space) whose values do not increase momotonically.Use for definition of trimming\
-      \ polygons for trimmed NURBS(*ELEMENT_SHELL_NURBS_PATCH,NL.GT.0).\nEQ.-100:\tfor defining the proxy,\
-      \ α, from experiments for the chemical shrinkage coefficient as a function of temperature (see *MAT_ADD_CHEM_SHRINKAGE\
-      \ for details)"
+    desc: "Data type.This affects how offsets are applied.\nEQ.-2:for fabric stress vs. strain curves(*MAT_FABRIC)as
+      described below.Thickness flag for norminal stress calculation.\nEQ.0:general case for time dependent
+      curves,force versus displacement curves and stress strain curves.\nEQ.1:for general (x,y) data curves
+      whose abscissa values do not increase monotonically.\nEQ.6:for general (r,s) data(coordinates in
+      a 2D parametric space) whose values do not increase momotonically.Use for definition of trimming
+      polygons for trimmed NURBS(*ELEMENT_SHELL_NURBS_PATCH,NL.GT.0).\nEQ.-100:\tfor defining the proxy,
+      α, from experiments for the chemical shrinkage coefficient as a function of temperature (see *MAT_ADD_CHEM_SHRINKAGE
+      for details)"
   - name: LCINT
     type: I
     width: 10
@@ -97,8 +106,41 @@ cards:
     position: 20
     default: '0.0'
     desc: Ordinate (function) values. Only pairs have to be defined.
-remarks: ''
+remarks: '1. Warning Concerning Rediscretization. For constitutive models, unless noted otherwise in the
+  material description, LS-DYNA internally rediscretizes the curve with uniform spacing to bypass searching
+  during evaluations. The major drawback of this algorithm is that any detail in the curve on a scale
+  finer than the uniform rediscretization grid will be smoothed-out and lost. It is, therefore, important
+  to avoid placing a single point off at some value approaching infinity. The lone point at infinity will
+  cause the resolution of the uniform grid to be coarse relative to the other points, causing the rediscretized
+  curve to be, possibly, featureless. Therefore, when defining curves for constitutive models, points
+  should generally be spaced as uniformly as possible. Also, since the constitutive model curves are extrapolated,
+  it is important to ensure that extrapolation does not lead to physically meaningless values, such as
+  a negative flow stress. Conversely, extrapolation can be exploited to control the results of evaluations
+  at points far from the input data. The number of points in each rediscretized curve is controlled by
+  the parameter LCINT in *CONTROL_SOLUTION. By changing LCINT to a value greater than the default of 100,
+  the rediscretized curves may better resemble the input curves. The data points of the rediscretized
+  curves are written to messag and d3hsp if the parameter IPCURV is set to 1 in *CONTROL_OUTPUT. 2. Scaling.
+  The load curve values are scaled after the offsets are applied, that is: Abscissa value = SFA × (Defined
+  value + OFFA) Ordinate value = SFO × (Defined value + OFFO) 3. DATTYP. The DATTYP field controls how
+  the curve is processed during the calculation. a) For DATTYP = 0 positive offsets may be used when the
+  abscissa represents time, since two additional points are generated automatically at time zero and at
+  time 0.999 × OFFA with the function values set to zero. b) If DATTYP = 1, then the offsets do not create
+  these additional points. Negative offsets for the abscissa simply shift the abscissa values without
+  creating additional points. c) For material *MAT_FABRIC with FORM = 4, 14, -14, or 24, set DATYP = -
+  2 to define stress as a function strain curves using engineering stress and strain instead of 2nd Piola-Kirchhoff
+  stress and Green strain. d) For adding chemical shrinkage effects with *MAT_ADD_CHEM_- SHRINKAGE, setting
+  DATYP = -100 signals to LS-DYNA that the load curve defines the proxy for the chemical shrinkage coefficient
+  as a function of temperature. LS-DYNA then internally converts this proxy to the chemical shrinkage
+  coefficient. 4. Context Dependent Extrapolation. Load curves are not extrapolated by LSDYNA for applied
+  loads such as pressures, concentrated forces, displacement boundary conditions, etc. Function values
+  are set to zero if the time, etc., goes off scale. Therefore, extreme care must be observed when defining
+  load curves. In the constitutive models, extrapolation is employed if the values on the abscissa go
+  off scale. 5. Restart. The curve offsets and scale factors are ignored during restarts if the curve
+  is redefined. See *CHANGE_CURVE_DEFINITION in the restart section.'
 related:
+- '*CHANGE_CURVE_DEFINITION'
+- '*CONTROL_DYNAMIC_RELAXATION'
+- '*CONTROL_OUTPUT'
 - '*CONTROL_SOLUTION'
 - '*DEFINE_TABLE'
 - '*ELEMENT_SHELL_NURBS_PATCH'

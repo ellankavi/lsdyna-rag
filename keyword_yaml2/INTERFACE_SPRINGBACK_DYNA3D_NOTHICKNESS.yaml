@@ -1,6 +1,16 @@
 keyword: '*INTERFACE_SPRINGBACK_DYNA3D_NOTHICKNESS'
+category: INTERFACE
 source: pydyna
-purpose: ''
+purpose: This keyword causes LS-DYNA to, upon termination, write the final state of the system to an output
+  file so that the results can be used as input for other subsequent calculations, such as trimming, springback,
+  flanging, and hemming. Also, if a sense switch "swb", "swc", or "swd" is issued while the analysis is
+  in progress, the current state will be written to an output file (see "SENSE SWITCH CONTROLS" in the
+  Getting Started section for details). In addition to the analysis results, the output can optionally
+  contain additional nodal constraints. The keyword name, which contains SPRING- BACK, is due to historical
+  reasons as this feature is not limited to springback applications. All the options, except SEAMLESS,
+  are used to control the output of the forming information. With the SEAMLESS option, LS-DYNA will automatically
+  run the springback analysis after the termination time of the explicit or implicit dynamic analysis.
+  See Remarks for Seamless Springback for more details.
 cards:
 - card: '1'
   fields:
@@ -77,8 +87,8 @@ cards:
     width: 10
     position: 60
     default: none
-    desc: "Flag to carry over reference quantities, for hyperelastic materials and such.\nEQ.0:\tdefault,\
-      \ do not output.\nEQ.1:\toutput reference coordinates and nodal masses."
+    desc: "Flag to carry over reference quantities, for hyperelastic materials and such.\nEQ.0:\tdefault,
+      do not output.\nEQ.1:\toutput reference coordinates and nodal masses."
   - name: INTSTRN
     type: I
     width: 10
@@ -103,8 +113,8 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Output of solid element data as\nEQ.0:\t*ELEMENT_SOLID, or\nEQ.1:\t*ELEMENT_SOLID_ORTHO(only\
-      \ for anisotropic material)."
+    desc: "Output of solid element data as\nEQ.0:\t*ELEMENT_SOLID, or\nEQ.1:\t*ELEMENT_SOLID_ORTHO(only
+      for anisotropic material)."
   - name: NCYC
     type: I
     width: 10
@@ -119,9 +129,9 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Flag for splitting of the dynain file (only for ASCII format).\nEQ.0:\tdynain file written\
-      \ in one piece.\nEQ.1:\tOutput is divided into two files, dynain_geo including the geometry data\
-      \ and dynain_ini including initial stresses and strains."
+    desc: "Flag for splitting of the dynain file (only for ASCII format).\nEQ.0:\tdynain file written
+      in one piece.\nEQ.1:\tOutput is divided into two files, dynain_geo including the geometry data and
+      dynain_ini including initial stresses and strains."
   - name: NDFLAG
     type: I
     width: 10
@@ -154,8 +164,8 @@ cards:
     width: 10
     position: 60
     default: none
-    desc: "Output hourglass state, only valid for FTYPE=3: \nEQ.0:\tdefault, do not output.\nEQ.1:\toutput\
-      \ hourglass stresses for carrying over to next simulation."
+    desc: "Output hourglass state, only valid for FTYPE=3: \nEQ.0:\tdefault, do not output.\nEQ.1:\toutput
+      hourglass stresses for carrying over to next simulation."
 remarks: ''
 related:
 - '*ELEMENT_SOLID'
@@ -163,3 +173,4 @@ related:
 - '*INITIAL_STRAIN_SHELL'
 - '*INITIAL_STRESS_SHELL'
 - '*SET_PART'
+purpose_inherited_from: '*INTERFACE_SPRINGBACK'

@@ -1,4 +1,5 @@
 keyword: '*INITIAL_VOLUME_FRACTION_GEOMETRY'
+category: INITIAL
 source: pydyna+manual
 purpose: This is a volume-filling command for defining the volume fractions of various ALE multi-material
   groups (AMMG) that initially occupy several spatial regions in an ALE mesh. This applies only to ELFORMs
@@ -58,18 +59,18 @@ cards:
     - '5'
     - '6'
     - '7'
-    desc: "A \"container\" defines a Lagrangian surface boundary of a spatial region, inside (or outside)\
-      \ of which, an AMMG would fill up.  CONTTYP defines the container geometry type of this surface\
-      \ boundary (or shell structure).\n    EQ.1: The container geometry is defined by a part ID (PID)\
-      \ or a part set ID (PSID), where the parts should be defined by shell elements (see *PART or *SET_PART).\n\
-      \    EQ.2: The container geometry is defined by a segment set (SGSID).\n    EQ.3: The container\
-      \ geometry is defined by a plane: a point and a normal vector.\n    EQ.4: The container geometry\
-      \ is defined by a conical surface: 2 end points and 2 corresponding radii.\n    EQ.5: The container\
-      \ geometry is defined by a cuboid or rectangular box: 2 opposing end points, minimum to maximum\
-      \ coordinates.\n    EQ.6: The container geometry is defined by a sphere: 1 center point, and a radius\n\
-      EQ.7:\tThe container geometry is defined by a user-defined function implemented in *DEFINE_FUNCTION.\
-      \ \nThe arguments of the function should be the coordinates of a point (x,y,z). \nThe function should\
-      \ return 1.0 if the point is inside the geometry"
+    desc: "A \"container\" defines a Lagrangian surface boundary of a spatial region, inside (or outside)
+      of which, an AMMG would fill up.  CONTTYP defines the container geometry type of this surface boundary
+      (or shell structure).\n    EQ.1: The container geometry is defined by a part ID (PID) or a part
+      set ID (PSID), where the parts should be defined by shell elements (see *PART or *SET_PART).\n    EQ.2:
+      The container geometry is defined by a segment set (SGSID).\n    EQ.3: The container geometry is
+      defined by a plane: a point and a normal vector.\n    EQ.4: The container geometry is defined by
+      a conical surface: 2 end points and 2 corresponding radii.\n    EQ.5: The container geometry is
+      defined by a cuboid or rectangular box: 2 opposing end points, minimum to maximum coordinates.\n
+      \   EQ.6: The container geometry is defined by a sphere: 1 center point, and a radius\nEQ.7:\tThe
+      container geometry is defined by a user-defined function implemented in *DEFINE_FUNCTION. \nThe
+      arguments of the function should be the coordinates of a point (x,y,z). \nThe function should return
+      1.0 if the point is inside the geometry"
   - name: FILLOPT
     type: I
     width: 10
@@ -78,14 +79,14 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "A flag to indicate which side of the container surface the AMMG is supposed to fill.  CNTTYP\
-      \ = 1, 2, and 3, the “head” side of a container surface/segment is defined as the side pointed to\
-      \ by the heads of the normal vectors of the segments (“tail” side refers to opposite direction to\
-      \ “head”).  See Remark 5. Note that for CNTTYP = 1 and 2, the fluid interface can be offset from\
-      \ the container walls with XOFFST. XOFFST does not apply to the other container geometries.\nEQ.0:\t\
-      The “head” side of the geometry defined above will be filled with fluid(default).For CNTTYP = 4,\
-      \ 5, 6,and 7, the inside of the container is filled.\nEQ.1 : The “tail” side of the geometry defined\
-      \ above will be filled with fluid.For CNTTYP = 4, 5, 6,and 7, the outside of the container is filled."
+    desc: "A flag to indicate which side of the container surface the AMMG is supposed to fill.  CNTTYP
+      = 1, 2, and 3, the “head” side of a container surface/segment is defined as the side pointed to
+      by the heads of the normal vectors of the segments (“tail” side refers to opposite direction to
+      “head”).  See Remark 5. Note that for CNTTYP = 1 and 2, the fluid interface can be offset from the
+      container walls with XOFFST. XOFFST does not apply to the other container geometries.\nEQ.0:\tThe
+      “head” side of the geometry defined above will be filled with fluid(default).For CNTTYP = 4, 5,
+      6,and 7, the inside of the container is filled.\nEQ.1 : The “tail” side of the geometry defined
+      above will be filled with fluid.For CNTTYP = 4, 5, 6,and 7, the outside of the container is filled."
   - name: FAMMG
     type: I
     width: 10
@@ -162,16 +163,15 @@ cards:
     width: 10
     position: 30
     default: '0.0'
-    desc: "|XOFFST| is the absolute length for offsetting the fluid interface from the nominal fluid interface\
-      \ LS-DYNA would otherwise define by default.  The sign of XOFFST determines which direction the\
-      \ interface is offset. It is based on the normal vectors of the segments associated with the container.\
-      \ \nXOFFST.GT.0:\tInterface is offset along the positive direction of the segments of the container.\n\
-      XOFFST.LT.0 : Interface is offset in the negative direction of the normal vectors of the segments\
-      \ of the container.\nThis is applicable to cases in which high pressure fluid is contained within\
-      \ a container.The offset allows LS - DYNA time to prevent leakage.In general, this may be set to\
-      \ roughly 5 - 10 % of the ALE element width.It may be important only for when ILEAK is turned ON\
-      \ to give the code time to catch the leakage(see * CONSTRAINED_LAGRANGE_IN_SOLID).If ILEAK is not\
-      \ ON, this may not be necessary"
+    desc: "|XOFFST| is the absolute length for offsetting the fluid interface from the nominal fluid interface
+      LS-DYNA would otherwise define by default.  The sign of XOFFST determines which direction the interface
+      is offset. It is based on the normal vectors of the segments associated with the container. \nXOFFST.GT.0:\tInterface
+      is offset along the positive direction of the segments of the container.\nXOFFST.LT.0 : Interface
+      is offset in the negative direction of the normal vectors of the segments of the container.\nThis
+      is applicable to cases in which high pressure fluid is contained within a container.The offset allows
+      LS - DYNA time to prevent leakage.In general, this may be set to roughly 5 - 10 % of the ALE element
+      width.It may be important only for when ILEAK is turned ON to give the code time to catch the leakage(see
+      * CONSTRAINED_LAGRANGE_IN_SOLID).If ILEAK is not ON, this may not be necessary"
   - name: UNUSED
     type: I
     width: 10
@@ -216,16 +216,15 @@ cards:
     width: 10
     position: 30
     default: '0.0'
-    desc: "|XOFFST| is the absolute length for offsetting the fluid interface from the nominal fluid interface\
-      \ LS-DYNA would otherwise define by default.  The sign of XOFFST determines which direction the\
-      \ interface is offset. It is based on the normal vectors of the segments associated with the container.\
-      \ \nXOFFST.GT.0:\tInterface is offset along the positive direction of the segments of the container.\n\
-      XOFFST.LT.0 : Interface is offset in the negative direction of the normal vectors of the segments\
-      \ of the container.\nThis is applicable to cases in which high pressure fluid is contained within\
-      \ a container.The offset allows LS - DYNA time to prevent leakage.In general, this may be set to\
-      \ roughly 5 - 10 % of the ALE element width.It may be important only for when ILEAK is turned ON\
-      \ to give the code time to catch the leakage(see * CONSTRAINED_LAGRANGE_IN_SOLID).If ILEAK is not\
-      \ ON, this may not be necessary"
+    desc: "|XOFFST| is the absolute length for offsetting the fluid interface from the nominal fluid interface
+      LS-DYNA would otherwise define by default.  The sign of XOFFST determines which direction the interface
+      is offset. It is based on the normal vectors of the segments associated with the container. \nXOFFST.GT.0:\tInterface
+      is offset along the positive direction of the segments of the container.\nXOFFST.LT.0 : Interface
+      is offset in the negative direction of the normal vectors of the segments of the container.\nThis
+      is applicable to cases in which high pressure fluid is contained within a container.The offset allows
+      LS - DYNA time to prevent leakage.In general, this may be set to roughly 5 - 10 % of the ALE element
+      width.It may be important only for when ILEAK is turned ON to give the code time to catch the leakage(see
+      * CONSTRAINED_LAGRANGE_IN_SOLID).If ILEAK is not ON, this may not be necessary"
   - name: UNUSED
     type: I
     width: 10

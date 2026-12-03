@@ -1,6 +1,10 @@
 keyword: '*DEFINE_CURVE_TRIM_3D'
+category: DEFINE
 source: pydyna
-purpose: ''
+purpose: 'Define curves and controls for sheet blank trimming in sheet metal forming. This keyword can
+  also be used to define mesh adaptivity along a curve within a band prior to the start of a simulation,
+  using the variable TCTOL in this keyword and *CONTROL_ADAPTIVE_CURVE. NOTE: The option NEW was replaced
+  by 2D starting in Revision 115518.'
 cards:
 - card: '1'
   fields:
@@ -50,24 +54,24 @@ cards:
     width: 10
     position: 50
     default: none
-    desc: "The maximum gap between the trimming curve and the mesh. If the gap is bigger than this value,\
-      \ this section in the curve will not be used. Used only option 3D is chosen, If option 3D is not\
-      \ used, then\n IGB.EQ.0: trimming curv is defined in local coordinate system\n IGB.EQ.1: trimming\
-      \ curve is defined in global coordinate system"
+    desc: "The maximum gap between the trimming curve and the mesh. If the gap is bigger than this value,
+      this section in the curve will not be used. Used only option 3D is chosen, If option 3D is not used,
+      then\n IGB.EQ.0: trimming curv is defined in local coordinate system\n IGB.EQ.1: trimming curve
+      is defined in global coordinate system"
   - name: NSEED1
     type: I
     width: 10
     position: 60
     default: none
-    desc: "A node ID on the blank in the area that remains after trimming, applicable to both options\
-      \ _3D or _NEW. \nLT.0: positive number is a node ID, which may not necessarily be from the blank"
+    desc: "A node ID on the blank in the area that remains after trimming, applicable to both options
+      _3D or _NEW. \nLT.0: positive number is a node ID, which may not necessarily be from the blank"
   - name: NSEED2
     type: I
     width: 10
     position: 70
     default: none
-    desc: "A node ID on the blank in the area that remains after trimming, applicable to both options\
-      \ _3D or _NEW. \nLT.0: positive number is a node ID, which may not necessarily be from the blank"
+    desc: "A node ID on the blank in the area that remains after trimming, applicable to both options
+      _3D or _NEW. \nLT.0: positive number is a node ID, which may not necessarily be from the blank"
 - card: '2'
   fields:
   - name: CX
@@ -99,3 +103,4 @@ cards:
 remarks: ''
 related:
 - '*DEFINE_VECTOR'
+purpose_inherited_from: '*DEFINE_CURVE_TRIM'

@@ -1,6 +1,21 @@
 keyword: '*KEYWORD_KEYWORD'
-source: pydyna
-purpose: ''
+category: KEYWORD
+source: pydyna+manual
+purpose: 'The keyword, *KEYWORD, flags LS-DYNA that the input deck is a keyword deck rather than the structured
+  format, which has a strictly defined format. This must be the first card in the input file. Alternatively,
+  by typing "keyword" on the execution line, keyword input formats are assumed and this beginning "*KEYWORD"
+  line is not required. There are 3 optional parameters that can be specified on the *KEYWORD line. If
+  a number {memory} is specified, it defines the memory size in units of words to be allocated. For MPP,
+  if the parameter {memory2 = j} is also given, memory defines the memory allocation in words for the
+  first core and j defines the memory allocation in words for each of the remaining cores. Note that if
+  the memory size is specified on the execution line, it will override the memory size specified on the
+  *KEYWORD line. If the parameter {NCPU = n} is specified it defines the number Shared Memory Parallel
+  (SMP) threads of "n" to be used for each processor during the analysis. This applies to both SMP and
+  HYBRID versions of LS-DYNA. For the Distributed Memory Version (MPP), the number of CPUs is defined
+  with the "mpirun –np m" command. HYBRID is combination of SMP and MPP therefore the total number of
+  cores used in this example will be n x m cores. Defining the number of CPUs on the execution line overrides
+  what is specified on the *KEYWORD line and both override the number of CPUs specified by *CONTROL_PARALLEL.
+  An example of the {memory} and {NCPU = n} options would be as follows:'
 cards:
 - card: '1'
   fields:
@@ -23,4 +38,5 @@ cards:
     default: none
     desc: Number of CPUs "n" to be used during the analysis
 remarks: ''
-related: []
+related:
+- '*CONTROL_PARALLEL'

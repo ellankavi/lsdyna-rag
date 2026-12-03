@@ -1,4 +1,5 @@
 keyword: '*DEFINE_PRESSURE_TUBE'
+category: DEFINE
 source: pydyna+manual
 purpose: Define a gas filled tube for the simulation of interior pressure waves that result from changes
   in the tube cross section area over time. The tube is defined by tubular beam elements, and the initial
@@ -15,11 +16,11 @@ cards:
     width: 10
     position: 0
     default: '0'
-    desc: "Part ID of tube. The tube(s) consists of all the beam elements in the\n\tpart. Only ELFORM\
-      \ = 1,4,5,11 are allowed. Each set of joint beam\n\telements in the part will model a tube and the\
-      \ beam elements may\n\tnot contain junctions. Also, two different parts where\n\t*DEFINE_PRESSURE_TUBE\
-      \ is applied may not share beam nodes.\n\tFor MPP all elements in the part will be on a single processor,\
-      \ so it is\n\trecommended that the part should only contain beam elements."
+    desc: "Part ID of tube. The tube(s) consists of all the beam elements in the\n\tpart. Only ELFORM
+      = 1,4,5,11 are allowed. Each set of joint beam\n\telements in the part will model a tube and the
+      beam elements may\n\tnot contain junctions. Also, two different parts where\n\t*DEFINE_PRESSURE_TUBE
+      is applied may not share beam nodes.\n\tFor MPP all elements in the part will be on a single processor,
+      so it is\n\trecommended that the part should only contain beam elements."
     link: '*PART'
   - name: WS
     type: F
@@ -38,27 +39,26 @@ cards:
     width: 10
     position: 30
     default: '0'
-    desc: "Solution method:\nEQ.0:\tStandard Galerkin FEM.\nEQ.1: Discontinuous Galerkin\nEQ.2: Discontinuous\
-      \ Galerkin on isothermal Euler equations"
+    desc: "Solution method:\nEQ.0:\tStandard Galerkin FEM.\nEQ.1: Discontinuous Galerkin\nEQ.2: Discontinuous
+      Galerkin on isothermal Euler equations"
   - name: TYPE
     type: I
     width: 10
     position: 40
     default: '0'
-    desc: "Tube elements:\nEQ.0:\tThe tube is entirely simulated with beam elements. Cross section area\
-      \ is given from contact penetration of the beam elements. The mechanical response in radial direction\
-      \ of the beam elements is governed by contact stiffness. Only mortar contacts are supported.\nEQ.1:\t\
-      The tube is simulated by automatic generation of shell elements, which are assigned the beam part\
-      \ ID and the beam material model. A new part ID is given to the beam elements, and those are no\
-      \ longer part of the mechanical solution. Contacts and other properties associated with the old\
-      \ beam part ID will now apply to the new shell part. Cross section area is given from the shell\
-      \ element nodes, and the mechanical response is governed entirely by the shells. Supports all contact\
-      \ definitions.\nEQ.2:\tthe tube is simulated by automatic generation of solid elements, similarly\
-      \ to TYPE = 1 above.\nLT.0:\tautomatic generation of elements as above, but the beam nodes are given\
-      \ new nodal IDs.\n The old beam NIDs are moved to the automatically generated tube (one row of nodes\
-      \ along the length).\n Any nodal constraints will thus apply to the new tube instead of the beam\
-      \ element tube.\n See Figure 0-1 for an example of different values of TYPE and how they affect\
-      \ nodal constraints"
+    desc: "Tube elements:\nEQ.0:\tThe tube is entirely simulated with beam elements. Cross section area
+      is given from contact penetration of the beam elements. The mechanical response in radial direction
+      of the beam elements is governed by contact stiffness. Only mortar contacts are supported.\nEQ.1:\tThe
+      tube is simulated by automatic generation of shell elements, which are assigned the beam part ID
+      and the beam material model. A new part ID is given to the beam elements, and those are no longer
+      part of the mechanical solution. Contacts and other properties associated with the old beam part
+      ID will now apply to the new shell part. Cross section area is given from the shell element nodes,
+      and the mechanical response is governed entirely by the shells. Supports all contact definitions.\nEQ.2:\tthe
+      tube is simulated by automatic generation of solid elements, similarly to TYPE = 1 above.\nLT.0:\tautomatic
+      generation of elements as above, but the beam nodes are given new nodal IDs.\n The old beam NIDs
+      are moved to the automatically generated tube (one row of nodes along the length).\n Any nodal constraints
+      will thus apply to the new tube instead of the beam element tube.\n See Figure 0-1 for an example
+      of different values of TYPE and how they affect nodal constraints"
 - card: '2'
   fields:
   - name: VISC
@@ -78,9 +78,9 @@ cards:
     width: 10
     position: 10
     default: '0.9'
-    desc: "Stability factor (CFL > 0.0); see Remark 1. A smaller value leads to increased stability at\
-      \ the expense of increased computational cost.\n For typical automotive crash applications, the\
-      \ default value is recommended."
+    desc: "Stability factor (CFL > 0.0); see Remark 1. A smaller value leads to increased stability at
+      the expense of increased computational cost.\n For typical automotive crash applications, the default
+      value is recommended."
   - name: DAMP
     type: F
     width: 10
@@ -92,43 +92,41 @@ cards:
     width: 10
     position: 30
     default: '0.0'
-    desc: "Left boundary condition (0 ≤ BNDi ≤ 1); see Remark 2. Special cases are:\nEQ.0.0:\tclosed tube\
-      \ end, that is, zero velocity boundary condition\nEQ:0.5:\tnon-reflecting boundary condition\nEQ:1.0:\t\
-      open tube end, that is, constant pressure boundary condition\n   Left tube end is automatically\
-      \ assigned to the lowest/highest beam node number on the tube, respectively."
+    desc: "Left boundary condition (0 ≤ BNDi ≤ 1); see Remark 2. Special cases are:\nEQ.0.0:\tclosed tube
+      end, that is, zero velocity boundary condition\nEQ:0.5:\tnon-reflecting boundary condition\nEQ:1.0:\topen
+      tube end, that is, constant pressure boundary condition\n   Left tube end is automatically assigned
+      to the lowest/highest beam node number on the tube, respectively."
   - name: BNDR
     type: F
     width: 10
     position: 40
     default: '0.0'
-    desc: "Right boundary condition (0 ≤ BNDi ≤ 1); see Remark 2. Special cases are:\nEQ.0.0:\tclosed\
-      \ tube end, that is, zero velocity boundary condition\nEQ:0.5:\tnon-reflecting boundary condition\n\
-      EQ:1.0:\topen tube end, that is, constant pressure boundary condition\n   Right tube end is automatically\
-      \ assigned to the lowest/highest beam node number on the tube, respectively."
+    desc: "Right boundary condition (0 ≤ BNDi ≤ 1); see Remark 2. Special cases are:\nEQ.0.0:\tclosed
+      tube end, that is, zero velocity boundary condition\nEQ:0.5:\tnon-reflecting boundary condition\nEQ:1.0:\topen
+      tube end, that is, constant pressure boundary condition\n   Right tube end is automatically assigned
+      to the lowest/highest beam node number on the tube, respectively."
   - name: CAVL
     type: F
     width: 10
     position: 50
     default: '0.0'
-    desc: "Left cavity; see Remark 3.\nGT.0.0: elements near the end of the tube are replaced with a cavity.\n\
-      \ The integer part of CAVi determines the number of beam elements that belong to the cavity.\n The\
-      \ remainder of CAVi determines the boundary condition on the interface between the tube and the\
-      \ cavity.\nLT:0.0:\tthe tube is extended with a cavity by adding new beam elements. \nThe length\
-      \ of the added cavity is given by  where  truncates the decimal portion of  (leaving an integer).\n\
-      \  The remainder of  determines the boundary condition on the interface between the tube and the\
-      \ cavity."
+    desc: "Left cavity; see Remark 3.\nGT.0.0: elements near the end of the tube are replaced with a cavity.\n
+      The integer part of CAVi determines the number of beam elements that belong to the cavity.\n The
+      remainder of CAVi determines the boundary condition on the interface between the tube and the cavity.\nLT:0.0:\tthe
+      tube is extended with a cavity by adding new beam elements. \nThe length of the added cavity is
+      given by  where  truncates the decimal portion of  (leaving an integer).\n  The remainder of  determines
+      the boundary condition on the interface between the tube and the cavity."
   - name: CAVR
     type: F
     width: 10
     position: 60
     default: '0.0'
-    desc: "Right cavity; see Remark 3.\nGT.0.0: elements near the end of the tube are replaced with a\
-      \ cavity.\n The integer part of CAVi determines the number of beam elements that belong to the cavity.\n\
-      \ The remainder of CAVi determines the boundary condition on the interface between the tube and\
-      \ the cavity.\nLT:0.0:\tthe tube is extended with a cavity by adding new beam elements. \nThe length\
-      \ of the added cavity is given by  where  truncates the decimal portion of  (leaving an integer).\n\
-      \  The remainder of  determines the boundary condition on the interface between the tube and the\
-      \ cavity."
+    desc: "Right cavity; see Remark 3.\nGT.0.0: elements near the end of the tube are replaced with a
+      cavity.\n The integer part of CAVi determines the number of beam elements that belong to the cavity.\n
+      The remainder of CAVi determines the boundary condition on the interface between the tube and the
+      cavity.\nLT:0.0:\tthe tube is extended with a cavity by adding new beam elements. \nThe length of
+      the added cavity is given by  where  truncates the decimal portion of  (leaving an integer).\n  The
+      remainder of  determines the boundary condition on the interface between the tube and the cavity."
   - name: SNODE
     type: I
     width: 10

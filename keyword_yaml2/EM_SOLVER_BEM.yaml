@@ -1,4 +1,5 @@
 keyword: '*EM_SOLVER_BEM'
+category: EM
 source: pydyna+manual
 purpose: Define the type of linear solver and pre-conditioner as well as tolerance for the EM_BEM solve.
 cards:
@@ -26,12 +27,12 @@ cards:
     - '2'
     - '1'
     - '3'
-    desc: "Solver type:\n    EQ 1: Direct solve - the matrices will then be dense.\n    EQ 2: Pre-Conditioned\
-      \ Gradient method (PCG) - this allows to have block matrices with low rank blocks and thus to reduce\
-      \ the memory.\n    EQ 3 : GMRES method - this allows to have block matrices with low rank blocks\
-      \ and thus to reduce the memory. The GMRES option only works in Serial for now.\nNote: the GMRES\
-      \ capability is not fully implemented yet, so we advise to use either the PCG method or the direct\
-      \ solve for now\n"
+    desc: "Solver type:\n    EQ 1: Direct solve - the matrices will then be dense.\n    EQ 2: Pre-Conditioned
+      Gradient method (PCG) - this allows to have block matrices with low rank blocks and thus to reduce
+      the memory.\n    EQ 3 : GMRES method - this allows to have block matrices with low rank blocks and
+      thus to reduce the memory. The GMRES option only works in Serial for now.\nNote: the GMRES capability
+      is not fully implemented yet, so we advise to use either the PCG method or the direct solve for
+      now\n"
   - name: PRECON
     type: I
     width: 10
@@ -43,9 +44,9 @@ cards:
     - '1'
     - '3'
     - '4'
-    desc: "Preconditioner type for PCG or GMRES iterative solves:\n    EQ 0: no preconditioner\n    EQ\
-      \ 1: Diagonal line\n    EQ 2: diagonal block\n    EQ.3: broad diagonal including all neighbor faces\n\
-      \    EQ.4: LLT factorization. The LLT factorization option only works in Serial for now\n"
+    desc: "Preconditioner type for PCG or GMRES iterative solves:\n    EQ 0: no preconditioner\n    EQ
+      1: Diagonal line\n    EQ 2: diagonal block\n    EQ.3: broad diagonal including all neighbor faces\n
+      \   EQ.4: LLT factorization. The LLT factorization option only works in Serial for now\n"
   - name: USELAST
     type: I
     width: 10
@@ -54,11 +55,11 @@ cards:
     options:
     - '1'
     - '-1'
-    desc: "This is used only for iterative solvers (PCG or GMRES).\n    EQ.-1 : starts from 0 as initial\
-      \ solution of the linear system.\n    EQ.1: starts from previous solution normalized by the rhs\
-      \ change. Note: using USELAST=1 can save many iterations in the further solves if the vector solution\
-      \ of the present solve is assumed to be nearly parallel to the vector solution of the previous solve,\
-      \ like it usually happens in time domain eddy-current problems\n"
+    desc: "This is used only for iterative solvers (PCG or GMRES).\n    EQ.-1 : starts from 0 as initial
+      solution of the linear system.\n    EQ.1: starts from previous solution normalized by the rhs change.
+      Note: using USELAST=1 can save many iterations in the further solves if the vector solution of the
+      present solve is assumed to be nearly parallel to the vector solution of the previous solve, like
+      it usually happens in time domain eddy-current problems\n"
   - name: NCYCLBEM
     type: I
     width: 10

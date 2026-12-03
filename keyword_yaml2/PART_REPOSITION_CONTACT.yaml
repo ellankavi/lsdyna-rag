@@ -1,6 +1,8 @@
 keyword: '*PART_REPOSITION_CONTACT'
+category: PART
 source: pydyna
-purpose: ''
+purpose: Define parts, that is, combine material information, section properties, hourglass type, thermal
+  properties, and a flag for part adaptivity.
 cards:
 - card: '1'
   fields:
@@ -66,13 +68,13 @@ cards:
     width: 10
     position: 60
     default: none
-    desc: "Indicate if this part is adapted or not. See also *CONTROL_ADAPTIVITY.\nLT.0: R-adaptive remeshing\
-      \ for 2-D solids, |ADPOPT| gives the load curve ID that defines the element size as a function of\
-      \ time.\nEQ.0:Adaptive remeshing is inactive for this part ID.\nEQ.1:\th - adaptive for 3D shells\
-      \ and for shell / solid / shell sandwich composites.\nEQ.2 : r - adaptive remeshing for 2D solids,\
-      \ 3D tetrahedrons and 3D EFG.\nEQ.3 : Axisymmetric r - adaptive remeshing for 3D solid(see Remark\
-      \ 6).\nEQ.9 : Passive h - adaptive for 3D shells.The elements in this part will not be split unless\
-      \ their neighboring elements in other parts need to be split more than one level."
+    desc: "Indicate if this part is adapted or not. See also *CONTROL_ADAPTIVITY.\nLT.0: R-adaptive remeshing
+      for 2-D solids, |ADPOPT| gives the load curve ID that defines the element size as a function of
+      time.\nEQ.0:Adaptive remeshing is inactive for this part ID.\nEQ.1:\th - adaptive for 3D shells
+      and for shell / solid / shell sandwich composites.\nEQ.2 : r - adaptive remeshing for 2D solids,
+      3D tetrahedrons and 3D EFG.\nEQ.3 : Axisymmetric r - adaptive remeshing for 3D solid(see Remark
+      6).\nEQ.9 : Passive h - adaptive for 3D shells.The elements in this part will not be split unless
+      their neighboring elements in other parts need to be split more than one level."
   - name: TMID
     type: I
     width: 10
@@ -174,11 +176,11 @@ cards:
     width: 10
     position: 70
     default: none
-    desc: "Flag to exclude beam-to-beam contact from the same PID for CONTACT_‌AUTOMATIC_‌GENERAL.  This\
-      \ applies only to MPP.  Global default may be set using CPARM8 on *CONTACT_‌…_MPP Optional Card.\n\
-      EQ.0:\tFlag is not set(default).\nEQ.1 : Flag is set.\nEQ.2 : Flag is set.CPARM8 = 2 has the additional\
-      \ effect of permitting contact treatment of spot weld(type 9) beams in AUTOMATIC_‌GENERAL contacts;\
-      \ spot weld beams are otherwise disregarded entirely by AUTOMATIC_‌GENERAL contacts."
+    desc: "Flag to exclude beam-to-beam contact from the same PID for CONTACT_‌AUTOMATIC_‌GENERAL.  This
+      applies only to MPP.  Global default may be set using CPARM8 on *CONTACT_‌…_MPP Optional Card.\nEQ.0:\tFlag
+      is not set(default).\nEQ.1 : Flag is set.\nEQ.2 : Flag is set.CPARM8 = 2 has the additional effect
+      of permitting contact treatment of spot weld(type 9) beams in AUTOMATIC_‌GENERAL contacts; spot
+      weld beams are otherwise disregarded entirely by AUTOMATIC_‌GENERAL contacts."
 remarks: ''
 related:
 - '*CONSTRAINED_RIGID_BODIES'
@@ -190,3 +192,4 @@ related:
 - '*MAT'
 - '*MAT_THERMAL'
 - '*SECTION'
+purpose_inherited_from: '*PART_REPOSITION'

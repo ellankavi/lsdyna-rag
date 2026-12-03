@@ -1,4 +1,5 @@
 keyword: '*DATABASE_PROFILE'
+category: DATABASE
 source: pydyna+manual
 purpose: Plot the distribution or profile of a data along x, y, or z-direction.
 cards:
@@ -28,8 +29,8 @@ cards:
     - '4'
     - '5'
     - '6'
-    desc: "Set type:\nEQ.1:\tNode Set,\nEQ.2:\tSolid Set,\nEQ.3:\tShell Set,\nEQ.4:\tSegment Set,\nEQ.5:\t\
-      Beam Set.\nEQ.6:\ttshell set"
+    desc: "Set type:\nEQ.1:\tNode Set,\nEQ.2:\tSolid Set,\nEQ.3:\tShell Set,\nEQ.4:\tSegment Set,\nEQ.5:\tBeam
+      Set.\nEQ.6:\ttshell set"
   - name: DATA
     type: I
     width: 10
@@ -63,13 +64,10 @@ cards:
     - '25'
     - '26'
     - '27'
-    desc: "Data type:\nEQ.1:\tx-velocity,\nEQ.2:\ty-velocity,\nEQ.3:\tz-velocity,\nEQ.4:\tvelocity magnitude,\n\
-      EQ.5:\tx-acceleration,\nEQ.6:\ty-acceleration,\nEQ.7:\tz-acceleration,\nEQ.8:\tacceleration magnitude,\n\
-      EQ.9:\tpressure,\nEQ.10:\txx-stress,\nEQ.11:\tyy-stress,\nEQ.12:\tzz-stress,\nEQ.13:\txy-stress,\n\
-      EQ.14:\tyz-stress,\nEQ.15:\tzx-stress,\nEQ.16:\ttemperature,\nEQ.17:\tvolume fraction,\nEQ.18:\t\
-      kinetic energy,\nEQ.19:\tinternal energy,\nEQ.20:\tdensity.\nEQ.21:\txx-strain,\nEQ.22:\tyy-strain,\n\
-      EQ.23:\tzz-strain,\nEQ.24:\txy-strain,\nEQ.25:\tyz-strain,\nEQ.26:\tzx-strain.\nEQ.27:\teffective\
-      \ plastic strain"
+    desc: "Data type:\nEQ.1:\tx-velocity,\nEQ.2:\ty-velocity,\nEQ.3:\tz-velocity,\nEQ.4:\tvelocity magnitude,\nEQ.5:\tx-acceleration,\nEQ.6:\ty-acceleration,\nEQ.7:\tz-acceleration,\nEQ.8:\tacceleration
+      magnitude,\nEQ.9:\tpressure,\nEQ.10:\txx-stress,\nEQ.11:\tyy-stress,\nEQ.12:\tzz-stress,\nEQ.13:\txy-stress,\nEQ.14:\tyz-stress,\nEQ.15:\tzx-stress,\nEQ.16:\ttemperature,\nEQ.17:\tvolume
+      fraction,\nEQ.18:\tkinetic energy,\nEQ.19:\tinternal energy,\nEQ.20:\tdensity.\nEQ.21:\txx-strain,\nEQ.22:\tyy-strain,\nEQ.23:\tzz-strain,\nEQ.24:\txy-strain,\nEQ.25:\tyz-strain,\nEQ.26:\tzx-strain.\nEQ.27:\teffective
+      plastic strain"
   - name: DIR
     type: I
     width: 10
@@ -80,8 +78,8 @@ cards:
     - '2'
     - '3'
     - '4'
-    desc: "Direction:\nEQ.1:\tx-direction,\nEQ.2:\ty-direction,\nEQ.3:\tz-direction, \nEQ.4:\tCurvilinear\
-      \ (relative distances between elements of set ID are added up in the order defined by the set)"
+    desc: "Direction:\nEQ.1:\tx-direction,\nEQ.2:\ty-direction,\nEQ.3:\tz-direction, \nEQ.4:\tCurvilinear
+      (relative distances between elements of set ID are added up in the order defined by the set)"
   - name: UPDLOC
     type: I
     width: 10
@@ -90,15 +88,15 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Flag to update the set location \nEQ.0:\tOnly the initial position of set ID is considered\n\
-      EQ.1:\tThe positions of the elements composing the set are updated each DT"
+    desc: "Flag to update the set location \nEQ.0:\tOnly the initial position of set ID is considered\nEQ.1:\tThe
+      positions of the elements composing the set are updated each DT"
   - name: MMG
     type: I
     width: 10
     position: 60
     default: none
-    desc: "Multi-Material ALE group id. See Remark 2.\nGT.0:\tMulti-Material ALE group id\nLT.0:\t|MMG|\
-      \ is the id of a *SET_MULTI-MATERIAL_GROUP_LIST that can list several Multi-Material ALE group ids."
+    desc: "Multi-Material ALE group id. See Remark 2.\nGT.0:\tMulti-Material ALE group id\nLT.0:\t|MMG|
+      is the id of a *SET_MULTI-MATERIAL_GROUP_LIST that can list several Multi-Material ALE group ids."
 remarks: 1. File Description. At a given time T the profile is written in a file named profile_DATA_DIR_timeT.xy
   (DATA and DIR are replaced by the data and direction names respectively). The file has a xyplot format
   that LS-PrePost can read and plot. For example, DATA = 9, DIR = 2, and DT = 0.1 sec will save a pressure

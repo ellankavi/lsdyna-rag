@@ -1,4 +1,5 @@
 keyword: '*MAT_ADD_EROSION'
+category: MAT
 source: pydyna+manual
 purpose: ''
 cards:
@@ -9,24 +10,23 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Material identification for which this erosion definition applies.\n\tA unique number or label\
-      \ must be specified."
+    desc: "Material identification for which this erosion definition applies.\n\tA unique number or label
+      must be specified."
     link: '*MAT'
   - name: EXCL
     type: F
     width: 10
     position: 10
     default: none
-    desc: "The exclusion number, which applies to the failure values defined on Cards 1, 2, and 7.\n \
-      \ When any of the failure values on these cards are set to the exclusion number, \nthe associated\
-      \ failure criterion is not invoked.  Or in other words, only the failure values not set to the exclusion\
-      \ number are invoked.  \nThe default value of EXCL is 0.0, which eliminates all failure criteria\
-      \ from consideration that have their constants left blank or set to 0.0.  As an example, \nto prevent\
-      \ a material from developing tensile pressure, the user could specify an unusual value for \nthe\
-      \ exclusion number, e.g., 1234, set MNPRES to 0.0, and set all the remaining failure values to 1234.\
-      \  \nHowever, use of an exclusion number may be considered nonessential since the same effect \n\
-      could be achieved without use of the exclusion number by setting MNPRES to a very small negative\
-      \ value."
+    desc: "The exclusion number, which applies to the failure values defined on Cards 1, 2, and 7.\n  When
+      any of the failure values on these cards are set to the exclusion number, \nthe associated failure
+      criterion is not invoked.  Or in other words, only the failure values not set to the exclusion number
+      are invoked.  \nThe default value of EXCL is 0.0, which eliminates all failure criteria from consideration
+      that have their constants left blank or set to 0.0.  As an example, \nto prevent a material from
+      developing tensile pressure, the user could specify an unusual value for \nthe exclusion number,
+      e.g., 1234, set MNPRES to 0.0, and set all the remaining failure values to 1234.  \nHowever, use
+      of an exclusion number may be considered nonessential since the same effect \ncould be achieved
+      without use of the exclusion number by setting MNPRES to a very small negative value."
   - name: MXPRES
     type: F
     width: 10
@@ -61,12 +61,12 @@ cards:
     width: 10
     position: 60
     default: '1.0'
-    desc: "Number or percentage of failed integration points prior to element deletion (default is 1).\
-      \  See Remark 2.\n  NUMFIP does not apply to higher order solid element types 24, 25, 26, 27, 28,\
-      \ and 29, rather see the variable VOLFRAC.\nGT.0.0:\tNumber of integration points which must fail\
-      \ before element is deleted.\nLT.0.0:\tApplies only to shells. \"|NUMFIP|\" is the percentage of\
-      \ integration points which must exceed the failure criterion before the element fails.\n  If NUMFIP\
-      \ < -100, then \"|NUMFIP|-100\"  is the number of failed integration points prior to element deletion."
+    desc: "Number or percentage of failed integration points prior to element deletion (default is 1).
+      \ See Remark 2.\n  NUMFIP does not apply to higher order solid element types 24, 25, 26, 27, 28,
+      and 29, rather see the variable VOLFRAC.\nGT.0.0:\tNumber of integration points which must fail
+      before element is deleted.\nLT.0.0:\tApplies only to shells. \"|NUMFIP|\" is the percentage of integration
+      points which must exceed the failure criterion before the element fails.\n  If NUMFIP < -100, then
+      \"|NUMFIP|-100\"  is the number of failed integration points prior to element deletion."
   - name: NCS
     type: F
     width: 10
@@ -101,10 +101,10 @@ cards:
     width: 10
     position: 30
     default: none
-    desc: "Variable to invoke a failure criterion based on maximum principal strain.\nGT.0:    Maximum\
-      \ principal strain at failure, ε_max.\nLT.0:    -MXEPS is the ID of a curve giving maximum principal\
-      \ strain at failure as a function of effective strain rate.\n  A filter is applied to the effective\
-      \ strain rate according to DTEFLT; see Card 8."
+    desc: "Variable to invoke a failure criterion based on maximum principal strain.\nGT.0:    Maximum
+      principal strain at failure, ε_max.\nLT.0:    -MXEPS is the ID of a curve giving maximum principal
+      strain at failure as a function of effective strain rate.\n  A filter is applied to the effective
+      strain rate according to DTEFLT; see Card 8."
   - name: EPSSH
     type: F
     width: 10
@@ -128,9 +128,9 @@ cards:
     width: 10
     position: 70
     default: none
-    desc: "Failure time. When the problem time exceeds the failure time, the material is removed.\nGT.0:\t\
-      Failure time is active during any phase of the analysis.\nLT.0:\tFailure time is set to |FAILTM|\
-      \ but this criterion in inactive during the dynamic relaxation phase."
+    desc: "Failure time. When the problem time exceeds the failure time, the material is removed.\nGT.0:\tFailure
+      time is active during any phase of the analysis.\nLT.0:\tFailure time is set to |FAILTM| but this
+      criterion in inactive during the dynamic relaxation phase."
 - card: '3'
   fields:
   - name: IDAM
@@ -138,9 +138,9 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Flag for damage model.\n    EQ.0: no damage model is used.\n    NE.0:\tDamage models GISSMO\
-      \ or DIEM, see manuals of R10 and before. \nStill available here for backward compatibility, but\
-      \ description actually moved to new keywords *MAT_ADD_DAMAGE_DIEM/GISSMO\n, "
+    desc: "Flag for damage model.\n    EQ.0: no damage model is used.\n    NE.0:\tDamage models GISSMO
+      or DIEM, see manuals of R10 and before. \nStill available here for backward compatibility, but description
+      actually moved to new keywords *MAT_ADD_DAMAGE_DIEM/GISSMO\n, "
   - name: '-'
     type: I
     width: 10
@@ -207,8 +207,8 @@ cards:
     width: 10
     position: 20
     default: none
-    desc: "Thinning strain at failure for thin and thick shells. \nGT.0.0:\tindividual thinning for each\
-      \ integration point from z-strain\nLT.0.0:\taveraged thinning strain from element thickness change"
+    desc: "Thinning strain at failure for thin and thick shells. \nGT.0.0:\tindividual thinning for each
+      integration point from z-strain\nLT.0.0:\taveraged thinning strain from element thickness change"
   - name: ENGCRT
     type: F
     width: 10
@@ -249,10 +249,10 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "The time period (or inverse of the cutoff frequency) for the low-pass filter applied to the\
-      \ effective strain rate when MXEPS is negative. \nIf DTEFLT is set to zero or left blank, no filtering\
-      \ of the effective strain rate is performed in the determination of the maximum principal strain\
-      \ to failure."
+    desc: "The time period (or inverse of the cutoff frequency) for the low-pass filter applied to the
+      effective strain rate when MXEPS is negative. \nIf DTEFLT is set to zero or left blank, no filtering
+      of the effective strain rate is performed in the determination of the maximum principal strain to
+      failure."
   - name: VOLFRAC
     type: F
     width: 10

@@ -1,6 +1,16 @@
 keyword: '*DEFINE_ADAPTIVE_SOLID_TO_SPH_ID'
+category: DEFINE
 source: pydyna
-purpose: ''
+purpose: 'Create SPH particles to either replace or supplement solid Lagrangian elements. Applications
+  of this feature include adaptively transforming a Lagrangian solid Part or Part Set to SPH particles,
+  when the Lagrangian solid elements comprising those parts fail. One or more SPH particles (elements)
+  will be generated for each failed element. The SPH particles replacing the failed solid Lagrangian elements
+  inherit all the Lagrange nodal quantities and all the Lagrange integration point quantities of these
+  failed solid elements. Those properties are assigned to the newly activated SPH particles. The constitutive
+  properties assigned to the new SPH part will correspond to the MID and EOSID referenced by the SPH *PART
+  definition. This keyword with options of ICPL = 0, 1 has been extended to 2D cases too. The available
+  options include: <BLANK> ID ID Card. Additional card for the ID keyword option. Card lD 1 2 3 4 5 6
+  7 8 Variable DID HEADING Type I A70 Default none none'
 cards:
 - card: '1'
   fields:
@@ -78,9 +88,9 @@ cards:
     - '0'
     - '1'
     - '3'
-    desc: "Coupling of newly generated SPH elements to the adjacent solid elements:\nEQ.0:\tFailure without\
-      \ coupling (debris simulation),\nEQ.1:\tCoupled to solid element,\nEQ.3:\tProvide only thermal coupling\
-      \ between SPH part and solid part (must be combined with IOPT = 0 option; see Remark 4)."
+    desc: "Coupling of newly generated SPH elements to the adjacent solid elements:\nEQ.0:\tFailure without
+      coupling (debris simulation),\nEQ.1:\tCoupled to solid element,\nEQ.3:\tProvide only thermal coupling
+      between SPH part and solid part (must be combined with IOPT = 0 option; see Remark 4)."
   - name: IOPT
     type: I
     width: 10
@@ -100,10 +110,11 @@ cards:
     width: 10
     position: 70
     default: none
-    desc: "Thermal coupling conductivity between SPH part and solid part for ICPL = 3 option.\n  The default\
-      \ value is set as the average value of the conductivity from SPH part and the conductivity from\
-      \ solid part"
+    desc: "Thermal coupling conductivity between SPH part and solid part for ICPL = 3 option.\n  The default
+      value is set as the average value of the conductivity from SPH part and the conductivity from solid
+      part"
 remarks: ''
 related:
 - '*PART'
 - '*SECTION'
+purpose_inherited_from: '*DEFINE_ADAPTIVE_SOLID_TO_SPH'

@@ -1,6 +1,15 @@
 keyword: '*DEFINE_CURVE_COMPENSATION_CONSTRAINT_END'
+category: DEFINE
 source: pydyna
-purpose: ''
+purpose: Define a curve [for example, load (ordinate value) as a function of time (abscissa value)], often
+  loosely referred to as a load curve. The ordinate may represent something other than a load however,
+  as in the case of curves for constitutive models. For most constitutive models, *DEFINE_CURVE curves
+  are rediscretized internally with equal intervals along the abscissa for fast evaluation. Rediscretization
+  is not used when evaluating loading conditions such as pressures, concentrated forces, or displacement
+  boundary conditions (see Remark 1 for more details). The curve rediscretization algorithm was enhanced
+  for the 2005 release of version 970. In certain cases the new load-curve routines changed the final
+  results enough to disrupt benchmarks. For validated models, such as barriers and occupants, requiring
+  numerical consistency, there are keyword options for reverting to the older algorithms.
 cards:
 - card: '1'
   fields:
@@ -41,3 +50,4 @@ cards:
     desc: Z-coordinate of a point on the curve.
 remarks: ''
 related: []
+purpose_inherited_from: '*DEFINE_CURVE'

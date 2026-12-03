@@ -1,5 +1,6 @@
 keyword: '*DUALCESE_BOUNDARY_PRESCRIBED_MSURF'
-source: pydyna
+category: DUALCESE
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
@@ -24,56 +25,56 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Load curve ID (see *DEFINE_CURVE) to describe the  -component of the velocity as a function\
-      \ of time or function ID (see *DEFINE_FUNCTION) to give the  -component of the velocity as a function\
-      \ of position, velocity, temperature, pressure, and time, f(x, y, z, vx, vy, vz, temp, pres, time).\n\
-      EQ.0:\t -component of velocity is a constant with value SF_U.\nEQ.-1:\t -component of velocity is\
-      \ computed by the solver"
+    desc: "Load curve ID (see *DEFINE_CURVE) to describe the  -component of the velocity as a function
+      of time or function ID (see *DEFINE_FUNCTION) to give the  -component of the velocity as a function
+      of position, velocity, temperature, pressure, and time, f(x, y, z, vx, vy, vz, temp, pres, time).\nEQ.0:\t
+      -component of velocity is a constant with value SF_U.\nEQ.-1:\t -component of velocity is computed
+      by the solver"
   - name: LC_V
     type: I
     width: 10
     position: 10
     default: none
-    desc: "Load curve ID to describe the  -component of the velocity as a function of time or function\
-      \ ID to give the  -component of the velocity as a function of position, velocity, temperature, pressure,\
-      \ and time, f(x, y, z, vx, vy, vz, temp, pres, time).\nEQ.0:\t -component of velocity is a constant\
-      \ with value SF_V.\nEQ.-1:\t -component of velocity is computed by the solver."
+    desc: "Load curve ID to describe the  -component of the velocity as a function of time or function
+      ID to give the  -component of the velocity as a function of position, velocity, temperature, pressure,
+      and time, f(x, y, z, vx, vy, vz, temp, pres, time).\nEQ.0:\t -component of velocity is a constant
+      with value SF_V.\nEQ.-1:\t -component of velocity is computed by the solver."
   - name: LC_W
     type: I
     width: 10
     position: 20
     default: none
-    desc: "Load curve ID to describe the  -component of the velocity as a function of time or function\
-      \ ID to give the  -component of the velocity as a function of position, velocity, temperature, pressure,\
-      \ and time, f(x, y, z, vx, vy, vz, temp, pres, time).\nEQ.0:\t -component of velocity is a constant\
-      \ with value SF_W.\nEQ.-1:\t -component of velocity is computed by the solver"
+    desc: "Load curve ID to describe the  -component of the velocity as a function of time or function
+      ID to give the  -component of the velocity as a function of position, velocity, temperature, pressure,
+      and time, f(x, y, z, vx, vy, vz, temp, pres, time).\nEQ.0:\t -component of velocity is a constant
+      with value SF_W.\nEQ.-1:\t -component of velocity is computed by the solver"
   - name: LC_RHO
     type: I
     width: 10
     position: 30
     default: none
-    desc: "Load curve ID to describe the density as a function of time or function ID to give the density\
-      \ as a function of position, velocity, temperature, pressure, and time, f(x, y, z, vx, vy, vz, temp,\
-      \ pres, time).\nEQ.0:\tDensity is a constant with value SF_RHO.\nEQ.-1:\tDensity is computed by\
-      \ the solver"
+    desc: "Load curve ID to describe the density as a function of time or function ID to give the density
+      as a function of position, velocity, temperature, pressure, and time, f(x, y, z, vx, vy, vz, temp,
+      pres, time).\nEQ.0:\tDensity is a constant with value SF_RHO.\nEQ.-1:\tDensity is computed by the
+      solver"
   - name: LC_P
     type: I
     width: 10
     position: 40
     default: none
-    desc: "Load curve ID to describe the pressure as a function of time or function ID to give the pressure\
-      \ as a function of position, velocity, temperature, pressure, and time, f(x, y, z, vx, vy, vz, temp,\
-      \ pres, time).\nEQ.0:\tPressure is a constant with value SF_P.\nEQ.-1:\tPressure is computed by\
-      \ the solver"
+    desc: "Load curve ID to describe the pressure as a function of time or function ID to give the pressure
+      as a function of position, velocity, temperature, pressure, and time, f(x, y, z, vx, vy, vz, temp,
+      pres, time).\nEQ.0:\tPressure is a constant with value SF_P.\nEQ.-1:\tPressure is computed by the
+      solver"
   - name: LC_T
     type: I
     width: 10
     position: 50
     default: none
-    desc: "Load curve ID to describe the temperature as a function of time or function ID to give the\
-      \ temperature as a function of position, velocity, temperature, pressure, and time, f(x, y, z, vx,\
-      \ vy, vz, temp, pres, time).\nEQ.0:\tTemperature is a constant with value SF_T.\nEQ.-1:\tTemperature\
-      \ is computed by the solver"
+    desc: "Load curve ID to describe the temperature as a function of time or function ID to give the
+      temperature as a function of position, velocity, temperature, pressure, and time, f(x, y, z, vx,
+      vy, vz, temp, pres, time).\nEQ.0:\tTemperature is a constant with value SF_T.\nEQ.-1:\tTemperature
+      is computed by the solver"
 - card: '3'
   fields:
   - name: SF_U
@@ -115,6 +116,11 @@ cards:
 remarks: ''
 related:
 - '*CHEMISTRY_'
+- '*CHEMISTRY_COMPOSITION'
 - '*DEFINE_CURVE'
 - '*DEFINE_FUNCTION'
+- '*DUALCESE_ELE2D'
+- '*DUALCESE_ELE3D'
+- '*DUALCESE_SEGMENTSET'
+- '*LSO'
 - '*MESH_SURFACE_ELEMENT'

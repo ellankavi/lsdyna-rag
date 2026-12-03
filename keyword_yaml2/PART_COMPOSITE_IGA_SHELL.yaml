@@ -1,6 +1,13 @@
 keyword: '*PART_COMPOSITE_IGA_SHELL'
+category: PART
 source: pydyna
-purpose: ''
+purpose: The following input provides a simplified method of defining a composite material model for shell
+  elements and thick shell (TSHELL) elements that eliminates the need for user defined integration rules
+  and part ID's for each composite layer. When *PART_COMPOSITE is used, a section definition, *SECTION_SHELL
+  or *SECTION_- TSHELL, and integration rule definition, *INTEGRATION_SHELL, are unnecessary. Using *PART_COMPOSITE,
+  the user specifies layer thicknesses, and integration points reside at the mid-points of layers. Integration
+  is by the trapezoidal rule. So while *PART_COMPOSITE is more straightforward than *INTEGRATION_SHELL,
+  it does not offer the same generality as *INTEGRATION_SHELL in terms of defining an integration rule.
 cards:
 - card: '1'
   fields:
@@ -28,9 +35,9 @@ cards:
     - '1'
     - '2'
     - '3'
-    desc: "Element formulation options for IGA shells: \nEQ.0: Reissner - Mindlin with fibers at the control\
-      \ points\nEQ.1 : Kirchhoff - Love with fibers at the control points\nEQ.2 : Kirchhoff - Love with\
-      \ fibers at the integration point\nEQ.3 : Reissner - Mindlin with fibers at the integration poin"
+    desc: "Element formulation options for IGA shells: \nEQ.0: Reissner - Mindlin with fibers at the control
+      points\nEQ.1 : Kirchhoff - Love with fibers at the control points\nEQ.2 : Kirchhoff - Love with
+      fibers at the integration point\nEQ.3 : Reissner - Mindlin with fibers at the integration poin"
   - name: SHRF
     type: F
     width: 10
@@ -46,8 +53,8 @@ cards:
     width: 10
     position: 30
     default: '0.0'
-    desc: "Location of reference surface; see the definition of NLOC in *SEC\x02TION_IGA_SHELL for more\
-      \ detail"
+    desc: "Location of reference surface; see the definition of NLOC in *SEC\x02TION_IGA_SHELL for more
+      detail"
   - name: '-'
     type: I
     width: 10
@@ -58,8 +65,8 @@ cards:
     width: 10
     position: 50
     default: '0'
-    desc: "Lamina integration rule: \nEQ.0: Reduced Gauss - Legendre\nEQ.1 : Gauss - Legendre\nEQ.2 :\
-      \ Patchwise reduced Gauss - Legendre(for biquadraticNURBS only)"
+    desc: "Lamina integration rule: \nEQ.0: Reduced Gauss - Legendre\nEQ.1 : Gauss - Legendre\nEQ.2 :
+      Patchwise reduced Gauss - Legendre(for biquadraticNURBS only)"
     link: '*HOURGLASS'
   - name: '-'
     type: I
@@ -129,3 +136,4 @@ related:
 - '*MAT'
 - '*MAT_'
 - '*SEC'
+purpose_inherited_from: '*PART_COMPOSITE'

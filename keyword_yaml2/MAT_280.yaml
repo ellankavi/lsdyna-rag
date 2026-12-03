@@ -1,4 +1,5 @@
 keyword: '*MAT_280'
+category: MAT
 source: pydyna+manual
 purpose: ''
 cards:
@@ -52,11 +53,11 @@ cards:
     - '10.0'
     - '11.0'
     - '12.0'
-    desc: "Flag to choose degradation procedure, when critical stress is reached.\nEQ.0.0:\tSoftening\
-      \ in NCYCR load steps. Define SFSTI, SFSTR, and NCYCR (default).\nEQ.1.0:\tDamage model for softening.\
-      \ Define ILAW, AT, BT, AC, and BC.\nEQ.2.0 : Drucker - Prager\nEQ.10.0 : Rankine with modified compressive\
-      \ failure\nEQ.11.0 : Mohr - Coulomb with modified compressive failure\nEQ.12.0 : Drucker - Prager\
-      \ with modified compressive failure"
+    desc: "Flag to choose degradation procedure, when critical stress is reached.\nEQ.0.0:\tSoftening
+      in NCYCR load steps. Define SFSTI, SFSTR, and NCYCR (default).\nEQ.1.0:\tDamage model for softening.
+      Define ILAW, AT, BT, AC, and BC.\nEQ.2.0 : Drucker - Prager\nEQ.10.0 : Rankine with modified compressive
+      failure\nEQ.11.0 : Mohr - Coulomb with modified compressive failure\nEQ.12.0 : Drucker - Prager
+      with modified compressive failure"
   - name: ILAW
     type: F
     width: 10
@@ -65,9 +66,9 @@ cards:
     options:
     - '0.0'
     - '1.0'
-    desc: "Flag to choose damage evolution law if IMOD=1.0, see Remarks.\nEQ.0.0:\tSame damage evolution\
-      \ for tensile and compressive failure (default).\nEQ.1.0:\tDifferent damage evolution for tensile\
-      \ failure and compressive failure."
+    desc: "Flag to choose damage evolution law if IMOD=1.0, see Remarks.\nEQ.0.0:\tSame damage evolution
+      for tensile and compressive failure (default).\nEQ.1.0:\tDifferent damage evolution for tensile
+      failure and compressive failure."
 - card: '2'
   fields:
   - name: FMOD
@@ -79,18 +80,18 @@ cards:
     - '0.0'
     - '1.0'
     - '2.0'
-    desc: "Flag to choose between failure criteria, see Remarks.\n\tEQ.0.0: Rankine maximum stress (default),\n\
-      \tEQ.1.0: Mohr-Coulomb,\n\tEQ.2.0: Drucker-Prager."
+    desc: "Flag to choose between failure criteria, see Remarks.\n\tEQ.0.0: Rankine maximum stress (default),\n\tEQ.1.0:
+      Mohr-Coulomb,\n\tEQ.2.0: Drucker-Prager."
   - name: FT
     type: F
     width: 10
     position: 10
     default: none
-    desc: "GT.0.0:\tconstant value\nLT.0.0:\tload curve ID = |FT| , which defines tensile strength as\
-      \ a function of effective strain rate(RFILTF is recommended).If used with FTSCL>0, |FT| defines\
-      \ a curve for tensile strength vs. strain rate and FTSCL scales the strength values from that curve\
-      \ as long as the material is intact. If cracked, neighbors get non-scaled values from that curve.\
-      \ RATENL is set to zero in that case."
+    desc: "GT.0.0:\tconstant value\nLT.0.0:\tload curve ID = |FT| , which defines tensile strength as
+      a function of effective strain rate(RFILTF is recommended).If used with FTSCL>0, |FT| defines a
+      curve for tensile strength vs. strain rate and FTSCL scales the strength values from that curve
+      as long as the material is intact. If cracked, neighbors get non-scaled values from that curve.
+      RATENL is set to zero in that case."
   - name: FC
     type: F
     width: 10
@@ -129,9 +130,9 @@ cards:
     width: 10
     position: 70
     default: '1.0'
-    desc: "Scale factor for the tensile strength: FTmod = FTSCL * FT. \nAs soon as the first crack happens\
-      \ in the associated part, tensile strength drops to its original value, FT.\n Default value is 1.0,\
-      \ values >1.0 can be helpful to grasp high force peaks in impact events."
+    desc: "Scale factor for the tensile strength: FTmod = FTSCL * FT. \nAs soon as the first crack happens
+      in the associated part, tensile strength drops to its original value, FT.\n Default value is 1.0,
+      values >1.0 can be helpful to grasp high force peaks in impact events."
 - card: '3'
   fields:
   - name: SFSTI
@@ -139,15 +140,15 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Scale factor for stiffness in case of failure, e.g. SFSTI = 0.1 means\n\tthat stiffness is\
-      \ reduced to 10% of the stiffness at failure."
+    desc: "Scale factor for stiffness in case of failure, e.g. SFSTI = 0.1 means\n\tthat stiffness is
+      reduced to 10% of the stiffness at failure."
   - name: SFSTR
     type: F
     width: 10
     position: 10
     default: none
-    desc: "Scale factor for stress in case of failure, e.g. SFSTR = 0.1 means that\n\tstress is reduced\
-      \ to 10% of the stress at failure."
+    desc: "Scale factor for stress in case of failure, e.g. SFSTR = 0.1 means that\n\tstress is reduced
+      to 10% of the stress at failure."
   - name: CRIN
     type: F
     width: 10
@@ -156,8 +157,8 @@ cards:
     options:
     - '0.0'
     - '1.0'
-    desc: "Flag for crack strain initialization\n\tEQ.0.0: initial crack strain is strain at failure (default),\n\
-      \tEQ.1.0: initial crack strain is zero."
+    desc: "Flag for crack strain initialization\n\tEQ.0.0: initial crack strain is strain at failure (default),\n\tEQ.1.0:
+      initial crack strain is zero."
   - name: ECRCL
     type: F
     width: 10

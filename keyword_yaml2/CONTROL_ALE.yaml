@@ -1,4 +1,5 @@
 keyword: '*CONTROL_ALE'
+category: CONTROL
 source: pydyna+manual
 purpose: Set global control parameters for the Arbitrary Lagrangian-Eulerian (ALE) and Eulerian calculations.
   This command is required when solid element formulation 5, 6, 7, 11, or 12 is used. Parallel processing
@@ -12,10 +13,10 @@ cards:
     width: 10
     position: 0
     default: '1'
-    desc: "Flag to invoke alternate advection logic for ALE (see Remark 2):\nNE. - 1:\tUse default advection\
-      \ logic.\nEQ. - 1 : Use alternate(improved) advection logic; generally recommended, especially for\
-      \ simulation of explosives.\nNote that for S - ALE DCT is ignored and the alternative advection\
-      \ option is always used."
+    desc: "Flag to invoke alternate advection logic for ALE (see Remark 2):\nNE. - 1:\tUse default advection
+      logic.\nEQ. - 1 : Use alternate(improved) advection logic; generally recommended, especially for
+      simulation of explosives.\nNote that for S - ALE DCT is ignored and the alternative advection option
+      is always used."
   - name: NADV
     type: I
     width: 10
@@ -33,12 +34,12 @@ cards:
     - '-2'
     - '3'
     - '6'
-    desc: "Advection method:\nEQ.1: donor cell + HIS (first order accurate),\nEQ.2: Van Leer + half index\
-      \ shift (second order).\nEQ.-2 Modified Van Leer \nEQ.3: donor cell + HIS, first order accurate,\
-      \ conserving total energy over each advection step instead of conserving internal energy\nEQ.6:\t\
-      Finite Volume Method with a Flux Corrected Transport. Only supported by ideal gases: the finite\
-      \ volume method is only applied to ALE elements fully filled with materials using *EOS_IDEAL_GAS\
-      \ or *EOS_001 for ideal gases. The advection in mixed ALE elements is handled by a donor cell method."
+    desc: "Advection method:\nEQ.1: donor cell + HIS (first order accurate),\nEQ.2: Van Leer + half index
+      shift (second order).\nEQ.-2 Modified Van Leer \nEQ.3: donor cell + HIS, first order accurate, conserving
+      total energy over each advection step instead of conserving internal energy\nEQ.6:\tFinite Volume
+      Method with a Flux Corrected Transport. Only supported by ideal gases: the finite volume method
+      is only applied to ALE elements fully filled with materials using *EOS_IDEAL_GAS or *EOS_001 for
+      ideal gases. The advection in mixed ALE elements is handled by a donor cell method."
   - name: AFAC
     type: F
     width: 10
@@ -106,8 +107,8 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "A floag to turn on or off the pressure equilibrium iteration option for multimaterial elements.\
-      \ \nEQ. 0. Off (default)\nEQ. 1. On"
+    desc: "A floag to turn on or off the pressure equilibrium iteration option for multimaterial elements.
+      \nEQ. 0. Off (default)\nEQ. 1. On"
   - name: EBC
     type: I
     width: 10
@@ -164,11 +165,11 @@ cards:
     - '0'
     - '1'
     - '2'
-    desc: "A flag for turning ON/OFF mass scaling for ALE parts.  The global mass scaling control (parameter\
-      \ DT2MS under *CONTROL_ TIMESTEP card) must be ON.  If the run dt is lower than the mass scaling\
-      \ dt, then IMASCL has the following effects:\n    EQ.0: (Default) No mass scaling for ALE parts.\
-      \  Print out maximum 20 warnings.\n    EQ.1: No mass scaling for ALE parts.  Stop the run.\n   \
-      \ EQ.2: Do mass scaling for ALE parts (the result may not be correct due to this scaling)"
+    desc: "A flag for turning ON/OFF mass scaling for ALE parts.  The global mass scaling control (parameter
+      DT2MS under *CONTROL_ TIMESTEP card) must be ON.  If the run dt is lower than the mass scaling dt,
+      then IMASCL has the following effects:\n    EQ.0: (Default) No mass scaling for ALE parts.  Print
+      out maximum 20 warnings.\n    EQ.1: No mass scaling for ALE parts.  Stop the run.\n    EQ.2: Do
+      mass scaling for ALE parts (the result may not be correct due to this scaling)"
   - name: CHECKR
     type: F
     width: 10
@@ -184,8 +185,8 @@ cards:
     options:
     - '0.0'
     - '1.0'
-    desc: "Flag to align the dynamics of plain strain and axisymmetric\nbeams in 2D FSI ALE models to\
-      \ their shell counterparts in 3D FSI ALE models:\nEQ.0.0: Off (default)\n\tEQ.1.0: On"
+    desc: "Flag to align the dynamics of plain strain and axisymmetric\nbeams in 2D FSI ALE models to
+      their shell counterparts in 3D FSI ALE models:\nEQ.0.0: Off (default)\n\tEQ.1.0: On"
   - name: MMGPREF
     type: I
     width: 10
@@ -204,8 +205,8 @@ cards:
     width: 10
     position: 60
     default: '0.0'
-    desc: "Maximum of pressure difference between neighboring ALE\nelements under which the stresses are\
-      \ zeroed out:\nEQ.0: Off (default)\n\tGT.0: On"
+    desc: "Maximum of pressure difference between neighboring ALE\nelements under which the stresses are
+      zeroed out:\nEQ.0: Off (default)\n\tGT.0: On"
   - name: DTMUFAC
     type: F
     width: 10
@@ -227,25 +228,25 @@ cards:
     width: 10
     position: 0
     default: '0'
-    desc: "Optimize the MPP communications in the penalty coupling\n\t(*CONSTRAINED_LAGRANGE_IN_SOLID,\
-      \ CTYPE = 4) and\n\tgroup ALE parts together for the element processing.\n\tEQ.0: Off (default)\n\
-      \tEQ.1: On."
+    desc: "Optimize the MPP communications in the penalty coupling\n\t(*CONSTRAINED_LAGRANGE_IN_SOLID,
+      CTYPE = 4) and\n\tgroup ALE parts together for the element processing.\n\tEQ.0: Off (default)\n\tEQ.1:
+      On."
   - name: IALEDR
     type: I
     width: 10
     position: 10
     default: '0'
-    desc: "Include ALE computations in the dynamic relaxation analysis (*CONTROL_DYNAMIC_RELAXATION).\n\
-      EQ.0:\tOff (default)\nEQ.1:\tOn."
+    desc: "Include ALE computations in the dynamic relaxation analysis (*CONTROL_DYNAMIC_RELAXATION).\nEQ.0:\tOff
+      (default)\nEQ.1:\tOn."
   - name: BNDFLX
     type: I
     width: 10
     position: 20
     default: '0'
-    desc: "Multi-Material ALE group set ID selecting only the materials in elements at mesh boundaries\
-      \ with influxes that can flow in. By default, when the flow is inwards at boundary faces of ALE\
-      \ elements, every materials in these elements flow in. This option can select only a few of these\
-      \ ALE groups.\nEQ.0:\tOff (default)\nGT.0:\t*SET_MULTI-MATERIAL_GROUP_LIST ID\nEQ.-1: No influx."
+    desc: "Multi-Material ALE group set ID selecting only the materials in elements at mesh boundaries
+      with influxes that can flow in. By default, when the flow is inwards at boundary faces of ALE elements,
+      every materials in these elements flow in. This option can select only a few of these ALE groups.\nEQ.0:\tOff
+      (default)\nGT.0:\t*SET_MULTI-MATERIAL_GROUP_LIST ID\nEQ.-1: No influx."
   - name: MINMAS
     type: F
     width: 10

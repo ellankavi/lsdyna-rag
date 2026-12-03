@@ -1,6 +1,13 @@
 keyword: '*PART_COMPOSITE_LONG_CONTACT'
+category: PART
 source: pydyna
-purpose: ''
+purpose: The following input provides a simplified method of defining a composite material model for shell
+  elements and thick shell (TSHELL) elements that eliminates the need for user defined integration rules
+  and part ID's for each composite layer. When *PART_COMPOSITE is used, a section definition, *SECTION_SHELL
+  or *SECTION_- TSHELL, and integration rule definition, *INTEGRATION_SHELL, are unnecessary. Using *PART_COMPOSITE,
+  the user specifies layer thicknesses, and integration points reside at the mid-points of layers. Integration
+  is by the trapezoidal rule. So while *PART_COMPOSITE is more straightforward than *INTEGRATION_SHELL,
+  it does not offer the same generality as *INTEGRATION_SHELL in terms of defining an integration rule.
 cards:
 - card: '1'
   fields:
@@ -190,11 +197,11 @@ cards:
     width: 10
     position: 70
     default: none
-    desc: "Flag to exclude beam-to-beam contact from the same PID for CONTACT_‌AUTOMATIC_‌GENERAL.  This\
-      \ applies only to MPP.  Global default may be set using CPARM8 on *CONTACT_‌…_MPP Optional Card.\n\
-      EQ.0:\tFlag is not set(default).\nEQ.1 : Flag is set.\nEQ.2 : Flag is set.CPARM8 = 2 has the additional\
-      \ effect of permitting contact treatment of spot weld(type 9) beams in AUTOMATIC_‌GENERAL contacts;\
-      \ spot weld beams are otherwise disregarded entirely by AUTOMATIC_‌GENERAL contacts."
+    desc: "Flag to exclude beam-to-beam contact from the same PID for CONTACT_‌AUTOMATIC_‌GENERAL.  This
+      applies only to MPP.  Global default may be set using CPARM8 on *CONTACT_‌…_MPP Optional Card.\nEQ.0:\tFlag
+      is not set(default).\nEQ.1 : Flag is set.\nEQ.2 : Flag is set.CPARM8 = 2 has the additional effect
+      of permitting contact treatment of spot weld(type 9) beams in AUTOMATIC_‌GENERAL contacts; spot
+      weld beams are otherwise disregarded entirely by AUTOMATIC_‌GENERAL contacts."
 - card: '4'
   fields:
   - name: MID1
@@ -252,3 +259,4 @@ related:
 - '*HOURGLASS'
 - '*MAT'
 - '*MAT_'
+purpose_inherited_from: '*PART_COMPOSITE_LONG'

@@ -1,6 +1,9 @@
 keyword: '*SET_SEGMENT_COLLECT'
+category: SET
 source: pydyna
-purpose: ''
+purpose: Define a set of segments with optional identical or unique attributes. For three-dimensional
+  geometries, a segment can be triangular or quadrilateral. For twodimensional geometries, a segment is
+  a line defined by two nodes and the GENERAL option does not apply.
 cards:
 - card: '1'
   fields:
@@ -43,16 +46,16 @@ cards:
     - MECH
     - CESE
     - ICFD
-    desc: "EQ.MECH: mechanics.\n EQ.CESE: CE/SE compressible fluid flow solver.\nEQ.ICFD: Incompressible\
-      \ fluid flow solver."
+    desc: "EQ.MECH: mechanics.\n EQ.CESE: CE/SE compressible fluid flow solver.\nEQ.ICFD: Incompressible
+      fluid flow solver."
   - name: ITS
     type: I
     width: 10
     position: 60
     default: none
-    desc: "Define coupling type across different scales in two-scale co-simulation. This flag should only\
-      \ be included for segment sets that provide coupling information in the input file referred to by\
-      \ *INCLUDE_COSIM; \nEQ.1:\tTied contact coupling\nEQ.2 : Solid - in - shell immersed coupling"
+    desc: "Define coupling type across different scales in two-scale co-simulation. This flag should only
+      be included for segment sets that provide coupling information in the input file referred to by
+      *INCLUDE_COSIM; \nEQ.1:\tTied contact coupling\nEQ.2 : Solid - in - shell immersed coupling"
   - name: '-'
     type: I
     width: 10
@@ -116,3 +119,4 @@ remarks: ''
 related:
 - '*INCLUDE_COSIM'
 - '*NODE'
+purpose_inherited_from: '*SET_SEGMENT'

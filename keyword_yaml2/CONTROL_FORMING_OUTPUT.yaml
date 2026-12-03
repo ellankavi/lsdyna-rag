@@ -1,4 +1,5 @@
 keyword: '*CONTROL_FORMING_OUTPUT'
+category: CONTROL
 source: pydyna+manual
 purpose: 'This card defines the times at which states are written to the d3plot and intfor files based
   on the tooling''s distances from the home (final) position. When the INTFOR option is set, this keyword
@@ -41,26 +42,26 @@ cards:
     width: 10
     position: 40
     default: none
-    desc: "GT.0:\tAll four variables (Y1, Y2, Y3, Y4) are taken to be the distances from the punch home,\
-      \ where d3plot files will be output\nLT.0:\tThe absolute value of Y1/LCID (must be an integer) is\
-      \ taken as a load curve ID (see *DEFINE_CURVE).\n  Only the abscissas in the load curve, which are\
-      \ the distances to punch home, are used.\n  These distances specify the states that are written\
-      \ to the d3plot files.  Ordinates of the curve are ignored.\n  This case accommodates more states\
-      \ than is possible with the four variables Y1, Y2, Y3, Y4.  Furthermore, when Y1/LCID < 0, Y2, Y3,\
-      \ and Y4 are ignored.\nAvailable starting from Dev Revision 112604, the output will be skipped for\
-      \ any negative abscissa in the load curve.\n  Note a curve with only negative abscissas is not allowed.."
+    desc: "GT.0:\tAll four variables (Y1, Y2, Y3, Y4) are taken to be the distances from the punch home,
+      where d3plot files will be output\nLT.0:\tThe absolute value of Y1/LCID (must be an integer) is
+      taken as a load curve ID (see *DEFINE_CURVE).\n  Only the abscissas in the load curve, which are
+      the distances to punch home, are used.\n  These distances specify the states that are written to
+      the d3plot files.  Ordinates of the curve are ignored.\n  This case accommodates more states than
+      is possible with the four variables Y1, Y2, Y3, Y4.  Furthermore, when Y1/LCID < 0, Y2, Y3, and
+      Y4 are ignored.\nAvailable starting from Dev Revision 112604, the output will be skipped for any
+      negative abscissa in the load curve.\n  Note a curve with only negative abscissas is not allowed.."
   - name: Y2/LCID
     type: F
     width: 10
     position: 50
     default: none
-    desc: "GT.0:\tThe input is taken as the distance from the punch home, where a d3plot file will be\
-      \ output\nLT.0:\tThe absolute value of Y2/CIDT (must be an integer) is taken as a load curve ID\
-      \ (see *DEFINE_CURVE).\n  Only the abscissas in the load curve, which are the simulation times,\
-      \ are used.\n  These times specify the states that are written to the d3plot files.  Ordinates of\
-      \ the curve are ignored.\n  Note this time-dependent load curve will output additional d3plot files\
-      \ on top of the d3plot files already written in case Y1/LCID < 0 (if specified).\n  Furthermore,\
-      \ when Y2/CIDT < 0, Y3 and Y4 are ignored.  See the example Using CIDT below."
+    desc: "GT.0:\tThe input is taken as the distance from the punch home, where a d3plot file will be
+      output\nLT.0:\tThe absolute value of Y2/CIDT (must be an integer) is taken as a load curve ID (see
+      *DEFINE_CURVE).\n  Only the abscissas in the load curve, which are the simulation times, are used.\n
+      \ These times specify the states that are written to the d3plot files.  Ordinates of the curve are
+      ignored.\n  Note this time-dependent load curve will output additional d3plot files on top of the
+      d3plot files already written in case Y1/LCID < 0 (if specified).\n  Furthermore, when Y2/CIDT <
+      0, Y3 and Y4 are ignored.  See the example Using CIDT below."
   - name: Y3
     type: F
     width: 10

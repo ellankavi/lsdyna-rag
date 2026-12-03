@@ -1,4 +1,5 @@
 keyword: '*ALE_MAPPING'
+category: ALE
 source: pydyna+manual
 purpose: This card maps ALE data from a previous run to a region of elements at a given time. Data are
   read from or written to a mapping file specified with "map=" on the command line (see Remark 1). To
@@ -17,10 +18,10 @@ cards:
     width: 10
     position: 10
     default: '-1'
-    desc: "Flag defining if the keyword reads or writes in the mapping:\n\tEQ.-1: write in the mapping\
-      \ file. See Remark 4.\n\tGT.0:\tread from the mapping file. |RW| defines the rank of *ALE_MAPPING\
-      \ that wrote in the\n mapping file in the previous run if several keywords contributed to the file\
-      \ creation.\n If there was only one keyword (most of the cases), RW=1. See Remark 4.."
+    desc: "Flag defining if the keyword reads or writes in the mapping:\n\tEQ.-1: write in the mapping
+      file. See Remark 4.\n\tGT.0:\tread from the mapping file. |RW| defines the rank of *ALE_MAPPING
+      that wrote in the\n mapping file in the previous run if several keywords contributed to the file
+      creation.\n If there was only one keyword (most of the cases), RW=1. See Remark 4.."
 - card: '2'
   fields:
   - name: NTIM
@@ -28,25 +29,24 @@ cards:
     width: 10
     position: 0
     default: '1'
-    desc: "For RW = -1:\n\tNumber of times to write in the mapping file between the times TBEG and TEND.\
-      \ See Remark 5.\n\tFor RW > 0:\n\tRank of the data to be read if, during the previous run, a keyword\
-      \ *ALE_MAPPING with RW=-1 wrote several times in the mapping file.\n If there was only one output\
-      \ (most of the cases), NTIM=1. See Remark 5."
+    desc: "For RW = -1:\n\tNumber of times to write in the mapping file between the times TBEG and TEND.
+      See Remark 5.\n\tFor RW > 0:\n\tRank of the data to be read if, during the previous run, a keyword
+      *ALE_MAPPING with RW=-1 wrote several times in the mapping file.\n If there was only one output
+      (most of the cases), NTIM=1. See Remark 5."
   - name: TBEG
     type: F
     width: 10
     position: 10
     default: '0.0'
-    desc: "For RW = -1:\n\tTime to start writing in the mapping file (TBEG=ENDTIM by default). See Remark\
-      \ 5.\n\tFor RW > 0:\n\tTime to map the data from the mapping file (TBEG=0.0 by default). See Remark\
-      \ 5."
+    desc: "For RW = -1:\n\tTime to start writing in the mapping file (TBEG=ENDTIM by default). See Remark
+      5.\n\tFor RW > 0:\n\tTime to map the data from the mapping file (TBEG=0.0 by default). See Remark
+      5."
   - name: TEND
     type: F
     width: 10
     position: 20
     default: none
-    desc: "For RW = -1:\n\tTime to stop writing in the mapping file. See Remark 5.\n\tFor RW > 0:\n\t\
-      Ignored."
+    desc: "For RW = -1:\n\tTime to stop writing in the mapping file. See Remark 5.\n\tFor RW > 0:\n\tIgnored."
 - card: '3'
   fields:
   - name: VECID
@@ -54,38 +54,38 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "For RW = -1:\n\tIgnored\n\tFor RW > 0: \n\tID of the symmetric axis defined by *DEFINE_‌VECTOR.\
-      \  \nThe 3 first parameters in *DEFINE_‌VECTOR defines the location of the origin of the previous\
-      \ run. See Remarks 6 and 7."
+    desc: "For RW = -1:\n\tIgnored\n\tFor RW > 0: \n\tID of the symmetric axis defined by *DEFINE_‌VECTOR.
+      \ \nThe 3 first parameters in *DEFINE_‌VECTOR defines the location of the origin of the previous
+      run. See Remarks 6 and 7."
     link: '*DEFINE_VECTOR'
   - name: ANGLE
     type: F
     width: 10
     position: 10
     default: '0.0'
-    desc: "For RW = -1:\n\tIgnored\n\tFor RW > 0: \n\tAngle of rotation in degrees around an axis defined\
-      \ by *DEFINE_‌VECTOR for the 3D to 3D mapping. See Remark 7."
+    desc: "For RW = -1:\n\tIgnored\n\tFor RW > 0: \n\tAngle of rotation in degrees around an axis defined
+      by *DEFINE_‌VECTOR for the 3D to 3D mapping. See Remark 7."
   - name: XP
     type: F
     width: 10
     position: 20
     default: '0.0'
-    desc: "For RW = -1:\n\tIgnored\n\tFor RW > 0: \n\t-position of a point on a plane used by specific\
-      \ mappings (only for 2D plain strain to 3D mappings). See Remark 7."
+    desc: "For RW = -1:\n\tIgnored\n\tFor RW > 0: \n\t-position of a point on a plane used by specific
+      mappings (only for 2D plain strain to 3D mappings). See Remark 7."
   - name: YP
     type: F
     width: 10
     position: 30
     default: '0.0'
-    desc: "For RW = -1:\n\tIgnored\n\tFor RW > 0: \n\t- position of a point on a plane used by specific\
-      \ mappings (only for 2D plain strain to 3D mappings). See Remark 7."
+    desc: "For RW = -1:\n\tIgnored\n\tFor RW > 0: \n\t- position of a point on a plane used by specific
+      mappings (only for 2D plain strain to 3D mappings). See Remark 7."
   - name: ZP
     type: F
     width: 10
     position: 40
     default: '0.0'
-    desc: "For RW = -1:\n\tIgnored\n\tFor RW > 0:\n\t- position of a point on a plane used by specific\
-      \ mappings (only for 2D plain strain to 3D mappings). See Remark 7."
+    desc: "For RW = -1:\n\tIgnored\n\tFor RW > 0:\n\t- position of a point on a plane used by specific
+      mappings (only for 2D plain strain to 3D mappings). See Remark 7."
 - card: '4'
   fields:
   - name: ID
@@ -103,8 +103,8 @@ cards:
     - '0'
     - '1'
     - '2'
-    desc: "Type of “ID” (see Remark 8):\n\tEQ.0:\tpart set ID.\n\tEQ.1:\tpart ID.\n\tEQ.2:\telement set\
-      \ ID."
+    desc: "Type of “ID” (see Remark 8):\n\tEQ.0:\tpart set ID.\n\tEQ.1:\tpart ID.\n\tEQ.2:\telement set
+      ID."
   - name: NVOL
     type: I
     width: 10
@@ -118,13 +118,13 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Type of volume containing the selected elements for the mapping.\n  The absolute value of VOLTYP\
-      \ indicates the type of volume and the sign indicates whether the elements to be selected are in\
-      \ or out of the volume.\n The volume depends on geometrical lengths in a local coordinate system\
-      \ defined by orthonormal axis called ,  and . See Remarks 9,10,11,12 and 13.\n\tVolume Type\n\t\
-      |VOLTYP|.EQ.1:\tTrapezoid 3D (See Figure 0-1). \n\t|VOLTYP|.EQ.2:\tElliptic truncated cone (See\
-      \ Figure 0-2).\n\t|VOLTYP|.EQ.3:\tEllipsoid (See Figure 0-3). \n\tIn/Out\n\tVOLTYP.LT.0:\telements\
-      \ outside the volume are selected.\n\tVOLTYP.GT.0:\telements inside the volume are selected."
+    desc: "Type of volume containing the selected elements for the mapping.\n  The absolute value of VOLTYP
+      indicates the type of volume and the sign indicates whether the elements to be selected are in or
+      out of the volume.\n The volume depends on geometrical lengths in a local coordinate system defined
+      by orthonormal axis called ,  and . See Remarks 9,10,11,12 and 13.\n\tVolume Type\n\t|VOLTYP|.EQ.1:\tTrapezoid
+      3D (See Figure 0-1). \n\t|VOLTYP|.EQ.2:\tElliptic truncated cone (See Figure 0-2).\n\t|VOLTYP|.EQ.3:\tEllipsoid
+      (See Figure 0-3). \n\tIn/Out\n\tVOLTYP.LT.0:\telements outside the volume are selected.\n\tVOLTYP.GT.0:\telements
+      inside the volume are selected."
   - name: VECID1
     type: I
     width: 10

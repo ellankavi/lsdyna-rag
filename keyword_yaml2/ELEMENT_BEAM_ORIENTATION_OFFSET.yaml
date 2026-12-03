@@ -1,6 +1,31 @@
 keyword: '*ELEMENT_BEAM_ORIENTATION_OFFSET'
+category: ELEMENT
 source: pydyna
-purpose: ''
+purpose: Define two node elements including 3D beams, trusses, 2D axisymmetric shells, and 2D plane strain
+  beam elements. The type of the element and its formulation is specified through the part ID (see *PART)
+  and the section ID (see *SECTION_BEAM). Two alternative methods are available for defining the cross
+  sectional property data. The THICKNESS and SECTION options are provided for the user to override the
+  *SECTION_BEAM data which is taken as the default if the THICKNESS or SECTION option is not used. The
+  SECTION option applies only to resultant beams (ELFORM = 2 on *SECTION_BEAM). End release conditions
+  are imposed using constraint equations, and caution must be used with this option as discussed in Remark
+  2. The SCALAR and SCALR options apply only to material model type 146, *MAT_1D- OF_GENERALIZED_SPRING.
+  The PID option is used by the type 9 spot weld element only and is ignored for all other beam types.
+  When the PID option is active, an additional card is read that gives two part IDs that are tied by the
+  spot weld element. If the PID option is inactive for the type 9 element, the nodal points of the spot
+  weld are located to the two nearest master segments. In either case, *CONTACT_SPOTWELD must be defined
+  with the spot weld beam part as slave and the shell parts (including parts PID1 and PID2) as master.
+  The surface of each segment should project to the other and in the most typical case the node defining
+  the weld, assuming only one node is used, should lie in the middle; however, this is not a requirement.
+  Note that with the spot weld elements only one node is needed to define the weld, and two nodes are
+  optional. The OFFSET option is not available for discrete beam elements. Neither the OFFSET option nor
+  the ORIENTATION option is available for truss elements, spotweld beam elements, or the 2D beam element
+  forms 7 or 8. The ELBOW option is a 3-node beam element with quadratic interpolation that is tailored
+  for the piping industry. It includes 12 degrees of freedom, including 6 ovalization degrees of freedom
+  for describing the ovalization, per node. That is a total of 36 DOFs for each element. An internal pressure
+  can also be given that tries to stiffen the pipe. The pressure, if activated accordingly, can also contribute
+  to the elongation of the pipe. The control node must be given, but it is only used for initially straight
+  elbow elements. For curved elements the curvature center is used as the control node. See *SECTION_BEAM
+  for more information about the physical properties such as pressure and output options.
 cards:
 - card: '1'
   fields:
@@ -194,22 +219,22 @@ cards:
     width: 10
     position: 0
     default: '0.0'
-    desc: "Coordinates of an orientation vector relative to node N1. In this\n\t\tcase, the orientation\
-      \ vector points to a virtual third node, so the\n\tfield N3 should be left undefined."
+    desc: "Coordinates of an orientation vector relative to node N1. In this\n\t\tcase, the orientation
+      vector points to a virtual third node, so the\n\tfield N3 should be left undefined."
   - name: VY
     type: F
     width: 10
     position: 10
     default: '0.0'
-    desc: "Coordinates of an orientation vector relative to node N1. In this\n\tcase, the orientation\
-      \ vector points to a virtual third node, so the\n\tfield N3 should be left undefined."
+    desc: "Coordinates of an orientation vector relative to node N1. In this\n\tcase, the orientation
+      vector points to a virtual third node, so the\n\tfield N3 should be left undefined."
   - name: VZ
     type: F
     width: 10
     position: 20
     default: '0.0'
-    desc: "Coordinates of an orientation vector relative to node N1. In this\n\t\tcase, the orientation\
-      \ vector points to a virtual third node, so the\n\tfield N3 should be left undefined."
+    desc: "Coordinates of an orientation vector relative to node N1. In this\n\t\tcase, the orientation
+      vector points to a virtual third node, so the\n\tfield N3 should be left undefined."
 - card: '3'
   fields:
   - name: WX1
@@ -253,3 +278,4 @@ related:
 - '*NODE'
 - '*PART'
 - '*SECTION_BEAM'
+purpose_inherited_from: '*ELEMENT_BEAM_ORIENTATION'

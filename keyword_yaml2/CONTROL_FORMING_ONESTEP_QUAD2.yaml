@@ -1,6 +1,15 @@
 keyword: '*CONTROL_FORMING_ONESTEP_QUAD2'
+category: CONTROL
 source: pydyna
-purpose: ''
+purpose: 'This keyword activates a one-step solution using the total strain theory approximation to plasticity
+  (also known as deformation theory) to implement an inverse method. Given the final geometry, the one-step
+  method uses LS-DYNA''s implicit statics solver to compute an approximate solution for (1) the stresses
+  and strains in the formed part, (2) the thickness of the formed part, and (3) the size of the initial
+  blank (unfolded flat blank). This method, which is implemented only for SMP double precision, is useful
+  for estimating the initial blank size with attendant material costs, and for augmenting crashworthiness
+  models to account for metal forming effects, such as plastic strains and blank thickness in crash simulation.
+  NOTE: The entire input deck must contain a single fully connected surface consisting entirely of shells
+  (nothing more nothing less). This surface specifies the final geometry. Isogeometric shells are supported.'
 cards:
 - card: '1'
   fields:
@@ -28,11 +37,11 @@ cards:
     width: 10
     position: 20
     default: '0.3'
-    desc: "Apply a fraction of a fully locked bead force along the entire periphery of the blank.  The\
-      \ fully locked bead force is automatically calculated based on a material hardening curve input.\
-      \  AUTOBD can be increased to easily introduce more thinning and effective plastic strain in the\
-      \ part.\nLT.0.0:\tTurns off the “auto-bead” feature. \nEQ.0.0:\tAutomatically applies 30% of fully\
-      \ locked force. \nGT.0.0:\tFraction input will be used to scale the fully locked force."
+    desc: "Apply a fraction of a fully locked bead force along the entire periphery of the blank.  The
+      fully locked bead force is automatically calculated based on a material hardening curve input.  AUTOBD
+      can be increased to easily introduce more thinning and effective plastic strain in the part.\nLT.0.0:\tTurns
+      off the “auto-bead” feature. \nEQ.0.0:\tAutomatically applies 30% of fully locked force. \nGT.0.0:\tFraction
+      input will be used to scale the fully locked force."
   - name: TSCLMIN
     type: F
     width: 10
@@ -82,3 +91,4 @@ cards:
 remarks: ''
 related:
 - '*MAT_ADD_EROSION'
+purpose_inherited_from: '*CONTROL_FORMING_ONESTEP'

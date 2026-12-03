@@ -1,4 +1,5 @@
 keyword: '*ALE_FSI_TO_LOAD_NODE'
+category: ALE
 source: pydyna+manual
 purpose: Output the ALE coupling forces from *CONSTRAINED_LAGRANGE_IN_- SOLID for CTYPE = 4 in keyword
   format, so they may be applied directly in another run.
@@ -29,15 +30,15 @@ cards:
     - '2'
     - '3'
     - '4'
-    desc: "Options to create the keyword file alefsiloadnode.k\nEQ.0: The keyword is created at the end\
-      \ of the run by LS-DYNA.\nEQ.1: The database of coupling forces is dumped without the conversion\
-      \ in keyword file at the end of the run. The database is then treated by a program (alefsiloadnode.exe)\
-      \ to write alefsiloadnode.k.\nEQ.2: The database of coupling forces is read back from the temporary\
-      \ files created by IOPT = 1 to directly apply the nodal forces without using *LOAD_NODE. The parameters\
-      \ DT and NSID are not read.\nEQ.3:\tA database of coupling accelerations is dumped at the end of\
-      \ the run (see Remark 3).\nEQ.4:\tThe database of coupling accelerations created by IOPT = 3 (see\
-      \ Remark 3) is read back. The structure meshes can be different. \nThe accelerations are interpolated\
-      \ at the nodes provided by NSID. The parameters DT and NSID are read"
+    desc: "Options to create the keyword file alefsiloadnode.k\nEQ.0: The keyword is created at the end
+      of the run by LS-DYNA.\nEQ.1: The database of coupling forces is dumped without the conversion in
+      keyword file at the end of the run. The database is then treated by a program (alefsiloadnode.exe)
+      to write alefsiloadnode.k.\nEQ.2: The database of coupling forces is read back from the temporary
+      files created by IOPT = 1 to directly apply the nodal forces without using *LOAD_NODE. The parameters
+      DT and NSID are not read.\nEQ.3:\tA database of coupling accelerations is dumped at the end of the
+      run (see Remark 3).\nEQ.4:\tThe database of coupling accelerations created by IOPT = 3 (see Remark
+      3) is read back. The structure meshes can be different. \nThe accelerations are interpolated at
+      the nodes provided by NSID. The parameters DT and NSID are read"
 - card: '2'
   fields:
   - name: PATH

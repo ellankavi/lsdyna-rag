@@ -1,4 +1,5 @@
 keyword: '*EM_DATABASE_FIELDLINE'
+category: EM
 source: pydyna+manual
 purpose: The EM solver uses a BEM method to calculate the EM fields between conductors. With this method,
   the magnetic field in the air or vacuum between conductors is therefore not explicitly computed. However,
@@ -18,8 +19,8 @@ cards:
     width: 10
     position: 10
     default: none
-    desc: "Point Set ID associated to the field line set (See *EM_POINT_SET).\n The coordinates given\
-      \ by the different points will be the starting points of the field lines."
+    desc: "Point Set ID associated to the field line set (See *EM_POINT_SET).\n The coordinates given
+      by the different points will be the starting points of the field lines."
   - name: DTOUT
     type: F
     width: 10
@@ -42,16 +43,16 @@ cards:
     options:
     - '2'
     - '1'
-    desc: "Type of numerical integrator used to compute the field lines: \n EQ.1: RK4 (Runge Kutta 4).\
-      \ \n EQ.2: DOP853 (Dormand Prince 8(5,3))."
+    desc: "Type of numerical integrator used to compute the field lines: \n EQ.1: RK4 (Runge Kutta 4).
+      \n EQ.2: DOP853 (Dormand Prince 8(5,3))."
   - name: H
     type: F
     width: 10
     position: 10
     default: '0.0'
-    desc: "The value of the step size is equal to the maximum value between /n 1/|B| (evaluated at the\
-      \ starting point of the field line) and the value \n H given by the user. In case of an integrator\
-      \ with adaptive stepsize, \n it is the initial value of the stepsize."
+    desc: "The value of the step size is equal to the maximum value between /n 1/|B| (evaluated at the
+      starting point of the field line) and the value \n H given by the user. In case of an integrator
+      with adaptive stepsize, \n it is the initial value of the stepsize."
   - name: HMIN
     type: F
     width: 10
@@ -87,10 +88,10 @@ cards:
     - '2'
     - '1'
     - '3'
-    desc: "Method to compute the magnetic field: \n EQ.1: Direct method (every contribution is computed\
-      \ by the Biot Savart Law and summed up : very slow). \n EQ.2: Multipole method (approximation of\
-      \ the direct method using the multipole expansion). \n EQ.3: Multicenter method (approximation of\
-      \ the direct method using a weighted subset of points only in order to compute the magnetic field)."
+    desc: "Method to compute the magnetic field: \n EQ.1: Direct method (every contribution is computed
+      by the Biot Savart Law and summed up : very slow). \n EQ.2: Multipole method (approximation of the
+      direct method using the multipole expansion). \n EQ.3: Multicenter method (approximation of the
+      direct method using a weighted subset of points only in order to compute the magnetic field)."
 remarks: 1. File Names. The file name for this database is em_fieldLine_XX_YYY.dat where XX is the field
   line ID and YYY is the point set ID defined in *EM_- POINT_SET. 2. Integrators. The Runge Kutta 4 integrator
   is an explicit iterative method for solving ODEs. It is a fourth order method with a constant step size.

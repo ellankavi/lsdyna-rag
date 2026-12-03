@@ -1,4 +1,5 @@
 keyword: '*MAT_267'
+category: MAT
 source: pydyna+manual
 purpose: ''
 cards:
@@ -28,8 +29,8 @@ cards:
     width: 10
     position: 30
     default: none
-    desc: " Shear modulus.MU is the product of the number of molecular chains\tper unit volume (n), Boltzmann's\
-      \ constant (k) and the absolute temperature (T). Thus MU=nkT"
+    desc: " Shear modulus.MU is the product of the number of molecular chains\tper unit volume (n), Boltzmann's
+      constant (k) and the absolute temperature (T). Thus MU=nkT"
   - name: N
     type: I
     width: 10
@@ -43,12 +44,12 @@ cards:
     options:
     - '1'
     - '2'
-    desc: "Parameter describing which softening algorithm that shall be used.\n\tEQ.1: Strain based Mullins\
-      \ effect from Qi and Boyce, see theory section\n\tbelow for details\n\tM1 = A (Qi recommends 3.5)\n\
-      \tM2 = B (Qi recommends 18.0)\n\tM3 = Z (Qi recommends 0.7)\n\tM4 = vs (between 0 and 1 and less\
-      \ than vss)\n\tM5 = vss (between 0 and 1 and greater than vs)\n\tEQ.2: Energy based Mullins, a modified\
-      \ version of Roxburgh and Ogden model. M1 > 0, M2 > 0 and M3 > 0 must be set. See Theory section\
-      \ for details."
+    desc: "Parameter describing which softening algorithm that shall be used.\n\tEQ.1: Strain based Mullins
+      effect from Qi and Boyce, see theory section\n\tbelow for details\n\tM1 = A (Qi recommends 3.5)\n\tM2
+      = B (Qi recommends 18.0)\n\tM3 = Z (Qi recommends 0.7)\n\tM4 = vs (between 0 and 1 and less than
+      vss)\n\tM5 = vss (between 0 and 1 and greater than vs)\n\tEQ.2: Energy based Mullins, a modified
+      version of Roxburgh and Ogden model. M1 > 0, M2 > 0 and M3 > 0 must be set. See Theory section for
+      details."
   - name: VISPL
     type: I
     width: 10
@@ -59,10 +60,10 @@ cards:
     - '1'
     - '2'
     - '3'
-    desc: "Parameter describing which viscoplastic formulation that should be\n\tused, see the theory\
-      \ section for details.\n\tEQ.0: No viscoplasticity.\n\tEQ.1: 2 parameters standard model, K1 and\
-      \ S1 must be set.\n\tEQ.¦Â: 6 parameters G'Sells model, K1,K¦Â,K¦Ã,S1,S¦Â and S¦Ã must be set.\n\
-      \tEQ.3: 4 parameters Strain hardening model, K1,K2,S1,S2 must be set."
+    desc: "Parameter describing which viscoplastic formulation that should be\n\tused, see the theory
+      section for details.\n\tEQ.0: No viscoplasticity.\n\tEQ.1: 2 parameters standard model, K1 and S1
+      must be set.\n\tEQ.¦Â: 6 parameters G'Sells model, K1,K¦Â,K¦Ã,S1,S¦Â and S¦Ã must be set.\n\tEQ.3:
+      4 parameters Strain hardening model, K1,K2,S1,S2 must be set."
   - name: VISEL
     type: I
     width: 10
@@ -73,9 +74,9 @@ cards:
     - '1'
     - '2'
     - '3'
-    desc: "Option for viscoelastic behavior, see the theory section for details.\n\tEQ.0: No viscoelasticity.\n\
-      \tEQ.1: Free energy formulation based on Holzapfel and Ogden.\n\tEQ.2: Formulation based on stiffness\
-      \ ratios from Simo et al."
+    desc: "Option for viscoelastic behavior, see the theory section for details.\n\tEQ.0: No viscoelasticity.\n\tEQ.1:
+      Free energy formulation based on Holzapfel and Ogden.\n\tEQ.2: Formulation based on stiffness ratios
+      from Simo et al."
 - card: '2'
   fields:
   - name: YLD0
@@ -83,9 +84,9 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Initial yield stress.\n\tEQ.0.0: No plasticity\n\tGT.0.0: Initial yield stress. Hardening is\
-      \ defined seperataly.\n\tLT.0.0: -YLD0 is taken as the load curve ID for the yield stress versus\n\
-      \teffective plastic strain."
+    desc: "Initial yield stress.\n\tEQ.0.0: No plasticity\n\tGT.0.0: Initial yield stress. Hardening is
+      defined seperataly.\n\tLT.0.0: -YLD0 is taken as the load curve ID for the yield stress versus\n\teffective
+      plastic strain."
   - name: FP
     type: F
     width: 10
@@ -171,8 +172,8 @@ cards:
     width: 10
     position: 50
     default: none
-    desc: "A time filter that is used to smoothen out the time derivate of the strain\tinvariant over\
-      \ a TIME interval. Default is no smoothening but a value\t100*TIMESTEP is recommended."
+    desc: "A time filter that is used to smoothen out the time derivate of the strain\tinvariant over
+      a TIME interval. Default is no smoothening but a value\t100*TIMESTEP is recommended."
   - name: VCON
     type: F
     width: 10
@@ -237,43 +238,43 @@ cards:
     width: 10
     position: 0
     default: none
-    desc: "Viscoplastic parameters.\n\tVISPL.EQ.1: K1 and S1 are used.\n\tVISPL.EQ.2: K1, S1, K2, S2,\
-      \ K3 and S3 are used.\n\tVISPL.EQ.3: K1, S1 and K2 are used."
+    desc: "Viscoplastic parameters.\n\tVISPL.EQ.1: K1 and S1 are used.\n\tVISPL.EQ.2: K1, S1, K2, S2,
+      K3 and S3 are used.\n\tVISPL.EQ.3: K1, S1 and K2 are used."
   - name: S1
     type: F
     width: 10
     position: 10
     default: none
-    desc: "Viscoplastic parameters.\n\tVISPL.EQ.1: K1 and S1 are used.\n\tVISPL.EQ.2: K1, S1, K2, S2,\
-      \ K3 and S3 are used.\n\tVISPL.EQ.3: K1, S1 and K2 are used."
+    desc: "Viscoplastic parameters.\n\tVISPL.EQ.1: K1 and S1 are used.\n\tVISPL.EQ.2: K1, S1, K2, S2,
+      K3 and S3 are used.\n\tVISPL.EQ.3: K1, S1 and K2 are used."
   - name: K2
     type: F
     width: 10
     position: 20
     default: none
-    desc: " Viscoplastic parameters.\n\tVISPL.EQ.1: K1 and S1 are used.\n\tVISPL.EQ.2: K1, S1, K2, S2,\
-      \ K3 and S3 are used.\n\tVISPL.EQ.3: K1, S1 and K2 are used."
+    desc: " Viscoplastic parameters.\n\tVISPL.EQ.1: K1 and S1 are used.\n\tVISPL.EQ.2: K1, S1, K2, S2,
+      K3 and S3 are used.\n\tVISPL.EQ.3: K1, S1 and K2 are used."
   - name: S2
     type: F
     width: 10
     position: 30
     default: none
-    desc: " Viscoplastic parameters.\n\tVISPL.EQ.1: K1 and S1 are used.\n\tVISPL.EQ.2: K1, S1, K2, S2,\
-      \ K3 and S3 are used.\n\tVISPL.EQ.3: K1, S1 and K2 are used."
+    desc: " Viscoplastic parameters.\n\tVISPL.EQ.1: K1 and S1 are used.\n\tVISPL.EQ.2: K1, S1, K2, S2,
+      K3 and S3 are used.\n\tVISPL.EQ.3: K1, S1 and K2 are used."
   - name: K3
     type: F
     width: 10
     position: 40
     default: none
-    desc: "Viscoplastic parameters.\n\tVISPL.EQ.1: K1 and S1 are used.\n\tVISPL.EQ.2: K1, S1, K2, S2,\
-      \ K3 and S3 are used.\n\tVISPL.EQ.3: K1, S1 and K2 are used."
+    desc: "Viscoplastic parameters.\n\tVISPL.EQ.1: K1 and S1 are used.\n\tVISPL.EQ.2: K1, S1, K2, S2,
+      K3 and S3 are used.\n\tVISPL.EQ.3: K1, S1 and K2 are used."
   - name: S3
     type: F
     width: 10
     position: 50
     default: none
-    desc: "Viscoplastic parameters.\n\tVISPL.EQ.1: K1 and S1 are used.\n\tVISPL.EQ.2: K1, S1, K2, S2,\
-      \ K3 and S3 are used.\n\tVISPL.EQ.3: K1, S1 and K2 are used."
+    desc: "Viscoplastic parameters.\n\tVISPL.EQ.1: K1 and S1 are used.\n\tVISPL.EQ.2: K1, S1, K2, S2,
+      K3 and S3 are used.\n\tVISPL.EQ.3: K1, S1 and K2 are used."
 - card: '6'
   fields:
   - name: AOPT
@@ -287,23 +288,23 @@ cards:
     - '2.0'
     - '3.0'
     - '4.0'
-    desc: "Material axes option (see MAT_OPTIONTROPIC_ELASTIC, particularly the Material Directions section,\
-      \ for details):\nEQ.0.0:\tLocally orthotropic with material axes determined by element nodes 1,\
-      \ 2,and 4, as with* DEFINE_COORDINATE_NODES.\nEQ.1.0 : Locally orthotropic with material axes determined\
-      \ by a point, P, in spaceand the global location of the element center; this is the a - direction.This\
-      \ option is for solid elements only.\nEQ.2.0:\tGlobally orthotropic with material axes determined\
-      \ by vectors defined below, as with* DEFINE_COORDINATE_VECTOR\nEQ.3.0 : Locally orthotropic material\
-      \ axes determined by a vector v and the normal vector to the plane of the element.The plane of a\
-      \ solid element is the midsurface between the inner surface and outer surface defined by the first\
-      \ four nodes and the last four nodes of the connectivity of the element, respectively.Thus, for\
-      \ solid elements, AOPT = 3 is only available for hexahedrons.a is determined by taking the cross\
-      \ product of v with the normal vector, b is determined by taking the cross product of the normal\
-      \ vector with a,and c is the normal vector.Then aand b are rotated about c by an angle BETA.BETA\
-      \ may be set in the keyword input for the element or in the input for this keyword.Note that for\
-      \ solids, the material axes may be switched depending on the choice of MACF.The switch may occur\
-      \ before or after applying BETA depending on the value of MACF.\nEQ.4.0 : Locally orthotropic in\
-      \ a cylindrical coordinate system with the material axes determined by a vector v,and an originating\
-      \ point, P, which define the centerline axis.This option is for solid elements only."
+    desc: "Material axes option (see MAT_OPTIONTROPIC_ELASTIC, particularly the Material Directions section,
+      for details):\nEQ.0.0:\tLocally orthotropic with material axes determined by element nodes 1, 2,and
+      4, as with* DEFINE_COORDINATE_NODES.\nEQ.1.0 : Locally orthotropic with material axes determined
+      by a point, P, in spaceand the global location of the element center; this is the a - direction.This
+      option is for solid elements only.\nEQ.2.0:\tGlobally orthotropic with material axes determined
+      by vectors defined below, as with* DEFINE_COORDINATE_VECTOR\nEQ.3.0 : Locally orthotropic material
+      axes determined by a vector v and the normal vector to the plane of the element.The plane of a solid
+      element is the midsurface between the inner surface and outer surface defined by the first four
+      nodes and the last four nodes of the connectivity of the element, respectively.Thus, for solid elements,
+      AOPT = 3 is only available for hexahedrons.a is determined by taking the cross product of v with
+      the normal vector, b is determined by taking the cross product of the normal vector with a,and c
+      is the normal vector.Then aand b are rotated about c by an angle BETA.BETA may be set in the keyword
+      input for the element or in the input for this keyword.Note that for solids, the material axes may
+      be switched depending on the choice of MACF.The switch may occur before or after applying BETA depending
+      on the value of MACF.\nEQ.4.0 : Locally orthotropic in a cylindrical coordinate system with the
+      material axes determined by a vector v,and an originating point, P, which define the centerline
+      axis.This option is for solid elements only."
   - name: MACF
     type: I
     width: 10
@@ -317,15 +318,15 @@ cards:
     - '-2'
     - '-3'
     - '-4'
-    desc: "Material axes change flag for solid elements:\nEQ. - 4:\tSwitch material axes b and c before\
-      \ BETA rotation\nEQ. - 3 : Switch material axes a and c before BETA rotation\nEQ. - 2 : Switch material\
-      \ axes a and b before BETA rotation\nEQ.1 : No change, default\nEQ.2 : Switch material axes a and\
-      \ b after BETA rotation\nEQ.3 : Switch material axes a and c after BETA rotation\nEQ.4 : Switch\
-      \ material axes b and c after BETA rotation\nFigure Error!Reference source not found.indicates when\
-      \ LS - DYNA applies MACF during the process to obtain the final material axes.If BETA on * ELEMENT_SOLID_{OPTION}\
-      \ is defined, then that BETA is used for the rotation for all AOPT options.Otherwise, if AOPT =\
-      \ 3, the BETA input on Card 7 rotates the axes.For all other values of AOPT, the material axes will\
-      \ be switched as specified by MACF, but no BETA rotation will be performed."
+    desc: "Material axes change flag for solid elements:\nEQ. - 4:\tSwitch material axes b and c before
+      BETA rotation\nEQ. - 3 : Switch material axes a and c before BETA rotation\nEQ. - 2 : Switch material
+      axes a and b before BETA rotation\nEQ.1 : No change, default\nEQ.2 : Switch material axes a and
+      b after BETA rotation\nEQ.3 : Switch material axes a and c after BETA rotation\nEQ.4 : Switch material
+      axes b and c after BETA rotation\nFigure Error!Reference source not found.indicates when LS - DYNA
+      applies MACF during the process to obtain the final material axes.If BETA on * ELEMENT_SOLID_{OPTION}
+      is defined, then that BETA is used for the rotation for all AOPT options.Otherwise, if AOPT = 3,
+      the BETA input on Card 7 rotates the axes.For all other values of AOPT, the material axes will be
+      switched as specified by MACF, but no BETA rotation will be performed."
   - name: XP
     type: F
     width: 10

@@ -66,8 +66,10 @@ def build_doc_text(data: dict) -> str:
     """Build the embeddable text blob for a YAML keyword doc."""
     parts = []
     kw = data.get("keyword", "")
-    cat = data.get("category", "")
-    parts.append(f"{kw} (category: {cat})")
+    # Only the keyword name — the old "(category: )" suffix embedded a noise line
+    # (categories were empty), degrading every vector. Category still lives in the
+    # store metadata (docs.rs Record.category) for the --category filter.
+    parts.append(kw)
 
     purpose = (data.get("purpose") or "").strip()
     if purpose:

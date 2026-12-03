@@ -1,6 +1,14 @@
 keyword: '*DEFINE_TABLE_COMPACT'
+category: DEFINE
 source: pydyna
-purpose: ''
+purpose: To interpolate from point data a continuously indexed family of nonintersecting curves. The family
+  of curves, F, consists of x-y curves, fs(x), indexed by a parameter, s. F= {fs(x)∣∀s∈[smin, smax]}.
+  The interpolation is built up by sampling functions in F at discrete parameter values, si, fsi(x) ∈F.
+  The points, si, are input to LS-DYNA on the data cards for the *DEFINE_TABLE keyword. LS-DYNA requires
+  that they be ordered from least to greatest. The curves, fsi(x), must be defined as lists of (x, y)
+  pairs in a collection of *DEFINE_CURVE sections that directly follow the *DEFINE_TABLE section. Each
+  *DEFINE_CURVE section is paired to its corresponding si value by list position (and not load curve ID,
+  for that see *DEFINE_TABLE_2D).
 cards:
 - card: '1'
   fields:
@@ -22,8 +30,8 @@ cards:
     width: 10
     position: 20
     default: '0'
-    desc: "Number of discretization points.  \nEQ.0:\tValue of LCINT from * CONTROL_‌SOLUTION will be\
-      \ used."
+    desc: "Number of discretization points.  \nEQ.0:\tValue of LCINT from * CONTROL_‌SOLUTION will be
+      used."
   - name: MATHIS
     type: I
     width: 10
@@ -32,9 +40,9 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Material history flag. Option to identify the abscissa variables as a specified  history variable\
-      \ number(s) (see Remarks 3 and 6). Additional Card 2 (and possibly Card 2.1) is read if this option\
-      \ is active. \nEQ.0:\tOff\nEQ.1 : On."
+    desc: "Material history flag. Option to identify the abscissa variables as a specified  history variable
+      number(s) (see Remarks 3 and 6). Additional Card 2 (and possibly Card 2.1) is read if this option
+      is active. \nEQ.0:\tOff\nEQ.1 : On."
   - name: INEXECT
     type: I
     width: 10
@@ -43,9 +51,9 @@ cards:
     options:
     - '0'
     - '1'
-    desc: "Extra curve settings flag. Option to assign settings about curve discretization, extrapolation\
-      \ and interpolation for each abscissa variable. Additional Card 3 (and possibly Card 3.1) is read\
-      \ if this option is active. \nEQ.0:\tOff\nEQ.1 : On."
+    desc: "Extra curve settings flag. Option to assign settings about curve discretization, extrapolation
+      and interpolation for each abscissa variable. Additional Card 3 (and possibly Card 3.1) is read
+      if this option is active. \nEQ.0:\tOff\nEQ.1 : On."
   - name: UNUSED
     type: I
     width: 10
@@ -294,3 +302,4 @@ cards:
     desc: Abscissa values of variable X.
 remarks: ''
 related: []
+purpose_inherited_from: '*DEFINE_TABLE'

@@ -22,7 +22,7 @@ $
 $#    ssid    idcomp
          1         0
 $#    lc_u      lc_v      lc_w    lc_rho      lc_p      lc_t
-         0         0         0         0        -1
+         0         0         0                   0        -1
 $#    sf_u      sf_v      sf_w    sf_rho      sf_p      sf_t
     852.68     0.000     0.000      1.22  101226.4    288.88
 *DUALCESE_BOUNDARY_NON_REFLECTIVE_SEGMENT_SET
