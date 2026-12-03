@@ -1,5 +1,4 @@
-"""Reference model-index extractor (Python) — validates the logic before the
-Rust port, and generates golden fixtures.
+"""Model-index extractor: a structured map of what a specific deck contains.
 
 Milestone B: parts / materials / sections / counts (single file).
 Milestone C: resolve *INCLUDE / *INCLUDE_TRANSFORM (ID offsets + transforms),
