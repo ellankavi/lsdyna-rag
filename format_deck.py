@@ -431,13 +431,15 @@ def format_deck(path: str, kb: KnowledgeBase,
             # strict card order, so we cycle the active card POSITIONALLY (mod the
             # card count) rather than guessing from content — which correctly keeps
             # a part name that contains digits (e.g. "spring 101") on the title card.
-            if cards0_heading and active_idx is not None and raw.strip():
+            # Blank lines count too: a blank title (or an all-default card) is
+            # still one card.
+            if cards0_heading and active_idx is not None:
                 active = cards[active_idx]
             if active is not None:
                 formatted = _realign_data(raw, _card_widths(active), _card_types(active))
             else:
                 formatted = raw
-            if cards0_heading and active_idx is not None and raw.strip() and cards:
+            if cards0_heading and active_idx is not None and cards:
                 active_idx = (active_idx + 1) % len(cards)
         out.append(formatted)
         # The one reliable "this line is wrong" signal the formatter can give
