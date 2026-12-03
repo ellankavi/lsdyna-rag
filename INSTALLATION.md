@@ -1,4 +1,4 @@
-# Installation — dyna_rag (Python)
+# Installation — lsdyna-rag (Python)
 
 ## 1. Python environment
 

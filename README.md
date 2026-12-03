@@ -1,4 +1,4 @@
-# dyna-rag
+# lsdyna-rag
 
 Ask questions about LS-DYNA input decks and get answers grounded in the keyword
 manual. Pure Python.
