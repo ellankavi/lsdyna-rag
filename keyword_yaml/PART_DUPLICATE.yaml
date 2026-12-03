@@ -1,102 +1,80 @@
 keyword: '*PART_DUPLICATE'
 category: PART
-pages:
-- 2995
-- 2997
-purpose: To provide a method of duplicating parts or part sets without the need to use the *INCLUDE_TRANSFORM option.
+source: pydyna+manual
+purpose: To provide a method of duplicating parts or part sets without the need to use the *INCLUDE_TRANSFORM
+  option.
 cards:
-- card: 1a
+- card: '1'
   fields:
   - name: PTYPE
     type: A
     width: 10
-    default: none
-    desc: 'Type of entity to duplicate: EQ.PART: Duplicate a single part EQ.PSET: Duplicate a part set'
+    position: 0
+    default: PART
+    options:
+    - PART
+    - PSET
+    desc: 'Set to "PART" to duplicate a single part or "PSET" to duplicate a part set. '
   - name: TYPEID
     type: I
     width: 10
+    position: 10
     default: none
-    desc: ID of part or part set to be duplicated
+    desc: ID of part or part set to be duplicated.
   - name: IDPOFF
     type: I
     width: 10
+    position: 20
     default: '0'
-    desc: ID offset of newly created parts
+    desc: 'ID offset of newly created parts '
   - name: IDEOFF
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: ID offset of newly created elements
+    desc: ID offset of newly created elements.
   - name: IDNOFF
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: ID offset of newly created nodes
+    desc: 'ID offset of newly created nodes '
   - name: TRANID
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: ID of *DEFINE_TRANSFORMATION to transform the existing nodes in a part or part set; see Remark 4.
+    desc: ID of *DEFINE_TRANSFORMATION to transform the existing nodes in a part or part set..
+    link: '*DEFINE_TRANSFORMATION'
   - name: BOXID
     type: I
     width: 10
+    position: 60
     default: '0'
-    desc: Optional *DEFINE_BOX ID used to define the boundary of the transformed configuration; see Remark 6.
+    desc: ID of box defining the boundary of the transformed nodal coordinates; see Remark 6.
+    link: '*DEFINE_BOX'
   - name: ZMIN
     type: F
     width: 10
+    position: 70
     default: '0.0'
-    desc: Minimum value of the Z-coordinate of the transformed part or part set if set to a value other than zero. This field
-      applies to all transformations except for SCALE.
-- card: 1b
-  fields:
-  - name: PTYPE
-    type: A
-    width: 10
-    default: none
-    desc: 'Type of entity to duplicate: EQ.PART: Duplicate a single part EQ.PSET: Duplicate a part set'
-  - name: TYPEID
-    type: I
-    width: 10
-    default: none
-    desc: ID of part or part set to be duplicated
-  - name: IDPOFF
-    type: I
-    width: 10
-    default: '0'
-    desc: ID offset of newly created parts
-  - name: IDEOFF
-    type: I
-    width: 10
-    default: '0'
-    desc: ID offset of newly created elements
-  - name: DENSITY
-    type: F
-    width: 10
-    default: '0'
-    desc: Density E Young's modulus
-  - name: E
-    type: F
-    width: 10
-    default: '0'
-  - name: PR
-    type: F
-    width: 10
-    default: '0'
-    desc: Poisson's ratio
-remarks: '1. Parts with Common Nodes. All parts sharing common nodes must be grouped in a *PART_SET and duplicated in a single
-  *PART_DUPLICATE command so that the newly duplicated parts still share common nodes. 2. Allowed Elements. The following
-  elements which need a *PART to complete their definition can be duplicated by using this command: *ELEMENT_SOLID, *ELEMENT_DISCRETE,
-  *ELEMENT_SHELL, *ELEMENT_TSHELL, *ELEMET_BEAM, and *ELEMENT_SEATBELT. 3. Constraints. This command only duplicates definition
-  of nodes, elements and parts, not the associated constraints. For example, TC and RC defined in *NODE will not be passed
-  to the newly created nodes. 4. Transformation. When IDNOFF = IDPOFF = IDEOFF = 0, the existing part, or part set, will be
-  transformed as indicated by TRANID; no new node or elements will be created. 5. Null Elements. The NULL_OVERLAY option may
-  be used to generate 3 and 4-node null shell elements from the 6- and 8-node quadratic elements for use in contact. No additional
-  nodes are generated. 6. Boundary Box. The XMIN, XMAX, YMIN, YMAX, ZMIN, and ZMAX of *DEFINE_BOX define the boundary of the
-  transformed configuration. If any node falls out of the box boundary after transformation, TRANID, is applied, an additional
-  rigid body translation will be applied automatically to the whole part(s) to assure no box boundary violation. Example:
-  The following partial keyword example will rotate a part set 45° about the global Y-axis, passing through the global origin.
-  The minimum coordinate of any nodes in the part set after the transformation will be 431.0 mm.'
+    desc: ID of box defining the boundary of the transformed nodal coordinates; see Remark 6.
+remarks: '1. Parts with Common Nodes. All parts sharing common nodes must be grouped in a *PART_SET and
+  duplicated in a single *PART_DUPLICATE command so that the newly duplicated parts still share common
+  nodes. 2. Allowed Elements. The following elements which need a *PART to complete their definition can
+  be duplicated by using this command: *ELEMENT_SOLID, *ELEMENT_DISCRETE, *ELEMENT_SHELL, *ELEMENT_TSHELL,
+  *ELEMET_BEAM, and *ELEMENT_SEATBELT. 3. Constraints. This command only duplicates definition of nodes,
+  elements and parts, not the associated constraints. For example, TC and RC defined in *NODE will not
+  be passed to the newly created nodes. 4. Transformation. When IDNOFF = IDPOFF = IDEOFF = 0, the existing
+  part, or part set, will be transformed as indicated by TRANID; no new node or elements will be created.
+  5. Null Elements. The NULL_OVERLAY option may be used to generate 3 and 4-node null shell elements from
+  the 6- and 8-node quadratic elements for use in contact. No additional nodes are generated. 6. Boundary
+  Box. The XMIN, XMAX, YMIN, YMAX, ZMIN, and ZMAX of *DEFINE_BOX define the boundary of the transformed
+  configuration. If any node falls out of the box boundary after transformation, TRANID, is applied, an
+  additional rigid body translation will be applied automatically to the whole part(s) to assure no box
+  boundary violation. Example: The following partial keyword example will rotate a part set 45° about
+  the global Y-axis, passing through the global origin. The minimum coordinate of any nodes in the part
+  set after the transformation will be 431.0 mm.'
 related:
 - '*DEFINE_BOX'
 - '*DEFINE_TRANSFORMATION'
@@ -109,4 +87,3 @@ related:
 - '*INCLUDE_TRANSFORM'
 - '*NODE'
 - '*PART_SET'
-notes: ''

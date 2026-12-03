@@ -1,35 +1,47 @@
 keyword: '*LOAD_PZE'
 category: LOAD
-pages:
-- 2856
-- 2856
-purpose: Apply a concentrated or distributed electric charge over a set of segments or nodes with piezoelectric properties.
+source: pydyna+manual
+purpose: Apply a concentrated or distributed electric charge over a set of segments or nodes with piezoelectric
+  properties.
 cards:
 - card: '1'
   fields:
   - name: SETID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Set ID; see *SET_SEGMENT or *SET_NODE.
+    desc: 'Set ID for the SET keyword option: Set noe, set segment.'
   - name: LCID
     type: I
     width: 10
-    default: '0'
-    desc: Load curve gives concentrated charge (in electric charge units) or distributed electric charge (in unit of electric
-      charge per unit area) vs. time.
+    position: 10
+    default: none
+    desc: Load curve gives concentrated charge (in electric charge units) or distributed electric charge
+      (in unit of electric charge per unit area) vs. time
+    link: '*DEFINE_CURVE'
   - name: SF
     type: F
     width: 10
-    default: none
-    desc: Scale factor on curve or constant electric charge if LCID = 0.
+    position: 20
+    default: '1.0'
+    desc: Scale factor on curve or constant electric charge if LCID = 0..
   - name: SETYP
     type: A
     width: 10
+    position: 30
     default: NSET
-    desc: 'Type of SETID EQ.NSET: SETID is a node set EQ.SEGSET: SETID is a segment set'
+    options:
+    - NSET
+    - SEGSET
+    desc: 'Type of SETID
+
+      EQ.NSET:SETID is a node set.
+
+      EQ.SEGSET : SETID is a segment set'
+remarks: ''
 related:
+- '*DEFINE_CURVE'
 - '*LOAD'
 - '*SET_NODE'
 - '*SET_SEGMENT'
-notes: ''

@@ -1,8 +1,6 @@
 keyword: '*EM_EOS_TABULATED1'
 category: EM
-pages:
-- 270
-- 270
+source: pydyna+manual
 purpose: Define the electrical conductivity as a function of temperature by using a load curve.
 cards:
 - card: '1'
@@ -10,17 +8,25 @@ cards:
   - name: EOSID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: ID of the EM_EOS
+    desc: Id of the EM_EOS.
   - name: LCID
     type: I
     width: 10
+    position: 10
     default: none
-    desc: Load curve ID.
-remarks: 1. The load curve describes the electrical conductivity (ordinate) vs the temperature (abscissa). The user needs
-  to make sure the temperature and the electrical conductivity given by the load curve are in the correct units. Also, it
-  is advised to give some bounds to the load curve (conductivities at very low and very high temperatures) to avoid bad extrapolations
-  of the conductivity if the temperature gets out of the load curve bounds.
+    desc: ' Load curve Id. The load curve describes the electrical conductivity (ordinate) vs the temperature
+      (abscissa). The user needs to make sure the temperature and the electrical conductivity given by
+      the load curve are in the correct units. Also, it is advised to give some bounds to the load curve
+      (conductivities at very low and very high temperatures) to avoid bad extrapolations of the conductivity
+      if the temperature gets out of the load curve bounds.'
+    link: '*DEFINE_CURVE'
+remarks: 1. The load curve describes the electrical conductivity (ordinate) vs the temperature (abscissa).
+  The user needs to make sure the temperature and the electrical conductivity given by the load curve
+  are in the correct units. Also, it is advised to give some bounds to the load curve (conductivities
+  at very low and very high temperatures) to avoid bad extrapolations of the conductivity if the temperature
+  gets out of the load curve bounds.
 related:
+- '*DEFINE_CURVE'
 - '*EM'
-notes: ''

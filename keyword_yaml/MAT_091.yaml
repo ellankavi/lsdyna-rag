@@ -1,146 +1,225 @@
 keyword: '*MAT_091'
 category: MAT
-pages:
-- 652
-- 657
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
-    desc: Mass density C1 - C5 Hyperelastic coefficients (see equations below)
+    position: 10
+    default: none
+    desc: Mass Density
   - name: C1
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Hyperelastic coefficients
   - name: C2
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Hyperelastic coefficients
   - name: C3
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Hyperelastic coefficients
   - name: C4
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Hyperelastic coefficients
   - name: C5
     type: F
     width: 10
+    position: 60
+    default: none
+    desc: Hyperelastic coefficients
 - card: '2'
   fields:
   - name: XK
     type: F
     width: 10
-    desc: Bulk modulus
+    position: 0
+    default: none
+    desc: Bulk Modulus
   - name: XLAM
     type: F
     width: 10
+    position: 10
+    default: none
     desc: Stretch ratio at which fibers are straightened
   - name: FANG
     type: F
     width: 10
-    desc: Fiber angle in local shell coordinate system (shells only)
+    position: 20
+    default: none
+    desc: Angle in degrees of a material rotation about the c-axis, available for AOPT = 0 (shells only)
+      and AOPT = 3 (all element types).  This angle may be overridden on the element card; see *ELEMENT_SHELL_BETA
+      and *ELEMENT_SOLID_ORTHO
   - name: XLAM0
     type: F
     width: 10
+    position: 30
+    default: none
     desc: Initial fiber stretch (optional)
   - name: FAILSF
     type: F
     width: 10
-    desc: Stretch ratio for ligament fibers at failure (applies to shell elements only). If zero, failure is not considered.
+    position: 40
+    default: none
+    desc: Stretch ratio for ligament fibers at failure (applies to shell elements only).  If zero, failure
+      is not considered.
   - name: FAILSM
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Stretch ratio for surrounding matrix material at failure (applies to shell elements only).  If
+      zero, failure is not considered
   - name: FAILSHR
     type: F
     width: 10
+    position: 60
+    default: none
+    desc: Shear strain at failure at a material point (applies to shell elements only).  If zero, failure
+      is not considered.  This failure value is independent of FAILSF and FAILSM
 - card: '3'
   fields:
   - name: AOPT
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: "Material axes option (see MAT_‌OPTIONTROPIC_‌ELASTIC particularly the Material Directions section,
+      for details). The fiber direction depends on this coordinate system (see Remark 1).\nEQ.0.0:\tLocally
+      orthotropic with material axes determined by element nodes 1, 2,and 4, as with* DEFINE_COORDINATE_NODES.For
+      shells only, the material axes are then rotated about the normal vector to the surface of the shell
+      by the angle FANG on this keyword or BETA on the * ELEMENT_SHELL_{OPTION} input.\nEQ.1.0 : Locally
+      orthotropic with material axes determined by a point, P, in spaceand the global location of the
+      element center; this is the a - direction.This option is for solid elements only.\nEQ.2.0:\tGlobally
+      orthotropic with material axes determined by vectors defined below, as with* DEFINE_COORDINATE_VECTOR\nEQ.3.0
+      : Locally orthotropic material axes determined by a vector v and the normal vector to the plane
+      of the element.The plane of a solid element is the midsurface between the inner surface and outer
+      surface defined by the first four nodes and the last four nodes of the connectivity of the element,
+      respectively.Thus, for solid elements, AOPT = 3 is only available for hexahedrons.a is determined
+      by taking the cross product of v with the normal vector, b is determined by taking the cross product
+      of the normal vector with a,and c is the normal vector.Then aand b are rotated about c by an angle
+      BETA.BETA may be set in the keyword input for the element or with FANG on this keyword.Note that
+      for solids, the material axes may be switched depending on the choice of MACF.The switch may occur
+      before or after applying the angle rotation depending on the value of MACF.\nEQ.4.0 : Locally orthotropic
+      in a cylindrical coordinate system with the material axes determined by a vector v,and an originating
+      point, P, which define the centerline axis.This option is for solid elements only.\nLT.0.0 : The
+      absolute value of AOPT is a coordinate system ID number(CID on * DEFINE_COORDINATE_OPTION)."
   - name: AX
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: First material axis point or vector (bricks only)
   - name: AY
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: First material axis point or vector (bricks only)
   - name: AZ
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: First material axis point or vector (bricks only)
   - name: BX
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Second material axis point or vector (bricks only)
   - name: BY
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Second material axis point or vector (bricks only)
   - name: BZ
     type: F
     width: 10
+    position: 60
+    default: none
+    desc: Second material axis point or vector (bricks only)
 - card: '4'
   fields:
   - name: LA1
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Local fiber orientation vector (bricks only)
   - name: LA2
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Local fiber orientation vector (bricks only)
   - name: LA3
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Local fiber orientation vector (bricks only)
   - name: MACF
     type: I
     width: 10
-- card: '5'
-  fields:
-  - name: S1
-    type: F
-    width: 10
-  - name: S2
-    type: F
-    width: 10
-  - name: S3
-    type: F
-    width: 10
-  - name: S4
-    type: F
-    width: 10
-  - name: S5
-    type: F
-    width: 10
-  - name: S6
-    type: F
-    width: 10
-- card: '6'
-  fields:
-  - name: T1
-    type: F
-    width: 10
-  - name: T2
-    type: F
-    width: 10
-  - name: T3
-    type: F
-    width: 10
-  - name: T4
-    type: F
-    width: 10
-  - name: T5
-    type: F
-    width: 10
-  - name: T6
-    type: F
-    width: 10
+    position: 30
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '-4'
+    - '-3'
+    - '-2'
+    desc: 'Material axes change flag for solid elements:
+
+      EQ.1 : No change, default
+
+      EQ.2 : Switch material axes a and b after BETA or FANG rotation
+
+      EQ.3 : Switch material axes a and c after BETA or FANG rotation
+
+      EQ.4 : Switch material axes b and c after BETA or FANG rotation
+
+      EQ. -4 : Switch material axes b and c before BETA or FANG rotation
+
+      EQ. -3 : Switch material axes a and c before BETA or FANG rotation
+
+      EQ. -2 : Switch material axes a and b before BETA or FANG rotation
+
+      Figure Error!Reference source not found.indicates when LS - DYNA applies MACF during the process
+      to obtain the final material axes.The BETA on * ELEMENT_SOLID_{OPTION} if defined is used for the
+      rotation for all AOPT options.If BETA is not used for the element, then a rotation only occurs for
+      AOPT = 3 where FANG is applied'
+remarks: ''
 related:
 - '*DEFINE_COOR'
 - '*DEFINE_COORDINATE_NODES'
 - '*DEFINE_COORDINATE_SYSTEM'
 - '*DEFINE_COORDINATE_VECTOR'
+- '*ELEMENT_SHELL_BETA'
+- '*ELEMENT_SOLID_ORTHO'
 - '*MAT_ORTHOTROPIC_ELASTIC'
 - '*MAT_SOFT_TISSUE'
 - '*PART'
-notes: ''

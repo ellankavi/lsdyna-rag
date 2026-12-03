@@ -1,156 +1,231 @@
 keyword: '*DEFINE_DE_INJECT_BONDED_ELLIPSE'
 category: DEFINE
-pages:
-- 2015
-- 2018
-purpose: This keyword injects bonded discrete element spheres (DES) from a specified region at a flow rate given by a user
-  defined curve. Like *DEFINE_DE_INJECTION, when the option is blank, the region from which the DES emanate is assumed rectangular;
-  the ELLIPSE option indicates that the region is elliptical. The first two cards are very similar to *DEFINE_DE_INJECTION.
-  In contrast to *DEFINE_DE_INJECTION, this keyword contains additional cards to inject the bonded patterns. The bond properties
-  of Card 3 are the same as the properties of Card 2 in *DEFINE_DE_BOND. In conjunction with the keyword *DEFINE_DE_INJECT_-SHAPE,
-  this keyword randomly selects different shape patterns and injects them at the mass flow rate (RMASS) defined in Card 2.
+source: pydyna+manual
+purpose: This keyword injects bonded discrete element spheres (DES) from a specified region at a flow
+  rate given by a user defined curve. Like *DEFINE_DE_INJECTION, when the option is blank, the region
+  from which the DES emanate is assumed rectangular; the ELLIPSE option indicates that the region is elliptical.
+  The first two cards are very similar to *DEFINE_DE_INJECTION. In contrast to *DEFINE_DE_INJECTION, this
+  keyword contains additional cards to inject the bonded patterns. The bond properties of Card 3 are the
+  same as the properties of Card 2 in *DEFINE_DE_BOND. In conjunction with the keyword *DEFINE_DE_INJECT_-SHAPE,
+  this keyword randomly selects different shape patterns and injects them at the mass flow rate (RMASS)
+  defined in Card 2.
 cards:
 - card: '1'
   fields:
   - name: PID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Part ID of new generated DES nodes
+    desc: 'Part ID of new generated DES nodes '
+    link: '*PART'
   - name: SID
     type: I
     width: 10
+    position: 10
     default: none
-    desc: Node set ID. Nodes and DES properties are generated automatically during input phase based on the user input and
-      assigned to this SID. XC, YC, ZC x, y, z coordinates of the center of injection plane
+    desc: 'Node set ID.  Nodes and DES properties are generated automatically during input phase based
+      on the user input and assigned to this SID '
+    link: '*SET_NODE'
   - name: XC
     type: F
     width: 10
+    position: 20
     default: '0.0'
+    desc: ", \U0001D466, \U0001D467 coordinates of the center of injection plane "
   - name: YC
     type: F
     width: 10
+    position: 30
     default: '0.0'
+    desc: ", \U0001D466, \U0001D467 coordinates of the center of injection plane "
   - name: ZC
     type: F
     width: 10
+    position: 40
     default: '0.0'
+    desc: " , \U0001D466, \U0001D467 coordinates of the center of injection plane"
   - name: XL
     type: F
     width: 10
+    position: 50
     default: '0.0'
-    desc: For rectangular planes XL specifies the planar length along the xaxis in the coordinate system specified by CID.
-      For elliptical planes XL specifies the length of the major axis.
+    desc: ' For rectangular planes XL specifies the planar length along the x-axis in the coordinate system
+      specified by CID.  For elliptical planes XL specifies the length of the major axis'
   - name: YL
     type: F
     width: 10
+    position: 60
     default: '0.0'
-    desc: For rectangular planes YL specifies the planar length along the yaxis in the coordinate system specified by CID.
-      For elliptical planes YL specifies the length of the minor axis.
+    desc: 'For rectangular planes YL specifies the planar length along the y-axis in the coordinate system
+      specified by CID.  For elliptical planes YL specifies the length of the minor axis '
   - name: CID
     type: I
     width: 10
-    default: '0'
-    desc: Optional local coordinate system ID, see
+    position: 70
+    default: none
+    desc: 'Optional local coordinate system ID, see *DEFINE_COORDINATE_SYSTEM '
+    link: '*DEFINE_COORDINATE_SYSTEM'
 - card: '2'
   fields:
   - name: RMASS
     type: F
     width: 10
-    default: none
+    position: 0
+    default: '0.0'
+    desc: "Mass flow rate\nGE.0.0:\tConstant mass flow rate\nLT.0.0 : RMASS is a curve ID defining the
+      mass flow rate as a function of time. "
   - name: VX
     type: F
     width: 10
+    position: 10
     default: '0.0'
-  - name: VY
+    desc: 'Vector components defining the initial velocity of injected DES specified relative the coordinate
+      system defined by CID '
+  - name: XY
     type: F
     width: 10
+    position: 20
     default: '0.0'
+    desc: 'Vector components defining the initial velocity of injected DES specified relative the coordinate
+      system defined by CID '
   - name: VZ
     type: F
     width: 10
+    position: 30
     default: '0.0'
+    desc: 'Vector components defining the initial velocity of injected DES specified relative the coordinate
+      system defined by CID '
   - name: TBEG
     type: F
     width: 10
+    position: 40
     default: '0.0'
+    desc: 'Birth time; time for injection to begin '
   - name: TEND
     type: F
     width: 10
-    default: '1020'
+    position: 50
+    default: '0.0'
+    desc: 'Death time; time for injection to end '
 - card: '3'
   fields:
   - name: PBN
     type: F
     width: 10
+    position: 0
     default: none
+    desc: ' Parallel-bond modulus [Pa].'
   - name: PBS
     type: F
     width: 10
+    position: 10
     default: none
+    desc: 'Parallel-bond stiffness ratio.  Shear stiffness/normal stiffness '
   - name: PBN_S
     type: F
     width: 10
+    position: 20
     default: '0.0'
+    desc: 'Parallel-bond maximum normal stress.  A zero value defines an infinite maximum normal stress '
   - name: PBS_S
     type: F
     width: 10
+    position: 30
     default: '0.0'
+    desc: 'Parallel-bond maximum shear stress.  A zero value defines an infinite maximum shear stress '
   - name: SFA
     type: F
     width: 10
-    default: '1.0'
+    position: 40
+    default: '0.0'
+    desc: 'Bond radius multiplier '
   - name: ALPHA
     type: F
     width: 10
+    position: 50
     default: '0.0'
+    desc: 'Numerical damping '
   - name: MAXGAP
     type: F
     width: 10
-    default: 10-4
+    position: 60
+    default: '1.0E-4'
+    desc: "Maximum gap between two bonded spheres\nGT.0.0:\tWhen MAXGAP is positive, the maximum allowed
+      gap is determined on a bond - by - bond basis as a function of the radii of the two involved spheres.The
+      maximum gap is determined by multiplying the minimum of the two radii by the value of MAXGAP.\nLT.0.0
+      : Absolute value is used as the maximum gap "
 - card: '4'
   fields:
   - name: NSHAPE
     type: I
     width: 10
+    position: 0
     default: '0'
+    desc: 'Number of shape patterns '
 - card: '5'
   fields:
   - name: ISHAPE
     type: I
     width: 10
+    position: 0
     default: none
+    desc: 'The pattern ID defined in *DEFINE_DE_INJECT_SHAPE. Only the first NSHAPE number of IDs will
+      be used '
   - name: ISHAPE
     type: I
     width: 10
+    position: 10
     default: none
+    desc: 'The pattern ID defined in *DEFINE_DE_INJECT_SHAPE. Only the first NSHAPE number of IDs will
+      be used '
   - name: ISHAPE
     type: I
     width: 10
+    position: 20
     default: none
+    desc: 'The pattern ID defined in *DEFINE_DE_INJECT_SHAPE. Only the first NSHAPE number of IDs will
+      be used '
   - name: ISHAPE
     type: I
     width: 10
+    position: 30
     default: none
+    desc: 'The pattern ID defined in *DEFINE_DE_INJECT_SHAPE. Only the first NSHAPE number of IDs will
+      be used '
   - name: ISHAPE
     type: I
     width: 10
+    position: 40
     default: none
+    desc: ' The pattern ID defined in *DEFINE_DE_INJECT_SHAPE. Only the first NSHAPE number of IDs will
+      be used'
   - name: ISHAPE
     type: I
     width: 10
+    position: 50
     default: none
+    desc: ' The pattern ID defined in *DEFINE_DE_INJECT_SHAPE. Only the first NSHAPE number of IDs will
+      be used'
   - name: ISHAPE
     type: I
     width: 10
+    position: 60
     default: none
+    desc: 'The pattern ID defined in *DEFINE_DE_INJECT_SHAPE. Only the first NSHAPE number of IDs will
+      be used '
   - name: ISHAPE
     type: I
     width: 10
+    position: 70
     default: none
+    desc: 'The pattern ID defined in *DEFINE_DE_INJECT_SHAPE. Only the first NSHAPE number of IDs will
+      be used '
+remarks: ''
 related:
 - '*DEFINE_COORDINATE_SYSTEM'
 - '*DEFINE_DE_BOND'
 - '*DEFINE_DE_INJECTION'
 - '*DEFINE_DE_INJECT_SHAPE'
-notes: ''
+- '*PART'
+- '*SET_NODE'

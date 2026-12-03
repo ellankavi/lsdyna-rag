@@ -1,31 +1,39 @@
 keyword: '*DUALCESE_BOUNDARY_NON_REFLECTIVE_SEGMENT_SET'
 category: DUALCESE
-pages:
-- 141
-- 142
-purpose: Define a passive boundary condition for dual CESE compressible flows. This non-reflective boundary condition (NBC)
-  provides an artificial computational boundary for an open boundary that is passive.
+source: pydyna+manual
+purpose: Define a passive boundary condition for dual CESE compressible flows. This non-reflective boundary
+  condition (NBC) provides an artificial computational boundary for an open boundary that is passive.
 cards:
-- card: 1b
-  repeat: true
-  fields:
-  - name: MSURF_S
-    type: I
-    width: 10
-    default: none
-    desc: Identifier of a set of mesh surface part IDs created with an *LSO_- ID_SET card, where each mesh surface part ID
-      in the set is referenced in *MESH_SURFACE_ELEMENT cards.
-- card: 1c
+- card: '1'
   fields:
   - name: SSID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Segment set ID created with *DUALCESE_SEGMENTSET.
-remarks: 1. This boundary condition is usually imposed on an open surface that is far from the main disturbed flow (the further
-  away, the better), i.e., the flow on that boundary surface should be almost uniform. 2. If any boundary segment has not
-  been assigned a boundary condition by any of the *DUALCESE_BOUNDARY_... cards, then it will automatically be assigned this
-  non-reflective boundary condition.
+    desc: Segment set ID created with *DUALCESE_SEGMENTSET
+  - name: DIRX
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: If this vector is non-zero, then it is used as the prescribed flow direction
+  - name: DIRY
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: If this vector is non-zero, then it is used as the prescribed flow direction
+  - name: DIRZ
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: If this vector is non-zero, then it is used as the prescribed flow direction
+remarks: 1. This boundary condition is usually imposed on an open surface that is far from the main disturbed
+  flow (the further away, the better), i.e., the flow on that boundary surface should be almost uniform.
+  2. If any boundary segment has not been assigned a boundary condition by any of the *DUALCESE_BOUNDARY_...
+  cards, then it will automatically be assigned this non-reflective boundary condition.
 related:
 - '*DUALCESE_BOUNDARY'
 - '*DUALCESE_ELE2D'
@@ -33,4 +41,3 @@ related:
 - '*DUALCESE_SEGMENTSET'
 - '*LSO'
 - '*MESH_SURFACE_ELEMENT'
-notes: ''

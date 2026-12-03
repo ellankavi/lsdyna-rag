@@ -1,97 +1,127 @@
 keyword: '*INCLUDE_STAMPED_PART_SOLID_TO_SOLID'
 category: INCLUDE
-pages:
-- 2529
-- 2533
-purpose: ''
+source: pydyna+manual
+purpose: Map the plastic strain and thickness distribution of a shell part or part set from a stamping
+  simulation (source part or part) to a shell part or part set in a crash model (target part or part set).
+  This keyword only applies to shell elements.
 cards:
 - card: '1'
   fields:
   - name: FILENAME
-    type: C
-    width: 10
-    desc: File name of the dynain file created by *INTERFACE_SPRING- BACK_LSDYNA in the source model.
+    type: A
+    width: 256
+    position: 0
+    default: none
+    desc: "File name of the dynain file to be included to map the results from, with maximum of 80 characters.
+      \ \nThis should be the native dynain file containing the results from metal stamping, \ndirectly
+      from a LS-DYNA simulation."
 - card: '2'
   fields:
   - name: PID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: 'Part ID of the target part onto which the source model''s results in FILENAME will be mapped. LT.0: part ID of
-      the target part is |PID| and the normals of the target part are flipped before mapping. A negative PID would be used
-      if the target part''s normals were oriented exactly opposite those of the source part.'
+    desc: "Part ID of the target part onto which the source model’s results in FILENAME will be mapped.
+      \ \n LT.0:\tpart ID of the target part is | PID | and the normals of the target part are flipped
+      before mapping.A negative PID would be used if the target part’s normals were oriented exactly opposite
+      those of the source part."
+    link: '*PART'
   - name: THICK
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: Flag to map part thickness. The thickness direction is determined from the element normals, hence the need for consistency
-      in the element normals. The thicknesses of the target part elements are adjusted so the target part thickness matches
-      the source part thickness at any given location. Currently, this variable is hardwired so that thickness mapping is
-      always on.
+    desc: Flag to map part thickness.  The thickness direction is determined from the element normals,
+      hence the need for consistency in the element normals.  The thicknesses of the target part elements
+      are adjusted so the target part thickness matches the source part thickness at any given location.  Currently,
+      this variable is hardwired so that thickness mapping is always on.
   - name: PSTRN
     type: I
     width: 10
+    position: 20
     default: '0'
-    desc: 'Flag to map effective plastic strain. Currently setting this flag with any integer will map the effective plastic
-      strain, and there is no other option. EQ.0: map effective plastic strain. NE.0: do not map effective plastic strain.'
+    desc: "Flag to map effective plastic strain.  Currently setting this flag with any integer will map
+      the effective plastic strain, and there is no other option.\nEQ.0:\tmap effective plastic strain.\nNE.0
+      : do not map effective plastic strain."
   - name: STRAIN
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: 'Flag to map the strain tensor. Currently setting this flag with any integer will map the tensorial strains, and
-      there is no other option available. Note "STRFLG" in *DATABASE_EXTEND_BINARY must be set to "1" for output to d3plot
-      as well as dynain files. EQ.0: map strain tensor. NE.0: do not map strain tensor.'
+    desc: "Flag to map the strain tensor.  Currently setting this flag with any integer will map the tensorial
+      strains, and there is no other option available.  Note “STRFLG” in *DATABASE_‌EXTENT_‌BINARY must
+      be set to “1” for output to d3plot as well as dynain files.\nEQ.0:\tmap strain tensor.\nNE.0 : do
+      not map strain tensor"
   - name: STRESS
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: Flag to map stress tensor. Currently setting this flag with any integer will map the stresses and history variables,
-      and there is no other option available. Only the history variables included in the
+    desc: "Flag to map stress tensor.  Currently setting this flag with any integer will map the stresses
+      and history variables, and there is no other option available.  Only the history variables included
+      in the dynain file specified by FILENAME are mapped; see “NSHV” in *INTERFACE_‌SPRINGBACK_‌LSDYNA
+      for control of history variable output to dynain.\t\nEQ.0:\tmap stress tensor and history variables.\t\nNE.0
+      : do not map stress tensorand history variables\t"
 - card: '3'
   fields:
   - name: N1SORC
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: First of 3 nodes needed to reorient the source part. No transformation if undefined.
+    desc: First of 3 nodes needed to reorient the source part.  No transformation if undefined.
+    link: '*NODE'
   - name: N2SORC
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: Second of 3 nodes needed to reorient the source part. No transformation if undefined.
+    desc: Second of 3 nodes needed to reorient the source part.  No transformation if undefined
+    link: '*NODE'
   - name: N3SORC
     type: I
     width: 10
+    position: 20
     default: '0'
-    desc: Third of 3 nodes needed to reorient the source part. No transformation if undefined.
+    desc: Third of 3 nodes needed to reorient the source part.  No transformation if undefined.
+    link: '*NODE'
   - name: N1TRGT
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: First of 3 nodes needed to reorient the target part. No transformation if undefined.
+    desc: First of 3 nodes needed to reorient the target part.  No transformation if undefined.
+    link: '*NODE'
   - name: N2TRGT
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: Second of 3 nodes needed to reorient the target part. No transformation if undefined.
+    desc: Second of 3 nodes needed to reorient the target part.  No transformation if undefined
+    link: '*NODE'
   - name: N3TRGT
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: Third of 3 nodes needed to reorient the target part. No transformation if undefined.
-remarks: '1. Element Normals. The solid element normals in the source model and the target model part must be consistent with
-  each other and in the throughthickness direction of the part. The first three nodes of the solid determine the bottom face
-  and the element normal is the normal to that face using the right- hand rule. Solid element normals can be displayed and
-  modified using EleTol → Normal → Solid in LS-PrePost. 2. Geometry Limitations. This keyword was designed with a particular
-  application in mind: mapping results from a forming analysis of a thick blank. It is not designed to handle situations where
-  the target part''s geometry is dissimilar from the source part''s geometry, such as where the target part has a hole but
-  the source part does not. See *INITIAL_LAG_MAPPING for a more general solid-to-solid mapping capability. Example: The following
-  keyword example maps the stress and strain tensors, history variables and effective plastic strain from a stamped (source)
-  solid blank mesh drawn.dynain with PID 1, onto a coarser mesh (target) s1.k with PID 2. The mapping may be checked from
-  the dynain file created after a single time step (note that the termination time is set to 0.0 for this purpose). I elform
-  2'
+    desc: Third of 3 nodes needed to reorient the target part.  No transformation if undefined
+    link: '*NODE'
+remarks: '1. Element Normals. The solid element normals in the source model and the target model part
+  must be consistent with each other and in the throughthickness direction of the part. The first three
+  nodes of the solid determine the bottom face and the element normal is the normal to that face using
+  the right- hand rule. Solid element normals can be displayed and modified using EleTol → Normal → Solid
+  in LS-PrePost. 2. Geometry Limitations. This keyword was designed with a particular application in mind:
+  mapping results from a forming analysis of a thick blank. It is not designed to handle situations where
+  the target part''s geometry is dissimilar from the source part''s geometry, such as where the target
+  part has a hole but the source part does not. See *INITIAL_LAG_MAPPING for a more general solid-to-solid
+  mapping capability. Example: The following keyword example maps the stress and strain tensors, history
+  variables and effective plastic strain from a stamped (source) solid blank mesh drawn.dynain with PID
+  1, onto a coarser mesh (target) s1.k with PID 2. The mapping may be checked from the dynain file created
+  after a single time step (note that the termination time is set to 0.0 for this purpose). I elform 2'
 related:
 - '*CONTROL_TERMINATION'
+- '*DATABASE_'
 - '*DATABASE_BINARY_D3PLOT'
 - '*DATABASE_EXTEND_BINARY'
 - '*DATABASE_EXTENT_BINARY'
@@ -99,10 +129,12 @@ related:
 - '*END'
 - '*INCLUDE'
 - '*INITIAL_LAG_MAPPING'
+- '*INTERFACE_'
 - '*INTERFACE_SPRING'
 - '*INTERFACE_SPRINGBACK_LSDYNA'
 - '*MAT_PIECEWISE_LINEAR_PLASTICITY'
+- '*NODE'
 - '*PART'
 - '*SECTION_SOLID'
 - '*SET_PART'
-notes: ''
+purpose_inherited_from: '*INCLUDE_STAMPED_PART'

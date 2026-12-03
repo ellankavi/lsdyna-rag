@@ -1,444 +1,328 @@
 keyword: '*MAT_CONCRETE_DAMAGE_REL3'
 category: MAT
-pages:
-- 549
-- 557
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
+    position: 0
     default: none
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Mass density
+    desc: Mass density.
   - name: PR
     type: F
     width: 10
+    position: 20
     default: none
-    desc: Poisson's ratio, ν
+    desc: Poisson's ratio.
 - card: '2'
   fields:
   - name: FT
     type: F
     width: 10
+    position: 0
     default: none
-    desc: Uniaxial tensile strength, ft
+    desc: Uniaxial tensile strength
   - name: A0
     type: F
     width: 10
-    default: '0.0'
-    desc: Maximum shear failure surface parameter, a0, or −fc ′ for parameter generation (recommended)
+    position: 10
+    default: none
+    desc: Maximum shear failure surface parameter,   or   for parameter generation
   - name: A1
     type: F
     width: 10
-    default: '0.0'
-    desc: Maximum shear failure surface parameter, a1
+    position: 20
+    default: none
+    desc: Maximum shear failure surface parameter  .
   - name: A2
     type: F
     width: 10
-    default: '0.0'
-    desc: Maximum shear failure surface parameter, a2
+    position: 30
+    default: none
+    desc: Maximum shear failure surface parameter  .
   - name: B1
     type: F
     width: 10
-    default: '0.0'
-    desc: Compressive damage scaling parameter, b1
+    position: 40
+    default: none
+    desc: 'Compressive damage scaling parameter,  '
   - name: OMEGA
     type: F
     width: 10
+    position: 50
     default: none
-    desc: Fractional dilatancy, ω
+    desc: 'Fractional dilatancy, '
   - name: A1F
     type: F
     width: 10
-    default: '0.0'
-    desc: Residual failure surface coefficient, a1f Sλ λ stretch factor, s
+    position: 60
+    default: none
+    desc: Residual failure surface coefficient,  .
 - card: '3'
   fields:
-  - name: Sλ
+  - name: Slambda
     type: F
     width: 10
+    position: 0
     default: none
+    desc: stretch factor, s.
   - name: NOUT
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Function Description
+    desc: Output selector for effective plastic strain (see table).
   - name: EDROP
     type: F
     width: 10
+    position: 20
     default: none
-    desc: Post peak dilatancy decay, Nα
+    desc: 'Post peak dilatancy decay, '
   - name: RSIZE
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Unit conversion factor for length (inches/user-unit). For example, set to 39.37 if user length unit in meters.
+    desc: Unit conversion factor for length (inches/user-unit), e.g. 39.37 if user length unit in meters.
   - name: UCF
     type: F
     width: 10
+    position: 40
     default: none
-    desc: Unit conversion factor for stress (psi/user-unit). For instance set to 145 if fc ′ in MPa.
+    desc: Unit conversion factor for stress (psi/user-unit), e.g. 145 if   in MPa.
   - name: LCRATE
     type: I
     width: 10
+    position: 50
     default: none
-    desc: Define (load) curve number for strain-rate effects; effective strain rate on abscissa (negative = tension) and strength
-      enhancement on ordinate. If LCRATE is set to -1, strain rate effects are automatically included, based on equations
-      provided in Wu, Crawford, Lan, and Magallanes [2014]. LCRATE = -1 is applicable to models which use time units of seconds,
-      for other time units, the strain-rate effects should be input by means of a curve.
-  - name: LOCWID
+    desc: Define (load) curve number for strain-rate effects; effective strain rate on abscissa (negative
+      = tension) and strength enhancement on ordinate. If LCRATE is set to= -1, strain rate effects areis
+      automatically included, based on equations provided in Wu, Crawford, Lan, and Magallanes [2014].
+    link: '*DEFINE_CURVE'
+  - name: LOCWIDTH
     type: F
     width: 10
+    position: 60
     default: none
     desc: Three times the maximum aggregate diameter (input in user length units).
   - name: NPTS
     type: F
     width: 10
+    position: 70
     default: none
-    desc: Value
+    desc: Number of points in   versus  damage relation; must be 13 points.
 - card: '4'
   fields:
-  - name: λ01
+  - name: lambda1
     type: F
     width: 10
+    position: 0
     default: none
-  - name: λ02
+    desc: value of damage function
+  - name: lambda2
     type: F
     width: 10
+    position: 10
     default: none
-  - name: λ03
+    desc: value of damage function
+  - name: lambda3
     type: F
     width: 10
+    position: 20
     default: none
-  - name: λ04
+    desc: value of damage function
+  - name: lambda4
     type: F
     width: 10
+    position: 30
     default: none
-  - name: λ05
+    desc: value of damage function
+  - name: lambda5
     type: F
     width: 10
+    position: 40
     default: none
-  - name: λ06
+    desc: value of damage function
+  - name: lambda6
     type: F
     width: 10
+    position: 50
     default: none
-  - name: λ07
+    desc: value of damage function
+  - name: lambda7
     type: F
     width: 10
+    position: 60
     default: none
-  - name: λ08
+    desc: value of damage function
+  - name: lambda8
     type: F
     width: 10
+    position: 70
     default: none
+    desc: value of damage function
 - card: '5'
   fields:
-  - name: λ09
+  - name: lambda09
     type: F
     width: 10
+    position: 0
     default: none
-  - name: λ10
+    desc: value of damage function
+  - name: lambda10
     type: F
     width: 10
+    position: 10
     default: none
-  - name: λ11
+    desc: value of damage function
+  - name: lambda11
     type: F
     width: 10
+    position: 20
     default: none
-  - name: λ12
+    desc: value of damage function
+  - name: lambda12
     type: F
     width: 10
+    position: 30
     default: none
-  - name: λ13
+    desc: value of damage function
+  - name: lambda13
     type: F
     width: 10
+    position: 40
     default: none
+    desc: value of damage function
   - name: B3
     type: F
     width: 10
+    position: 50
     default: none
-    desc: Damage scaling coefficient for triaxial tension, b3.
+    desc: Damage scaling coefficient for triaxial tension
   - name: A0Y
     type: F
     width: 10
-    default: '0.0'
-    desc: Initial yield surface cohesion, a0y.
+    position: 60
+    default: none
+    desc: 'Initial yield surface cohesion, '
   - name: A1Y
     type: F
     width: 10
-    default: '0.0'
-    desc: Value
+    position: 70
+    default: none
+    desc: 'Initial yield surface coefficient, '
 - card: '6'
   fields:
-  - name: η01
+  - name: eta1
     type: F
     width: 10
+    position: 0
     default: none
-  - name: η02
+    desc: 1st value of scale factor
+  - name: eta2
     type: F
     width: 10
+    position: 10
     default: none
-  - name: η03
+    desc: 1st value of scale factor
+  - name: eta3
     type: F
     width: 10
+    position: 20
     default: none
-  - name: η04
+    desc: 1st value of scale factor
+  - name: eta4
     type: F
     width: 10
+    position: 30
     default: none
-  - name: η05
+    desc: 1st value of scale factor
+  - name: eta5
     type: F
     width: 10
+    position: 40
     default: none
-  - name: η06
+    desc: 1st value of scale factor
+  - name: eta6
     type: F
     width: 10
+    position: 50
     default: none
-  - name: η07
+    desc: 1st value of scale factor
+  - name: eta7
     type: F
     width: 10
+    position: 60
     default: none
-  - name: η08
+    desc: 1st value of scale factor
+  - name: eta8
     type: F
     width: 10
+    position: 70
     default: none
+    desc: 1st value of scale factor
 - card: '7'
   fields:
-  - name: η09
+  - name: eta09
     type: F
     width: 10
+    position: 0
     default: none
-  - name: η10
+    desc: 1st value of scale factor
+  - name: eta10
     type: F
     width: 10
+    position: 10
     default: none
-  - name: η11
+    desc: 1st value of scale factor
+  - name: eta11
     type: F
     width: 10
+    position: 20
     default: none
-  - name: η12
+    desc: 1st value of scale factor
+  - name: eta12
     type: F
     width: 10
+    position: 30
     default: none
-  - name: η13
+    desc: 1st value of scale factor
+  - name: eta13
     type: F
     width: 10
+    position: 40
     default: none
+    desc: 1st value of scale factor
   - name: B2
     type: F
     width: 10
-    default: '0.0'
-    desc: Tensile damage scaling exponent, b2.
+    position: 50
+    default: none
+    desc: Tensile damage scaling exponent
   - name: A2F
     type: F
     width: 10
-    default: '0.0'
-    desc: Residual failure surface coefficient, a2f.
+    position: 60
+    default: none
+    desc: Residual failure surface coefficient
   - name: A2Y
     type: F
     width: 10
-    default: '0.0'
-    desc: Value
-- card: '1'
-  fields:
-  - name: MID
-    type: null
-    width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
-  - name: RO
-    type: null
-    width: 10
-    desc: Mass density
-  - name: PR
-    type: null
-    width: 10
-    desc: Poisson's ratio, ν
-- card: '2'
-  fields:
-  - name: FT
-    type: null
-    width: 10
-    desc: Uniaxial tensile strength, ft
-  - name: A0
-    type: null
-    width: 10
-    desc: Maximum shear failure surface parameter, a0, or −fc ′ for parameter generation (recommended)
-  - name: A1
-    type: null
-    width: 10
-    desc: Maximum shear failure surface parameter, a1
-  - name: A2
-    type: null
-    width: 10
-    desc: Maximum shear failure surface parameter, a2
-  - name: B1
-    type: null
-    width: 10
-    desc: Compressive damage scaling parameter, b1
-  - name: OMEGA
-    type: null
-    width: 10
-    desc: Fractional dilatancy, ω
-  - name: A1F
-    type: null
-    width: 10
-    desc: Residual failure surface coefficient, a1f Sλ λ stretch factor, s
-- card: '3'
-  fields:
-  - name: Sλ
-    type: null
-    width: 10
-  - name: NOUT
-    type: null
-    width: 10
-    desc: Function Description
-  - name: EDROP
-    type: null
-    width: 10
-    desc: Post peak dilatancy decay, Nα
-  - name: RSIZE
-    type: null
-    width: 10
-    desc: Unit conversion factor for length (inches/user-unit). For example, set to 39.37 if user length unit in meters.
-  - name: UCF
-    type: null
-    width: 10
-    desc: Unit conversion factor for stress (psi/user-unit). For instance set to 145 if fc ′ in MPa.
-  - name: LCRATE
-    type: null
-    width: 10
-    desc: Define (load) curve number for strain-rate effects; effective strain rate on abscissa (negative = tension) and strength
-      enhancement on ordinate. If LCRATE is set to -1, strain rate effects are automatically included, based on equations
-      provided in Wu, Crawford, Lan, and Magallanes [2014]. LCRATE = -1 is applicable to models which use time units of seconds,
-      for other time units, the strain-rate effects should be input by means of a curve.
-  - name: LOCWID
-    type: null
-    width: 10
-    desc: Three times the maximum aggregate diameter (input in user length units).
-  - name: NPTS
-    type: null
-    width: 10
-    desc: Value
-- card: '4'
-  fields:
-  - name: λ01
-    type: null
-    width: 10
-  - name: λ02
-    type: null
-    width: 10
-  - name: λ03
-    type: null
-    width: 10
-  - name: λ04
-    type: null
-    width: 10
-  - name: λ05
-    type: null
-    width: 10
-  - name: λ06
-    type: null
-    width: 10
-  - name: λ07
-    type: null
-    width: 10
-  - name: λ08
-    type: null
-    width: 10
-- card: '5'
-  fields:
-  - name: λ09
-    type: null
-    width: 10
-  - name: λ10
-    type: null
-    width: 10
-  - name: λ11
-    type: null
-    width: 10
-  - name: λ12
-    type: null
-    width: 10
-  - name: λ13
-    type: null
-    width: 10
-  - name: B3
-    type: null
-    width: 10
-    desc: Damage scaling coefficient for triaxial tension, b3.
-  - name: A0Y
-    type: null
-    width: 10
-    desc: Initial yield surface cohesion, a0y.
-  - name: A1Y
-    type: null
-    width: 10
-    desc: Value
-- card: '6'
-  fields:
-  - name: η01
-    type: null
-    width: 10
-  - name: η02
-    type: null
-    width: 10
-  - name: η03
-    type: null
-    width: 10
-  - name: η04
-    type: null
-    width: 10
-  - name: η05
-    type: null
-    width: 10
-  - name: η06
-    type: null
-    width: 10
-  - name: η07
-    type: null
-    width: 10
-  - name: η08
-    type: null
-    width: 10
-- card: '7'
-  fields:
-  - name: η09
-    type: null
-    width: 10
-  - name: η10
-    type: null
-    width: 10
-  - name: η11
-    type: null
-    width: 10
-  - name: η12
-    type: null
-    width: 10
-  - name: η13
-    type: null
-    width: 10
-  - name: B2
-    type: null
-    width: 10
-    desc: Tensile damage scaling exponent, b2.
-  - name: A2F
-    type: null
-    width: 10
-    desc: Residual failure surface coefficient, a2f.
-  - name: A2Y
-    type: null
-    width: 10
-    desc: Value
+    position: 70
+    default: none
+    desc: Initial yield surface coefficient
+remarks: ''
 related:
 - '*DATABASE_EXTENT_BINARY'
 - '*DEFINE_CURVE'
 - '*EOS_TABULATED_COMPACTION'
-- '*MAT_CONCRETE_DAMAGE_REL3'
 - '*PART'
-notes: ''

@@ -1,80 +1,93 @@
 keyword: '*ELEMENT_BEAM_PULLEY'
 category: ELEMENT
-pages:
-- 2248
-- 2249
-purpose: Define pulley for beam elements. This feature is implemented for truss beam elements (*SECTION_BEAM, ELFORM = 3)
-  using materials *MAT_001 and *MAT_156 or discrete beam elements (ELFORM = 6) using *MAT_CABLE_DISCRETE_BEAM.
+source: pydyna+manual
+purpose: Define pulley for beam elements. This feature is implemented for truss beam elements (*SECTION_BEAM,
+  ELFORM = 3) using materials *MAT_001 and *MAT_156 or discrete beam elements (ELFORM = 6) using *MAT_CABLE_DISCRETE_BEAM.
 cards:
 - card: '1'
   fields:
   - name: PUID
     type: I
-    width: 8
-    default: none
+    width: 10
+    position: 0
+    default: '0'
     desc: Pulley ID. A unique number has to be used.
   - name: BID1
     type: I
-    width: 8
+    width: 10
+    position: 10
     default: '0'
     desc: Truss beam element 1 ID.
+    link: '*ELEMENT_BEAM'
   - name: BID2
     type: I
-    width: 8
+    width: 10
+    position: 20
     default: '0'
     desc: Truss beam element 2 ID.
+    link: '*ELEMENT_BEAM'
   - name: PNID
     type: I
-    width: 8
+    width: 10
+    position: 30
     default: '0'
     desc: Pulley node, NID.
+    link: '*NODE'
   - name: FD
     type: F
-    width: 8
+    width: 10
+    position: 40
     default: '0.0'
     desc: Coulomb dynamic friction coefficient.
   - name: FS
     type: F
-    width: 8
+    width: 10
+    position: 50
     default: '0.0'
     desc: Optional Coulomb static friction coefficient.
   - name: LMIN
     type: F
-    width: 8
+    width: 10
+    position: 60
     default: '0.0'
     desc: Minimum length, see notes below.
   - name: DC
     type: F
-    width: 8
+    width: 10
+    position: 70
     default: '0.0'
-    desc: Optional decay constant to allow smooth transition between the static and dynamic friction coefficient, i.e., μc=
-      FD + (FS −FD)e−DC×∣vrel∣
-remarks: 'Elements 1 and 2 should share a node which is coincident with the pulley node. The pulley node should not be on
-  any beam elements. Pulleys allow continuous sliding of a truss beam element through a sharp change of angle. Two elements
-  (1 & 2 in Figure 18-22 of *ELEMENT_SEATBELT_SLIPRING) meet at the pulley. Node B in the beam material remains attached to
-  the pulley node, but beam material (in the form of unstretched length) is passed from element 1 to element 2 to achieve
-  slip. The amount of slip at each time step is calculated from the ratio of forces in elements 1 and 2. The ratio of forces
-  is determined by the relative angle between elements 1 and 2 and the coefficient of friction, FD. The tension in the beams
-  are taken as T1 and T2, where T2 is on the high tension side and T1 is the force on the low tension side. Thus, if T2 is
-  sufficiently close to T1, no slip occurs; otherwise, slip is just sufficient to reduce the ratio T2/T1 to eFC×θ, where θ
-  is the wrap angle; see Figures 18-23 of *ELEMENT_SEATBELT_SLIPRING. The out-of-balance force at node B is reacted on the
-  pulley node; the motion of node B follows that of pulley node. If, due to slip through the pulley, the unstretched length
-  of an element becomes less than the minimum length LMIN, the beam is remeshed locally: the short element passes through
-  the pulley and reappears on the other side (see Figure 18-22). The new unstretched length of e1 is 1.1 × minimum length.
-  The force and strain in e2 and e3 are unchanged; while the force and strain in e1 are now equal to those in e2. Subsequent
-  slip will pass material from e3 to e1. This process can continue with several elements passing in turn through the pulley.
-  To define a pulley, the user identifies the two beam elements which meet at the pulley, the friction coefficient, and the
-  pulley node. If BID1 and BID2 are defined as 0 (zero), adjacent beam elements are automatically detected. The two elements
-  must have a common node coincident with the pulley node. No attempt should be made to restrain or constrain the common node
-  for its motion will automatically be constrained to follow the pulley node. Typically, the pulley node is part of a structure
-  and, therefore, beam elements should not be connected to this node directly, but any other feature can be attached, including
-  rigid bodies. *DATABASE_PLLYOUT can be used to write a time history output database pllyout for the pulley which records
-  beam IDs, slip, slip rate, resultant force, and wrap angle.'
+    desc: Optional decay constant to allow smooth transition between the static and dynamic friction coefficient.
+remarks: 'Elements 1 and 2 should share a node which is coincident with the pulley node. The pulley node
+  should not be on any beam elements. Pulleys allow continuous sliding of a truss beam element through
+  a sharp change of angle. Two elements (1 & 2 in Figure 18-22 of *ELEMENT_SEATBELT_SLIPRING) meet at
+  the pulley. Node B in the beam material remains attached to the pulley node, but beam material (in the
+  form of unstretched length) is passed from element 1 to element 2 to achieve slip. The amount of slip
+  at each time step is calculated from the ratio of forces in elements 1 and 2. The ratio of forces is
+  determined by the relative angle between elements 1 and 2 and the coefficient of friction, FD. The tension
+  in the beams are taken as T1 and T2, where T2 is on the high tension side and T1 is the force on the
+  low tension side. Thus, if T2 is sufficiently close to T1, no slip occurs; otherwise, slip is just sufficient
+  to reduce the ratio T2/T1 to eFC×θ, where θ is the wrap angle; see Figures 18-23 of *ELEMENT_SEATBELT_SLIPRING.
+  The out-of-balance force at node B is reacted on the pulley node; the motion of node B follows that
+  of pulley node. If, due to slip through the pulley, the unstretched length of an element becomes less
+  than the minimum length LMIN, the beam is remeshed locally: the short element passes through the pulley
+  and reappears on the other side (see Figure 18-22). The new unstretched length of e1 is 1.1 × minimum
+  length. The force and strain in e2 and e3 are unchanged; while the force and strain in e1 are now equal
+  to those in e2. Subsequent slip will pass material from e3 to e1. This process can continue with several
+  elements passing in turn through the pulley. To define a pulley, the user identifies the two beam elements
+  which meet at the pulley, the friction coefficient, and the pulley node. If BID1 and BID2 are defined
+  as 0 (zero), adjacent beam elements are automatically detected. The two elements must have a common
+  node coincident with the pulley node. No attempt should be made to restrain or constrain the common
+  node for its motion will automatically be constrained to follow the pulley node. Typically, the pulley
+  node is part of a structure and, therefore, beam elements should not be connected to this node directly,
+  but any other feature can be attached, including rigid bodies. *DATABASE_PLLYOUT can be used to write
+  a time history output database pllyout for the pulley which records beam IDs, slip, slip rate, resultant
+  force, and wrap angle.'
 related:
 - '*DATABASE_PLLYOUT'
+- '*ELEMENT_BEAM'
 - '*ELEMENT_SEATBELT_SLIPRING'
 - '*MAT_001'
 - '*MAT_156'
 - '*MAT_CABLE_DISCRETE_BEAM'
+- '*NODE'
 - '*SECTION_BEAM'
-notes: ''

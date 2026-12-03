@@ -1,188 +1,295 @@
 keyword: '*MAT_ELASTIC_VISCOPLASTIC_THERMAL'
 category: MAT
-pages:
-- 736
-- 740
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
-    desc: Mass density E Young's modulus
+    position: 10
+    default: none
+    desc: Mass density.
   - name: E
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Young's modulus.
   - name: PR
     type: F
     width: 10
-    desc: Poisson's ratio
+    position: 30
+    default: none
+    desc: Poisson's ratio.
   - name: SIGY
     type: F
     width: 10
-    desc: Initial yield stress
+    position: 40
+    default: none
+    desc: Initial yield stress.
   - name: ALPHA
     type: F
     width: 10
-    desc: Coefficient of thermal expansion
+    position: 50
+    default: none
+    desc: Coefficient of thermal expansion.
   - name: LCSS
-    type: F
+    type: I
     width: 10
-    desc: Load curve ID or Table ID. The load curve ID defines effective stress as a function of effective plastic strain.
-      The table ID defines for each temperature value a load curve ID giving the stress as a function of effective plastic
-      strain for that temperature (*DEFINE_TABLE) or it defines for each temperature value a table ID which defines for each
-      strain rate a load curve ID giving the stress as a function of effective plastic strain (*DEFINE_TABLE_3D). The stress
-      as a function of effective plastic strain curve for the lowest value of temperature or strain rate is used if the temperature
-      or strain rate falls below the minimum value. Likewise, maximum values cannot be exceeded. Card 2 is ignored with this
-      option.
+    position: 60
+    default: none
+    desc: 'Load curve ID. The load curve ID defines effective stress versus effective plastic strain.
+
+      Card 2 is ignored with this option.'
+    link: '*DEFINE_CURVE'
   - name: FAIL
     type: F
     width: 10
-    desc: Effective plastic failure strain for erosion
+    position: 70
+    default: none
+    desc: Effective plastic failure strain for erosion.
 - card: '2'
   fields:
   - name: QR1
     type: F
     width: 10
-    desc: Isotropic hardening parameter, Qr1
+    position: 0
+    default: none
+    desc: Isotropic hardening parameter QR1.
   - name: CR1
     type: F
     width: 10
-    desc: Isotropic hardening parameter, Cr1
+    position: 10
+    default: none
+    desc: Isotropic hardening parameter CR1.
   - name: QR2
     type: F
     width: 10
-    desc: Isotropic hardening parameter, Qr2
+    position: 20
+    default: none
+    desc: Isotropic hardening parameter QR2.
   - name: CR2
     type: F
     width: 10
-    desc: Isotropic hardening parameter, Cr2
+    position: 30
+    default: none
+    desc: Isotropic hardening parameter CR2.
   - name: QX1
     type: F
     width: 10
-    desc: Kinematic hardening parameter, Qχ1
+    position: 40
+    default: none
+    desc: Kinematic hardening parameter QX1.
   - name: CX1
     type: F
     width: 10
-    desc: Kinematic hardening parameter, Cχ1
+    position: 50
+    default: none
+    desc: Kinematic hardening parameter CX1.
   - name: QX2
     type: F
     width: 10
-    desc: Kinematic hardening parameter, Qχ2
+    position: 60
+    default: none
+    desc: Kinematic hardening parameter QX2.
   - name: CX2
     type: F
     width: 10
-    desc: Kinematic hardening parameter, Cχ2 C Viscous material parameter, C
+    position: 70
+    default: none
+    desc: Kinematic hardening parameter CX2.
 - card: '3'
   fields:
   - name: C
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Viscous material parameter C.
   - name: P
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Viscous material parameter P.
   - name: LCE
-    type: F
+    type: F/I
     width: 10
-    desc: Load curve defining Young's modulus as a function of temperature. E on Card 1 is ignored with this option.
+    position: 20
+    default: none
+    desc: 'Load curve defining Young''s modulus as a function of temperature.
+
+      E on card 1 is ignored with this option.'
+    link: '*DEFINE_CURVE'
   - name: LCPR
-    type: F
+    type: F/I
     width: 10
-    desc: Load curve defining Poisson's ratio as a function of temperature. PR on Card 1 is ignored with this option.
+    position: 30
+    default: none
+    desc: 'Load curve defining Poisson''s ratio as a function of temperature.
+
+      PR on card 1 is ignored with this option.'
+    link: '*DEFINE_CURVE'
   - name: LCSIGY
-    type: F
+    type: F/I
     width: 10
-    desc: Load curve defining the initial yield stress as a function of temperature. SIGY on Card 1 is ignored with this option.
+    position: 40
+    default: none
+    desc: 'Load curve defining the initial yield stress as a function of temperature.
+
+      SIGY on card 1 is ignored with this option.'
+    link: '*DEFINE_CURVE'
   - name: LCR
-    type: F
+    type: F/I
     width: 10
-    desc: Load curve for scaling the isotropic hardening parameters QR1 and QR2 or the stress given by the load curve LCSS
-      as a function of temperature
+    position: 50
+    default: none
+    desc: Load curve for scaling the isotropic hardening parameters QR1 and QR2 or the stress given by
+      the load curve LCSS as a function of temperature.
+    link: '*DEFINE_CURVE'
   - name: LCX
-    type: F
+    type: F/I
     width: 10
-    desc: Load curve for scaling the kinematic hardening parameters QX1 and QX2 as a function of temperature
+    position: 60
+    default: none
+    desc: Load curve for scaling the isotropic hardening parameters QX1 and QX2 as a function of temperature.
+    link: '*DEFINE_CURVE'
   - name: LCALPH
-    type: F
+    type: F/I
     width: 10
-    desc: 'Load curve ID defining the instantaneous coefficient of thermal expansion as a function of temperature: dεij thermal
-      = α(T)dTδij . ALPHA on Card 1 is ignored with this option. If LCALPH is defined as the negative of the load curve ID,
-      the curve is assumed to define the coefficient relative to a reference temperature, TREF below, such that the total
-      thermal strain is given by εij thermal = [α(T)(T−Tref)−α(T0)(T0 −Tref)]δij . Here, temperature T0 is the initial temperature.'
+    position: 70
+    default: none
+    desc: 'Load curve defining the coefficient of thermal expansion as a function of temperature.
+
+      ALPHA on card 1 is ignored with this option.'
+    link: '*DEFINE_CURVE'
 - card: '4'
   fields:
   - name: LCC
-    type: F
+    type: I
     width: 10
-    desc: Load curve for scaling the viscous material parameter C as a function of temperature. See Remark 1.
+    position: 0
+    default: none
+    desc: Load curve for scaling the viscous materal parameter C as a function of temperature.
+    link: '*DEFINE_CURVE'
   - name: LCP
-    type: F
+    type: I
     width: 10
-    desc: Load curve for scaling the viscous material parameter P as a function of temperature
+    position: 10
+    default: none
+    desc: Load curve for scaling the viscous material parameter P as a function of temperature.
+    link: '*DEFINE_CURVE'
   - name: TREF
     type: F
     width: 10
-    desc: Reference temperature required if and only if LCALPH is given with a negative curve ID
+    position: 20
+    default: none
+    desc: Reference temperature required if and only if LCALPH is given with a negative curve ID.
   - name: LCFAIL
     type: F
     width: 10
-    desc: Load curve defining the plastic failure strain as a function of temperature. FAIL on Card 1 is ignored with this
-      option.
-  - name: NUSHIS
-    type: null
+    position: 30
+    default: none
+    desc: Load curve defining the plastic failure strain as a function of temperature. FAIL on card 1
+      is ignored with this option.
+  - name: NUHIS
+    type: I
     width: 10
+    position: 40
+    default: none
+    desc: Number of additional user defined history variables
   - name: T1PHAS
-    type: null
+    type: F
     width: 10
-    desc: Lower temperature limit for cooling rate evaluation. Cooling rate can be used as input for user defined variables.
+    position: 50
+    default: none
+    desc: Lower temperature limit for cooling rate evaluation.  Cooling rate can be used as input for
+      user defined variables
   - name: T2PHAS
-    type: null
+    type: F
     width: 10
-    desc: Upper temperature limit for cooling rate evaluation. Cooling rate can be used as input for user defined variables.
-      FUSHi Function ID for user defined history variables. See Remarks 2 and 3.
-- card: '6'
+    position: 60
+    default: none
+    desc: Upper temperature limit for cooling rate evaluation.  Cooling rate can be used as input for
+      user defined variables
+  - name: TOL
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Optional tolerance for plasticity update. The default is 10-6 for solid elements and 10-3 for
+      shells. This parameter overrides the default tolerance for all element types.
+- card: '5'
   fields:
   - name: FUSHI1
     type: I
     width: 10
-  - name: FUSHI 2
+    position: 0
+    default: none
+    desc: Function ID for user defined history variables
+  - name: FUSHI2
     type: I
     width: 10
-  - name: FUSHI 3
+    position: 10
+    default: none
+    desc: Function ID for user defined history variables
+  - name: FUSHI3
     type: I
     width: 10
-  - name: FUSHI 4
+    position: 20
+    default: none
+    desc: Function ID for user defined history variables
+  - name: FUSHI4
     type: I
     width: 10
-  - name: FUSHI 5
+    position: 30
+    default: none
+    desc: Function ID for user defined history variables
+  - name: FUSHI5
     type: I
     width: 10
-  - name: FUSHI 6
+    position: 40
+    default: none
+    desc: Function ID for user defined history variables
+  - name: FUSHI6
     type: I
     width: 10
-  - name: FUSHI 7
+    position: 50
+    default: none
+    desc: Function ID for user defined history variables
+  - name: FUSHI7
     type: I
     width: 10
-  - name: FUSHI 8
+    position: 60
+    default: none
+    desc: Function ID for user defined history variables
+  - name: FUSHI8
     type: I
     width: 10
-remarks: '1. Viscous Effects. If LCSS is not given any value the uniaxial stress-strain curve has the form: σ(εeff p) = σ0
-  + Qr1[1 −exp(−Cr1εeff p)] + Qr2[1 −exp(−Cr2εeff p)] + Qχ1[1 −exp(−Cχ1εeff p)] + Qχ2[1 −exp(−Cχ2εeff p)] . Viscous effects
-  are accounted for using the Cowper and Symonds model, which scales the yield stress with the factor: 1 + ( ε̇eff p C) 1
-  p ⁄ . 2. User-defined history data. The user can define up to eight additional history variables that are added to the list
-  of history variables (see table in Remark 3). These values can for example be used to evaluate the hardness of the material.
-  The additional variables are to be given by respective *DEFINE_FUNCTION keywords as functions of the cooling rate between
-  T2PHASE and T1PHASE, temperature, time, user-defined histories themselves, equivalent plastic strain, rate of the equivalent
-  plastic strain, and the first six history variables (see table in Remark 3). A function declaration should, thus, look as
-  follows:'
+    position: 70
+    default: none
+    desc: Function ID for user defined history variables
+remarks: '1. Viscous Effects. If LCSS is not given any value the uniaxial stress-strain curve has the
+  form: σ(εeff p) = σ0 + Qr1[1 −exp(−Cr1εeff p)] + Qr2[1 −exp(−Cr2εeff p)] + Qχ1[1 −exp(−Cχ1εeff p)] +
+  Qχ2[1 −exp(−Cχ2εeff p)] . Viscous effects are accounted for using the Cowper and Symonds model, which
+  scales the yield stress with the factor: 1 + ( ε̇eff p C) 1 p ⁄ . 2. User-defined history data. The
+  user can define up to eight additional history variables that are added to the list of history variables
+  (see table in Remark 3). These values can for example be used to evaluate the hardness of the material.
+  The additional variables are to be given by respective *DEFINE_FUNCTION keywords as functions of the
+  cooling rate between T2PHASE and T1PHASE, temperature, time, user-defined histories themselves, equivalent
+  plastic strain, rate of the equivalent plastic strain, and the first six history variables (see table
+  in Remark 3). A function declaration should, thus, look as follows:'
 related:
 - '*DATABASE_EX'
+- '*DEFINE_CURVE'
 - '*DEFINE_FUNCTION'
 - '*DEFINE_TABLE_3D'
 - '*PART'
-notes: ''

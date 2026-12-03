@@ -1,8 +1,6 @@
 keyword: '*CONTROL_FORMING_TRIM_SOLID_REFINEMENT'
 category: CONTROL
-pages:
-- 1397
-- 1398
+source: pydyna+manual
 purpose: Activate adaptive refinement along the trim curve for trimming a multilayered sandwiched part.
 cards:
 - card: '1'
@@ -10,18 +8,22 @@ cards:
   - name: IREFINE
     type: I
     width: 10
+    position: 0
     default: '1'
-    desc: 'A flag to activate the adaptive trimming of a multi-layer sandwiched part. Currently setting this to either 0 or
-      1 will turn on the adaptive trimming. EQ.1: Activate the adaptive trimming.'
+    desc: "A flag to activate the adaptive trimming of a multi-layer sandwiched part. Currently setting
+      this to either 0 or 1 will turn on the adaptive trimming.\nEQ.1:\tActivate the adaptive trimming."
   - name: ILEVEL
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'Adaptive refinement level. Currently setting this variable to any integer other than 0 will refine the mesh one
-      level down along the trim curve. EQ.0: No refinement EQ.1: Refine one level down. Example: A partial keyword input example
-      is shown below where the included file incoming.dynain is a sandwiched part (ITYP = 1). The part is to be trimmed with
-      adaptive refinement one level down (IREFINE = 1, ILEVEL = 2) along a 2D trim curve in the global X-direction that is
-      defined in trimcurves2d.iges.'
+    options:
+    - '0'
+    - '1'
+    desc: "Adaptive refinement level.  Currently setting this variable to any integer other than 0 will
+      refine the mesh one level down along the trim curve.\nEQ.0:\tno refinement\nEQ.1 : refine one level
+      down."
+remarks: ''
 related:
 - '*CONTROL_FORMING_TRIMMING'
 - '*DEFINE_CURVE_TRIM_NEW'
@@ -29,4 +31,3 @@ related:
 - '*DEFINE_VECTOR_TITLE'
 - '*INCLUDE_TRIM'
 - '*SET_PART_LIST'
-notes: ''

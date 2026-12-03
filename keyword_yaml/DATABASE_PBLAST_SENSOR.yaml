@@ -1,53 +1,64 @@
 keyword: '*DATABASE_PBLAST_SENSOR'
 category: DATABASE
-pages:
-- 1820
-- 1821
-purpose: This keyword causes LS-DYNA to output a directory called pblast_sensor to the file, binout. The input for this keyword
-  defines the sensors' locations based on the positions of some Lagrangian shell elements. With this keyword, LS-DYNA outputs
-  the history of the position, temperature, density, and pressure averaged over the number of particles contained in the sensors
-  to binout. This keyword is activated only when the *DEFINE_PARTICLE_BLAST card is used.
+source: pydyna+manual
+purpose: This keyword causes LS-DYNA to output a directory called pblast_sensor to the file, binout. The
+  input for this keyword defines the sensors' locations based on the positions of some Lagrangian shell
+  elements. With this keyword, LS-DYNA outputs the history of the position, temperature, density, and
+  pressure averaged over the number of particles contained in the sensors to binout. This keyword is activated
+  only when the *DEFINE_PARTICLE_BLAST card is used.
 cards:
 - card: '1'
   fields:
   - name: DT
     type: F
     width: 10
-    default: none
-    desc: Output interval
+    position: 0
+    default: '0'
+    desc: Output interval.
   - name: BINARY
     type: I
     width: 10
+    position: 10
     default: '3'
-    desc: 'Flag for the binary file: EQ.3: Data is written to the binary file binout.'
+    desc: "Flag for the binary file:\nEQ.3:\tData is written to the binary file binout."
 - card: '2'
   fields:
   - name: ID
     type: I
     width: 10
-    desc: Set ID
+    position: 0
+    default: '0'
+    desc: Set ID.
   - name: ITYPE
     type: I
     width: 10
-    desc: 'Type for ID: EQ.0: *SET_SHELL ID EQ.1: Shell ID'
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'EQ.0: *SET_SHELL ID
+
+      EQ.1: Shell ID.'
   - name: OFFSET
     type: F
     width: 10
-    desc: Offset distance, d, between the sensor and the segment center. Here d> 0 is along the shell normal and d< 0 is against
-      the shell normal.
+    position: 20
+    default: '0'
+    desc: Offset distance, d, between sensor and the segment center. Where d>0 is along shell normal and
+      d<0 is against shell normal.
   - name: RADIUS
     type: F
     width: 10
-    desc: Radius of the spherical sensor. Please see *DATABASE_CPM_- SENSOR for more details about spherical sensors.
-  - name: null
-    type: F
-    width: 10
-remarks: '1. Output. The output parameters to the pblast_sensor directory are: x = x-coordinate y = y-coordinate z = z-coordinate
-  temp = temperature dens = density pres = pressure counts = number of particles in the sensor These values are averaged over
-  the number of particles in the sensor. The sensor should be large enough to contain a reasonable number of particles for
-  the averages.'
+    position: 30
+    default: '0'
+    desc: Radius of sphere of the sensor.  Please see *DATABASE_CPM_SENSOR for sphere sensor.
+remarks: '1. Output. The output parameters to the pblast_sensor directory are: x = x-coordinate y = y-coordinate
+  z = z-coordinate temp = temperature dens = density pres = pressure counts = number of particles in the
+  sensor These values are averaged over the number of particles in the sensor. The sensor should be large
+  enough to contain a reasonable number of particles for the averages.'
 related:
 - '*DATABASE_CPM'
+- '*DATABASE_CPM_SENSOR'
 - '*DEFINE_PARTICLE_BLAST'
 - '*SET_SHELL'
-notes: ''

@@ -1,61 +1,70 @@
 keyword: '*MAT_PLASTIC_NONLINEAR_KINEMATIC'
 category: MAT
-pages:
-- 1103
-- 1104
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
+    position: 0
     default: none
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Mass density E Young's modulus
+    desc: Mass density.
   - name: E
     type: F
     width: 10
+    position: 20
     default: none
+    desc: Young's modulus.
   - name: PR
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Poisson's ratio
+    desc: Poisson's ratio.
   - name: SIGY
     type: F
     width: 10
+    position: 40
     default: none
-    desc: Initial yield stress, σy0 H Isotropic plastic hardening modulus C Kinematic hardening modulus
+    desc: Initial yield stress.
   - name: H
     type: F
     width: 10
-    default: '0.0'
+    position: 50
+    default: none
+    desc: Isotropic plastic hardening modulus.
   - name: C
     type: F
     width: 10
-    default: '0.0'
+    position: 60
+    default: none
+    desc: Kinematic hardening modulus.
   - name: GAMMA
     type: F
     width: 10
-    default: '0.0'
-    desc: Kinematic hardening parameter, γ
+    position: 70
+    default: none
+    desc: Kinematic hardening parameter.
 - card: '2'
   fields:
   - name: FS
     type: F
     width: 10
-    default: '1016'
-    desc: Failure strain for eroding elements
-remarks: 'If the isotropic hardening modulus, H, is nonzero, the size of the surface increases as a function of the equivalent
-  plastic strain, εp: σy= σy0 + Hεp . The rate of evolution of the kinematic component is a function of the plastic strain
-  rate: α̇ = [Cn−γα]ε̇p , where n is the flow direction. The term, γαε̇p, introduces the nonlinearity into the evolution law,
-  which becomes linear if the parameter, γ, is set to zero.'
+    position: 0
+    default: '1.E+16'
+    desc: Failure strain for eroding elements.
+remarks: 'If the isotropic hardening modulus, H, is nonzero, the size of the surface increases as a function
+  of the equivalent plastic strain, εp: σy= σy0 + Hεp . The rate of evolution of the kinematic component
+  is a function of the plastic strain rate: α̇ = [Cn−γα]ε̇p , where n is the flow direction. The term,
+  γαε̇p, introduces the nonlinearity into the evolution law, which becomes linear if the parameter, γ,
+  is set to zero.'
 related:
-- '*MAT_PLASTIC_NONLINEAR_KINEMATIC'
 - '*PART'
-notes: ''

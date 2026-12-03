@@ -1,56 +1,67 @@
 keyword: '*CONTROL_FORMING_SHELL_TO_TSHELL'
 category: CONTROL
-pages:
-- 1364
-- 1368
-purpose: This keyword converts thin shell elements (*SECTION_SHELL) to thick shell elements (*SECTION_TSHELL). It generates
-  segments on both top and bottom sides of the thick shells for contact. Mesh adaptivity is also supported.
+source: pydyna+manual
+purpose: This keyword converts thin shell elements (*SECTION_SHELL) to thick shell elements (*SECTION_TSHELL).
+  It generates segments on both top and bottom sides of the thick shells for contact. Mesh adaptivity
+  is also supported.
 cards:
 - card: '1'
   fields:
   - name: PID
     type: I
     width: 10
+    position: 0
     default: none
     desc: Part ID of the thin shell elements.
+    link: '*PART'
   - name: THICK
-    type: I
+    type: F
     width: 10
+    position: 10
     default: none
-    desc: Thickness of the thick shell elements (TSHELL).
+    desc: Thickness of the thick shell elements.
   - name: MIDSF
-    type: I
+    type: F
     width: 10
+    position: 20
     default: '0'
-    desc: 'TSHELL''s mid-plane position definition (see Figure 12-51 and Remark 4): EQ.0: Mid-plane is at thin shell surface.
-      EQ.1: Mid-plane is at one half of THICK above thin shell surface. EQ.-1: Mid-plane is at one half of THICK below thin
-      shell surface.'
+    options:
+    - '0'
+    - '1'
+    - '-1'
+    desc: "TSHELL’s mid-plane position definition (see Figure 0-1 and Remark 4):\nEQ.0:\tMid - plane is
+      at thin shell surface.\nEQ.1 : Mid - plane is at one half of THICK above thin shell surface.\nEQ.
+      - 1 : Mid - plane is at one half of THICK below thin shell surface."
   - name: IDSEGB
-    type: I
+    type: F
     width: 10
-    default: Rem 4
-    desc: Set ID of the segments to be generated at the bottom layer of the TSHELLs, which can be used for segment-based contact.
-      The bottom layer of the TSHELLs has an outward normal that points in the opposite direction to the positive normal side
-      of thin shells; see Figure 12-51.
+    position: 30
+    default: none
+    desc: Set ID of the segments to be generated at the bottom layer of the TSHELLs, which can be used
+      for segment-based contact.  The bottom layer of the TSHELLs has an outward normal that points in
+      the opposite direction to the positive normal side of thin shells
   - name: IDSEGT
-    type: I
+    type: F
     width: 10
-    default: Rem 4
-    desc: Set ID of the segments to be generated at the top layer of the TSHELLs, which can be used for segment-based contact.
-      The top side of a TSHELL has an outward normal that points in the same direction as the positive normal side of the
-      thin shells; see Figure
-remarks: '1. Node and Element Numbering. Node IDs of the thick shell elements will be the same as those for the thin shells.
-  Element IDs of the thick shell elements will start at 2 (so renumber element IDs of other parts accordingly). Only one layer
-  of thick shells will be created. 2. Contact. Under the FORMING type of contact, if the generated segments are used as a
-  slave member in contact with a master member of a rigid body, the rigid body''s normals must be consistent and facing the
-  slave segments. The slave segments normals are not required to point at the rigid bodies, although they should be made consistent
-  3. Adaptivity. New nodes generated adaptively from their parent nodes with *BOUNDARY_SPC are automatically constrained accordingly.
-  4. Contact and Segment Sets. If no contact for the TSHELLs is defined in the input deck, then the fields IDSEGB and IDSEGT
-  are ignored and the field MIDSF will be set to 0, regardless of the user set value. See the first example. Examples: 1.
-  A standalone part of thin shell elements can be changed to thick shell elements with a simplified small input deck. The
-  following will convert shell elements with PID 100 of thickness 1.5 mm to thick shell elements of PID 100 with thickness
-  of 2.0 mm, with thick shell meshes stored in the file dynain.geo. Note that MIDSF, IDSEGB and IDSEGT are ignored in this
-  case and do not need to be set. 0.0'
+    position: 40
+    default: none
+    desc: Set ID of the segments to be generated at the top layer of the TSHELLs, which can be used for
+      segment-based contact.  The top side of a TSHELL has an outward normal that points in the same direction
+      as the positive normal side of the thin shells
+remarks: '1. Node and Element Numbering. Node IDs of the thick shell elements will be the same as those
+  for the thin shells. Element IDs of the thick shell elements will start at 2 (so renumber element IDs
+  of other parts accordingly). Only one layer of thick shells will be created. 2. Contact. Under the FORMING
+  type of contact, if the generated segments are used as a slave member in contact with a master member
+  of a rigid body, the rigid body''s normals must be consistent and facing the slave segments. The slave
+  segments normals are not required to point at the rigid bodies, although they should be made consistent
+  3. Adaptivity. New nodes generated adaptively from their parent nodes with *BOUNDARY_SPC are automatically
+  constrained accordingly. 4. Contact and Segment Sets. If no contact for the TSHELLs is defined in the
+  input deck, then the fields IDSEGB and IDSEGT are ignored and the field MIDSF will be set to 0, regardless
+  of the user set value. See the first example. Examples: 1. A standalone part of thin shell elements
+  can be changed to thick shell elements with a simplified small input deck. The following will convert
+  shell elements with PID 100 of thickness 1.5 mm to thick shell elements of PID 100 with thickness of
+  2.0 mm, with thick shell meshes stored in the file dynain.geo. Note that MIDSF, IDSEGB and IDSEGT are
+  ignored in this case and do not need to be set. 0.0'
 related:
 - '*BOUNDARY_SPC'
 - '*CONTACT_FORMING_ONE_WAY_SURFACE_TO_SURFACE'
@@ -66,4 +77,3 @@ related:
 - '*SECTION_SHELL'
 - '*SECTION_TSHELL'
 - '*SET_PART_LIST'
-notes: ''

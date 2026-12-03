@@ -1,8 +1,6 @@
 keyword: '*ICFD_BOUNDARY_FSWAVE'
 category: ICFD
-pages:
-- 351
-- 352
+source: pydyna+manual
 purpose: Impose a wave inflow boundary condition.
 cards:
 - card: '1'
@@ -10,46 +8,68 @@ cards:
   - name: PID
     type: I
     width: 10
+    position: 0
     default: none
     desc: PID for a fluid surface.
   - name: WTYPE
     type: I
     width: 10
+    position: 10
     default: none
-    desc: 'Wave Type: EQ.1: Stokes wave of first order EQ.2: Stokes wave of second order EQ.3: Stokes wave of fifth order
-      EQ.4: Solitary wave EQ.5: Irregular waves using JONSWAP spectrum'
+    desc: "Wave Type:\n EQ.1:Stokes wave of first order.\nEQ.2:\tStokes wave of second order\nEQ.3:\tStokes
+      wave of fifth order\nEQ.4 : Solitary wave\nEQ.5 : Irregular waves using JONSWAP spectrum\nEQ.6 :
+      Irregular waves using One Parameter Pierson - Moskowitz spectrum\nEQ.7 : Irregular waves using Two
+      Parameter Pierson - Moskowitz spectrum"
   - name: H0
     type: F
     width: 10
+    position: 20
     default: none
     desc: Water level (from the bottom of the channel) for the unperturbed condition
   - name: WAMP
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Wave amplitude or height for WTYPE = 1 to WTYPE = 4. Significant wave height for WTYPE = 5.
+    desc: Wave amplitude or height for WTYPE=1 to WTYPE=4. Significant wave height for WTYPE=5,6,7.
   - name: WLENG
     type: F
     width: 10
+    position: 40
     default: none
-    desc: Wave Length for WTYPE = 1 and WTYPE = 2. Wave Period for WTYPE = 3. Not used for WTYPE = 4. Minimum wave frequency
-      in spectrum (rad/sec) for WTYPE = 5.
+    desc: Wave Length for WTYPE=1 and WTYPE=2. Wave Period for WTYPE=3. Not used for WTYPE=4. Minimum
+      wave frequency in spectrum (rad/sec) for WTYPE=5,6,7
   - name: WMAX
     type: F
     width: 10
+    position: 50
     default: none
-    desc: Maximum wave frequency in spectrum (rad/sec) for WTYPE = 5. Angle between the boundary and the incident waves (in
-      degrees) for WTYPE = 3.
+    desc: Maximum wave frequency in spectrum (rad/sec) for WTYPE = 5, 6, and 7. Angle between the boundary
+      and the incident waves (in degrees) for WTYPE = 3.
   - name: SFLCID
     type: I
     width: 10
+    position: 60
     default: none
-    desc: Scale factor LCID on the wave amplitude for WTYPE = 1, WTYPE = 2 and WTYPE = 3. Number of Wave modes (default =
-      1024) for WTYPE = 5.
+    desc: Scale factor LCID on the wave amplitude for WTYPE=1, WTYPE=2 and WTYPE=3. Number of Wave modes
+      (default=1024) for WTYPE=5,6,7
+    link: '*DEFINE_CURVE'
   - name: WANG
     type: F
     width: 10
+    position: 70
     default: none
-    desc: Angle between incoming wave direction and x-axis for z and yaligned gravity vector, or angle between incoming wave
-      direction and y-axis for x-aligned gravity vector.
-notes: ''
+    desc: Angle between incoming wave direction and x-axis for z and y-aligned gravity vector, or angle
+      between incoming wave direction and y-axis for x-aligned gravity vector.).
+- card: '2'
+  fields:
+  - name: WPEAK
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Peak wave frequency in spectrum [rad/sec] for wtype=7. For wtype=6, WPEAK= 0.4*sqrt(g/Hs)) with
+      g the gravity and Hs the significant wave height
+remarks: ''
+related:
+- '*DEFINE_CURVE'

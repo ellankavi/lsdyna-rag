@@ -1,59 +1,81 @@
 keyword: '*MAT_146'
 category: MAT
-pages:
-- 1004
-- 1005
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
-    desc: Mass density; see also volume in *SECTION_BEAM definition. K Spring stiffness C Damping constant
+    position: 10
+    default: none
+    desc: Mass density, see also volume in *SECTION_BEAM definition.
   - name: K
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Spring stiffness.
   - name: C
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Damping constant.
   - name: SCLN1
     type: F
     width: 10
-    desc: Scale factor on force at node 1. Default = 1.0.
+    position: 40
+    default: '1.0'
+    desc: Scale factor on force at node 1.  Default=1.0.
   - name: SCLN2
     type: F
     width: 10
-    desc: Scale factor on force at node 2. Default = 1.0.
+    position: 50
+    default: '1.0'
+    desc: Scale factor on force at node 2.  Default=1.0.
   - name: DOFN1
     type: I
     width: 10
-    desc: Active degree-of-freedom at node 1, a number between 1 to 6 where 1, 2 and 3 are the x, y, and z-translations and
-      4, 5, and 6 are the x, y, and z-rotations. If this parameter is defined in the *SECTION_BEAM definition or on the *ELEMENT_BEAM_SCALAR
+    position: 60
+    default: none
+    desc: Active degree-of-freedom at node 1, a number between 1 to 6 where 1 in x-translation and 4 is
+      x-rotation. If this parameter is defined in the SECTION_BEAM definition or on the ELEMENT_BEAM_SCALAR
       card, then the value here, if defined, is ignored.
   - name: DOFN2
     type: I
     width: 10
-    desc: Active degree-of-freedom at node 2, a number between 1 to 6 where 1, 2 and 3 are the x, y, and z-translations and
-      4, 5, and 6 are the x, y, and z-rotations. If this parameter is defined in the *SECTION_BEAM definition or on the *ELEMENT_BEAM_SCALAR
-      card, then the value here, if defined, is ignored.
+    position: 70
+    default: none
+    desc: Active degree-of-freedom at node 2, a number between 1 to 6. If this parameter is defined in
+      the SECTION_BEAM definition or on the ELEMENT_BEAM_SCALAR card, then the value here, if defined,
+      is ignored.
 - card: '2'
   fields:
   - name: CID1
     type: I
     width: 10
-    desc: Local coordinate system at node 1. This coordinate system can be overwritten by a local system specified on the
-      *ELEMENT_- BEAM_SCALAR or *SECTION_BEAM keyword input. If no coordinate system is specified, the global system is used.
+    position: 0
+    default: none
+    desc: Local coordinate system at node 1.  This coordinate system can be overwritten by a local system
+      specified on the *ELEMENT_BEAM or *SECTION_BEAM keyword input.  If no coordinate system is specified,
+      the global system is used.
   - name: CID2
     type: I
     width: 10
-    desc: Local coordinate system at node 2. If CID2 = 0, CID2 = CID1.
+    position: 10
+    default: none
+    desc: Local coordinate system at node 2.  If CID2 = 0, CID2 = CID1.
+remarks: ''
 related:
+- '*ELEMENT_BEAM'
 - '*ELEMENT_BEAM_SCALAR'
 - '*PART'
 - '*SECTION_BEAM'
-notes: ''

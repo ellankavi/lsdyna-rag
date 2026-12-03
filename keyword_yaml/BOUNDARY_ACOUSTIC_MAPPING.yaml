@@ -1,26 +1,31 @@
 keyword: '*BOUNDARY_ACOUSTIC_MAPPING'
 category: BOUNDARY
-pages:
-- 635
-- 635
-purpose: Define a set of elements or segments on a structure for mapping structural nodal velocity to acoustic volume boundary.
+source: pydyna+manual
+purpose: Define a set of elements or segments on a structure for mapping structural nodal velocity to
+  acoustic volume boundary.
 cards:
 - card: '1'
   fields:
   - name: SSID
     type: I
     width: 10
+    position: 0
     default: none
     desc: Set or part ID
   - name: STYP
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'Set type: EQ.0: part set ID, see *SET_PART, EQ.1: part ID, see *PART, EQ.2: segment set ID, see *SET_SEGMENT.'
-remarks: If acoustic elements are not overlapping the structural elements, this keyword passes structural velocity to acoustic
-  volume boundary, for subsequent frequency domain acoustic computation.
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Type of \"ID\" (see remark 1):\n\tEQ.0: part set ID.\n\tEQ.1: part ID.\n\tEQ.2: segment set
+      ID."
+remarks: If acoustic elements are not overlapping the structural elements, this keyword passes structural
+  velocity to acoustic volume boundary, for subsequent frequency domain acoustic computation.
 related:
 - '*PART'
 - '*SET_PART'
 - '*SET_SEGMENT'
-notes: ''

@@ -1,111 +1,197 @@
 keyword: '*CONSTRAINED_BEAM_IN_SOLID'
 category: CONSTRAINED
-pages:
-- 798
-- 803
-purpose: 'This keyword provides either constraint-based or penalty-based coupling between beams embedded in solid or thick
-  shell elements. For shells embedded in solid or thick shell elements; see *CONSTRAINED_SHELL_IN_SOLID. *CONSTRAINED_BEAM_IN_SOLID
-  invokes constraint-based coupling. It constrains beam structures to move with Lagrangian solids/tshells, which serve as
-  the master component. Both acceleration and velocity are constrained. This feature is intended to sidestep certain limitations
-  in the CTYPE = 2 implementation of *CONSTRAINED_LA- GRANGE_IN_SOLID. Notable features of this keyword include: 1. CDIR =
-  1 Feature. With the CDIR = 1 option, coupling occurs only in the normal directions. This coupling allows for releasing the
-  constraints along the beam axial direction. 2. Axial Coupling Force. Debonding processes can be modeled with a user defined
-  function or user provided subroutine giving the axial shear force based on the slip between rebar nodes and concrete solid
-  elements. This feature is invoked by setting the AXFOR flag to a negative integer which refers to the *DEFINE_FUNCTION ID
-  or a number greater than 1000. In the latter case, the user must modify the subroutine rebar_bondslip_get_getforce() in
-  dyn21.F to add in one or more debonding laws, each tagged with a "lawid." An AXFOR value greater than 1000 will call the
-  user subroutine and pass AXFOR in as "lawid." CDIR must be set to 1 in this case to release the axial constraints. 3. NCOUP
-  Feature. NCOUP is used to invoke coupling not only at beam nodes but also at coupling points between the two beam nodes
-  of each beam element. This implementation resolves the errors in energy balance observed when using the alternative implementation,
-  *CONSTRAINED_LAGRANGE_IN_SOL- ID, CTYPE = 2. 4. Tetrahedral and Pentahedral Solid Elements. These element shapes are supported
-  and are treated as degenerated hexahedra in the *CONSTRAINED_- LAGRANGE_IN_SOLID CTYPE = 2 implementation. 5. Constraints
-  on Nodes. The *CONSTRAINED_LAGRANGE_IN_SOLID CTYPE = 2 implementation does not constrain beam nodes embedded in elements
-  whose nodes have prescribed motion or other constraints. 6. R-Adaptivity Support. Severely deformed solid elements could
-  terminate the simulation prematurely. One way to address this problem is to use LS-DYNA''s 3D tetrahedral r-adaptivity method
-  to stop, remesh, and restart. This keyword supports r-adaptivity and can be used to model manufacturing processes with severe
-  deformations, such as compression molding with embedded fibers. 7. Implicit Support. Both SMP and MPP are supported. 8.
-  Optimized Sorting. The sorting subroutine is optimized for larger problems to achieve better performance with less memory
-  usage. 9. Thermal Support. In case the implicit thermal solver is invoked to perform either a thermal analysis (SOLN = 1
-  in *CONTROL_SOLUTION) or a coupled structural thermal analysis (SOLN = 2 in *CONTROL_SOLUTION), the temperature field is
-  also constrained between beam and solid nodes.'
+source: pydyna+manual
+purpose: 'This keyword provides either constraint-based or penalty-based coupling between beams embedded
+  in solid or thick shell elements. For shells embedded in solid or thick shell elements; see *CONSTRAINED_SHELL_IN_SOLID.
+  *CONSTRAINED_BEAM_IN_SOLID invokes constraint-based coupling. It constrains beam structures to move
+  with Lagrangian solids/tshells, which serve as the master component. Both acceleration and velocity
+  are constrained. This feature is intended to sidestep certain limitations in the CTYPE = 2 implementation
+  of *CONSTRAINED_LA- GRANGE_IN_SOLID. Notable features of this keyword include: 1. CDIR = 1 Feature.
+  With the CDIR = 1 option, coupling occurs only in the normal directions. This coupling allows for releasing
+  the constraints along the beam axial direction. 2. Axial Coupling Force. Debonding processes can be
+  modeled with a user defined function or user provided subroutine giving the axial shear force based
+  on the slip between rebar nodes and concrete solid elements. This feature is invoked by setting the
+  AXFOR flag to a negative integer which refers to the *DEFINE_FUNCTION ID or a number greater than 1000.
+  In the latter case, the user must modify the subroutine rebar_bondslip_get_getforce() in dyn21.F to
+  add in one or more debonding laws, each tagged with a "lawid." An AXFOR value greater than 1000 will
+  call the user subroutine and pass AXFOR in as "lawid." CDIR must be set to 1 in this case to release
+  the axial constraints. 3. NCOUP Feature. NCOUP is used to invoke coupling not only at beam nodes but
+  also at coupling points between the two beam nodes of each beam element. This implementation resolves
+  the errors in energy balance observed when using the alternative implementation, *CONSTRAINED_LAGRANGE_IN_SOL-
+  ID, CTYPE = 2. 4. Tetrahedral and Pentahedral Solid Elements. These element shapes are supported and
+  are treated as degenerated hexahedra in the *CONSTRAINED_- LAGRANGE_IN_SOLID CTYPE = 2 implementation.
+  5. Constraints on Nodes. The *CONSTRAINED_LAGRANGE_IN_SOLID CTYPE = 2 implementation does not constrain
+  beam nodes embedded in elements whose nodes have prescribed motion or other constraints. 6. R-Adaptivity
+  Support. Severely deformed solid elements could terminate the simulation prematurely. One way to address
+  this problem is to use LS-DYNA''s 3D tetrahedral r-adaptivity method to stop, remesh, and restart. This
+  keyword supports r-adaptivity and can be used to model manufacturing processes with severe deformations,
+  such as compression molding with embedded fibers. 7. Implicit Support. Both SMP and MPP are supported.
+  8. Optimized Sorting. The sorting subroutine is optimized for larger problems to achieve better performance
+  with less memory usage. 9. Thermal Support. In case the implicit thermal solver is invoked to perform
+  either a thermal analysis (SOLN = 1 in *CONTROL_SOLUTION) or a coupled structural thermal analysis (SOLN
+  = 2 in *CONTROL_SOLUTION), the temperature field is also constrained between beam and solid nodes.'
 cards:
 - card: '1'
   fields:
-  - name: SLAVE
+  - name: COUPID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Slave set ID defining a part or part set ID of the Lagrangian beam structure (see *PART, *SET_PART).
-  - name: MASTER
+    desc: Coupling card ID number
+  - name: TITLE
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: A description of this coupling definition
+- card: '2'
+  fields:
+  - name: BSIDE
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Master set ID defining a part or part set ID of the Lagrangian solid elements or thick shell elements (see *PART
-      or *SET_PART). See Remark 1.
+    desc: Part or part set ID of the Lagrangian beam structure(see *PART,* SET_PART)
+  - name: SSID
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Part or part set ID of the Lagrangian solid elements or thick shell element(see *PART,* SET_PART)
+  - name: BSTYP
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Set type of BSID \nEQ.0: part set ID (PSID).\nEQ.1: part ID (PID)."
   - name: SSTYP
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: 'Slave set type of SLAVE: EQ.0: Part set ID (PSID) EQ.1: Part ID (PID)'
-  - name: MSTYP
+    options:
+    - '0'
+    - '1'
+    desc: 'Set type of SSID
+
+      EQ.0: part set ID (PSID).
+
+      EQ.1: part ID (PID).'
+  - name: ''
     type: I
     width: 10
-    default: '0'
-    desc: 'Master set type of MASTER: EQ.0: Part set ID (PSID) EQ.1: Part ID (PID)'
-  - name: NCOUP
+    position: 40
+    default: none
+    desc: .
+  - name: ''
     type: I
     width: 10
-    default: '0'
-    desc: Number of coupling points generated in one beam element. If set to 0, coupling only happens at beam nodes. Otherwise,
-      coupling is done at both the beam nodes and those automatically generated coupling points.
+    position: 50
+    default: none
+    desc: .
+  - name: 'NCOUP '
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Number of coupling points generated in one beam element. If set to 0, coupling only happens
+      at beam nodes. Otherwise, coupling is done at both the beam nodes and those automatically generated
+      coupling points
   - name: CDIR
     type: I
     width: 10
-    default: '0'
-    desc: 'Coupling direction. Only available in constraint form. EQ.0: Constraint applied along all directions. EQ.1: Constraint
-      only applied along normal directions; along the beam axial direction there is no constraint.'
-- card: '2'
+    position: 70
+    default: none
+    desc: 'Coupling direction.
+
+      EQ.0: default, constraint applied along all directions.
+
+      EQ.1: Constraint only applied along normal directions; along the beam axial direction there is no
+      constraint'
+- card: '3'
   fields:
   - name: START
     type: F
     width: 10
-    default: '0'
-    desc: Start time for coupling
+    position: 0
+    default: '0.0'
+    desc: "Start time to activate the coupling\nLT.0:\tStart time is set to |START|.  When negative, start
+      time is followed during the dynamic relaxation phase of the calculation.  After dynamic relaxation
+      has completed, coupling is activated regardless of the value of END.EQ.0:\tStart time is inactive,
+      meaning coupling is always active\nGT.0 : If END = -9999, START is interpreted as the curve or table
+      ID defining multiple pairs of start - time and end - time.Otherwise, if END > 0, start time applies
+      both duringand after dynamic relaxation."
   - name: END
     type: F
     width: 10
-    default: '1010'
-    desc: End time for coupling
-  - name: AXFOR
+    position: 10
+    default: 10E20
+    desc: "End time to deactive the coupling\nLT.0:\tIf END = -9999, START is interpreted as the curve
+      or table ID defining multiple pairs of start-time and end-time.  Otherwise, negative END indicates
+      that coupling is inactive during dynamic relaxation.  After dynamic relaxation the start and end
+      times are followed and set to |START| and |END|, respectively.EQ.0:\tEND defaults to 1020.\nGT.0
+      : END sets the time at which the coupling is deactivated."
+  - name: ''
     type: I
     width: 10
-    default: '0'
-    desc: 'ID of a user defined function that calculates the coupling force in the beam axial direction. Only available in
-      constraint form. GE.0: Off LT.0: |AXFOR| is a function ID; see *DEFINE_FUNCTION. GT.1000: Debonding law ID, "lawid,"
-      in the user defined subroutine rebar_bondslip_get_force().'
+    position: 20
+    default: none
+    desc: .
+  - name: 'AXFOR '
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: 'ID of a user defined function describes coupling force versus slip along beam axial direction.
+
+      GE.0: OFF
+
+      EQ.-n: n is the function ID in *DEFINE_FUNCTION'
+  - name: ''
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: .
   - name: PSSF
     type: F
     width: 10
+    position: 50
     default: '0.1'
     desc: Penalty spring stiffness scale factor. Only available in penalty form.
-  - name: XINT
-    type: F
+  - name: ''
+    type: I
     width: 10
-    default: '1016'
-    desc: Interval distance. This field is designed to deal with beam elements having a wide variation in lengths. Coupling
-      points are generated at an interval of length equal to XINT. Hence the number of coupling points in a beam element is
-      no longer a fixed number (NCOUP), but rather variable, depending on the length of the beam element.
-remarks: '1. Rigid Body. The solid part cannot be defined as rigid body. If the solid part shares nodes with rigid bodies
-  and constraint-based coupling is used, make sure rebars are not buried in elements which contain rigid body nodes. This
-  is because constraint-based coupling distribute/collet momentum/force between rebar and solid nodes. Examples: 1. The example
-  below shows how to define a function and use it to prescribe the debonding process. User defined functions are supported.
-  The function computes the debonding force and has two internally calculated arguments: slip and leng. Slip is the relative
-  axial displacement between the beam node (or coupling point) and the material in which the beam is embedded. Leng is the
-  tributary length of the beam node or coupling point. Implicit calculations require a third argument which is output by the
-  function: stiff. Stiff is the debonding spring stiffness. The asterisk in front of stiff (*stiff) is required to indicate
-  that it is called-by-reference, meaning that its value is returned after the function is evaluated. Please note that in
-  the function body this asterisk cannot be placed in the first column because the LS-DYNA keyword reader would assume that
-  it is the start of a new keyword. $...|....1....|....2....|....3....|....4....|....5....|....6....|....7....|....8'
+    position: 60
+    default: none
+    desc: .
+  - name: XINT
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: "Interval distance. This field is designed to deal with beam elements having a wide variation
+      in lengths.\n  Coupling points are generated at an interval of length equal to XINT.\n  Hence the
+      number of coupling points in a beam element is no longer a fixed number (NCOUP),\n but rather variable,
+      depending on the length of the beam element.\nThis field can be used together with NCOUP.\n  In
+      that case, in each element, we will take the larger number of coupling points from these two options."
+remarks: '1. Rigid Body. The solid part cannot be defined as rigid body. If the solid part shares nodes
+  with rigid bodies and constraint-based coupling is used, make sure rebars are not buried in elements
+  which contain rigid body nodes. This is because constraint-based coupling distribute/collet momentum/force
+  between rebar and solid nodes. Examples: 1. The example below shows how to define a function and use
+  it to prescribe the debonding process. User defined functions are supported. The function computes the
+  debonding force and has two internally calculated arguments: slip and leng. Slip is the relative axial
+  displacement between the beam node (or coupling point) and the material in which the beam is embedded.
+  Leng is the tributary length of the beam node or coupling point. Implicit calculations require a third
+  argument which is output by the function: stiff. Stiff is the debonding spring stiffness. The asterisk
+  in front of stiff (*stiff) is required to indicate that it is called-by-reference, meaning that its
+  value is returned after the function is evaluated. Please note that in the function body this asterisk
+  cannot be placed in the first column because the LS-DYNA keyword reader would assume that it is the
+  start of a new keyword. $...|....1....|....2....|....3....|....4....|....5....|....6....|....7....|....8'
 related:
 - '*CONSTRAINED_BEAM_IN_SOLID_PENALTY'
 - '*CONSTRAINED_LA'
@@ -117,4 +203,3 @@ related:
 - '*PART'
 - '*SET_PART'
 - '*USER_LOADING'
-notes: ''

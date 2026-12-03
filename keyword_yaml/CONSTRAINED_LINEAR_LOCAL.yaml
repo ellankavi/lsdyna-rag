@@ -1,53 +1,63 @@
 keyword: '*CONSTRAINED_LINEAR_LOCAL'
 category: CONSTRAINED
-pages:
-- 923
-- 925
-purpose: Define linear constraint equations between displacements and rotations which can be defined in a local coordinate
-  system. Each node may have a unique coordinate ID.
+source: pydyna+manual
+purpose: Define linear constraint equations between displacements and rotations which can be defined in
+  a local coordinate system. Each node may have a unique coordinate ID.
 cards:
 - card: '1'
   fields:
-  - name: LCID
+  - name: ID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: LCID for linear constraint definition. This ID can be used to identify a set to which this constraint is a member.
+    desc: ID for linear constraint definition
 - card: '2'
   fields:
   - name: NID
     type: I
     width: 10
+    position: 0
     default: none
     desc: Node ID
+    link: '*NODE'
   - name: DOF
     type: I
     width: 10
-    default: '0'
-    desc: 'Degree of freedom in the local coordinate system; EQ.1: displacement along local x-direction EQ.2: displacement
-      along local y-direction EQ.3: displacement along local z-direction EQ.4: local rotation about local x-axis EQ.5: local
-      rotation about local y-axis EQ.6: local rotation about local z-axis'
+    position: 10
+    default: none
+    desc: "Degrees of freedom in the local coordinate system; \nEQ.1: displacement along local x-direction
+      \nEQ.2: displacement along local y-direction \nEQ.3: displacement along local z-direction \nEQ.4:
+      local rotation about local x-axis \nEQ.5: local rotation about local y-axis \nEQ.6: local rotation
+      about local z-axis"
   - name: CID
     type: I
     width: 10
-    default: global
+    position: 20
+    default: none
     desc: Local coordinate system ID number. If the number is zero, the global coordinate system is used.
+    link: '*DEFINE_COORDINATE_SYSTEM'
   - name: COEF
-    type: I
+    type: F
     width: 10
-    default: '0'
+    position: 30
+    default: none
     desc: Nonzero coefficient, Ck
-remarks: 'With this keyword linear constraint equations of the form: ∑Ck n k=1 uk L= C0 can be defined, where uk L are the
-  displacements in the local coordinate systems and Ck are user defined coefficients. Unless LS-DYNA is initialized by linking
-  to an implicit code to satisfy this equation at the beginning of the calculation, the constant C0 is assumed to be zero.
-  The first constrained degree-of-freedom is eliminated from the equations-of-motion: u1 L= C0 −∑Ck C1 n k=2 uk L . Its velocities
-  and accelerations are given by u̇1 L= −∑Ck C1 u̇k L n k=2 ü1 L= −∑Ck C1 n k=2 ük L respectively. The local displacements
-  are calculated every time step using the local coordinate systems defined by the user. More than one degree of freedom for
-  a node can be constrained by specifying a card for each degree of freedom. WARNING: For the explicit solver, nodes of a
-  nodal constraint equation cannot be members of another constraint equation, a constraint set that contains the same degrees-of-freedom,
-  tied interface, or rigid bodies. Nodes must not be subject to multiple, independent, and possibly conflicting constraints.
-  Furthermore, care must be taken to ensure that single point constraints applied to nodes in a constraint equation do not
-  conflict with the degrees-of-freedom constrained by the constraint equation. The same applies for the implicit solver; however
-  multiple nodal constraint equations may be applied to the various degrees-of-freedom of the same node, provided that there
-  are no conflicting constraints.'
-notes: ''
+remarks: 'With this keyword linear constraint equations of the form: ∑Ck n k=1 uk L= C0 can be defined,
+  where uk L are the displacements in the local coordinate systems and Ck are user defined coefficients.
+  Unless LS-DYNA is initialized by linking to an implicit code to satisfy this equation at the beginning
+  of the calculation, the constant C0 is assumed to be zero. The first constrained degree-of-freedom is
+  eliminated from the equations-of-motion: u1 L= C0 −∑Ck C1 n k=2 uk L . Its velocities and accelerations
+  are given by u̇1 L= −∑Ck C1 u̇k L n k=2 ü1 L= −∑Ck C1 n k=2 ük L respectively. The local displacements
+  are calculated every time step using the local coordinate systems defined by the user. More than one
+  degree of freedom for a node can be constrained by specifying a card for each degree of freedom. WARNING:
+  For the explicit solver, nodes of a nodal constraint equation cannot be members of another constraint
+  equation, a constraint set that contains the same degrees-of-freedom, tied interface, or rigid bodies.
+  Nodes must not be subject to multiple, independent, and possibly conflicting constraints. Furthermore,
+  care must be taken to ensure that single point constraints applied to nodes in a constraint equation
+  do not conflict with the degrees-of-freedom constrained by the constraint equation. The same applies
+  for the implicit solver; however multiple nodal constraint equations may be applied to the various degrees-of-freedom
+  of the same node, provided that there are no conflicting constraints.'
+related:
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*NODE'

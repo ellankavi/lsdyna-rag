@@ -1,54 +1,86 @@
 keyword: '*CONTROL_BULK_VISCOSITY'
 category: CONTROL
-pages:
-- 1216
-- 1217
-purpose: Reset the default values of the bulk viscosity coefficients globally. This may be advisable for shock wave propagation
-  and some materials. Bulk viscosity is used to treat shock waves. A viscous term, q, is added to the pressure to smear the
-  shock discontinuities into rapidly varying but continuous transition regions. With this method the solution is unperturbed
-  away from a shock, the Hugoniot jump conditions remain valid across the shock transition, and shocks are treated automatically.
+source: pydyna+manual
+purpose: Reset the default values of the bulk viscosity coefficients globally. This may be advisable for
+  shock wave propagation and some materials. Bulk viscosity is used to treat shock waves. A viscous term,
+  q, is added to the pressure to smear the shock discontinuities into rapidly varying but continuous transition
+  regions. With this method the solution is unperturbed away from a shock, the Hugoniot jump conditions
+  remain valid across the shock transition, and shocks are treated automatically.
 cards:
 - card: '1'
   fields:
   - name: Q1
     type: F
     width: 10
+    position: 0
     default: '1.5'
-    desc: Default quadratic viscosity coefficient.
+    desc: Default quadratic viscosity coefficient (default = 1.5).
   - name: Q2
     type: F
     width: 10
-    default: '.06'
-    desc: Default linear viscosity coefficient.
+    position: 10
+    default: '0.06'
+    desc: Default linear viscosity coefficient (default = 0.06).
   - name: TYPE
     type: I
     width: 10
+    position: 20
     default: '1'
-    desc: 'Default bulk viscosity type, IBQ (default = 1): EQ.-2: same as -1 but the internal energy dissipated by the viscosity
-      in the shell elements is computed and included in the overall energy balance. EQ.-1: same as 1 but also includes viscosity
-      in shell formulations 2, 4, 10, 16, and 17. The internal energy is not computed in the shell elements. EQ.1: standard
-      bulk viscosity. Solid elements only and internal energy is always computed and included in the overall energy balance.
-      EQ.2: Richards-Wilkins bulk viscosity. Two-dimensional plane strain and axisymmetric solid elements only. Internal energy
-      is always computed and included in the overall energy balance.'
+    options:
+    - '1'
+    - '-1'
+    - '-2'
+    - '2'
+    desc: 'Default bulk viscosity type, IBQ (default = 1):
+
+      EQ.-2: same as - 1 but the internal energy dissipated by the viscosity in the shell elements is
+      computed and included in the overall energy balance.
+
+      EQ.-1: same as 1 but also includes viscosity in shell formulations 2, 4, 10, 16,and 17.  The internal
+      energy is not computed in the shell elements.
+
+      EQ.1: standard bulk viscosity.Solid elements only and internal energy is always computed and included
+      in the overall energy balance.
+
+      EQ.2: Richards - Wilkins bulk viscosity.Two - dimensional plane strain and axisymmetric solid elements
+      only.
+
+      Internal energy is always computed and included in the overall energy balance.'
   - name: BTYPE
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: 'Beam bulk viscosity type (default = 0): EQ.0: the bulk viscosity is turned off for beams. EQ.1: the bulk viscosity
-      is turned on for beam types 1 and 11.'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Beam bulk viscosity type (Default=0)
+
+      EQ. 0: The bulk viscosity is turned off for beams.
+
+      EQ. 1: The bulk viscosity is turned on for beam types 1 and 11. The energy contribution is not included
+      in the overall energy balance.
+
+      EQ. 2: The bulk viscosity is turned on for beam type 1 and 11.  The energy contribution is included
+      in the overall energy balance.'
   - name: TSTYPE
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: 'Bulk viscosity for thick shells (default = 0): EQ.0: the bulk viscosity is turned off for thick shells. EQ.1: the
-      bulk viscosity is turned on for thick shells forms 5, 6, and 7.'
-remarks: 'The bulk viscosity creates an additional additive pressure term given by: q= {ρl(Q1lε̇kk 2 −Q2aε̇kk) ε̇kk< 0 0 ε̇kk≥0
-  where Q1 and Q2 are dimensionless input constants which default to 1.5 and 0.06, respectively, l is a characteristic length
-  given as the square root of the area in two dimensions and as the cube root of the volume in three, and a is the local sound
-  speed. See Chapter 21 in the LS-DYNA Theory Manual for more details. The Richards-Wilkins, see [Richards 1965, Wilkins 1976],
-  bulk viscosity considers the directional properties of the shock wave which has the effect of turning off the bulk viscosity
-  in converging geometries minimizing the effects of "q-heating." The standard bulk viscosity is active whenever the volumetric
-  strain rate is undergoing compression even though no shock waves are present.'
+    options:
+    - '0'
+    - '1'
+    desc: "Beam bulk viscosity for thick shells (default = 0):\nEQ.0:\tThe bulk viscosity is turned off
+      for thick shells.\nEQ.1:\tThe bulk viscosity is turned on for thick shells forms 5, 6 and 7"
+remarks: 'The bulk viscosity creates an additional additive pressure term given by: q= {ρl(Q1lε̇kk 2 −Q2aε̇kk)
+  ε̇kk< 0 0 ε̇kk≥0 where Q1 and Q2 are dimensionless input constants which default to 1.5 and 0.06, respectively,
+  l is a characteristic length given as the square root of the area in two dimensions and as the cube
+  root of the volume in three, and a is the local sound speed. See Chapter 21 in the LS-DYNA Theory Manual
+  for more details. The Richards-Wilkins, see [Richards 1965, Wilkins 1976], bulk viscosity considers
+  the directional properties of the shock wave which has the effect of turning off the bulk viscosity
+  in converging geometries minimizing the effects of "q-heating." The standard bulk viscosity is active
+  whenever the volumetric strain rate is undergoing compression even though no shock waves are present.'
 related:
 - '*CONTROL'
-notes: ''

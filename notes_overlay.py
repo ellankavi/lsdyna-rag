@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """notes_overlay.py — user-editable notes overlay for the frozen KB.
 
-The base KB (``keyword_yaml2/``, generated from pydyna) is regenerable and must
+The base KB (``keyword_yaml/``, generated from pydyna) is regenerable and must
 never hold hand-edited content. User notes live HERE instead, in a separate
 folder the regeneration never touches:
 
@@ -16,25 +16,20 @@ Each overlay file holds ONLY user additions, e.g.::
 
 The KB loader calls ``apply_overlay(doc)`` at read time to merge the overlay
 onto a freshly loaded base doc (notes attached; overlay remarks appended).
-
-This module is also a CLI:
-    python notes_overlay.py extract   # one-time: pull notes: from old keyword_yaml/
 """
 from __future__ import annotations
 
 import re
-import sys
 from pathlib import Path
 
 import yaml
 
 try:
-    from yaml import CSafeLoader as _Loader, CSafeDumper as _Dumper
+    from yaml import CSafeLoader as _Loader
 except ImportError:  # pragma: no cover
-    from yaml import SafeLoader as _Loader, SafeDumper as _Dumper
+    from yaml import SafeLoader as _Loader
 
 REPO = Path(__file__).resolve().parent
-OLD_DIR = REPO / "keyword_yaml"
 NOTES_DIR = REPO / "keyword_notes"
 
 _UNSAFE = re.compile(r"[^A-Za-z0-9_.+-]+")
@@ -73,30 +68,3 @@ def apply_overlay(doc: dict) -> dict:
         doc["remarks"] = f"{base}\n\n{extra}".strip() if base else extra
     return doc
 
-
-def extract_from_old() -> int:
-    """One-time migration: pull every non-empty ``notes:`` out of the old KB
-    into overlay files so nothing the user wrote is lost."""
-    NOTES_DIR.mkdir(exist_ok=True)
-    n = 0
-    for p in sorted(OLD_DIR.glob("*.yaml")):
-        d = _load(p)
-        note = str(d.get("notes") or "").strip()
-        if not note:
-            continue
-        kw = d.get("keyword") or ("*" + p.stem)
-        out = {"keyword": kw, "notes": d["notes"]}
-        with overlay_path(kw).open("w") as fh:
-            yaml.dump(out, fh, Dumper=_Dumper, sort_keys=False,
-                      allow_unicode=True, default_flow_style=False, width=100)
-        print(f"  overlay <- {kw}")
-        n += 1
-    print(f"extracted {n} note(s) into {NOTES_DIR}/")
-    return n
-
-
-if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "extract":
-        extract_from_old()
-    else:
-        sys.exit("usage: python notes_overlay.py extract")

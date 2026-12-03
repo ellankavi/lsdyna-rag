@@ -1,43 +1,95 @@
 keyword: '*DEFINE_CURVE_FUNCTION'
 category: DEFINE
-pages:
-- 1955
-- 1971
-purpose: Define a curve [for example, load (ordinate value) versus time (abscissa value)] where the ordinate is given by a
-  function expression. The function can reference other curve definitions, kinematical quantities, forces, interpolating polynomials,
-  intrinsic functions, and combinations thereof. Please note that many functions require the definition of a local coordinate
-  system (see Remark 1 below). To output the curve to an ASCII database, see *DATABASE_CURVOUT. This command is not for defining
-  curves for material models. Note that arguments appearing in square brackets "[ ]" are optional.
+source: pydyna+manual
+purpose: Define a curve [for example, load (ordinate value) versus time (abscissa value)] where the ordinate
+  is given by a function expression. The function can reference other curve definitions, kinematical quantities,
+  forces, interpolating polynomials, intrinsic functions, and combinations thereof. Please note that many
+  functions require the definition of a local coordinate system (see Remark 1 below). To output the curve
+  to an ASCII database, see *DATABASE_CURVOUT. This command is not for defining curves for material models.
+  Note that arguments appearing in square brackets "[ ]" are optional.
 cards:
 - card: '1'
   fields:
   - name: LCID
     type: I
     width: 10
-    default: none
-    desc: Load curve ID. Tables (see *DEFINE_TABLE) and load curves may not share common ID's. LS-DYNA allows load curve ID's
-      and table ID's to be used interchangeably. A unique number has to be defined.
+    position: 0
+    default: '0'
+    desc: Load Curve ID.
   - name: SIDR
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'Stress initialization by dynamic relaxation: EQ.0: load curve used in transient analysis only or for other applications,'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Stress initialization by dynamic relaxation:
+
+      EQ.0:  load curve used in transient analysis only or for other applications,
+
+      EQ.1:  load curve used in stress initialization but not transient analysis,
+
+      EQ.2:  load curve applies to both initialization and transient analysis.'
+  - name: SFA
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: 'Scale factor for abscissa value.  This is useful for simple modifications.
+
+      EQ.0.0:  default set to 1.0.'
+  - name: SFO
+    type: F
+    width: 10
+    position: 30
+    default: '1.0'
+    desc: 'Scale factor for ordinate value (function).  This is useful for simple modifications.
+
+      EQ.0.0:  default set to 1.0..'
+  - name: OFFA
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Offset for abscissa values, see explanation below.
+  - name: OFFO
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Offset for ordinate values (function), see explanation below.
+  - name: DATTYP
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: Data type. Usually 0, set to 1 only for general xy data. This affects how offsets are applied.
+      General xy data curves refer to curves whose abcissa values do not increase monotonically. Generally,
+      DATTYP=0 for time dependent curves, force versus displacement curves, and stress strain curves.
 - card: '2'
   fields:
   - name: FUNCTION
-    type: A80
-    width: 10
-    desc: 'Arithmetic expression involving a combination of the following possibilities. Constants and Variables:'
-remarks: '1. Local Coordinate Systems Required for Rotational Motion. A local coordinate system must be attached to nodes
-  if they are referenced by functions involving rotational motion, for example, angular displacement or angular velocity.
-  The local coordinate system is attached to the node using *DEFINE_- COORDINATE_NODES and FLAG = 1 is a requirement. Furthermore,
-  the three nodes which comprise the coordinate system must lie on the same body. Similarly, a local coordinate system must
-  also be attached to node n3 if n3 is referenced in functions: DX, DY, DZ, VX, VY, VZ, WX, WY, WZ, ACCX, ACCY, ACCZ, WDTX,
-  WDTY, WDTZ, FX, FY, FZ, TX, TY, or TZ. 2. Default is Radians. Unless otherwise noted units of radians are always used for
-  the arguments and output of functions involving angular measures. 3. Reserved Variable Names. See Appendix U for a list
-  of variable names reserved internally by LS-DYNA. The following examples serve only as an illustration of syntax. Example
-  1: Define a curve 10 whose ordinate is, f(x) = 1 2 (ordinate of load curve 9) × (magnitude of translation velocity at node
-  22)3.'
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: Arithmetic expression involving a combination of the following possibilities.
+remarks: '1. Local Coordinate Systems Required for Rotational Motion. A local coordinate system must be
+  attached to nodes if they are referenced by functions involving rotational motion, for example, angular
+  displacement or angular velocity. The local coordinate system is attached to the node using *DEFINE_-
+  COORDINATE_NODES and FLAG = 1 is a requirement. Furthermore, the three nodes which comprise the coordinate
+  system must lie on the same body. Similarly, a local coordinate system must also be attached to node
+  n3 if n3 is referenced in functions: DX, DY, DZ, VX, VY, VZ, WX, WY, WZ, ACCX, ACCY, ACCZ, WDTX, WDTY,
+  WDTZ, FX, FY, FZ, TX, TY, or TZ. 2. Default is Radians. Unless otherwise noted units of radians are
+  always used for the arguments and output of functions involving angular measures. 3. Reserved Variable
+  Names. See Appendix U for a list of variable names reserved internally by LS-DYNA. The following examples
+  serve only as an illustration of syntax. Example 1: Define a curve 10 whose ordinate is, f(x) = 1 2
+  (ordinate of load curve 9) × (magnitude of translation velocity at node 22)3.'
 related:
 - '*CONSTRAINED_JOINT'
 - '*CONTACT'
@@ -51,4 +103,3 @@ related:
 - '*SENSOR_CONTROL'
 - '*SENSOR_DEFINE'
 - '*TIME'
-notes: ''

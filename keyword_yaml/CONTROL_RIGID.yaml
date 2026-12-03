@@ -1,8 +1,6 @@
 keyword: '*CONTROL_RIGID'
 category: CONTROL
-pages:
-- 1619
-- 1622
+source: pydyna+manual
 purpose: Special control options related to rigid bodies and to linearized flexible bodies; see *PART_MODES.
 cards:
 - card: '1'
@@ -10,105 +8,195 @@ cards:
   - name: LMF
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: 'Joint formulation flag for explicit analysis. This flag can be used to switch to an implicit formulation for joints
-      (*CONSTRAINED_- JOINT_OPTION) which uses Lagrange multipliers to impose prescribed kinematic boundary conditions and
-      joint constraints. There is a slight cost overhead due to the assembly of sparse matrix equations which are solved using
-      standard procedures for nonlinear problems in rigid multi-body dynamics. EQ.0: Penalty formulation for joints (default)
-      EQ.1: Lagrange-multiplier-based formulation for joints'
+    options:
+    - '0'
+    - '1'
+    desc: " Joint formulation flag for explicit analysis.  This flag can be used to switch to an implicit
+      formulation for joints (*CONSTRAINED_JOINT_Option) which uses Lagrange multipliers to impose prescribed
+      kinematic boundary conditions and joint constraints.  There is a slight cost overhead due to the
+      assembly of sparse matrix equations which are solved using standard procedures for nonlinear problems
+      in rigid multi-body dynamics.  \nEQ.0:\tpenalty formulation for joints(default)\nEQ.1 : Lagrange
+      - multiplier - based formulation for joints"
   - name: JNTF
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'Generalized joint stiffness formulation; see Remark 1 below: EQ.0: Incremental update EQ.1: Total formulation (exact)'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Generalized joint stiffness formulation:
+
+      EQ.0: incremental update,
+
+      EQ.1: total formulation (exact).
+
+      EQ.2: total formulation intended for implicit analysis.'
   - name: ORTHMD
     type: I
     width: 10
+    position: 20
     default: '0'
-    desc: 'Orthogonalize modes with respect to each other: EQ.0: True EQ.1: False. The modes are already orthogonalized.'
+    options:
+    - '0'
+    - '1'
+    desc: 'Othogonalize modes with respect to each other:
+
+      EQ.0: true.
+
+      EQ.1: total formulation (exact).'
   - name: PARTM
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: 'Use global mass matrix to determine part mass distribution. This mass matrix may contain mass from other parts
-      that share nodes. See Remark 2 below. EQ.0: True EQ.1: False'
+    options:
+    - '0'
+    - '1'
+    desc: 'Use global mass matrix to determine part mass distribution. This mass matrix may contain mass
+      from other parts that share nodes.
+
+      EQ.0: true,
+
+      EQ.1: false.'
   - name: SPARSE
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: 'Use sparse matrix multiply subroutines for the modal stiffness and damping matrices. See Remark 3. EQ.0: False.
-      Do full matrix multiplies (frequently faster). EQ.1: True'
+    options:
+    - '0'
+    - '1'
+    desc: 'Use sparse matrix multiply subroutines for the modal stuffness and damping matrices.
+
+      EQ.0: false, do full matrix multiplies (frequently faster),
+
+      EQ.1: true.'
   - name: METALF
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: 'Use fast update of rigid body nodes. Only applicable to sheet metal forming analysis using 2D and 3D shell elements.
-      If this option is active, the rotational motion of all rigid bodies should be suppressed. EQ.0: Full treatment EQ.1:
-      Fast update for metal forming applications'
+    options:
+    - '0'
+    - '1'
+    desc: "Metalforming option, which should not be used for crash and other applications involving rigid
+      bodies. Use fast update of rigid body nodes. If this option is active the rotational motion of all
+      rigid bodies should be surpressed. \nEQ.0: full treatment is used, \nEQ.1: fast update for metalforming
+      applications."
   - name: PLOTEL
     type: I
     width: 10
+    position: 60
     default: '0'
-    desc: 'Automatic generation of *ELEMENT_PLOTEL for *CONSTRAINED_NODAL_RIGID_BODY: EQ.0: No generation EQ.1: One part is
-      generated for all nodal rigid bodies with the PID set to 1000000. EQ.2: One part is generated for each nodal rigid body
-      in the problem with a part ID of 1000000 + PID, where PID is the nodal rigid body ID.'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Automatic generation of *ELEMENT_PLOTEL for *CONSTRAINED_NODAL_RIGID_BODY.
+
+      EQ.0: no generation
+
+      EQ.1: one part is generated for all nodal rigid bodies with the PID set to 1000000.
+
+      EQ.2: one part is generated for each nodal rigid body in the problem with a part ID of 1000000+PID,
+      where PID is the nodal rigid body ID.'
   - name: RBSMS
     type: I
     width: 10
+    position: 70
     default: '0'
-    desc: 'Flag to apply consistent treatment of rigid bodies in selective and conventional mass scaling, Remark 4. EQ.0:
-      Off EQ.1: On'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag to apply consistent treatment of rigid bodies in selective mass scaling.
+
+      EQ.0: Off
+
+      EQ.1: On'
 - card: '2'
   fields:
   - name: NORBIC
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: 'Circumvent rigid body inertia check, see Remark 5. EQ.0: Off EQ.1: On'
-  - name: GJADSTF GJADVSC
+    options:
+    - '0'
+    - '1'
+    desc: "Circumvent rigid body inertia check, see Remark 5. \nEQ.0:\tOff\nEQ.1:\tOn."
+  - name: GJADSTF
     type: F
     width: 10
+    position: 10
     default: '0.0'
-  - name: TJADSTF
+    desc: 'Rotational stiffness is added to all joints in the model as a mean to model a small resistance,
+      such as joint friction, or to avoid zero energy modes in implicit. This is equivalent to defining
+      a *CONSTRAINED_‌JOINT_‌STIFFNESS_‌GENERALIZED to the free rotational degrees of freedom of all joints,
+      using a slope in LCIDPH, LCIDT, LCIDPS that equal to GJADSTF.  For models with many joints this
+      field is advantageous since it only has to be defined once for all joints, whereas the equivalent
+      keyword must be defined for each joint '
+  - name: GJADVSC
     type: F
     width: 10
+    position: 20
     default: '0.0'
-    desc: Translational stiffness is added to all joints in the model as a mean to model a small resistance, such as joint
-      friction, or to avoid zero energy modes in implicit. This is equivalent to defining a *CONSTRAINED_JOINT_STIFFNESS_TRANSLATIONAL
-      to the free translational degrees of freedom of all joints, using a slope in LCIDX, LCIDY, LCIDZ that equal to TJADSTF.
-      Like GJADSTF, for models many joints this field is advantageous since it only has to be defined once for all joints,
-      whereas the equivalent keyword must be defined for each joint.
+    desc: 'Rotational damping is added to all joints in the model as a mean to model a small resistance,
+      such as joint friction, or to avoid zero energy modes in implicit. This is equivalent to defining
+      a *CONSTRAINED_‌JOINT_‌STIFFNESS_‌GENERALIZED to the free rotational degrees of freedom of all joints,
+      using a slope in DLCIDPH, DLCIDT, DLCIDPS that equal to GJADVSC.  Like GJADSTF, for models many
+      joints this field is advantageous since it only has to be defined once for all joints, whereas the
+      equivalent keyword must be defined for each joint. '
+  - name: TJASTF
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: 'Translational stiffness is added to all joints in the model as a mean to model a small resistance,
+      such as joint friction, or to avoid zero energy modes in implicit. This is equivalent to defining
+      a *CONSTRAINED_‌JOINT_‌STIFFNESS_‌TRANSLATIONAL to the free translational degrees of freedom of
+      all joints, using a slope in LCIDX, LCIDY, LCIDZ that equal to TJADSTF.  Like GJADSTF, for models
+      many joints this field is advantageous since it only has to be defined once for all joints, whereas
+      the equivalent keyword must be defined for each joint '
   - name: TJADVSC
     type: F
     width: 10
+    position: 40
     default: '0.0'
-    desc: Translational damping is added to all joints in the model as a mean to model a small resistance, such as joint friction,
-      or to avoid zero energy modes in implicit. This is equivalent to defining a *CONSTRAINED_JOINT_STIFFNESS_TRANSLA- TIONAL
-      to the free translational degrees of freedom of all joints, using a slope in DLCIDX, DLCIDY, DLCIDZ that equal to TJADVSC.
-      Like GJADSTF, for models many joints this field is advantageous since it only has to be defined once for all joints,
-  - name: null
-    type: F
-    width: 10
-    default: '0.0'
-remarks: '1. JNTF. The default behavior is for the relative angles between the two coordinate systems to be done incrementally.
-  This is an approximation, in contrast to the total formulation where the angular offsets are computed exactly. The disadvantage
-  of the latter approach is that a singularity exists when an offset angle equals 180 degrees. In most applications, the stop
-  angles exclude this possibility and JNTF=1 should not cause a problem. JNTF=2 is implemented with smooth response and especially
-  intended for implicit analysis. 2. PARTM. If the determination of the normal modes included the mass from both connected
-  bodies and discrete masses, or if there are no connected bodies, then the default is preferred. When the mass of a given
-  part ID is computed, the resulting mass vector includes the mass of all rigid bodies that are merged to the given part ID,
-  but does not included discrete masses. See the keyword: *CONSTRAINED_RIGID_BODIES. A lumped mass matrix is always assumed.
-  3. SPARSE. Sparse matrix multipliers save a substantial number of operations if the matrix is truly sparse. However, the
-  overhead will slow the multipliers for densely populated matrices. 4. RBSMS. In selective mass scaling, rigid bodies connected
-  to deformable elements can result in significant addition of inertia due missing terms in the SMS mass matrix. This problem
-  has been observed in automotive applications where spotwelds are modeled using constrained nodal rigid bodies. By applying
-  consistent rigid body treatment significant improvement in accuracy and robustness are observed at the expense of increased
-  CPU intensity. This flag also applies to conventional mass scaling as it has been observed that inconsistencies for various
-  reasons may result in unstable solution schemes even for this case. 5. NORBIC. During initialization, the determinant of
-  the rigid body inertia tensor is checked. If it falls below a tolerance value of 10−30, LS-DYNA issues an error message
-  and the calculation stops. In some rare cases (for example with an unfavorable system of units), such tiny values would
-  still be valid. In this case, NORBIC should be set to 1 to circumvent the implied inertia check.'
+    desc: 'Translational damping is added to all joints in the model as a mean to model a small resistance,
+      such as joint friction, or to avoid zero energy modes in implicit. This is equivalent to defining
+      a *CONSTRAINED_‌JOINT_‌STIFFNESS_‌TRANSLATIONAL to the free translational degrees of freedom of
+      all joints, using a slope in DLCIDX, DLCIDY, DLCIDZ that equal to TJADVSC.  Like GJADSTF, for models
+      many joints this field is advantageous since it only has to be defined once for all joints, whereas
+      the equivalent keyword must be defined for each joint '
+remarks: '1. JNTF. The default behavior is for the relative angles between the two coordinate systems
+  to be done incrementally. This is an approximation, in contrast to the total formulation where the angular
+  offsets are computed exactly. The disadvantage of the latter approach is that a singularity exists when
+  an offset angle equals 180 degrees. In most applications, the stop angles exclude this possibility and
+  JNTF=1 should not cause a problem. JNTF=2 is implemented with smooth response and especially intended
+  for implicit analysis. 2. PARTM. If the determination of the normal modes included the mass from both
+  connected bodies and discrete masses, or if there are no connected bodies, then the default is preferred.
+  When the mass of a given part ID is computed, the resulting mass vector includes the mass of all rigid
+  bodies that are merged to the given part ID, but does not included discrete masses. See the keyword:
+  *CONSTRAINED_RIGID_BODIES. A lumped mass matrix is always assumed. 3. SPARSE. Sparse matrix multipliers
+  save a substantial number of operations if the matrix is truly sparse. However, the overhead will slow
+  the multipliers for densely populated matrices. 4. RBSMS. In selective mass scaling, rigid bodies connected
+  to deformable elements can result in significant addition of inertia due missing terms in the SMS mass
+  matrix. This problem has been observed in automotive applications where spotwelds are modeled using
+  constrained nodal rigid bodies. By applying consistent rigid body treatment significant improvement
+  in accuracy and robustness are observed at the expense of increased CPU intensity. This flag also applies
+  to conventional mass scaling as it has been observed that inconsistencies for various reasons may result
+  in unstable solution schemes even for this case. 5. NORBIC. During initialization, the determinant of
+  the rigid body inertia tensor is checked. If it falls below a tolerance value of 10−30, LS-DYNA issues
+  an error message and the calculation stops. In some rare cases (for example with an unfavorable system
+  of units), such tiny values would still be valid. In this case, NORBIC should be set to 1 to circumvent
+  the implied inertia check.'
 related:
+- '*CONSTRAINED_'
+- '*CONSTRAINED_JOINT_O'
 - '*CONSTRAINED_JOINT_STIFFNESS_GENERALIZED'
 - '*CONSTRAINED_JOINT_STIFFNESS_TRANSLA'
 - '*CONSTRAINED_JOINT_STIFFNESS_TRANSLATIONAL'
@@ -116,4 +204,3 @@ related:
 - '*CONSTRAINED_RIGID_BODIES'
 - '*ELEMENT_PLOTEL'
 - '*PART_MODES'
-notes: ''

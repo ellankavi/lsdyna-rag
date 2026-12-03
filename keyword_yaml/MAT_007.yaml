@@ -1,33 +1,48 @@
 keyword: '*MAT_007'
 category: MAT
-pages:
-- 219
-- 220
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
-    desc: Mass density G Shear modulus
+    position: 10
+    default: none
+    desc: Mass density.
   - name: G
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Shear modulus.
   - name: REF
     type: F
     width: 10
-    desc: 'Use reference geometry to initialize the stress tensor. The reference geometry is defined by the keyword: *INITIAL_-
-      FOAM_REFERENCE_GEOMETRY (see there for more details). EQ.0.0: off EQ.1.0: on'
-remarks: 1. Stress-Strain Relationship. The strain energy density potential for the Blatz- Ko rubber is W(C) = G 2 [I1 −3
-  + 1 β(I3 −β−1)] where G is the shear modulus, I1 and I3 are the first and third invariants of the right Cauchy-Green tensor
-  C= FTF, and β= v 1 −2v . The second Piola-Kirchhoff stress is computed as S= 2 ∂W ∂C= G[I−I3 −βC−1]
+    position: 30
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: 'Use reference geometry to initialize the stress tensor, see *INITIAL_FOAM_REFERENCE_GEOMETRY
+      (only 8 noded solid elements with one point integration).
+
+      EQ.0.0: off (default),
+
+      EQ.1.0: on.'
+remarks: 1. Stress-Strain Relationship. The strain energy density potential for the Blatz- Ko rubber is
+  W(C) = G 2 [I1 −3 + 1 β(I3 −β−1)] where G is the shear modulus, I1 and I3 are the first and third invariants
+  of the right Cauchy-Green tensor C= FTF, and β= v 1 −2v . The second Piola-Kirchhoff stress is computed
+  as S= 2 ∂W ∂C= G[I−I3 −βC−1]
 related:
+- '*INITIAL_FOAM_REFERENCE_GEOMETRY'
 - '*INITIAL_STRESS_SHELL'
 - '*MAT_BLATZ'
 - '*PART'
-notes: ''

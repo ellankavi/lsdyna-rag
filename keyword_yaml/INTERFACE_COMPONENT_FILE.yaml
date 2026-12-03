@@ -1,34 +1,41 @@
 keyword: '*INTERFACE_COMPONENT_FILE'
 category: INTERFACE
-pages:
-- 2745
-- 2746
-purpose: Allow for the specification of the file where the component interface data should be written, and the optional use
-  of a new binary format for that data.
+source: pydyna+manual
+purpose: Allow for the specification of the file where the component interface data should be written,
+  and the optional use of a new binary format for that data.
 cards:
 - card: '1'
   fields:
-  - name: Filename
-    type: A80
-    width: 10
+  - name: FILENAME
+    type: A
+    width: 80
+    position: 0
     default: none
+    desc: Name of the file where the component data will be written.
 - card: '2'
   fields:
-  - name: Format
+  - name: FORMAT
     type: I
     width: 10
+    position: 0
     default: '2'
-remarks: 'If Z = is used on the command line, this card will be ignored. If this card is in effect, the new LSDA file format
-  is the default format to be used. The new format has certain advantages, and one possible drawback: 1. It allows for the
-  use of the_TITLE modifier on all *INTERFACE_COMPO- NENT inputs, so that subsequent *INTERFACE_LINKING cards can refer to
-  components by a user specified ID. 2. It is fully portable between machines with different precision and byte order. 3.
-  It maintains the full precision of the coordinate vector. The internal coordinate vector has been in double precision for
-  quite some time, even for single precision executables. The old binary format writes 32 bit data for single precision executables,
-  losing some precision in the process. 4. Because of the maintained precision, the new format files will be significantly
-  larger when running in single precision. Of course, the new file format cannot be used for subsequent analysis with older
-  versions of LS-DYNA, particularly those with a Product ID less than 50845. Executables which can read the new format for
-  *INTERFACE_LINKING analysis will automatically detect whether the new or old format is in use.'
+    desc: 'File format to use:
+
+      EQ.1: Use old binary file format
+
+      EQ.2: Use new LSDA file format'
+remarks: 'If Z = is used on the command line, this card will be ignored. If this card is in effect, the
+  new LSDA file format is the default format to be used. The new format has certain advantages, and one
+  possible drawback: 1. It allows for the use of the_TITLE modifier on all *INTERFACE_COMPO- NENT inputs,
+  so that subsequent *INTERFACE_LINKING cards can refer to components by a user specified ID. 2. It is
+  fully portable between machines with different precision and byte order. 3. It maintains the full precision
+  of the coordinate vector. The internal coordinate vector has been in double precision for quite some
+  time, even for single precision executables. The old binary format writes 32 bit data for single precision
+  executables, losing some precision in the process. 4. Because of the maintained precision, the new format
+  files will be significantly larger when running in single precision. Of course, the new file format
+  cannot be used for subsequent analysis with older versions of LS-DYNA, particularly those with a Product
+  ID less than 50845. Executables which can read the new format for *INTERFACE_LINKING analysis will automatically
+  detect whether the new or old format is in use.'
 related:
 - '*INTERFACE_COMPO'
 - '*INTERFACE_LINKING'
-notes: ''

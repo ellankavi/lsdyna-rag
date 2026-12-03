@@ -1,25 +1,33 @@
 keyword: '*DATABASE_RCFORC_MOMENT'
 category: DATABASE
-pages:
-- 1827
-- 1827
-purpose: Define contact ID and nodes for moment calculations. Moments are written to rcforc according to output interval given
-  in *DATABASE_RCFORC. If *DATABASE_RCFORC_MOMENT is not used, the moments reported to rcforc are about the origin (0,0,0).
+source: pydyna+manual
+purpose: Define contact ID and nodes for moment calculations. Moments are written to rcforc according
+  to output interval given in *DATABASE_RCFORC. If *DATABASE_RCFORC_MOMENT is not used, the moments reported
+  to rcforc are about the origin (0,0,0).
 cards:
 - card: '1'
   fields:
   - name: CID
     type: I
     width: 10
-    desc: Contact ID
+    position: 0
+    default: none
+    desc: Contact ID.
   - name: NODES
     type: I
     width: 10
-    desc: Node about which moments are calculated due to contact forces on slave surface.
+    position: 10
+    default: none
+    desc: Node  for moment calculation on slave surface.
+    link: '*NODE'
   - name: NODEM
     type: I
     width: 10
-    desc: Node about which moments are calculated due to contact forces on master surface.
+    position: 20
+    default: none
+    desc: Node for moment calculation on master surface.
+    link: '*NODE'
+remarks: ''
 related:
 - '*DATABASE_RCFORC'
-notes: ''
+- '*NODE'

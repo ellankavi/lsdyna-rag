@@ -1,195 +1,306 @@
 keyword: '*MAT_WTM_STM_PLC'
 category: MAT
-pages:
-- 930
-- 934
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see*PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be chosen.
   - name: RO
     type: F
     width: 10
-    desc: Mass density E Young's modulus
+    position: 10
+    default: none
+    desc: Mass density.
   - name: E
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Young's modulus
   - name: PR
     type: F
     width: 10
+    position: 30
+    default: none
     desc: Poisson's ratio
   - name: NUMFI
     type: F
     width: 10
-    desc: Number of through thickness integration points that must fail before the element is deleted (remember to change
-      this number if switching between full and reduced integration type of elements)
-  - name: EPSC
+    position: 40
+    default: none
+    desc: Number of through thickness integration points that must fail before the element is deleted
+      (remember to change this number if switching between full and reduced integration type of elements).
+  - name: NPSC
     type: F
     width: 10
-    desc: Critical value, εtC, of the plastic thickness strain
+    position: 50
+    default: none
+    desc: 'Critical value   of the plastic thickness strain (used in the CTS fracture criterion).  '
   - name: WC
     type: F
     width: 10
-    desc: Critical value, Wc, for the Cockcroft-Latham fracture criterion.
+    position: 60
+    default: none
+    desc: ' Critical value   for the Cockcroft-Latham fracture criterion'
   - name: TAUC
     type: F
     width: 10
-    desc: Critical value, τc, for the shear fracture criterion.
+    position: 70
+    default: none
+    desc: Critical value   for the Bressan-Williams shear fracture criterion
 - card: '2'
   fields:
   - name: SIGMA0
     type: F
     width: 10
-    desc: Initial yield stress, σ0
+    position: 0
+    default: none
+    desc: Initial mean value of yield stress  .
   - name: QR1
     type: F
     width: 10
-    desc: Isotropic hardening parameter, QR1
+    position: 10
+    default: none
+    desc: Isotropic hardening parameter .
   - name: CR1
     type: F
     width: 10
-    desc: Isotropic hardening parameter, CR1
+    position: 20
+    default: none
+    desc: 'Isotropic hardening parameter '
   - name: QR2
     type: F
     width: 10
-    desc: Isotropic hardening parameter, QR2
+    position: 30
+    default: none
+    desc: 'Isotropic hardening parameter '
   - name: CR2
     type: F
     width: 10
-    desc: Isotropic hardening parameter, CR2
+    position: 40
+    default: none
+    desc: 'Isotropic hardening parameter '
   - name: K
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: '  equals half YLD2003 exponent  .  Recommended value for FCC materials is  , i.e.  .'
 - card: '3'
   fields:
   - name: A1
     type: F
     width: 10
-    desc: Yld2003 parameter, a1
+    position: 0
+    default: none
+    desc: Yld2003 parameter  .
   - name: A2
     type: F
     width: 10
-    desc: Yld2003 parameter, a2
+    position: 10
+    default: none
+    desc: Yld2003 parameter .
   - name: A3
     type: F
     width: 10
-    desc: Yld2003 parameter, a3
+    position: 20
+    default: none
+    desc: 'Yld2003 parameter '
   - name: A4
     type: F
     width: 10
-    desc: Yld2003 parameter, a4
+    position: 30
+    default: none
+    desc: 'Yld2003 parameter '
   - name: A5
     type: F
     width: 10
-    desc: Yld2003 parameter, a5
+    position: 40
+    default: none
+    desc: 'Yld2003 parameter '
   - name: A6
     type: F
     width: 10
-    desc: Yld2003 parameter, a6
+    position: 50
+    default: none
+    desc: 'Yld2003 parameter '
   - name: A7
     type: F
     width: 10
-    desc: Yld2003 parameter, a7
+    position: 60
+    default: none
+    desc: 'Yld2003 parameter '
   - name: A8
     type: F
     width: 10
-    desc: Yld2003 parameter, a8 S Dynamic strain aging parameter, S H Dynamic strain aging parameter, H
+    position: 70
+    default: none
+    desc: 'Yld2003 parameter '
 - card: '4'
   fields:
   - name: S
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Dynamic strain aging parameter, S.
   - name: H
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Dynamic strain aging parameter, H.
   - name: OMEGA
     type: F
     width: 10
-    desc: Dynamic strain aging parameter, Ω
+    position: 20
+    default: none
+    desc: Dynamic strain aging parameter,  .
   - name: TD
     type: F
     width: 10
-    desc: Dynamic strain aging parameter, td
+    position: 30
+    default: none
+    desc: Dynamic strain aging parameter,  .
   - name: ALPHA
     type: F
     width: 10
-    desc: Dynamic strain aging parameter, α
+    position: 40
+    default: none
+    desc: Dynamic strain aging parameter,  .
   - name: EPS0
     type: F
     width: 10
-    desc: Dynamic strain aging parameter, ε̇0
+    position: 50
+    default: none
+    desc: Dynamic strain aging parameter,  .
 - card: '5'
   fields:
   - name: AOPT
     type: F
     width: 10
-    desc: 'Material axes option (see *MAT_OPTIONTROPIC_ELASTIC for a more complete description): EQ.0.0: Locally orthotropic
-      with material axes determined by element nodes as shown in Figure M2-1, and then rotated about the shell element normal
-      by the angle BETA. Nodes 1, 2 and 4 of an element are identical to the nodes used for the definition of a coordinate
-      system as by *DEFINE_COORDINATE_NODES. EQ.2.0: Globally orthotropic with material axes determined by vectors defined
-      below, as with *DEFINE_COORDI- NATE_VECTOR. EQ.3.0: Locally orthotropic material axes determined by offsetting the material
-      axes by an angle, BETA, from a line determined by taking the cross product of the vec-'
+    position: 0
+    default: none
+    desc: "Material axes option:\nEQ.0.0:  Locally orthotropic with material axes determined by element
+      nodes as shown in Figure M2-1, and then rotated\n\tabout the shell element normal by the angle BETA.\tNodes
+      1, 2 and 4 of an element are identical to the nodes\n\tused for the definition of a coordinate system
+      as by *DEFINE_COORDINATE_NODES..\n\tEQ.2.0: globally orthotropic with material axes determined by
+      vectors defined below, as with *DEFINE_COORDI_NATE_VECTOR.\n\tEQ.3.0: locally orthotropic material
+      axes determined by rotating the material axes about the element normal by an angle,\n\tBETA, from
+      a line in the plane of the element defined by\tthe cross product of the vector v with the element
+      normal.\n\tLT.0.0: the absolute value of AOPT is a coordinate system ID number (CID on *DEFINE_COORDINATE_NODES,\n\t*DEFINE_COORDINATE_SYSTEM
+      or *DEFINE_COOR_DINATE_VECTOR). Available with the R3 release of Version 971 and later."
   - name: BETA
     type: F
     width: 10
-    desc: Material angle in degrees for AOPT = 0 and 3. BETA may be overwritten on the element card; see *ELEMENT_SHELL_BETA.
-      A1, A2, A3 Components of vector a for AOPT = 2 V1, V2, V3 Components of vector v for AOPT = 3 D1, D2, D3 Components
-      of vector d for AOPT = 2
+    position: 10
+    default: none
+    desc: Material angle in degrees for AOPT=3, may be overwritten on the element card, see *ELEMENT_SHELL_BETA
+      or *ELEMENT_ SOLID_ORTHO..
 - card: '6'
   fields:
+  - name: XP
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Coordinates of point p for AOPT = 1..
+  - name: YP
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Coordinates of point p for AOPT = 1..
+  - name: ZP
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Coordinates of point p for AOPT = 1..
   - name: A1
     type: F
     width: 10
-    desc: Yld2003 parameter, a1
+    position: 30
+    default: none
+    desc: Components of vector a for AOPT = 2.
   - name: A2
     type: F
     width: 10
-    desc: Yld2003 parameter, a2
+    position: 40
+    default: none
+    desc: Components of vector a for AOPT = 2.
   - name: A3
     type: F
     width: 10
-    desc: Yld2003 parameter, a3
+    position: 50
+    default: none
+    desc: Components of vector a for AOPT = 2.
 - card: '7'
   fields:
   - name: V1
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Components of vector v for AOPT = 3.
   - name: V2
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Components of vector v for AOPT = 3.
   - name: V3
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Components of vector v for AOPT = 3
   - name: D1
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Components of vector d for AOPT = 2.
   - name: D2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Components of vector d for AOPT = 2.
   - name: D3
     type: F
     width: 10
-remarks: The yield function is defined as f= σeq(σ) −[σY(ta) + R(εp) + σv(ε̇p)] , where the equivalent stress σeq is defined
-  as by an anisotropic yield criterion σeq = [1 2 (∣σ′1∣m+ ∣σ′2∣m+ ∣σ′′1 −σ′′2∣)] 1 m . Here {σ′1 σ′2 } = a8σxx+ a1σyy 2 ±
-  √( a2σxx−a3σyy 2 ) 2 + a4 2σxy 2 and {σ′′1 σ′′2 } = σxx+ σyy 2 ± √( a5σxx−a6σyy 2 ) 2 + a7 2σxy 2 . The strain hardening
-  function, R, is defined by the extended Voce law R(εp) = ∑QRi(1 −exp(−CRiεp)) 2 i=1 , where εp is the effective (or accumulated)
-  plastic strain, and QRiand CRi are strain hardening parameters. Viscous stress, σv, is given by σv= (ε̇p) = s ln (1 + ε̇p
-  ε̇0 ) , where s represents the instantaneous strain rate sensitivity (SRS) and ε̇0 is a reference strain rate. In this model
-  the yield strength, including the contribution from dynamic strain aging (DSA) is defined as σY(ta) = σ0 + SH [1 −exp {−(ta
-  td ) α }] where σ0is the yield strength for vanishing average waiting time, ta (meaning at high strain rates). H, α, and
-  td are material constants linked to dynamic strain aging. It is noteworthy that σY is an increasing function of ta. The
-  average waiting time is defined by the evolution equation ṫa= 1 −ta ta,ss , where the quasi-steady waiting time ta,ss is
-  given as ta,ss= Ω ε̇p . Here Ω is the strain produced by all mobile dislocations moving to the next obstacle on their path.
+    position: 50
+    default: none
+    desc: Components of vector d for AOPT = 2.
+remarks: The yield function is defined as f= σeq(σ) −[σY(ta) + R(εp) + σv(ε̇p)] , where the equivalent
+  stress σeq is defined as by an anisotropic yield criterion σeq = [1 2 (∣σ′1∣m+ ∣σ′2∣m+ ∣σ′′1 −σ′′2∣)]
+  1 m . Here {σ′1 σ′2 } = a8σxx+ a1σyy 2 ± √( a2σxx−a3σyy 2 ) 2 + a4 2σxy 2 and {σ′′1 σ′′2 } = σxx+ σyy
+  2 ± √( a5σxx−a6σyy 2 ) 2 + a7 2σxy 2 . The strain hardening function, R, is defined by the extended
+  Voce law R(εp) = ∑QRi(1 −exp(−CRiεp)) 2 i=1 , where εp is the effective (or accumulated) plastic strain,
+  and QRiand CRi are strain hardening parameters. Viscous stress, σv, is given by σv= (ε̇p) = s ln (1
+  + ε̇p ε̇0 ) , where s represents the instantaneous strain rate sensitivity (SRS) and ε̇0 is a reference
+  strain rate. In this model the yield strength, including the contribution from dynamic strain aging
+  (DSA) is defined as σY(ta) = σ0 + SH [1 −exp {−(ta td ) α }] where σ0is the yield strength for vanishing
+  average waiting time, ta (meaning at high strain rates). H, α, and td are material constants linked
+  to dynamic strain aging. It is noteworthy that σY is an increasing function of ta. The average waiting
+  time is defined by the evolution equation ṫa= 1 −ta ta,ss , where the quasi-steady waiting time ta,ss
+  is given as ta,ss= Ω ε̇p . Here Ω is the strain produced by all mobile dislocations moving to the next
+  obstacle on their path.
 related:
 - '*DEFINE_CO'
 - '*DEFINE_COORDI'
 - '*DEFINE_COORDINATE_NODES'
 - '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_COORDI_NATE_VECTOR'
+- '*DEFINE_COOR_DINATE_VECTOR'
+- '*ELEMENT_'
 - '*ELEMENT_SHELL_BETA'
 - '*MAT_OPTIONTROPIC_ELASTIC'
 - '*PART'
-notes: ''

@@ -1,114 +1,191 @@
 keyword: '*MAT_065'
 category: MAT
-pages:
-- 514
-- 516
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
-    desc: Mass density G Shear modulus
+    position: 10
+    default: none
+    desc: Mass density.
   - name: G
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Shear modulus.
   - name: E0
     type: F
     width: 10
-    desc: ε̇0, factor to normalize strain rate N n, exponent for bcc metal
+    position: 30
+    default: none
+    desc: epsilon-0, Factor to normalize strain rate.
   - name: N
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: n, Exponent for bcc metal.
   - name: TROOM
     type: F
     width: 10
-    desc: Tr, room temperature
+    position: 50
+    default: none
+    desc: Room temperature.
   - name: PC
     type: F
     width: 10
-    desc: p0, Pressure cutoff
+    position: 60
+    default: none
+    desc: Pressure cutoff.
   - name: SPALL
     type: F
     width: 10
-    desc: 'Spall Type: EQ.1.0: minimum pressure limit EQ.2.0: maximum principal stress EQ.3.0: minimum pressure cutoff Ci
-      Ci, coefficients for flow stress; see Remark 1 below.'
+    position: 70
+    default: '1.0'
+    options:
+    - '1.0'
+    - '2.0'
+    - '3.0'
+    desc: 'Spall Type:
+
+      EQ.1.0: minimum pressure limit,
+
+      EQ.2.0: maximum principal stress,
+
+      EQ.3.0: minimum pressure cutoff.'
 - card: '2'
   fields:
   - name: C1
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: C1, coefficient for flow stress.
   - name: C2
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: C2, coefficient for flow stress.
   - name: C3
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: C3, coefficient for flow stress.
   - name: C4
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: C4, coefficient for flow stress.
   - name: C5
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: C5, coefficient for flow stress.
   - name: C6
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: C6, coefficient for flow stress.
   - name: EFAIL
     type: F
     width: 10
-    desc: Failure strain for erosion
+    position: 60
+    default: none
+    desc: Failure strain for erosion.
   - name: VP
     type: F
     width: 10
-    desc: 'Formulation for rate effects: EQ.0.0: scale yield stress (default) EQ.1.0: viscoplastic formulation Bi Bi, coefficients
-      for polynomial to represent temperature dependency of flow stress yield Gi Gi, coefficients for defining heat capacity
-      and temperature dependency of heat capacity'
+    position: 70
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: 'Formulation for rate effects:
+
+      EQ.0.0: Scale yield stress (default)
+
+      EQ.1.0: Viscoplastic formulation'
 - card: '3'
-  optional: true
   fields:
   - name: B1
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: B1, coefficient for polynomial to represent temperature dependency of flow stress yield.
   - name: B2
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: B2, coefficient for polynomial to represent temperature dependency of flow stress yield.
   - name: B3
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: B3, coefficient for polynomial to represent temperature dependency of flow stress yield.
   - name: G1
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: G1, coefficient for defining heat capacity and temperature dependency of heat capacity.
   - name: G2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: G2, coefficient for defining heat capacity and temperature dependency of heat capacity.
   - name: G3
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: G3, coefficient for defining heat capacity and temperature dependency of heat capacity.
   - name: G4
     type: F
     width: 10
+    position: 60
+    default: none
+    desc: G4, coefficient for defining heat capacity and temperature dependency of heat capacity.
   - name: BULK
     type: F
     width: 10
-    desc: Bulk modulus defined for shell elements only. Do not input for solid elements. M m, exponent for FCC metal (default
-      = 0.5). This field is only used when N = 0.0 on Card 1.
+    position: 70
+    default: none
+    desc: Bulk modulus defined for shell elements only. Do not input for solid elements.
 - card: '4'
   fields:
   - name: M
     type: F
     width: 10
-remarks: '1. Flow Stress. The Zerilli-Armstrong Material Model expresses the flow stress as follows. a) For FCC metals (n
-  = 0), σ= C1 + {C2(εp)m[e[−C3+C4ln(ε̇∗)]T] + C5} [ μ(T) μ(293)] , where εp is the effective plastic strain and ε̇∗ is the
-  effective plastic strain rate defined as ε̇∗= ε̇ ε̇0 . ε̇0 = 1, 10-3, 10-6 for time units of seconds, milliseconds, and
-  microseconds, respectively. b) For BCC metals (n > 0), σ= C1 + C2e[−C3+C4ln(ε̇∗)]T+ [C5(εp)n+ C6] [ μ(T) μ(293)] , where
-  μ(T) μ(293) = B1 + B2T+ B3T2 . 2. Heat Capacity. The relationship between heat capacity (specific heat) and temperature
-  may be characterized by a cubic polynomial equation as follows: Cp= G1 + G2T+ G3T2 + G4T3 3. Viscoplastic Formulation. A
-  fully viscoplastic formulation is optional. An additional cost is incurred but the improvement is results can be dramatic.'
+    position: 0
+    default: '0.5'
+    desc: m, exponent for FCC metal (default = 0.5).  This field is only used when N = 0.0 on Card 1.
+remarks: '1. Flow Stress. The Zerilli-Armstrong Material Model expresses the flow stress as follows. a)
+  For FCC metals (n = 0), σ= C1 + {C2(εp)m[e[−C3+C4ln(ε̇∗)]T] + C5} [ μ(T) μ(293)] , where εp is the effective
+  plastic strain and ε̇∗ is the effective plastic strain rate defined as ε̇∗= ε̇ ε̇0 . ε̇0 = 1, 10-3,
+  10-6 for time units of seconds, milliseconds, and microseconds, respectively. b) For BCC metals (n >
+  0), σ= C1 + C2e[−C3+C4ln(ε̇∗)]T+ [C5(εp)n+ C6] [ μ(T) μ(293)] , where μ(T) μ(293) = B1 + B2T+ B3T2 .
+  2. Heat Capacity. The relationship between heat capacity (specific heat) and temperature may be characterized
+  by a cubic polynomial equation as follows: Cp= G1 + G2T+ G3T2 + G4T3 3. Viscoplastic Formulation. A
+  fully viscoplastic formulation is optional. An additional cost is incurred but the improvement is results
+  can be dramatic.'
 related:
 - '*PART'
-notes: ''

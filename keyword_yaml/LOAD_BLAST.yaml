@@ -1,103 +1,139 @@
 keyword: '*LOAD_BLAST'
 category: LOAD
-pages:
-- 2796
-- 2798
-purpose: 'Define an air blast function for the application of pressure loads from the detonation of conventional explosives.
-  The implementation is based on a report by Randers-Pehrson and Bannister [1997] where it is mentioned that this model is
-  adequate for use in engineering studies of vehicle responses due to the blast from land mines. This option determines the
-  pressure values when used in conjunction with the keywords: *LOAD_SEGMENT, *LOAD_SEGMENT_SET, or *LOAD_SHELL.'
+source: pydyna+manual
+purpose: 'Define an air blast function for the application of pressure loads from the detonation of conventional
+  explosives. The implementation is based on a report by Randers-Pehrson and Bannister [1997] where it
+  is mentioned that this model is adequate for use in engineering studies of vehicle responses due to
+  the blast from land mines. This option determines the pressure values when used in conjunction with
+  the keywords: *LOAD_SEGMENT, *LOAD_SEGMENT_SET, or *LOAD_SHELL.'
 cards:
 - card: '1'
   fields:
   - name: WGT
     type: F
     width: 10
+    position: 0
     default: none
     desc: Equivalent mass of TNT.
   - name: XBO
     type: F
     width: 10
+    position: 10
     default: '0.0'
     desc: x-coordinate of point of explosion.
   - name: YBO
     type: F
     width: 10
+    position: 20
     default: '0.0'
     desc: y-coordinate of point of explosion.
   - name: ZBO
     type: F
     width: 10
+    position: 30
     default: '0.0'
     desc: z-coordinate of point of explosion.
   - name: TBO
     type: F
     width: 10
+    position: 40
     default: '0.0'
     desc: Time-zero of explosion.
   - name: IUNIT
     type: I
     width: 10
+    position: 50
     default: '2'
-    desc: 'Unit conversion flag. EQ.1: feet, pound-mass, seconds, psi EQ.2: meters, kilograms, seconds, pascals (default)'
+    options:
+    - '2'
+    - '1'
+    - '3'
+    - '4'
+    - '5'
+    desc: 'Unit conversion flag:
+
+      EQ.1: feet, pounds, seconds, psi,
+
+      EQ.2: meters, kilograms, seconds, Pascals (default),
+
+      EQ.3: inch, dozens of slugs, seconds, psi,
+
+      EQ.4: centimeters, grams, microseconds, Megabars,
+
+      EQ.5: user conversions will be supplied (see Card 2).'
   - name: ISURF
     type: I
     width: 10
+    position: 60
     default: '2'
-    desc: 'Type of burst. See Remark 2. EQ.1: surface burst. The blast is located on or very near the ground, which is modeled
-      as a surface. See Remark 5. EQ.2: air burst. The blast is spherical (default).'
+    options:
+    - '2'
+    - '1'
+    desc: 'Type of burst:,
+
+      EQ.1: surface burst - hemispherical charge situated on the surface,
+
+      EQ.2: air burst - spherical charge at least one charge diameter away from the surface (default).'
 - card: '2'
   fields:
   - name: CFM
     type: F
     width: 10
+    position: 0
     default: '0.0'
-    desc: 'Conversion factor: pounds per LS-DYNA mass unit.'
+    desc: Conversion factor - pounds per LS-DYNA mass unit.
   - name: CFL
     type: F
     width: 10
+    position: 10
     default: '0.0'
-    desc: 'Conversion factor: feet per LS-DYNA length units.'
+    desc: Conversion factor - feet per LS-DYNA length units.
   - name: CFT
     type: F
     width: 10
+    position: 20
     default: '0.0'
-    desc: 'Conversion factor: milliseconds per LS-DYNA time unit.'
+    desc: Conversion factor - milliseconds per LS-DYNA time unit.
   - name: CFP
     type: F
     width: 10
+    position: 30
     default: '0.0'
-    desc: 'Conversion factor: psi per LS-DYNA pressure unit'
+    desc: Conversion factor - psi per LS-DYNA pressure unit.
   - name: DEATH
     type: F
     width: 10
+    position: 40
     default: '0.0'
     desc: Death time. Blast pressures are deactivated at this time.
-remarks: '1. Load Curves. A minimum of two load curves, even if unreferenced, must be present in the model. Even though this
-  keyword does not use load curves, unless there are at least two *DEFINE_CURVE cards LS-DYNA will error terminate with *LOAD_BLAST.
-  Note that one of the enhancements of *LOAD_- BLAST_ENHANCED is that it does not require two (place holding) load curves.
-  2. Orientation. The target''s segments must be consistently oriented so that the normal vector of the portion of the target
-  having a direct line of sight to the blast points roughly towards the blast. For example, segments defining a structure
-  being blasted from the outside should have outwardly oriented normal vectors, whereas a cavity containing a blast should
-  have inwardly facing normal vectors. 3. Equivalent Mass of TNT. Several methods can be used to approximate the equivalent
-  mass of TNT for a given explosive. The simplest involves scaling the mass by the ratio of the Chapman-Jouguet detonation
-  velocities given the by: MTNT = Me ve 2 vTNT 2 where MTNT is the equivalent TNT mass and vTNT is the Chapman-Jouguet (CJ)
-  detonation velocity of TNT. Me and ve are, respectively, the mass and CJ velocity of the explosive under consideration.
-  LS-DYNA takes the density of "Standard" TNT to be 1.57 g cm3 and vTNT to be 0.693 cm μs . 4. Limits of Model''s Validity.
-  Define a scaled distance, Z, as follows: Z= R Me 1 3 ⁄ where R is the distance from the charge center to the target and
-  Me is the equivalent TNT mass (see Remark 3). The scaled distance determines the range of validity for these models. The
-  spherical airburst model is valid for Z ranging from 0.37 ft/lbm1/3 (0.147 m/kg1/3) out to 100 ft/lb-m1/3 (40 m/kg1/3).
-  The hemispherical surface burst is valid for Z ranging from 0.45 ft/lbm1/3 (0.178 m/kg1/3) out to 100 ft/lbm1/3 (40 m/kg1/3).
-  5. Surface Burst Model. The surface blast model is ideal for when a charge is located on or very near the ground. In this
-  case the initial blast wave is immediately reflected and reinforced by the nearly rigid ground (the model accounts for yielding)
-  to produce a hemispherical reflected wave from the point of the burst. This reflected wave merges with the initial incident
-  wave producing overpressures which are greater than those produced by the initial wave alone. Target points equidistant
-  from the burst point are loaded identically with the surface burst option. 6. Single Charge Limitation. This feature cannot
-  model multiple blasts in one simulation. Use *LOAD_BLAST_ENHANCED for multiple charges. 7. 2D Analysis. This feature cannot
-  be used for 2D analysis. Instead, use *LOAD_BLAST_ENHANCED.'
+remarks: '1. Load Curves. A minimum of two load curves, even if unreferenced, must be present in the model.
+  Even though this keyword does not use load curves, unless there are at least two *DEFINE_CURVE cards
+  LS-DYNA will error terminate with *LOAD_BLAST. Note that one of the enhancements of *LOAD_- BLAST_ENHANCED
+  is that it does not require two (place holding) load curves. 2. Orientation. The target''s segments
+  must be consistently oriented so that the normal vector of the portion of the target having a direct
+  line of sight to the blast points roughly towards the blast. For example, segments defining a structure
+  being blasted from the outside should have outwardly oriented normal vectors, whereas a cavity containing
+  a blast should have inwardly facing normal vectors. 3. Equivalent Mass of TNT. Several methods can be
+  used to approximate the equivalent mass of TNT for a given explosive. The simplest involves scaling
+  the mass by the ratio of the Chapman-Jouguet detonation velocities given the by: MTNT = Me ve 2 vTNT
+  2 where MTNT is the equivalent TNT mass and vTNT is the Chapman-Jouguet (CJ) detonation velocity of
+  TNT. Me and ve are, respectively, the mass and CJ velocity of the explosive under consideration. LS-DYNA
+  takes the density of "Standard" TNT to be 1.57 g cm3 and vTNT to be 0.693 cm μs . 4. Limits of Model''s
+  Validity. Define a scaled distance, Z, as follows: Z= R Me 1 3 ⁄ where R is the distance from the charge
+  center to the target and Me is the equivalent TNT mass (see Remark 3). The scaled distance determines
+  the range of validity for these models. The spherical airburst model is valid for Z ranging from 0.37
+  ft/lbm1/3 (0.147 m/kg1/3) out to 100 ft/lb-m1/3 (40 m/kg1/3). The hemispherical surface burst is valid
+  for Z ranging from 0.45 ft/lbm1/3 (0.178 m/kg1/3) out to 100 ft/lbm1/3 (40 m/kg1/3). 5. Surface Burst
+  Model. The surface blast model is ideal for when a charge is located on or very near the ground. In
+  this case the initial blast wave is immediately reflected and reinforced by the nearly rigid ground
+  (the model accounts for yielding) to produce a hemispherical reflected wave from the point of the burst.
+  This reflected wave merges with the initial incident wave producing overpressures which are greater
+  than those produced by the initial wave alone. Target points equidistant from the burst point are loaded
+  identically with the surface burst option. 6. Single Charge Limitation. This feature cannot model multiple
+  blasts in one simulation. Use *LOAD_BLAST_ENHANCED for multiple charges. 7. 2D Analysis. This feature
+  cannot be used for 2D analysis. Instead, use *LOAD_BLAST_ENHANCED.'
 related:
 - '*DEFINE_CURVE'
 - '*LOAD_BLAST_ENHANCED'
 - '*LOAD_SEGMENT_SET'
 - '*LOAD_SHELL'
-notes: ''

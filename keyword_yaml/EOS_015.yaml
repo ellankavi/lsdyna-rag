@@ -1,67 +1,104 @@
 keyword: '*EOS_015'
 category: EOS
-pages:
-- 60
-- 62
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: EOSID
-    type: A8
+    type: I
     width: 10
-    desc: Equation of state ID. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Equation of state ID.
   - name: LCID1
     type: I
     width: 10
+    position: 10
+    default: none
     desc: Load curve for loading
+    link: '*DEFINE_CURVE'
   - name: LCID2
     type: I
     width: 10
+    position: 20
+    default: none
     desc: Load curve for unloading
+    link: '*DEFINE_CURVE'
   - name: LCID3
     type: I
     width: 10
+    position: 30
+    default: none
     desc: Load curve for damping as a function of volumetric strain rate
+    link: '*DEFINE_CURVE'
   - name: LCID4
     type: I
     width: 10
+    position: 40
+    default: none
     desc: Load curve for scaling the damping as a function of the volumetric strain
+    link: '*DEFINE_CURVE'
 - card: '2'
   fields:
   - name: UNLOAD
     type: F
     width: 10
-    desc: 'Unloading option (see Figure EOS15-1): EQ.0.0: Loading and unloading follow loading curve. EQ.1.0: Loading follows
-      loading curve, unloading follows unloading curve. The unloading curve ID if undefined is taken as the loading curve.
-      EQ.2.0: Loading follows loading curve, unloading follows'
-  - name: K
+    position: 0
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    - '2.0'
+    - '3.0'
+    desc: "Unloading option (See Volume II, Figure 119.1.):\nEQ.0.0: Loading and unloading follow loading
+      curve\n\tEQ.1.0: Loading follows loading curve, unloading follows unloading curve. The unloading
+      curve ID if undefined is taken as the loading curve.\n\tEQ.2.0: Loading follows loading curve, unloading
+      follows unloading stiffness, KT or KR, to the unloading curve.  The loading and unloading curves
+      may only intersect at the origin of the axes.\nEQ.3.0: Quadratic unloading from peak displacement
+      value to a permanent offset..\n"
+  - name: ET
     type: F
     width: 10
+    position: 10
+    default: none
   - name: DMPF
     type: F
     width: 10
-    desc: Damping factor for stability. Values in the neighborhood of unity are recommended. The damping factor is properly
-      scaled to eliminate time step size dependency. K Unloading curve Unload = 2 μ = ρ∕ρ0 − 1 P R E S S U R E umin umin ×
-      OFFSET Quadratic unloading Unload = 3 μ = ρ∕ρ0 − 1 P R E S S U R E Unload = 1 Unloading curve μ = ρ∕ρ0 − 1 P R E S S
-      U R E Unload = 0 Loading-unloading curve μ = ρ∕ρ0 − 1 P R E S S U R E
+    position: 20
+    default: none
+    desc: Damping factor for stability. Values in the neighborhood of unity are recommended. The damping
+      factor is properly scaled to eliminate time step size dependency. Also, it is active if and only
+      if ET is defined.
   - name: TFS
     type: F
     width: 10
+    position: 30
+    default: none
     desc: Tensile failure strain
   - name: CFS
     type: F
     width: 10
+    position: 40
+    default: none
     desc: Compressive failure strain
   - name: LOFFSET
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Offset factor between 0 and 1.0 to determine permanent set upon unloading if the UNLOAD=3.0.  The
+      permanent sets in compression and tension are equal to the product of this offset value and the
+      maximum compressive and tensile displacements, respectively
   - name: IVS
     type: F
     width: 10
+    position: 60
+    default: none
     desc: Initial volume strain
+remarks: ''
 related:
+- '*DEFINE_CURVE'
 - '*EOS'
 - '*MAT_GENERAL_NONLINEAR_6DOF_DISCRETE_BEAM'
 - '*PART'
-notes: ''

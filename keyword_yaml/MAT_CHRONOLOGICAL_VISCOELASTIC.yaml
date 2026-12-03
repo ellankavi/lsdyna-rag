@@ -1,106 +1,158 @@
 keyword: '*MAT_CHRONOLOGICAL_VISCOELASTIC'
 category: MAT
-pages:
-- 1744
-- 1746
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A8
+    type: I
     width: 10
-    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+    position: 0
+    default: none
+    desc: Material identification. A unique number or label must be specified.
   - name: RO
     type: F
     width: 10
-    desc: Mass density
+    position: 10
+    default: none
+    desc: Mass density.
   - name: BULK
     type: F
     width: 10
-    desc: Elastic bulk modulus
+    position: 20
+    default: none
+    desc: ' Elastic bulk modulus.'
   - name: PCF
     type: F
     width: 10
-    desc: Tensile pressure elimination flag for solid elements only. If set to unity, tensile pressures are set to zero.
+    position: 30
+    default: none
+    desc: Tensile pressure elimination flag for solid elements only. If set to unity tensile pressures
+      are set to zero.
   - name: EF
     type: F
     width: 10
-    desc: 'Elastic flag: EQ.0: layer is viscoelastic. EQ.1: layer is elastic.'
+    position: 40
+    default: none
+    desc: Elastic flag (if equal 1, the layer is elastic. If 0 the layer is viscoelastic).
   - name: TREF
     type: F
     width: 10
-    desc: Reference temperature for shift function (must be greater than zero) A Chronological coefficient α(ta). See Remarks
-      below. B Chronological coefficient β(ta). See Remarks below.
+    position: 50
+    default: none
+    desc: Reference temperature for shift function (must be greater than zero).
   - name: A
     type: F
     width: 10
+    position: 60
+    default: none
+    desc: Chronological coefficient.
   - name: B
     type: F
     width: 10
+    position: 70
+    default: none
+    desc: Chronological coefficient.
 - card: '2'
   fields:
   - name: LCID
-    type: F
+    type: I
     width: 10
-    desc: Load curve ID for deviatoric behavior if constants, Gi and βi, are determined using a least squares fit. See Figure
-      M76-1 for an example relaxation curve.
+    position: 0
+    default: none
+    desc: Load curve ID for deviatoric behavior if constants, Gi, and Bi are determined via a least squares
+      fit. This relaxation curve is shown below.
+    link: '*DEFINE_CURVE'
   - name: NT
     type: I
     width: 10
-    desc: Number of terms in shear fit. The default is 6. Fewer than NT terms will be used if the fit produces one or more
-      negative shear moduli. Currently, the maximum number is 6.
+    position: 10
+    default: none
+    desc: Number of terms in shear fit. If zero the default is 6. Fewer than NT terms will be used if
+      the fit produces one or more negative shear moduli.Currently, the maximum number is set to 6.
   - name: BSTART
     type: F
     width: 10
-    desc: In the fit, β1 is set to zero, β2 is set to BSTART, β3 is 10 times β2, β4 is 10 times β3 , and so on. If zero, BSTART
-      is determined by an iterative trial and error scheme.
+    position: 20
+    default: none
+    desc: ' In the fit, B1 is set to zero, B2 is set to BSTART, B3 is 10 times B2, B4 is 100 times greater
+      than B3 , and so on. If zero, BSTART is determined by an iterative trial and error scheme.'
   - name: TRAMP
     type: F
     width: 10
+    position: 30
+    default: none
     desc: Optional ramp time for loading
   - name: LCIDK
-    type: F
+    type: I
     width: 10
-    desc: Load curve ID for bulk behavior if constants, Ki, and βKi are determined via a least squares fit. See Figure M76-1
-      for an example relaxation curve.
+    position: 40
+    default: none
+    desc: Load curve ID for bulk behavior if constants, Ki, and BKi are determined via a least squares
+      fit. This relaxation curve is shown below.
+    link: '*DEFINE_CURVE'
   - name: NTK
     type: I
     width: 10
-    desc: Number of terms desired in bulk fit. The default is 6. Currently, the maximum number is 6.
-  - name: BSTARTK TRAMPK
+    position: 50
+    default: none
+    desc: Number of terms desired in bulk fit. If zero the default is 6. Currently, the maximum number
+      is set to 6.
+  - name: BSTARTK
     type: F
     width: 10
-  - name: null
+    position: 60
+    default: none
+    desc: In the fit, BK1 is set to zero, BK2 is set to BSTARTK, BK3 is 10 times BK2, BK4 is 100 times
+      greater than BK3 , and so on. If zero, BSTARTK is determined by an iterative trial and error scheme.
+  - name: TRAMPK
     type: F
     width: 10
+    position: 70
+    default: none
+    desc: Optional ramp time for bulk loading.
 - card: '3'
   fields:
-  - name: Gi
+  - name: GI
     type: F
     width: 10
-  - name: BETAi
+    position: 0
+    default: none
+    desc: Optional shear relaxation modulus for the ith term.
+  - name: BETAI
     type: F
     width: 10
-  - name: Ki
+    position: 10
+    default: none
+    desc: Optional shear decay constant for the ith term.
+  - name: KI
     type: F
     width: 10
-  - name: BETAKi
+    position: 20
+    default: none
+    desc: ' Optional bulk relaxation modulus for the ith term.'
+  - name: BETAKI
     type: F
     width: 10
-remarks: The Cauchy stress, σij, is related to the strain rate by σij(t) = −pδij+ ∫gijkl(t−τ) ∂εkl(τ) ∂τ dτ t 0 For this model,
-  it is postulated that the mathematical form is preserved in the constitutive equation for aging; however two new material
-  functions, g0 ′ (ta) and g1 ′ (ta, t) are introduced to replace g0 and g1(t), which is expressed in terms of a Prony series
-  as in material model 76, *MAT_GENERAL_VISCOELASTIC. The aging time is denoted by ta. σij(ta, t) = −pδij+ ∫gijkl ′ (ta, t−τ)
-  ∂εkl(τ) ∂τ dτ t 0 where gijkl ′ (ta, t) = α(ta)gijkl[β(ta)t] . Here α(ta) and β(ta) are two new material properties that
-  are functions of the aging time ta. The material properties functions α(ta) and β(ta) will be determined using experimental
-  results. For determination of α(ta) and β(ta), the above equations can be written in the following form log(σij−pδij)ta,t=
-  log α(ta) + log(σij−pδij)ta=0,t→ξ log ξ= log β(ta) + log t Therefore, if one plots the stress as a function of time on log-log
-  scales, with the vertical axis being the stress and the horizontal axis being the time, then the stress-relaxation curve
-  for any aged time history can be obtained directly from the stress-relaxation curve at ta= 0 by imposing a vertical shift
-  and a horizontal shift on the stress-relaxation curves. The vertical shift and the horizontal shift are log α(ta) and log
-  β(ta) respectively.
+    position: 30
+    default: none
+    desc: Optional bulk decay constant for the ith term
+remarks: The Cauchy stress, σij, is related to the strain rate by σij(t) = −pδij+ ∫gijkl(t−τ) ∂εkl(τ)
+  ∂τ dτ t 0 For this model, it is postulated that the mathematical form is preserved in the constitutive
+  equation for aging; however two new material functions, g0 ′ (ta) and g1 ′ (ta, t) are introduced to
+  replace g0 and g1(t), which is expressed in terms of a Prony series as in material model 76, *MAT_GENERAL_VISCOELASTIC.
+  The aging time is denoted by ta. σij(ta, t) = −pδij+ ∫gijkl ′ (ta, t−τ) ∂εkl(τ) ∂τ dτ t 0 where gijkl
+  ′ (ta, t) = α(ta)gijkl[β(ta)t] . Here α(ta) and β(ta) are two new material properties that are functions
+  of the aging time ta. The material properties functions α(ta) and β(ta) will be determined using experimental
+  results. For determination of α(ta) and β(ta), the above equations can be written in the following form
+  log(σij−pδij)ta,t= log α(ta) + log(σij−pδij)ta=0,t→ξ log ξ= log β(ta) + log t Therefore, if one plots
+  the stress as a function of time on log-log scales, with the vertical axis being the stress and the
+  horizontal axis being the time, then the stress-relaxation curve for any aged time history can be obtained
+  directly from the stress-relaxation curve at ta= 0 by imposing a vertical shift and a horizontal shift
+  on the stress-relaxation curves. The vertical shift and the horizontal shift are log α(ta) and log β(ta)
+  respectively.
 related:
 - '*CONTROL_SHELL'
+- '*DEFINE_CURVE'
 - '*MAT_GENERAL_VISCOELASTIC'
-notes: ''

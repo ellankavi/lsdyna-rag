@@ -1,13 +1,71 @@
 keyword: '*RIGID_DEFORMABLE_CONTROL'
-category: Restart Input Data
-pages:
-- 3319
-- 3319
-purpose: Define parts to be switched from rigid to deformable and deformable to rigid in a restart. It is only possible to
-  switch parts on a restart if part switching was activated in the time zero analysis. See *DEFORMABLE_TO_RIGID for details
-  of part switching.
-cards: []
+category: RIGID
+source: pydyna+manual
+purpose: Define parts to be switched from rigid to deformable and deformable to rigid in a restart. It
+  is only possible to switch parts on a restart if part switching was activated in the time zero analysis.
+  See *DEFORMABLE_TO_RIGID for details of part switching.
+cards:
+- card: '1'
+  fields:
+  - name: NRBF
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Flag to delete or activate nodal rigid bodies. If nodal rigid bodies or generalized, weld definitions
+      are active in the deformable bodies that are switched to rigid, then the definitions should be deleted
+      to avoid instabilities:
+
+      EQ.0: no change,
+
+      EQ.1: delete,
+
+      EQ.2: activate.'
+  - name: NCSF
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Flag to delete or activate nodal constraint set. If nodal constraint/spotweld definitions are
+      active in the deformable bodies that are switched to rigid, then the definitions should be deleted
+      to avoid instabilities:
+
+      EQ.0: no change,
+
+      EQ.1: delete,
+
+      EQ.2: activate.'
+  - name: RWF
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Flag to delete or activate rigid walls:
+
+      EQ.0: no change,
+
+      EQ.1: delete,
+
+      EQ.2: activate.'
+  - name: DTMAX
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Maximum permitted time step size after restart.
+remarks: ''
 related:
 - '*DEFORMABLE_TO_RIGID'
 - '*RIGID_DEFORMABLE_OPTION'
-notes: ''

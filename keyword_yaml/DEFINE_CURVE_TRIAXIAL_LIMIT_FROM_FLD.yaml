@@ -1,37 +1,37 @@
 keyword: '*DEFINE_CURVE_TRIAXIAL_LIMIT_FROM_FLD'
 category: DEFINE
-pages:
-- 1977
-- 1979
-purpose: Create a stress triaxial limit curve from a given forming limit diagram (FLD) curve, which can be referred to by
-  material models utilizing a stress triaxial limit curve, such as *MAT_ADD_EROSION or *MAT_260B, or by keywords, such as
-  *CONTROL_- FORMING_ONESTEP. The conversion assumes plane stress and Von-Mises yield criterion. The converted stress triaxial
-  curve can be found in the ".o" file (a scratch file from batch queue run). A related keyword is *DEFINE_CURVE_FLD_FROM_TRIAXI-
-  AL_LIMIT.
+source: pydyna+manual
+purpose: Create a stress triaxial limit curve from a given forming limit diagram (FLD) curve, which can
+  be referred to by material models utilizing a stress triaxial limit curve, such as *MAT_ADD_EROSION
+  or *MAT_260B, or by keywords, such as *CONTROL_- FORMING_ONESTEP. The conversion assumes plane stress
+  and Von-Mises yield criterion. The converted stress triaxial curve can be found in the ".o" file (a
+  scratch file from batch queue run). A related keyword is *DEFINE_CURVE_FLD_FROM_TRIAXI- AL_LIMIT.
 cards:
 - card: '1'
   fields:
   - name: LCID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: 'The stress triaxial limit curve ID to be created. A1, A2, ... Abscissas represent minor true strains of a FLD curve.
-      O1, O2, ... Ordinates represent major true strains of a FLD curve. Example: The keyword input below includes the FLD
-      limit curve obtained from Li et al. [1]. Using a uniaxial tension model on a single element, Figure 16-22 shows the
-      calculated stress triaxial curve from LS-DYNA, which matches the triaxial curve from the paper.'
+    desc: FLD Load curve ID to be created.
 - card: '2'
   fields:
   - name: A1
-    type: E20.0
-    width: 10
+    type: F
+    width: 20
+    position: 0
     default: '0.0'
+    desc: Abscissa values. Only pairs have to be defined.
   - name: O1
-    type: E20.0
-    width: 10
+    type: F
+    width: 20
+    position: 20
     default: '0.0'
+    desc: Ordinate (function) values. Only pairs have to be defined.
+remarks: ''
 related:
 - '*CONTROL'
 - '*DEFINE_CURVE_FLD_FROM_TRIAXI'
 - '*MAT_260B'
 - '*MAT_ADD_EROSION'
-notes: ''

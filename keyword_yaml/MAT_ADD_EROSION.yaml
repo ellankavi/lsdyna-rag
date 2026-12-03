@@ -1,245 +1,328 @@
 keyword: '*MAT_ADD_EROSION'
 category: MAT
-pages:
-- 133
-- 141
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
+    position: 0
     default: none
-    desc: Material identification for which this erosion definition applies. A unique number or label must be specified (see
-      *PART).
+    desc: "Material identification for which this erosion definition applies.\n\tA unique number or label
+      must be specified."
+    link: '*MAT'
   - name: EXCL
     type: F
     width: 10
-    default: '0.0'
-    desc: The exclusion number (default value of 0.0 is recommended). For any failure value in *MAT_ADD_EROSION which is set
-      to this exclusion number, the associated failure criterion is not invoked. Or in other words, only the failure values
-      which are not set to the exclusion number are invoked. The default value of EXCL (0.0) eliminates from consideration
-      any failure criterion whose failure value is left blank or set to 0.0. As an example, to prevent a material from developing
-      tensile pressure, the user could specify an unusual value for the exclusion number, such as 1234, set MNPRES to 0.0,
-      and set all the other failure values in *MAT_ADD_EROSION to 1234. However, use of an exclusion number in this way is
-      nonessential since the same effect could be achieved without use of the exclusion number by setting MNPRES to a very
-      small negative value and leaving all the other failure values blank (or set to zero).
+    position: 10
+    default: none
+    desc: "The exclusion number, which applies to the failure values defined on Cards 1, 2, and 7.\n  When
+      any of the failure values on these cards are set to the exclusion number, \nthe associated failure
+      criterion is not invoked.  Or in other words, only the failure values not set to the exclusion number
+      are invoked.  \nThe default value of EXCL is 0.0, which eliminates all failure criteria from consideration
+      that have their constants left blank or set to 0.0.  As an example, \nto prevent a material from
+      developing tensile pressure, the user could specify an unusual value for \nthe exclusion number,
+      e.g., 1234, set MNPRES to 0.0, and set all the remaining failure values to 1234.  \nHowever, use
+      of an exclusion number may be considered nonessential since the same effect \ncould be achieved
+      without use of the exclusion number by setting MNPRES to a very small negative value."
   - name: MXPRES
     type: F
     width: 10
-    default: '0.0'
-    desc: Maximum pressure at failure, Pmax. If the value is exactly zero, it is automatically excluded to maintain compatibility
-      with old input files.
+    position: 20
+    default: none
+    desc: Maximum pressure at failure,  . If the value is exactly zero, it is automatically excluded to
+      maintain compatibility with old input files
   - name: MNEPS
     type: F
     width: 10
-    default: '0.0'
-    desc: Minimum principal strain at failure, εmin. If the value is exactly zero, it is automatically excluded to maintain
-      compatibility with old input files.
+    position: 30
+    default: none
+    desc: Minimum principal strain at failure,  . If the value is exactly zero, it is automatically excluded
+      to maintain compatibility with old input files
   - name: EFFEPS
     type: F
     width: 10
-    default: '0.0'
-    desc: 'Maximum effective strain at failure: εeff = ∑√2 3 εij devεij dev ij . If the value is exactly zero, it is automatically
-      excluded to maintain compatibility with old input files. If the value is negative, then |EFFEPS| is the effective plastic
-      strain at failure. In combination with cohesive elements, EFFEPS is the maximum effective in-plane strain.'
+    position: 40
+    default: none
+    desc: Maximum effective strain at failure, . If the value is exactly zero, it is automatically excluded
+      to maintain compatibility with old input files
   - name: VOLEPS
     type: F
     width: 10
-    default: '0.0'
-    desc: Volumetric strain at failure, εvol = ε11 + ε22 + ε33 , or ln(relative volume) . VOLEPS can be a positive or negative
-      number depending on whether the failure is in tension or compression, respectively. If the value is exactly zero, it
-      is automatically excluded to maintain compatibility with old input files.
+    position: 50
+    default: none
+    desc: Volumetric strain at failure,  .  VOLEPS can be a positive or negative number depending on whether
+      the failure is in tension or compression, respectively.  If the value is exactly zero, it is automatically
+      excluded to maintain compatibility with old input files
   - name: NUMFIP
     type: F
     width: 10
+    position: 60
     default: '1.0'
-    desc: 'Number or percentage of failed integration points prior to element deletion (default is 1). See Remark 2. NUMFIP
-      does not apply to higher order solid element types 24, 25, 26, 27, 28, and 29, rather see the variable VOLFRAC. Also,
-      when the material is a composite defined with *PART_COMPOSITE with different materials through-the-thickness, this field
-      should not be used; use *DEFINE_ELEMENT_EROSION instead. GT.0.0: Number of integration points which must fail before
-      element is deleted LT.0.0: Applies only to shells. |NUMFIP| is the percentage of integration points which must exceed
-      the failure criterion before the element fails. If NUMFIP < -100, then |NUMFIP|-100 is the number of failed integration
-      points prior to element deletion.'
+    desc: "Number or percentage of failed integration points prior to element deletion (default is 1).
+      \ See Remark 2.\n  NUMFIP does not apply to higher order solid element types 24, 25, 26, 27, 28,
+      and 29, rather see the variable VOLFRAC.\nGT.0.0:\tNumber of integration points which must fail
+      before element is deleted.\nLT.0.0:\tApplies only to shells. \"|NUMFIP|\" is the percentage of integration
+      points which must exceed the failure criterion before the element fails.\n  If NUMFIP < -100, then
+      \"|NUMFIP|-100\"  is the number of failed integration points prior to element deletion."
   - name: NCS
     type: F
     width: 10
-    default: 1.0/0.0
-    desc: Number of failure conditions to satisfy before failure occurs. For example, if SIGP1 and SIGVM are defined and if
-      NCS = 2, both failure criteria must be met before element deletion can occur. The default is set to unity.
+    position: 70
+    default: '1.0'
+    desc: Number of failure conditions to satisfy before failure occurs.  For example, if SIGP1 and SIGVM
+      are defined and if NCS=2, both failure criteria must be met before element deletion can occur.  The
+      default is set to unity.
 - card: '2'
   fields:
   - name: MNPRES
     type: F
     width: 10
+    position: 0
     default: none
-    desc: Minimum pressure at failure, Pmin.
+    desc: 'Minimum pressure at failure, '
   - name: SIGP1
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Maximum principal stress at failure, σmax.
+    desc: Maximum principal stress at failur, Sigma max .
   - name: SIGVM
     type: F
     width: 10
+    position: 20
     default: none
-    desc: 'Equivalent stress at failure, σ̅̅̅̅max LT.0: -SIGMVM is a load curve ID giving the equivalent stress at failure
-      as a function of the effective strain rate (the curve should not extrapolate to zero or failure may occur at low strain).'
+    desc: Equivalent stress at failure, The equivalent stress at failure is made a function of the effective
+      strain rate by setting SIGVM to the negative of the appropriate load curve ID, Sigma max
   - name: MXEPS
-    type: F
+    type: F/I
     width: 10
+    position: 30
     default: none
-    desc: 'Variable to invoke a failure criterion based on maximum principal strain. GT.0.0: Maximum principal strain at failure,
-      εmax LT.0.0: -MXEPS is the ID of a curve giving maximum principal strain at failure as a function of effective strain
-      rate (The curve should not extrapolate to zero or failure may occur at low strain). A filter is applied to the effective
-      strain rate according to DTEFLT (see Card 5).'
+    desc: "Variable to invoke a failure criterion based on maximum principal strain.\nGT.0:    Maximum
+      principal strain at failure, ε_max.\nLT.0:    -MXEPS is the ID of a curve giving maximum principal
+      strain at failure as a function of effective strain rate.\n  A filter is applied to the effective
+      strain rate according to DTEFLT; see Card 8."
   - name: EPSSH
     type: F
     width: 10
+    position: 40
     default: none
-    desc: Tensorial shear strain at failure, γmax/2
+    desc: Tensorial shear strain at failure, r max .
   - name: SIGTH
     type: F
     width: 10
+    position: 50
     default: none
-    desc: Threshold stress, σ0
+    desc: Threshold stress, Sigma 0 .
   - name: IMPULSE
     type: F
     width: 10
+    position: 60
     default: none
-    desc: Stress impulse for failure, Kf
+    desc: Stress impulse for failure, K f.
   - name: FAILTM
     type: F
     width: 10
+    position: 70
     default: none
-    desc: 'Failure time. When the problem time exceeds the failure time, the material is removed. GT.0: Failure time is active
-      during any phase of the analysis. LT.0: Failure time is set to |FAILTM|. This criterion in inactive during the dynamic
-      relaxation phase. Damage Model Card. The following card is optional.'
+    desc: "Failure time. When the problem time exceeds the failure time, the material is removed.\nGT.0:\tFailure
+      time is active during any phase of the analysis.\nLT.0:\tFailure time is set to |FAILTM| but this
+      criterion in inactive during the dynamic relaxation phase."
 - card: '3'
   fields:
   - name: IDAM
-    type: A8
+    type: I
     width: 10
-    default: '0.0'
-    desc: 'Flag for damage model. EQ.0: No damage model is used. NE.0: Damage models GISSMO or DIEM, see manuals of R10 and
-      before. Still available here for backward compatibility (see preferred keywords *MAT_ADD_DAMAGE_- DIEM/GISSMO as of
-      R11).'
+    position: 0
+    default: none
+    desc: "Flag for damage model.\n    EQ.0: no damage model is used.\n    NE.0:\tDamage models GISSMO
+      or DIEM, see manuals of R10 and before. \nStill available here for backward compatibility, but description
+      actually moved to new keywords *MAT_ADD_DAMAGE_DIEM/GISSMO\n, "
+  - name: '-'
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: ' .'
+  - name: '-'
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: ' '
+  - name: '-'
+    type: I
+    width: 10
+    position: 30
+    default: none
+  - name: '-'
+    type: I
+    width: 10
+    position: 40
+    default: none
+  - name: '-'
+    type: I
+    width: 10
+    position: 50
+    default: none
+  - name: '-'
+    type: I
+    width: 10
+    position: 60
+    default: none
   - name: LCREGD
-    type: F
+    type: I
     width: 10
-    default: '0.0'
-    desc: Load curve ID defining element size dependent regularization factors. This feature can be used with the standard
-      failure criteria of Cards 1 (MXPRES, MNEPS, EFFEPS, VOLEPS), 2 (MNPRES, SIGP1, SIGVM, MXEPS, EPSSH, IMPULSE) and 4 (LCFLD,
-      EPSTHIN).
+    position: 70
+    default: none
+    desc: Load curve ID defining element size dependent regularization factors for equivalent plastic
+      strain to failure.
+    link: '*DEFINE_CURVE'
 - card: '4'
   fields:
   - name: LCFLD
-    type: F
+    type: I
     width: 10
-    default: '0.0'
-    desc: Load curve ID or table ID. Load curve defines the Forming Limit Diagram, where minor engineering strains in percent
-      are defined as abscissa values and major engineering strains in percent are defined as ordinate values. Table defines
-      for each strain rate
+    position: 0
+    default: none
+    desc: Load curve ID or Table ID. Load curve defines the Forming Limit Diagram, where minor engineering
+      strains in percent are defined as abscissa values and major engineering strains in percent are defined
+      as ordinate values. Table defines for each strain rate an associated FLD curve. The forming limit
+      diagram is shown in Figure Error! Reference source not found.. In defining the curve, list pairs
+      of minor and major strains starting with the left most point and ending with the right most point.
+      This criterion is only available for shell elements.
+    link: '*DEFINE_CURVE'
   - name: NSFF
-    type: F
+    type: I
     width: 10
-    default: '0.0'
-    desc: Number of explicit time step cycles for stress fade-out used in the LCFLD criterion. Default is 10.
+    position: 10
+    default: '10'
+    desc: Number of explicit time step cycles for stress fade-out used in the LCFLD criterion. Default
+      is 10.
   - name: EPSTHIN
     type: F
     width: 10
-    default: '0.0'
-    desc: 'Thinning strain at failure for thin and thick shells. GT.0.0: Individual thinning for each integration point from
-      zstrain LT.0.0: Averaged thinning strain from element thickness change'
+    position: 20
+    default: none
+    desc: "Thinning strain at failure for thin and thick shells. \nGT.0.0:\tindividual thinning for each
+      integration point from z-strain\nLT.0.0:\taveraged thinning strain from element thickness change"
   - name: ENGCRT
     type: F
     width: 10
-    default: '0.0'
-    desc: Critical energy for nonlocal failure criterion; see Remark 1i below.
+    position: 30
+    default: none
+    desc: Critical energy for nonlocal failure criterion
   - name: RADCRT
     type: F
     width: 10
-    default: '0.0'
-    desc: Critical radius for nonlocal failure criterion; see Remark 1i below.
-  - name: LCEPS12 LCEPS13 LCEPSMX
+    position: 40
+    default: none
+    desc: Critical radius for nonlocal failure criterion
+  - name: LCEPS12
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 50
+    default: none
+    desc: Load curve ID defining in-plane shear strain limit_12^c vs. element size
+    link: '*DEFINE_CURVE'
+  - name: LCEPS13
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 60
+    default: none
+    desc: Load curve ID defining through-thickness shear strain limit_13^c vs. element size
+    link: '*DEFINE_CURVE'
+  - name: LCEPSMX
     type: I
     width: 10
-    default: '0'
+    position: 70
+    default: none
+    desc: Load curve ID defining in-plane major strain limit_1^c vs. element size
+    link: '*DEFINE_CURVE'
 - card: '5'
   fields:
   - name: DTEFLT
     type: F
     width: 10
-    default: see_below
-    desc: The time period (or inverse of the cutoff frequency) for the lowpass filter applied to the effective strain rate
-      when MXEPS is
+    position: 0
+    default: none
+    desc: "The time period (or inverse of the cutoff frequency) for the low-pass filter applied to the
+      effective strain rate when MXEPS is negative. \nIf DTEFLT is set to zero or left blank, no filtering
+      of the effective strain rate is performed in the determination of the maximum principal strain to
+      failure."
   - name: VOLFRAC
     type: F
     width: 10
-    default: '0.5'
-    desc: The volume fraction of higher order solid element types 24, 25, 26, 27, 28, and 29 required to fail before the element
-      is deleted. The default is 0.5.
+    position: 10
+    default: none
+    desc: The volume fraction required to fail before the element is deleted. The default is 0.5. It is
+      used for higher order solid element types 24, 25, 26, 27, 28, and 29, and all isogeometric solids
+      and shell elements.
   - name: MXTMP
     type: F
     width: 10
+    position: 20
     default: none
     desc: Maximum temperature at failure
   - name: DTMIN
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Minimum time step size at failure
-remarks: '1. Failure Criteria. In addition to failure time, supported criteria for failure are: a) P≥Pmax, where P is the
-  pressure (positive in compression), and Pmax is the maximum pressure at failure b) ε3 ≤εmin, where ε3 is the minimum principal
-  strain, and εmin is the minimum principal strain at failure c) P≤Pmin, where P is the pressure (positive in compression),
-  and Pmin is the minimum pressure at failure d) σ1 ≥σmax, where σ1 is the maximum principal stress, and σmax is the maximum
-  principal stress at failure e) √3 2 σij ′ σij ′ ≥σ̅̅̅̅max, where σij ′ are the deviatoric stress components, and σ̅̅̅̅max
-  is the equivalent stress at failure f) ε1 ≥εmax, where ε1 is the maximum principal strain, and εmax is the maximum principal
-  strain at failure g) γ1 ≥γmax/2, where γ1 is the maximum tensorial shear strain = (ε1 −ε3)/ 2, and γmax is the engineering
-  shear strain at failure h) The Tuler-Butcher criterion, ∫[max(0, σ1 t 0 −σ0)]2dt ≥Kf , where σ1 is the maximum principal
-  stress, σ0 is a specified threshold stress, σ1 ≥σ0 ≥0, and Kf is the stress impulse for failure. Stress values below the
-  threshold value are too low to cause fracture even for very long duration loadings. i) A nonlocal failure criterion which
-  is mainly intended for windshield impact can be defined using ENGCRT, RADCRT, and one additional "main" failure criterion
-  (only SIGP1 is available at the moment). All three parameters should be defined for one part, namely the windshield glass
-  and the glass should be discretized with shell elements. The course of events of this nonlocal failure model is as follows:
-  If the main failure criterion SIGP1 is fulfilled, the corresponding element is flagged as center of impact, but no element
-  erosion takes place yet. Then, the internal energy of shells inside a circle, defined by RADCRT, around the center of impact
-  is tested against the product of the given critical energy ENGCRT and the "area factor". The area factor is defined as,
-  Area Factor = total area of shell elements found inside the circle 2π× RADCRT2 The reason for having two times the circle
-  area in the denominator is that we expect two layers of shell elements, as would typically be the case for laminated windshield
-  glass. If this energy criterion is exceeded, all elements of the part are now allowed to be eroded by the main failure criterion.
-  j) An element size dependent mixed-mode fracture criterion (MMFC) can be defined for shell elements using load curves LCEPS12,
-  LCEPS23, and LCEPSMX. Failure happens if NCS (see Card 1) of these three criteria are met LCEPS12: γ12 = 1 2(ε1 −ε2) ≥γ12
-  c(le) if −2.0 ≤ε2 ε1 ⁄ ≤−0.5 LCEPS13: γ13 = 1 2(ε1 −ε3) ≥γ13 c(le) if −0.5 ≤ε2 ε1 ⁄ ≤1.0 LCEPSMX: ε1 ≥ε1 c(le) if −0.5 ≤ε2
-  ε1 ⁄ ≤1.0 where γ12 and γ13 are in-plane and through-thickness shear strains, ε1 and ε2 are in-plane major and minor strains,
-  and ε3 is the through-thickness strain. The characteristic element size is le and it is computed as the square root of the
-  shell element area. More details can be found in Zhu & Zhu (2011). 2. NUMFIP. Element erosion depends on the type of element
-  and the value of NUMFIP. a) When NUMFIP > 0, elements erode when NUMFIP points fail. b) For shells only, when -100 ≤ NUMFIP
-  < 0, elements erode when |NUMFIP| percent of the integration points fail. c) For shells only, when NUMFIP < -100, elements
-  erode when |NUMFIP| − 100 integration points fail. For NUMFIP > 0 and -100 ≤ NUMFIP < 0, layers retain full strength until
-  the element is eroded. For NUMFIP < -100, the stress at an integration point immediately drops to zero when failure is detected
-  at that integration point. 3. Instability. If the keyword *DEFINE_MATERIAL_HISTORIES is used to output the instability,
-  the following table gives a summary of the output properties. Currently only failure values based on the first two cards
-  of this keyword are supported but others can be added on request; for the unsupported options the output will be zero. The
-  instability value is defined as the quantity of interest divided by its corresponding upper limit (restricted to be positive).
-  *DEFINE_MATERIAL_HISTORIES Properties Label Attributes Description Instability - - - - Maximum of the ones listed below
-  Instability -1 - - - P/MXPRES Instability -2 - - - ε3/MNEPS Instability -3 - - - εp/EFFEPS Instability -4 - - - εvol/VOLEPS
-  Instability -5 - - - P/MNPRES Instability -6 - - - σ1/SIGP1 Instability -7 - - - √3 2 σij ′ σij ′ /SIGVM Instability -8
-  - - - ε1/MXEPS Instability -9 - - - γ1/EPSSH Instability -10 - - - ∫[max(0, σ1 t 0 −σ0)]2dt/IMPULSE Instability -12 - -
-  - t/FAILTM'
+    desc: '-'
+remarks: '1. Failure Criteria. In addition to failure time, supported criteria for failure are: a) P≥Pmax,
+  where P is the pressure (positive in compression), and Pmax is the maximum pressure at failure b) ε3
+  ≤εmin, where ε3 is the minimum principal strain, and εmin is the minimum principal strain at failure
+  c) P≤Pmin, where P is the pressure (positive in compression), and Pmin is the minimum pressure at failure
+  d) σ1 ≥σmax, where σ1 is the maximum principal stress, and σmax is the maximum principal stress at failure
+  e) √3 2 σij ′ σij ′ ≥σ̅̅̅̅max, where σij ′ are the deviatoric stress components, and σ̅̅̅̅max is the
+  equivalent stress at failure f) ε1 ≥εmax, where ε1 is the maximum principal strain, and εmax is the
+  maximum principal strain at failure g) γ1 ≥γmax/2, where γ1 is the maximum tensorial shear strain =
+  (ε1 −ε3)/ 2, and γmax is the engineering shear strain at failure h) The Tuler-Butcher criterion, ∫[max(0,
+  σ1 t 0 −σ0)]2dt ≥Kf , where σ1 is the maximum principal stress, σ0 is a specified threshold stress,
+  σ1 ≥σ0 ≥0, and Kf is the stress impulse for failure. Stress values below the threshold value are too
+  low to cause fracture even for very long duration loadings. i) A nonlocal failure criterion which is
+  mainly intended for windshield impact can be defined using ENGCRT, RADCRT, and one additional "main"
+  failure criterion (only SIGP1 is available at the moment). All three parameters should be defined for
+  one part, namely the windshield glass and the glass should be discretized with shell elements. The course
+  of events of this nonlocal failure model is as follows: If the main failure criterion SIGP1 is fulfilled,
+  the corresponding element is flagged as center of impact, but no element erosion takes place yet. Then,
+  the internal energy of shells inside a circle, defined by RADCRT, around the center of impact is tested
+  against the product of the given critical energy ENGCRT and the "area factor". The area factor is defined
+  as, Area Factor = total area of shell elements found inside the circle 2π× RADCRT2 The reason for having
+  two times the circle area in the denominator is that we expect two layers of shell elements, as would
+  typically be the case for laminated windshield glass. If this energy criterion is exceeded, all elements
+  of the part are now allowed to be eroded by the main failure criterion. j) An element size dependent
+  mixed-mode fracture criterion (MMFC) can be defined for shell elements using load curves LCEPS12, LCEPS23,
+  and LCEPSMX. Failure happens if NCS (see Card 1) of these three criteria are met LCEPS12: γ12 = 1 2(ε1
+  −ε2) ≥γ12 c(le) if −2.0 ≤ε2 ε1 ⁄ ≤−0.5 LCEPS13: γ13 = 1 2(ε1 −ε3) ≥γ13 c(le) if −0.5 ≤ε2 ε1 ⁄ ≤1.0 LCEPSMX:
+  ε1 ≥ε1 c(le) if −0.5 ≤ε2 ε1 ⁄ ≤1.0 where γ12 and γ13 are in-plane and through-thickness shear strains,
+  ε1 and ε2 are in-plane major and minor strains, and ε3 is the through-thickness strain. The characteristic
+  element size is le and it is computed as the square root of the shell element area. More details can
+  be found in Zhu & Zhu (2011). 2. NUMFIP. Element erosion depends on the type of element and the value
+  of NUMFIP. a) When NUMFIP > 0, elements erode when NUMFIP points fail. b) For shells only, when -100
+  ≤ NUMFIP < 0, elements erode when |NUMFIP| percent of the integration points fail. c) For shells only,
+  when NUMFIP < -100, elements erode when |NUMFIP| − 100 integration points fail. For NUMFIP > 0 and -100
+  ≤ NUMFIP < 0, layers retain full strength until the element is eroded. For NUMFIP < -100, the stress
+  at an integration point immediately drops to zero when failure is detected at that integration point.
+  3. Instability. If the keyword *DEFINE_MATERIAL_HISTORIES is used to output the instability, the following
+  table gives a summary of the output properties. Currently only failure values based on the first two
+  cards of this keyword are supported but others can be added on request; for the unsupported options
+  the output will be zero. The instability value is defined as the quantity of interest divided by its
+  corresponding upper limit (restricted to be positive). *DEFINE_MATERIAL_HISTORIES Properties Label Attributes
+  Description Instability - - - - Maximum of the ones listed below Instability -1 - - - P/MXPRES Instability
+  -2 - - - ε3/MNEPS Instability -3 - - - εp/EFFEPS Instability -4 - - - εvol/VOLEPS Instability -5 - -
+  - P/MNPRES Instability -6 - - - σ1/SIGP1 Instability -7 - - - √3 2 σij ′ σij ′ /SIGVM Instability -8
+  - - - ε1/MXEPS Instability -9 - - - γ1/EPSSH Instability -10 - - - ∫[max(0, σ1 t 0 −σ0)]2dt/IMPULSE
+  Instability -12 - - - t/FAILTM'
 related:
 - '*CONTROL_MAT'
+- '*DEFINE_CURVE'
 - '*DEFINE_ELEMENT_EROSION'
 - '*DEFINE_MATERIAL_HISTORIES'
+- '*MAT'
 - '*MAT_ADD_DAMAGE_DIEM'
 - '*PART_COMPOSITE'
-notes: ''

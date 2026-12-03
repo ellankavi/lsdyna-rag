@@ -1,284 +1,422 @@
 keyword: '*MAT_278'
 category: MAT
-pages:
-- 1751
-- 1757
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A8
+    type: I
     width: 10
-    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+    position: 0
+    default: none
+    desc: Material identification. A unique number or label must be specified.
   - name: RO
     type: F
     width: 10
-    desc: Mass density
+    position: 10
+    default: none
+    desc: Mass density.
   - name: E1
     type: F
     width: 10
-    desc: Young's modulus in the yarn's axial direction, E1
+    position: 20
+    default: none
+    desc: Young's modulus in the yarn's axial direction, E1.
   - name: E2
     type: F
     width: 10
-    desc: Young's modulus in the yarn's transverse direction, E2
+    position: 30
+    default: none
+    desc: Young's modulus in the yarn's transverse direction, E2.
   - name: G12
     type: F
     width: 10
-    desc: Shear modulus of the yarns, G12
+    position: 40
+    default: none
+    desc: Shear modulus of the yarns, G12.
   - name: G23
     type: F
     width: 10
-    desc: Transverse shear modulus
+    position: 50
+    default: none
+    desc: Transverse shear modulus.
   - name: EU
     type: F
     width: 10
-    desc: Ultimate strain at failure C Coefficient of friction between the fibers
+    position: 60
+    default: none
+    desc: Ultimate strain at failure.
   - name: C
     type: F
     width: 10
+    position: 70
+    default: none
+    desc: Coefficient of friction between the fibers.
 - card: '2'
   fields:
   - name: EKA
     type: F
     width: 10
-    desc: Elastic constant of element "a"
+    position: 0
+    default: none
+    desc: Elastic constant of element "a".
   - name: EUA
     type: F
     width: 10
-    desc: Ultimate strain of element "a"
+    position: 10
+    default: none
+    desc: Ultimate strain of element "a".
   - name: VMB
     type: F
     width: 10
-    desc: Damping coefficient of element "b"
+    position: 20
+    default: none
+    desc: Damping coefficient of element "b".
   - name: EKB
     type: F
     width: 10
+    position: 30
+    default: none
     desc: Elastic constant of element "b"
   - name: THL
     type: F
     width: 10
-    desc: Yarn locking angle
+    position: 40
+    default: none
+    desc: Yarn locking angle.
   - name: TA
     type: F
     width: 10
-    desc: Transition angle of locking
+    position: 50
+    default: none
+    desc: Transition angle of locking.
   - name: THI1
     type: F
     width: 10
-    desc: Initial braid angle 1
+    position: 60
+    default: none
+    desc: Initial braid angle 1.
   - name: THI2
     type: F
     width: 10
-    desc: Initial braid angle 2
+    position: 70
+    default: none
+    desc: Initial braid angle 2.
 - card: '3'
   fields:
   - name: W
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Fiber width.
   - name: SPAN
     type: F
     width: 10
-    desc: Span between the fibers
+    position: 10
+    default: none
+    desc: Span between the fibers.
   - name: THICK
     type: F
     width: 10
-    desc: Real fiber thickness H Effective fiber thickness
+    position: 20
+    default: none
+    desc: Real fiber thickness.
   - name: H
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Effective fiber thickness
   - name: AREA
     type: F
     width: 10
-    desc: Fiber cross-sectional area
+    position: 40
+    default: none
+    desc: Fiber cross-sectional area.
   - name: E3
     type: F
     width: 10
-    desc: Young's modulus E3 in "thickness" direction as defined by the 3rd axis of the material coordinate system (solids
-      only)
+    position: 50
+    default: none
+    desc: Young's modulus in "thickness" direction as defined by the 3rd axis of the material coordinate
+      system (solids only).
   - name: PR13
     type: F
     width: 10
-    desc: Transverse Poisson's ratio ν13 (solids only)
+    position: 60
+    default: none
+    desc: Transverse Poisson's ratio v13(solids only).
   - name: PR23
     type: F
     width: 10
-    desc: Transverse Poisson's ratio ν23 (solids only)
+    position: 70
+    default: none
+    desc: Transverse Poisson's ratio v23 (solids only).
 - card: '4'
   fields:
   - name: AOPT
     type: F
     width: 10
-    desc: 'Material axes option (see MAT_OPTION TROPIC_ELASTIC for a more complete description): EQ.0.0: locally orthotropic
-      with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES. EQ.1.0: locally orthotropic
-      with material axes determined by a point in space and the global location of the element center; this is the a-direction.
-      EQ.2.0: globally orthotropic with material axes determined by vectors defined below, as with *DEFINE_COORDI- NATE_VECTOR.
-      EQ.3.0: locally orthotropic material axes for each integration point determined by rotating the material axes about
-      the element normal by an angle, Bi (see *PART_COM- POSITE), from a line in the plane of the element defined by the cross
-      product of the vector v with the element normal. EQ.4.0: locally orthotropic in cylindrical coordinate system with the
-      material axes determined by a vector v, and an originating point, p, which define the centerline axis. This option is
-      for solid elements only. LT.0.0: the absolute value of AOPT is a coordinate system ID number (CID on *DEFINE_COORDINATE_NODES,
-      *DEFINE_COORDINATE_SYSTEM or *DEFINE_CO- ORDINATE_VECTOR). A1, A2, A3 Components of vector a for AOPT = 2.0 XP, YP,
-      ZP Coordinates of point p for AOPT = 1.0 and 4.0'
+    position: 0
+    default: none
+    desc: "Material axes option (see MAT_OPTION TROPIC_ELASTIC for a\n\tmore complete description):\n\tEQ.0.0:
+      locally orthotropic with material axes determined by\n\t\telement nodes 1, 2, and 4, as with *DEFINE_COORDINATE_NODES.\n\t\tEQ.2.0:
+      globally orthotropic with material axes determined by\n\t\tvectors defined below, as with *DEFINE_COORDINATE_VECTOR.\n\t\tEQ.3.0:
+      locally orthotropic material axes for each integration\n\t\tpoint determined by rotating the material
+      axes about\n\t\tthe element normal by an angle, Bi (see\n\t\t*PART_COMPOSITE), from a line in the
+      plane of the\n\t\telement defined by the cross product of the vector ..\n\t\twith the element normal.\n\t\tLT.0.0:
+      the absolute value of AOPT is a coordinate system ID\n\t\tnumber (CID on *DEFINE_COORDINATE_NODES,\n\t\t*DEFINE_COORDINATE_SYSTEM
+      or *DEFINE_COORDINATE_VECTOR). \nAvailable in R3 version of 971 and later."
   - name: A1
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Define components of vector a for AOPT = 2.0.
   - name: A2
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Define components of vector a for AOPT = 2.0.
   - name: A3
     type: F
     width: 10
-  - name: XP
-    type: F
-    width: 10
-  - name: YP
-    type: F
-    width: 10
-  - name: ZP
-    type: F
-    width: 10
+    position: 30
+    default: none
+    desc: Define components of vector a for AOPT = 2.0
 - card: '5'
   fields:
   - name: V1
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Define components of vector v for AOPT = 3.0.
   - name: V2
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Define components of vector v for AOPT = 3.0.
   - name: V3
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Define components of vector v for AOPT = 3.0.
   - name: D1
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Define components of vector d for AOPT = 2.0
   - name: D2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Define components of vector d for AOPT = 2.0.
   - name: D3
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Define components of vector d for AOPT = 2.0.
 - card: '6'
   fields:
   - name: VYARN
     type: F
     width: 10
-    desc: Volume fraction of yarn
+    position: 0
+    default: none
+    desc: Volume fraction of yarn.
 - card: '7'
   fields:
   - name: K1
     type: F
     width: 10
-    desc: Parameter k1 for Kamal model
+    position: 0
+    default: none
+    desc: Parameter k1 for Kamal model.
   - name: K2
     type: F
     width: 10
-    desc: Parameter k2 for Kamal model
+    position: 10
+    default: none
+    desc: Parameter k2 for Kamal model.
   - name: C1
     type: F
     width: 10
-    desc: Parameter c1 for Kamal model
+    position: 20
+    default: none
+    desc: Parameter c1 for Kamal model.
   - name: C2
     type: F
     width: 10
-    desc: Parameter c2 for Kamal model M Exponent m for Kamal model N Exponent n for Kamal model
+    position: 30
+    default: none
+    desc: Parameter c2 for Kamal model
   - name: M
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Exponent m for Kamal model
   - name: N
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Exponent n for Kamal model.
 - card: '8'
   fields:
   - name: CHEXP1
     type: F
     width: 10
-    desc: Quadratic parameter γ2 for chemical shrinkage
+    position: 0
+    default: none
+    desc: Quadratic parameter γ2 for chemical shrinkage.
   - name: CHEXP2
     type: F
     width: 10
-    desc: Quadratic parameter γ1 for chemical shrinkage
+    position: 10
+    default: none
+    desc: Quadratic parameter γ1 for chemical shrinkage.
   - name: CHEXP3
     type: F
     width: 10
-    desc: Quadratic parameter γ0 for chemical shrinkage
+    position: 20
+    default: none
+    desc: Quadratic parameter γ0 for chemical shrinkage.
   - name: LCCHEXP
     type: I
     width: 10
-    desc: Load curve ID to define the coefficient for chemical shrinkage γ(α) as a function of the state of cure α. If set,
-      parameters CHEXP1, CHEXP2, and CHEXP3 are ignored.
+    position: 30
+    default: none
+    desc: "Load curve ID to define the coefficient for chemical shrinkage\n\tγ(α) as a function of the
+      state of cure α. If set, parameters\n\tCHEXP1, CHEXP2, and CHEXP3 are ignored"
+    link: '*DEFINE_CURVE'
   - name: LCTHEXP
     type: I
     width: 10
-    desc: Load curve ID or table ID defining the instantaneous coefficient of thermal expansion β(α, T) as a function of cure
-      α and temperature T. If referring to a load curve, parameter β(T) is a function of temperature T. R Gas constant R for
-      Kamal model
+    position: 40
+    default: none
+    desc: "Load curve ID or table ID defining the instantaneous coefficient\n\tof thermal expansion β(α,
+      T) as a function of cure α and\n\ttemperature T. If referring to a load curve, parameter β(T) is
+      a\n\tfunction of temperature T."
+    link: '*DEFINE_CURVE'
   - name: R
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Gas constant R for Kamal model.
   - name: TREF
     type: F
     width: 10
-    desc: Reference temperature T0 for secant form of thermal expansion
+    position: 60
+    default: none
+    desc: Reference temperature T0 for secant form of thermal expansion.
   - name: DOCREF
     type: F
     width: 10
-    desc: Reference degree of cure α0 for sequential form of chemical expansion
+    position: 70
+    default: none
+    desc: Reference degree of cure α0 for sequential form of chemical expansion.
 - card: '9'
   fields:
   - name: WLFTREF
     type: F
     width: 10
-    desc: Reference temperature for WLF shift function
+    position: 0
+    default: none
+    desc: Reference temperature for WLF shift function.
   - name: WLFA
     type: F
     width: 10
-    desc: Parameter A for WLF shift function
+    position: 10
+    default: none
+    desc: Parameter A for WLF shift function.
   - name: WLFB
     type: F
     width: 10
-    desc: Parameter B for WLF shift function
+    position: 20
+    default: none
+    desc: Parameter B for WLF shift function.
   - name: LCG0
     type: I
     width: 10
+    position: 30
+    default: none
     desc: Load curve ID defining the instantaneous shear modulus G0 as a function of state of cure
+    link: '*DEFINE_CURVE'
   - name: LCK0
     type: I
     width: 10
-    desc: Load curve ID defining the instantaneous bulk modulus K0 as a function of state of cure
+    position: 40
+    default: none
+    desc: "Load curve ID defining the instantaneous bulk modulus K0 as a\tfunction of state of cure."
+    link: '*DEFINE_CURVE'
   - name: IDOC
     type: F
     width: 10
-    desc: Initial degree of cure
+    position: 50
+    default: none
+    desc: Initial degree of cure.
   - name: INCR
     type: I
     width: 10
-    desc: 'Flag for stress formulation: EQ.0: total formulation (default) EQ.1: incremental formulation (recommended)'
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag for stress formulation:\n\tEQ.0: total formulation (default)\n\tEQ.1: incremental formulation
+      (recommended)."
   - name: QCURE
     type: F
     width: 10
-    desc: Heat generation factor, relating the heat generated in one time step with the increment of the degree of cure in
-      that step
+    position: 70
+    default: none
+    desc: Heat generation factor, relating the heat generated in one time step with the increment of the
+      degree of cure in that step.
 - card: '10'
   fields:
   - name: Gi
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Shear relaxation modulus for the ith term for fully cured material.
   - name: BETAGi
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Shear decay constant for the ith term for fully cured material.
   - name: Ki
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Bulk relaxation modulus for the ith term for fully cured material.
   - name: BETAKi
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Bulk decay constant for the ith term for fully cured material
+remarks: ''
 related:
 - '*DEFINE_CO'
 - '*DEFINE_COORDI'
 - '*DEFINE_COORDINATE_NODES'
 - '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_COORDINATE_VECTOR'
+- '*DEFINE_CURVE'
 - '*MAT_CF_MICROMECHANICS'
 - '*PART_COM'
-notes: ''
+- '*PART_COMPOSITE'

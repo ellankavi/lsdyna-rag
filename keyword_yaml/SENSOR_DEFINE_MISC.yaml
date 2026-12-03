@@ -1,8 +1,6 @@
 keyword: '*SENSOR_DEFINE_MISC'
 category: SENSOR
-pages:
-- 3168
-- 3169
+source: pydyna+manual
 purpose: Trace the value of a miscellaneous item. This card replaces *SENSOR_DE- FINE_ANGLE.
 cards:
 - card: '1'
@@ -10,30 +8,88 @@ cards:
   - name: SENSID
     type: I
     width: 10
-    desc: Sensor ID
+    position: 0
+    default: none
+    desc: Sensor ID.
   - name: MTYPE
     type: A
     width: 10
-    desc: 'Entity to be traced: EQ.ANGLE: Angular accelerometer sensor tracing the angle between two lines, 0° ≤ θ ≤ 180°.
-      The fields I1 and I2 are node numbers defining the 1st line, while I3 and I4 are node numbers defining the 2nd line.
-      EQ.BNDOUT: Boundary condition energy as reported in file bndout. I1 is the ID as defined in'
+    position: 10
+    default: ANGLE
+    options:
+    - ANGLE
+    - BNDOUT
+    - CURVE
+    - CVBAG
+    - ICVOL
+    - MATSUM
+    - NFAILE
+    - RETRACTOR
+    - RIGIDBODY
+    - TIME
+    desc: "Entity to be traced:\nEQ.ANGLE:  Angular accelerometer sensor tracing the angle between two
+      lines.\nThe fields I1 and I2 are node numbers defining the 1st line, while I3\nand I4 are node numbers
+      defining the 2nd line.\nEQ.BNDOUT:\tBoundary condition energy as reported in file bndout?  I1 is
+      the ID as defined in *BOUNDARY_RESCRIBED_MOTION \nEQ.CURVE:       The value of a time-dependent
+      curve defined by *DEFINE_CURVE_FUNCTION or *DEFINE_CURVE.  I1 is the curve ID.\nEQ.CVBAG: Information
+      reported in ABSTAT for control volume airbag I1, including\n I0.EQ.TEMP: airbag temperature\nI0.EQ.VOL:
+      airbag volume\nEQ.ICVOL:\tInformation reported in ICVOUT for incompressible control volume I1, see
+      *DEFINE_CONTROL_VOLUME, including\nI0.EQ.PRES:\tTemperature of control volume\nI0.EQ.VOL : Volume
+      of control volume\nEQ.MATSUM:\tInformation reported in MATSUM for part set I1, including.I0.eq.KINETIC:
+      kinetic energy;I0.eq.INTERNAL: internal energy;I0.eq.ERODEKE: eroded kinetic energy;I0.eq.ERODEIE:
+      eroded internal energy\nEQ.NFAILE: Number of failed elements of type I0 in set I1 will be traced.
+      I0, element type, can be  SOLID \nfor solid elements,  SHELL  for thin shell elements,  TSHELL  for
+      thick shell elements,\n\t BEAM  for beam elements or  DISC  for discrete elements. I1 is the related
+      element set\n\tnumber. If undefined, the failure of all elements of type I0 will be traced\nEQ.RETRACTOR:
+      The seatbelt retractor payout rate is traced. I1 is the retractor ID.\nEQ.RIGIDBODY: Accelerometer
+      sensor tracing the kinematics of\na rigid body with id I1. The I2 field specifies which kinematical
+      component is to be traced.\nIt may be set to  TX ,  TY , or  TZ  for X, Y, and Z translations and
+      to  RX ,  RY , or  RZ \nfor the X, Y, and Z components of the rotation. The I3 field specifies the
+      kinematics type:  D \nfor displacement,  V  for velocity and  A  for acceleration. Output is calculated
+      with respect\nto the global coordinate system when the I4 field is set to  0 , its default value;
+      the local\nrigid-body coordinate system is used when I4 is set to  1 .\nEQ.TIME:  The current analysis
+      time is traced."
   - name: I0
-    type: I/A
+    type: A
     width: 10
+    position: 20
+    default: none
+    desc: See MTYPE
   - name: I1
-    type: I/A
+    type: A
     width: 10
+    position: 30
+    default: none
+    desc: See MTYPE.
   - name: I2
-    type: I/A
+    type: A
     width: 10
+    position: 40
+    default: none
+    desc: See MTYPE.
   - name: I3
-    type: I/A
+    type: A
     width: 10
+    position: 50
+    default: none
+    desc: See MTYPE
   - name: I4
-    type: I/A
+    type: A
     width: 10
+    position: 60
+    default: none
+    desc: See MTYPE.
+  - name: I5
+    type: A
+    width: 10
+    position: 70
+    default: none
+    desc: See MTYPE.
+remarks: ''
 related:
 - '*BOUNDARY_PRESCRIBED_MOTION'
+- '*BOUNDARY_RESCRIBED_MOTION'
+- '*DEFINE_CONTROL_VOLUME'
+- '*DEFINE_CURVE'
 - '*DEFINE_CURVE_FUNCTION'
 - '*SENSOR_DE'
-notes: ''

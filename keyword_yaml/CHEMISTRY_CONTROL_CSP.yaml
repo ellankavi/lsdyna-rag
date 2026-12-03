@@ -1,36 +1,38 @@
 keyword: '*CHEMISTRY_CONTROL_CSP'
 category: CHEMISTRY
-pages:
-- 116
-- 116
-purpose: Computes reduced chemistry for a specified Chemkin chemistry model using the Computational Singular Perturbation
-  (CSP) method. This card can be used for general-purpose chemical reaction calculations.
+source: pydyna+manual
+purpose: Computes reduced chemistry for a specified Chemkin chemistry model using the Computational Singular
+  Perturbation (CSP) method. This card can be used for general-purpose chemical reaction calculations.
 cards:
 - card: '1'
   fields:
   - name: ID
     type: I
     width: 10
+    position: 0
     default: none
     desc: Identifier for this computational singular perturbation solver.
   - name: IERROPT
     type: I
     width: 10
+    position: 10
     default: none
-    desc: 'Selector: EQ.0: AMPL and YCUT values for all chemical species are required. EQ.1: One CSP Parameter Card should
-      be provided, and it will be used for all species.'
+    desc: "Selector: \n EQ.0: AMPL and YCUT values for all chemical species are required. \n EQ.1: One
+      CSP Parameter Card should be provided, and it will be used for all species."
 - card: '2'
   fields:
   - name: AMPL
     type: F
     width: 10
+    position: 0
     default: none
     desc: Relative accuracy for the mass fraction of a chemical species in the Chemkin input file.
   - name: YCUT
     type: F
     width: 10
+    position: 10
     default: none
     desc: Absolute accuracy for the mass fraction of a chemical species in the Chemkin input file.
+remarks: ''
 related:
 - '*CHEMISTRY'
-notes: ''

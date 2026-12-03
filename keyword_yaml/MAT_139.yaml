@@ -1,256 +1,370 @@
 keyword: '*MAT_139'
 category: MAT
-pages:
-- 960
-- 973
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
+    position: 0
     default: none
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Mass density E Young's modulus
+    desc: Mass density.
   - name: E
     type: F
     width: 10
+    position: 20
     default: none
+    desc: Young's modulus.
   - name: PR
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Poisson's ratio
+    desc: Poisson's ratio.
   - name: DF
     type: F
     width: 10
-    default: '0.0'
-    desc: Damping factor; see Remark 2. A proper control for the timestep must be maintained by the user.
+    position: 40
+    default: none
+    desc: Damping factor, see definition in notes below. A proper control for the timestep has to be maintained
+      by the user!
   - name: IAFLC
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: 'Axial load curve option: EQ.0: Axial load curves are force as a function of strain. EQ.1: Axial load curves are
-      force as a function of change in length.'
+    options:
+    - '0'
+    - '1'
+    desc: 'Axial force load curve option:
+
+      EQ.0: axial load curves are force as a function of strain.
+
+      EQ.1: axial load curves are force as a function of change in length.'
   - name: YTFLAG
     type: F
     width: 10
+    position: 60
     default: '0.0'
-    desc: 'Flag to allow beam to yield in tension: EQ.0.0: Beam does not yield in tension. EQ.1.0: Beam can yield in tension.'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: "Flag to allow beam to yield in tension: \nEQ.0.0: beam does not yield in tension, \nEQ.1.0:
+      beam can yield in tension."
   - name: ASOFT
     type: F
     width: 10
-    default: '0.0'
-    desc: Axial elastic softening factor applied once hinge has formed. When a hinge has formed, the stiffness is reduced
-      by this factor. If zero, this factor is ignored.
+    position: 70
+    default: none
+    desc: Axial elastic softening factor applied once hinge has formed. When a hinge has formed the stiffness
+      is reduced by this factor. If zero, this factor is ignored.
 - card: '2'
   fields:
   - name: M1
     type: F
     width: 10
+    position: 0
     default: none
+    desc: Applied end moment for force versus (strain/change in length) curve. At least one must be defined.
+      A maximum of 8 moments can be defined. The values should be in ascending order.
   - name: M2
     type: F
     width: 10
-    default: '0'
+    position: 10
+    default: none
+    desc: Applied end moment for force versus (strain/change in length) curve. The values should be in
+      ascending order.
   - name: M3
     type: F
     width: 10
-    default: '0'
+    position: 20
+    default: none
+    desc: Applied end moment for force versus (strain/change in length) curve. The values should be in
+      ascending order.
   - name: M4
     type: F
     width: 10
-    default: '0'
+    position: 30
+    default: none
+    desc: Applied end moment for force versus (strain/change in length) curve. The values should be in
+      ascending order.
   - name: M5
     type: F
     width: 10
-    default: '0'
+    position: 40
+    default: none
+    desc: Applied end moment for force versus (strain/change in length) curve. The values should be in
+      ascending order.
   - name: M6
     type: F
     width: 10
-    default: '0'
+    position: 50
+    default: none
+    desc: Applied end moment for force versus (strain/change in length) curve. The values should be in
+      ascending order.
   - name: M7
     type: F
     width: 10
-    default: '0'
+    position: 60
+    default: none
+    desc: Applied end moment for force versus (strain/change in length) curve. The values should be in
+      ascending order.
   - name: M8
     type: F
     width: 10
-    default: '0'
+    position: 70
+    default: none
+    desc: Applied end moment for force versus (strain/change in length) curve. The values should be in
+      ascending order.
 - card: '3'
   fields:
   - name: LC1
     type: I
     width: 10
+    position: 0
     default: none
+    desc: Load curve ID (see *DEFINE_CURVE) defining axial force versus strain/change in length (see AOPT)
+      for the corresponding applied end moment. Define the same number as end moments. Each curve must
+      contain the same number of points.
+    link: '*DEFINE_CURVE'
   - name: LC2
     type: I
     width: 10
+    position: 10
     default: '0'
+    desc: Load curve ID defining axial force versus strain/change in length (see AOPT) for the corresponding
+      applied end moment.
+    link: '*DEFINE_CURVE'
   - name: LC3
     type: I
     width: 10
+    position: 20
     default: '0'
+    desc: Load curve ID defining axial force versus strain/change in length (see AOPT) for the corresponding
+      applied end moment.
+    link: '*DEFINE_CURVE'
   - name: LC4
     type: I
     width: 10
+    position: 30
     default: '0'
+    desc: Load curve ID defining axial force versus strain/change in length (see AOPT) for the corresponding
+      applied end moment.
+    link: '*DEFINE_CURVE'
   - name: LC5
     type: I
     width: 10
+    position: 40
     default: '0'
+    desc: Load curve ID defining axial force versus strain/change in length (see AOPT) for the corresponding
+      applied end moment.
+    link: '*DEFINE_CURVE'
   - name: LC6
     type: I
     width: 10
+    position: 50
     default: '0'
+    desc: Load curve ID defining axial force versus strain/change in length (see AOPT) for the corresponding
+      applied end moment.
+    link: '*DEFINE_CURVE'
   - name: LC7
     type: I
     width: 10
+    position: 60
     default: '0'
+    desc: Load curve ID defining axial force versus strain/change in length (see AOPT) for the corresponding
+      applied end moment.
+    link: '*DEFINE_CURVE'
   - name: LC8
     type: I
     width: 10
+    position: 70
     default: '0'
+    desc: Load curve ID defining axial force versus strain/change in length (see AOPT) for the corresponding
+      applied end moment.
+    link: '*DEFINE_CURVE'
 - card: '4'
   fields:
   - name: LPS1
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: Load curve ID for plastic moment as a function of rotation about the s-axis at node 1. If zero, this load curve
-      is ignored.
+    desc: Load curve ID for plastic moment versus rotation about s-axis at node 1. If zero, this load
+      curve is ignored.
+    link: '*DEFINE_CURVE'
   - name: SFS1
     type: F
     width: 10
+    position: 10
     default: '1.0'
-    desc: Scale factor for plastic moment as a function of rotation curve about the s-axis at node 1.
+    desc: Scale factor for plastic moment versus rotation curve about s-axis at node 1. Default = 1.0.
   - name: LPS2
     type: I
     width: 10
-    default: LPS1
-    desc: Load curve ID for plastic moment as a function of rotation about the s-axis at node 2. The default is LPS1.
+    position: 20
+    default: '0'
+    desc: Load curve ID for plastic moment versus rotation about s-axis at node 2. If zero, this load
+      curve is ignored.
+    link: '*DEFINE_CURVE'
   - name: SFS2
     type: F
     width: 10
+    position: 30
     default: '1.0'
-    desc: 'Scale factor for plastic moment as a function of rotation curve about the s-axis at node 2. Default: SFS1.'
+    desc: Scale factor for plastic moment versus rotation curve about s-axis at node 2. Default = 1.0.
   - name: YMS1
     type: F
     width: 10
-    default: '1020'
-    desc: Yield moment about the s-axis at node 1 for interaction calculations (default set to 1020 to prevent interaction)
+    position: 40
+    default: '1.0E+20'
+    desc: Yield moment about s-axis at node 1 for interaction calculations (default set to 1.0E+20 to
+      prevent interaction).
   - name: YMS2
     type: F
     width: 10
-    default: YMS1
-    desc: Yield moment about the s-axis at node 2 for interaction calculations (default set to YMS1)
+    position: 50
+    default: '1.0E+20'
+    desc: Yield moment about s-axis at node 2 for interaction calculations (default set to YMS1).
 - card: '5'
   fields:
   - name: LPT1
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: Load curve ID for plastic moment as a function of rotation about the t-axis at node 1. If zero, this load curve
-      is ignored.
+    desc: Load curve ID for plastic moment versus rotation about t-axis at node 1. If zero, this load
+      curve is ignored.
+    link: '*DEFINE_CURVE'
   - name: SFT1
     type: F
     width: 10
+    position: 10
     default: '1.0'
-    desc: Scale factor for plastic moment as a function of rotation curve about the t-axis at node 1. Default = 1.0.
+    desc: Scale factor for plastic moment versus rotation curve about t-axis at node 1. Default = 1.0.
   - name: LPT2
     type: I
     width: 10
-    default: LPT1
-    desc: 'Load curve ID for plastic moment as a function of rotation about the t-axis at node 2. Default: LPT1.'
+    position: 20
+    default: '0'
+    desc: Load curve ID for plastic moment versus rotation about t-axis at node 2. If zero, this load
+      curve is ignored.
+    link: '*DEFINE_CURVE'
   - name: SFT2
     type: F
     width: 10
+    position: 30
     default: '1.0'
-    desc: 'Scale factor for plastic moment as a function of rotation curve about the t-axis at node 2. Default: SFT1.'
+    desc: Scale factor for plastic moment versus rotation curve about t-axis at node 2. Default = 1.0.
   - name: YMT1
     type: F
     width: 10
-    default: '1020'
-    desc: Yield moment about the t-axis at node 1 for interaction calculations (default set to 1020 to prevent interactions)
+    position: 40
+    default: '1.0E+20'
+    desc: Yield moment about t-axis at node 1 for interaction calculations (default set to 1.0E+20 to
+      prevent interactions)
   - name: YMT2
     type: F
     width: 10
-    default: YMT1
-    desc: Yield moment about the t-axis at node 2 for interaction calculations (default set to YMT1)
+    position: 50
+    default: '1.0E+20'
+    desc: Yield moment about t-axis at node 2 for interaction calculations (default set to YMT1)
 - card: '6'
   fields:
   - name: LPR
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: Load curve ID for plastic torsional moment as a function of rotation. If zero, this load curve is ignored.
+    desc: Load curve ID for plastic torsional moment versus rotation. If zero, this load curve is ignored.
+    link: '*DEFINE_CURVE'
   - name: SFR
     type: F
     width: 10
+    position: 10
     default: '1.0'
-    desc: Scale factor for plastic torsional moment as a function of rotation (default = 1.0)
+    desc: Scale factor for plastic torsional moment versus rotation (default = 1.0).
   - name: YMR
     type: F
     width: 10
-    default: '1020'
-    desc: Torsional yield moment for interaction calculations (default set to 1020 to prevent interaction)
+    position: 20
+    default: '1.0E+20'
+    desc: Torsional yield moment for interaction calculations (default set to 1.0E+20 to prevent interaction)
 - card: '7'
   fields:
   - name: LYS1
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: ID of curve defining yield moment as a function of axial force for the s-axis at node 1
+    desc: ID of curve defining yield moment as a function of axial force for the s-axis at node 1.
+    link: '*DEFINE_CURVE'
   - name: SYS1
     type: F
     width: 10
+    position: 10
     default: '1.0'
-    desc: Scale factor applied to load curve LYS1
+    desc: Scale factor applied to load curve LYS1.
   - name: LYS2
     type: I
     width: 10
+    position: 20
     default: '0'
-    desc: ID of curve defining yield moment as a function of axial force for the s-axis at node 2
+    desc: ID of curve defining yield moment as a function of axial force for the s-axis at node 2.
+    link: '*DEFINE_CURVE'
   - name: SYS2
     type: F
     width: 10
+    position: 30
     default: '1.0'
-    desc: Scale factor applied to load curve LYS2
+    desc: Scale factor applied to load curve LYS2.
   - name: LYT1
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: ID of curve defining yield moment as a function of axial force for the t-axis at node 1
+    desc: ID of curve defining yield moment as a function of axial force for the t-axis at node 1.
+    link: '*DEFINE_CURVE'
   - name: SYT1
     type: F
     width: 10
+    position: 50
     default: '1.0'
-    desc: Scale factor applied to load curve LYT1
+    desc: Scale factor applied to load curve LYT1.
   - name: LYT2
     type: I
     width: 10
+    position: 60
     default: '0'
-    desc: ID of curve defining yield moment as a function of axial force for the t-axis at node 2
+    desc: ID of curve defining yield moment as a function of axial force for the t-axis at node 2.
+    link: '*DEFINE_CURVE'
   - name: SYT2
     type: F
     width: 10
+    position: 70
     default: '1.0'
-    desc: Scale factor applied to load curve LYT2
+    desc: Scale factor applied to load curve LYT2.
 - card: '8'
   fields:
   - name: LYR
     type: I
     width: 10
+    position: 0
     default: '0'
     desc: ID of curve defining yield moment as a function of axial force for the torsional axis.
+    link: '*DEFINE_CURVE'
   - name: SYR
     type: F
     width: 10
+    position: 10
     default: '1.0'
     desc: Scale factor applied to load curve LYR.
 - card: '9'
@@ -258,392 +372,641 @@ cards:
   - name: HMS1_1
     type: F
     width: 10
-    default: '0.0'
+    position: 0
+    default: none
+    desc: Hinge moment for s-axis at node 1.
   - name: HMS1_2
     type: F
     width: 10
-    default: '0.0'
+    position: 10
+    default: none
+    desc: Hinge moment for s-axis at node 1.
   - name: HMS1_3
     type: F
     width: 10
-    default: '0.0'
+    position: 20
+    default: none
+    desc: Hinge moment for s-axis at node 1.
   - name: HMS1_4
     type: F
     width: 10
-    default: '0.0'
+    position: 30
+    default: none
+    desc: Hinge moment for s-axis at node 1.
   - name: HMS1_5
     type: F
     width: 10
-    default: '0.0'
+    position: 40
+    default: none
+    desc: Hinge moment for s-axis at node 1.
   - name: HMS1_6
     type: F
     width: 10
-    default: '0.0'
+    position: 50
+    default: none
+    desc: Hinge moment for s-axis at node 1.
   - name: HMS1_7
     type: F
     width: 10
-    default: '0.0'
+    position: 60
+    default: none
+    desc: Hinge moment for s-axis at node 1.
   - name: HMS1_8
     type: F
     width: 10
-    default: '0.0'
+    position: 70
+    default: none
+    desc: Hinge moment for s-axis at node 1.
 - card: '10'
   fields:
-  - name: LPMS1_1 LPMS1_2 LPMS1_3 LPMS1_4 LPMS1_5 LPMS1_6 LPMS1_7 LPMS1_8
+  - name: LPMS1_1
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 0
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the s-axis at node
+      1 for hinge moment HMS1_1
+    link: '*DEFINE_CURVE'
+  - name: LPMS1_2
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 10
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the s-axis at node
+      1 for hinge moment HMS1_2
+    link: '*DEFINE_CURVE'
+  - name: LPMS1_3
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 20
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the s-axis at node
+      1 for hinge moment HMS1_3
+    link: '*DEFINE_CURVE'
+  - name: LPMS1_4
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 30
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the s-axis at node
+      1 for hinge moment HMS1_4
+    link: '*DEFINE_CURVE'
+  - name: LPMS1_5
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 40
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the s-axis at node
+      1 for hinge moment HMS1_5
+    link: '*DEFINE_CURVE'
+  - name: LPMS1_6
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 50
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the s-axis at node
+      1 for hinge moment HMS1_6
+    link: '*DEFINE_CURVE'
+  - name: LPMS1_7
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 60
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the s-axis at node
+      1 for hinge moment HMS1_7
+    link: '*DEFINE_CURVE'
+  - name: LPMS1_8
     type: I
     width: 10
-    default: '0'
+    position: 70
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the s-axis at node
+      1 for hinge moment HMS1_8
+    link: '*DEFINE_CURVE'
 - card: '11'
   fields:
   - name: HMS2_1
     type: F
     width: 10
-    default: '0.0'
+    position: 0
+    default: none
+    desc: Hinge moment for s-axis at node 2.
   - name: HMS2_2
     type: F
     width: 10
-    default: '0.0'
+    position: 10
+    default: none
+    desc: Hinge moment for s-axis at node 2.
   - name: HMS2_3
     type: F
     width: 10
-    default: '0.0'
+    position: 20
+    default: none
+    desc: Hinge moment for s-axis at node 2.
   - name: HMS2_4
     type: F
     width: 10
-    default: '0.0'
+    position: 30
+    default: none
+    desc: Hinge moment for s-axis at node 2.
   - name: HMS2_5
     type: F
     width: 10
-    default: '0.0'
+    position: 40
+    default: none
+    desc: Hinge moment for s-axis at node 2.
   - name: HMS2_6
     type: F
     width: 10
-    default: '0.0'
+    position: 50
+    default: none
+    desc: Hinge moment for s-axis at node 2.
   - name: HMS2_7
     type: F
     width: 10
-    default: '0.0'
+    position: 60
+    default: none
+    desc: Hinge moment for s-axis at node 2.
   - name: HMS2_8
     type: F
     width: 10
-    default: '0.0'
+    position: 70
+    default: none
+    desc: Hinge moment for s-axis at node 2.
 - card: '12'
   fields:
-  - name: LPMS2_1 LPMS2_2 LPMS2_3 LPMS2_4 LPMS2_5 LPMS2_6 LPMS2_7 LPMS2_8
+  - name: LPMS2_1
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 0
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the s-axis at node
+      2 for hinge moment HMS2_1
+    link: '*DEFINE_CURVE'
+  - name: LPMS2_2
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 10
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the s-axis at node
+      2 for hinge moment HMS2_2
+    link: '*DEFINE_CURVE'
+  - name: LPMS2_3
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 20
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the s-axis at node
+      2 for hinge moment HMS2_3
+    link: '*DEFINE_CURVE'
+  - name: LPMS2_4
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 30
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the s-axis at node
+      2 for hinge moment HMS2_4
+    link: '*DEFINE_CURVE'
+  - name: LPMS2_5
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 40
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the s-axis at node
+      2 for hinge moment HMS2_5
+    link: '*DEFINE_CURVE'
+  - name: LPMS2_6
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 50
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the s-axis at node
+      2 for hinge moment HMS2_6
+    link: '*DEFINE_CURVE'
+  - name: LPMS2_7
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 60
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the s-axis at node
+      2 for hinge moment HMS2_7
+    link: '*DEFINE_CURVE'
+  - name: LPMS2_8
     type: I
     width: 10
-    default: '0'
+    position: 70
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the s-axis at node
+      2 for hinge moment HMS2_8
+    link: '*DEFINE_CURVE'
 - card: '13'
   fields:
   - name: HMT1_1
     type: F
     width: 10
-    default: '0.0'
+    position: 0
+    default: none
+    desc: Hinge moment for t-axis at node 1.
   - name: HMT1_2
     type: F
     width: 10
-    default: '0.0'
+    position: 10
+    default: none
+    desc: Hinge moment for t-axis at node 1.
   - name: HMT1_3
     type: F
     width: 10
-    default: '0.0'
+    position: 20
+    default: none
+    desc: Hinge moment for t-axis at node 1.
   - name: HMT1_4
     type: F
     width: 10
-    default: '0.0'
+    position: 30
+    default: none
+    desc: Hinge moment for t-axis at node 1.
   - name: HMT1_5
     type: F
     width: 10
-    default: '0.0'
+    position: 40
+    default: none
+    desc: Hinge moment for t-axis at node 1.
   - name: HMT1_6
     type: F
     width: 10
-    default: '0.0'
+    position: 50
+    default: none
+    desc: Hinge moment for t-axis at node 1.
   - name: HMT1_7
     type: F
     width: 10
-    default: '0.0'
+    position: 60
+    default: none
+    desc: Hinge moment for t-axis at node 1.
   - name: HMT1_8
     type: F
     width: 10
-    default: '0.0'
+    position: 70
+    default: none
+    desc: Hinge moment for t-axis at node 1.
 - card: '14'
   fields:
-  - name: LPMT1_1 LPMT1_2 LPMT1_3 LPMT1_4 LPMT1_5 LPMT1_6 LPMT1_7 LPMT1_8
+  - name: LPMT1_1
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 0
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the t-axis at node
+      1 for hinge moment HMT1_1
+    link: '*DEFINE_CURVE'
+  - name: LPMT1_2
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 10
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the t-axis at node
+      1 for hinge moment HMT1_2
+    link: '*DEFINE_CURVE'
+  - name: LPMT1_3
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 20
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the t-axis at node
+      1 for hinge moment HMT1_3
+    link: '*DEFINE_CURVE'
+  - name: LPMT1_4
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 30
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the t-axis at node
+      1 for hinge moment HMT1_4
+    link: '*DEFINE_CURVE'
+  - name: LPMT1_5
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 40
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the t-axis at node
+      1 for hinge moment HMT1_5
+    link: '*DEFINE_CURVE'
+  - name: LPMT1_6
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 50
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the t-axis at node
+      1 for hinge moment HMT1_6
+    link: '*DEFINE_CURVE'
+  - name: LPMT1_7
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 60
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the t-axis at node
+      1 for hinge moment HMT1_7
+    link: '*DEFINE_CURVE'
+  - name: LPMT1_8
     type: I
     width: 10
-    default: '0'
+    position: 70
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the t-axis at node
+      1 for hinge moment HMT1_8
+    link: '*DEFINE_CURVE'
 - card: '15'
   fields:
   - name: HMT2_1
     type: F
     width: 10
-    default: '0.0'
+    position: 0
+    default: none
+    desc: Hinge moment for t-axis at node 2.
   - name: HMT2_2
     type: F
     width: 10
-    default: '0.0'
+    position: 10
+    default: none
+    desc: Hinge moment for t-axis at node 2.
   - name: HMT2_3
     type: F
     width: 10
-    default: '0.0'
+    position: 20
+    default: none
+    desc: Hinge moment for t-axis at node 2.
   - name: HMT2_4
     type: F
     width: 10
-    default: '0.0'
+    position: 30
+    default: none
+    desc: Hinge moment for t-axis at node 2.
   - name: HMT2_5
     type: F
     width: 10
-    default: '0.0'
+    position: 40
+    default: none
+    desc: Hinge moment for t-axis at node 2.
   - name: HMT2_6
     type: F
     width: 10
-    default: '0.0'
+    position: 50
+    default: none
+    desc: Hinge moment for t-axis at node 2.
   - name: HMT2_7
     type: F
     width: 10
-    default: '0.0'
+    position: 60
+    default: none
+    desc: Hinge moment for t-axis at node 2.
   - name: HMT2_8
     type: F
     width: 10
-    default: '0.0'
+    position: 70
+    default: none
+    desc: Hinge moment for t-axis at node 2.
 - card: '16'
   fields:
-  - name: LPMT2_1 LPMT2_2 LPMT2_3 LPMT2_4 LPMT2_5 LPMT2_6 LPMT2_7 LPMT2_8
+  - name: LPMT2_1
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 0
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the t-axis at node
+      2 for hinge moment HMT2_1
+    link: '*DEFINE_CURVE'
+  - name: LPMT2_2
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 10
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the t-axis at node
+      2 for hinge moment HMT2_2
+    link: '*DEFINE_CURVE'
+  - name: LPMT2_3
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 20
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the t-axis at node
+      2 for hinge moment HMT2_3
+    link: '*DEFINE_CURVE'
+  - name: LPMT2_4
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 30
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the t-axis at node
+      2 for hinge moment HMT2_4
+    link: '*DEFINE_CURVE'
+  - name: LPMT2_5
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 40
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the t-axis at node
+      2 for hinge moment HMT2_5
+    link: '*DEFINE_CURVE'
+  - name: LPMT2_6
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 50
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the t-axis at node
+      2 for hinge moment HMT2_6
+    link: '*DEFINE_CURVE'
+  - name: LPMT2_7
     type: I
     width: 10
-    default: '0'
-  - name: null
+    position: 60
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the t-axis at node
+      2 for hinge moment HMT2_7
+    link: '*DEFINE_CURVE'
+  - name: LPMT2_8
     type: I
     width: 10
-    default: '0'
+    position: 70
+    default: none
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the t-axis at node
+      2 for hinge moment HMT2_8
+    link: '*DEFINE_CURVE'
 - card: '17'
   fields:
   - name: HMR_1
     type: F
     width: 10
-    default: '0.0'
+    position: 0
+    default: none
+    desc: Hinge moment for the torsional axis.
   - name: HMR_2
     type: F
     width: 10
-    default: '0.0'
+    position: 10
+    default: none
+    desc: Hinge moment for the torsional axis.
   - name: HMR_3
     type: F
     width: 10
-    default: '0.0'
+    position: 20
+    default: none
+    desc: Hinge moment for the torsional axis.
   - name: HMR_4
     type: F
     width: 10
-    default: '0.0'
+    position: 30
+    default: none
+    desc: Hinge moment for the torsional axis.
   - name: HMR_5
     type: F
     width: 10
-    default: '0.0'
+    position: 40
+    default: none
+    desc: Hinge moment for the torsional axis.
   - name: HMR_6
     type: F
     width: 10
-    default: '0.0'
+    position: 50
+    default: none
+    desc: Hinge moment for the torsional axis.
   - name: HMR_7
     type: F
     width: 10
-    default: '0.0'
+    position: 60
+    default: none
+    desc: Hinge moment for the torsional axis.
   - name: HMR_8
     type: F
     width: 10
-    default: '0.0'
+    position: 70
+    default: none
+    desc: Hinge moment for the torsional axis.
 - card: '18'
   fields:
   - name: LPMR_1
     type: I
     width: 10
+    position: 0
     default: '0'
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the torsional axis
+      for hinge moment HMR_1
+    link: '*DEFINE_CURVE'
   - name: LPMR_2
     type: I
     width: 10
+    position: 10
     default: '0'
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the torsional axis
+      for hinge moment HMR_2
+    link: '*DEFINE_CURVE'
   - name: LPMR_3
     type: I
     width: 10
+    position: 20
     default: '0'
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the torsional axis
+      for hinge moment HMR_3
+    link: '*DEFINE_CURVE'
   - name: LPMR_4
     type: I
     width: 10
+    position: 30
     default: '0'
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the torsional axis
+      for hinge moment HMR_4
+    link: '*DEFINE_CURVE'
   - name: LPMR_5
     type: I
     width: 10
+    position: 40
     default: '0'
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the torsional axis
+      for hinge moment HMR_5
+    link: '*DEFINE_CURVE'
   - name: LPMR_6
     type: I
     width: 10
+    position: 50
     default: '0'
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the torsional axis
+      for hinge moment HMR_6
+    link: '*DEFINE_CURVE'
   - name: LPMR_7
     type: I
     width: 10
+    position: 60
     default: '0'
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the torsional axis
+      for hinge moment HMR_7
+    link: '*DEFINE_CURVE'
   - name: LPMR_8
     type: I
     width: 10
+    position: 70
     default: '0'
-remarks: '1. Load Curves. This material model is available for the Belytschko resultant beam element only. Plastic hinges
-  form at the ends of the beam when the moment reaches the plastic moment. The plastic moment as a function of rotation relationship
-  is specified by the user in the form of a load curve and scale factor. The points of the load curve are (plastic rotation
-  in radians, plastic moment). Both quantities should be positive for all points, with the first point being (zero, initial
-  plastic moment). Within this constraint any form of characteristic may be used, including flat or falling curves. Different
-  load curves and scale factors may be specified at each node and about each of the local s and t axes. Axial collapse occurs
-  when the compressive axial load reaches the collapse load. Collapse load as a function of collapse deflection is specified
-  in the form of a load curve. The points of the load curve are either (true strain, collapse force) or (change in length,
-  collapse force). Both quantities should be entered as positive for all points and will be interpreted as compressive. The
-  first point should be (zero, initial collapse load). The collapse load may vary with end moment as well as with deflections.
-  In this case several load-deflection curves are defined, each corresponding to a different end moment. Each load curve should
-  have the same number of points and the same deflection values. The end moment is defined as the average of the absolute
-  moments at each end of the beam and is always positive. 2. Damping. Stiffness-proportional damping may be added using the
-  damping factor λ. This is defined as follows: λ= 2 × ξ ω where ξ is the damping factor at the reference frequency ω (in
-  radians per second). For example, if 1% damping at 2Hz is required λ= 2 × 0.01 2π× 2 = 0.001592 If damping is used, a small
-  time step may be required. LS-DYNA does not check this so to avoid instability it may be necessary to control the time step
-  using a load curve. As a guide, the time step required for any given element is multiplied by 0.3Lcλ ⁄ when damping is present
-  (L = element length, c = sound speed). 3. Moment Interaction. Plastic hinges can form due to the combined action of moments
-  about the three axes. This facility is activated only when yield moments are defined in the material input. A hinge forms
-  when the following condition is first satisfied. ⎝ ⎜⎛ Mr Mryield⎠ ⎟⎞ 2 + ⎝ ⎜⎛ Ms Msyield⎠ ⎟⎞ 2 + ⎝ ⎜⎛ Mt Mtyield⎠ ⎟⎞ 2 ≥1
-  , where Mr, Ms, Mt= current moment Mryield, Msyield, Mtyield = yield moment Note that scale factors for hinge behavior defined
-  in the input will also be applied to the yield moments: for example, Msyield in the above formula is given by the input
-  yield moment about the local axis times the input scale factor for the local s-axis. For strain-softening characteristics,
-  the yield moment should generally be set equal to the initial peak of the moment-rotation load curve. M1 M1 M2 M3 M4 M5
-  M6 M7 M8 Strain (or change in length; see IAFLC) Axial Force Figure M139-1. The force magnitude is limited by the applied
-  end moment. For an intermediate value of the end moment LS-DYNA interpolates between the curves to determine the allowable
-  force value. On forming a hinge, upper limit moments are set. These are given by Mrupper = max ⎝ ⎜⎛Mr, Mryield 2 ⎠ ⎟⎞ with
-  similar conditions holding for Msupperand Mtupper. Thereafter the plastic moments will be given by Mrp= min(Mrupper, Mrcurve)
-  , where Mrp is the current plastic moment and Mrcurve is the moment from the load curve at the current rotation scaled by
-  the scale factor. Mspand Mtp satisfy similar conditions. Mspand Mtp satisfy similar conditions. This provides an upper limit
-  to the moment that can be generated; it represents the softening effect of local buckling at a hinge site. Thus, if a member
-  is bent about the local s-axis, it will then be weaker in torsion and about its local t-axis. For moments-softening curves,
-  the effect is to trim off the initial peak (although if the curves subsequently harden, the final hardening will also be
-  trimmed off). It is not possible to make the plastic moment vary with the current axial load, but it is possible to make
-  hinge formation a function of axial load and subsequent plastic moment a function of the moment at the time the hinge formed.
-  This is discussed in Remark 4. 4. Independent Plastic Hinge Formation. In addition to the moment interaction equation, Cards
-  7 through 18 allow plastic hinges to form independently for the s-axis and t-axis at each end of the beam as well as for
-  the torsional axis. A plastic hinge is assumed to form if any component of the current moment exceeds the yield moment as
-  defined by the yield moment as a function axial force curves input on cards 7 and 8. If any of the 5 curves is omitted,
-  a hinge will not form for that component. The curves can be defined for both compressive and tensile axial forces. If the
-  axial force falls outside the range of the curve, the first or last point in the curve will be used. A hinge forming for
-  one component of moment does not affect the other components. Upon forming a hinge, the magnitude of that component of moment
-  will not be permitted to exceed the current plastic moment. The current plastic moment is obtained by interpolating between
-  the plastic moment as a function of plastic rotation curves input on cards 10, 12, 14, 16, or 18. Curves may be input for
-  up to 8 hinge moments, where the hinge moment is defined as the yield moment at the time that the hinge formed. Curves must
-  be input in order of increasing hinge moment and each curve should have the same plastic rotation values. The first or last
-  curve will be used if the hinge moment falls outside the range of the curves. If no curves are defined, the plastic moment
-  is obtained from the curves on cards 4 through 6. The plastic moment is scaled by the scale factors on lines 4 to 6. A hinge
-  will form if either the independent yield moment is exceeded or if the moment interaction equation is satisfied. If both
-  are true, the plastic moment will be set to the minimum of the interpolated value and Mrp.'
+    desc: ID of curve defining plastic moment as a function of plastic rotation for the torsional axis
+      for hinge moment HMR_8
+    link: '*DEFINE_CURVE'
+remarks: '1. Load Curves. This material model is available for the Belytschko resultant beam element only.
+  Plastic hinges form at the ends of the beam when the moment reaches the plastic moment. The plastic
+  moment as a function of rotation relationship is specified by the user in the form of a load curve and
+  scale factor. The points of the load curve are (plastic rotation in radians, plastic moment). Both quantities
+  should be positive for all points, with the first point being (zero, initial plastic moment). Within
+  this constraint any form of characteristic may be used, including flat or falling curves. Different
+  load curves and scale factors may be specified at each node and about each of the local s and t axes.
+  Axial collapse occurs when the compressive axial load reaches the collapse load. Collapse load as a
+  function of collapse deflection is specified in the form of a load curve. The points of the load curve
+  are either (true strain, collapse force) or (change in length, collapse force). Both quantities should
+  be entered as positive for all points and will be interpreted as compressive. The first point should
+  be (zero, initial collapse load). The collapse load may vary with end moment as well as with deflections.
+  In this case several load-deflection curves are defined, each corresponding to a different end moment.
+  Each load curve should have the same number of points and the same deflection values. The end moment
+  is defined as the average of the absolute moments at each end of the beam and is always positive. 2.
+  Damping. Stiffness-proportional damping may be added using the damping factor λ. This is defined as
+  follows: λ= 2 × ξ ω where ξ is the damping factor at the reference frequency ω (in radians per second).
+  For example, if 1% damping at 2Hz is required λ= 2 × 0.01 2π× 2 = 0.001592 If damping is used, a small
+  time step may be required. LS-DYNA does not check this so to avoid instability it may be necessary to
+  control the time step using a load curve. As a guide, the time step required for any given element is
+  multiplied by 0.3Lcλ ⁄ when damping is present (L = element length, c = sound speed). 3. Moment Interaction.
+  Plastic hinges can form due to the combined action of moments about the three axes. This facility is
+  activated only when yield moments are defined in the material input. A hinge forms when the following
+  condition is first satisfied. ⎝ ⎜⎛ Mr Mryield⎠ ⎟⎞ 2 + ⎝ ⎜⎛ Ms Msyield⎠ ⎟⎞ 2 + ⎝ ⎜⎛ Mt Mtyield⎠ ⎟⎞ 2
+  ≥1 , where Mr, Ms, Mt= current moment Mryield, Msyield, Mtyield = yield moment Note that scale factors
+  for hinge behavior defined in the input will also be applied to the yield moments: for example, Msyield
+  in the above formula is given by the input yield moment about the local axis times the input scale factor
+  for the local s-axis. For strain-softening characteristics, the yield moment should generally be set
+  equal to the initial peak of the moment-rotation load curve. M1 M1 M2 M3 M4 M5 M6 M7 M8 Strain (or change
+  in length; see IAFLC) Axial Force Figure M139-1. The force magnitude is limited by the applied end moment.
+  For an intermediate value of the end moment LS-DYNA interpolates between the curves to determine the
+  allowable force value. On forming a hinge, upper limit moments are set. These are given by Mrupper =
+  max ⎝ ⎜⎛Mr, Mryield 2 ⎠ ⎟⎞ with similar conditions holding for Msupperand Mtupper. Thereafter the plastic
+  moments will be given by Mrp= min(Mrupper, Mrcurve) , where Mrp is the current plastic moment and Mrcurve
+  is the moment from the load curve at the current rotation scaled by the scale factor. Mspand Mtp satisfy
+  similar conditions. Mspand Mtp satisfy similar conditions. This provides an upper limit to the moment
+  that can be generated; it represents the softening effect of local buckling at a hinge site. Thus, if
+  a member is bent about the local s-axis, it will then be weaker in torsion and about its local t-axis.
+  For moments-softening curves, the effect is to trim off the initial peak (although if the curves subsequently
+  harden, the final hardening will also be trimmed off). It is not possible to make the plastic moment
+  vary with the current axial load, but it is possible to make hinge formation a function of axial load
+  and subsequent plastic moment a function of the moment at the time the hinge formed. This is discussed
+  in Remark 4. 4. Independent Plastic Hinge Formation. In addition to the moment interaction equation,
+  Cards 7 through 18 allow plastic hinges to form independently for the s-axis and t-axis at each end
+  of the beam as well as for the torsional axis. A plastic hinge is assumed to form if any component of
+  the current moment exceeds the yield moment as defined by the yield moment as a function axial force
+  curves input on cards 7 and 8. If any of the 5 curves is omitted, a hinge will not form for that component.
+  The curves can be defined for both compressive and tensile axial forces. If the axial force falls outside
+  the range of the curve, the first or last point in the curve will be used. A hinge forming for one component
+  of moment does not affect the other components. Upon forming a hinge, the magnitude of that component
+  of moment will not be permitted to exceed the current plastic moment. The current plastic moment is
+  obtained by interpolating between the plastic moment as a function of plastic rotation curves input
+  on cards 10, 12, 14, 16, or 18. Curves may be input for up to 8 hinge moments, where the hinge moment
+  is defined as the yield moment at the time that the hinge formed. Curves must be input in order of increasing
+  hinge moment and each curve should have the same plastic rotation values. The first or last curve will
+  be used if the hinge moment falls outside the range of the curves. If no curves are defined, the plastic
+  moment is obtained from the curves on cards 4 through 6. The plastic moment is scaled by the scale factors
+  on lines 4 to 6. A hinge will form if either the independent yield moment is exceeded or if the moment
+  interaction equation is satisfied. If both are true, the plastic moment will be set to the minimum of
+  the interpolated value and Mrp.'
 related:
 - '*DEFINE_CURVE'
 - '*PART'
-notes: ''

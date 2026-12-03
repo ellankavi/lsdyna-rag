@@ -1,34 +1,33 @@
 keyword: '*SECTION_SEATBELT'
 category: SECTION
-pages:
-- 3101
-- 3102
-purpose: Define section properties for the seat belt elements. This card is required for the *PART Section. Currently, only
-  the ID is required.
+source: pydyna+manual
+purpose: Define section properties for the seat belt elements. This card is required for the *PART Section.
+  Currently, only the ID is required.
 cards:
 - card: '1'
   fields:
   - name: SECID
-    type: I/A
+    type: I
     width: 10
+    position: 0
     default: none
-    desc: Section ID. A unique number or label must be specified.
+    desc: Section ID.
   - name: AREA
     type: F
     width: 10
-    default: '0.01'
-    desc: Optional area of cross-section used in the calculation of contact stiffness, which is proportional to the cross-section
-      area.
+    position: 10
+    default: none
+    desc: Optional Area of cross-section used in contact.
   - name: THICK
     type: F
     width: 10
-    default: see_below
-    desc: Optional contact thickness which can be overwritten by a nonzero SST defined in *CONTACT. If not defined, a value
-      proportional to element length is used as the contact thickness.
+    position: 20
+    default: none
+    desc: Optional Thickness used in contact.
 remarks: Seatbelt elements are implemented for both explicit and implicit calculations. $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-  $ $$$$ *SECTION_SEATBELT $ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ $ $ Define a
-  seat belt section that is referenced by part 10. Nothing $ more than the sid is required. $
+  $ $$$$ *SECTION_SEATBELT $ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+  $ $ Define a seat belt section that is referenced by part 10. Nothing $ more than the sid is required.
+  $
 related:
 - '*CONTACT'
 - '*PART'
-notes: ''

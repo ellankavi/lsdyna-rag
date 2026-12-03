@@ -1,173 +1,315 @@
 keyword: '*MAT_BARLAT_YLD2004'
 category: MAT
-pages:
-- 1303
-- 1306
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
-    desc: Mass density E Young's modulus
+    position: 10
+    default: none
+    desc: Mass density.
   - name: E
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: "Young's modulus.\nLT.0.0:\t-E is either a load curve ID for Young’s modulus as a function of
+      plastic strain or a table ID for Young’s modulus as a function of plastic strain and temperature."
   - name: PR
     type: F
     width: 10
-    desc: Poisson's ratio CPij 9 coefficients cij ′ of the first linear transformation matrix C′ CPPij 9 coefficients cij
-      ′′ of the second linear transformation matrix C′′
+    position: 30
+    default: none
+    desc: Poisson's ratio.
 - card: '2'
   fields:
   - name: CP12
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: 9 coefficients C'ij of the first linear transformation matrix C'.
   - name: CP13
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: 9 coefficients C'ij of the first linear transformation matrix C'.
   - name: CP21
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: 9 coefficients C'ij of the first linear transformation matrix C'.
   - name: CP23
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: 9 coefficients C'ij of the first linear transformation matrix C'.
   - name: CP31
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: 9 coefficients C'ij of the first linear transformation matrix C'.
   - name: CP32
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: 9 coefficients C'ij of the first linear transformation matrix C'.
 - card: '3'
   fields:
   - name: CPP12
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: 9 coefficients C''ij of the second linear transformation matrix C''.
   - name: CPP13
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: 9 coefficients C''ij of the second linear transformation matrix C''.
   - name: CPP21
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: 9 coefficients C''ij of the second linear transformation matrix C''.
   - name: CPP23
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: 9 coefficients C''ij of the second linear transformation matrix C''.
   - name: CPP31
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: 9 coefficients C''ij of the second linear transformation matrix C''.
   - name: CPP32
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: 9 coefficients C''ij of the second linear transformation matrix C''.
 - card: '4'
   fields:
   - name: CP44
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: 9 coefficients C'ij of the first linear transformation matrix C'.
   - name: CP55
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: 9 coefficients C'ij of the first linear transformation matrix C'.
   - name: CP66
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: 9 coefficients C'ij of the first linear transformation matrix C'.
   - name: CPP44
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: 9 coefficients C''ij of the second linear transformation matrix C''.
   - name: CPP55
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: 9 coefficients C''ij of the second linear transformation matrix C''.
   - name: CPP66
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: 9 coefficients C''ij of the second linear transformation matrix C''.
 - card: '5'
   fields:
   - name: AOPT
     type: F
     width: 10
-    desc: 'Material axes option (see *MAT_OPTIONTROPIC_ELASTIC for details): EQ.0.0: locally orthotropic with material axes
-      determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI-'
+    position: 0
+    default: none
+    desc: "Material axes option (see MAT_OPTIONTROPIC_ELASTIC, particularly the Material Directions section,
+      for details):\nEQ.0.0:\tLocally orthotropic with material axes determined by element nodes 1, 2,and
+      4, as with* DEFINE_COORDINATE_NODES.\nEQ.2.0 : Globally orthotropic with material axes determined
+      by vectors defined below, as with* DEFINE_COORDINATE_VECTOR\nEQ.3.0 : Locally orthotropic material
+      axes determined by a vector v and the normal vector to the plane of the element.The plane of a solid
+      element is the midsurface betwen the inner surface and outer surface defined by the first four nodes
+      and the last four nodes of the connectivity of the element, respectively.Thus, for solid elements,
+      AOPT = 3 is only available for hexahedrons.a is determined by taking the cross product of v with
+      the normal vector, b is determined by taking the cross product of the normal vector with a,and c
+      is the normal vector.Then aand b are rotated about c by an angle BETA.BETA may be set in the keyword
+      input for the element or in the input for this keyword.Note that for solids, the material axes may
+      be switched depending on the choice of MACF.The switch may occur before or after applying BETA depending
+      on the value of MACF.\nEQ.4.0 : Locally orthotropic in a cylindrical coordinate system with the
+      material axes determined by a vector v,and an originating point, P, which define the centerline
+      axis.This option is for solid elements only.\nLT.0.0 : The absolute value of AOPT is a coordinate
+      system ID number(CID on * DEFINE_COORDINATE_OPTION)."
   - name: A
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Flow potential exponent a.
   - name: LCSS
     type: I
     width: 10
-    desc: Load curve ID or table ID for (isotropic) hardening. If LCSS is a load curve, then yield stress σ̅̅̅̅ is a function
-      of plastic strain. If LCSS is a table, then yield stress σ̅̅̅̅ is a function of plastic strain and plastic strain rate.
-      XP YP ZP Define coordinates of point P for AOPT = 1 and 4 A1, A2, A3 Components of vector a for AOPT = 2
+    position: 20
+    default: none
+    desc: "Load curve ID or table ID for (isotropic) hardening: \nGT.0:\tIf LCSS is a load curve, then
+      yield stress σ ̅ is a function of plastic strain.If LCSS is a table, then yield stress σ ̅ is a
+      function of plastic strainand plastic strain rate.\nLT.0 : If - LCSS is a load curve, then yield
+      stress σ ̅ is a function of plastic strain.If - LCSS is a table, then yield stress σ ̅ is a function
+      of plastic strainand temperature."
+    link: '*DEFINE_CURVE'
 - card: '6'
   fields:
   - name: XP
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Define coordinates of point  for AOPT = 1 and 4.
   - name: YP
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Define coordinates of point  for AOPT = 1 and 4.
   - name: ZP
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Define coordinates of point  for AOPT = 1 and 4.
   - name: A1
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Components of vector a for AOPT = 2.
   - name: A2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Components of vector a for AOPT = 2.
   - name: A3
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Components of vector a for AOPT = 2.
   - name: MACF
-    type: I
+    type: F
     width: 10
-    desc: 'Material axes change flag for brick elements: EQ.1: no change (default) EQ.2: switch material axes a and b. EQ.3:
-      switch material axes a and c. EQ.4: switch material axes b and c. V1, V2, V3 Components of vector v for AOPT = 3 D1,
-      D2, D3 Components of vector d for AOPT = 2'
+    position: 60
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '-2'
+    - '-3'
+    - '-4'
+    desc: "Material axes change flag for solid elements:\nEQ. - 4:\tSwitch material axes b and c before
+      BETA rotation\nEQ. - 3 : Switch material axes a and c before BETA rotation\nEQ. - 2 : Switch material
+      axes a and b before BETA rotation\nEQ.1 : No change, default\nEQ.2 : Switch material axes a and
+      b after BETA rotation\nEQ.3 : Switch material axes a and c after BETA rotation\nEQ.4 : Switch material
+      axes b and c after BETA rotation\nFigure Error!Reference source not found.indicates when LS - DYNA
+      applies MACF during the process to obtain the final material axes.If BETA on * ELEMENT_SOLID_{OPTION}
+      is defined, then that BETA is used for the rotation for all AOPT options.Otherwise, if AOPT = 3,
+      the BETA input on Card 6 rotates the axes.For all other values of AOPT, the material axes will be
+      switched as specified by MACF, but no BETA rotation will be performed."
 - card: '7'
   fields:
   - name: V1
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Components of vector v for AOPT = 3.
   - name: V2
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Components of vector v for AOPT = 3.
   - name: V3
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Components of vector v for AOPT = 3.
   - name: D1
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Components of vector d for AOPT = 2.
   - name: D2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Components of vector d for AOPT = 2.
   - name: D3
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Components of vector d for AOPT = 2.
   - name: BETA
     type: F
     width: 10
-    desc: Material angle in degrees for AOPT = 3. It may be overridden on the element card; see *ELEMENT_SOLID_ORTHO.
-remarks: 'The 3D yield condition for this material can be written (see Barlat et al. [2005]) φ= φ(S̃′, S̃′′) = ∣S̃1 ′ −S̃1
-  ′′∣ a+ ∣S̃1 ′ −S̃2 ′′∣ a+ |S̃1 ′ −S̃3 ′′|a+ |S̃2 ′ −S̃1 ′′|a+ |S̃2 ′ −S̃2 ′′|a + |S̃2 ′ −S̃3 ′′|a+ |S̃3 ′ −S̃1 ′′|a+ |S̃3
-  ′ −S̃2 ′′|a+ |S̃3 ′ −S̃3 ′′|a = 4σ̅̅̅̅a with the 6 principal values S̃i ′ and S̃i ′′ (i = 1,2,3), the flow potential exponent
-  a, and the effective uniaxial yield stress σ̅̅̅̅ (defined with LCSS). The diagonal tensors S̃′ = diag(S̃1 ′ , S̃2 ′ , S̃3
-  ′ ) and S̃′′ = diag(S̃1 ′′, S̃2 ′′, S̃3 ′′) contain the principal values of s̃′ and s̃′′, which in turn result from two
-  linear transformations of the deviatoric portion of the Cauchy stress, s: s̃′ = C′s s̃′′ = C′′s with the following matrices
-  C′ = ⎣ ⎢⎢⎢⎢⎢⎢⎡0 ˗c12 ′ ˗c13 ′ 0 0 0 ˗c21 ′ 0 ˗c23 ′ 0 0 0 ˗c31 ′ ˗c32 ′ 0 0 0 0 0 0 0 ˗c44 ′ 0 0 0 0 0 0 ˗c55 ′ 0 0 0 0
-  0 0 ˗c66 ′ ⎦ ⎥⎥⎥⎥⎥⎥⎤ C′′ = ⎣ ⎢⎢⎢⎢⎢⎢⎡0 ˗c12 ′′ ˗c13 ′′ 0 0 0 ˗c21 ′′ 0 ˗c23 ′′ 0 0 0 ˗c31 ′′ ˗c32 ′′ 0 0 0 0 0 0 0 ˗c44 ′′
-  0 0 0 0 0 0 ˗c55 ′′ 0 0 0 0 0 0 ˗c66 ′′ ⎦ ⎥⎥⎥⎥⎥⎥⎤ Each transformation matrix requires 9 coefficients that must be defined
-  on Cards 2, 3, and 4 of this material model input. For identification of all 18 coefficients, uniaxial tests in several
-  directions, biaxial tests, and crystal plasticity models (for out-of-plane properties) are needed. See Barlat et al. [2005]
-  for more details and examples for parameters sets.'
+    position: 60
+    default: none
+    desc: Material angle in degrees for AOPT = 3.  It may be overridden on the element card; see *ELEMENT_SOLID_ORTHO.and
+      *ELEMENT_TSHELL_BETA..
+remarks: 'The 3D yield condition for this material can be written (see Barlat et al. [2005]) φ= φ(S̃′,
+  S̃′′) = ∣S̃1 ′ −S̃1 ′′∣ a+ ∣S̃1 ′ −S̃2 ′′∣ a+ |S̃1 ′ −S̃3 ′′|a+ |S̃2 ′ −S̃1 ′′|a+ |S̃2 ′ −S̃2 ′′|a +
+  |S̃2 ′ −S̃3 ′′|a+ |S̃3 ′ −S̃1 ′′|a+ |S̃3 ′ −S̃2 ′′|a+ |S̃3 ′ −S̃3 ′′|a = 4σ̅̅̅̅a with the 6 principal
+  values S̃i ′ and S̃i ′′ (i = 1,2,3), the flow potential exponent a, and the effective uniaxial yield
+  stress σ̅̅̅̅ (defined with LCSS). The diagonal tensors S̃′ = diag(S̃1 ′ , S̃2 ′ , S̃3 ′ ) and S̃′′ =
+  diag(S̃1 ′′, S̃2 ′′, S̃3 ′′) contain the principal values of s̃′ and s̃′′, which in turn result from
+  two linear transformations of the deviatoric portion of the Cauchy stress, s: s̃′ = C′s s̃′′ = C′′s
+  with the following matrices C′ = ⎣ ⎢⎢⎢⎢⎢⎢⎡0 ˗c12 ′ ˗c13 ′ 0 0 0 ˗c21 ′ 0 ˗c23 ′ 0 0 0 ˗c31 ′ ˗c32 ′
+  0 0 0 0 0 0 0 ˗c44 ′ 0 0 0 0 0 0 ˗c55 ′ 0 0 0 0 0 0 ˗c66 ′ ⎦ ⎥⎥⎥⎥⎥⎥⎤ C′′ = ⎣ ⎢⎢⎢⎢⎢⎢⎡0 ˗c12 ′′ ˗c13 ′′
+  0 0 0 ˗c21 ′′ 0 ˗c23 ′′ 0 0 0 ˗c31 ′′ ˗c32 ′′ 0 0 0 0 0 0 0 ˗c44 ′′ 0 0 0 0 0 0 ˗c55 ′′ 0 0 0 0 0 0
+  ˗c66 ′′ ⎦ ⎥⎥⎥⎥⎥⎥⎤ Each transformation matrix requires 9 coefficients that must be defined on Cards 2,
+  3, and 4 of this material model input. For identification of all 18 coefficients, uniaxial tests in
+  several directions, biaxial tests, and crystal plasticity models (for out-of-plane properties) are needed.
+  See Barlat et al. [2005] for more details and examples for parameters sets.'
 related:
 - '*DEFINE_CO'
 - '*DEFINE_COORDI'
 - '*DEFINE_COORDINATE_NODES'
 - '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_CURVE'
 - '*ELEMENT_SOLID_ORTHO'
-- '*MAT_BARLAT_YLD2004'
+- '*ELEMENT_TSHELL_BETA'
 - '*MAT_OPTIONTROPIC_ELASTIC'
 - '*PART'
-notes: ''

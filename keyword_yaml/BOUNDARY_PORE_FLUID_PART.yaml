@@ -1,8 +1,6 @@
 keyword: '*BOUNDARY_PORE_FLUID_PART'
 category: BOUNDARY
-pages:
-- 677
-- 678
+source: pydyna+manual
 purpose: Define parts that contain pore fluid. Defaults are given on *CONTROL_- PORE_FLUID.
 cards:
 - card: '1'
@@ -10,52 +8,69 @@ cards:
   - name: PID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Part ID or part set ID, All elements within the part must lie below the water table.
+    desc: Part ID (PID),see *PART.  All elements within the part must lie below the water table..
+    link: '*PART'
   - name: WTABLE
     type: F
     width: 10
-    default: '*'
-    desc: Z-coordinate at which pore pressure = 0 (water table)
+    position: 10
+    default: none
+    desc: 'Z-coordinate at which pore pressure = 0 (water table)  '
   - name: PF_RHO
     type: F
     width: 10
-    default: '*'
-    desc: 'Density of pore water in soil skeleton (see Remark 2): EQ.0: Default density specified on *CONTROL_PORE_FLUID card
-      is used.'
+    position: 20
+    default: none
+    desc: "Density of pore water in soil skeleton:\tEQ.0:  Default density specified on *CONTROL_PORE_FLUID
+      card is used."
   - name: ATYPE
     type: I
     width: 10
-    default: '*'
-    desc: 'Analysis type for parts: EQ.0: Default to value specified on *CONTROL_PORE_FLUID EQ.1: Undrained analysis EQ.2:
-      Drained analysis EQ.3: Time dependent consolidation (coupled) EQ.4: Consolidate to steady state (uncoupled) EQ.5: Drained
-      in dynamic relaxation, undrained in transient'
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    desc: "Analysis type for Parts:\nEQ.0: Default to value specified on *CONTROL_PORE_FLUID\nEQ 1: Undrained
+      analysis \nEQ 2: Drained analysis \nEQ 3:Time dependent consolidation (coupled)\nEQ 4:Consolidate
+      to steady state (uncoupled)\nEQ 5:Drained in dynamic relaxation, undrained in transient"
   - name: PF_BULK
     type: F
     width: 10
-    default: '*'
-    desc: 'Bulk modulus of pore fluid: EQ.0: Default to value specified on *CONTROL_PORE_FLUID'
+    position: 40
+    default: none
+    desc: 'Bulk modulus of pore fluid:EQ.0: Default to value specified on *CONTROL_PORE_FLUID'
   - name: ACURVE
     type: I
     width: 10
-    default: '0'
-    desc: Curve of analysis type as a function of time (see Remark 3)
+    position: 50
+    default: none
+    desc: 'Curve of analysis type vs time (see notes below) '
   - name: WTCUR
     type: I
     width: 10
-    default: '0'
-    desc: Curve of water table (z-coordinate) as a function of time
+    position: 60
+    default: none
+    desc: 'Curve of water table (z-coordinate) vs time  '
   - name: SUCLIM
     type: F
     width: 10
-    default: '0.'
-    desc: Suction limit (defined in head, that is, length units). It must not be negative. See Remark 4.
-remarks: 1. Pore Water Parts. This card must be present for all parts having pore water. 2. Density. The density on this card
-  is used only to calculate pressure head. To ensure the correct gravity loading, the density of the soil material should
-  be increased to include the mass associated with the pore water. 3. Analysis Type Curve. The y-axis values of the curve
-  of analysis type vs time can only be 1, 2 or 3. During dynamic relaxation, the analysis type will be taken from the first
-  value on the curve 4. Suction. The default for SUCLIM is zero, meaning that the pore fluid cannot generate suction. To allow
-  unlimited suction, set this parameter to a large positive number.
+    position: 70
+    default: none
+    desc: Suction limit (defined in head, i.e. length units). Must not be negative. See notes
+remarks: 1. Pore Water Parts. This card must be present for all parts having pore water. 2. Density. The
+  density on this card is used only to calculate pressure head. To ensure the correct gravity loading,
+  the density of the soil material should be increased to include the mass associated with the pore water.
+  3. Analysis Type Curve. The y-axis values of the curve of analysis type vs time can only be 1, 2 or
+  3. During dynamic relaxation, the analysis type will be taken from the first value on the curve 4. Suction.
+  The default for SUCLIM is zero, meaning that the pore fluid cannot generate suction. To allow unlimited
+  suction, set this parameter to a large positive number.
 related:
 - '*CONTROL_PORE_FLUID'
-notes: ''
+- '*PART'

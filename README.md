@@ -3,10 +3,11 @@
 Ask questions about LS-DYNA input decks and get answers grounded in the keyword
 manual. Pure Python.
 
-The knowledge base is one YAML file per LS-DYNA keyword. The default KB,
-`keyword_yaml2/` (~3,170 keywords), is generated from Ansys pydyna's `kwd.json`
-and carries exact field positions, widths, defaults and allowed values. A
-ChromaDB vector store on top of it gives semantic keyword search.
+The knowledge base is one YAML file per LS-DYNA keyword in `keyword_yaml/`
+(~3,170 keywords). It is generated from Ansys pydyna's `kwd.json`, the single
+source of truth, and carries exact field positions, widths, defaults and
+allowed values. A ChromaDB vector store on top of it gives semantic keyword
+search.
 
 ## Quickstart
 
@@ -31,9 +32,8 @@ See [INSTALLATION.md](INSTALLATION.md) for setup details and LLM providers.
 
 | Path | Purpose |
 |---|---|
-| `keyword_yaml2/` | Default KB, built from pydyna by `build_kb_from_pydyna.py` |
-| `keyword_yaml/` | Older KB parsed from the R12 PDFs (`parse_lsdyna_keywords.py`) |
-| `keyword_notes/` | Your own notes per keyword, merged on read (`notes_overlay.py`) |
+| `keyword_yaml/` | The KB, built from pydyna by `build_kb_from_pydyna.py` |
+| `keyword_notes/` | Your own notes per keyword (`notes_overlay.py`) |
 | `third_party/pydyna/` | Vendored pydyna `kwd.json` (MIT) |
 | `rag.py` | KB + vector search (`KnowledgeBase`, `build`, `query`, `load_yaml`) |
 | `build_vectordb.py` / `query_vectordb.py` | Build / query the vector store in `vectordb/` |
@@ -45,7 +45,6 @@ See [INSTALLATION.md](INSTALLATION.md) for setup details and LLM providers.
 | `extension_api.py` | JSON CLI used by the VS Code extension |
 | `lint_kb.py` | Sanity checks for the generated KB |
 | `audit_examples.py` / `summarize_examples.py` | Coverage report / summaries over `examples/` |
-| `merge_our_metadata.py` | Merges purpose/remarks/related from the old KB into the new one |
 | `tests/` | Formatter + validator tests, include-test fixture |
 | `examples/` | Real decks used for testing |
 | `docs/archive_rust_port/` | Notes from the retired Rust port (history only) |

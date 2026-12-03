@@ -1,93 +1,130 @@
 keyword: '*DATABASE_FSI'
 category: DATABASE
-pages:
-- 1804
-- 1808
-purpose: 'When a Lagrangian mesh overlaps with an Eulerian or ALE mesh, the fluidstructure (or ALE-Lagrangian) interaction
-  is often modeled using the *CONSTRAINED_LAGRANGE_IN_SOLID card. This keyword (*DATABASE_FSI) causes certain coupling information
-  related to the flux through and load on selected Lagrangian surfaces defined in corresponding *CONSTRAINED_LAGRANGE_IN_-
-  SOLID card to be written to the ASCII-based dbfsi file or in the case of MPP-DYNA the binout file. NOTE: This card must
-  be associated with a *CONSTRAINED_LAGRANGE_IN_SOLID penalty method coupling. This card is not compatible with constrained-based
-  coupling.'
+source: pydyna+manual
+purpose: 'When a Lagrangian mesh overlaps with an Eulerian or ALE mesh, the fluidstructure (or ALE-Lagrangian)
+  interaction is often modeled using the *CONSTRAINED_LAGRANGE_IN_SOLID card. This keyword (*DATABASE_FSI)
+  causes certain coupling information related to the flux through and load on selected Lagrangian surfaces
+  defined in corresponding *CONSTRAINED_LAGRANGE_IN_- SOLID card to be written to the ASCII-based dbfsi
+  file or in the case of MPP-DYNA the binout file. NOTE: This card must be associated with a *CONSTRAINED_LAGRANGE_IN_SOLID
+  penalty method coupling. This card is not compatible with constrained-based coupling.'
 cards:
 - card: '1'
   fields:
   - name: DTOUT
     type: F
     width: 10
-    desc: Output interval time step
+    position: 0
+    default: none
+    desc: Output interval
   - name: BINARY
     type: I
     width: 10
-    desc: 'Flag for binary output. See remarks under "Output Files and Post-Processing" in Appendix O, "LS-DYNA MPP User Guide."
-      EQ.1: ASCII file is written. This is the default for shared memory parallel (SMP) LS-DYNA executables. EQ.2: Data written
-      to binary database binout, which contains data that would otherwise be output to the ASCII file. The ASCII file in this
-      case is not created. This is the de-'
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: "Flag for binary output.  See remarks under \"Output Files and Post-Processing\" in Appendix
+      O, \"LS-DYNA MPP User Guide.\"\nEQ.1:\tASCII file is written:\tThis is the default for shared memory
+      parallel (SMP) LS-DYNA executables.\nEQ.2:\tData written to a binary database binout, which contains
+      data that would otherwise be output to the ASCII file.\n  The ASCII file in this case is not created.
+      \ This is the default for MPP LS-DYNA executables.\nEQ.3:\tASCII file is written, and the data is
+      also written to the binary database (NOTE: MPP LS-DYNA executables will only produce the binary
+      database)."
 - card: '2'
   fields:
-  - name: DBFSI_ID
+  - name: DBSFI_ID
     type: I
     width: 10
-    desc: Surface ID (for reference purposes only) or a DATABASE_FSI entity ID. It consists of a geometric entity defined
-      by the SID below.
+    position: 0
+    default: none
+    desc: Surface ID (for reference purposes only)
   - name: SID
     type: I
     width: 10
-    desc: Set ID defining the geometrical surface(s) through which or upon which some data is to be tracked and output to
-      a file called "dbfsi". This set ID can be a (1) PID or (2) PSID or (3) SGSID. This Lagrangian SID must be contained
-      in a Lagrangian slave SID defined in a corresponding coupling card, *CONSTRAINED_LA- GRANGE_IN_SOLID.
-  - name: SIDTYPE
+    position: 10
+    default: none
+    desc: Set ID .  This Lagrangian SID must be contained in a Lagrangian structure SID defined in a corresponding
+      coupling card, *CONSTRAINED_LAGRANGE_IN_SOLID.
+  - name: STDYPE
     type: I
     width: 10
-    desc: 'Set type: EQ.0: Part set EQ.1: Part EQ.2: Segment set'
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Set type:
+
+      EQ.0: Part set,
+
+      EQ.1: Part,
+
+      EQ.2: Segment set.'
   - name: SWID
     type: I
     width: 10
-    desc: This is an ID from a corresponding *ALE_FSI_SWITCH_MMG_- ID card. This card allows for the AMMG ID of an ALE material
-      to be switched as it passes across a monitoring surface. If defined, the accumulative mass of the "switched" ALE multi-material
-      group (AMMG) is written out under the "mout" parameter in the "dbfsi" file.
+    position: 30
+    default: none
+    desc: Switch ID from a corresponding *ALE_FSI_SWITCH_MMG_ID card.  If defined, the accumulative mass
+      of the switched ALE multi-material group (AMMG) is written out under the pleak parameter in the
+      dbfsi file.
   - name: CONVID
     type: I
     width: 10
-    desc: 'This is used mostly for airbag application only: CONVID is an ID from a corresponding *LOAD_ALE_CONVECTION_ID card
-      which computes the heat transfer between inflator gas (ALE material) and the inflator canister (Lagrangian part). If
-      defined, the temperature of the Lagrangian part having heat transfer with the gas, and its change in temperature as
-      function of time are output in the "dbfsi" file.'
+    position: 40
+    default: none
+    desc: 'For airbag application only: Convection ID from a corresponding *LOAD_ALE_CONVECTION_ID card
+      (which computes the heat transfer between inflator gas and the inflator canister).  If defined,
+      the temperature of the Lagrangian part having heat transfer with the gas, and its change in temperature
+      as function of time in the dbfsi file.'
   - name: NDSETID
     type: I
     width: 10
-    desc: Set ID consisting of the nodes on which the moments of the forces applied on SID are computed. See Remark 3.
+    position: 50
+    default: none
+    desc: 'Set ID consisting of the nodes on which the moments of the forces applied on SID are computed. '
   - name: CID
     type: I
     width: 10
-    desc: Coordinate system ID, see *DEFINE_COORDINATE_SYSTEM.
-remarks: '1. Overview of dbfsi File. The dbfsi parameters output are enumerated below. pres = Averaged estimated coupling
-  pressure over each surface entity being monitored. For example, if using SI base units for masslength-time-temperature,
-  this pressure would then be in Pascal. fx, fy, fz = Averaged total estimated coupling force components (N in metric units)
-  along the global coordinate directions, over each surface entity defined, and acting at the centroid of each surface. mout
-  = Accumulated mass (Kg in metric units) passing through each DBFS_ID surface entity. See Remark 2 below. (This parameter
-  used to be called "pleak"). obsolete = (This parameter used to be called "mflux"). gx, gy, gz = Average estimated leakage-control
-  force component over the surface entity. This data is useful for debugging. Leakage control forces are too large (relative
-  to the main coupling forces, fx, fy and fz) may indicate that alternate coupling approach should be considered since the
-  main coupling force is putting out too little resistance to leakage. (These parameters used to be called fx-lc, fy-lc and
-  fz-lc). Ptmp = Lagrangian part Temperature (Activated only when the *LOAD_ALE_CONVECTION card is used). PDt = Lagrangian
-  part Temperature change (Activated only when the *LOAD_ALE_CONVECTION card is used). 2. MOUT. "mout" parameter in the "dbfsi"
-  output from this keyword contains the accumulated mass passing through each DBFS_ID surface entity. For 4 different cases:
-  a) When LCIDPOR is defined in the coupling card (CLIS), porous accumulated mass transport across a Lagrangian shell surface
-  may be monitored and output in "mout". b) Porous flow across Lagrangian shell may also be defined via a load curve in the
-  *MAT_FABRIC card, and similar result will be tracked and output. This is an alternate form of (a). c) When NVENT in the
-  CLIS card is defined (isentropic venting), the venting mass transport across the isentropic vent hole surface may be output
-  in "mout". d) When an *ALE_FSI_SWITCH_MMG_ID card is defined, and the SWID parameter specifies this ID to be tracked, then
-  the amount of accumulated mass that has been switched when passing across a monitoring surface is output. 3. Calculation
-  of Moments for NDSETID. A geometrical surface SID has a centroid where the coupling forces are averaged. The distances between
-  this centroid and the nodes defined by the set NDSETID are the lever arms. The moments are the cross-products of these distances
-  with the averaged coupling forces. For each node in the set NDSETID, a new line in the "dbfsi" file is inserted after each
-  output for the corresponding coupling forces (see Remark 1). These additional lines have the format following the template
-  established by the example in Remark 1 where the forces are replaced by the moments and the node ID replaces the DBFSI_ID
-  values. 4. 2D axisymmetric models. The forces from a 2D axisymmetric simulation are reported per radian, regardless of the
-  element formulation used. Multiply the 2D force by 2π to get the 3D force. Example: Consider a model with a Lagrangian mesh
-  overlaps with an Eulerian or ALE mesh. On the Lagrangian mesh, there are 3 Lagrangian surface sets over which some data
-  is to be written out. $...|....1....|....2....|....3....|....4....|....5....|....6....|....7....|....8 $ INPUT: $...|....1....|....2....|....3....|....4....|....5....|....6....|....7....|....8'
+    position: 60
+    default: none
+    desc: Coordinate system ID, see *DEFINE_COORDINATE_SYSTEM
+remarks: '1. Overview of dbfsi File. The dbfsi parameters output are enumerated below. pres = Averaged
+  estimated coupling pressure over each surface entity being monitored. For example, if using SI base
+  units for masslength-time-temperature, this pressure would then be in Pascal. fx, fy, fz = Averaged
+  total estimated coupling force components (N in metric units) along the global coordinate directions,
+  over each surface entity defined, and acting at the centroid of each surface. mout = Accumulated mass
+  (Kg in metric units) passing through each DBFS_ID surface entity. See Remark 2 below. (This parameter
+  used to be called "pleak"). obsolete = (This parameter used to be called "mflux"). gx, gy, gz = Average
+  estimated leakage-control force component over the surface entity. This data is useful for debugging.
+  Leakage control forces are too large (relative to the main coupling forces, fx, fy and fz) may indicate
+  that alternate coupling approach should be considered since the main coupling force is putting out too
+  little resistance to leakage. (These parameters used to be called fx-lc, fy-lc and fz-lc). Ptmp = Lagrangian
+  part Temperature (Activated only when the *LOAD_ALE_CONVECTION card is used). PDt = Lagrangian part
+  Temperature change (Activated only when the *LOAD_ALE_CONVECTION card is used). 2. MOUT. "mout" parameter
+  in the "dbfsi" output from this keyword contains the accumulated mass passing through each DBFS_ID surface
+  entity. For 4 different cases: a) When LCIDPOR is defined in the coupling card (CLIS), porous accumulated
+  mass transport across a Lagrangian shell surface may be monitored and output in "mout". b) Porous flow
+  across Lagrangian shell may also be defined via a load curve in the *MAT_FABRIC card, and similar result
+  will be tracked and output. This is an alternate form of (a). c) When NVENT in the CLIS card is defined
+  (isentropic venting), the venting mass transport across the isentropic vent hole surface may be output
+  in "mout". d) When an *ALE_FSI_SWITCH_MMG_ID card is defined, and the SWID parameter specifies this
+  ID to be tracked, then the amount of accumulated mass that has been switched when passing across a monitoring
+  surface is output. 3. Calculation of Moments for NDSETID. A geometrical surface SID has a centroid where
+  the coupling forces are averaged. The distances between this centroid and the nodes defined by the set
+  NDSETID are the lever arms. The moments are the cross-products of these distances with the averaged
+  coupling forces. For each node in the set NDSETID, a new line in the "dbfsi" file is inserted after
+  each output for the corresponding coupling forces (see Remark 1). These additional lines have the format
+  following the template established by the example in Remark 1 where the forces are replaced by the moments
+  and the node ID replaces the DBFSI_ID values. 4. 2D axisymmetric models. The forces from a 2D axisymmetric
+  simulation are reported per radian, regardless of the element formulation used. Multiply the 2D force
+  by 2π to get the 3D force. Example: Consider a model with a Lagrangian mesh overlaps with an Eulerian
+  or ALE mesh. On the Lagrangian mesh, there are 3 Lagrangian surface sets over which some data is to
+  be written out. $...|....1....|....2....|....3....|....4....|....5....|....6....|....7....|....8 $ INPUT:
+  $...|....1....|....2....|....3....|....4....|....5....|....6....|....7....|....8'
 related:
 - '*ALE_FSI_SWITCH_MMG_ID'
 - '*CONSTRAINED_LA'
@@ -96,4 +133,3 @@ related:
 - '*DEFINE_COORDINATE_SYSTEM'
 - '*LOAD_ALE_CONVECTION_ID'
 - '*MAT_FABRIC'
-notes: ''

@@ -1,39 +1,45 @@
 keyword: '*INITIAL_MOMENTUM'
 category: INITIAL
-pages:
-- 2586
-- 2586
-purpose: Define initial momentum to be deposited in solid elements. This keyword crudely simulates an impulsive type of loading.
+source: pydyna+manual
+purpose: Define initial momentum to be deposited in solid elements. This keyword crudely simulates an
+  impulsive type of loading.
 cards:
 - card: '1'
   fields:
   - name: EID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Element ID
+    desc: Element ID.
+    link: '*ELEMENT_SOLID'
   - name: MX
     type: F
     width: 10
-    default: '0.'
-    desc: Initial x-momentum
+    position: 10
+    default: '0.0'
+    desc: Initial x-momentum.
   - name: MY
     type: F
     width: 10
-    default: '0.'
-    desc: Initial y-momentum
+    position: 20
+    default: '0.0'
+    desc: Initial y-momentum.
   - name: MZ
     type: F
     width: 10
-    default: '0.'
-    desc: Initial z-momentum
+    position: 30
+    default: '0.0'
+    desc: Initial z-momentum.
   - name: DEPT
     type: F
     width: 10
-    default: '0.'
-    desc: Deposition time
-remarks: Assuming an 8-noded brick element, the specified momentum is distributed equally to each node of the element, and
-  the change in velocity due to this deposited momentum is added to the nodal velocity at the specified deposition time.
+    position: 40
+    default: '0.0'
+    desc: Deposition time.
+remarks: Assuming an 8-noded brick element, the specified momentum is distributed equally to each node
+  of the element, and the change in velocity due to this deposited momentum is added to the nodal velocity
+  at the specified deposition time.
 related:
+- '*ELEMENT_SOLID'
 - '*INITIAL'
-notes: ''

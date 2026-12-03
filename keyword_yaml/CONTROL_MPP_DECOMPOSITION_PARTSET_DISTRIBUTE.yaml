@@ -1,50 +1,81 @@
 keyword: '*CONTROL_MPP_DECOMPOSITION_PARTSET_DISTRIBUTE'
 category: CONTROL
-pages:
-- 1549
-- 1549
-purpose: Distribute the part sets given in this option to all processors before the decomposition for the remainder of the
-  model is performed. If this appears in an included file and the LOCAL option is given, the decomposition will be done in
-  the coordinate system of the included file, which may be different from the global system if the file is included via *INCLUDE_TRANSFORM.
+source: pydyna+manual
+purpose: Distribute the part sets given in this option to all processors before the decomposition for
+  the remainder of the model is performed. If this appears in an included file and the LOCAL option is
+  given, the decomposition will be done in the coordinate system of the included file, which may be different
+  from the global system if the file is included via *INCLUDE_TRANSFORM.
 cards:
 - card: '1'
   fields:
   - name: ID1
     type: I
     width: 10
+    position: 0
     default: none
+    desc: "Part set ID to be distributed.. All parts in ID1 will be shared across all\n\tprocessors. Then
+      all parts in ID2 will be distributed, and so on"
+    link: '*SET_PART'
   - name: ID2
     type: I
     width: 10
+    position: 10
     default: none
+    desc: "Part set ID to be distributed.. All parts in ID1 will be shared across all\n\tprocessors. Then
+      all parts in ID2 will be distributed, and so on"
+    link: '*SET_PART'
   - name: ID3
     type: I
     width: 10
+    position: 20
     default: none
+    desc: "Part set ID to be distributed.. All parts in ID1 will be shared across all\n\tprocessors. Then
+      all parts in ID2 will be distributed, and so on"
+    link: '*SET_PART'
   - name: ID4
     type: I
     width: 10
+    position: 30
     default: none
+    desc: "Part set ID to be distributed.. All parts in ID1 will be shared across all\n\tprocessors. Then
+      all parts in ID2 will be distributed, and so on"
+    link: '*SET_PART'
   - name: ID5
     type: I
     width: 10
+    position: 40
     default: none
+    desc: "Part set ID to be distributed.. All parts in ID1 will be shared across all\n\tprocessors. Then
+      all parts in ID2 will be distributed, and so on"
+    link: '*SET_PART'
   - name: ID6
     type: I
     width: 10
+    position: 50
     default: none
+    desc: "Part set ID to be distributed.. All parts in ID1 will be shared across all\n\tprocessors. Then
+      all parts in ID2 will be distributed, and so on"
+    link: '*SET_PART'
   - name: ID7
     type: I
     width: 10
+    position: 60
     default: none
+    desc: "Part set ID to be distributed.. All parts in ID1 will be shared across all\n\tprocessors. Then
+      all parts in ID2 will be distributed, and so on"
+    link: '*SET_PART'
   - name: ID8
     type: I
     width: 10
+    position: 70
     default: none
-remarks: Any number of part sets can be specified. Each part set is distributed across all processors, in the order given.
-  The order may be significant if, in particular, a part ID is in more than one set. Distribution of these parts is done before
-  any decomposition specifications given in the pfile.
+    desc: "Part set ID to be distributed.. All parts in ID1 will be shared across all\n\tprocessors. Then
+      all parts in ID2 will be distributed, and so on"
+    link: '*SET_PART'
+remarks: Any number of part sets can be specified. Each part set is distributed across all processors,
+  in the order given. The order may be significant if, in particular, a part ID is in more than one set.
+  Distribution of these parts is done before any decomposition specifications given in the pfile.
 related:
 - '*CONTROL'
 - '*INCLUDE_TRANSFORM'
-notes: ''
+- '*SET_PART'

@@ -23,7 +23,7 @@ import chromadb
 import yaml
 from chromadb.utils import embedding_functions
 
-YAML_DIR = "keyword_yaml2"   # pydyna-derived KB is now the default (see FORMATTER_NOTES.md)
+YAML_DIR = "keyword_yaml"   # pydyna-derived KB, built by build_kb_from_pydyna.py
 DB_DIR = os.environ.get("DYNARAG_VECTORDB_DIR") or "vectordb"
 COLLECTION = "lsdyna_keywords"
 EMBED_MODEL = "onnx-all-MiniLM-L6-v2"
@@ -66,9 +66,8 @@ def build_doc_text(data: dict) -> str:
     """Build the embeddable text blob for a YAML keyword doc."""
     parts = []
     kw = data.get("keyword", "")
-    # Only the keyword name — the old "(category: )" suffix embedded a noise line
-    # (categories were empty), degrading every vector. Category still lives in the
-    # store metadata (docs.rs Record.category) for the --category filter.
+    # Only the keyword name; category lives in the store metadata, where the
+    # --category filter uses it.
     parts.append(kw)
 
     purpose = (data.get("purpose") or "").strip()
@@ -137,7 +136,6 @@ def build(yaml_dir: str = YAML_DIR, batch_size: int = 256) -> int:
             "keyword": kw,
             "category": data.get("category", "") or "",
             "filename": fname,
-            "pages": ",".join(str(p) for p in (data.get("pages") or [])),
         }
         ids.append(kw)
         docs.append(text)

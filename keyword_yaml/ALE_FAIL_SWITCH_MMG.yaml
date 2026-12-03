@@ -1,30 +1,48 @@
 keyword: '*ALE_FAIL_SWITCH_MMG'
 category: ALE
-pages:
-- 524
-- 525
-purpose: This card is used to allow the switching of an ALE multi-material-group ID (AMMGID) if a failure criteria is reached.
-  If this card is not used and *MAT_VACUUM has a multi-material group in the input deck, failed ALE groups are replaced by
-  the group for *MAT_VACUUM.
+source: pydyna+manual
+purpose: This card is used to allow the switching of an ALE multi-material-group ID (AMMGID) if a failure
+  criteria is reached. If this card is not used and *MAT_VACUUM has a multi-material group in the input
+  deck, failed ALE groups are replaced by the group for *MAT_VACUUM.
 cards:
 - card: '1'
   fields:
-  - name: FR_MMG TO_MMG
+  - name: ID
     type: I
     width: 10
+    position: 0
     default: none
-  - name: null
+    desc: 'Switch list ID, '
+  - name: TITLE
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: Switch list title .
+- card: '2'
+  fields:
+  - name: FR_MMG
     type: I
     width: 10
+    position: 0
     default: none
-remarks: '1. AMMG Switch. There is a correspondence between the FR_MMG and TO_- MMG. Consider an example where: a) The FR_MMG
-  SID points to a SID = 12 (the SID of its SMMGL card is 12, and this SID contains AMMG 1 and AMMG 2) b) The TO_MMG points
-  to a SID = 34 (the SID of the SMMGL card is 34, and this SID contains AMMG 3 and AMMG 4) Then, AMMG 1, if switched, will
-  become AMMG 3, and AMMG 2, if switched, will become AMMG 4. 2. History Variables. In the switch example above, if AMMG 1
-  in FR_MMG has n1 history variables and its corresponding ALE group AMMG 3 in TO_MMG has n3 history variables, the number
-  of history variables copied from AMMG 1 to AMMG 3 is min(n1, n3).'
+    desc: This is the AMMG-SID before the switch.  The AMMG-SID corresponds to the SID defined under the
+      *SET_MULTI-MATERIAL_GROUP_LIST (SMMGL) card.  This SID points to one or more AMMGs (remark 1).
+  - name: TO_MMG
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: This is the AMMG-SID after the switch.  The AMMG-SID corresponds to the SID defined under the
+      *SET_MULTI-MATERIAL_GROUP_LIST card. This SID points to one or more AMMGs (remark 1).
+remarks: '1. AMMG Switch. There is a correspondence between the FR_MMG and TO_- MMG. Consider an example
+  where: a) The FR_MMG SID points to a SID = 12 (the SID of its SMMGL card is 12, and this SID contains
+  AMMG 1 and AMMG 2) b) The TO_MMG points to a SID = 34 (the SID of the SMMGL card is 34, and this SID
+  contains AMMG 3 and AMMG 4) Then, AMMG 1, if switched, will become AMMG 3, and AMMG 2, if switched,
+  will become AMMG 4. 2. History Variables. In the switch example above, if AMMG 1 in FR_MMG has n1 history
+  variables and its corresponding ALE group AMMG 3 in TO_MMG has n3 history variables, the number of history
+  variables copied from AMMG 1 to AMMG 3 is min(n1, n3).'
 related:
 - '*ALE'
 - '*MAT_VACUUM'
 - '*SET_MULTI'
-notes: ''

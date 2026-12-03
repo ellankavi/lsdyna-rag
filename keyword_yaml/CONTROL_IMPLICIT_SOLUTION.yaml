@@ -1,293 +1,536 @@
 keyword: '*CONTROL_IMPLICIT_SOLUTION'
 category: CONTROL
-pages:
-- 1497
-- 1508
-purpose: These optional cards apply to implicit calculations. Use these cards to specify whether a linear or nonlinear solution
-  is desired. Parameters are also available to control the implicit nonlinear and arc length solution methods (see also *CONTROL_-
-  IMPLICIT_GENERAL). The DYN option allows setting controls specifically for the dynamic relaxation phase. The SPR option
-  allows setting controls specifically for the springback phase.
+source: pydyna+manual
+purpose: These optional cards apply to implicit calculations. Use these cards to specify whether a linear
+  or nonlinear solution is desired. Parameters are also available to control the implicit nonlinear and
+  arc length solution methods (see also *CONTROL_- IMPLICIT_GENERAL). The DYN option allows setting controls
+  specifically for the dynamic relaxation phase. The SPR option allows setting controls specifically for
+  the springback phase.
 cards:
 - card: '1'
   fields:
   - name: NSOLVR
     type: I
     width: 10
+    position: 0
     default: '12'
-    desc: 'Solution method for implicit analysis: EQ.-1: Multistep linear (see Remark 1) EQ.1: Linear (see Remark 1) EQ.12:
-      Nonlinear with BFGS updates + optional arc length (default). This solver incorporates different line search and integration
-      schemes as compared to obsolete NSOLVR = 2. EQ.6: Nonlinear with BFGS updates + arc length (see Remark 2) EQ.7: Nonlinear
-      with Broyden updates + arc length (see Remark 2) EQ.8: Nonlinear with DFP updates + arc length (see Remark 2) EQ.9:
-      Nonlinear with Davidon updates + arc length (see Remark 2)'
+    options:
+    - '12'
+    - '-1'
+    - '1'
+    - '6'
+    - '7'
+    - '8'
+    - '9'
+    desc: 'Solution method for implicit analysis:
+
+      EQ.-1: Multistep linear,
+
+      EQ.1: Linear,
+
+      EQ.6: Nonlinear with BFGS updates + arclength,
+
+      EQ.7: Nonlinear with Broyden updates + arclength,
+
+      EQ.8: Nonlinear with DFP updates + arclength,
+
+      EQ.9: Nonlinear with Davidon updates + arclength.
+
+      EQ.12: Nonlinear with BFGS updates.This solver incorporates different line search and integration
+      schemes as compared to obsolete NSOLVR=2.  Inclusion of an arc length method is optional and is
+      invoked by setting ARCMTH=3.'
   - name: ILIMIT
     type: I
     width: 10
+    position: 10
     default: '11'
-    desc: Iteration limit between automatic stiffness reformations; see Remark 3.
+    desc: 'Iteration limit between automatic stiffness reformations.
+
+      Default is set to ILIMIT = 11.'
   - name: MAXREF
     type: I
     width: 10
+    position: 20
     default: '15'
-    desc: 'Stiffness reformation limit per time step. LT.0: If |MAXREF| matrix reformations occur, convergence for that time
-      step is forced; see Remark 4.'
+    desc: "Stiffness reformation limit per time step.\nLT.0:\tIf  matrix reformations occur, convergence
+      for that time step is forced; see Remark 4."
   - name: DCTOL
-    type: F/I
+    type: F
     width: 10
+    position: 30
     default: '0.001'
-    desc: 'Displacement relative convergence tolerance (see Remark 5). LT.0: -DCTOL references a curve that defines tolerance
-      as a function of time.'
+    desc: "Displacement relative convergence tolerance (see Remark 5).\nLT.0:\t-DCTOL references a curve
+      that defines tolerance as a function of time."
   - name: ECTOL
-    type: F/I
+    type: F
     width: 10
+    position: 40
     default: '0.01'
-    desc: 'Energy relative convergence tolerance (see Remark 5). LT.0: -ECTOL references a curve that defines tolerance as
-      a function of time.'
+    desc: "Energy relative convergence tolerance (see Remark 5).\nLT.0:\t-ECTOL references a curve that
+      defines tolerance as a function of time."
   - name: RCTOL
-    type: F/I
+    type: F
     width: 10
-    default: '1010'
-    desc: 'Residual (force) relative convergence tolerance (see Remark 5). LT.0: -RCTOL references a curve that defines tolerance
-      as a function of time.'
+    position: 50
+    default: '1.0E+10'
+    desc: "Residual (force) relative convergence tolerance (see Remark 5).\nLT.0:\t-RCTOL references a
+      curve that defines tolerance as a function of time"
   - name: LSTOL
     type: F
     width: 10
-    default: '0.90'
-    desc: Line search convergence tolerance; see Remark 6.
+    position: 60
+    default: '0.9'
+    desc: 'Line search convergence tolerance.
+
+      Default is set to LSTOL = 0.9.
+
+      LT.0: -LSTOL is the line search tolerance, but this option  activates an alternate strategy where
+      line search acts only on the independent degrees of freedom. This is opposed to the default strategy,
+      where prescribed motions on nodes and rigid bodies are also incorporated, sometimes leading to unnecessarily
+      small time steps because of the requirement of fulfilling these boundary conditions'
   - name: ABSTOL
     type: F
     width: 10
-    default: 10-10
-    desc: 'Absolute convergence tolerance. LT.0: Convergence detected when the residual norm is less than |ABSTOL|. Note:
-      To drive convergence based on |ABSTOL|, set DCTOL and ECTOL to 10-20.'
+    position: 70
+    default: '1.0E-10'
+    desc: "Absolute convergence tolerance.\nLT.0:\tConvergence detected when the residual norm is less
+      than.Note : To drive convergence based on , set DCTOLand ECTOL to 10 - 20"
 - card: '2'
   fields:
   - name: DNORM
     type: I
     width: 10
+    position: 0
     default: '2'
-    desc: 'Displacement norm for convergence test (see Remark 5): EQ.1: Increment as a function of displacement over current'
+    desc: 'Displacement norm for convergence test:
+
+      EQ.1: Increment vs. displacement over current step,
+
+      EQ.2: Increment vs. total displacement (default).
+
+      LT.0: |"DNORM" |; also activates reading of optional Card 2.1'
   - name: DIVERG
     type: I
     width: 10
+    position: 10
     default: '1'
-    desc: 'Divergence flag (force imbalance increases during equilibrium iterations): EQ.1: Reform stiffness if divergence
-      detected (default) EQ.2: Ignore divergence (see Remark 3)'
+    options:
+    - '1'
+    - '2'
+    desc: 'Divergence flag (force imbalance increase during equilibrium iterations):
+
+      EQ.1: Reform stiffness if divergence detected (default),
+
+      EQ.2: Ignore divergence.'
   - name: ISTIF
     type: I
     width: 10
+    position: 20
     default: '1'
-    desc: 'Initial stiffness formation flag (see Remark 3): EQ.1: Reform stiffness at start of each step (default) EQ.n: Reform
-      stiffness at start of every nth step LT.0: Curve ID = (-ISTIF) gives the number of steps to wait before reforming the
-      stiffness as a function of time.'
-  - name: NLPRINT NLNORM
+    desc: 'Initial stiffness formation flag:
+
+      EQ.1: Reform stiffness at start of each step (default),
+
+      EQ.n: Reform stiffness at start of every n''th step.'
+  - name: NLPRINT
     type: I
     width: 10
+    position: 30
     default: '0'
-  - name: D3ITCTL
-    type: F/I
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: 'Nonlinear solver print flag:
+
+      EQ.0: No nolinear iteration information printed(new v970 default).
+
+      EQ.1: Print iteration information to screen, messag, d3hsp files,
+
+      EQ.2: Print extra norm information (NLNORM = 1).
+
+      EQ.3: Same as 2, but also print information from line search.
+
+      NOTE: during execution, sense switch nlprt can also be used to toggle this print flag on and off.'
+  - name: NLNORM
+    type: F
     width: 10
+    position: 40
     default: '2'
-    desc: Control d3iter database. If nonzero, the search directions for the
+    desc: "Nonlinear convergence norm type: \nLT.0: Same as 4, but rotational degrees of freedom are scaled
+      appropriately with characteristic length ABS(NLNORM) to account for units. \nEQ.1: consider translational
+      and rotational degrees of freedom\nEQ.2: consider translational degrees of freedom only (default)\nEQ.4:
+      consider sum of translational and rotational degrees of freedom, i.e., no separate treatment."
+  - name: D3ITCTL
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    desc: Control D3ITER database.  If nonzero, the search directions for the nonlinear implicit solution
+      are written to the D3ITER database.  To reduce the size of the D3ITER database the database is reset
+      every n time steps where n=D3ITCTL
   - name: CPCHK
     type: I
     width: 10
+    position: 60
     default: '0'
-    desc: 'Contact penetration check flag. This flag does not apply to mortar contacts. EQ.0: No contact penetration check
-      is performed (default). EQ.1: Check for contact penetration during the nonlinear solution procedure. If such penetration
-      is found, modify the line search to prevent unnecessary penetration.'
-  - name: null
-    type: I
-    width: 10
-    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Contact penetration check flag
+
+      EQ.0: no contact penetration is performed (default)
+
+      EQ.1: check for contact penetration during the nonlinear solution
+
+      procedure. If such penetration is found modify the line search to
+
+      prevent unnecessary penetration.'
 - card: '3'
+  fields:
+  - name: DMTOL
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Maximum displacement convergence tolerance; convergence is detected when the relative maximum
+      nodal or rigid body displacement is less than this value.
+  - name: EMTOL
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Maximum energy convergence tolerance; convergence is detected when the relative maximum nodal
+      or rigid body energy increment is less than this value.
+  - name: RMTOL
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Maximum residual convergence tolerance; convergence is detected when the relative maximum nodal
+      or rigid body residual is less than this value.
+  - name: '-'
+    type: A
+    width: 10
+    position: 30
+    default: none
+    desc: .
+  - name: NTTOL
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Nodal translational convergence tolerance; convergence is detected when the absolute maximum
+      nodal translational residual is less than this value.
+  - name: NRTOL
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Nodal rotational convergence tolerance; convergence is detected when the absolute maximum nodal
+      rotational residual is less than this value.
+  - name: RTTOL
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Rigid body translational convergence tolerance; convergence is detected when the absolute maximum
+      rigid body translational residual is less than this value.
+  - name: RRTOL
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: Rigid body rotational convergence tolerance; convergence is detected when the absolute maximum
+      rigid body rotational residual is less than this value.
+- card: '4'
   fields:
   - name: ARCCTL
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: 'Arc length controlling node ID (see Remark 7). EQ.0: Generalized arc length method'
+    desc: 'Arc length controlling node ID:
+
+      EQ.0: generalized arc length method (default).'
+    link: '*NODE'
   - name: ARCDIR
     type: I
     width: 10
-    default: see_below
-    desc: 'Arc length controlling node direction (ignored if ARCCTL = 0 above; see Remark 7): EQ.1: Global x-translation EQ.2:
-      Global y-translation EQ.3: Global z-translation'
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: 'Arc length controlling node direction (ignored if ARCCTL=0 above):
+
+      EQ.1: global X-translation (default),
+
+      EQ.2: global Y-translation,
+
+      EQ.3: global Z-translation.'
   - name: ARCLEN
     type: F
     width: 10
-    default: '0.'
-    desc: 'Relative arc length size. See Remark 7. LE.0.0: Use automatic size, GT.0.0: Use ARCLEN × (automatic step size).'
+    position: 20
+    default: '0.0'
+    desc: 'Arc length size
+
+      LE.0.0: chosen automatically using initial step size
+
+      Default is set to ARCLEN = 0.0.'
   - name: ARCMTH
     type: I
     width: 10
+    position: 30
     default: '1'
-    desc: 'Arc length method (see Remark 7): EQ.1: Crisfield (default) EQ.2: Ramm EQ.3: Modified Crisfield (used with NSOLVR
-      = 12 only) Note: When using the arc-length method, termination should be based on some criteria using *TERMINATION_OP-
-      TION keyword.'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: 'Arc length method:
+
+      EQ.1: Crisfield (default),
+
+      EQ.2: Ramm.
+
+      EQ.3: Modified Crisfield (used with NSOLVR = 12 only)'
   - name: ARCDMP
     type: I
     width: 10
+    position: 40
     default: '2'
-    desc: 'Arc length damping option (see Remark 7): EQ.2: Off (default) EQ.1: On. Oscillations in the static solution are
-      suppressed.'
+    options:
+    - '2'
+    - '1'
+    desc: 'Arc length damping option:
+
+      EQ.1: On, oscillations in static solution are supressed,
+
+      EQ.2: Off (default).'
   - name: ARCPSI
     type: F
     width: 10
-    default: '0.'
-    desc: Relative influence of load/time parameter in spherical arclength constraint; default value is 0 which corresponds
-      to a cylindrical arclength constraint. Applies to ARCMTH = 3.
+    position: 50
+    default: '0.0'
+    desc: 'Relative influence of load/time parameter in spherical arclength constraint,
+
+      default value is 0 which corresponds to a cylindrical arclength
+
+      constraint. Applies to ARCMTH = 3.'
   - name: ARCALF
     type: F
     width: 10
-    default: '0.'
-    desc: Relative influence of predictor step direction for positioning of the arc center; default is 0 which means that
-      the center is at the origin. Applies to ARCMTH = 3.
+    position: 60
+    default: '0.0'
+    desc: 'Relative influence of predictor step direction for positioning of the arc
+
+      center, default is 0 which means that the center is at the origin. Applies
+
+      to ARCMTH = 3..'
   - name: ARCTIM
     type: F
     width: 10
-    default: '0.'
-    desc: Optional time when arclength method is initiated. Applies to ARCMTH = 3.
-- card: '4'
+    position: 70
+    default: '0.0'
+    desc: Optional time when arc length method is initiated. Applies to ARCMTH = 3.
+- card: '5'
   fields:
   - name: LSMTD
     type: I
     width: 10
+    position: 0
     default: '4'
-    desc: 'Line search convergence method (see Remark 6): EQ.1: Energy method using only translational variables EQ.2: Residual
-      method EQ.3: Energy method using both translational and rotational variables EQ.4: Energy method using sum of translational
-      and rotational degrees of freedom (default), that is, no separate treatment EQ.5: Same as 4, but account for residual
-      norm growth to be extra conservative in step length EQ.6: Same as 5, but minimizes the residual norm whenever convenient'
+    options:
+    - '4'
+    - '1'
+    - '2'
+    - '3'
+    - '5'
+    - '6'
+    desc: 'Line search convergence method:
+
+      EQ.1: Energy method using only translational variables,
+
+      EQ.2: Residual method,
+
+      EQ.3: Energy method using both translational and rotational variables.
+
+      EQ.4: Energy method using sum of translational and rotational degrees of freedom, i.e., no separate
+      treatment (default)
+
+      EQ.5: Same as 4, but account for residual norm growth to be extra conservative in step length (applies
+      to NSOLVR=12)'
   - name: LSDIR
     type: I
     width: 10
+    position: 10
     default: '2'
-    desc: 'Line search direction method (see Remark 6): EQ.1: Search on all variables (traditional approach used in versions
-      prior to 971)'
+    options:
+    - '2'
+    - '1'
+    - '3'
+    - '4'
+    desc: 'Line search direction method:
+
+      EQ.1: Search on all variables (traditional approach used in versions prior to 971),
+
+      EQ.2: Search only on the independent (unconstrained) variables,
+
+      EQ.3: Use adaptive line search (see AWGT, SRED),
+
+      EQ.4: Use curved line search (see IRAD, SRAD).'
   - name: IRAD
     type: F
     width: 10
+    position: 20
     default: '0.0'
-    desc: Normalized curvature factor for curved line search, where 0 indicates a straight line search and 1 indicates full
-      curved line search. See Remark 6.
+    desc: Normalized curvature factor for curved line search, where 0 indicates a straight line search
+      and 1 indicates full curved line search.
   - name: SRAD
     type: F
     width: 10
+    position: 30
     default: '0.0'
-    desc: Radius of influence for determining curve in curved line search. For each independent node, all nodes within this
-      radius are used for determining the curve. If 0, then all nodes connected to the same element as the independent node
-      are used. See Remark 6.
+    desc: Radius of influence for determining curve in curved line search. For each independent node,
+      all nodes within this radius are used for determining the curve. If 0, then all nodes connected
+      to the same element as the independent node are used.
   - name: AWGT
     type: F
     width: 10
+    position: 40
     default: '0.0'
-    desc: Adaptive line search weight factor between 0 and 1. A high value tends to restrict the motion of oscillating nodes
-      during the implicit process. See Remark 6.
+    desc: Adaptive line search weight factor between 0 and 1. A high value tends to restrict the motion
+      of oscillating nodes during the implicit process.
   - name: SRED
     type: F
     width: 10
+    position: 50
     default: '0.0'
-    desc: Initial step reduction between 0 and 1 for adaptive line search; use large number for conservative start in implicit
-      procedure. See Remark 6.
-remarks: '1. Linear Solution Methods. NSOLVR = 1 invokes a linear analysis for a user specified number of time steps. The
-  results are cumulative for those time steps. NSOLVR = -1 resets the geometry back to the initial state for each time step.
-  With this method, a linear analysis for several different loading cases with only one stiffness matrix formation and factorization
-  can be done. If a linear analysis is selected, equilibrium checking and iterations are not performed. 2. Unmaintained Nonlinear
-  Solution Methods. The nonlinear solution methods 6-9 are not being maintained. NSOLVR = 12 with ARCMTH = 3 is the suggested
-  method for arc length solvers. 3. Stiffness Matrix Reformation. In the default BFGS method, the global stiffness matrix
-  is only reformed every ILIMIT iterations. Otherwise, an inexpensive stiffness update is applied. By setting ILIMIT = 1,
-  a stiffness reformation is performed every iteration which is equivalent to the Full Newton method (with line search). A
-  higher value of ILIMIT (20-25) can reduce the number of stiffness matrix reformations and factorizations which may lead
-  to a significant reduction in cost. However, increasing the value of ILIMIT may increase the number of iterations. Note
-  that the storage requirements for implicit include storing two vectors per iteration. Therefore, large values of ILIMIT
-  will cause a substantial increase in storage requirements. By default, a new stiffness matrix is formed whenever divergence
-  (growing out-of-balance force) is detected. The DIVERG flag can be used to suppress this stiffness reformation. Also, by
-  default, a new stiffness matrix is formed at the start of every time step. Suppressing this stiffness reformation by changing
-  the value of ISTIF can decrease the cost of simulations which have many tiny steps that are mostly linear, such as transient
-  dynamics. 4. MAXREF. The nonlinear equilibrium search will continue until the stiffness matrix has been reformed |MAXREF|
-  times, with ILIMIT iterations between each reformation. If equilibrium has not been found and MAXREF > 0, control will be
-  passed to the automatic time step controller if it is activated. If the automatic time step controller is not active, error
-  termination will result. When the auto time step controller is active, it is often efficient to choose MAXREF = 5 and try
-  another stepsize quickly, rather than wasting too many iterations on a difficult step. When MAXREF < 0 and |MAXREF| matrix
-  reformations have occurred, convergence for the current time step is declared, with a warning, and the simulation moves
-  to the next time step. This option should be used with caution as the results for that particular time step may be wrong.
-  5. Convergence Criteria. For convergence criteria DCTOL, ECTOL, and RCTOL, the conditions are satisfied when the displacement
-  norm ratio, energy norm ratio, and residual norm ratio are reduced below DCTOL, ECTOL, and RCTOL, respectively. Smaller
-  tolerances lead to a stricter determination of equilibrium, but also result in more iterations and higher costs. By default,
-  residual norm ratio (RCTOL) criterion is effectively disabled (RCTOL = 1010). When computing the displacement ratio, the
-  norm of the incremental displacement vector is divided by the norm of "total" displacement. This "total" displacement may
-  be either the total over the current step, or the total over the entire simulation. The latter tends to be more lax and
-  can be poor at the end of simulations where large motions develop. For these problems, an effective combination is DNORM
-  = 1 and DCTOL = 0.01 or larger. For all nonzero values of the strict tolerance fields in optional Card 2.1, the associated
-  criterion must be satisfied in addition to the ones defined through DCTOL, ECTOL, and RCTOL. These criteria are based on
-  the maximum norm, which is regarded as stronger than the Euclidian norm used for the other parameters; using these criteria
-  will likely result in higher accuracy at the price of more iterations. For NLPRINT greater than or equal to 2, a table is
-  listed in the messag and d3hsp files for each iteration, providing the values associated with all the criteria activated.
-  The first three (DMTOL, EMTOL and RMTOL) of these extra fields are unitless and honor the meaning of both DNORM and NLNORM.
-  The last four (NTTOL, NRTOL, RTTOL and RRTOL) are to be given in units of force, torque, force, and torque, respectively,
-  and the values used should account for the representative loads in the problem as well as the discretization size. By default,
-  only translational degrees of freedom are used when evaluating convergence norms. NLNORM can be set to include rotational
-  degrees of freedom or to make additional data available for diagnosing convergence problems. This additional data includes
-  the worst offending node and degree of freedom contributing to each norm. By setting NLNORM to 1, rotational degrees of
-  freedom can be considered independently from the translational degrees of freedom, meaning that two separate scalar products
-  are used for evaluating norms, 〈u, v〉t = uTJtv and 〈u, v〉r = uTJrv. Here Jt and Jr are diagonal matrices with ones on the
-  diagonal to extract the translational and rotational degrees of freedom, respectively. In this case, the convergence criteria
-  must be satisfied for both translational and rotational degrees of freedom simultaneously. Alternatively they can be included
-  by defining the single scalar product 〈u, v〉= 〈u, v〉t + λuλv〈u, v〉r, where λu and λv are scale factors to account for different
-  units of the rotational degrees of freedom. For NLNORM = 4 these scale factors are equal to a characteristic element size
-  that is calculated internally. But for NLNORM < 0 λu is equal to |NLNORM| if u is a displacement vector and |NLNORM|−1 if
-  it is a force vector; the same goes for the pair λv and v. So |NLNORM| is a characteristic length that appropriately weighs
-  translational and rotational degrees of freedom together. For NLNORM = 4 the internally calculated size is echoed to the
-  screen, d3hsp and messag files for observation and based on this NLNORM < 0 can be used if another scale factor is more
-  suitable. 6. Line Search. A line search is performed on stiffening systems to guard against divergence of Newton-based nonlinear
-  solvers. With the Full Newton method, it is sometimes helpful to define a large value of LSTOL (LSTOL = 9999.0) to effectively
-  disable line search. The default method for determining convergence of the nonlinear line search is to find the minimum
-  of the energy. LMSTD allows choosing the energy on only the translational variables, energy of both the translational and
-  rotational variables, or for minimizing the residual (forces). The effect of using a residual based line search is not always
-  positive; sometimes it is too restrictive and stops convergence. But it is a more conservative approach than using the en-
-  ergy based method since it explicitly controls the norm of the residual. It should not be seen as a better strategy than
-  the energy method but as an alternative to try in cases when the default method seems to be working poorly. Line search
-  methods 5 and 6 are conservative line search methods to be used for highly nonlinear problems; these should not be used
-  as default but as final resorts to potentially resolve convergence issues. The rule of thumb is that the LSMTD = 5 is slow
-  but robust and LSMTD = 6 is even slower but more robust. In Version 971 of LS-DYNA, new line search options were added.
-  The traditional approach (LSDIR = 1) computes the line search direction using all variables. The new (default) approach
-  of LSIDR = 2 computes the line search direction only on the unconstrained variables. It has proven to be both robust and
-  more efficient. We have also included two new approaches to try for problems where the default and traditional approach
-  fail, and the user is using Full Newton (ILIMIT = 1). These methods are described below: a) Curve Line Search. The parameters
-  IRAD and SRAD are for the curved line search (LSDIR = 4). The first parameter is a switch (0 or 1) to invoke this line search;
-  an intermediate value is interpreted as weighted combination of a straight and curved line search (the curvature radius
-  is decreased with increasing IRAD). A value of unit is recommended in situations with rather smooth responses, such as springback.
-  Also, IRAD = 1 seems to work best with full Newton iterations. The SRAD parameter should be equal to 0 for most cases; this
-  means that the search curve for a node is determined from the search direction of nodes connected to the same elements as
-  that node. SRAD > 0 is interpreted as a radius of influence, meaning that the search curve for a node is determined from
-  the search direction of nodes within a distance SRAD of this node. This option was introduced as an experiment to see if
-  this had a smoothing and stabilizing effect. A value of 0.0 is currently recommended. b) Adaptive Line Search. The parameters
-  AWGT and SRED are for the adaptive line search. The intention is to improve robustness for problems that have tendencies
-  to oscillate or diverge, indicated by the dnorm and enorm parameter outputs in the iterations (stdout). A value of 0.5 is
-  recommended for AWGT as a starting point. With a nonzero value the motions of individual nodes are tracked. For nodes that
-  are oscillating (going back and forth in space), the maximum step size for the next iteration is reduced in proportion to
-  the parameter AWGT, and for nodes that are not oscillating but going nicely along a straight path, the maximum step size
-  for the next iteration is increased in proportion to 1-AWGT. In test problems, the introduction of the adaptive line search
-  has stabilized the implicit procedure in the sense that the dnorm and enorm values are more monotonically decreasing until
-  convergence with virtually no oscil- lations. If a problem is still oscillating or diverging, the user should try to increase
-  the AWGT parameter since this is a more restrictive approach but probably gives a slower convergence rate. An option for
-  nasty problems is also to use SRED > 0 which is the initial step reduction factor (less than 1). This means that the initial
-  step size is reduced by this value but the maximum step size will increase by an amount that is determined by the success
-  in the iterative procedure; eventually it will reach unity. It can never decrease. Also here, it is intended to be used
-  with full Newton method. 7. Arc Length Methods. In the neighborhood of limit points the Newton based iteration schemes often
-  fail. The arc length method of Riks and Wempner (combined here with the BFGS method) adds a constraint equation to limit
-  the load step to a constant "arc length" in load-displacement space. This method is frequently used to solve snap through
-  buckling problems. When applying the arc-length method, the curves that define the loading should contain only two points,
-  and the first point should be at the origin (0,0). LS-DYNA will extrapolate, if necessary, to determine the load. In this
-  way, time and load magnitude are related by a constant. It is possible that time can become negative in case of load reversal.
-  The arc length method cannot be used in a dynamic analysis. In many cases the arc length method has difficulty tracking
-  the load displacement curve through critical regions. Using 0 < ARCLEN < 1 will reduce the step size to assist tracking
-  the load-displacement curve with more accuracy. Use of ARCLEN < 1 will cause more steps to be taken. Suggested values are
-  1.0 (the default), 0.5, 0.25, and 0.10. The arc length method can be controlled based on the displacement of a single node
-  in the model using ARCCTL. For example, in dome reversal problems the node at the center of the dome can be used. By default,
-  the generalized arc length method is used, where the norm of the global displacement vector controls the solution. This
-  includes all nodes. Some static problems exhibit oscillatory response near instability points. ARCDMP numerically suppresses
-  these oscillations and may improve the convergence behavior of the post-buckling solution.'
+    desc: Initial step reduction between 0 and 1 for adaptive line search, use large number for conservative
+      start in  implicit procedure.
+remarks: '1. Linear Solution Methods. NSOLVR = 1 invokes a linear analysis for a user specified number
+  of time steps. The results are cumulative for those time steps. NSOLVR = -1 resets the geometry back
+  to the initial state for each time step. With this method, a linear analysis for several different loading
+  cases with only one stiffness matrix formation and factorization can be done. If a linear analysis is
+  selected, equilibrium checking and iterations are not performed. 2. Unmaintained Nonlinear Solution
+  Methods. The nonlinear solution methods 6-9 are not being maintained. NSOLVR = 12 with ARCMTH = 3 is
+  the suggested method for arc length solvers. 3. Stiffness Matrix Reformation. In the default BFGS method,
+  the global stiffness matrix is only reformed every ILIMIT iterations. Otherwise, an inexpensive stiffness
+  update is applied. By setting ILIMIT = 1, a stiffness reformation is performed every iteration which
+  is equivalent to the Full Newton method (with line search). A higher value of ILIMIT (20-25) can reduce
+  the number of stiffness matrix reformations and factorizations which may lead to a significant reduction
+  in cost. However, increasing the value of ILIMIT may increase the number of iterations. Note that the
+  storage requirements for implicit include storing two vectors per iteration. Therefore, large values
+  of ILIMIT will cause a substantial increase in storage requirements. By default, a new stiffness matrix
+  is formed whenever divergence (growing out-of-balance force) is detected. The DIVERG flag can be used
+  to suppress this stiffness reformation. Also, by default, a new stiffness matrix is formed at the start
+  of every time step. Suppressing this stiffness reformation by changing the value of ISTIF can decrease
+  the cost of simulations which have many tiny steps that are mostly linear, such as transient dynamics.
+  4. MAXREF. The nonlinear equilibrium search will continue until the stiffness matrix has been reformed
+  |MAXREF| times, with ILIMIT iterations between each reformation. If equilibrium has not been found and
+  MAXREF > 0, control will be passed to the automatic time step controller if it is activated. If the
+  automatic time step controller is not active, error termination will result. When the auto time step
+  controller is active, it is often efficient to choose MAXREF = 5 and try another stepsize quickly, rather
+  than wasting too many iterations on a difficult step. When MAXREF < 0 and |MAXREF| matrix reformations
+  have occurred, convergence for the current time step is declared, with a warning, and the simulation
+  moves to the next time step. This option should be used with caution as the results for that particular
+  time step may be wrong. 5. Convergence Criteria. For convergence criteria DCTOL, ECTOL, and RCTOL, the
+  conditions are satisfied when the displacement norm ratio, energy norm ratio, and residual norm ratio
+  are reduced below DCTOL, ECTOL, and RCTOL, respectively. Smaller tolerances lead to a stricter determination
+  of equilibrium, but also result in more iterations and higher costs. By default, residual norm ratio
+  (RCTOL) criterion is effectively disabled (RCTOL = 1010). When computing the displacement ratio, the
+  norm of the incremental displacement vector is divided by the norm of "total" displacement. This "total"
+  displacement may be either the total over the current step, or the total over the entire simulation.
+  The latter tends to be more lax and can be poor at the end of simulations where large motions develop.
+  For these problems, an effective combination is DNORM = 1 and DCTOL = 0.01 or larger. For all nonzero
+  values of the strict tolerance fields in optional Card 2.1, the associated criterion must be satisfied
+  in addition to the ones defined through DCTOL, ECTOL, and RCTOL. These criteria are based on the maximum
+  norm, which is regarded as stronger than the Euclidian norm used for the other parameters; using these
+  criteria will likely result in higher accuracy at the price of more iterations. For NLPRINT greater
+  than or equal to 2, a table is listed in the messag and d3hsp files for each iteration, providing the
+  values associated with all the criteria activated. The first three (DMTOL, EMTOL and RMTOL) of these
+  extra fields are unitless and honor the meaning of both DNORM and NLNORM. The last four (NTTOL, NRTOL,
+  RTTOL and RRTOL) are to be given in units of force, torque, force, and torque, respectively, and the
+  values used should account for the representative loads in the problem as well as the discretization
+  size. By default, only translational degrees of freedom are used when evaluating convergence norms.
+  NLNORM can be set to include rotational degrees of freedom or to make additional data available for
+  diagnosing convergence problems. This additional data includes the worst offending node and degree of
+  freedom contributing to each norm. By setting NLNORM to 1, rotational degrees of freedom can be considered
+  independently from the translational degrees of freedom, meaning that two separate scalar products are
+  used for evaluating norms, 〈u, v〉t = uTJtv and 〈u, v〉r = uTJrv. Here Jt and Jr are diagonal matrices
+  with ones on the diagonal to extract the translational and rotational degrees of freedom, respectively.
+  In this case, the convergence criteria must be satisfied for both translational and rotational degrees
+  of freedom simultaneously. Alternatively they can be included by defining the single scalar product
+  〈u, v〉= 〈u, v〉t + λuλv〈u, v〉r, where λu and λv are scale factors to account for different units of the
+  rotational degrees of freedom. For NLNORM = 4 these scale factors are equal to a characteristic element
+  size that is calculated internally. But for NLNORM < 0 λu is equal to |NLNORM| if u is a displacement
+  vector and |NLNORM|−1 if it is a force vector; the same goes for the pair λv and v. So |NLNORM| is a
+  characteristic length that appropriately weighs translational and rotational degrees of freedom together.
+  For NLNORM = 4 the internally calculated size is echoed to the screen, d3hsp and messag files for observation
+  and based on this NLNORM < 0 can be used if another scale factor is more suitable. 6. Line Search. A
+  line search is performed on stiffening systems to guard against divergence of Newton-based nonlinear
+  solvers. With the Full Newton method, it is sometimes helpful to define a large value of LSTOL (LSTOL
+  = 9999.0) to effectively disable line search. The default method for determining convergence of the
+  nonlinear line search is to find the minimum of the energy. LMSTD allows choosing the energy on only
+  the translational variables, energy of both the translational and rotational variables, or for minimizing
+  the residual (forces). The effect of using a residual based line search is not always positive; sometimes
+  it is too restrictive and stops convergence. But it is a more conservative approach than using the en-
+  ergy based method since it explicitly controls the norm of the residual. It should not be seen as a
+  better strategy than the energy method but as an alternative to try in cases when the default method
+  seems to be working poorly. Line search methods 5 and 6 are conservative line search methods to be used
+  for highly nonlinear problems; these should not be used as default but as final resorts to potentially
+  resolve convergence issues. The rule of thumb is that the LSMTD = 5 is slow but robust and LSMTD = 6
+  is even slower but more robust. In Version 971 of LS-DYNA, new line search options were added. The traditional
+  approach (LSDIR = 1) computes the line search direction using all variables. The new (default) approach
+  of LSIDR = 2 computes the line search direction only on the unconstrained variables. It has proven to
+  be both robust and more efficient. We have also included two new approaches to try for problems where
+  the default and traditional approach fail, and the user is using Full Newton (ILIMIT = 1). These methods
+  are described below: a) Curve Line Search. The parameters IRAD and SRAD are for the curved line search
+  (LSDIR = 4). The first parameter is a switch (0 or 1) to invoke this line search; an intermediate value
+  is interpreted as weighted combination of a straight and curved line search (the curvature radius is
+  decreased with increasing IRAD). A value of unit is recommended in situations with rather smooth responses,
+  such as springback. Also, IRAD = 1 seems to work best with full Newton iterations. The SRAD parameter
+  should be equal to 0 for most cases; this means that the search curve for a node is determined from
+  the search direction of nodes connected to the same elements as that node. SRAD > 0 is interpreted as
+  a radius of influence, meaning that the search curve for a node is determined from the search direction
+  of nodes within a distance SRAD of this node. This option was introduced as an experiment to see if
+  this had a smoothing and stabilizing effect. A value of 0.0 is currently recommended. b) Adaptive Line
+  Search. The parameters AWGT and SRED are for the adaptive line search. The intention is to improve robustness
+  for problems that have tendencies to oscillate or diverge, indicated by the dnorm and enorm parameter
+  outputs in the iterations (stdout). A value of 0.5 is recommended for AWGT as a starting point. With
+  a nonzero value the motions of individual nodes are tracked. For nodes that are oscillating (going back
+  and forth in space), the maximum step size for the next iteration is reduced in proportion to the parameter
+  AWGT, and for nodes that are not oscillating but going nicely along a straight path, the maximum step
+  size for the next iteration is increased in proportion to 1-AWGT. In test problems, the introduction
+  of the adaptive line search has stabilized the implicit procedure in the sense that the dnorm and enorm
+  values are more monotonically decreasing until convergence with virtually no oscil- lations. If a problem
+  is still oscillating or diverging, the user should try to increase the AWGT parameter since this is
+  a more restrictive approach but probably gives a slower convergence rate. An option for nasty problems
+  is also to use SRED > 0 which is the initial step reduction factor (less than 1). This means that the
+  initial step size is reduced by this value but the maximum step size will increase by an amount that
+  is determined by the success in the iterative procedure; eventually it will reach unity. It can never
+  decrease. Also here, it is intended to be used with full Newton method. 7. Arc Length Methods. In the
+  neighborhood of limit points the Newton based iteration schemes often fail. The arc length method of
+  Riks and Wempner (combined here with the BFGS method) adds a constraint equation to limit the load step
+  to a constant "arc length" in load-displacement space. This method is frequently used to solve snap
+  through buckling problems. When applying the arc-length method, the curves that define the loading should
+  contain only two points, and the first point should be at the origin (0,0). LS-DYNA will extrapolate,
+  if necessary, to determine the load. In this way, time and load magnitude are related by a constant.
+  It is possible that time can become negative in case of load reversal. The arc length method cannot
+  be used in a dynamic analysis. In many cases the arc length method has difficulty tracking the load
+  displacement curve through critical regions. Using 0 < ARCLEN < 1 will reduce the step size to assist
+  tracking the load-displacement curve with more accuracy. Use of ARCLEN < 1 will cause more steps to
+  be taken. Suggested values are 1.0 (the default), 0.5, 0.25, and 0.10. The arc length method can be
+  controlled based on the displacement of a single node in the model using ARCCTL. For example, in dome
+  reversal problems the node at the center of the dome can be used. By default, the generalized arc length
+  method is used, where the norm of the global displacement vector controls the solution. This includes
+  all nodes. Some static problems exhibit oscillatory response near instability points. ARCDMP numerically
+  suppresses these oscillations and may improve the convergence behavior of the post-buckling solution.'
 related:
 - '*CONTROL'
+- '*NODE'
 - '*TERMINATION_OP'
-notes: ''

@@ -1,53 +1,71 @@
 keyword: '*MAT_RATE_SENSITIVE_POLYMER'
 category: MAT
-pages:
-- 975
-- 976
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
-    desc: Mass density E Elastic modulus
+    position: 10
+    default: none
+    desc: Mass density.
   - name: E
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Elastic modulus.
   - name: PR
     type: F
     width: 10
-    desc: Poisson's ratio Do Reference strain rate (= 1000 × max strain rate used in the test) N Exponent (see inelastic strain
-      rate equation below)
+    position: 30
+    default: none
+    desc: Poisson's ratio.
   - name: Do
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Refrence strain rate (=1000*max strain rate used in the test).
   - name: N
     type: F
     width: 10
-  - name: ZO
+    position: 50
+    default: none
+    desc: Exponent (see inelastic strain rate equation in user's manual).
+  - name: Zo
     type: F
     width: 10
-    desc: Initial hardness of material, Zo Q Material constant, q (see equations below)
-  - name: Q
+    position: 60
+    default: none
+    desc: Initial hardness of material.
+  - name: q
     type: F
     width: 10
+    position: 70
+    default: none
+    desc: (see equations in user's manual).
 - card: '2'
   fields:
-  - name: OMEGA
+  - name: Omega
     type: F
     width: 10
-    desc: Maximum internal stress, Ωm
-remarks: 'The inelastic strain rate is defined as: ε̇ij I= Doexp ⎣ ⎢⎡−0.5 ( Zo 2 3K2 ) N ⎦ ⎥⎤ ⎝ ⎜⎛Sij−Ωij √K2 ⎠ ⎟⎞ where the
-  K2 term is given as: K2 = 0.5(Sij−Ωij)(Sij−Ωij) and represents the second invariant of the overstress tensor. The elastic
-  components of the strain are added to the inelastic strain to obtain the total strain. The following relationship defines
-  the back stress variable rate: Ωij= 2 3 qΩmε̇ij I−qΩijε̇e I where q is a material constant, Ωm is a material constant that
-  represents the maximum value of the internal stress, and ε̇e I is the effective inelastic strain rate.'
+    position: 0
+    default: none
+    desc: Maximum internal stress.
+remarks: 'The inelastic strain rate is defined as: ε̇ij I= Doexp ⎣ ⎢⎡−0.5 ( Zo 2 3K2 ) N ⎦ ⎥⎤ ⎝ ⎜⎛Sij−Ωij
+  √K2 ⎠ ⎟⎞ where the K2 term is given as: K2 = 0.5(Sij−Ωij)(Sij−Ωij) and represents the second invariant
+  of the overstress tensor. The elastic components of the strain are added to the inelastic strain to
+  obtain the total strain. The following relationship defines the back stress variable rate: Ωij= 2 3
+  qΩmε̇ij I−qΩijε̇e I where q is a material constant, Ωm is a material constant that represents the maximum
+  value of the internal stress, and ε̇e I is the effective inelastic strain rate.'
 related:
-- '*MAT_RATE_SENSITIVE_POLYMER'
 - '*PART'
-notes: ''

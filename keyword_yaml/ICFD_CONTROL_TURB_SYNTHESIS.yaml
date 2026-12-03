@@ -1,8 +1,6 @@
 keyword: '*ICFD_CONTROL_TURB_SYNTHESIS'
 category: ICFD
-pages:
-- 410
-- 410
+source: pydyna+manual
 purpose: This keyword enables the user impose a divergence-free turbulent field on inlets.
 cards:
 - card: '1'
@@ -10,29 +8,35 @@ cards:
   - name: PID
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: Part ID of the surface with the turbulent velocity inlet condition. IU, IV, IW Intensity of field fluctuations over
-      x, y, and z directions, IU = u′ uavg .
-  - name: IU
+    desc: Part ID of the surface with the turbulent velocity inlet condition.
+  - name: Iu
     type: F
     width: 10
-    default: 10-3
-  - name: IV
+    position: 10
+    default: 1e-3
+    desc: Intensity of field fluctuations (in %) over x,y,z directions.
+  - name: Iv
     type: F
     width: 10
-    default: 10-3
-  - name: IW
+    position: 20
+    default: 1e-3
+    desc: Intensity of field fluctuations (in %) over x,y,z directions.
+  - name: Iw
     type: F
     width: 10
-    default: 10-3
-  - name: LS
+    position: 30
+    default: 1e-3
+    desc: Intensity of field fluctuations (in %) over x,y,z directions.
+  - name: Ls
     type: F
     width: 10
-    default: hmin
+    position: 40
+    default: none
     desc: Integral length scale of turbulence
-remarks: 1. If this card is not defined but a turbulent field inlet has been activated. See VAD = 4 of *ICFD_BOUNDARY_PRESCRIBED_VEL,
-  the default parameters will be used.
+remarks: 1. If this card is not defined but a turbulent field inlet has been activated. See VAD = 4 of
+  *ICFD_BOUNDARY_PRESCRIBED_VEL, the default parameters will be used.
 related:
 - '*ICFD_BOUNDARY_PRE'
 - '*ICFD_BOUNDARY_PRESCRIBED_VEL'
-notes: ''

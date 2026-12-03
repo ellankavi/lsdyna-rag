@@ -1,43 +1,65 @@
 keyword: '*LSO_VARIABLE_GROUP'
 category: LSO
-pages:
-- 513
-- 515
-purpose: To provide a means of defining a shorthand name for a group of variables. That is, wherever the given group name
-  is used, it is replaced by the list of variables given in this command. Note that for the single-precision version of LS-DYNA,
-  the only allowed value of SOLVER_NAME = MECH.
+source: pydyna+manual
+purpose: To provide a means of defining a shorthand name for a group of variables. That is, wherever the
+  given group name is used, it is replaced by the list of variables given in this command. Note that for
+  the single-precision version of LS-DYNA, the only allowed value of SOLVER_NAME = MECH.
 cards:
 - card: '1'
   fields:
   - name: SOLVER_NAME
     type: A
-    width: 10
-    desc: Selects the solver for which data is output in a time sequence.
+    width: 80
+    position: 0
+    default: none
+    desc: Name of the solver.
 - card: '2'
   fields:
   - name: DOMAIN_TYPE
     type: A
-    width: 10
-    desc: Name of the type of domain on which each VAR_NAME is defined.
+    width: 80
+    position: 0
+    default: NODE
+    options:
+    - NODE
+    - BEAM_ELEMENT
+    - SHELL_ELEMENT
+    - THICK_SHELL_ELEMENT
+    - SOLID_ELEMENT
+    - SEGMENT
+    - PART
+    - GLOBAL
+    - SURFACE_ELEMENT
+    - VOLUME_ELEMENT
+    desc: "One of the following must be used:\n\tNODE\n\tBEAM_ELEMENT\n\tSHELL_ELEMENT\n\tTHICK_SHELL_ELEMENT\n\tSOLID_ELEMENT\n\tSEGMENT\n\tPART\n\tGLOBAL\n\tSURFACE_ELEMENT\n\tVOLUME_ELEMENT."
 - card: '3'
   fields:
   - name: GROUP_NAME
     type: A
-    width: 10
-    desc: Name of (or alias for) the group of names given by the listed VAR_NAMEs
-  - name: null
-    type: List Of Variables In Group. Provide as many cards as necessary.  This input ends at the
-    width: 10
-  - name: null
-    type: next keyword ("*") card
-    width: 10
+    width: 80
+    position: 0
+    default: none
+    desc: Group name representing the list of variable_name names.
 - card: '4'
   fields:
   - name: VAR_NAME
     type: A
-    width: 10
-    desc: The name of an output variable computed by SOLVER_-
-remarks: '1. Valid VAR_NAMEs depend both upon the SOLVER_NAME and the DOMAIN_TYPE. These variables are listed by DOMAIN_TYPE
-  for each SOLVER_NAME in a separate document. This document (LSO_VARIABLES.TXT) is created by running the command: LS-DYNA
-  print_lso_doc.'
-notes: ''
+    width: 80
+    position: 0
+    default: none
+    desc: "Either the name of another variable group or one of the following known edit variables:\nNODE
+      (MECH) displacement\n\tBEAM (MECH)\n\tSHELL (MECH)\n\tTSHELL (MECH)\n\tPART (MECH)\n\tNODE (ICFD)
+      temperature,\n\tpressure,\n\tspecies_1_density,\n\tspecies_2_density,\n\tenstrophy,\n\thelicity,\n\tx_velocity,
+      y_velocity, z_velocity,\n\tvelocity,\n\tx_vorticity, y_vorticity, z_vorticity,\n\tvorticity,\theat_flux,\n\tNODE
+      (CESE)\n\tSURFACE_ELEMENT (ICFD)\n\telement_pressure\n\tVOLUME_ELEMENT (ICFD)\n\telement_pressure\n\tVOLUME_ELEMENT
+      (CESE)\n\tdensity,\n\ttemperature, pressure, internal energy,\n\tspecies_1_density, species_2_density,\n\tenstrophy,\n\thelicity,\n\tx_velocity,
+      y_velocity, z_velocity,\n\tvelocity,\n\tx_vorticity, y_vorticity, z_vorticity,\n\tvorticity,\n\tx_centroid,
+      y_centroid, z_centroid,\n\tcentroid,\n\tdensity_var,\n\tddx_density,\n\tddy_density,\n\tddz_density,\n\tdensity,\n\tx_momentum_var,\n\tddx_momentum,\n\tddy_momentum,\n\tddz_momentum,\n\tx_momentum,\n\tddx_momentum,\n\tddy_momentum,\n\tddz_momentum,\n\ty_momentum,\n\tz_momentum_var,\n\tddx_momentum,\n\tddy_momentum,\n\tddz_momentum,\n\tz_momentum,\n\tmomentum,\n\ttotal_e_var,\n\tddx_total_e,\n\tddy_total_e,\n\tddz_total_e,\n\ttotal_e,\n\tSEGMENT
+      (MECH)\n\tSEGMENT (ICFD) drag_force_magnitude,\n\tave_drag_force_magnitude,\n\ttot_drag_force_magnitude,\n\tmass_outflow,\n\ttot_mass_outflow,\n\ttot_mass-outflow_rate,\n\tSEGMENT
+      (CESE)\n\tSURFACE_PART (ICFD)\n\tVOLUME_PART (ICFD)\n\tPART (CESE) mat_mass, mat_internal_energy\n\tGLOBAL
+      (MECH)\n\tGLOBAL (ICFD) div(u), total_ke, total_enstrophy, total_drag\n\tGLOBAL (CESE) total_ke,
+      tot_enstrophy."
+remarks: '1. Valid VAR_NAMEs depend both upon the SOLVER_NAME and the DOMAIN_TYPE. These variables are
+  listed by DOMAIN_TYPE for each SOLVER_NAME in a separate document. This document (LSO_VARIABLES.TXT)
+  is created by running the command: LS-DYNA print_lso_doc.'
+related: []

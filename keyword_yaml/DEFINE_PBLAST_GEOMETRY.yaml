@@ -1,8 +1,6 @@
 keyword: '*DEFINE_PBLAST_GEOMETRY'
 category: DEFINE
-pages:
-- 2122
-- 2123
+source: pydyna+manual
 purpose: To define a simple geometry for high explosives domain.
 cards:
 - card: '1'
@@ -10,77 +8,105 @@ cards:
   - name: GID
     type: I
     width: 10
+    position: 0
     default: '0'
     desc: ID of a GEOMETRY defining high explosive particle domain.
-  - name: GTYPE
+  - name: GTYPE1
     type: I
     width: 10
-    default: none
-    desc: 'Geometry type EQ.1: box EQ.2: sphere EQ.3: cylinder EQ.4: ellipsoid EQ.5: hemisphere (see Remark 1) XA, YA, ZA
-      (XA,YA,ZA) defines a vector of the x-axis XB, YB, ZB (XB,YB,ZB) defines a vector of the y-axis'
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    desc: "Geometry type\n\tEQ.1: box\n\tEQ.2: sphere\n\tEQ.3: cylinder\n\tEQ.4: ellipsoid\n\tEQ.5: hemisphere
+      (see Remark 1)."
 - card: '2'
   fields:
   - name: XA
     type: F
     width: 10
-    default: '0.'
+    position: 0
+    default: '0.0'
+    desc: (XA, YA, ZA) defines a vector of the x-axis.
   - name: YA
     type: F
     width: 10
-    default: '0.'
+    position: 10
+    default: '0.0'
+    desc: (XA, YA, ZA) defines a vector of the x-axis.
   - name: ZA
     type: F
     width: 10
-    default: '0.'
+    position: 20
+    default: '0.0'
+    desc: (XA, YA, ZA) defines a vector of the x-axis.
   - name: XB
     type: F
     width: 10
-    default: '0.'
+    position: 30
+    default: '0.0'
+    desc: (XB, YB, ZB) defines a vector of the y-axis.
   - name: YB
     type: F
     width: 10
-    default: '0.'
+    position: 40
+    default: '0.0'
+    desc: (XB, YB, ZB) defines a vector of the y-axis.
   - name: ZB
     type: F
     width: 10
-    default: '0.'
+    position: 50
+    default: '0.0'
+    desc: (XB, YB, ZB) defines a vector of the y-axis.
 - card: '3'
   fields:
   - name: XC
     type: F
     width: 10
-    default: '0.'
-    desc: X-coordinate of charge center
+    position: 0
+    default: '0.0'
+    desc: X-coordinate of charge center.
   - name: YC
     type: F
     width: 10
-    default: '0.'
-    desc: Y-coordinate of charge center
+    position: 10
+    default: '0.0'
+    desc: Y-coordinate of charge center.
   - name: ZC
     type: F
     width: 10
-    default: '0.'
-    desc: Z-coordinate of charge center
+    position: 20
+    default: '0.0'
+    desc: Z-coordinate of charge center.
 - card: '4'
   fields:
   - name: G1
     type: F
     width: 10
-    default: '0.'
-    desc: 'GTYPE.EQ.1: length of x edge GTYPE.EQ.2: Radius of sphere GTYPE.EQ.3: Radius of cross section GTYPE.EQ.4: length
-      of x-axes GTYPE.EQ.5: Radius of hemisphere'
+    position: 0
+    default: '0.0'
+    desc: "Dimension value depending on GTYPE.\n\tGTYPE.EQ.1: length of x edge\n\tGTYPE.EQ.2: Radius of
+      sphere\n\tGTYPE.EQ.3: Radius of cross section\n\tGTYPE.EQ.4: length of x-axes\n\tGTYPE.EQ.5: Radius
+      of hemisphere."
   - name: G2
     type: F
     width: 10
-    default: '0.'
-    desc: 'GTYPE.EQ.1: length of y edge GTYPE.EQ.3: length of cylinder GTYPE.EQ.4: length of y-axes'
+    position: 10
+    default: '0.0'
+    desc: "Dimension value depending on GTYPE.\n\tGTYPE.EQ.1: length of y edge\n\tGTYPE.EQ.3: length of
+      cylinder\n\tGTYPE.EQ.4: length of y-axes."
   - name: G3
     type: F
     width: 10
-    default: '0.'
-    desc: 'GTYPE.EQ.1: length of z edge GTYPE.EQ.4: length of z-axes'
-remarks: 1. Hemisphere. If GTYPE is 5, the hemisphere is defined in negative z-direction defined by the cross product of the
-  y- and x-axes.
+    position: 20
+    default: '0.0'
+    desc: "Dimension value depending on GTYPE.\n\tGTYPE.EQ.1: length of z edge\nGTYPE.EQ.4: length of
+      z-axes."
+remarks: 1. Hemisphere. If GTYPE is 5, the hemisphere is defined in negative z-direction defined by the
+  cross product of the y- and x-axes.
 related:
 - '*DEFINE'
-notes: ''

@@ -1,33 +1,38 @@
 keyword: '*NODE_RIGID_SURFACE'
 category: NODE
-pages:
-- 2950
-- 2950
-purpose: Define a rigid node and its coordinates in the global coordinate system. These nodes are used to define rigid road
-  surfaces, and they have no degrees of freedom. The nodal points are used in the definition of the segments that define the
-  rigid surface. See *CONTACT_RIGID_SURFACE. The nodal point ID must be unique relative to other nodes defined in the *NODE
-  section.
+source: pydyna+manual
+purpose: Define a rigid node and its coordinates in the global coordinate system. These nodes are used
+  to define rigid road surfaces, and they have no degrees of freedom. The nodal points are used in the
+  definition of the segments that define the rigid surface. See *CONTACT_RIGID_SURFACE. The nodal point
+  ID must be unique relative to other nodes defined in the *NODE section.
 cards:
 - card: '1'
   fields:
   - name: NID
     type: I
     width: 8
+    position: 0
     default: none
-    desc: Node number X x coordinate Y y coordinate Z z coordinate
+    desc: Node ID.
   - name: X
     type: F
     width: 16
-    default: '0.'
+    position: 8
+    default: '0.0'
+    desc: x-coordinate.
   - name: Y
     type: F
     width: 16
-    default: '0.'
+    position: 24
+    default: '0.0'
+    desc: y-coordinate.
   - name: Z
     type: F
     width: 16
-    default: '0.'
+    position: 40
+    default: '0.0'
+    desc: z-coordinate.
+remarks: ''
 related:
 - '*CONTACT_RIGID_SURFACE'
 - '*NODE'
-notes: ''

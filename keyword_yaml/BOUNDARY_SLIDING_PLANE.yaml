@@ -1,43 +1,55 @@
 keyword: '*BOUNDARY_SLIDING_PLANE'
 category: BOUNDARY
-pages:
-- 724
-- 724
-purpose: Define a sliding symmetry plane. This option applies to continuum domains modeled with solid elements.
+source: pydyna+manual
+purpose: Define a sliding symmetry plane. This option applies to continuum domains modeled with solid
+  elements.
 cards:
 - card: '1'
   fields:
   - name: NSID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Nodal set ID, see *SET_NODE
+    desc: Nodal set ID, see *SET_NODE.
+    link: '*SET_NODE'
   - name: VX
     type: F
     width: 10
-    default: '0'
-    desc: x-component of vector defining normal or vector
+    position: 10
+    default: '0.0'
+    desc: x-coordinate of vector defining normal or vector.
   - name: VY
     type: F
     width: 10
-    default: '0'
-    desc: y-component of vector defining normal or vector
+    position: 20
+    default: '0.0'
+    desc: y-coordinate of vector defining normal or vector.
   - name: VZ
     type: F
     width: 10
-    default: '0'
-    desc: z-component of vector defining normal or vector
+    position: 30
+    default: '0.0'
+    desc: z-coordinate of vector defining normal or vector.
   - name: COPT
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: 'Option: EQ.0: node moves on normal plane. EQ.1: node moves only in vector direction.'
-remarks: Any node may be constrained to move on an arbitrarily oriented plane or line depending on the choice of COPT. Each
-  boundary condition card defines a vector originating at (0,0,0) and terminating at the coordinates defined above. Since
-  an arbitrary magnitude is assumed for this vector, the specified coordinates are nonunique and define only a direction.
-  Use of *BOUNDARY_SPC is preferred over *BOUNDARY_SLIDING_PLANE as the boundary conditions imposed using the latter have
-  been seen to break down somewhat in lengthy simulations owing to numerical roundoff.
+    options:
+    - '0'
+    - '1'
+    desc: 'Option:
+
+      EQ.0: node moves on normal plane,
+
+      EQ.1: node moves only in vector direction.'
+remarks: Any node may be constrained to move on an arbitrarily oriented plane or line depending on the
+  choice of COPT. Each boundary condition card defines a vector originating at (0,0,0) and terminating
+  at the coordinates defined above. Since an arbitrary magnitude is assumed for this vector, the specified
+  coordinates are nonunique and define only a direction. Use of *BOUNDARY_SPC is preferred over *BOUNDARY_SLIDING_PLANE
+  as the boundary conditions imposed using the latter have been seen to break down somewhat in lengthy
+  simulations owing to numerical roundoff.
 related:
 - '*BOUNDARY_SPC'
 - '*SET_NODE'
-notes: ''

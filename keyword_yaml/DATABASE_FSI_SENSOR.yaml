@@ -1,69 +1,106 @@
 keyword: '*DATABASE_FSI_SENSOR'
 category: DATABASE
-pages:
-- 1809
-- 1811
-purpose: Activate the output of an ASCII file called dbsensor. This keyword's input defines the pressure sensors' locations
-  which follow the positions of some Lagrangian segments during the simulation. The ASCII output file, dbsensor, contains
-  the spatial position of the sensor and its recorded pressure from the ALE elements containing the sensors. This card is
-  activated when a *CONSTRAINED_LAGRANGE_IN_SOLID card is used and the Lagrangian shell elements defining the locations of
-  the sensors must be included in the slave or structure coupling set.
+source: pydyna+manual
+purpose: Activate the output of an ASCII file called dbsensor. This keyword's input defines the pressure
+  sensors' locations which follow the positions of some Lagrangian segments during the simulation. The
+  ASCII output file, dbsensor, contains the spatial position of the sensor and its recorded pressure from
+  the ALE elements containing the sensors. This card is activated when a *CONSTRAINED_LAGRANGE_IN_SOLID
+  card is used and the Lagrangian shell elements defining the locations of the sensors must be included
+  in the slave or structure coupling set.
 cards:
 - card: '1'
   fields:
-  - name: DT
+  - name: DTOUT
     type: F
     width: 10
+    position: 0
+    default: none
     desc: Output interval
   - name: BINARY
     type: I
     width: 10
-    desc: 'Flag for binary output. See "Output Files and Post-Processing" in Appendix O, "LS-DYNA MPP User Guide." EQ.1: ASCII
-      file is written. This is the default for shared memory parallel (SMP) LS-DYNA executables. EQ.2: Data written to binary
-      database binout, which contains data that would otherwise be output to the ASCII file. The ASCII file in this case is
-      not created. This is the default for MPP LS-DYNA executables. EQ.3: ASCII file is written, and the data is also written
-      to the binary database (NOTE: MPP LS-DYNA executables will only produce the binary database).'
-- card: '1'
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: "Flag for binary output.  See remarks under \"Output Files and Post-Processing\" in Appendix
+      O, \"LS-DYNA MPP User Guide.\"\nEQ.1:\tASCII file is written:\tThis is the default for shared memory
+      parallel (SMP) LS-DYNA executables.\nEQ.2:\tData written to a binary database binout, which contains
+      data that would otherwise be output to the ASCII file.\n  The ASCII file in this case is not created.
+      \ This is the default for MPP LS-DYNA executables.\nEQ.3:\tASCII file is written, and the data is
+      also written to the binary database (NOTE: MPP LS-DYNA executables will only produce the binary
+      database)."
+- card: '2'
   fields:
   - name: DBFSI_ID
     type: I
     width: 10
-    desc: Pressure-Sensor ID
+    position: 0
+    default: none
+    desc: 'Pressure-Sensor ID '
   - name: NID
     type: I
     width: 10
-    desc: An optional Lagrangian node ID defining an approximate pressure sensor location with respect to a Lagrangian shell
-      element. This is not a required input.
+    position: 10
+    default: none
+    desc: Node ID,If NID=0 or blank, the sensor will be placed in the center of a four-sided segment defined
+      by SEGMID.
+    link: '*NODE'
   - name: SEGMID
     type: I
     width: 10
-    desc: A required Lagrangian element ID for locating the pressure sensor. If NID = 0 or is blank, the sensor will be automatically
-      placed in the center of this SEGMID, accounting for the offset distance. If the model is three-dimensional, the Lagrangian
-      element can be a shell or solid (for the solid element, ND1 and ND2 are required to define the face). If the model is
-      twodimensional, the Lagrangian element can be a beam or shell (for the shell element, ND1 and ND2 are required to define
-      the side).
+    position: 20
+    default: none
+    desc: SegmentID (Lagrangian shell element ID) associated with the above node ID.
+    link: '*ELEMENT_SHELL'
   - name: OFFSET
     type: F
     width: 10
-    desc: Offset distance between the pressure sensor and the Lagrangian segment surface. If it is positive, it is on the
-      side pointed to by the segment normal vector; otherwise, vice versa. ND1, ND2,
+    position: 30
+    default: none
+    desc: Offset distance between the pressure sensor and the Lagrangian segment surface.  If it is positive,
+      it is on the side pointed to by the segment normal vector.
   - name: ND1
     type: I
     width: 10
+    position: 40
+    default: none
+    desc: "Nodes defining the solid face for the solid element in the three-dimensional model\n or shell
+      side for the shell element in the two-dimensional model, from which the sensor is located.\n In
+      three dimensions, if the solid face has 4 nodes, only the diagonal opposites ND1 and ND2 are required.\n
+      If the solid face is triangular, a third node ND3 should be provided. In two dimensions, only ND1
+      and ND2 are required to define the shell side "
+    link: '*NODE'
   - name: ND2
     type: I
     width: 10
+    position: 50
+    default: none
+    desc: "Nodes defining the solid face for the solid element in the three-dimensional model\n or shell
+      side for the shell element in the two-dimensional model, from which the sensor is located.\n In
+      three dimensions, if the solid face has 4 nodes, only the diagonal opposites ND1 and ND2 are required.\n
+      If the solid face is triangular, a third node ND3 should be provided. In two dimensions, only ND1
+      and ND2 are required to define the shell side "
+    link: '*NODE'
   - name: ND3
     type: I
     width: 10
-    desc: Nodes defining the solid face for the solid element in the threedimensional model or shell side for the shell element
-      in the twodimensional model, from which the sensor is located. In three dimensions, if the solid face has 4 nodes, only
-      the diagonal opposites ND1 and ND2 are required. If the solid face is triangular, a third node ND3 should be provided.
-      In two dimensions, only ND1 and ND2 are required to define the shell side.
-remarks: '1. The output parameters in the dbsensor ASCII file are: ID = Sensor ID. x, y, z = Sensor spatial location. P =
-  Sensor recorded pressure (Pa) from the ALE fluid element containing the sensor. To plot the sensor pressure in LS-PrePost,
-  select: ASCII → dbsensor → LOAD → (select sensor ID) → Pressure → PLOT Example 1: $...|....1....|....2....|....3....|....4....|....5....|....6....|....7....|....8
-  $ INPUT: $...|....1....|....2....|....3....|....4....|....5....|....6....|....7....|....8'
+    position: 60
+    default: none
+    desc: "Nodes defining the solid face for the solid element in the three-dimensional model\n or shell
+      side for the shell element in the two-dimensional model, from which the sensor is located.\n In
+      three dimensions, if the solid face has 4 nodes, only the diagonal opposites ND1 and ND2 are required.\n
+      If the solid face is triangular, a third node ND3 should be provided. In two dimensions, only ND1
+      and ND2 are required to define the shell side "
+    link: '*NODE'
+remarks: '1. The output parameters in the dbsensor ASCII file are: ID = Sensor ID. x, y, z = Sensor spatial
+  location. P = Sensor recorded pressure (Pa) from the ALE fluid element containing the sensor. To plot
+  the sensor pressure in LS-PrePost, select: ASCII → dbsensor → LOAD → (select sensor ID) → Pressure →
+  PLOT Example 1: $...|....1....|....2....|....3....|....4....|....5....|....6....|....7....|....8 $ INPUT:
+  $...|....1....|....2....|....3....|....4....|....5....|....6....|....7....|....8'
 related:
 - '*CONSTRAINED_LAGRANGE_IN_SOLID'
-notes: ''
+- '*ELEMENT_SHELL'
+- '*NODE'

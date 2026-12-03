@@ -1,87 +1,96 @@
 keyword: '*CONTACT_2D_NODE_TO_SOLID'
 category: CONTACT
-pages:
-- 1157
-- 1160
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
-  - name: SSID
+  - name: SPH
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Nodal set ID or part set ID for the slave nodes, If SSID > 0, a nodal set ID is assumed, If SSID < 0; a part set
-      ID is assumed.
-  - name: MSID
+    desc: Nodal set ID or part set ID for SPH nodes. If SPH>0, a node set ID is assumed, if SPH<0 a part
+      set ID is assumed
+  - name: SOLID
     type: I
     width: 10
+    position: 10
     default: none
-    desc: Master part set ID. MSID < 0 since only part set is allowed.
-  - name: TBIRTH
-    type: F
+    desc: Solid part set ID. SOLID<0 since only part set is allowed
+  - name: tbirth
+    type: I
     width: 10
-    default: '0.'
+    position: 20
+    default: none
     desc: Birth time for contact
-  - name: TDEATH
-    type: F
+  - name: tdeath
+    type: I
     width: 10
-    default: '1020'
+    position: 30
+    default: none
     desc: Death time for contact
 - card: '2'
   fields:
   - name: SOFT
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: 'Soft constraint option: EQ.0: penalty formulation, EQ.1: soft constraint formulation. The soft constraint may be
-      necessary if the material constants of the parts in contact have a wide variation in the elastic bulk moduli. In the
-      soft constraint option, the interface stiffness is'
-  - name: MAXPAR
-    type: F
+    options:
+    - '0'
+    - '1'
+    desc: "Soft constraint option:\n\tEQ.0: penalty formulation,\n\tEQ.1: soft constraint formulation.\n\tThe
+      soft constraint may be necessary if the material constants of the\n\tparts in contact have a wide
+      variation in the elastic bulk moduli. In\n\tthe soft constraint option, the interface stiffness
+      is based on the\n\tnodal mass and the global time step size. The soft constraint option\n\tis also
+      recommended for axisymmetric simulations."
+  - name: UNUSED
+    type: I
     width: 10
-    default: '1.05'
-    desc: Maximum parametric coordinate in segment search (values between 1.025 and 1.20 are recommended). If zero, the default
-      is set to 1.05. This factor allows an increase in the size of the segments which may be useful at sharp corners.
+    position: 10
+    default: none
+    desc: UNUSED
   - name: VC
     type: F
     width: 10
-    default: '0.0'
-    desc: 'Coefficient for viscous friction. This is used to limit the friction force to a maximum. A limiting force is computed
-      Flim = VC × Acont . Acont being the area of contacted between segments. The suggested value for VC is to use the yield
-      stress in shear: VC = σo √3 , where σo is the yield stress of the contacted material.'
+    position: 20
+    default: none
+    desc: Coefficient for viscous friction. This is used to limit the friction force to a maximum.
   - name: OFFD
     type: F
     width: 10
-    default: '0.0'
-    desc: Contact offset distance for slave nodes (SPH particles), not for tie contact right now. Recommended to be half of
-      the original particle spacing in contact direction.
+    position: 30
+    default: none
+    desc: "Contact offset distance for SPH nodes. It does not currently apply to tied contacts. Recommended
+      to be half of the original particle\n\tspacing in contact direction."
   - name: PEN
     type: F
     width: 10
-    default: see_below
-    desc: 'Scale factor for penalty. EQ.0.0: default set to 1.0 for penalty formulation, or 0.1 for soft constraint formulation.'
+    position: 40
+    default: '1.0'
+    desc: "Scale factor for penalty. \tEQ. 0.0: default set to: 1.0"
   - name: FS
     type: F
     width: 10
+    position: 50
     default: '0.0'
-    desc: 'Static coefficient of friction. The frictional coefficient is assumed to be dependent on the relative velocity
-      vrel of the surfaces in contact according to the relationship given by: μc= FD + (FS −FD)e−DC∣vrel∣.'
+    desc: Static coefficient of friction
   - name: FD
     type: F
     width: 10
+    position: 60
     default: '0.0'
-    desc: Dynamic coefficient of friction. The frictional coefficient is assumed to be dependent on the relative velocity
-      vrel of the surfaces in contact μc= FD + (FS −FD)e−DC∣vrel∣.
+    desc: Dynamic coefficient of friction
   - name: DC
     type: F
     width: 10
+    position: 70
     default: '0.0'
-    desc: Exponential decay coefficient. The frictional coefficient is assumed to be dependent on the relative velocity vrel
-      of the surfaces in contact
-remarks: NODE_TO_SOLID contact is a penalty based contact type used only for SPH particles with solid elements using the plane
-  stress, plane strain or axisymmetric formulation. NODE_TO_SOLID_TIED contact is used only for SPH particles tied with solid
-  elements, an offset of distance h (smooth length) is adopted for each SPH particle.
+    desc: Exponential decay coefficient.
+remarks: NODE_TO_SOLID contact is a penalty based contact type used only for SPH particles with solid
+  elements using the plane stress, plane strain or axisymmetric formulation. NODE_TO_SOLID_TIED contact
+  is used only for SPH particles tied with solid elements, an offset of distance h (smooth length) is
+  adopted for each SPH particle.
 related:
 - '*CONTACT_2D'
-notes: ''

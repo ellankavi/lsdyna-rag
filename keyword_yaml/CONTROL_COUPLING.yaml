@@ -1,8 +1,6 @@
 keyword: '*CONTROL_COUPLING'
 category: CONTROL
-pages:
-- 1236
-- 1237
+source: pydyna+manual
 purpose: Change defaults for MADYMO3D/CAL3D coupling; see Appendix I.
 cards:
 - card: '1'
@@ -10,48 +8,74 @@ cards:
   - name: UNLENG
     type: F
     width: 10
-    default: '1.'
-    desc: Unit conversion factor for length. MADYMO3D/GM-CAL3D lengths are multiplied by UNLENG to obtain LS-DYNA lengths.
+    position: 0
+    default: '1.0'
+    desc: Unit conversion factor for length.
   - name: UNTIME
     type: F
     width: 10
-    default: '1.'
-    desc: Unit conversion factor for time, UNTIME. MADYMO3D/GMCAL3D time is multiplied by UTIME to obtain LS-DYNA time.
+    position: 10
+    default: '1.0'
+    desc: Unit conversion factor for time.
   - name: UNFORC
     type: F
     width: 10
-    default: '1.'
-    desc: Unit conversion factor for force, UNFORC. MADYMO3D/GMCAL3D force is multiplied by UNFORC to obtain LS-DYNA force.
+    position: 20
+    default: '1.0'
+    desc: Unit conversion factor for force.
   - name: TIMIDL
     type: F
     width: 10
-    default: '0.'
-    desc: Idle time during which CAL3D or MADYMO is computing and LS-DYNA remains inactive. Important for saving computer
-      time.
+    position: 30
+    default: '0.0'
+    desc: Idle time during which CAL3D or MADYMO is computing and LS-DYNA3D remains inactive.
   - name: FLIPX
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: 'Flag for flipping X-coordinate of CAL3D/MADYMO3D relative to the LS-DYNA model: EQ.0: off, EQ.1: on.'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag for flipping X-coordinate of CAL3D/MADYMO3D relative to the LS-DYNA3D model:
+
+      EQ.0: off,
+
+      EQ.1: on.'
   - name: FLIPY
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: 'Flag for flipping Y-coordinate of CAL3D/MADYMO3D relative to the LS-DYNA model: EQ.0: off, EQ.1: on.'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag for flipping Y-coordinate of CAL3D/MADYMO3D relative to the LS-DYNA3D model:
+
+      EQ.0: off,
+
+      EQ.1: on.'
   - name: FLIPZ
     type: I
     width: 10
+    position: 60
     default: '0'
-    desc: 'Flag for flipping Z-coordinate of CAL3D/MADYMO3D relative to the LS-DYNA model: EQ.0: off, EQ.1: on.'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag for flipping Z-coordinate of CAL3D/MADYMO3D relative to the LS-DYNA3D model:
+
+      EQ.0: off,
+
+      EQ.1: on.'
   - name: SUBCYL
     type: I
     width: 10
+    position: 70
     default: '1'
-    desc: 'CAL3D/MADYMO3D subcycling interval (# of cycles): EQ.0: Set to 1, GT.0: SUBCYL must be an integer equal to the
-      number of LSDYNA time steps between each CAL3D/MADYMO3D step. Then the position of the contacting rigid bodies is assumed
-      to be constant for n LS-DYNA time steps. This may result in some increase in the spikes in contact, thus this option
-      should be used carefully. As the CAL3D/MADYMO3D programs usually work with a very small number of degrees of freedom,
-      not much gain in efficiency can be achieved.'
+    desc: 'CAL3D/MADYMO3D subcycling interval (# of cycles) (default =1):
+
+      EQ.n: number of LS-DYNA time steps between each CAL3D/MADYMO3D step.'
+remarks: ''
 related:
 - '*CONTROL'
-notes: ''

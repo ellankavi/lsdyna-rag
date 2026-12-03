@@ -1,223 +1,183 @@
 keyword: '*MAT_192'
 category: MAT
-pages:
-- 1259
-- 1266
+source: pydyna+manual
 purpose: This is Material Type 192. It is intended for modeling over-consolidated clay.
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
+    position: 0
     default: none
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Mass density
-  - name: RLAMBDA
+    desc: Mass density.
+  - name: RLAMDA
     type: F
     width: 10
+    position: 20
     default: none
-    desc: Material coefficient, see Remark 1.
+    desc: Material coefficient.
   - name: RKAPPA
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Material coefficient, see Remark 1.
+    desc: Material coefficient.
   - name: RIOTA
     type: F
     width: 10
+    position: 40
     default: none
-    desc: Material coefficient, see Remark 1.
+    desc: Material coefficient.
   - name: RBETA1
     type: F
     width: 10
+    position: 50
     default: none
-    desc: Material coefficient, see Remark 1.
+    desc: Material coefficient.
   - name: RBETA2
     type: F
     width: 10
+    position: 60
     default: none
-    desc: Material coefficient, see Remark 1.
+    desc: Material coefficient.
   - name: RMU
     type: F
     width: 10
+    position: 70
     default: '1.0'
-    desc: Shape factor coefficient. This parameter will modify the shape of the yield surface used. A value of 1.0 implies
-      a von Mises type surface, while 1.1 to 1.25 is more indicative of soils. The default value is 1.0. See Remarks 1 and
-      9.
+    desc: 'Shape factor coefficient. This parameter will modify the shape of the yield surface used. 1.0
+      implies a von mises type surface, but 1.1 to 1.25 is more indicative of soils.
+
+      Default is set to 1.0.'
 - card: '2'
   fields:
   - name: RNU
     type: F
     width: 10
+    position: 0
     default: none
-    desc: Poisson's ratio. See Remarks 1 and 2.
+    desc: Poisson's ratio.
   - name: RLCID
-    type: F
+    type: F/I
     width: 10
+    position: 10
     default: none
-    desc: Load curve ID (see *DEFINE_CURVE) consisting of up to 10 points defining nonlinear response in terms of stiffness
-      degradation. The x-axis is strain ("string length"), and the y-axis is the ratio of secant stiffness to small-strain
-      stiffness. See Remarks 3 and 12.
+    desc: Load curve identification number referring to a curve defining up to 10 pairs of 'string-length'
+      vs G/Gmax points.
+    link: '*DEFINE_CURVE'
   - name: TOL
     type: F
     width: 10
+    position: 20
     default: '0.0005'
-    desc: User defined tolerance for convergence checking. Default value is set to 0.0005 (recommended). See Remark 11.
+    desc: 'User defined tolerance for convergence checking.
+
+      Default is set to 0.02.'
   - name: PGCL
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Pre-consolidation ground level. This parameter defines the maximum surface level (relative to z = 0.0 in the model)
-      of the soil throughout geological history which is used calculate the maximum overburden pressure on the soil elements.
-      See Remark 6. SUB-INC User defined strain increment size. A typical value is 0.005. This is the maximum strain increment
-      permitted in the iteration scheme within the material model. If the value is exceeded, a warning is echoed to the d3hsp
-      file. See Remark 11.
+    desc: Pre-consolidation ground level. This parameter defines the maximum surface level (relative to
+      z = 0.0 in the model) of the soil throughout geological history. This is used calculate the maxuimum
+      over buden pressure on the soil elements.
   - name: SUB-INC
     type: F
     width: 10
+    position: 40
     default: none
+    desc: 'User defined strain increment size. This is the maximum strain increment that the material
+      model can normally cope with.
+
+      If the value is exceeded a warning is echoed to the d3hsp file.'
   - name: BLK
     type: F
     width: 10
+    position: 50
     default: none
-    desc: The elastic bulk stiffness of the soil which is used for contact stiffness only.
+    desc: The elastic bulk stiffness of the soil. This is used for the contact stiffness only.
   - name: GRAV
     type: F
     width: 10
+    position: 60
     default: '9.807'
-    desc: The gravitational acceleration which is used to calculate the element stresses due to the overlying soil. Default
-      is set to 9.807 m/s2.
+    desc: 'The gravitational acceleration. This is used to calculate the element stresses due the overlying
+      soil.
+
+      Default is set to 9.807 m/s2.'
   - name: THEORY
     type: I
     width: 10
+    position: 70
     default: '0'
-    desc: 'Version of material subroutines used (see Remarks 7 and 8): EQ.0: 1995 version (default) EQ.4: 2003 version, load/unload
-      initialization EQ.7: 2003 version, load/unload initialization, anisotropy from Ellison et al (2012) EQ.104: 2003 version,
-      load/unload/reload initialization EQ.107: 2003 version, load/unload/reload initialization, anisotropy from Ellison et
-      al (2012) EQ.204: 2015 version, load/unload initialization EQ.304: 2015 version, load/unload/reload initialization'
-- card: 3a
-  fields:
-  - name: RVHHH
-    type: F
-    width: 10
-    default: '0.0'
-    desc: 'Anisotropy parameter: shear modulus in vertical planes divided by shear modulus in horizontal plane. If this field
-      is blank or zero, isotropic behavior is assumed. See Remark 10.'
-  - name: STRSUB
-    type: F
-    width: 10
-    default: '0.001'
-    desc: 'Strain limit, used to determine whether subcycling within the material model is required (recommended value: 0.001)'
-- card: 3b
-  fields:
-  - name: RVHHH
-    type: F
-    width: 10
-    default: '0.0'
-    desc: 'Anisotropy parameter: shear modulus in vertical planes divided by shear modulus in horizontal plane. If this field
-      is blank or zero, isotropic behavior is assumed. See Remark 10.'
-  - name: STRSUB
-    type: F
-    width: 10
-    default: '0.001'
-    desc: 'Strain limit, used to determine whether subcycling within the material model is required (recommended value: 0.001)'
-  - name: CRFLG
-    type: F
-    width: 10
-    default: '0.0'
-    desc: 'Creep flag: EQ.0: No creep EQ.24: Creep activated; see Card 4.'
-- card: 3c
-  fields:
-  - name: EHEV
-    type: F
-    width: 10
-    default: '0.0'
-    desc: 'Anisotropy parameter: Young''s modulus in horizontal directions divided by Young''s modulus in vertical direction.
-      See Remarks 1 and 10.'
-  - name: GHHGVH
-    type: F
-    width: 10
-    default: '0.0'
-    desc: 'Anisotropy parameter: shear modulus in horizontal plane divided by shear modulus in vertical planes. See Remarks
-      1 and 10.'
-  - name: PRHH
-    type: F
-    width: 10
-    default: '0.0'
-    desc: 'Anisotropy parameter: Poisson''s ratio in horizontal plane. See Remarks 1 and 10.'
-  - name: CAP
-    type: F
-    width: 10
-    default: '0.0'
-    desc: Anisotropy parameter. See Remarks 1 and 10.
-- card: '4'
-  fields:
-  - name: SLRATIO
-    type: F
-    width: 10
-    default: '0.0'
-    desc: Creep parameter, see Remark 12
-  - name: BETAC
-    type: F
-    width: 10
-    default: '0.0'
-    desc: Creep parameter, see Remark 12
-  - name: EPSDOT1
-    type: F
-    width: 10
-    default: '0.0'
-    desc: 'Creep parameter: reference strain rate for volumetric strains. See Remark 12.'
-  - name: EPSDOT2
-    type: F
-    width: 10
-    default: '0.0'
-    desc: 'Creep parameter: reference strain rate for shear strains. See Remark 12.'
-remarks: '1. Material Behavior and References. The material model consists of up to 10 nested elasto-plastic yield surfaces
-  defined in a transformed stress-strain space, termed "BRICK" space. The sizes of the yield surfaces are given in terms of
-  BRICK strains and are called "string-lengths". Explanation of the input parameters and underlying concepts may be found
-  in Simpson (1992), Lehane & Simpson (2000), and Ellison et al (2012). The input parameters correspond to those described
-  in Ellison et al as follows: LS-DYNA Ellison et al RLAMBDA λ RKAPPA κ RIOTA ι RBETA1 βG RBETA2 βφ RMU μ RNU ν EHEV EhEv
-  ⁄ GHHGVH GhhGvh ⁄ PRHH νhh CAP ζ See Table 3 in Ellison et al for example input parameter values. 2. Elastic Stiffness.
-  The elastic bulk modulus is given by p′ ι⁄ , where p′ is the current mean effective stress (compression positive), and the
-  small-strain elastic shear modulus is calculated from the bulk modulus and Poisson''s ratio RNU. 3. Nonlinear Stress-Strain
-  Response. The curve RLCID defines the nonlinear behavior in terms of secant stiffness degradation. The same curve is assumed
-  to apply to all six BRICK stress-strain components. For example, shear in the xz-plane will follow the curve, such that
-  the x-axis points correspond to shear angle γxz, while the y-axis contains GGmax ⁄ , where G is the secant stiffness (equal
-  to τxzγxz ⁄ ) and Gmax is the small-strain elastic shear modulus. 4. Model Requirements. This material type requires that
-  the model be oriented such that the z-axis is defined in the upward direction. Compressive initial stress must be defined,
-  using, for example, *INITIAL_STRESS_SOLID or *INI- TIAL_STRESS_DEPTH. Stresses must remain compressive throughout the analysis.
-  5. Units. The recommended unit system is kiloNewtons, meters, seconds, tonnes. There are some built-in defaults that assume
-  stress units of kN/m2. 6. Over-Consolidated Clays. Over-consolidated clays have suffered previous loading to higher stress
-  levels than are present at the start of the analysis due to phenomena such as ice sheets during previous ice ages, or the
-  presence of soil or rock that has subsequently been eroded. The maximum vertical stress during that time is assumed to be:
-  σV,MAX = RO × GRAV × (PGCL −Zel) , where RO, GRAV, and PGCL = input parameters Zel = z coordinate of center of element Since
-  that time, the material has been unloaded until the vertical stress equals the user-defined initial vertical stress. The
-  previous load/unload history has a significant effect on the subsequent behavior. For example, the horizontal stress in
-  an over-consolidated clay may be greater than the vertical stress. 7. Initialization. This material model initializes each
-  element with a load/unload cycle under uniaxial vertical strain conditions. The element is loaded up to a vertical stress
-  of σV,MAX (defined in Remark 6 above) and then unloaded to the user-defined initial vertical stress σV,USER (see *INITIAL_STRESS_SOLID
-  or *INITIAL_STRESS_DEPTH). During this initialization cycle, the stresses and history variables are updated using the same
-  constitutive behavior as during the main analysis. Therefore, the horizontal stress at the start of the analysis σH,ACTUAL
-  (as seen in the results files at time zero) is an output of the initialization process and will be different from the user-defined
-  initial horizontal stress σH,USER; the latter is ignored. Optionally, initialization may be switched to a load/unload/reload
-  cycle (see input settings of THEORY). In this case, the element is loaded up to a vertical stress of σV,MAX, unloaded to
-  a stress σV,MIN which is less than σV,USER, and then reloaded to σV,USER. The value of σV,MIN is calculated automatically
-  to try to minimize the difference between σH,ACTUAL and σH,USER. 8. Material Subroutine Version. This material model is
-  developed for a Geotechnical FE program (Oasys Ltd.''s SAFE) written by Arup. The default THEORY = 0 gives a vectorized
-  version ported from SAFE in the 1990''s. Since then the material model has been developed further in SAFE, with versions
-  ported to LS-DYNA in 2003 (THEORY = 4 and 104) and 2015 (THEORY = 204 and 304); these are not vectorized and will run more
-  slowly on most computer platforms. Nevertheless, the 2015 version is recommended. THEORY = 0, 4, and 104 are retained only
-  for backward compatibility. 9. Shape Factor. The shape factor for a typical soil would be 1.25. Do not use values higher
-  than 1.35. 10. Anisotropy. Anisotropy is treated by applying stretch factors to the strain axis of the stress-strain curves
-  for certain BRICK shear components. It may be defined by either using THEORY = 204 or 304 together with RVHHH on Card 3b
-  or using THEORY = 7 or 107 with the parameters on Card 3c. Using THEORY = 4 or 104 with non-zero anisotropy parameters on
-  Card 3a is permitted but not recommended. See Ellison et al (2012) for description of the anisotropy effects modelled by
-  THEORY = 7/107 and the meaning of the parameters on'
+    options:
+    - '0'
+    - '4'
+    - '7'
+    - '104'
+    - '107'
+    - '204'
+    - '304'
+    desc: "Version of material subroutines used (see Remarks 7 and 8):\nEQ.0:\t1995 version(default)\nEQ.4
+      : 2003 version, load / unload initialization\nEQ.7 : 2003 version, load / unload initialization,
+      anisotropy from Ellison et al(2012)\nEQ.104 : 2003 version, load / unload / reload initialization\nEQ.107
+      : 2003 version, load / unload / reload initialization, anisotropy from Ellison et al(2012)\nEQ.204
+      : 2015 version, load / unload initialization\nEQ.304 : 2015 version, load / unload / reload initialization."
+remarks: '1. Material Behavior and References. The material model consists of up to 10 nested elasto-plastic
+  yield surfaces defined in a transformed stress-strain space, termed "BRICK" space. The sizes of the
+  yield surfaces are given in terms of BRICK strains and are called "string-lengths". Explanation of the
+  input parameters and underlying concepts may be found in Simpson (1992), Lehane & Simpson (2000), and
+  Ellison et al (2012). The input parameters correspond to those described in Ellison et al as follows:
+  LS-DYNA Ellison et al RLAMBDA λ RKAPPA κ RIOTA ι RBETA1 βG RBETA2 βφ RMU μ RNU ν EHEV EhEv ⁄ GHHGVH
+  GhhGvh ⁄ PRHH νhh CAP ζ See Table 3 in Ellison et al for example input parameter values. 2. Elastic
+  Stiffness. The elastic bulk modulus is given by p′ ι⁄ , where p′ is the current mean effective stress
+  (compression positive), and the small-strain elastic shear modulus is calculated from the bulk modulus
+  and Poisson''s ratio RNU. 3. Nonlinear Stress-Strain Response. The curve RLCID defines the nonlinear
+  behavior in terms of secant stiffness degradation. The same curve is assumed to apply to all six BRICK
+  stress-strain components. For example, shear in the xz-plane will follow the curve, such that the x-axis
+  points correspond to shear angle γxz, while the y-axis contains GGmax ⁄ , where G is the secant stiffness
+  (equal to τxzγxz ⁄ ) and Gmax is the small-strain elastic shear modulus. 4. Model Requirements. This
+  material type requires that the model be oriented such that the z-axis is defined in the upward direction.
+  Compressive initial stress must be defined, using, for example, *INITIAL_STRESS_SOLID or *INI- TIAL_STRESS_DEPTH.
+  Stresses must remain compressive throughout the analysis. 5. Units. The recommended unit system is kiloNewtons,
+  meters, seconds, tonnes. There are some built-in defaults that assume stress units of kN/m2. 6. Over-Consolidated
+  Clays. Over-consolidated clays have suffered previous loading to higher stress levels than are present
+  at the start of the analysis due to phenomena such as ice sheets during previous ice ages, or the presence
+  of soil or rock that has subsequently been eroded. The maximum vertical stress during that time is assumed
+  to be: σV,MAX = RO × GRAV × (PGCL −Zel) , where RO, GRAV, and PGCL = input parameters Zel = z coordinate
+  of center of element Since that time, the material has been unloaded until the vertical stress equals
+  the user-defined initial vertical stress. The previous load/unload history has a significant effect
+  on the subsequent behavior. For example, the horizontal stress in an over-consolidated clay may be greater
+  than the vertical stress. 7. Initialization. This material model initializes each element with a load/unload
+  cycle under uniaxial vertical strain conditions. The element is loaded up to a vertical stress of σV,MAX
+  (defined in Remark 6 above) and then unloaded to the user-defined initial vertical stress σV,USER (see
+  *INITIAL_STRESS_SOLID or *INITIAL_STRESS_DEPTH). During this initialization cycle, the stresses and
+  history variables are updated using the same constitutive behavior as during the main analysis. Therefore,
+  the horizontal stress at the start of the analysis σH,ACTUAL (as seen in the results files at time zero)
+  is an output of the initialization process and will be different from the user-defined initial horizontal
+  stress σH,USER; the latter is ignored. Optionally, initialization may be switched to a load/unload/reload
+  cycle (see input settings of THEORY). In this case, the element is loaded up to a vertical stress of
+  σV,MAX, unloaded to a stress σV,MIN which is less than σV,USER, and then reloaded to σV,USER. The value
+  of σV,MIN is calculated automatically to try to minimize the difference between σH,ACTUAL and σH,USER.
+  8. Material Subroutine Version. This material model is developed for a Geotechnical FE program (Oasys
+  Ltd.''s SAFE) written by Arup. The default THEORY = 0 gives a vectorized version ported from SAFE in
+  the 1990''s. Since then the material model has been developed further in SAFE, with versions ported
+  to LS-DYNA in 2003 (THEORY = 4 and 104) and 2015 (THEORY = 204 and 304); these are not vectorized and
+  will run more slowly on most computer platforms. Nevertheless, the 2015 version is recommended. THEORY
+  = 0, 4, and 104 are retained only for backward compatibility. 9. Shape Factor. The shape factor for
+  a typical soil would be 1.25. Do not use values higher than 1.35. 10. Anisotropy. Anisotropy is treated
+  by applying stretch factors to the strain axis of the stress-strain curves for certain BRICK shear components.
+  It may be defined by either using THEORY = 204 or 304 together with RVHHH on Card 3b or using THEORY
+  = 7 or 107 with the parameters on Card 3c. Using THEORY = 4 or 104 with non-zero anisotropy parameters
+  on Card 3a is permitted but not recommended. See Ellison et al (2012) for description of the anisotropy
+  effects modelled by THEORY = 7/107 and the meaning of the parameters on'
 related:
 - '*DEFINE_CURVE'
 - '*INI'
@@ -225,4 +185,3 @@ related:
 - '*INITIAL_STRESS_SOLID'
 - '*MAT_SOIL_BRICK'
 - '*PART'
-notes: ''

@@ -1,218 +1,435 @@
 keyword: '*MAT_REINFORCED_THERMOPLASTIC'
 category: MAT
-pages:
-- 1551
-- 1558
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A8
+    type: I
     width: 10
-    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+    position: 0
+    default: none
+    desc: Material identification. A unique number or label must be specified.
   - name: RO
     type: F
     width: 10
-    desc: Density.
+    position: 10
+    default: none
+    desc: Density
   - name: EM
     type: F
     width: 10
-    desc: Young's modulus of matrix material.
+    position: 20
+    default: none
+    desc: Young's modulus of matrix material
   - name: LCEM
     type: I
     width: 10
-    desc: Curve ID for Young's modulus of matrix material versus temperature. With this option active, EM is ignored.
+    position: 30
+    default: none
+    desc: Curve ID for Young's modulus of matrix material as a function of temperature. With this option
+      active, EM is ignored
+    link: '*DEFINE_CURVE'
   - name: PRM
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Poisson's ratio for matrix material
   - name: LCPRM
     type: I
     width: 10
+    position: 50
+    default: none
+    desc: Curve ID for Poisson's ratio of matrix material versus temperature. With this option active,
+      EM is ignored
+    link: '*DEFINE_CURVE'
   - name: LCSIGY
     type: I
     width: 10
-    desc: 'Load curve or table ID for strain hardening of the matrix. If LCSIGY refers to a curve Input yield stress versus
-      effective plastic strain. If LCSIGY refers to a table: Input temperatures as table values and hardening curves as targets
-      for those temperatures (see *DEFINE_TABLE)'
+    position: 60
+    default: none
+    desc: Load curve or table ID for strain hardening of the matrix. If a curve, then it specifies yield
+      stress as a function of effective plastic strain. If a table, then temperatures are the table values
+      indexing curves giving yield stress as a function of effective plastic strain (see *DEFINE_‌TABLE).
+    link: '*DEFINE_CURVE'
   - name: BETA
     type: F
     width: 10
-    desc: Parameter for mixed hardening. Set β= 0 for pure kinematic hardening and β= 1 for pure isotropic hardening.
+    position: 70
+    default: none
+    desc: Parameter for mixed hardening. Set BETA = 0 for pure kinematic hardening and BETA = 1 for pure
+      isotropic hardening
 - card: '2'
   fields:
   - name: NFIB
     type: I
     width: 10
-    desc: Number of fiber families to be considered.
+    position: 0
+    default: none
+    desc: Number of fiber families to be considered
   - name: AOPT
     type: F
     width: 10
-    desc: 'Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description): EQ.0.0: locally orthotropic
-      with material axes determined by element nodes, as with *DEFINE_COORDI-NATE_- NODES, and then rotated about the shell
-      element normal by the angle MANGL. EQ.2.0: globally orthotropic with material axes determined by vectors defined below,
-      as with *DEFINE_COORDI- NATE_VECTOR. EQ.3.0: locally orthotropic material axes determined by rotatingthe material axes
-      about the element normal by an angle, MANGL, from a line in the plane of the element defined by the cross product of
-      the vector v with the element normal LT.0.0: the absolute value of AOPT is a coordinate system ID number (CID on *DEFINE_COORDINATE_NODES,
-      *DEFINE_COORDINATE_SYSTEM or *DEFINE_CO- ORDINATE_VECTOR). XP, YP, ZP Coordinates of point p for AOPT = 1. A1, A2, A3
-      Components of vector a for AOPT = 2. V1, V2, V3 Components of vector v for AOPT = 3. D1, D2, D3 Components of vector
-      d for AOPT = 2.'
-  - name: XP
-    type: F
+    position: 10
+    default: none
+    desc: "Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description):\nEQ.0.0:\tLocally
+      orthotropic with material axes determined by element nodes, as with* DEFINE_COORDI - NATE_NODES,and
+      then rotated about the shell element normal by the angle MANGL.\nEQ.2.0 : Globally orthotropic with
+      material axes determined by vectors defined below, as with* DEFINE_COORDINATE_VECTOR.\nEQ.3.0 :
+      Locally orthotropic material axes determined by a vector v and the normal vector to the plane of
+      the element.a is determined by taking the cross product of v with the normal vector, b is determined
+      by taking the cross product of the normal vector with a,and c is the normal vector.Then aand b are
+      rotated about c by an angle.The angle may be set in the keyword input for the element or in the
+      input for this keyword with MANGL.\nLT.0.0 : The absolute value of AOPT is a coordinate system ID
+      number(CID on * DEFINE_COORDINATE_NODES, *DEFINE_COORDINATE_SYSTEM or *DEFINE_COORDINATE_VECTOR)."
+  - name: '-'
+    type: I
     width: 10
-  - name: YP
-    type: F
+    position: 20
+    default: none
+    desc: unused
+  - name: '-'
+    type: I
     width: 10
-  - name: ZP
-    type: F
+    position: 30
+    default: none
+    desc: unused
+  - name: '-'
+    type: I
     width: 10
+    position: 40
+    default: none
+    desc: unused
   - name: A1
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: X-component of vector a for AOPT = 2
   - name: A2
     type: F
     width: 10
+    position: 60
+    default: none
+    desc: Y-component of vector a for AOPT = 2
   - name: A3
     type: F
     width: 10
+    position: 70
+    default: none
+    desc: Z-component of vector a for AOPT = 2
 - card: '3'
   fields:
   - name: V1
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: X-component of vector v for AOPT = 3
   - name: V2
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Y-component of vector v for AOPT = 3
   - name: V3
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Z-component of vector v for AOPT = 3
   - name: D1
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: X-component of vector d for AOPT = 2
   - name: D2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Y-component of vector d for AOPT = 2
   - name: D3
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Z-component of vector d for AOPT = 2
   - name: MANGL
     type: F
     width: 10
-    desc: Material angle in degrees for AOPT = 0 and 3, may be overwritten on the element card, see *ELEMENT_SHELL_BETA.
+    position: 60
+    default: none
+    desc: Material angle in degrees for AOPT = 0 and 3, may be overwritten on the element card, see *ELEMENT_SHELL_BETA
   - name: THICK
     type: F
     width: 10
-    desc: 'Balance thickness changes of the material due to the matrix description by scaling fiber stresses EQ.0: No scaling
-      EQ.1: Scaling IDFi ID for i-th fiber family for post-processing ALPHi Orientation angle αi for i-th fiber with respect
-      to overall material direction EFi Young''s modulus for i-th fiber family'
+    position: 70
+    default: none
+    desc: "Balance thickness changes of the material due to the matrix description by scaling fiber stresses:\nEQ.0:\tNo
+      scaling\nEQ.1 : Scaling"
 - card: '4'
   fields:
   - name: IDF1
     type: I
     width: 10
+    position: 0
+    default: none
+    desc: ID for 1st fiber family for post-processing
   - name: ALPH1
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Orientation angle ALPHA for 1st fiber with respect to overall material direction
   - name: EF1
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Young's modulus for 1st fiber family
   - name: LCEF1
     type: I
     width: 10
+    position: 30
+    default: none
+    desc: Load curve for stress as a function of fiber strain of 1st fiber. With this option active, EF1
+      is ignored. If a curve, then it specifies input stress as a function of fiber strain. If a table,
+      then temperatures are the table values indexing curves giving stress as function of fiber strain.
+      The table data will be extrapolated for both strains and temperatures where necessary.
+    link: '*DEFINE_CURVE'
   - name: G23_1
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Transversal shear modulus orthogonal to direction of fiber 1
   - name: G31_1
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Transversal shear modulus in direction of fiber 1
 - card: '5'
   fields:
   - name: G12
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Linear shear modulus for shearing between fiber 1 and 2
   - name: LCG12
     type: I
     width: 10
+    position: 10
+    default: none
+    desc: Curve ID for shear stress versus shearing between of 1st and 2nd fiber. With this option active,
+      G12 is ignored. For details see parameter METH12
+    link: '*DEFINE_CURVE'
   - name: ALOC12
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Locking angle (in radians) for shear between fiber families 1 and 2
   - name: GLOC12
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Linear shear modulus for shear angles larger than ALOC12
   - name: METH12
     type: I
     width: 10
+    position: 40
+    default: none
+    desc: 'Option for shear between fiber 1 and 2:
+
+      EQ.0: Elastic shear response, curve LCG12 defines shear stress as a function of scalar product of
+      fibers directions. ALOC12 and GLOC12 are ignored.
+
+      EQ.1: Elasto-plastic shear response, curve LCG12 defines shear stress as a function of the scalar
+      product of fiber directions.
+
+      EQ.2: Elastic shear response, curve LCG12 defines shear stress as a function of shear angle between
+      fiber given in radians. ALOC12 and GLOC12 are ignored.
+
+      EQ.3: Elasto-plastic shear response, curve LCGij defines shear stress vs. shear angle between fibers
+      given in radians.
+
+      EQ.4: Elastic shear response, curve LCG12 defines shear stress vs. shear angle between fiber given
+      in radians. This option is a special implementation for non-crimped fabrics, where one of the fiber
+      families corresponds to a stitching. ALOC12 and GLOC12 are ignored.
+
+      EQ.5: Elasto-plastic shear response, curve LCG12 defines shear stress vs. shear angle between fibers
+      given in radians. This option is a special implementation for non-crimped fabrics, where one of
+      the fiber families corresponds to a stitching'
 - card: '6'
   fields:
   - name: IDF2
     type: I
     width: 10
+    position: 0
+    default: none
+    desc: ID for 2nd fiber family for post-processing
   - name: ALPH2
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Orientation angle ALPHA for 2nd fiber with respect to overall material direction
   - name: EF2
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Young's modulus for 2nd fiber family
   - name: LCEF2
     type: I
     width: 10
+    position: 30
+    default: none
+    desc: Load curve for stress as a function of fiber strain of 2nd fiber. With this option active, EF2
+      is ignored. If a curve, then it specifies input stress as a function of fiber strain. If a table,
+      then temperatures are the table values indexing curves giving stress as function of fiber strain.
+      The table data will be extrapolated for both strains and temperatures where necessary.
+    link: '*DEFINE_CURVE'
   - name: G23_2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Transversal shear modulus orthogonal to direction of fiber 2
   - name: G31_2
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Transversal shear modulus in direction of fiber 2
 - card: '7'
   fields:
   - name: G23
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Linear shear modulus for shearing between fiber 2 and 3
   - name: LCG23
     type: I
     width: 10
+    position: 10
+    default: none
+    desc: Curve ID for shear stress versus shearing between of 2nd and 3rd fiber. With this option active,
+      G12 is ignored. For details see parameter METH23
+    link: '*DEFINE_CURVE'
   - name: ALOC23
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Locking angle (in radians) for shear between fiber families 2 and 3
   - name: GLOC23
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Linear shear modulus for shear angles larger than ALOC23
   - name: METH23
     type: I
     width: 10
+    position: 40
+    default: none
+    desc: 'Option for shear between fiber 2 and 3:
+
+      EQ.0: Elastic shear response, curve LCG23 defines shear stress as a function of scalar product of
+      fibers directions. ALOC23 and GLOC23 are ignored.
+
+      EQ.1: Elasto-plastic shear response, curve LCG23 defines shear stress as a function of the scalar
+      product of fiber directions.
+
+      EQ.2: Elastic shear response, curve LCG23 defines shear stress as a function of shear angle between
+      fiber given in radians. ALOC23 and GLOC23 are ignored.
+
+      EQ.3: Elasto-plastic shear response, curve LCG23 defines shear stress vs. shear angle between fibers
+      given in radians.
+
+      EQ.4: Elastic shear response, curve LCG23 defines shear stress vs. shear angle between fiber given
+      in radians. This option is a special implementation for non-crimped fabrics, where one of the fiber
+      families corresponds to a stitching. ALOC23 and GLOC23 are ignored.
+
+      EQ.5: Elasto-plastic shear response, curve LCG23 defines shear stress vs. shear angle between fibers
+      given in radians. This option is a special implementation for non-crimped fabrics, where one of
+      the fiber families corresponds to a stitching'
 - card: '8'
   fields:
   - name: IDF3
     type: I
     width: 10
+    position: 0
+    default: none
+    desc: ID for 3rd fiber family for post-processing
   - name: ALPH3
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Orientation angle ALPHA for 3rd fiber with respect to overall material direction
   - name: EF3
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Young's modulus for 3rd fiber family
   - name: LCEF3
     type: I
     width: 10
+    position: 30
+    default: none
+    desc: Load curve for stress versus fiber strain of 3rd fiber. With this option active, EF3 is ignored.
+      If a curve, then it specifies input stress as a function of fiber strain. If a table, then temperatures
+      are the table values indexing curves giving stress as function of fiber strain. The table data will
+      be extrapolated for both strains and temperatures where necessary.
+    link: '*DEFINE_CURVE'
   - name: G23_3
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Transversal shear modulus orthogonal to direction of fiber 3
   - name: G31_3
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Transversal shear modulus in direction of fiber 3
 - card: '9'
   fields:
   - name: POSTV
     type: I
     width: 10
-    desc: NXH+6, NXH+7 Shear angles ξ12and ξ23 NXH+8 → NXH+13 Matrix stress tensor in element coordinate system NXH+14 → NXH+22
-      Deformation gradient
+    position: 0
+    default: none
+    desc: Defines additional history variables that might be useful for post-processing.
+  - name: IHIS
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: "Flag for material properties initialization:\nEQ.0:\tMaterial properties defined in Cards 1
+      - 9 are used.\nGE.1 : Use * INITIAL_‌STRESS_‌SHELL to initialize some material properties on an
+      element - by - element basis "
+remarks: ''
 related:
 - '*DATABASE_EXTENT_BINARY'
+- '*DEFINE_'
 - '*DEFINE_CO'
 - '*DEFINE_COORDI'
 - '*DEFINE_COORDINATE_NODES'
 - '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_COORDINATE_VECTOR'
+- '*DEFINE_CURVE'
 - '*DEFINE_TABLE'
 - '*ELEMENT_SHELL_BETA'
-- '*MAT_REINFORCED_THERMOPLASTIC'
-notes: ''

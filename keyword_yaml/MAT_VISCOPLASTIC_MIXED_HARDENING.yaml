@@ -1,54 +1,74 @@
 keyword: '*MAT_VISCOPLASTIC_MIXED_HARDENING'
 category: MAT
-pages:
-- 1425
-- 1426
+source: pydyna
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A8
+    type: I
     width: 10
+    position: 0
     default: none
-    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+    desc: Material identification. A unique number or label must be specified.
   - name: RO
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Mass density E Young's modulus
+    desc: Mass density.
   - name: E
     type: F
     width: 10
+    position: 20
     default: none
+    desc: ' Young''s modulus.'
   - name: PR
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Poisson's ratio
+    desc: ' Poisson''s ratio.'
   - name: LCSS
     type: I
     width: 10
+    position: 40
     default: none
-    desc: Load curve ID or Table ID. Load curve ID defining effective stress as a function of effective plastic strain The
-      table ID defines for each strain rate value a load curve ID giving the stress as a function of effective plastic strain
-      for that rate, See Figure M24-1. The stress as a function of effective plastic strain curve for the lowest value of
-      strain rate is used if the strain rate falls below the minimum value. Likewise, the stress as a function of effective
+    desc: "Load curve ID or Table ID. Load curve ID defining effective stress\nversus effective plastic\
+      \ strain The table ID defines for each strain\nrate value a load curve ID giving the stress versus\
+      \ effective plastic\nstrain for that rate, See Figure M24-1. The stress versus effective\nplastic\
+      \ strain curve for the lowest value of strain rate is used if the\nstrain rate falls below the minimum\
+      \ value. Likewise, the stress\nversus effective plastic strain curve for the highest value of strain\n\
+      rate is used if the strain rate exceeds the maximum value. NOTE:\nThe strain rate values defined\
+      \ in the table may be given as the\nnatural logarithm of the strain rate. If the first stress-strain\
+      \ curve in\nthe table corresponds to a negative strain rate, LS-DYNA assumes\nthat the natural logarithm\
+      \ of the strain rate value is used. Since the\n\ttables are internally discretized to equally space\
+      \ the points, natural\nlogarithms are necessary, for example, if the curves correspond to\nrates\
+      \ from 10.e-04 to 10.e+04."
+    link: '*DEFINE_CURVE'
   - name: BETA
     type: F
     width: 10
-    default: '0.0'
-    desc: 'Hardening parameter, 0.0 < BETA < 1.0: EQ.0.0: pure kinematic hardening EQ.1.0: pure isotropic hardening 0.0 <
-      BETA < 1.0: mixed hardening'
+    position: 50
+    default: none
+    desc: ' Hardening parameter, 0 < BETA < 1.
+
+      EQ.0.0:  Pure kinematic hardening
+
+      EQ.1.0:  Pure isotropic hardening
+
+      0.0 < BETA < 1.0: Mixed hardening.'
 - card: '2'
   fields:
   - name: FAIL
     type: F
     width: 10
-    default: '1020'
-    desc: 'Failure flag: LT.0.0: user defined failure subroutine is called to determine failure EQ.0.0: failure is not considered.
-      This option is recommended if failure is not of interest since many calculations will be saved. GT.0.0: Plastic strain
-      to failure. When the plastic strain reaches this value, the element is deleted from the calculation.'
+    position: 0
+    default: '1.0E+20'
+    desc: "Failure flag.\nLT.0.0: User defined failure subroutine is called to determine failure\n\tEQ.0.0:\
+      \ Failure is not considered. This option is recommended if failure is not of interest since many\
+      \ calculations will be saved.\nGT.0.0: Plastic strain to failure. When the plastic strain reach-esthis\
+      \ value, the element is deleted from the calculation."
+remarks: ''
 related:
-- '*MAT_VISCOPLASTIC_MIXED_HARDENING'
-notes: ''
+- '*DEFINE_CURVE'

@@ -1,21 +1,21 @@
 keyword: '*INCLUDE_COMPENSATION_ORIGINAL_TOOL'
 category: INCLUDE
-pages:
-- 2506
-- 2506
-purpose: Obtain a smoother mesh for the addendum and binder region for the current compensation by using the original tool
-  mesh (of better quality) instead of the last compensated tool mesh (maybe distorted). This method reduces the accumulative
-  error in mesh extrapolation outside of the trim lines. Details can be found in the manual pages for *INTERFACE_COMPENSATION_3D.
+source: pydyna+manual
+purpose: Obtain a smoother mesh for the addendum and binder region for the current compensation by using
+  the original tool mesh (of better quality) instead of the last compensated tool mesh (maybe distorted).
+  This method reduces the accumulative error in mesh extrapolation outside of the trim lines. Details
+  can be found in the manual pages for *INTERFACE_COMPENSATION_3D.
 cards:
 - card: '1'
   fields:
   - name: FILENAME
-    type: A80
-    width: 10
+    type: A
+    width: 256
+    position: 0
     default: none
-    desc: 'Original tool (without any compensation) mesh file that contains node and element information in keyword format.
-      Revision Information: This keyword is a available as of Revision 82701.'
+    desc: Name of the keyword files containing nodes and elements information, with adaptive constraints
+      if exist. Currently all blanks must have the same numbers of nodes and elements.
+remarks: ''
 related:
 - '*INCLUDE'
 - '*INTERFACE_COMPENSATION_3D'
-notes: ''

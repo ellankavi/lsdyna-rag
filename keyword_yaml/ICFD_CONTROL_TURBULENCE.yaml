@@ -1,8 +1,6 @@
 keyword: '*ICFD_CONTROL_TURBULENCE'
 category: ICFD
-pages:
-- 400
-- 409
+source: pydyna+manual
 purpose: Modify the default values for the turbulence model.
 cards:
 - card: '1'
@@ -10,104 +8,242 @@ cards:
   - name: TMOD
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: Indicates what turbulence model will be used.
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    desc: "Indicates what turbulence model will be used.\n EQ.0: Turbulence model based on a variational
+      multiscale approach is used by default.\n EQ.1: RANS k-epsilon approach.\n EQ.2: LES Smagorinsky
+      sub-grid scale model.\n EQ.3: LES Wall adapting local eddy-viscosity (WALE) model.\n EQ.4: RANS
+      k-omega approach.\n EQ.5: RANS Spalart Allmaras approach."
   - name: SUBMOD
     type: I
     width: 10
-    default: '1'
-    desc: 'Turbulence sub-model. For RANS k - ε approach (TMOD = 1): EQ.1: Standard model EQ.2: Realizable model For LES Smagorinsky
-      or dynamic sub-grid model (TMOD = 2): EQ.1: Smagorinsky model (see Remark 6) EQ.2: Dynamic model (see Remark 7). For
-      RANS k - ω approach (TMOD = 4): EQ.1: Standard Wilcox 98 model. EQ.2: Standard Wilcox 06 model. EQ.3: SST Menter 2003.'
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Turbulence sub-model.\n If TMOD = 1:\n EQ.1:Standard model.\n EQ.2:Realizable model.\n If TMOD
+      = 4:\n EQ.1:Standard Wilcox 98 model.\n EQ.2:Standard Wilcox 06 model.\n EQ.3:SST Menter 2003."
   - name: WLAW
     type: I
     width: 10
-    default: '1'
-    desc: 'Law of the wall ID if a RANS turbulence model is selected (see Remark 4): EQ.1: Standard classic law of the wall
-      (default for TMOD = 1) EQ.2: Standard Launder and Spalding law of the wall EQ.4: Nonequilibrium Launder and Spalding
-      law of the wall EQ.5: Automatic classic law of the wall'
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '4'
+    - '5'
+    desc: "Law of the wall ID is RANS turbulence model selected:\n EQ.1: Standard classic law of the wall.\n
+      EQ.2: Standard Launder and Spalding law of the wall.\n EQ.4: Non equilibrium Launder and Spalding
+      law of the wall.\n EQ.5: Automatic classic law of the wall."
   - name: KS
     type: F
     width: 10
-    default: '0.'
-    desc: Roughness physical height, only used for RANS turbulence models.
+    position: 30
+    default: '0'
+    desc: Roughness physical height and Roughness constant. Only used if RANS turbulence model selected.
   - name: CS
     type: F
     width: 10
-    default: '0.'
-    desc: Roughness constant, only used for RANS turbulence models.
-  - name: TWLAW
+    position: 40
+    default: '0'
+    desc: Roughness physical height and Roughness constant. Only used if RANS turbulence model selected.
+  - name: '-'
     type: I
     width: 10
+    position: 50
     default: none
-    desc: 'Thermal law of the wall flag (see Remark 8): EQ.0: No thermal law of the wall activated.'
-  - name: TYPLUS
-    type: F
+    desc: '-'
+  - name: LCIDS1
+    type: I
     width: 10
-    default: none
-    desc: Thermal Y+ value (Y+t). If Y+t is not defined, the solver will automatically estimate its value using Y+tc= Y+cPr1./3.
-      ⁄ with Y+c= 11.225 the critical Y+ value and Pr the Prandtl number.
-- card: 2a
+    position: 60
+    default: '0'
+    desc: Load curve describing user defined source term in turbulent kinetic energy equation function
+      of time.
+    link: '*DEFINE_CURVE'
+  - name: LCIDS2
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    desc: Load curve describing user defined source term in turbulent dissipation equation function of
+      time.
+    link: '*DEFINE_CURVE'
+- card: '2'
   fields:
-  - name: CE1
+  - name: Ce1
     type: F
     width: 10
+    position: 0
     default: '1.44'
-  - name: CE2
+    desc: k-epsilon model constants
+  - name: Ce2
     type: F
     width: 10
+    position: 10
     default: '1.92'
-  - name: SIGMAE
+    desc: k-epsilon model constants
+  - name: Qe
     type: F
     width: 10
+    position: 20
     default: '1.3'
-  - name: SIGMAK
+    desc: k-epsilon model constants
+  - name: Qk
     type: F
     width: 10
+    position: 30
     default: '1.0'
-    desc: k - ε model constant, σk
-  - name: CMU
+    desc: k-epsilon model constants
+  - name: Cu
     type: F
     width: 10
+    position: 40
     default: '0.09'
-    desc: k - ε model constant, Cμ
-  - name: CCUT
+    desc: k-epsilon model constants
+  - name: Ccut
     type: F
     width: 10
-    default: '-1.'
-    desc: k - ε model constant, Ccut
-- card: 2b
+    position: 50
+    default: '-1.0'
+    desc: k-epsilon model constants
+- card: '3'
   fields:
   - name: Cs
     type: F
     width: 10
+    position: 0
     default: '0.18'
-- card: 2d
+    desc: Smagorinsky constant.
+- card: '4'
   fields:
-  - name: CB1
+  - name: Cs
     type: F
     width: 10
+    position: 0
+    default: '0.18'
+    desc: WALE constant.
+- card: '5'
+  fields:
+  - name: r
+    type: F
+    width: 10
+    position: 0
+    default: '1.44'
+    desc: k-omega model constants
+  - name: Beta-01
+    type: F
+    width: 10
+    position: 10
+    default: '0.072'
+    desc: k-omega model constants
+  - name: Beta-w1
+    type: F
+    width: 10
+    position: 20
+    default: '2'
+    desc: k-omega model constants
+  - name: Sigma-w1
+    type: F
+    width: 10
+    position: 30
+    default: '2'
+    desc: k-omega model constants
+  - name: Sigma-k1
+    type: F
+    width: 10
+    position: 40
+    default: '0.09'
+    desc: k-omega model constants
+  - name: Ccut
+    type: F
+    width: 10
+    position: 50
+    default: '-1.0'
+    desc: k-omega model constants
+- card: '6'
+  fields:
+  - name: Alpha1
+    type: F
+    width: 10
+    position: 0
+    default: '0.31'
+    desc: k-omega model constants
+  - name: Beta-02
+    type: F
+    width: 10
+    position: 10
+    default: '0.0828'
+    desc: k-omega model constants
+  - name: Sigma-w2
+    type: F
+    width: 10
+    position: 20
+    default: '2'
+    desc: k-omega model constants
+  - name: Sigma-k2
+    type: F
+    width: 10
+    position: 30
+    default: '2'
+    desc: k-omega model constants
+  - name: Cl
+    type: F
+    width: 10
+    position: 40
+    default: '0.875'
+    desc: k-omega model constants
+- card: '7'
+  fields:
+  - name: Cb1
+    type: F
+    width: 10
+    position: 0
     default: '0.1355'
-  - name: CB2
+    desc: Spalart-Allmaras constants
+  - name: Cb2
     type: F
     width: 10
+    position: 10
     default: '0.622'
-  - name: SIGMANU
+    desc: Spalart-Allmaras constants
+  - name: Sigma-v
     type: F
     width: 10
+    position: 20
     default: '0.66'
-  - name: CNU1
+    desc: Spalart-Allmaras constants
+  - name: Cv1
     type: F
     width: 10
+    position: 30
     default: '7.2'
-  - name: CW1
+    desc: Spalart-Allmaras constants
+  - name: Cw1
     type: F
     width: 10
+    position: 40
     default: '0.3'
-  - name: CW2
+    desc: Spalart-Allmaras constants
+  - name: Cw2
     type: F
     width: 10
+    position: 50
     default: '2.0'
+    desc: Spalart-Allmaras constants
+remarks: ''
 related:
+- '*DEFINE_CURVE'
 - '*ICFD'
-notes: ''

@@ -1,8 +1,6 @@
 keyword: '*FREQUENCY_DOMAIN_SEA_CONNECTION'
-category: FREQUENCY_DOMAIN
-pages:
-- 2452
-- 2454
+category: FREQUENCY
+source: pydyna+manual
 purpose: Define connection of subsystems in a SEA model.
 cards:
 - card: '1'
@@ -10,67 +8,159 @@ cards:
   - name: CONID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Connection ID
+    desc: Connection ID.
   - name: CTYPE
     type: I
     width: 10
+    position: 10
     default: '1'
-    desc: 'Type of connection: EQ.1: plate-plate EQ.2: plate-cavity EQ.3: plate-cavity-cavity EQ.4: plate-beam'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    desc: "Type of connection \n\tEQ.1: plate-plate\n\tEQ.2: plate-cavity\n\tEQ.3: plate-cavity-cavity\n\tEQ.4:
+      plate-beam\n."
   - name: NSUB
-    type: F
+    type: I
     width: 10
+    position: 20
     default: none
-    desc: Number of subsystems in this connection
+    desc: Number of subsystems in this connection.
   - name: IBEAM
-    type: F
+    type: I
     width: 10
+    position: 30
     default: '0'
-    desc: 'Flag for plate connected to plate EQ.0: plate-plate connection. EQ.1: plate-plate-beam connection.'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag for plate connected to plate\nEQ.0:\tplate - plate connection.\nEQ.1 : plate - plate -
+      beam connection."
 - card: '2'
   fields:
   - name: SUB1
     type: I
     width: 10
-    default: '0'
+    position: 0
+    default: none
+    desc: ID of the ith subsystem.
   - name: SUB2
     type: I
     width: 10
-    default: '0'
+    position: 10
+    default: none
+    desc: ID of the ith subsystem.
   - name: SUB3
     type: I
     width: 10
-    default: '0'
+    position: 20
+    default: none
+    desc: ID of the ith subsystem.
   - name: SUB4
     type: I
     width: 10
-    default: '0'
+    position: 30
+    default: none
+    desc: ID of the ith subsystem.
   - name: SUB5
     type: I
     width: 10
-    default: '0'
+    position: 40
+    default: none
+    desc: ID of the ith subsystem.
   - name: SUB6
     type: I
     width: 10
-    default: '0'
+    position: 50
+    default: none
+    desc: ID of the ith subsystem.
   - name: SUB7
     type: I
     width: 10
-    default: '0'
+    position: 60
+    default: none
+    desc: ID of the ith subsystem.
   - name: SUB8
     type: I
     width: 10
-    default: '0'
-- card: 3b
+    position: 70
+    default: none
+    desc: ID of the ith subsystem.
+- card: '3'
+  fields:
+  - name: ANG1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Connection angle of the plate i.
+  - name: ANG2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Connection angle of the plate i.
+  - name: ANG3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Connection angle of the plate i.
+  - name: ANG4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Connection angle of the plate i.
+  - name: ANG5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Connection angle of the plate i.
+  - name: ANG6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Connection angle of the plate i.
+  - name: ANG7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Connection angle of the plate i.
+  - name: ANG8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Connection angle of the plate i.
+- card: '4'
+  fields:
+  - name: LENGTH
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: ' Length of the edge in connection.'
+- card: '5'
   fields:
   - name: ABSORB
     type: F
     width: 10
-    default: none
+    position: 0
+    default: '0.0'
+    desc: ' Absorption coefficient.'
   - name: THICK
     type: F
     width: 10
-    default: none
+    position: 10
+    default: '0.0'
+    desc: ' Thickness of the plate.'
+remarks: ''
 related:
 - '*FREQUENCY_DOMAIN'
-notes: ''

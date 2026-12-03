@@ -1,126 +1,219 @@
 keyword: '*CONTROL_EXPLICIT_THERMAL_PROPERTIES'
 category: CONTROL
-pages:
-- 1264
-- 1266
-purpose: Define the thermal properties of beam, shell and solid parts involved in an explicit finite volume thermal analysis.
+source: pydyna+manual
+purpose: Define the thermal properties of beam, shell and solid parts involved in an explicit finite volume
+  thermal analysis.
 cards:
 - card: '1'
   fields:
   - name: PARTSET
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Part set ID (See *SET_PART)
+    desc: Part set ID (See *SET_PART).
+    link: '*SET_PART'
   - name: CP
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Heat capacity
+    desc: Heat capacity.
   - name: CPTYP
     type: I
     width: 10
+    position: 20
     default: '0'
-    desc: 'Type of CP: EQ.0: CP is a constant EQ.1: CP is the ID of a *DEFINE_CURVE defining a table of temperature as a function
-      of heat capacity VECID1, VECID2 *DEFINE_VECTOR IDs to define a specific coordinate system. VECID1 and VECID2 give the
-      x- and y-direction, respectively. The z-vector is a cross product of VECID1 and VECID2. If VECID2 is not orthogonal
-      to VECID1, its direction will be corrected with a cross-product of the z- and x-vectors. The conductivity matrix Kij
-      is applied in this coordinate system.'
+    options:
+    - '0'
+    - '1'
+    desc: "Type of CP:\nEQ.0:\tCP is a constant\nEQ.1 : CP is the ID of a * DEFINE_‌CURVE defining a table
+      of temperature as a function of heat capacity."
   - name: VECID1
     type: I
     width: 10
+    position: 30
     default: '0'
+    desc: "*DEFINE_VECTOR IDs to define a specific coordinate system. \nVECID1 and VECID2 give the x-
+      and y-direction, respectively. \nThe z-vector is a cross product of VECID1 and VECID2. If VECID2
+      is not orthogonal to VECID1, \nits direction will be corrected with a cross-product of the z- and
+      x-vectors. \nThe conductivity matrix Kij is applied in this coordinate system."
+    link: '*DEFINE_VECTOR'
   - name: VECID2
     type: I
     width: 10
+    position: 40
     default: '0'
+    desc: "*DEFINE_VECTOR IDs to define a specific coordinate system. \nVECID1 and VECID2 give the x-
+      and y-direction, respectively. \nThe z-vector is a cross product of VECID1 and VECID2. If VECID2
+      is not orthogonal to VECID1, \nits direction will be corrected with a cross-product of the z- and
+      x-vectors. \nThe conductivity matrix Kij is applied in this coordinate system.."
+    link: '*DEFINE_VECTOR'
   - name: LOCAL
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: 'Flag to activate an element coordinate system: EQ.0: The vectors VECIDj are considered in a global coordinate system.
-      EQ.1: The vectors VECIDj are considered in a local system attached to the element. For shells and solids, the system
-      is the same as DIREC = 1 and CTYPE = 12 in *CONSTRAINED_LAGRANGE_IN_SOLID. For shells, the edge centers replace the
-      face centers. For beams, the xdirection is aligned with the first 2 nodes in *ELEMENT_BEAM and there should be a 3rd
-      node for the ydirection. Kij Heat conductivity matrix'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag to activate an element coordinate system:\nEQ.0:\tThe vectors VECIDj are considered in
+      a global coordinate system.\nEQ.1 : The vectors VECIDj are considered in a local system attached
+      to the element.\nFor shells and solids, the system is the same as DIREC = 1 and CTYPE = 12 in *
+      CONSTRAINED_LAGRANGE_IN_SOLID.\nFor shells, the edge centers replace the face centers.For beams,
+      the x - direction is aligned with \nthe first 2 nodes in * ELEMENT_BEAM and there should be a 3rd
+      node for the y - direction."
 - card: '2'
   fields:
   - name: Kxx
     type: F
     width: 10
+    position: 0
     default: '0.0'
+    desc: Heat conductivity matrix.
   - name: Kxy
     type: F
     width: 10
+    position: 10
     default: '0.0'
+    desc: Heat conductivity matrix.
   - name: Kxz
     type: F
     width: 10
+    position: 20
     default: '0.0'
+    desc: Heat conductivity matrix.
   - name: KxxTYP
     type: I
     width: 10
+    position: 30
     default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Type of Kij:\nEQ.0:\tKij is a constant\nEQ.1 : Kij is the ID of a * DEFINE_‌CURVE defining
+      a table of temperature as a function of heat conductivity."
   - name: KxyTYP
     type: I
     width: 10
+    position: 40
     default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Type of Kij:\nEQ.0:\tKij is a constant\nEQ.1 : Kij is the ID of a * DEFINE_‌CURVE defining
+      a table of temperature as a function of heat conductivity."
   - name: KxzTYP
     type: I
     width: 10
+    position: 50
     default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Type of Kij:\nEQ.0:\tKij is a constant\nEQ.1 : Kij is the ID of a * DEFINE_‌CURVE defining
+      a table of temperature as a function of heat conductivity."
 - card: '3'
   fields:
   - name: Kyx
     type: F
     width: 10
+    position: 0
     default: '0.0'
+    desc: Heat conductivity matrix.
   - name: Kyy
     type: F
     width: 10
+    position: 10
     default: '0.0'
+    desc: Heat conductivity matrix.
   - name: Kyz
     type: F
     width: 10
+    position: 20
     default: '0.0'
+    desc: Heat conductivity matrix.
   - name: KyxTYP
     type: I
     width: 10
+    position: 30
     default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Type of Kij:\nEQ.0:\tKij is a constant\nEQ.1 : Kij is the ID of a * DEFINE_‌CURVE defining
+      a table of temperature as a function of heat conductivity."
   - name: KyyTYP
     type: I
     width: 10
+    position: 40
     default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Type of Kij:\nEQ.0:\tKij is a constant\nEQ.1 : Kij is the ID of a * DEFINE_‌CURVE defining
+      a table of temperature as a function of heat conductivity."
   - name: KyzTYP
     type: I
     width: 10
+    position: 50
     default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Type of Kij:\nEQ.0:\tKij is a constant\nEQ.1 : Kij is the ID of a * DEFINE_‌CURVE defining
+      a table of temperature as a function of heat conductivity."
 - card: '4'
   fields:
   - name: Kzx
     type: F
     width: 10
+    position: 0
     default: '0.0'
+    desc: Heat conductivity matrix.
   - name: Kzy
     type: F
     width: 10
+    position: 10
     default: '0.0'
+    desc: Heat conductivity matrix.
   - name: Kzz
     type: F
     width: 10
+    position: 20
     default: '0.0'
+    desc: Heat conductivity matrix.
   - name: KzxTYP
     type: I
     width: 10
+    position: 30
     default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Type of Kij:\nEQ.0:\tKij is a constant\nEQ.1 : Kij is the ID of a * DEFINE_‌CURVE defining
+      a table of temperature as a function of heat conductivity."
   - name: KzyTYP
     type: I
     width: 10
+    position: 40
     default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Type of Kij:\nEQ.0:\tKij is a constant\nEQ.1 : Kij is the ID of a * DEFINE_‌CURVE defining
+      a table of temperature as a function of heat conductivity."
   - name: KzzTYP
     type: I
     width: 10
+    position: 50
     default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Type of Kij:\nEQ.0:\tKij is a constant\nEQ.1 : Kij is the ID of a * DEFINE_‌CURVE defining
+      a table of temperature as a function of heat conductivity."
+remarks: ''
 related:
 - '*CONSTRAINED_LAGRANGE_IN_SOLID'
 - '*CONTROL'
@@ -128,4 +221,3 @@ related:
 - '*DEFINE_VECTOR'
 - '*ELEMENT_BEAM'
 - '*SET_PART'
-notes: ''

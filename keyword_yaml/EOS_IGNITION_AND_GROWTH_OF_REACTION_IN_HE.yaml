@@ -1,167 +1,206 @@
 keyword: '*EOS_IGNITION_AND_GROWTH_OF_REACTION_IN_HE'
 category: EOS
-pages:
-- 35
-- 38
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: EOSID
-    type: A
+    type: I
     width: 10
-    desc: Equation of state ID. A unique number or label must be specified (see *PART). A Product JWL constant (see second
-      equation in Remarks) B Product JWL constant (see second equation in Remarks)
+    position: 0
+    default: none
+    desc: Equation of state label.
   - name: A
     type: F
     width: 10
+    position: 10
+    default: none
   - name: B
     type: F
     width: 10
+    position: 20
+    default: none
   - name: XP1
     type: F
     width: 10
-    desc: Product JWL constant (see second equation in Remarks)
+    position: 30
+    default: none
   - name: XP2
     type: F
     width: 10
-    desc: Product JWL constant (see second equation in Remarks)
+    position: 40
+    default: none
   - name: FRER
     type: F
     width: 10
-    desc: Constant in ignition term of reaction equation G ωCv of product
+    position: 50
+    default: none
   - name: G
     type: F
     width: 10
+    position: 60
+    default: none
   - name: R1
     type: F
     width: 10
-    desc: Unreacted JWL constant (see first equation in Remarks)
+    position: 70
+    default: none
 - card: '2'
   fields:
   - name: R2
     type: F
     width: 10
-    desc: Unreacted JWL constant (see first equation in Remarks)
+    position: 0
+    default: none
   - name: R3
     type: F
     width: 10
-    desc: ωCv of unreacted explosive
+    position: 10
+    default: none
   - name: R5
     type: F
     width: 10
-    desc: Unreacted JWL constant (see first equation in Remarks)
+    position: 20
+    default: none
   - name: R6
     type: F
     width: 10
-    desc: Unreacted JWL constant (see first equation in Remarks)
+    position: 30
+    default: none
   - name: FMXIG
     type: F
     width: 10
-    desc: Maximum F for ignition term
+    position: 40
+    default: none
   - name: FREQ
     type: F
     width: 10
-    desc: Constant in ignition term of reaction equation
+    position: 50
+    default: none
   - name: GROW1
     type: F
     width: 10
-    desc: Constant in growth term of reaction equation
+    position: 60
+    default: none
   - name: EM
     type: F
     width: 10
-    desc: Constant in growth term of reaction equation
+    position: 70
+    default: none
 - card: '3'
   fields:
   - name: AR1
     type: F
     width: 10
-    desc: Constant in growth term of reaction equation
+    position: 0
+    default: none
   - name: ES1
     type: F
     width: 10
-    desc: Constant in growth term of reaction equation
+    position: 10
+    default: none
   - name: CVP
     type: F
     width: 10
+    position: 20
+    default: none
     desc: Heat capacity of reaction products
   - name: CVR
     type: F
     width: 10
+    position: 30
+    default: none
     desc: Heat capacity of unreacted HE
   - name: EETAL
     type: F
     width: 10
-    desc: Constant in ignition term of reaction equation
+    position: 40
+    default: none
   - name: CCRIT
     type: F
     width: 10
-    desc: Constant in ignition term of reaction equation
+    position: 50
+    default: none
   - name: ENQ
     type: F
     width: 10
+    position: 60
+    default: none
     desc: Heat of reaction
   - name: TMP0
     type: F
     width: 10
+    position: 70
+    default: none
     desc: Initial temperature (°K)
 - card: '4'
   fields:
   - name: GROW2
     type: F
     width: 10
-    desc: Constant in completion term of reaction equation
+    position: 0
+    default: none
   - name: AR2
     type: F
     width: 10
-    desc: Constant in completion term of reaction equation
+    position: 10
+    default: none
   - name: ES2
     type: F
     width: 10
-    desc: Constant in completion term of reaction equation
+    position: 20
+    default: none
   - name: EN
     type: F
     width: 10
-    desc: Constant in completion term of reaction equation
+    position: 30
+    default: none
   - name: FMXGR
     type: F
     width: 10
-    desc: Maximum F for growth term
+    position: 40
+    default: none
   - name: FMNGR
     type: F
     width: 10
-    desc: Maximum F for completion term
-remarks: 'Equation of State Form 7 is used to calculate the shock initiation (or failure to initiate) and detonation wave
-  propagation of solid high explosives. It should be used instead of the ideal HE burn options whenever there is a question
-  whether the HE will react, there is a finite time required for a shock wave to build up to detonation, and/or there is a
-  finite thickness of the chemical reaction zone in a detonation wave. At relatively low initial pressures (<2-3 GPa), this
-  equation of state should be used with material type 10 for accurate calculations of the unreacted HE behavior. At higher
-  initial pressures, material type 9 can be used. A JWL equation of state defines the pressure in the unreacted explosive
-  as Pe= r1e−r5Ve+ r2e−r6Ve+ r3 Te Ve , (r3 = ωeCvr) where Ve and Te are the relative volume and temperature, respectively,
-  of the unreacted explosive. Another JWL equation of state defines the pressure in the reaction products as Pp= ae−xp1Vp+
-  be−xp2Vp+ gTp Vp , (g= ωpCvp) where Vp and Tp are the relative volume and temperature, respectively, of the reaction products.
-  As the chemical reaction converts unreacted explosive to reaction products, these JWL equations of state are used to calculate
-  the mixture of unreacted explosive and reaction products defined by the fraction reacted F (F= 0 implies no reaction, F=
-  1 implies complete reaction). The temperatures and pressures are assumed to be equal (Te= Tp, pe= pp) and the relative volumes
-  are additive, that is, V= (1 −F)Ve+ FVp The chemical reaction rate for conversion of unreacted explosive to reaction products
-  consists of three physically realistic terms: an ignition term in which a small amount of explosive reacts soon after the
-  shock wave compresses it; a slow growth of reaction as this initial reaction spreads; and a rapid completion of reaction
-  at high pressure and temperature. The form of the reaction rate equation is ∂F ∂t= FREQ × (1 −F)FRER(Ve−1 −1 −CCRIT)EETAL
-  ⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞ Ignition + GROW1 × (1 −F)ES1FAR1pEM ⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞ Growth + GROW2 × (1 −F)ES2FAR2pEN ⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟
-  Completion The ignition rate is set equal to zero when F≥FMXIG, the growth rate is set equal to zero when F≥FMXGR, and the
-  completion rate is set equal to zero when F≤FMNGR. Details of the computational methods and many examples of one and two
-  dimensional shock initiation and detonation wave calculation can be found in the references (Cochran and Chan [1979], Lee
-  and Tarver [1980]). Unfortunately, sufficient experimental data has been obtained for only two solid explosives to develop
-  very reliable shock initiation models: PBX-9504 (and the related HMX-based explosives LX- 14,LX-10,LX-04, etc.) and LX-17
-  (the insensitive TATB-based explosive). Reactive flow models have been developed for other explosives (TNT, PETN, Composition
-  B, propellants, etc.) but are based on very limited experimental data. When this EOS is used with *MAT_009, history variables
-  4, 7, 9, and 10 are temperature, burn fraction, 1/Ve, and 1/Vp, respectively. When used with *MAT_010, those histories variables
-  are incremented by 1, that is, history variables 5, 8, 10, and 11 are temperature, burn fraction, 1/Ve, and 1/Vp, respectively.
-  See NEIPH in *DATABASE_EXTENT_BI- NARY if these output variables are desired in the databases for post-processing.'
+    position: 50
+    default: none
+remarks: 'Equation of State Form 7 is used to calculate the shock initiation (or failure to initiate)
+  and detonation wave propagation of solid high explosives. It should be used instead of the ideal HE
+  burn options whenever there is a question whether the HE will react, there is a finite time required
+  for a shock wave to build up to detonation, and/or there is a finite thickness of the chemical reaction
+  zone in a detonation wave. At relatively low initial pressures (<2-3 GPa), this equation of state should
+  be used with material type 10 for accurate calculations of the unreacted HE behavior. At higher initial
+  pressures, material type 9 can be used. A JWL equation of state defines the pressure in the unreacted
+  explosive as Pe= r1e−r5Ve+ r2e−r6Ve+ r3 Te Ve , (r3 = ωeCvr) where Ve and Te are the relative volume
+  and temperature, respectively, of the unreacted explosive. Another JWL equation of state defines the
+  pressure in the reaction products as Pp= ae−xp1Vp+ be−xp2Vp+ gTp Vp , (g= ωpCvp) where Vp and Tp are
+  the relative volume and temperature, respectively, of the reaction products. As the chemical reaction
+  converts unreacted explosive to reaction products, these JWL equations of state are used to calculate
+  the mixture of unreacted explosive and reaction products defined by the fraction reacted F (F= 0 implies
+  no reaction, F= 1 implies complete reaction). The temperatures and pressures are assumed to be equal
+  (Te= Tp, pe= pp) and the relative volumes are additive, that is, V= (1 −F)Ve+ FVp The chemical reaction
+  rate for conversion of unreacted explosive to reaction products consists of three physically realistic
+  terms: an ignition term in which a small amount of explosive reacts soon after the shock wave compresses
+  it; a slow growth of reaction as this initial reaction spreads; and a rapid completion of reaction at
+  high pressure and temperature. The form of the reaction rate equation is ∂F ∂t= FREQ × (1 −F)FRER(Ve−1
+  −1 −CCRIT)EETAL ⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞ Ignition + GROW1 × (1 −F)ES1FAR1pEM ⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞ Growth +
+  GROW2 × (1 −F)ES2FAR2pEN ⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟⏟ Completion The ignition rate is set equal to zero when F≥FMXIG,
+  the growth rate is set equal to zero when F≥FMXGR, and the completion rate is set equal to zero when
+  F≤FMNGR. Details of the computational methods and many examples of one and two dimensional shock initiation
+  and detonation wave calculation can be found in the references (Cochran and Chan [1979], Lee and Tarver
+  [1980]). Unfortunately, sufficient experimental data has been obtained for only two solid explosives
+  to develop very reliable shock initiation models: PBX-9504 (and the related HMX-based explosives LX-
+  14,LX-10,LX-04, etc.) and LX-17 (the insensitive TATB-based explosive). Reactive flow models have been
+  developed for other explosives (TNT, PETN, Composition B, propellants, etc.) but are based on very limited
+  experimental data. When this EOS is used with *MAT_009, history variables 4, 7, 9, and 10 are temperature,
+  burn fraction, 1/Ve, and 1/Vp, respectively. When used with *MAT_010, those histories variables are
+  incremented by 1, that is, history variables 5, 8, 10, and 11 are temperature, burn fraction, 1/Ve,
+  and 1/Vp, respectively. See NEIPH in *DATABASE_EXTENT_BI- NARY if these output variables are desired
+  in the databases for post-processing.'
 related:
 - '*DATABASE_EXTENT_BI'
-- '*EOS_IGNITION_AND_GROWTH_OF_REACTION_IN_HE'
 - '*MAT_009'
 - '*MAT_010'
 - '*PART'
-notes: ''

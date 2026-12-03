@@ -1,109 +1,131 @@
 keyword: '*MAT_193'
 category: MAT
-pages:
-- 1267
-- 1269
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A8
+    type: I
     width: 10
+    position: 0
     default: none
-    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Mass density
+    desc: Mass density.
   - name: GMOD
     type: F
     width: 10
+    position: 20
     default: none
-    desc: Elastic shear modulus
+    desc: Elastic shear modulus.
   - name: RNU
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Poisson's ratio
+    desc: Poisson's ratio.
   - name: RKF
     type: F
     width: 10
+    position: 40
     default: '1.0'
-    desc: Failure surface shape parameter
+    desc: 'Failure surface shape parameter.
+
+      Default is set to 1.0.'
   - name: PHI
     type: F
     width: 10
+    position: 50
     default: none
-    desc: Angle of friction (radians)
+    desc: Angle of friction (in radians).
   - name: CVAL
     type: F
     width: 10
+    position: 60
     default: none
-    desc: Cohesion value
+    desc: Cohesion value.
   - name: PSI
     type: F
     width: 10
-    default: '0.0'
-    desc: Dilation angle (radians)
+    position: 70
+    default: none
+    desc: 'Dilation angle (in radians).
+
+      Default is set to 0.0.'
 - card: '2'
   fields:
   - name: STR_LIM
     type: F
     width: 10
-    default: '0.005'
-    desc: Minimum shear strength of material is given by STR_LIM*CVAL
+    position: 0
+    default: '5.0E-03'
+    desc: 'Minimum shear strength of material is given by STR_LIM*CVAL.
+
+      Default is set to 5.0E-03'
 - card: '3'
   fields:
   - name: GMODDP
     type: F
     width: 10
-    default: '0.0'
-    desc: Depth at which shear modulus (GMOD) is correct
+    position: 0
+    default: none
+    desc: Depth at which shear modulus (GMOD) is correct.
   - name: PHIDP
     type: F
     width: 10
-    default: '0.0'
-    desc: Depth at which angle of friction (PHI) is correct
+    position: 10
+    default: none
+    desc: Depth at which angle of friction (PHI) is correct.
   - name: CVALDP
     type: F
     width: 10
-    default: '0.0'
-    desc: Depth at which cohesion value (CVAL) is correct
+    position: 20
+    default: none
+    desc: Depth at which cohesion value (CVAL) is correct.
   - name: PSIDP
     type: F
     width: 10
-    default: '0.0'
-    desc: Depth at which dilation angle (PSI) is correct
+    position: 30
+    default: none
+    desc: Depth at which dilation angle (PSI) is correct.
   - name: GMODGR
     type: F
     width: 10
-    default: '0.0'
-    desc: Gradient at which shear modulus (GMOD) increases with depth
+    position: 40
+    default: none
+    desc: Gradient at which shear modulus (GMOD) increases with depth.
   - name: PHIGR
     type: F
     width: 10
-    default: '0.0'
-    desc: Gradient at which friction angle (PHI) increases with depth
+    position: 50
+    default: none
+    desc: Gradient at which friction angle (PHI) increases with depth.
   - name: CVALGR
     type: F
     width: 10
-    default: '0.0'
-    desc: Gradient at which cohesion value (CVAL) increases with depth
+    position: 60
+    default: none
+    desc: Gradient at which cohesion value (CVAL) increases with depth.
   - name: PSIGR
     type: F
     width: 10
-    default: '0.0'
-    desc: Gradient at which dilation angle (PSI) increases with depth
-remarks: '1. Orientation. This material type requires that the model is oriented such that the z-axis is defined in the upward
-  direction. The key parameters are defined such that may vary with depth (i.e. the z-axis). 2. Shape Factor. The shape factor
-  for a typical soil would be 0.8 but should not be pushed further than 0.75. 3. STR_LIM. If STR_LIM is set to less than 0.005,
-  the value is reset to 0.005. 4. Yield Function. The yield function is defined as: t−p× tan β−d= 0 where: Variable Description
-  p Hydrostatic pressure, p= J1 3 ⁄ t t= q2 ⁄ (a−b(rq ⁄ )3) q von Mises stress, q= √3J2 a a= 1 + 1 K ⁄ b b= 1 −1 K ⁄ K Input
-  field RKF r r= (27J3 2 ⁄ )1/3 J2 Second deviatoric stress invariant J3 Third deviatoric stress invariant tan β tan β= 6
-  sin φ(3 −sin φ) ⁄ d d= 6Ccos φ(3 −sin φ) ⁄ φ Input field PHI C Input field CVAL'
+    position: 70
+    default: none
+    desc: Gradient at which dilation angle (PSI) increases with depth.
+remarks: '1. Orientation. This material type requires that the model is oriented such that the z-axis
+  is defined in the upward direction. The key parameters are defined such that may vary with depth (i.e.
+  the z-axis). 2. Shape Factor. The shape factor for a typical soil would be 0.8 but should not be pushed
+  further than 0.75. 3. STR_LIM. If STR_LIM is set to less than 0.005, the value is reset to 0.005. 4.
+  Yield Function. The yield function is defined as: t−p× tan β−d= 0 where: Variable Description p Hydrostatic
+  pressure, p= J1 3 ⁄ t t= q2 ⁄ (a−b(rq ⁄ )3) q von Mises stress, q= √3J2 a a= 1 + 1 K ⁄ b b= 1 −1 K ⁄
+  K Input field RKF r r= (27J3 2 ⁄ )1/3 J2 Second deviatoric stress invariant J3 Third deviatoric stress
+  invariant tan β tan β= 6 sin φ(3 −sin φ) ⁄ d d= 6Ccos φ(3 −sin φ) ⁄ φ Input field PHI C Input field
+  CVAL'
 related:
 - '*CVAL'
 - '*MAT_DRUCKER_PRAGER'
-notes: ''

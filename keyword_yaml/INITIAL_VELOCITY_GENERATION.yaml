@@ -1,8 +1,6 @@
 keyword: '*INITIAL_VELOCITY_GENERATION'
 category: INITIAL
-pages:
-- 2644
-- 2647
+source: pydyna+manual
 purpose: Define initial velocities for rotating and translating bodies.
 cards:
 - card: '1'
@@ -10,122 +8,165 @@ cards:
   - name: ID
     type: I
     width: 10
-    default: '{all}'
-    desc: 'Part ID, part set ID, or node set ID. If zero, STYP is ignored, and all velocities are set. WARNING for if IVATN
-      = 0: If a part ID of a rigid body is specified, only the nodes that belong to elements of the rigid body are initialized.
-      Nodes defined under the keyword. *CONSTRAINED_EXTRA_NODES are not initialized. Set IVATN = 1 to initialize velocities
-      of slave nodes and parts.'
+    position: 0
+    default: none
+    desc: "Part ID, part set ID, or node set ID.If zero, STYP is ignored,and all velocities are set. \nWARNING
+      for if IVATN = 0: If a part ID of a rigid body is specified, only the nodes that belong to elements
+      of the rigid body are initialized.Nodes added with* CONSTRAINED_EXTRA_NODES are not initialized.Set
+      IVATN = 1 to initialize velocities of constrained nodes and parts.."
   - name: STYP
     type: I
     width: 10
-    default: see_below
-    desc: 'Set type (see Remark 5): EQ.1: Part set ID (see *SET_PART) EQ.2: Part ID (see *PART) EQ.3: Node set ID (see *SET_NODE)'
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: 'Set type:
+
+      EQ.1: part set ID, see *SET_PART,
+
+      EQ.2: part ID, see *PART,
+
+      EQ.3: nodal set ID, see *SET_NODE.'
   - name: OMEGA
     type: F
     width: 10
-    default: '0.'
-    desc: Angular velocity about the rotational axis. See Remark 6.
+    position: 20
+    default: '0.0'
+    desc: Angular velocity about rotational axis.
   - name: VX
     type: F
     width: 10
-    default: '0.'
-    desc: Initial translational velocity in x-direction (see ICID below)
+    position: 30
+    default: '0.0'
+    desc: Initial translational velocity in global x-direction.
   - name: VY
     type: F
     width: 10
-    default: '0.'
-    desc: Initial translational velocity in y-direction (see ICID below)
+    position: 40
+    default: '0.0'
+    desc: Initial translational velocity in global y-direction.
   - name: VZ
     type: F
     width: 10
-    default: '0.'
-    desc: Initial translational velocity in z-direction (see ICID below)
+    position: 50
+    default: '0.0'
+    desc: Initial translational velocity in global z-direction.
   - name: IVATN
     type: I
     width: 10
+    position: 60
     default: '0'
-    desc: 'Flag for setting the initial velocities of slave nodes and parts: EQ.0: Slave parts are ignored. EQ.1: Slave parts
-      and slave nodes of the master parts will be assigned initial velocities like the master part.'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag for setting the initial velocities of constrained nodes and parts: \nEQ.0 : Constrained
+      parts are ignored. \nEQ.1 : Constrained parts and nodes constrained to parts will be assigned initial
+      velocities like the part to which they are constrained.."
   - name: ICID
     type: I
     width: 10
-    default: global
-    desc: Local coordinate system ID. If ICID = 0, the specified translational velocities (VX,VY,VZ) and the direction cosines
-      of the rotation axis (NX,NY,NZ) are in the global system; otherwise they are in the local system specified by ICID.
-      Therefore, if ICID is defined, *INCLUDE_TRANSFORM does not transform (VX,VY,VZ) and (NX,NY,NZ).
+    position: 70
+    default: none
+    desc: 'Local coordinate system ID. The specified translational velocities (VX, VY, VZ) and the direction
+      cosines of the rotation axis (NX, NY, NZ) are in the global system if ICID=0 and are in the local
+      system if ICID is defined. Therefore, if ICID is defined, *INCLUDE_TRANSFORM does not transform
+      (VX, VY, VZ) and (NX, NY, NZ). '
+    link: '*DEFINE_COORDINATE_SYSTEM'
 - card: '2'
   fields:
   - name: XC
     type: F
     width: 10
-    default: '0.'
-    desc: Global x-coordinate on rotational axis
+    position: 0
+    default: '0.0'
+    desc: x-coordinate on rotational axis.
   - name: YC
     type: F
     width: 10
-    default: '0.'
-    desc: Global y-coordinate on rotational axis
+    position: 10
+    default: '0.0'
+    desc: y-coordinate on rotational axis.
   - name: ZC
     type: F
     width: 10
-    default: '0.'
-    desc: Global z-coordinate on rotational axis
+    position: 20
+    default: '0.0'
+    desc: z-coordinate on rotational axis.
   - name: NX
     type: F
     width: 10
-    default: '0.'
-    desc: x-direction cosine. If set to -999, NY and NZ are interpreted as the 1st and 2nd nodes defining the rotational axis,
-      in which case the coordinates of node NY are used as XC, YC, ZC. If ICID is defined, the direction cosine, (NX,NY,NZ),
-      is projected along coordinate system ICID to yield the direction cosines of the rotation axis only if NX ≠ -999.
+    position: 30
+    default: '0.0'
+    desc: x-direction cosine.  If set to -999, NY and NZ are interpreted as the 1st and 2nd nodes defining
+      the rotational axis, in which case the coordinates of node NY are used as XC, YC, ZC.  If ICID is
+      defined, the direction cosine, (NX, NY, NZ), is projected along coordinate system ICID to yield
+      the direction cosines of the rotation axis only if NX .NE. -999..
   - name: NY
     type: F
     width: 10
-    default: '0.'
+    position: 40
+    default: '0.0'
     desc: y-direction cosine or the 1st node of the rotational axis when NX = -999.
   - name: NZ
     type: F
     width: 10
-    default: '0.'
-    desc: z-direction cosine or the 2nd node of the rotational axis when NX = -999.
+    position: 50
+    default: '0.0'
+    desc: z-direction cosine or the 2nd node of the rotational axis when NX = -999..
   - name: PHASE
     type: I
     width: 10
+    position: 60
     default: '0'
-    desc: 'Flag determining basis for initialization of velocity. The effect of geometry comes into play if OMEGA is nonzero.
-      See Remark 6. EQ.0: Initial velocities are applied at t= 0 of the regular transient phase of the analysis and are based
-      on the undeformed model geometry. EQ.1: Initial velocities are based on the model geometry at the time when the initial
-      velocities are invoked. By default, the initial velocities are invoked at t= 0 of the regular transient phase of the
-      analysis, but the start time can be changed to a nonzero value using *INITIAL_VELOCI-'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag determining basis for initialization of velocity.  \nEQ.0:\tInitial velocities are applied
+      at t = 0 of the regular transient phase of the analysis and are based on the undeformed geometry.Rigid
+      bodies whose velocities are initialized using this keyword should always use PHASE = 0.\nEQ.1 :
+      Initial velocities of deformable bodies are based on geometry that includes deformation incurred
+      prior to the application of the initial velocities.That deformation could be due to a dynamic relaxation
+      phase or due to a nonzero start time specified with *INITIAL_VELOCITY_GENERATION_START_TIME."
   - name: IRIGID
     type: I
     width: 10
+    position: 70
     default: '0'
-    desc: 'Controls hierarchy of initial velocities set with *INITIAL_VELOC- ITY_GENERATION versus those set with *PART_INERTIA
-      / *CONSTRAINED_NODAL_RIGID_BODY_INERTIA when the commands conflict. EQ.0: *PART_INERTIA / *CONSTRAINED_NODAL_RIGID_-
-      BODY_INERTIA controls initial velocities. EQ.1: *INITIAL_VELOCITY_GENERATION controls initial velocities. This option
-      does not apply if STYP = 3.'
-remarks: 1. Exclusions. This generation input must not be used with *INITIAL_VELOCI- TY or *INITIAL_VELOCITY_NODE options.
-  2. Order Dependence. The velocities are initialized in the order the *INITIAL_- VELOCITY_GENERATION input is defined. Later
-  input using the *INITIAL_- VELOCITY_GENERATION keyword may overwrite the velocities previously set. 3. Consistency for Rigid
-  Body Nodes. Nodes which belong to rigid bodies must have motion consistent with the translational and rotational velocity
-  of the rigid body. During initialization the translational and rotational rigid body momentums are computed based on the
-  prescribed nodal velocities. From this rigid body motion the velocities of the nodal points are computed and reset to the
-  new values. These new values may or may not be the same as the values prescribed for the node. 4. SPH. SPH elements can
-  be initialized using the STYP = 3 option only. 5. Constrained Nodal Rigid Bodies. Part IDs of *CONSTRAINED_NODAL_- RIGID_BODYs
-  that do not include the INERTIA option are not recognized by the code in the case of STYP = 1 or 2. Use STYP = 3 (a node
-  set ID) when initializing velocity of such nodal rigid bodies. 6. Rotating Bodies. When velocities for a rotating body (nonzero
-  OMEGA) are initialized following a dynamic relaxation phase, velocities of rigid parts/nodes should be initialized using
-  PHASE = 0, and velocities of deformable parts/nodes should be initialized using PHASE = 1. Thus, in some cases, *INITIAL_VELOCITY_GENERATION
-  would have to be defined twice. In such a case overlap between the two definitions is permissible. For instance, the same
-  all-inclusive node set could be used in both instances (PHASE = 0 and PHASE = 1).
+    desc: 'Option to overwrite or automatically set rigid body velocities defined on the *PART_INERTIA
+      and *CONSTRAINED_NODAL_RIGID_BODY _INERTIA cards.
+
+      EQ.1:  Reset the rigid body velocites for *PART ID or all parts in *SET_PART ID.    This option
+      does not apply for STYP=3.'
+remarks: 1. Exclusions. This generation input must not be used with *INITIAL_VELOCI- TY or *INITIAL_VELOCITY_NODE
+  options. 2. Order Dependence. The velocities are initialized in the order the *INITIAL_- VELOCITY_GENERATION
+  input is defined. Later input using the *INITIAL_- VELOCITY_GENERATION keyword may overwrite the velocities
+  previously set. 3. Consistency for Rigid Body Nodes. Nodes which belong to rigid bodies must have motion
+  consistent with the translational and rotational velocity of the rigid body. During initialization the
+  translational and rotational rigid body momentums are computed based on the prescribed nodal velocities.
+  From this rigid body motion the velocities of the nodal points are computed and reset to the new values.
+  These new values may or may not be the same as the values prescribed for the node. 4. SPH. SPH elements
+  can be initialized using the STYP = 3 option only. 5. Constrained Nodal Rigid Bodies. Part IDs of *CONSTRAINED_NODAL_-
+  RIGID_BODYs that do not include the INERTIA option are not recognized by the code in the case of STYP
+  = 1 or 2. Use STYP = 3 (a node set ID) when initializing velocity of such nodal rigid bodies. 6. Rotating
+  Bodies. When velocities for a rotating body (nonzero OMEGA) are initialized following a dynamic relaxation
+  phase, velocities of rigid parts/nodes should be initialized using PHASE = 0, and velocities of deformable
+  parts/nodes should be initialized using PHASE = 1. Thus, in some cases, *INITIAL_VELOCITY_GENERATION
+  would have to be defined twice. In such a case overlap between the two definitions is permissible. For
+  instance, the same all-inclusive node set could be used in both instances (PHASE = 0 and PHASE = 1).
 related:
 - '*CONSTRAINED_EXTRA_NODES'
+- '*CONSTRAINED_NODAL_RIGID_BODY'
 - '*CONSTRAINED_NODAL_RIGID_BODY_INERTIA'
+- '*DEFINE_COORDINATE_SYSTEM'
 - '*INCLUDE_TRANSFORM'
 - '*INITIAL_VELOC'
 - '*INITIAL_VELOCI'
+- '*INITIAL_VELOCITY_GENERATION_START_TIME'
 - '*INITIAL_VELOCITY_NODE'
+- '*PART'
 - '*PART_INERTIA'
 - '*SET_NODE'
 - '*SET_PART'
-notes: ''

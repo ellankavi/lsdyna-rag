@@ -1,49 +1,82 @@
 keyword: '*ICFD_CONTROL_OUTPUT'
 category: ICFD
-pages:
-- 386
-- 387
-purpose: This keyword modifies default values for screen and file outputs related to this fluid solver only.
+source: pydyna+manual
+purpose: This keyword modifies default values for screen and file outputs related to this fluid solver
+  only.
 cards:
 - card: '1'
   fields:
   - name: MSGL
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: 'Message level. EQ.0: only time step information is output. EQ.1: first level solver information. EQ.2: full output
-      information with details about linear algebra and convergence steps. EQ.4: full output information is also copied to
-      the messag file.'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '4'
+    desc: "Message level.\n EQ. 0: only time step information is output.\n EQ. 1: first level solver information.\nEQ.
+      2: full output information with details about linear algebra and convergence steps.\nEQ.4:\tfull
+      output information is also copied to the message file"
   - name: OUTL
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'Output the fluid results in other file formats apart from d3plot. EQ.0: only d3plot output EQ.2: output a file
-      with mesh statistics and the fluid results in OpenDX format. A directory named dx will be created in the work directory
-      where the output files will be written. EQ.6: output a file with mesh statistics and the fluid results in VTK format
-      readable by Paraview. A directory named vtk will be created in the work directory where the output files will be written.
-      EQ.7: output a file with mesh statistic and the fluid results in VTU format readable by Paraview. A directory named
-      vtk will be created in the work directory where the output files will be written. EQ.10: output a file with mesh statistic
-      and the fluid results in Fieldview ASCII format. . A directory named fv will be created in the work directory where
-      the output files will be written. Only available in 3D. EQ.11: output a file with mesh statistic and the fluid results
-      in Fieldview binary format. . A directory named fv will be created in the work directory where the output files will
-      be written. Only available in 3D.'
+    options:
+    - '0'
+    - '2'
+    - '6'
+    - '7'
+    desc: "Output the fluid results in other file formats apart from d3plot.\n\tEQ. 0: only d3plot output\nEQ.
+      2: output a file with mesh statistics and the fluid results in GMV format. A directory named output/gmv
+      has to be created one level above the executable.\nEQ. 6: output a file with mesh statistics and
+      the fluid results in Paraview format. A directory named vtk will be created in the work directory
+      where the output files will be written.\nEQ.7: output a file with mesh statistic and the fluid results
+      in VTU format readable by Paraview. A directory named vtk will be created in the work directory
+      where the output files will be written."
   - name: DTOUT
     type: F
     width: 10
-    default: '0'
+    position: 20
+    default: '0.0'
     desc: Time interval to print the output when OUTL is different than 0.
   - name: LSPPOUT
     type: I
     width: 10
-    default: '0'
-    desc: 'EQ.1: outputs a file with the automatically created fluid volume mesh in a format compatible for LSPP.'
+    position: 30
+    default: '1'
+    options:
+    - '1'
+    - '3'
+    desc: "EQ.1:\toutputs a file with the automatically created fluid volume mesh in  a format compatible
+      for LSPP at each remesh. Also outputs the fluid volume mesh in a format compatible with a subsequent
+      ICFD analysis.\nEQ.3:\tOutputs the fluid volume mesh in a format compatible with a subsequent ICFD
+      analysis at each DTOUT"
+  - name: '-'
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: '-'
   - name: ITOUT
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: Iteration interval to print the output, including the d3plot files when the steady state solver is selected (See
-      ICFD_CONTROL_- GENERAL). .
+    desc: Iteration interval to print the output, including the d3plot files when the steady state slover
+      is selected
+- card: '2'
+  fields:
+  - name: PITOUT
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Pressure iteration limit output. If the number of pressure iterations in the fractional step
+      solve goes above PITOUT, an extra d3plot will be dumped. This is mainly a debugging feature which
+      can help the user identify problematic areas in the model which often precede a divergence
+remarks: ''
 related:
 - '*ICFD'
-notes: ''

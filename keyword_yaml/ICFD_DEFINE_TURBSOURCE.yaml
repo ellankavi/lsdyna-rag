@@ -1,62 +1,76 @@
 keyword: '*ICFD_DEFINE_TURBSOURCE'
 category: ICFD
-pages:
-- 428
-- 429
+source: pydyna+manual
 purpose: This keyword defines a external source for the RANS turbulent equations.
 cards:
 - card: '1'
   fields:
-  - name: TSID
+  - name: SID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Turbulent external source ID.
-  - name: LCIDK
+    desc: source ID
+  - name: LCIDX
     type: I
     width: 10
+    position: 10
     default: none
-    desc: 'Load curve ID specifying the evolution of the external source term function of time for the turbulent kinetic energy
-      k equation, see *DEFINE_CURVE,*DEFINE_- CURVE_FUNCTION or *DEFINE_FUNCTION. If a DEFINE_FUNCTION is used, the following
-      parameters are allowed: f(x, y, z, vx, vy, vz, temp, pres, time).'
-  - name: LCIDEP
+    desc: 'Load curve ID specifying the evolution of the external source term function of time for the
+      turbulent kinetic energy k equation, see *DEFINE_CURVE,*DEFINE_CURVE_FUNCTION or *DEFINE_FUNCTION.
+      If a DEFINE_FUNCTION is used, the following parameters are allowed:  f(x,y,z,vx,vy,vz,temp,pres,time'
+    link: '*DEFINE_CURVE'
+  - name: LCIDY
     type: I
     width: 10
+    position: 20
     default: none
-    desc: 'Load curve ID specifying the evolution of the external source term function of time for the turbulent diffusion
-      ε or specific rate of dissipation w equation, see *DEFINE_CURVE,*DEFINE_CURVE_FUNCTION or *DEFINE_FUNCTION. If a DEFINE_FUNCTION
-      is used, the following parameters are allowed: f(x, y, z, vx, vy, vz, temp, pres, time).'
-  - name: LCIDNU
+    desc: 'Load curve ID specifying the evolution of the external source term function of time for the
+      turbulent diffusion ε or specific rate of dissipation w equation, see *DEFINE_CURVE,*DEFINE_CURVE_FUNCTION
+      or *DEFINE_FUNCTION. If a DEFINE_FUNCTION is used, the following parameters are allowed:  f(x,y,z,vx,vy,vz,temp,pres,time).  '
+    link: '*DEFINE_CURVE'
+  - name: LCIDZ
     type: I
     width: 10
+    position: 30
     default: none
-    desc: 'Load curve ID specifying the evolution of the external source term function of time for the kinematic eddy turbulent
-      viscosity equation used in the Spalart-Allmaras model, see *DEFINE_CURVE,*DEFINE_CURVE_FUNC- TION or *DEFINE_FUNCTION.
-      If a DEFINE_FUNC- TION is used, the following parameters are allowed: f(x, y, z, vx, vy, vz, temp, pres, time).'
+    desc: 'Load curve ID specifying the evolution of the external source term function of time for the
+      kinematic eddy turbulent viscosity equation used in the Spalart-Allmaras model, see *DEFINE_CURVE,*DEFINE_CURVE_FUNCTION
+      or *DEFINE_FUNCTION. If a DEFINE_FUNCTION is used, the following parameters are allowed:  f(x,y,z,vx,vy,vz,temp,pres,time).  '
+    link: '*DEFINE_CURVE'
   - name: SHAPE
     type: I
     width: 10
-    default: none
-    desc: 'Shape of the external source: EQ.1 : Box shape EQ.2 : Cylinder shape EQ.3 : Sphere shape R Radius of the sphere
-      is SHAPE = 3'
+    position: 40
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: "Shape of the external source:\nEQ.1 :\tBox shape\nEQ.2 :\tCylinder shape\nEQ.3 :\tSphere shape"
   - name: R
     type: F
     width: 10
+    position: 50
     default: none
+    desc: Radius of the sphere is SHAPE=3
   - name: PTID1
     type: I
     width: 10
+    position: 60
     default: none
-    desc: ID of point (See ICFD_DEFINE_POINT) of minimum coordinates if SHAPE = 1, tail point if SHAPE = 2, origin if SHAPE
-      = 3.
+    desc: ID of point (See ICFD_DEFINE_POINT) of minimum coordinates if SHAPE=1, tail point if SHAPE=2,
+      origin if SHAPE=3.
   - name: PTID2
     type: I
     width: 10
-    default: None
-    desc: ID of point of maximum coordinates if SHAPE = 2, head point if SHAPE = 2. .
+    position: 70
+    default: none
+    desc: ID of point of maximum coordinates if SHAPE=2, head point if SHAPE=2.
+remarks: ''
 related:
+- '*DEFINE_CURVE'
 - '*DEFINE_CURVE_FUNC'
 - '*DEFINE_CURVE_FUNCTION'
 - '*DEFINE_FUNCTION'
 - '*ICFD'
-notes: ''

@@ -1,28 +1,45 @@
 keyword: '*NODE_TRANSFORM'
 category: NODE
-pages:
-- 2956
-- 2957
+source: pydyna+manual
 purpose: Perform a transformation on a node set based on a transformation defined by the keyword *DEFINE_TRANSFORMATION.
 cards:
 - card: '1'
   fields:
   - name: TRSID
     type: I
-    width: 8
+    width: 10
+    position: 0
     default: none
-    desc: The ID of the transformation defined under *DEFINE_TRANS- FORMATION.
+    desc: The ID of the transformation defined under *DEFINE_TRANSFOR-MATION
+    link: '*DEFINE_TRANSFORMATION'
   - name: NSID
     type: I
-    width: 16
+    width: 10
+    position: 10
     default: none
-    desc: Node set ID of the set of nodes to be subject to the transformation. The *PARAMETER family of commands assign numerical
-      values or expressions to named parameters. The parameter names can be used subsequently in the input in place of numerical
-      values.
+    desc: Node set ID of the set of nodes to be subject to the transformation.
+    link: '*SET_NODE'
+  - name: IMMED
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Optional flag for transformation processing :\nEQ.0:\tNode transformation is performed after
+      all input cards are read through.It is more efficient,and the definition sequence of  NODE_TRANSFORMand
+      its NSID is irrelevant, i.e., the referred NSID doesn�t have to be defined prior to* NODE_TRANSFORM.However,
+      for example, if nodes in NSID are used in POS6N of* DEFINE_TRANSFORMATION, its original coordinates,
+      not the transformed coordinates, will be used to define the transformation matrix.\nEQ.1 : Node
+      transformation is performed immediately after * NODE_TRANSFORM is read.The referred NSID and its
+      nodes have to be defined prior to * NODE_TRANSFORM"
+remarks: ''
 related:
 - '*DEFINE_TRANS'
+- '*DEFINE_TRANSFOR'
 - '*DEFINE_TRANSFORMATION'
 - '*NODE'
 - '*PARAMETER_EXPRESSION'
 - '*PARAMETER_TYPE'
-notes: ''
+- '*SET_NODE'

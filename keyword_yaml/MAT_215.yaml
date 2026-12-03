@@ -1,262 +1,475 @@
 keyword: '*MAT_215'
 category: MAT
-pages:
-- 1364
-- 1373
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A8
+    type: I
     width: 10
+    position: 0
     default: none
-    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+    desc: Material identification. A unique number or label must be specified.
   - name: MMOPT
     type: F
     width: 10
+    position: 10
     default: '0.0'
-    desc: 'Option to define micromechanical material behavior EQ.0.0: elastic EQ.1.0: elastic-plastic'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: "Option to define micromechanical material behavior\n\tEQ.0.0: elastic\n\tEQ.1.0: elastic-plastic"
   - name: BUPD
     type: F
     width: 10
+    position: 20
     default: '0.01'
-    desc: Tolerance for update of Strain-Concentration Tensor
+    desc: Tolerance for update of Strain-Concentration Tensor.
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: .
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: .
   - name: FAILM
     type: F
     width: 10
-    default: '0.0'
-    desc: 'Opion for matrix failure – ductile DIEM-Model. (see *MAT_ADD_EROSION – Damage Initiation and Evolution Criteria
-      with ductile damage initialization (DITYP.EQ.0) based on stress triaxiality and a linear damage evolution (DETYP.EQ.0)
-      type) LT.0: |FAILM| Effective plastic matrix strain at failure. When the matrix plastic strain reaches this value, the
-      element is deleted from the calculation. EQ.0: only visualization (triaxiality of matrix stresses) EQ.1: active DIEM
-      (triaxiality of matrix stresses) EQ.10: only visualization (triaxiality of composite stresses) EQ.11: active DIEM (triaxiality
-      of composite stresses)'
+    position: 50
+    default: none
+    desc: 'Option for matrix failure using a ductile DIEM model. See sections Damage Initiation and Damage
+      Evolution in the manual page for *MAT_ADD_DAMAGE_DIEM for a description of ductile damage initialization
+      (DITYP = 0) based on stress triaxiality and a linear damage evolution (DETYP = 0) type. Also see
+      fields LCDI and UPF on Card 9.
+
+      LT.0.0: | FAILM | is effective plastic matrix strain at failure.When the matrix plastic strain reaches
+      this value, the element is deleted from the calculation.
+
+      EQ.0.0 : Only visualization(triaxiality of matrix stresses)
+
+      EQ.1.0 : Active DIEM(triaxiality of matrix stresses)
+
+      EQ.10.0 : Only visualization(triaxiality of composite stresses)
+
+      EQ.11.0 : Active DIEM(triaxiality of composite stresses)'
   - name: FAILF
-    type: F
+    type: I
     width: 10
-    default: '0.0'
-    desc: 'Option for fiber failure EQ.0: only visualization (equivalent fiber stresses) EQ.1: active (equivalent fiber stresses)'
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Option for fiber failure\n\tEQ.0: only visualization (equivalent fiber stresses)\n\tEQ.1: active
+      (equivalent fiber stresses."
   - name: NUMINT
     type: F
     width: 10
+    position: 70
     default: '1.0'
-    desc: 'Number of failed integration points prior to element deletion. LT.0.0: Only for shells. |NUMINT| is the percentage
-      of integration points which must exceed the failure criterion before element fails. For shell formulations with 4 integration
-      points per layer, the layer is considered failed if any of the integration points in the layer fails. Parameter for
-      fiber orientation'
+    desc: "Number of failed integration points prior to element deletion.\n LT.0.0: Only for shells. |NUMINT|
+      is the percentage of\n\tintegration points which must exceed the failure criterion before element
+      fails. For shell formulations with 4 integration\n\tpoints per layer, the layer is considered failed
+      if any of the integration points in the layer fails."
 - card: '2'
   fields:
   - name: AOPT
     type: F
     width: 10
-    default: '0.0'
-    desc: See *MAT_002 (fiber orientation information may be overwritten using *INITIAL_STRESS_(T)SHELL/SOLID)
+    position: 0
+    default: none
+    desc: "Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description):\nEQ.0.0:\tLocally
+      orthotropic with material axes determined by element nodes.For shells only, the material axes are
+      then rotated about the normal vector to the surface of the shell by the angle BETA.\nEQ.1.0 : Locally
+      orthotropic with material axes determined by a point, P, in spaceand the global location of the
+      element center.This option is for solid elements only.\nEQ.2.0 : Globally orthotropic with material
+      axes determined by vectors defined below\nEQ.3.0 : Locally orthotropic material axes determined
+      by a vector v and the normal vector to the plane of the element.The plane of a solid element is
+      the midsurface between the inner surface and outer surface defined by the first four nodes and the
+      last four nodes of the connectivity of the element, respectively.Thus, for solid elements, AOPT
+      = 3 is only available for hexahedrons.a is determined by taking the cross product of v with the
+      normal vector, b is determined by taking the cross product of the normal vector with a,and c is
+      the normal vector.Then aand b are rotated about c by an angle BETA.BETA may be set in the keyword
+      input for the element or in the input for this keyword.Note that for solids, the material axes may
+      be switched depending on the choice of MACF.The switch may occur before or after applying BETA depending
+      on the value of MACF.\nEQ.4.0 : Locally orthotropic in cylindrical coordinate system with the material
+      axes determined by a vector, v,and an originating point, P, defining the centerline axis.This option
+      is for solid elements only.\nLT.0.0 : The absolute value of AOPT is a coordinate system ID number(CID
+      on * DEFINE_COORDINATE_NODES, *DEFINE_COORDINATE_SYSTEM or *DEFINE - _COORDINATE_VECTOR).\nThe fiber
+      orientation information may be overwritten using* INITIAL_STRESS_(T)SHELL / SOLID"
   - name: MACF
-    type: F
+    type: I
     width: 10
-    default: '0'
-    desc: 'Material axes change flag for solid elements: EQ.1: No change, default, EQ.2: switch material axes a and b, EQ.3:
-      switch material axes a and c, EQ.4: switch material axes b and c. XP, YP, ZP Define coordinates of point p for AOPT
-      = 1 and 4. A1, A2, A3 Define components of vector a for AOPT = 2.'
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '-2'
+    - '3'
+    - '-3'
+    - '4'
+    - '-4'
+    desc: "Material axes change flag for solid elements:\nEQ. - 4:\tSwitch material axes b and c before
+      BETA rotation\nEQ. - 3 : Switch material axes a and c before BETA rotation\nEQ. - 2 : Switch material
+      axes a and b before BETA rotation\nEQ.1 : No change, default\nEQ.2 : Switch material axes a and
+      b after BETA rotation\nEQ.3 : Switch material axes a and c after BETA rotation\nEQ.4 : Switch material
+      axes b and c after BETA rotation\nFigure Error!Reference source not found.indicates when LS - DYNA
+      applies MACF during the process to obtain the final material axes.If BETA on * ELEMENT_SOLID_{OPTION}
+      is defined, then that BETA is used for the rotation for all AOPT options.Otherwise, if AOPT = 3,
+      the BETA input on Card 3 rotates the axes.For all other values of AOPT, the material axes will be
+      switched as specified by MACF, but no BETA rotation will be performed"
   - name: XP
     type: F
     width: 10
-    default: '0.0'
+    position: 20
+    default: none
+    desc: Define coordinates of point p for AOPT = 1 and 4.
   - name: YP
     type: F
     width: 10
-    default: '0.0'
+    position: 30
+    default: none
+    desc: Define coordinates of point p for AOPT = 1 and 4.
   - name: ZP
     type: F
     width: 10
-    default: '0.0'
+    position: 40
+    default: none
+    desc: Define coordinates of point p for AOPT = 1 and 4.
   - name: A1
     type: F
     width: 10
-    default: '0.0'
+    position: 50
+    default: none
+    desc: Component of vector a for AOPT = 2.
   - name: A2
     type: F
     width: 10
-    default: '0.0'
+    position: 60
+    default: none
+    desc: Component of vector a for AOPT = 2.
   - name: A3
     type: F
     width: 10
-    default: '0.0'
+    position: 70
+    default: none
+    desc: Component of vector a for AOPT = 2.
 - card: '3'
   fields:
   - name: V1
     type: F
     width: 10
-    default: '0.0'
+    position: 0
+    default: none
+    desc: Define components of vector v for AOPT = 3 and 4..
   - name: V2
     type: F
     width: 10
-    default: '0.0'
+    position: 10
+    default: none
+    desc: Define components of vector v for AOPT = 3 and 4..
   - name: V3
     type: F
     width: 10
-    default: '0.0'
+    position: 20
+    default: none
+    desc: Define components of vector v for AOPT = 3 and 4..
   - name: D1
     type: F
     width: 10
-    default: '0.0'
+    position: 30
+    default: none
+    desc: Component of vector d for AOPT = 2.
   - name: D2
     type: F
     width: 10
-    default: '0.0'
+    position: 40
+    default: none
+    desc: Component of vector d for AOPT = 2.
   - name: D3
     type: F
     width: 10
-    default: '0.0'
+    position: 50
+    default: none
+    desc: Component of vector d for AOPT = 2.
   - name: BETA
     type: F
     width: 10
-    default: '0.0'
-    desc: Material angle in degrees for AOPT = 3, may be overwritten on the element card, see *ELEMENT_(T)SHELL_BETA or *ELEMENT_SOLID_ORTHO.
-- card: '5'
-  fields:
-  - name: ROF
-    type: F
-    width: 10
-    default: '0.0'
-    desc: Mass density of fiber
-  - name: EL
-    type: F
-    width: 10
-    default: '0.0'
-    desc: EL, Young's modulus of fiber – longitudinal direction.
-  - name: ET
-    type: F
-    width: 10
-    default: '0.0'
-    desc: ET, Young's modulus of fiber – transverse direction.
-  - name: GLT
-    type: F
-    width: 10
-    default: '0.0'
-    desc: GLT, Shear modulus LT
-  - name: PRTL
-    type: F
-    width: 10
-    default: '0.0'
-    desc: ʋTL, Poisson's ratio TL
-  - name: PRTT
-    type: F
-    width: 10
-    default: '0.0'
-    desc: ʋTT, Poisson's ratio TT
-- card: '6'
-  fields:
-  - name: XT
-    type: F
-    width: 10
-    default: '0.0'
-    desc: Fiber tensile strength – longitudinal direction.
-  - name: SLIMXT
-    type: F
-    width: 10
-    default: '0.0'
-    desc: Factor to determine the minimum stress limit in the fiber after stress maximum (fiber tension)
-  - name: NCYRED
-    type: F
-    width: 10
-    default: '10'
-    desc: Number of cycles for stress reduction from maximum to minimum (fiber tension) Parameter for matrix material
-- card: '7'
-  fields:
-  - name: ROM
-    type: F
-    width: 10
-    default: '0.0'
-    desc: Mass density of matrix. E Young's modulus of matrix.
-  - name: E
-    type: F
-    width: 10
-    default: '0.0'
-  - name: PR
-    type: F
-    width: 10
-    default: '0.0'
-    desc: Poisson's ratio of matrix.
+    position: 60
+    default: none
+    desc: "Material angle in degrees for AOPT = 3, may be overwritten on the element card, see\n\t*ELEMENT_(T)SHELL_BETA
+      or *ELEMENT_SOLID_ORTHO.."
 - card: '4'
   fields:
   - name: FVF
     type: F
     width: 10
-    default: '0.0'
-    desc: 'Fiber-Volume-Fraction GT.0: Fiber-Volume-Fraction LT.0: |FVF| Fiber-Mass-Fraction'
+    position: 0
+    default: none
+    desc: "Fiber-Volume-Fraction\n\tGT.0: Fiber-Volume-Fraction\n\tLT.0: |FVF| Fiber-Mass-Fraction."
+  - name: UNUSED
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: .
   - name: FL
     type: F
     width: 10
-    default: '0.0'
-    desc: Fiber length - if FD = 1 then FL = aspect ratio (may be overwritten by *INITIAL_STRESS_(T)SHELL/SOLID)
+    position: 20
+    default: none
+    desc: Fiber length - if FD = 1 then FL = aspect ratio (may be overwritten by *INITIAL_STRESS_(T)SHELL/SOLID).
   - name: FD
     type: F
     width: 10
+    position: 30
     default: '1.0'
-    desc: Fiber diameter
+    desc: Fiber diameter (may be overwritten by *INITIAL_STRESS_(T)SHELL/SOLID).
+  - name: UNUSED
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: .
   - name: A11
     type: F
     width: 10
+    position: 50
     default: '1.0'
-    desc: Value of first principal fiber orientation (may be overwritten by *INITIAL_STRESS_(T)SHELL/SOLID).
+    desc: Value of first principal fiber orientation (may be overwritten by *INITIAL_STRESS_(T)SHELL/SOLID)..
   - name: A22
     type: F
     width: 10
-    default: '0.0'
+    position: 60
+    default: none
     desc: Value of second principal fiber orientation (may be overwritten by *INITIAL_STRESS_(T)SHELL/SOLID).
+- card: '5'
+  fields:
+  - name: ROF
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Mass density of fiber.
+  - name: EL
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: EL, Young's modulus of fiber – longitudinal direction.
+  - name: ET
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: ET, Young's modulus of fiber – transverse direction..
+  - name: GLT
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: GLT, Shear modulus LT.
+  - name: PRTL
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: TL, Poisson's ratio TL.
+  - name: PRTT
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: TT, Poisson's ratio TT
+- card: '6'
+  fields:
+  - name: XT
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Fiber tensile strength – longitudinal direction.
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: .
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Component of vector v for AOPT = 3.
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Component of vector d for AOPT = 2.
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: .
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Component of vector d for AOPT = 2.
+  - name: SLIMXT
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Factor to determine the minimum stress limit in the fiber after stress maximum (fiber tension).
+  - name: NCYRED
+    type: F
+    width: 10
+    position: 70
+    default: '10.0'
+    desc: Number of cycles for stress reduction from maximum to minimum (fiber tension).
+- card: '7'
+  fields:
+  - name: ROM
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Mass density of matrix..
+  - name: E
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Young's modulus of matrix.
+  - name: PR
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Poisson's ratio of matrix.
 - card: '8'
   fields:
   - name: SIGYT
     type: F
     width: 10
-    default: '0.0'
-    desc: Yield stress of matrix in tension
+    position: 0
+    default: none
+    desc: Yield stress of matrix in tension.
   - name: ETANT
     type: F
     width: 10
-    default: '0.0'
+    position: 10
+    default: none
     desc: Tangent modulus of matrix in tension, ignore if (LCST.GT.0.) is defined.
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Component of vector v for AOPT = 3.
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Component of vector d for AOPT = 2.
   - name: EPS0
     type: F
     width: 10
-    default: '0.0'
-    desc: Quasi-static threshold strain rate (Johnson-Cook model) for bilinear hardening C Johnson-Cook constant for bi-linear
-      hardening
+    position: 40
+    default: none
+    desc: Quasi-static threshold strain rate (Johnson-Cook model) for bi-linear hardening.
   - name: C
     type: F
     width: 10
-    default: '0.0'
+    position: 50
+    default: none
+    desc: Johnson-Cook constant for bi-linear hardening.
 - card: '9'
   fields:
   - name: LCIDT
-    type: F
+    type: I
     width: 10
-    default: '0'
-    desc: Load curve ID or Table ID for defining effective stress versus effective plastic strain in tension of matrix material
-      (Table to include strain-rate effects, viscoplastic formulation)
+    position: 0
+    default: none
+    desc: "Load curve ID or Table ID for defining effective stress versus\n\teffective plastic strain
+      in tension of matrix material (Table to include strain-rate effects, viscoplastic formulation)."
+    link: '*DEFINE_CURVE'
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: .
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Component of vector v for AOPT = 3.
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Component of vector d for AOPT = 2.
   - name: LCDI
-    type: F
+    type: I
     width: 10
-    default: '0'
-    desc: 'Damage initiation parameter (ductile) shells: Load curve ID representing plastic strain at onset of damage as function
-      of stress triaxiality. or Table ID representing plastic strain at onset of damage as function of stress triaxiality
-      and plastic strain rate. solids: Load curve ID representing plastic strain at onset of damage as function of stress
-      triaxiality. or Table ID representing plastic strain at onset of damage as function of stress triaxiality and lode angle.
-      or Table3D ID representing plastic strain at onset of damage as function of stress triaxiality, lode angle and plastic
-      strain rate.'
+    position: 40
+    default: none
+    desc: "Damage initiation parameter (ductile) shells:\n Load curve ID representing plastic strain at
+      onset of damage as function of stress triaxiality.\n\t\tor Table ID representing plastic strain
+      at onset of damage as function of stress triaxiality and plastic strain rate.\nsolids: Load curve
+      ID representing plastic strain at onset of damage as function of stress triaxiality.\n\t\tor Table
+      ID representing plastic strain at onset of damage as function of stress triaxiality and lode angle.\n\t\tor
+      Table3D ID representing plastic strain at onset of damage as\n\t\tfunction of stress triaxiality,
+      lode angle and plastic strain rate.."
+    link: '*DEFINE_CURVE'
   - name: UPF
+    type: F/I
+    width: 10
+    position: 50
+    default: none
+    desc: "Damage evolution parameter\n\tGT.0.0: plastic displacement at failure, \U0001D462\U0001D453\t\U0001D45D\n\tLT.0.0:
+      |UPF| is a table ID for \U0001D462\U0001D453 \U0001D45D as a function of triaxiality and\tdamage."
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: .
+  - name: NCYRED2
     type: F
     width: 10
-    default: '0.0'
-    desc: 'Damage evolution parameter GT.0.0: plastic displacement at failure, uf p LT.0.0: |UPF| is a table ID for uf p as
-      a function of triaxiality and damage Output:'
+    position: 70
+    default: '1.0'
+    desc: 'In case of matrix failure (IFAILM.eq.1 or 11):
+
+      Number of cycles for stress reduction of fiber stresses until the integration point will be marked
+      as failed.'
+remarks: ''
 related:
 - '*DATABASE_EXTENT_BINARY'
+- '*DEFINE'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_CURVE'
+- '*ELEMENT_'
 - '*ELEMENT_SOLID_ORTHO'
 - '*INITIAL_STRESS'
+- '*INITIAL_STRESS_'
 - '*MAT_002'
 - '*MAT_4A_MICROMEC'
+- '*MAT_ADD_DAMAGE_DIEM'
 - '*MAT_ADD_EROSION'
-notes: ''

@@ -1,46 +1,42 @@
 keyword: '*INITIAL_FOAM_REFERENCE_GEOMETRY'
 category: INITIAL
-pages:
-- 2566
-- 2567
-purpose: 'The reference configuration allows stresses to be initialized (via REF in *MAT) for the following hyperelastic material
-  models: 2, 5, 7, 21, 23, 27, 31, 38, 57, 73, 77, 83, 132, 179, 181, 183, and 189. Supported solid elements are the constant
-  stress hexahedron (#1), the fully integrated S/R hexahedron (#2), the tetrahedron (#10), and the pentahedron (#15). To use
-  this option, the geometry of the foam material is defined in a deformed configuration. The stresses in the low density foam
-  then depend only on the deformation gradient matrix Fij: Fij= ∂xi ∂Xj'
+source: pydyna+manual
+purpose: 'The reference configuration allows stresses to be initialized (via REF in *MAT) for the following
+  hyperelastic material models: 2, 5, 7, 21, 23, 27, 31, 38, 57, 73, 77, 83, 132, 179, 181, 183, and 189.
+  Supported solid elements are the constant stress hexahedron (#1), the fully integrated S/R hexahedron
+  (#2), the tetrahedron (#10), and the pentahedron (#15). To use this option, the geometry of the foam
+  material is defined in a deformed configuration. The stresses in the low density foam then depend only
+  on the deformation gradient matrix Fij: Fij= ∂xi ∂Xj'
 cards:
 - card: '1'
-  repeat: true
-  fields:
-  - name: NDTRRG
-    type: I
-    width: 10
-    default: '0'
-    desc: Number of time steps taken for an element to restore its reference geometry. Definition of NDTRRG allows an element
-      to ramp up to its reference shape in NDTRRG time steps. Currently LS-Dyna uses only one value of NDTRRG and applies
-      it to all foam materials with reference geometries. If more than one NDTRRG is defined, the one defined last will be
-      used.
-- card: '2'
   fields:
   - name: NID
     type: I
-    width: 10
+    width: 8
+    position: 0
     default: none
-    desc: Node number X x-coordinate in reference configuration Y y-coordinate in reference configuration Z z-coordinate in
-      reference configuration
+    desc: Node ID.
+    link: '*NODE'
   - name: X
     type: F
-    width: 10
-    default: '0.'
+    width: 16
+    position: 8
+    default: '0.0'
+    desc: x-coordinate.
   - name: Y
     type: F
-    width: 10
-    default: '0.'
+    width: 16
+    position: 24
+    default: '0.0'
+    desc: y-coordinate.
   - name: Z
     type: F
-    width: 10
-    default: '0.'
+    width: 16
+    position: 40
+    default: '0.0'
+    desc: z-coordinate.
+remarks: ''
 related:
 - '*INITIAL'
 - '*MAT'
-notes: ''
+- '*NODE'

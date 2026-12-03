@@ -1,66 +1,96 @@
 keyword: '*MAT_008'
 category: MAT
-pages:
-- 221
-- 223
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
-    desc: Mass density D Detonation velocity
+    position: 10
+    default: none
+    desc: Mass density.
   - name: D
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Detonation velocity.
   - name: PCJ
     type: F
     width: 10
-    desc: Chapman-Jouget pressure
+    position: 30
+    default: none
+    desc: Chapman-Jouget pressure.
   - name: BETA
     type: F
     width: 10
-    desc: 'Beta burn flag (see remarks below): EQ.0.0: beta and programmed burn EQ.1.0: beta burn only EQ.2.0: programmed
-      burn only K Bulk modulus (BETA = 2.0 only) G Shear modulus (BETA = 2.0 only)'
+    position: 40
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    - '2.0'
+    desc: 'Beta burn flag, BETA:
+
+      EQ.0.0: beta + programmed burn (default),
+
+      EQ.1.0: beta burn only,
+
+      EQ.2.0: programmed burn only.'
   - name: K
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Bulk modulus (BETA=2.0 only).
   - name: G
     type: F
     width: 10
+    position: 60
+    default: none
+    desc: Shear modulus (BETA=2.0 only).
   - name: SIGY
     type: F
     width: 10
-    desc: σy, yield stress (BETA = 2.0 only)
-remarks: 'Burn fractions, F, which multiply the equations of states for high explosives, control the release of chemical energy
-  for simulating detonations. At any time, the pressure in a high explosive element is given by: p= Fpeos(V, E) , where peos
-  is the pressure from the equation of state (either types 2, 3, or 14), V is the relative volume, and E is the internal energy
-  density per unit initial volume. In the initialization phase, a lighting time, tl, is computed for each element by dividing
-  the distance from the detonation point to the center of the element by the detonation velocity, D. If multiple detonation
-  points are defined, the closest detonation point determines tl. The burn fraction F is taken as the maximum, F= max(F1,
-  F2) , where F1 = ⎩{⎨ {⎧2 (t−tl)DAemax 3ve if t > tl 0 if t ≤ tl F2 = β= 1 −V 1 −VCJ where VCJ is the Chapman-Jouguet relative
-  volume and t is current time. If F exceeds 1, it is reset to 1. This calculation of the burn fraction usually requires several
-  time steps for F to reach unity, thereby spreading the burn front over several elements. After reaching unity, F is held
-  constant. This burn fraction calculation is based on work by Wilkins [1964] and is also discussed by Giroux [1973]. If the
-  beta burn option is used, BETA = 1.0, any volumetric compression will cause detonation and F= F2 . F1 is not computed. BETA
-  = 1 does not allow for the initialization of the lighting time. If the programmed burn is used, BETA = 2.0, the undetonated
-  high explosive material will behave as an elastic perfectly plastic material if the bulk modulus, shear modulus, and yield
-  stress are defined. Therefore, with this option the explosive material can compress without causing detonation. The location
-  and time of detonation is controlled by *INITIAL_DETONATION. As an option, the high explosive material can behave as an
-  elastic perfectly-plastic solid prior to detonation. In this case we update the stress tensor, to an elastic trial stress,
-  ∗ sij n+1, ∗sij n+1 = sij n+ sipΩpj+ sjpΩpi+ 2Gε′̇ ijdt where G is the shear modulus, and ε′̇ ij is the deviatoric strain
-  rate. The von Mises yield condition is given by: φ= J2 − σy 2 3 , where the second stress invariant, J2, is defined in terms
-  of the deviatoric stress components as J2 = 1 2 sijsij and the yield stress is σy. If yielding has occurred, namely, φ>
-  0, the deviatoric trial stress is scaled to obtain the final deviatoric stress at time n+ 1: sij n+1 = σy √3J2 ∗sij n+1
-  If φ≤0, then sij n+1 =∗sij n+1 Before detonation, pressure is given by the expression pn+1 = Κ ( 1 Vn+1 −1) , where K is
-  the bulk modulus. Once the explosive material detonates: sij n+1 = 0 , and the material behaves like a gas.'
+    position: 70
+    default: none
+    desc: Yield stress (BETA=2.0 only).
+remarks: 'Burn fractions, F, which multiply the equations of states for high explosives, control the release
+  of chemical energy for simulating detonations. At any time, the pressure in a high explosive element
+  is given by: p= Fpeos(V, E) , where peos is the pressure from the equation of state (either types 2,
+  3, or 14), V is the relative volume, and E is the internal energy density per unit initial volume. In
+  the initialization phase, a lighting time, tl, is computed for each element by dividing the distance
+  from the detonation point to the center of the element by the detonation velocity, D. If multiple detonation
+  points are defined, the closest detonation point determines tl. The burn fraction F is taken as the
+  maximum, F= max(F1, F2) , where F1 = ⎩{⎨ {⎧2 (t−tl)DAemax 3ve if t > tl 0 if t ≤ tl F2 = β= 1 −V 1 −VCJ
+  where VCJ is the Chapman-Jouguet relative volume and t is current time. If F exceeds 1, it is reset
+  to 1. This calculation of the burn fraction usually requires several time steps for F to reach unity,
+  thereby spreading the burn front over several elements. After reaching unity, F is held constant. This
+  burn fraction calculation is based on work by Wilkins [1964] and is also discussed by Giroux [1973].
+  If the beta burn option is used, BETA = 1.0, any volumetric compression will cause detonation and F=
+  F2 . F1 is not computed. BETA = 1 does not allow for the initialization of the lighting time. If the
+  programmed burn is used, BETA = 2.0, the undetonated high explosive material will behave as an elastic
+  perfectly plastic material if the bulk modulus, shear modulus, and yield stress are defined. Therefore,
+  with this option the explosive material can compress without causing detonation. The location and time
+  of detonation is controlled by *INITIAL_DETONATION. As an option, the high explosive material can behave
+  as an elastic perfectly-plastic solid prior to detonation. In this case we update the stress tensor,
+  to an elastic trial stress, ∗ sij n+1, ∗sij n+1 = sij n+ sipΩpj+ sjpΩpi+ 2Gε′̇ ijdt where G is the shear
+  modulus, and ε′̇ ij is the deviatoric strain rate. The von Mises yield condition is given by: φ= J2
+  − σy 2 3 , where the second stress invariant, J2, is defined in terms of the deviatoric stress components
+  as J2 = 1 2 sijsij and the yield stress is σy. If yielding has occurred, namely, φ> 0, the deviatoric
+  trial stress is scaled to obtain the final deviatoric stress at time n+ 1: sij n+1 = σy √3J2 ∗sij n+1
+  If φ≤0, then sij n+1 =∗sij n+1 Before detonation, pressure is given by the expression pn+1 = Κ ( 1 Vn+1
+  −1) , where K is the bulk modulus. Once the explosive material detonates: sij n+1 = 0 , and the material
+  behaves like a gas.'
 related:
 - '*INITIAL_DETONATION'
 - '*MAT_HIGH_EXPLOSIVE_BURN'
 - '*PART'
-notes: ''

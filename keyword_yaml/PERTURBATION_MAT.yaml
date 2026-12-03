@@ -1,147 +1,234 @@
 keyword: '*PERTURBATION_MAT'
 category: PERTURBATION
-pages:
-- 3012
-- 3022
-purpose: Define a perturbation (stochastic field) over the whole model or a portion of the model, typically to trigger an
-  instability. The NODE option modifies the threedimensional coordinates for the whole model or a node set. For the SHELL_THICK-
-  NESS option, the shell thicknesses are perturbed for the whole model or a shell set. The MAT option perturbs a material
-  parameter value for all the elements associated with that material.
+source: pydyna+manual
+purpose: Define a perturbation (stochastic field) over the whole model or a portion of the model, typically
+  to trigger an instability. The NODE option modifies the threedimensional coordinates for the whole model
+  or a node set. For the SHELL_THICK- NESS option, the shell thicknesses are perturbed for the whole model
+  or a shell set. The MAT option perturbs a material parameter value for all the elements associated with
+  that material.
 cards:
-- card: 1a
+- card: '1'
   fields:
   - name: TYPE
     type: I
     width: 10
+    position: 0
     default: '1'
-    desc: 'Type of perturbation: EQ.1: Harmonic Field (see Remark 3) EQ.2: Fade out all perturbations at this element set
-      (see Remark 4) EQ.3: Read perturbations from a file EQ.4: Spectral field EQ.8: Random value from uniform distribution'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    desc: "Type of perturbation.\nEQ.1:\tHarmonic Field (see Remark 3)\nEQ.2:unused \nEQ.3:\tRead perturbations
+      from a file\nEQ.4 : Spectral field"
   - name: PID
     type: I
     width: 10
+    position: 10
     default: '0'
     desc: Part ID.
+    link: '*PART'
   - name: SCL
     type: F
     width: 10
+    position: 20
     default: '1.0'
-    desc: Scale factor
+    desc: Scale factor.
   - name: CMP
     type: I
     width: 10
-    default: '5'
-    desc: 'Component as given below: EQ.1: x coordinate EQ.2: y coordinate EQ.3: z coordinate EQ.4: x and y coordinates EQ.5:
-      y and z coordinates EQ.6: z and x coordinates EQ.7: x, y, and z coordinates'
+    position: 30
+    default: none
+    desc: Component.
   - name: ICOORD
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: 'Coordinate system to use (see Remarks 7, 8 and 9): EQ.0: Global Cartesian EQ.1: Cartesian EQ.2: Cylindrical (computed
-      and applied) EQ.3: Spherical (computed and applied) EQ.-2: Computed in cartesian but applied in cylindrical EQ.-3: Computed
-      in cartesian but applied in spherical'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '-2'
+    - '-3'
+    desc: "Coordinate system to use; \nEQ.0: Global Cartesian\nEQ.1: Cartesian\nEQ.2: Cylindrical (computed
+      and applied)\nEQ.3: Spherical (computed and applied)\nEQ.-2: Computed in cartesian but applied in
+      cylindrical\nEQ.-3  Computed in cartesian but applied in spherical."
   - name: CID
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: Coordinate system ID; see *DEFINE_COORDINATE_NODES.
-- card: 2a
+    desc: Coordinate system ID,see *DEFINE_‌COORDINATE_‌NODES.
+    link: '*DEFINE_COORDINATE_SYSTEM'
+- card: '2'
   fields:
   - name: AMPL
     type: F
     width: 10
+    position: 0
     default: '1.0'
-    desc: Amplitude of the harmonic perturbation
+    desc: Amplitude of the harmonic perturbation.
   - name: XWL
     type: F
     width: 10
+    position: 10
     default: '0.0'
-    desc: x wavelength of the harmonic field
+    desc: x wavelength of the harmonic field.
   - name: XOFF
     type: F
     width: 10
+    position: 20
     default: '0.0'
-    desc: x offset of harmonic field
+    desc: x offset of harmonic field.
   - name: YWL
     type: F
     width: 10
+    position: 30
     default: '0.0'
-    desc: y wavelength of the harmonic field
+    desc: y wavelength of the harmonic field.
   - name: YOFF
     type: F
     width: 10
+    position: 40
     default: '0.0'
-    desc: y offset of harmonic field
+    desc: y offset of harmonic field.
   - name: ZWL
     type: F
     width: 10
+    position: 50
     default: '0.0'
-    desc: z wavelength of the harmonic field
+    desc: z wavelength of the harmonic field.
   - name: ZOFF
     type: F
     width: 10
+    position: 60
     default: '0.0'
-    desc: z offset of harmonic field
-- card: 2b
+    desc: z offset of harmonic field.
+- card: '3'
   fields:
   - name: FADE
     type: F
     width: 10
+    position: 0
     default: '1.0'
-    desc: Parameter controlling the distance over which faded perturbations are faded (material perturbations are not faded).
-- card: 2c
+    desc: Distance over which all *PERTURBATION_NODE are faded to zero.
+- card: '4'
   fields:
   - name: FNAME
     type: A
-    width: 10
-    desc: Name of file containing the perturbation definitions Spectral Field Perturbation Card (TYPE = 4). Card format 2
-      for TYPE = 4 (fade field).
-- card: 2d
+    width: 80
+    position: 0
+    default: none
+    desc: Name of file containing the perturbation definitions.
+- card: '5'
   fields:
   - name: CSTYPE
     type: I
     width: 10
-    default: none
-    desc: 'Correlation structure: EQ.1: 3D isotropic. The x, y and z correlations are described using one correlation function.
-      Define CFC1. EQ.2: 3D product. The x, y and z correlations are described using a correlation function each. Define CFC1,
-      CFC2 and CFC3. EQ.3: 2D isotropic. A correlation function describes the x correlation while the yz isotropic relationship
-      is described using another correlation function. Define CFC1 and CFC2. EQ.4: 2D isotropic. The xz isotropic relationship
-      is described using a correlation function, while another correlation function describes the y correlation while. Define
-      CFC1 and CFC2. EQ.5: 2D isotropic. The xy isotropic relationship is described using a correlation function, while another
-      correlation function describes the z correlation while. Define CFC1 and CFC2. EQ.6: 3D elliptic. Define CSE1, CSE2 and
-      CFC1. EQ.7: 2D elliptic. A correlation function describes the x correlation while the yz elliptic relationship is described
-      using another correlation function. Define CSE1 and CFC1. EQ.8: 2D elliptic. A correlation function describes the y
-      correlation while the zx elliptic relationship is described using another correlation function. Define CSE1 and CFC1.
-      EQ.9: 2D elliptic. The xy elliptic relationship is described using'
+    position: 0
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    - '9'
+    desc: "Correlation structure:\n    EQ.1: 3D isotropic. The X, Y and Z correlations are described using
+      one correlation function.\n    EQ.2: 3D product. The X, Y and Z correlations are described using
+      a correlation function each.\n    EQ.3: 2D isotropic. A correlation function describes the X correlation
+      while the YZ isotropic relationship is described using another correlation function.\n    EQ.4:
+      2D isotropic. A correlation function describes the Y correlation while the XZ isotropic relationship
+      is described using another correlation function.\n    EQ.5: 2D isotropic. A correlation function
+      describes the Z correlation while the XY isotropic relationship is described using another correlation
+      function.\n    EQ.6: 3D elliptic. Define CSE1 and CSE2.\n    EQ.7: 2D elliptic. A correlation function
+      describes the X correlation while the YZ elliptic relationship is described using another correlation
+      function.\n    EQ.8: 2D elliptic. A correlation function describes the Y correlation while the ZX
+      elliptic relationship is described using another correlation function.\n    EQ.9: 2D elliptic. A
+      correlation function describes the Z correlation while the XY elliptic relationship is described
+      using another correlation function."
   - name: ELLIP1
     type: F
     width: 10
-    default: '1.0'
-    desc: Elliptic constant for 2D and 3D elliptic fields
+    position: 10
+    default: '0.0'
+    desc: Elliptic constant for 2D and 3D elliptic fields.
   - name: ELLIP2
     type: F
     width: 10
-    default: '1.0'
-    desc: Elliptic constant for 3D elliptic field
+    position: 20
+    default: '0.0'
+    desc: Elliptic constant for 3D elliptic field.
   - name: RND
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: 'Seed for random number generator. EQ.0: LS-DYNA will generate a random seed GT.0: Value to be used as seed'
-- card: 2e
+    desc: 'Seed for random number generator.
+
+      EQ.0: LS-DYNA will generate a random seed
+
+      GT.0: Value to be used as seed.'
+- card: '6'
   fields:
-  - name: AMPL
+  - name: CFTYPE
+    type: I
+    width: 10
+    position: 0
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    desc: "Correlation function\n    EQ.1: Gaussian\n    EQ.2: Exponential\n    EQ.3: Exponential Cosine\n
+      \   EQ.4: Rational\n    EQ.5: Linear."
+  - name: CFC1
     type: F
     width: 10
+    position: 10
     default: '1.0'
-    desc: Amplitude of the harmonic perturbation
+    desc: Correlation function constant 1.
+  - name: CFC2
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: Correlation function constant 2.
+  - name: CFC3
+    type: F
+    width: 10
+    position: 30
+    default: '1.0'
+    desc: Correlation function constant 3.
+- card: '7'
+  fields:
+  - name: AMPL
+    type: I
+    width: 10
+    position: 0
+    default: '1.0'
+    desc: Amplitude of the random perturbation.
   - name: DTYPE
     type: F
     width: 10
+    position: 10
     default: '0.0'
+    desc: "Distribution type:\nEQ.0.0:\tUniform distribution between SCL×[0,AMPL]\nEQ.1.0 : Uniform distribution
+      between SCL×[-AMPL ,AMPL]"
+remarks: ''
 related:
+- '*DEFINE_'
 - '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
 - '*DEFINE_STOCHAS'
 - '*MAT_238'
 - '*MAT_PERT_PIECEWISE'
-- '*PERTURBATION_MAT'
-notes: ''
+- '*PART'
+- '*PERTURBATION_NODE'

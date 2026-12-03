@@ -1,69 +1,89 @@
 keyword: '*EOS_002'
 category: EOS
-pages:
-- 21
-- 25
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: EOSID
-    type: A
+    type: I
     width: 10
-    desc: Equation of state ID. A unique number or label must be specified (see *PART). A A, see Remarks. B B, see Remarks.
+    position: 0
+    default: none
+    desc: Equation of state ID.
   - name: A
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Equation of state coefficient, A.
   - name: B
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Equation of state coefficient, B.
   - name: R1
     type: F
     width: 10
-    desc: R1, see Remarks.
+    position: 30
+    default: none
+    desc: Equation of state coefficient, R1.
   - name: R2
     type: F
     width: 10
-    desc: R2, see Remarks.
+    position: 40
+    default: none
+    desc: Equation of state coefficient, R2.
   - name: OMEG
     type: F
     width: 10
-    desc: ω, see Remarks.
+    position: 50
+    default: none
+    desc: Equation of state coefficient, w.
   - name: E0
     type: F
     width: 10
-    desc: Detonation energy per unit volume and initial value for E. See Remarks.
+    position: 60
+    default: none
+    desc: Detonation energy per unit volume and initial value for E. See equation in Remarks.
   - name: VO
     type: F
     width: 10
-remarks: 1. Equation of State. The JWL equation of state defines the pressure as p= A(1 −ω R1V) e−R1V+ B(1 −ω R2V) e−R2V+
-  ωE V, and is usually used for detonation products of high explosives. A, B, and E0 have units of pressure. R1, R2, OMEG,
-  and V0 are dimensionless. It is recommended that a unit system of gram, centimeter, microsecond be used when a model includes
-  high explosive(s). In this consistent unit system, pressure is in Mbar. 2. Afterburn. The AFTERBURN option allows the addition
-  of afterburn energy Q to the calculation of pressure by replacing E in the above equation with (E+ Q), that is, the last
-  term on the right-hand side becomes ω(E+ Q) V The simple afterburn option adds the energy at a constant rate (OPT = 1) or
-  a linearly-increasing rate (OPT = 2) between times T1 and T2 such that the total energy added per unit volume at time T2
-  is the specified energy QT. For the Miller's extension model (OPT = 3), the afterburn energy is added using a time-dependent
-  growth term dλ dt= a(1 −λ)mpn, Q= λQ0 . Here, m, n, and λ are dimensionless, with λ a positive fraction less than 1.0. The
-  parameter a has units consistent with this growth equation, and Q0 has units of pressure. The values for Q0, a, m, n published
-  by Miller and Guirguis (1993) are calibrated in the units of g, cm, μs, with the consistent pressure unit of Mbar, though
-  in principle any consistent set of units may be used for calibration. The factors CONM, CONL, and CONT convert the unit
-  system of the model being analyzed to the calibration unit system in which the Miller's extension parameters are specified,
-  such that a mass value in model units may be multiplied by CONM to obtain the corresponding value in calibration units.
-  These conversion factors allow consistent evaluation of the growth equation in the calibrated units. For user convenience,
-  predefined conversion factors are provided for converting various choices for the model units system to the calibration
-  unit system used by Miller and Guirguis. 3. History Variables. When this equation of state is used with *MAT_HIGH_EX- PLOSIVE_BURN
-  in which the variable BETA is set to 0 or 2, the absolute value of the history variable labeled as "effective plastic strain"
-  is the explosive lighting time. This lighting time takes into account shadowing if invoked (see *CONTROL_EXPLOSIVE_SHADOW).
-  There are four additional history variables for the JWL equation of state. Those history variables are internal energy,
-  bulk viscosity in units of pressure, volume, and burn fraction, respectively. To output the history variables, set the variable
-  NEIPH in *DATABASE_EXTENT_BINARY. The AFTERBURN option introduces an additional 5th history variable that records the added
-  afterburn energy Q for simple afterburn (OPT = 1 or 2) but contains the growth term λ when using the Miller's extension
-  model (OPT = 3).
+    position: 70
+    default: none
+    desc: Initial realtive volume.
+remarks: 1. Equation of State. The JWL equation of state defines the pressure as p= A(1 −ω R1V) e−R1V+
+  B(1 −ω R2V) e−R2V+ ωE V, and is usually used for detonation products of high explosives. A, B, and E0
+  have units of pressure. R1, R2, OMEG, and V0 are dimensionless. It is recommended that a unit system
+  of gram, centimeter, microsecond be used when a model includes high explosive(s). In this consistent
+  unit system, pressure is in Mbar. 2. Afterburn. The AFTERBURN option allows the addition of afterburn
+  energy Q to the calculation of pressure by replacing E in the above equation with (E+ Q), that is, the
+  last term on the right-hand side becomes ω(E+ Q) V The simple afterburn option adds the energy at a
+  constant rate (OPT = 1) or a linearly-increasing rate (OPT = 2) between times T1 and T2 such that the
+  total energy added per unit volume at time T2 is the specified energy QT. For the Miller's extension
+  model (OPT = 3), the afterburn energy is added using a time-dependent growth term dλ dt= a(1 −λ)mpn,
+  Q= λQ0 . Here, m, n, and λ are dimensionless, with λ a positive fraction less than 1.0. The parameter
+  a has units consistent with this growth equation, and Q0 has units of pressure. The values for Q0, a,
+  m, n published by Miller and Guirguis (1993) are calibrated in the units of g, cm, μs, with the consistent
+  pressure unit of Mbar, though in principle any consistent set of units may be used for calibration.
+  The factors CONM, CONL, and CONT convert the unit system of the model being analyzed to the calibration
+  unit system in which the Miller's extension parameters are specified, such that a mass value in model
+  units may be multiplied by CONM to obtain the corresponding value in calibration units. These conversion
+  factors allow consistent evaluation of the growth equation in the calibrated units. For user convenience,
+  predefined conversion factors are provided for converting various choices for the model units system
+  to the calibration unit system used by Miller and Guirguis. 3. History Variables. When this equation
+  of state is used with *MAT_HIGH_EX- PLOSIVE_BURN in which the variable BETA is set to 0 or 2, the absolute
+  value of the history variable labeled as "effective plastic strain" is the explosive lighting time.
+  This lighting time takes into account shadowing if invoked (see *CONTROL_EXPLOSIVE_SHADOW). There are
+  four additional history variables for the JWL equation of state. Those history variables are internal
+  energy, bulk viscosity in units of pressure, volume, and burn fraction, respectively. To output the
+  history variables, set the variable NEIPH in *DATABASE_EXTENT_BINARY. The AFTERBURN option introduces
+  an additional 5th history variable that records the added afterburn energy Q for simple afterburn (OPT
+  = 1 or 2) but contains the growth term λ when using the Miller's extension model (OPT = 3).
 related:
 - '*CONTROL_EXPLOSIVE_SHADOW'
 - '*DATABASE_EXTENT_BINARY'
 - '*EOS_JWL'
 - '*MAT_HIGH_EX'
 - '*PART'
-notes: ''

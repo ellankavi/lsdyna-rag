@@ -1,28 +1,32 @@
 keyword: '*INTERFACE_LINKING_EDGE'
 category: INTERFACE
-pages:
-- 2753
-- 2753
-purpose: Link a series of nodes to an interface in an existing interface force file. The interface file is specified using
-  *INTERFACE_LINKING_FILE or by including "L=filename" on the execution line.
+source: pydyna+manual
+purpose: Link a series of nodes to an interface in an existing interface force file. The interface file
+  is specified using *INTERFACE_LINKING_FILE or by including "L=filename" on the execution line.
 cards:
 - card: '1'
   fields:
   - name: NSID
     type: I
     width: 10
-    desc: Node set ID to be moved by interface file.
+    position: 0
+    default: none
+    desc: Node set ID to be moved by interface file, see also *SET_NODE.
+    link: '*SET_NODE'
   - name: IFID
     type: I
     width: 10
+    position: 10
+    default: none
     desc: Interface ID in interface file.
-remarks: The set of nodes defined will be constrained to follow the movement of the interface IFID, which should correspond
-  to a curve output on a previous analysis via *INTER- FACE_COMPONENT_NODE. The order of the nodes in the first analysis is
-  important. The nodes, in the order specified in the first analysis, represent a curve. Each node in set NSID will be tied
-  to the point on the curve nearest to its initial position, and then will be constrained to follow that point on the curve
-  for the duration of the analysis. This option is intended to be used with beam or shell elements, as both translational
-  and rotational degrees of freedom are constrained.
+remarks: The set of nodes defined will be constrained to follow the movement of the interface IFID, which
+  should correspond to a curve output on a previous analysis via *INTER- FACE_COMPONENT_NODE. The order
+  of the nodes in the first analysis is important. The nodes, in the order specified in the first analysis,
+  represent a curve. Each node in set NSID will be tied to the point on the curve nearest to its initial
+  position, and then will be constrained to follow that point on the curve for the duration of the analysis.
+  This option is intended to be used with beam or shell elements, as both translational and rotational
+  degrees of freedom are constrained.
 related:
 - '*INTER'
 - '*INTERFACE_LINKING_FILE'
-notes: ''
+- '*SET_NODE'

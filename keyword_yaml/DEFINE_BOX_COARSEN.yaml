@@ -1,98 +1,68 @@
 keyword: '*DEFINE_BOX_COARSEN'
 category: DEFINE
-pages:
-- 1871
-- 1873
-purpose: Define a specific box-shaped volume indicating elements which are protected from mesh coarsening. See also *CONTROL_COARSEN.
+source: pydyna+manual
+purpose: Define a specific box-shaped volume indicating elements which are protected from mesh coarsening.
+  See also *CONTROL_COARSEN.
 cards:
 - card: '1'
   fields:
   - name: BOXID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Box ID. Define unique numbers.
+    desc: Box ID. A unique number must be defined.
   - name: XMN
     type: F
     width: 10
+    position: 10
     default: '0.0'
-    desc: Minimum x-coordinate. Define in the local coordinate system if the option LOCAL is active.
+    desc: Minimum x-coordinate.
   - name: XMX
     type: F
     width: 10
+    position: 20
     default: '0.0'
-    desc: Maximum x-coordinate. Define in the local coordinate system if the option LOCAL is active.
+    desc: Maximum x-coordinate.
   - name: YMN
     type: F
     width: 10
+    position: 30
     default: '0.0'
-    desc: Minimum y-coordinate. Define in the local coordinate system if the option LOCAL is active.
+    desc: Minimum y-coordinate.
   - name: YMX
     type: F
     width: 10
+    position: 40
     default: '0.0'
-    desc: Maximum y-coordinate. Define in the local coordinate system if the option LOCAL is active.
+    desc: Maximum y-coordinate.
   - name: ZMN
     type: F
     width: 10
+    position: 50
     default: '0.0'
-    desc: Minimum z-coordinate. Define in the local coordinate system if the option LOCAL is active.
+    desc: Minimum z-coordinate.
   - name: ZMX
     type: F
     width: 10
+    position: 60
     default: '0.0'
-    desc: Maximum z-coordinate. Define in the local coordinate system if the option LOCAL is active.
-- card: '2'
-  fields:
-  - name: XX
-    type: F
+    desc: Maximum z-coordinate.
+  - name: IFLAG
+    type: I
     width: 10
-    default: '0.0'
-    desc: X-coordinate on local x-axis. Origin lies at (0,0,0). Define if the LOCAL option is active.
-  - name: YX
-    type: F
-    width: 10
-    default: '0.0'
-    desc: Y-coordinate on local x-axis. Define if the LOCAL option is active.
-  - name: ZX
-    type: F
-    width: 10
-    default: '0.0'
-    desc: Z-coordinate on local x-axis. Define if the LOCAL option is active.
-  - name: XV
-    type: F
-    width: 10
-    default: '0.0'
-    desc: X-coordinate of local xy-vector. Define if the LOCAL option is active.
-  - name: YV
-    type: F
-    width: 10
-    default: '0.0'
-    desc: Y-coordinate of local xy-vector. Define if the LOCAL option is active.
-  - name: ZV
-    type: F
-    width: 10
-    default: '0.0'
-    desc: Z-coordinate of local xy-vector. Define if the LOCAL option is active.
-- card: '3'
-  fields:
-  - name: CX
-    type: F
-    width: 10
-    default: '0.0'
-    desc: X-global coordinate of offset vector to origin of local system. Define if the LOCAL option is active.
-  - name: CY
-    type: F
-    width: 10
-    default: '0.0'
-    desc: Y-global coordinate of offset vector to origin of local system. Define if the LOCAL option is active.
-  - name: CZ
-    type: F
-    width: 10
-    default: '0.0'
-    desc: Z-global coordinate of offset vector to origin of local system. Define if the LOCAL option is active.
-remarks: 1. Multiple Boxes. Many boxes may be defined. If an element is protected by any box then it may not be coarsened.
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag for protecting elements inside or outside of box:
+
+      EQ.0: Elements outside box can not be coarsened,
+
+      EQ.1: Elements inside box can not be coarsened.'
+remarks: 1. Multiple Boxes. Many boxes may be defined. If an element is protected by any box then it may
+  not be coarsened.
 related:
 - '*CONTROL_COARSEN'
 - '*DEFINE_BOX'
-notes: ''

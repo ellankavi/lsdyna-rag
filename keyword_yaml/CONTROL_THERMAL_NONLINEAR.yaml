@@ -1,52 +1,76 @@
 keyword: '*CONTROL_THERMAL_NONLINEAR'
 category: CONTROL
-pages:
-- 1681
-- 1682
-purpose: Set parameters for a nonlinear thermal or coupled structural/thermal analysis. The control card, *CONTROL_SOLUTION,
-  is also required.
+source: pydyna+manual
+purpose: Set parameters for a nonlinear thermal or coupled structural/thermal analysis. The control card,
+  *CONTROL_SOLUTION, is also required.
 cards:
 - card: '1'
   fields:
   - name: REFMAX
     type: I
     width: 10
+    position: 0
     default: '10'
-    desc: 'Maximum number of matrix reformations per time step. EQ.0: Set to 10 reformations.'
+    desc: Maximum number of matrix reformations per time step (default = 10)
   - name: TOL
     type: F
     width: 10
-    default: 10-4
-    desc: 'Convergence tolerance for temperature. EQ.0.0: Set to 1000 × machine roundoff.'
+    position: 10
+    default: '1.0E-4'
+    desc: 'Convergence tolerance for temperature: EQ.0.0: set to 1000 * machine roundoff.'
   - name: DCP
     type: F
     width: 10
-    default: 1.0 or 0.5
-    desc: 'Divergence control parameter: steady state problems 0.3 ≤ DCP ≤ 1.0 default 1.0 transient problems 0.0 < DCP ≤
-      1.0 default 0.5'
+    position: 20
+    default: '1.0'
+    desc: 'Divergence control parameter:
+
+      steady state problems 0.3 <= DCP<=1.0.   default is 1.0
+
+      transient problems 0.0 < DCP <=1.0.    default is 0.5.'
   - name: LUMPBC
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: 'Lump thermal boundary conditions. LUMPBC = 1 activates a numerical method to damp out anomalous temperature oscillations
-      resulting from very large step function boundary conditions. This option is not generally recommended. EQ.0: Off (default)
-      EQ.1: On'
+    options:
+    - '0'
+    - '1'
+    desc: 'Lump enclosure radiation boundary condition:
+
+      EQ.0: off (default)
+
+      EQ.1: on'
   - name: THLSTL
     type: F
     width: 10
-    default: '0.'
-    desc: 'Line search convergence tolerance: EQ.0.0: No line search GT.0.0: Line search convergence tolerance'
+    position: 40
+    default: '0.0'
+    desc: 'Line search convergence tolerance:
+
+      EQ.0.0: No line search
+
+      GT.0.0: Line search convergence tolerance'
   - name: NLTHPR
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: 'Thermal nonlinear print out level: EQ.0: No print out EQ.1: Print convergence parameters during solution of'
+    desc: 'Thermal nonlinear print out level:
+
+      EQ.0: No print out
+
+      EQ.1: Print convergence parameters during solution of nonlinear system'
   - name: PHCHPN
     type: F
     width: 10
-    default: '100.'
-    desc: 'Phase change penalty parameter: EQ.0.0: Set to default value 100. GT.0.0: Penalty to enforce constant phase change
-      temperature'
+    position: 60
+    default: '100.0'
+    desc: 'Phase change penalty parameter:
+
+      EQ.0.0: Penalty formulation not activated
+
+      GT.0.0: Penalty to enforce constant phase change temperature'
+remarks: ''
 related:
 - '*CONTROL_SOLUTION'
-notes: ''

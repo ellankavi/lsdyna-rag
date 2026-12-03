@@ -1,109 +1,150 @@
 keyword: '*LSO_TIME_SEQUENCE'
 category: LSO
-pages:
-- 509
-- 512
-purpose: This command provides users with maximum flexibility in specifying exactly what they want to have appear in the output
-  LSO binary database. Each instance of the *LSO_TIME_SEQUENCE command creates a new time sequence with an independent output
-  frequency and duration. Furthermore, while the default domain for each output variable will be the entire mesh on which
-  that variable is defined, at all selected snapshot times, the *LSO_DOMAIN keyword commands can be used to specify that output
-  will only occur on a portion of SOLVER_NAME's mesh, and for a limited time interval, or that it will occur at a set of points
-  (see *LSO_POINT_SET), or over a set of object IDs (see *LSO_ID_SET). Note that for the single-precision version of LS-DYNA,
-  the only allowed value of SOLVER_NAME = MECH.
+source: pydyna+manual
+purpose: This command provides users with maximum flexibility in specifying exactly what they want to
+  have appear in the output LSO binary database. Each instance of the *LSO_TIME_SEQUENCE command creates
+  a new time sequence with an independent output frequency and duration. Furthermore, while the default
+  domain for each output variable will be the entire mesh on which that variable is defined, at all selected
+  snapshot times, the *LSO_DOMAIN keyword commands can be used to specify that output will only occur
+  on a portion of SOLVER_NAME's mesh, and for a limited time interval, or that it will occur at a set
+  of points (see *LSO_POINT_SET), or over a set of object IDs (see *LSO_ID_SET). Note that for the single-precision
+  version of LS-DYNA, the only allowed value of SOLVER_NAME = MECH.
 cards:
 - card: '1'
   fields:
   - name: SOLVER_NAME
     type: A
-    width: 10
-    desc: Selects the solver from which data is output in this time sequence. Accepted entries so far are 'MECH', 'EM', 'CESE'
-      and 'ICFD'
+    width: 20
+    position: 0
+    default: MECH
+    options:
+    - MECH
+    - EM
+    - CESE
+    - ICFD
+    desc: Selects the solver from which data is output in this time sequence.
 - card: '2'
   fields:
   - name: DT
     type: F
     width: 10
+    position: 0
     default: '0.0'
     desc: Time interval between outputs.
   - name: LCDT
     type: I
     width: 10
+    position: 10
     default: '0'
     desc: Optional load curve ID specifying the time interval between dumps.
+    link: '*DEFINE_CURVE'
   - name: LCOPT
     type: I
     width: 10
+    position: 20
     default: '1'
-    desc: 'Flag to govern behavior of plot frequency load curve: EQ.1: At the time each plot is generated, the load curve
-      value is added to the current time to determine the next plot time (this is the default behavior). EQ.2: At the time
-      each plot is generated, the next plot time T is computed so that T = the current time plus the load curve value at the
-      time T. EQ.3: A plot is generated for each ordinate point in the load curve definition. The actual value of the load
-      curve is ignored.'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: "Flag to govern behavior of plot frequency load curve.\n\t= 1: At the time each plot is generated,
+      the load curve value is added to the current time to determine the next plot time (this is the default
+      behavior).\n\t= 2: At the time each plot is generated, the next plot time T is computed so that
+      T = the current time plus the load curve value at the time T.\n\t=3: A plot is generated for each
+      ordinate point in the load curve definition. The actual value of the load curve is ignored."
   - name: NPLTC
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: DT = ENDTIM/NPLTC overrides DT specified in the first field.
+    desc: DT=ENDTIM/NPLTC overrides the DT specified in the first field.
   - name: TBEG
     type: F
     width: 10
+    position: 40
     default: '0.0'
-    desc: The problem time at which to begin writing output to this time sequence
+    desc: The problem time at which to begin writing output to this time sequence.
   - name: TEND
     type: F
     width: 10
+    position: 50
     default: '0.0'
-    desc: The problem time at which to terminate writing output to this time sequence DOMID1, ... Output set ID defining the
-      domain over which variable output is to be performed in this time sequence. Each DOMID refers to the domain identifier
-      in an *LSO_DOMAIN keyword card.
+    desc: The problem time at which to terminate writing output to this time sequence.
 - card: '3'
   fields:
   - name: DOMID1
     type: I
     width: 10
+    position: 0
     default: none
+    desc: "Output set ID defining the domain over which variable output is\n\tto be performed in this
+      time sequence. Each DOMID refers to the\n\tdomain identified in an *LSO_DOMAIN keyword card."
   - name: DOMID2
     type: I
     width: 10
+    position: 10
     default: none
+    desc: "Output set ID defining the domain over which variable output is\n\tto be performed in this
+      time sequence. Each DOMID refers to the\n\tdomain identified in an *LSO_DOMAIN keyword card."
   - name: DOMID3
     type: I
     width: 10
+    position: 20
     default: none
+    desc: "Output set ID defining the domain over which variable output is\n\tto be performed in this
+      time sequence. Each DOMID refers to the\n\tdomain identified in an *LSO_DOMAIN keyword card."
   - name: DOMID4
     type: I
     width: 10
+    position: 30
     default: none
+    desc: "Output set ID defining the domain over which variable output is\n\tto be performed in this
+      time sequence. Each DOMID refers to the\n\tdomain identified in an *LSO_DOMAIN keyword card."
   - name: DOMID5
     type: I
     width: 10
+    position: 40
     default: none
+    desc: "Output set ID defining the domain over which variable output is\n\tto be performed in this
+      time sequence. Each DOMID refers to the\n\tdomain identified in an *LSO_DOMAIN keyword card."
   - name: DOMID6
     type: I
     width: 10
+    position: 50
     default: none
+    desc: "Output set ID defining the domain over which variable output is\n\tto be performed in this
+      time sequence. Each DOMID refers to the\n\tdomain identified in an *LSO_DOMAIN keyword card."
   - name: DOMID7
     type: I
     width: 10
+    position: 60
     default: none
+    desc: "Output set ID defining the domain over which variable output is\n\tto be performed in this
+      time sequence. Each DOMID refers to the\n\tdomain identified in an *LSO_DOMAIN keyword card."
   - name: DOMID8
     type: I
     width: 10
+    position: 70
     default: none
+    desc: "Output set ID defining the domain over which variable output is\n\tto be performed in this
+      time sequence. Each DOMID refers to the\n\tdomain identified in an *LSO_DOMAIN keyword card."
 - card: '4'
   fields:
   - name: GLOBAL_VAR
     type: A
-    width: 10
-    desc: 'The name of a global output variable computed by SOLVER_- NAME. This variable must have a single value (scalar,
-      vector, or tensor), and therefore does not depend upon any DOMID. Any number of such variables may be specified with
-      a given time sequence. These variables are listed as having "global" domain for SOLVER_NAME in a separate document.
-      This document (LSO_VARIABLES.TXT) is created by running the command: LS-DYNA print_lso_doc.'
-remarks: 1. If LCDT is nonzero, then it is used and DT and NPLTC are ignored. If LCDT is zero and NPLTC is non-zero, then
-  NPLTC determines the snapshot time increment. If LCDT and NPLTC are both zero, then the minimum non-zero time increment
-  specified by DT is used to determine the snapshot times.
+    width: 80
+    position: 0
+    default: none
+    desc: "The name of a global output variable computed by SOLVER_NAME. \n This variable must have a
+      single value (scalar, vector, or \n tensor), and therefore does not depend upon any DOMID. Any \n
+      number of such variables may be specified with a given time \n sequence. These variables are listed
+      as having  global  domain \n for SOLVER_NAME in a separate document. This document \n (LSO_VARIABLES.TXT)
+      is created by running the command: LSDYNA \n print_lso_doc."
+remarks: 1. If LCDT is nonzero, then it is used and DT and NPLTC are ignored. If LCDT is zero and NPLTC
+  is non-zero, then NPLTC determines the snapshot time increment. If LCDT and NPLTC are both zero, then
+  the minimum non-zero time increment specified by DT is used to determine the snapshot times.
 related:
+- '*DEFINE_CURVE'
 - '*LSO_DOMAIN'
 - '*LSO_ID_SET'
 - '*LSO_POINT_SET'
-notes: ''

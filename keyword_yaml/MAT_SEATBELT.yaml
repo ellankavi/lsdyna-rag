@@ -1,188 +1,161 @@
 keyword: '*MAT_SEATBELT'
 category: MAT
-pages:
-- 1842
-- 1848
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
+    position: 0
     default: '0'
-    desc: Belt material number. A unique number or label must be specified (see *PART).
+    desc: Belt material number. A unique number has to be used.
   - name: MPUL
     type: F
     width: 10
-    default: '0.0'
-    desc: Mass per unit length
+    position: 10
+    default: none
+    desc: Mass per unit length.
   - name: LLCID
     type: I
     width: 10
+    position: 20
     default: '0'
-    desc: Curve or table ID for loading. LLCID can be either a single curve (force as a function of engineering strain) or
-      a table defining a set of strain-rate dependent load curves.
+    desc: Load curve identification for loading (strain/force with engineering strain).
+    link: '*DEFINE_CURVE'
   - name: ULCID
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: Load curve identification for unloading (force as a function of engineering strain)
+    desc: Load curve identification for unloading (strain/force with engineering strain).
+    link: '*DEFINE_CURVE'
   - name: LMIN
     type: F
     width: 10
-    default: '0.0'
-    desc: Minimum length (for elements connected to slip rings and retractors); see Remark 4.
+    position: 40
+    default: none
+    desc: Minimum length (for elements connected to slip rings and retractors).
   - name: CSE
     type: F
     width: 10
+    position: 50
     default: '0.0'
-    desc: 'Compressive stress elimination option which applies to shell elements only, available since r137465/dev for non-zero
-      FORM. The old recommended option of CSE = 2, available since R8, still works if and only if FORM = 0. For non-zero FORM:
-      EQ.0.0: don''t eliminate compressive stresses in shell fabric. EQ.1.0: eliminate compressive stresses in shell fabric.'
+    options:
+    - '0.0'
+    - '1.0'
+    - '2.0'
+    desc: "Optional compressive stress elimination option which applies to shell elements only (default
+      0.0):\nEQ.0.0:\teliminate compressive stresses in shell fabric\nEQ.1.0:\tdon't eliminate compressive
+      stresses.  This option should not be used if retractors and sliprings are present in the model.\nEQ.2.0:\twhether
+      or not compressive stress is eliminated is decided by ls-dyna automatically, recommended for shell
+      belt. "
   - name: DAMP
     type: F
     width: 10
-    default: '0.1'
-    desc: Optional Rayleigh damping coefficient, which applies to shell elements only. A coefficient value of 0.10 is the
-      default corresponding to 10% of critical damping. Sometimes smaller or larger values work better. E Young's modulus
-      for bending/compression stiffness, when positive, the optional card is invoked. See Remark 5. A Cross sectional area
-      for bending/compression stiffness; see remarks.
+    position: 60
+    default: none
+    desc: Optional Rayleigh damping coefficient, which applies to shell elements only.  A coefficient
+      value of 0.10 is the default corresponding to 10% of critical damping.  Sometimes smaller or larger
+      values work better.
   - name: E
     type: F
     width: 10
-    default: '0.0'
+    position: 70
+    default: none
+    desc: Young's modulus for bending/compression stiffness, when positive the optional card is invoked.
 - card: '2'
   fields:
   - name: A
     type: F
     width: 10
-    default: '0.0'
+    position: 0
+    default: none
+    desc: Cross sectional area for bending/compression stiffness
   - name: I
     type: F
     width: 10
-    default: '0.0'
+    position: 10
+    default: none
+    desc: Area moment of inertia for bending/compression stiffness
   - name: J
     type: F
     width: 10
-    default: 2*I
+    position: 20
+    default: none
+    desc: Torsional constant for bending/compression stiffness
   - name: AS
     type: F
     width: 10
-    default: A
-    desc: Shear area for bending/compression stiffness; see Remark 5. F Maximum force in compression/tension; see Remark 5.
-      M Maximum torque; see Remark 5. R Rotational mass scaling factor; see Remark 5.
+    position: 30
+    default: none
+    desc: Shear area for bending/compression stiffness
   - name: F
     type: F
     width: 10
-    default: '1020'
+    position: 40
+    default: 1.0e20
+    desc: Maximum force in compression/tension.
   - name: M
     type: F
     width: 10
-    default: '1020'
+    position: 50
+    default: 1.0e20
+    desc: Maximum torque
   - name: R
     type: F
     width: 10
+    position: 60
     default: '0.05'
-- card: '3'
-  fields:
-  - name: P1DOFF
-    type: I
-    width: 10
-    default: '0'
-    desc: Part ID offset for internally created 1D, bar-type, belt parts for 2D seatbelt of this material, that is, the IDs
-      of newly created 1D belt parts will be P1DOFF + 1, P1DOFF + 2, ... If zero, the maximum ID of user-defined parts is
-      used as the part ID offset.
-  - name: FORM
-    type: I
-    width: 10
-    default: '0'
-    desc: Formulation of the translated fabric material; see FORM of *MAT_FABRIC for details. FORM = 0 was used since R8 and
-      non-zero FORM is available since r137465/dev.
-  - name: ECOAT
-    type: F
-    width: 10
-    default: '0.0'
-    desc: 'Young''s modulus of coat material for FORM = -14; see *MAT_- FABRIC for details. EQ.0.0: ECOAT is the Young''s
-      modulus determined by LS-DYNA. GT.0.0: ECOAT is the Young''s modulus to be used for coat material. LT.0.0: |ECOAT| is
-      the ratio of coat material''s Young''s modulus to that of the fabric shell which is determined by LS-DYNA.'
-  - name: TCOAT
-    type: F
-    width: 10
-    default: '0.0'
-    desc: Thickness of coat material for FORM = -14; see *MAT_FABRIC for details.
-  - name: SCOAT
-    type: F
-    width: 10
-    default: '0.0'
-    desc: Yield stress of coat material for FORM = -14; see *MAT_FABRIC for details. If not defined, the coat material is
-      assumed to be elastic.
-  - name: EB
-    type: F
-    width: 10
-    default: '-0.1'
-    desc: 'Young''s modulus along transverse direction; see *MAT_FABRIC for details. EQ.0.0: The Young''s modulus along transverse
-      direction is'
-  - name: PRBA
-    type: F
-    width: 10
-    default: '0.3'
-    desc: (PRAB) Minor (Major) Poisson's ratio ba (ab) direction
-  - name: PRAB
-    type: F
-    width: 10
-    default: PRBA
-- card: '4'
-  fields:
-  - name: GAB
-    type: F
-    width: 10
-    default: see_below
-    desc: Shear modulus in the ab direction. Set to a very small value for an isotropic elastic material; see *MAT_FABRIC.
-      If defined to be zero, a default value of EA (2 × (1 + PRBA)) ⁄ will be used where EA is the Young's modulus along the
-      longitudinal direction and is set to 1% of the Young's modulus determined by LS-DYNA according to the loading curve,
-      LLCID.
-remarks: '1. Loading and Unloading. Each belt material defines stretch characteristics and mass properties for a set of belt
-  elements. The user enters a load curve for loading, the points of which are (Strain, Force). Strain is defined as engineering
-  strain, that is, Strain = current length initial length −1.0 Another similar curve is entered to describe the unloading
-  behavior. Both load curves should start at the origin (0,0) and contain positive force and strain values only. The belt
-  material is tension only with zero forces being generated whenever the strain becomes negative. The first non-zero point
-  on the loading curve defines the initial yield point of the material. On unloading, the unloading curve is shifted along
-  the strain axis until it crosses the loading curve at the "yield" point from which unloading commences. If the initial yield
-  has not yet been exceeded or if the origin of the (shifted) unloading curve is at negative strain, the original loading
-  curves will be used for both loading and unloading. If the strain is less than the strain at the origin of the unloading
-  curve, the belt is slack and no force is generated. Otherwise, forces will then be determined by the unloading curve for
-  unloading and reloading until the strain again exceeds yield after which the loading curves will again be used. 2. Damping.
-  A small amount of damping is automatically included. This reduces high frequency oscillation, but, with realistic force-strain
-  input characteristics and loading rates, does not significantly alter the overall forces-strain performance. The damping
-  forced opposes the relative motion of the nodes and is limited by stability: D= 0.1 × mass × relative velocity time step
-  size In addition, the magnitude of the damping force is limited to one-tenth of the force calculated from the force-strain
-  relationship and is zero when the belt is slack. Damping forces are not applied to elements attached to sliprings and retractors.
-  3. Nodal Masses. MPUL, the mass per unit length, is used to calculate the nodal masses during initialization. 4. Minimum
-  Length. LMIN, the "minimum" length, controls the shortest length allowed in any element and determines when an element passes
-  through sliprings or is absorbed into the retractors. One tenth of a typical initial element length is usually a good choice.
-  5. Bending and Compression Stiffness for 1D Elements. Since onedimensional elements do not possess any bending or compression
-  stiffness, dynamic analysis is mandatory during an implicit analysis that includes belts. However, one dimensional belt
-  elements can be used in implicit statics by associating them with bending/compression properties with the first optional
-  card. Two-dimensional belt elements are not supported with this feature. To achieve bending and compression stiffness in
-  one-dimensional belts, the belt element is overlayed with a Belytschko-Schwer beam element (see *SECTION_BEAM, ELFORM =
-  2, for a more comprehensive description of fields A, I, J and AS) with circular cross section. These elements have 6 degrees
-  of freedom including rotational degrees of freedom. The material used in this context is an elastic-ideal-plastic material
-  where the elastic part is governed by the Young''s modulus, E. Two yield values, F (the maximum compression/tension force)
-  and M (the maximum torque), are used as upper bounds for the resultants. The bending/compression forces and moments from
-  this contribution are accumulated to the force from the seatbelt itself. Since the main purpose is to eliminate the singularities
-  in bending and compression, it is recommended to choose the bending and compression properties in the optional card carefully
-  so as to not significantly influence the overall response. For the sake of completeness, this feature is also supported
-  by the explicit integrator; therefore, a rotational nodal mass is needed. Each of the two nodes of an element gets a contribution
-  from the belt that is calculated as RMASS = R × (MASS/2) × I/A, where MASS indicates the total translational mass of the
-  belt element and R is a scaling factor input by the user. The translational mass is not modified. The bending and compression
-  properties do not affect the stable time step. If the belts are used without sliprings, then incorporating this feature
-  is virtually equivalent to adding Belytschko-Schwer beams on top of conventional belt elements as part of the modelling
-  strategy. If sliprings are used, this feature is necessary to properly support the flow of material through the sliprings
-  and swapping of belt elements across sliprings. Retractors cannot be used with this feature.'
+    desc: Rotational mass scaling factor
+remarks: '1. Loading and Unloading. Each belt material defines stretch characteristics and mass properties
+  for a set of belt elements. The user enters a load curve for loading, the points of which are (Strain,
+  Force). Strain is defined as engineering strain, that is, Strain = current length initial length −1.0
+  Another similar curve is entered to describe the unloading behavior. Both load curves should start at
+  the origin (0,0) and contain positive force and strain values only. The belt material is tension only
+  with zero forces being generated whenever the strain becomes negative. The first non-zero point on the
+  loading curve defines the initial yield point of the material. On unloading, the unloading curve is
+  shifted along the strain axis until it crosses the loading curve at the "yield" point from which unloading
+  commences. If the initial yield has not yet been exceeded or if the origin of the (shifted) unloading
+  curve is at negative strain, the original loading curves will be used for both loading and unloading.
+  If the strain is less than the strain at the origin of the unloading curve, the belt is slack and no
+  force is generated. Otherwise, forces will then be determined by the unloading curve for unloading and
+  reloading until the strain again exceeds yield after which the loading curves will again be used. 2.
+  Damping. A small amount of damping is automatically included. This reduces high frequency oscillation,
+  but, with realistic force-strain input characteristics and loading rates, does not significantly alter
+  the overall forces-strain performance. The damping forced opposes the relative motion of the nodes and
+  is limited by stability: D= 0.1 × mass × relative velocity time step size In addition, the magnitude
+  of the damping force is limited to one-tenth of the force calculated from the force-strain relationship
+  and is zero when the belt is slack. Damping forces are not applied to elements attached to sliprings
+  and retractors. 3. Nodal Masses. MPUL, the mass per unit length, is used to calculate the nodal masses
+  during initialization. 4. Minimum Length. LMIN, the "minimum" length, controls the shortest length allowed
+  in any element and determines when an element passes through sliprings or is absorbed into the retractors.
+  One tenth of a typical initial element length is usually a good choice. 5. Bending and Compression Stiffness
+  for 1D Elements. Since onedimensional elements do not possess any bending or compression stiffness,
+  dynamic analysis is mandatory during an implicit analysis that includes belts. However, one dimensional
+  belt elements can be used in implicit statics by associating them with bending/compression properties
+  with the first optional card. Two-dimensional belt elements are not supported with this feature. To
+  achieve bending and compression stiffness in one-dimensional belts, the belt element is overlayed with
+  a Belytschko-Schwer beam element (see *SECTION_BEAM, ELFORM = 2, for a more comprehensive description
+  of fields A, I, J and AS) with circular cross section. These elements have 6 degrees of freedom including
+  rotational degrees of freedom. The material used in this context is an elastic-ideal-plastic material
+  where the elastic part is governed by the Young''s modulus, E. Two yield values, F (the maximum compression/tension
+  force) and M (the maximum torque), are used as upper bounds for the resultants. The bending/compression
+  forces and moments from this contribution are accumulated to the force from the seatbelt itself. Since
+  the main purpose is to eliminate the singularities in bending and compression, it is recommended to
+  choose the bending and compression properties in the optional card carefully so as to not significantly
+  influence the overall response. For the sake of completeness, this feature is also supported by the
+  explicit integrator; therefore, a rotational nodal mass is needed. Each of the two nodes of an element
+  gets a contribution from the belt that is calculated as RMASS = R × (MASS/2) × I/A, where MASS indicates
+  the total translational mass of the belt element and R is a scaling factor input by the user. The translational
+  mass is not modified. The bending and compression properties do not affect the stable time step. If
+  the belts are used without sliprings, then incorporating this feature is virtually equivalent to adding
+  Belytschko-Schwer beams on top of conventional belt elements as part of the modelling strategy. If sliprings
+  are used, this feature is necessary to properly support the flow of material through the sliprings and
+  swapping of belt elements across sliprings. Retractors cannot be used with this feature.'
 related:
+- '*DEFINE_CURVE'
 - '*MAT_FABRIC'
-- '*MAT_SEATBELT'
 - '*PART'
 - '*SECTION_BEAM'
-notes: ''

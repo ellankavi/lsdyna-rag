@@ -1,107 +1,224 @@
 keyword: '*DEFINE_DE_INJECTION_ELLIPSE'
 category: DEFINE
-pages:
-- 2020
-- 2022
-purpose: This keyword injects discrete element spheres (DES) from specified a region at a flow rate given by a user defined
-  curve. When the option is blank, the region from which the DES emanate is assumed rectangular. The ELLIPSE keyword option
-  indicates that the region is elliptical.
+source: pydyna+manual
+purpose: This keyword injects discrete element spheres (DES) from specified a region at a flow rate given
+  by a user defined curve. When the option is blank, the region from which the DES emanate is assumed
+  rectangular. The ELLIPSE keyword option indicates that the region is elliptical.
 cards:
 - card: '1'
   fields:
   - name: PID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Part ID of generated DES nodes
+    desc: ' Part ID of new generated DES nodes '
+    link: '*PART'
   - name: SID
     type: I
     width: 10
+    position: 10
     default: none
-    desc: Node set ID. Nodes and DES properties are generated automatically during input phase based on the user input and
-      assigned to this SID. XC, YC, ZC x, y, z coordinate of the center of injection plane
+    desc: 'Node set ID of new generated DES nodes '
+    link: '*SET_NODE'
   - name: XC
     type: F
     width: 10
+    position: 20
     default: '0.0'
+    desc: X coordinate of the center of injection plane.
   - name: YC
     type: F
     width: 10
+    position: 30
     default: '0.0'
+    desc: Y coordinate of the center of injection plane.
   - name: ZC
     type: F
     width: 10
+    position: 40
     default: '0.0'
+    desc: Z coordinate of the center of injection plane.
   - name: XL
     type: F
     width: 10
+    position: 50
     default: '0.0'
-    desc: For rectangular planes XL specifies the planar length along the xaxis in the coordinate system specified by CID.
-      For elliptical planes XL specifies the length of the major axis.
+    desc: "Length of the rectangular injection plane along X-axis in the coordinate\tsystem(CID) defined."
   - name: YL
     type: F
     width: 10
+    position: 60
     default: '0.0'
-    desc: For rectangular planes YL specifies the planar length along the yaxis in the coordinate system specified by CID.
-      For elliptical planes YL specifies the length of the minor axis.
+    desc: "Length of the rectangular injection plane along Y-axis in the coordinate\tsystem(CID) defined."
   - name: CID
     type: I
     width: 10
+    position: 70
     default: '0'
-    desc: Optional local coordinate system ID; see *DEFINE_COORDI- NATE_SYSTEM or *DEFINE_COORDINATE_NOTES
+    desc: Optional local coordinate system ID.
+    link: '*DEFINE_COORDINATE_SYSTEM'
 - card: '2'
   fields:
   - name: RMASS
     type: F
     width: 10
+    position: 0
     default: none
-    desc: 'Mass flow rate LT.0: Curve ID'
+    desc: ' Mass flow rate '
   - name: RMIN
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Minimum DES radius
-  - name: RMAX_S
+    desc: Minimum DES radius (ignored if IMULTI > 1)
+  - name: RMAX
     type: F
     width: 10
-    default: RMIN
+    position: 20
+    default: none
+    desc: Maximum DES radius.(ignored if IMULTI > 1)
   - name: VX
     type: F
     width: 10
+    position: 30
     default: '0.0'
+    desc: Vector components defining the initial velocity of injected DES in the coordinate system(CID)
+      defined.
   - name: VY
     type: F
     width: 10
+    position: 40
     default: '0.0'
+    desc: Vector components defining the initial velocity of injected DES in the coordinate system(CID)
+      defined.
   - name: VZ
     type: F
     width: 10
+    position: 50
     default: '0.0'
+    desc: Vector components defining the initial velocity of injected DES in the coordinate system(CID)
+      defined.
   - name: TBEG
     type: F
     width: 10
+    position: 60
     default: '0.0'
-    desc: Birth time
+    desc: Birth time.
   - name: TEND
     type: F
     width: 10
-    default: '1020'
-    desc: Death time
+    position: 70
+    default: 1.0E20
+    desc: Death time.
 - card: '3'
   fields:
   - name: IFUNC
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: 'Distribution of particle radii: EQ.0: Uniform distribution (default) EQ.1: Gaussian distribution (see Remarks)'
+    options:
+    - '0'
+    - '1'
+    desc: "Distribution of particle radii (ignored if IMULTI > 1): \nEQ.0: Uniform distribution(Default)\n\tEQ.1:
+      Gaussian distribution (see Remarks) "
   - name: NID
     type: I
     width: 10
-    default: '0'
-    desc: An optional node ID. If defined, the center of injection plane follows the motion of this node.
-remarks: 'The distribution of particle radii for IFUNC = 1 follows the Gaussian distribution: f(r∣r0, σ) = 1 σ√2π e −(r−r0)2
-  2σ2 , where the mean radius is given by r0 = 1 2 (rmax + rmin) and the standard deviation is σ= 1 2 (rmax −rmin) .'
+    position: 10
+    default: none
+    desc: ' An optional node ID. If defined, the center of injection plane follows the motion of this
+      node'
+    link: '*NODE'
+  - name: IMULTI
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "Flag for giving a specified mass distribution of injected particles with given radii: \nEQ.1:\tInject
+      the particles with distribution IFUNC using the radii specified with RMINand RMAX(default).\nGT.1
+      : Inject particles with IMULTI different radii, Ri, with each different size having a specified
+      mass distribution, Pi, given in Card 3.1.IMULTI cannot be greater than 4."
+  - name: LCVX
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: 'Load curve defines initial injection velocity in x-direction '
+    link: '*DEFINE_CURVE'
+  - name: LCVY
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: 'Load curve defines initial injection velocity in y-direction '
+    link: '*DEFINE_CURVE'
+  - name: LCVZ
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: 'Load curve defines initial injection velocity in z-direction '
+    link: '*DEFINE_CURVE'
+- card: '4'
+  fields:
+  - name: R1
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Injected particle radius.IMULTI radii may be specified
+  - name: P1
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: The mass percentage of injected particle with radius Ri
+  - name: R2
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Injected particle radius.IMULTI radii may be specified
+  - name: P2
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: The mass percentage of injected particle with radius Ri
+  - name: R3
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Injected particle radius.IMULTI radii may be specified
+  - name: P3
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: The mass percentage of injected particle with radius Ri
+  - name: R4
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Injected particle radius.IMULTI radii may be specified
+  - name: P4
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: The mass percentage of injected particle with radius Ri
+remarks: 'The distribution of particle radii for IFUNC = 1 follows the Gaussian distribution: f(r∣r0,
+  σ) = 1 σ√2π e −(r−r0)2 2σ2 , where the mean radius is given by r0 = 1 2 (rmax + rmin) and the standard
+  deviation is σ= 1 2 (rmax −rmin) .'
 related:
 - '*DEFINE_COORDI'
 - '*DEFINE_COORDINATE_NOTES'
-notes: ''
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_CURVE'
+- '*NODE'
+- '*PART'
+- '*SET_NODE'

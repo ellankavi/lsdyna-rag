@@ -1,35 +1,41 @@
 keyword: '*MAT_SPRING_NONLINEAR_ELASTIC'
 category: MAT
-pages:
-- 1827
-- 1827
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material number. A unique number has to be used.
   - name: LCD
     type: I
     width: 10
-    desc: Load curve ID (see *DEFINE_CURVE) describing force as a function of displacement or moment as a function of rotation
-      relationship. The load curve must define the response in the negative and positive quadrants and pass through point
-      (0,0). Negative data point(s) must come first in the curve definition, where negative values represent compression in
-      the case of a translational spring. LCD may also be a table ID (see *DEFINE_TABLE). The table gives for each loading
-      rate a load curve ID defining the forcedisplacement (or moment-rotation) curve. Values between the data points are computed
-      by linear interpolation. If a table ID is specified, LCR will be ignored.
+    position: 10
+    default: none
+    desc: "Load curve ID (see *DEFINE_CURVE) describing force as a function of displacement or moment
+      as a function of rotation relationship. The load curve must define the response in the negative
+      and positive quadrants and pass through point Image.  Negative data point(s) must come first in
+      the curve definition, where negative values represent compression in the case of a translational
+      spring. \nLCD may also be a table ID (see *DEFINE_TABLE). The table gives for each loading rate
+      a load curve ID defining the force-displacement (or moment-rotation) curve. Values between the data
+      points are computed by linear interpolation. If a table ID is specified, LCR will be ignored."
+    link: '*DEFINE_CURVE'
   - name: LCR
     type: I
     width: 10
-    desc: Optional load curve describing scale factor on force or moment as a function of relative velocity or rotational
-      velocity, respectively.
+    position: 20
+    default: '0'
+    desc: Optional load curve describing scale factor on force or moment as a function of relative velocity
+      or rotational velocity. The load curve most define the response in the negative and positive quadrants
+      and pass through point (0,0).
+    link: '*DEFINE_CURVE'
 remarks: Rotational displacement is measured in radians.
 related:
 - '*DEFINE_CURVE'
 - '*DEFINE_TABLE'
 - '*ELEMENT_DISCRETE'
-- '*MAT_SPRING_NONLINEAR_ELASTIC'
 - '*PART'
-notes: ''

@@ -1,120 +1,220 @@
 keyword: '*AIRBAG_FLUID_AND_GAS'
 category: AIRBAG
-pages:
-- 451
-- 455
+source: pydyna+manual
 purpose: ''
 cards:
+- card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Optional Airbag ID.
+  - name: TITLE
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: Airbag id descriptor. It is suggested that unique descriptions be used.
+- card: '2'
+  fields:
+  - name: SID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Set ID.
+  - name: SIDTYP
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Set type:
+
+      EQ.0: segment,
+
+      EQ.1: part IDs.'
+  - name: RBID
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: 'Rigid body part ID for user defined activation subroutine:
+
+      EQ.-RBID: sensor subroutine flags initiates the inflator. Load curves are offset by initiation time,
+
+      EQ.0: the control volume is active from time zero,
+
+      EQ.RBID: user sensor subroutine flags the start of the inflation. Load curves are offset by initiation
+      time.'
+  - name: VSCA
+    type: F
+    width: 10
+    position: 30
+    default: '1.0'
+    desc: Volume scale factor, V-sca (default=1.0).
+  - name: PSCA
+    type: F
+    width: 10
+    position: 40
+    default: '1.0'
+    desc: Pressure scale factor, P-sca (default=1.0).
+  - name: VINI
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Initial filled volume, V-ini (default=0.0).
+  - name: MWD
+    type: F
+    width: 10
+    position: 60
+    default: '0.0'
+    desc: Mass weighted damping factor, D (default=0.0).
+  - name: SPSF
+    type: F
+    width: 10
+    position: 70
+    default: '0.0'
+    desc: Stagnation pressure scale factor, 0.0 <= gamma <= 1.0.
 - card: '3'
   fields:
   - name: XWINI
     type: F
     width: 10
+    position: 0
     default: none
-    desc: Fluid level at time t= 0 in |GDIR| direction
+    desc: Fluid level at time t = 0 in |GDIR| direction.
   - name: XWADD
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Fluid level filling increment per time step
+    desc: Fluid level filling increment per time step.
   - name: XW
     type: F
     width: 10
+    position: 20
     default: none
-    desc: Final fluid level in filling process P Gas pressure at time t= TEND
+    desc: Final fluid level in filling process.
   - name: P
     type: F
     width: 10
+    position: 30
     default: none
+    desc: Gas pressure at time t = TEND.
   - name: TEND
     type: F
     width: 10
+    position: 40
     default: none
-    desc: Time when gas pressure P is reached
+    desc: Time when gas pressure P is reached.
   - name: RHO
     type: F
     width: 10
+    position: 50
     default: none
-    desc: Density of the fluid (for example, for water, RHO ≈ 1.0 kg/m3)
+    desc: Density of the fluid (e.g. for water, RHO is about 1.0 kg/m3).
   - name: LCXW
     type: I
     width: 10
+    position: 60
     default: none
-    desc: Load curve ID for fluid level as a function of time. XW, XWADD, and XWINI are ignored with this option.
+    desc: Load curve ID for fluid level vs. time. XW, XWADD, and XWINI are with this option.
+    link: '*DEFINE_CURVE'
   - name: LCP
     type: I
     width: 10
+    position: 70
     default: none
-    desc: Load curve ID for gas pressure as a function of time. P and TEND are ignored with this option.
+    desc: Load curve ID for gas pressure vs. time. P and TEND are ignored with this option.
+    link: '*DEFINE_CURVE'
 - card: '4'
   fields:
   - name: GDIR
     type: F
     width: 10
+    position: 0
     default: none
-    desc: 'Global direction of gravity. Use negative numbers for the negative direction, such as -3.0 for the negative global
-      z-axis. EQ.1.0: Global x-direction EQ.2.0: Global y-direction EQ.3.0: Global z-direction'
+    desc: "Global direction of gravity (e.g. -3.0 for negative global z-axis).\n\tEQ.1.0: global x-direction,\n\tEQ.2.0:
+      global y-direction,\n\tEQ.3.0: global z-direction."
   - name: NPROJ
     type: I
     width: 10
+    position: 10
     default: '3'
-    desc: Number of projection directions (only global axis) for volume calculation
+    desc: Number of projection directions (only global axis) for volume calculation.
   - name: IDIR
     type: I
     width: 10
+    position: 20
     default: none
-    desc: First direction of projection (if ∣NPROJ∣≠3), only global axis.
+    desc: First direction of projection (if |NPROJ| != 3), only global axis.
   - name: IIDIR
     type: I
     width: 10
+    position: 30
     default: none
     desc: Second direction of projection (if |NPROJ| = 2), only global axis.
   - name: KAPPA
     type: F
     width: 10
+    position: 40
     default: '1.0'
-    desc: Adiabatic exponent
+    desc: Adiabatic exponent.
   - name: KBM
     type: F
     width: 10
+    position: 50
     default: none
-    desc: Bulk modulus of the fluid (e.g. for water, BKM ≈ 2080 N/mm2)
-remarks: 'The *AIRBAG_FLUID_AND_GAS option models a quasi-static multi chamber fluid/gas structure interaction in a simplified
-  way including three possible load cases: (i) only gas, (ii) only incompressible fluid, or (iii) the combination of incompressible
-  fluid with additional gas "above." See Figure 3-5. The theory is based on the description of gases and fluids as energetically
-  equivalent pressure loads. The calculation of the fluid volume is carried out using the directions of projection and a non-normalized
-  normal vector. This model, therefore, requires that the Figure 3-5. Hydrostatic pressure distribution in a chamber filled
-  with gas and incompressible fluid normal of the shell elements belonging to a filled structure must point outwards. Holes
-  are not detected, but can be taken into account as described below. In case of a pure gas (no fluid), the *AIRBAG_SIMPLE_PRESSURE_VOLUME
-  and *AIRBAG_FLUID_AND_GAS cards give identical results as they are based on the same theory. The update of the gas pressure
-  due to volume change is calculated with the following simple gas law pg= ⎝ ⎜⎛1 −KAPPA × vg−vold g vold g ⎠ ⎟⎞pold g with
-  adiabatic exponent KAPPA and gas volume vg. The theory of incompressible fluids is based on the variation of the potential
-  energy and an update of the water level due to changes in the volume and the water surface, see Haßler and Schweizerhof
-  [2007], Haßler and Schweizerhof [2008], Rumpel and Schweizerhof [2003], and Rumpel and Schweizerhof [2004]. In case of multiple
-  fluid/gas filled chambers each chamber requires an additional *AIRBAG_FLUID_AND_GAS card. Some of the parameters which are
-  called local parameters only belong to a single chamber (such as gas pressure). In contrast global, parameters belong to
-  all chambers (such as the direction of gravitation). Because the theory only applies to quasi-static fluid-structure interaction,
-  the load must be applied slowly, so the kinetic energy is almost zero throughout the process. All parameters input on Card
-  3 are local parameters describing the filling of the chamber. The water level and the gas pressure can be defined by curves
-  using LCXW and LCP or by using the parameters XWINI, XW, XWADD, P and TEND. When describing the fluid and gas filling using
-  the parameters, the gas pressure at time t= 0 is set to 0 and the initial water level is set to XWINI in |GDIR|-direction.
-  At each timestep, XWADD is added to the water level, until XW is reached. The gas pressure will be raised until P is reached
-  at time t= TEND. In general, global parameters belong to all chambers. To describe the global axis in GDIR, NPROJ, IDIR
-  and IIDIR the following mapping applies: the x-axis is axis 1, the yaxis is axis 2, and the z-axis is axis 3. The gas and
-  fluid volume is calculated by using contour integrals in the global x-, yand z-coordinates. If one of the boundaries is
-  discontinuous in one or two global directions, these directions must be ignored in NPROJ, IDIR and IIDIR. At least one direction
-  of projection must be set (NPROJ = 1, IDIR = value), but it is recommended to use as many directions of projection as possible.
-  In case of a structure filled exclusively with fluid, IDIR and IIDIR should not be set to |GDIR|. In case of holes in a
-  structure (for example, take advantage of symmetry planes), IDIR and IIDIR should not be set to the normal direction of
-  the plane describing the hole or symmetry plane. An example of a water filled tube structure illustrating how to use NPROJ,
-  IDIR, IIDIR, and GDIR is shown in Figure 3-6. In this example gravity is acting opposite to the global z-axis. In this case,
-  then, GDIR = -3. The structure is filled exclusively with water, so the projection direction cannot be set to |GDIR| = 3.
-  To use the symmetry of the tube only half of the structure has been modeled. The normal of the symmetry plane is in the
-  y-direction, so the projection direction cannot be set to 2. Because the symmetry axes (2 and 3) are not allowed, the only
-  direction of projection is 1; therefore, NPROJ = 1 and IDIR = 1. For further explanations and examples see Haßler and Schweizerhof
-  [2007], Haßler and Schweizerhof [2008], and Maurer, Gebhardt, and Schweizerhof [2010]. The possible entries for NPROJ, IDIR
-  and IIDIR are: NPROJ IDIR IIDIR 3 2 1 2 2 1 3 2 2 3 1 1 1 2 1 3 Figure 3-6. Example for water filled tube structure'
+    desc: Bulk modulus of the fluid (e.g. for water, BKM is about 2080 N/mm2).
+remarks: 'The *AIRBAG_FLUID_AND_GAS option models a quasi-static multi chamber fluid/gas structure interaction
+  in a simplified way including three possible load cases: (i) only gas, (ii) only incompressible fluid,
+  or (iii) the combination of incompressible fluid with additional gas "above." See Figure 3-5. The theory
+  is based on the description of gases and fluids as energetically equivalent pressure loads. The calculation
+  of the fluid volume is carried out using the directions of projection and a non-normalized normal vector.
+  This model, therefore, requires that the Figure 3-5. Hydrostatic pressure distribution in a chamber
+  filled with gas and incompressible fluid normal of the shell elements belonging to a filled structure
+  must point outwards. Holes are not detected, but can be taken into account as described below. In case
+  of a pure gas (no fluid), the *AIRBAG_SIMPLE_PRESSURE_VOLUME and *AIRBAG_FLUID_AND_GAS cards give identical
+  results as they are based on the same theory. The update of the gas pressure due to volume change is
+  calculated with the following simple gas law pg= ⎝ ⎜⎛1 −KAPPA × vg−vold g vold g ⎠ ⎟⎞pold g with adiabatic
+  exponent KAPPA and gas volume vg. The theory of incompressible fluids is based on the variation of the
+  potential energy and an update of the water level due to changes in the volume and the water surface,
+  see Haßler and Schweizerhof [2007], Haßler and Schweizerhof [2008], Rumpel and Schweizerhof [2003],
+  and Rumpel and Schweizerhof [2004]. In case of multiple fluid/gas filled chambers each chamber requires
+  an additional *AIRBAG_FLUID_AND_GAS card. Some of the parameters which are called local parameters only
+  belong to a single chamber (such as gas pressure). In contrast global, parameters belong to all chambers
+  (such as the direction of gravitation). Because the theory only applies to quasi-static fluid-structure
+  interaction, the load must be applied slowly, so the kinetic energy is almost zero throughout the process.
+  All parameters input on Card 3 are local parameters describing the filling of the chamber. The water
+  level and the gas pressure can be defined by curves using LCXW and LCP or by using the parameters XWINI,
+  XW, XWADD, P and TEND. When describing the fluid and gas filling using the parameters, the gas pressure
+  at time t= 0 is set to 0 and the initial water level is set to XWINI in |GDIR|-direction. At each timestep,
+  XWADD is added to the water level, until XW is reached. The gas pressure will be raised until P is reached
+  at time t= TEND. In general, global parameters belong to all chambers. To describe the global axis in
+  GDIR, NPROJ, IDIR and IIDIR the following mapping applies: the x-axis is axis 1, the yaxis is axis 2,
+  and the z-axis is axis 3. The gas and fluid volume is calculated by using contour integrals in the global
+  x-, yand z-coordinates. If one of the boundaries is discontinuous in one or two global directions, these
+  directions must be ignored in NPROJ, IDIR and IIDIR. At least one direction of projection must be set
+  (NPROJ = 1, IDIR = value), but it is recommended to use as many directions of projection as possible.
+  In case of a structure filled exclusively with fluid, IDIR and IIDIR should not be set to |GDIR|. In
+  case of holes in a structure (for example, take advantage of symmetry planes), IDIR and IIDIR should
+  not be set to the normal direction of the plane describing the hole or symmetry plane. An example of
+  a water filled tube structure illustrating how to use NPROJ, IDIR, IIDIR, and GDIR is shown in Figure
+  3-6. In this example gravity is acting opposite to the global z-axis. In this case, then, GDIR = -3.
+  The structure is filled exclusively with water, so the projection direction cannot be set to |GDIR|
+  = 3. To use the symmetry of the tube only half of the structure has been modeled. The normal of the
+  symmetry plane is in the y-direction, so the projection direction cannot be set to 2. Because the symmetry
+  axes (2 and 3) are not allowed, the only direction of projection is 1; therefore, NPROJ = 1 and IDIR
+  = 1. For further explanations and examples see Haßler and Schweizerhof [2007], Haßler and Schweizerhof
+  [2008], and Maurer, Gebhardt, and Schweizerhof [2010]. The possible entries for NPROJ, IDIR and IIDIR
+  are: NPROJ IDIR IIDIR 3 2 1 2 2 1 3 2 2 3 1 1 1 2 1 3 Figure 3-6. Example for water filled tube structure'
 related:
 - '*AIRBAG_INTERACTION'
 - '*AIRBAG_SIMPLE_PRESSURE_VOLUME'
-notes: ''
+- '*DEFINE_CURVE'

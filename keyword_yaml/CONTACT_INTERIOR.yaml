@@ -1,57 +1,41 @@
 keyword: '*CONTACT_INTERIOR'
 category: CONTACT
-pages:
-- 1131
-- 1132
-purpose: Define interior contact for solid elements. Frequently, when soft materials are compressed under high pressure, the
-  solid elements used to discretize these materials may invert leading to negative volumes and error terminations. To keep
-  these elements from inverting, it is possible to consider interior contacts between layers of interior surfaces made up
-  of the faces of the solid elements. Since these interior surfaces are generated automatically, the part (material) ID's
-  for the materials of interest are defined here, prior to the interface definitions. Define as many cards as necessary. Input
-  ends at the next keyword ("*") card. Multiple instances of this keyword may appear in the input.
+source: pydyna+manual
+purpose: Define interior contact for solid elements. Frequently, when soft materials are compressed under
+  high pressure, the solid elements used to discretize these materials may invert leading to negative
+  volumes and error terminations. To keep these elements from inverting, it is possible to consider interior
+  contacts between layers of interior surfaces made up of the faces of the solid elements. Since these
+  interior surfaces are generated automatically, the part (material) ID's for the materials of interest
+  are defined here, prior to the interface definitions. Define as many cards as necessary. Input ends
+  at the next keyword ("*") card. Multiple instances of this keyword may appear in the input.
 cards:
 - card: '1'
   fields:
-  - name: PSID1
+  - name: PSID
     type: I
     width: 10
+    position: 0
     default: none
-  - name: PSID2
-    type: I
-    width: 10
-    default: none
-  - name: PSID3
-    type: I
-    width: 10
-    default: none
-  - name: PSID4
-    type: I
-    width: 10
-    default: none
-  - name: PSID5
-    type: I
-    width: 10
-    default: none
-  - name: PSID6
-    type: I
-    width: 10
-    default: none
-  - name: PSID7
-    type: I
-    width: 10
-    default: none
-  - name: PSID8
-    type: I
-    width: 10
-    default: none
-remarks: 'The interior penalty is determined by the formula: K= SLSFAC × PSF × Volume 2 3 ⁄ × E Min. Thickness where SLSFAC
-  is the value specified on the *CONTROL_CONTACT card, volume is the volume of the brick element, E is a constitutive modulus,
-  and min. thickness is approximately the thickness of the solid element through its thinnest dimension. If ED is defined
-  above, the interior penalty is then given instead by: K= Volume 2 3 ⁄ × ED Min. Thickness where the scaling factors are
-  ignored. Generally, ED should be taken as the locking modulus specified for the foam constitutive model. Caution should
-  be observed when using this option since if the time step size is too large an instability may result. The time step size
-  is not affected by the use of interior contact.'
+    desc: 'Part set ID including all parts for which interior contact is desired.
+
+      Three attributes should be defined for the part set:
+
+      Attribute 1: PSF, penalty scale factor (default=1.00).
+
+      Attribute 2: Activation factor, Fa (default=0.10).When the crushing of the element reaches Fa times
+      the initial thickness the contact algorithm begins to act.
+
+      Attribute 3: ED, Optional modulus for interior contact stiffness.'
+    link: '*SET_PART'
+remarks: 'The interior penalty is determined by the formula: K= SLSFAC × PSF × Volume 2 3 ⁄ × E Min. Thickness
+  where SLSFAC is the value specified on the *CONTROL_CONTACT card, volume is the volume of the brick
+  element, E is a constitutive modulus, and min. thickness is approximately the thickness of the solid
+  element through its thinnest dimension. If ED is defined above, the interior penalty is then given instead
+  by: K= Volume 2 3 ⁄ × ED Min. Thickness where the scaling factors are ignored. Generally, ED should
+  be taken as the locking modulus specified for the foam constitutive model. Caution should be observed
+  when using this option since if the time step size is too large an instability may result. The time
+  step size is not affected by the use of interior contact.'
 related:
 - '*CONTROL_CONTACT'
+- '*SET_PART'
 - '*SET_PART_COLUMN'
-notes: ''

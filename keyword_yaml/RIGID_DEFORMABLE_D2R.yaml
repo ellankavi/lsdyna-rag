@@ -1,13 +1,30 @@
 keyword: '*RIGID_DEFORMABLE_D2R'
-category: Restart Input Data
-pages:
-- 3319
-- 3319
-purpose: Define parts to be switched from rigid to deformable and deformable to rigid in a restart. It is only possible to
-  switch parts on a restart if part switching was activated in the time zero analysis. See *DEFORMABLE_TO_RIGID for details
-  of part switching.
-cards: []
+category: RIGID
+source: pydyna+manual
+purpose: Define parts to be switched from rigid to deformable and deformable to rigid in a restart. It
+  is only possible to switch parts on a restart if part switching was activated in the time zero analysis.
+  See *DEFORMABLE_TO_RIGID for details of part switching.
+cards:
+- card: '1'
+  fields:
+  - name: PID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Part ID of the part which is switched to a rigid material.
+    link: '*PART'
+  - name: LRB
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: 'Part ID of the lead rigid body to which the part is merged.
+
+      EQ.0: The part becomes either an independent or lead rigid body.'
+    link: '*PART'
+remarks: ''
 related:
 - '*DEFORMABLE_TO_RIGID'
+- '*PART'
 - '*RIGID_DEFORMABLE_OPTION'
-notes: ''

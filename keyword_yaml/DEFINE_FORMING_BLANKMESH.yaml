@@ -1,112 +1,118 @@
 keyword: '*DEFINE_FORMING_BLANKMESH'
 category: DEFINE
-pages:
-- 2058
-- 2063
-purpose: A rectangular sheet metal blank can be defined with square elements and an arbitrary mesh orientation. This blank
-  can, then, be trimmed with *ELEMENT_- BLANKING and *DEFINE_CURVE_TRIM_2D into a developed blank with a complex periphery
-  and inner hole cutouts. This keyword is renamed from the previous keyword *CONTROL_FORMING_BLANKMESH.
+source: pydyna+manual
+purpose: A rectangular sheet metal blank can be defined with square elements and an arbitrary mesh orientation.
+  This blank can, then, be trimmed with *ELEMENT_- BLANKING and *DEFINE_CURVE_TRIM_2D into a developed
+  blank with a complex periphery and inner hole cutouts. This keyword is renamed from the previous keyword
+  *CONTROL_FORMING_BLANKMESH.
 cards:
 - card: '1'
   fields:
   - name: IDMSH
     type: I
     width: 10
+    position: 0
     default: none
-    desc: A unique ID for the blank mesh (not the blank PID) to be generated
+    desc: ID of the blankmesh (not the blank PID); must be unique.
   - name: ELENG
     type: F
     width: 10
+    position: 10
     default: '0.0'
-    desc: The edge length of the square element to be generated.
-  - name: LENG1
+    desc: Element edge length.
+  - name: XLENG
     type: F
     width: 10
+    position: 20
     default: '0.0'
-    desc: 'First edge length of the rectangular blank along the following axis in the coordinate system (CID) defined: NPLANE.EQ.1:
-      X-axis NPLANE.EQ.2: Y-axis NPLANE.EQ.3: Z-axis'
-  - name: LENG2
+    desc: Length of the rectangular blank along X-axis in the coordinate system (CID) defined.
+  - name: YLENG
     type: F
     width: 10
+    position: 30
     default: '0.0'
-    desc: 'Second edge length of the rectangular blank along the following axis in the coordinate system (CID) defined: NPLANE.EQ.1:
-      Y-axis NPLANE.EQ.2: Z-axis NPLANE.EQ.3: X-axis'
-  - name: ANGLE
+    desc: Length of the rectangular blank along Y-axis in the coordinate system (CID) defined.
+  - name: ANGLEX
     type: F
     width: 10
+    position: 40
     default: '0.0'
-    desc: 'An angle about the following axis of the CID defined, starting from its respective axis, to rotate the blank (the
-      orientation of the mesh) to be generated. The sign of the rotation angle follows the right-hand rule. NPLANE.EQ.1: about
-      Z-axis, starting from the positive X-axis NPLANE.EQ.2: about X-axis, starting from the positive Y-axis NPLANE.EQ.3:
-      about Y-axis, starting from the positive Z-axis'
+    desc: "An angle defined about Z-axis of the CID specified, starting from the X-axis as the zero degree,\n
+      to rotate the blank and the orientation of the mesh to be generated. The sign of the rotation angle
+      follows the right-hand rule."
   - name: NPLANE
     type: I
     width: 10
+    position: 50
     default: '1'
-    desc: 'A plane in which a flat blank to be generated, in reference to the coordinate system defined (CID): EQ.1: XY-plane
-      (default) EQ.2: YZ-plane EQ.3: XZ-plane'
+    desc: "Plane in which a flat blank to be generated, in reference to the coordinate system defined
+      (CID):\n\tEQ.0 or 1:\tXY-plane (default)\n\tEQ.2:\tXZ-plane\n\tEQ.3:\tYZ-plan."
   - name: CID
     type: I
     width: 10
-    default: '0'
-    desc: ID of a local coordinate system defined by *DEFINE_COORDI- NATE_SYSTEM. Default is 0 representing the global coordinate
-      system.
+    position: 60
+    default: none
+    desc: ID of a local coordinate system defined by *DEFINE_COORDINATE_SYSTEM. Default is 0 representing
+      the global coordinate system.
+    link: '*DEFINE_COORDINATE_SYSTEM'
 - card: '2'
   fields:
   - name: PIDBK
     type: I
     width: 10
-    default: '1'
-    desc: Part ID of the blank, as defined by *PART
+    position: 0
+    default: none
+    desc: Part ID of the blank, as defined by *PART.
+    link: '*PART'
   - name: NID
     type: I
     width: 10
-    default: '1'
-    desc: Starting node ID of the blank to be generated
+    position: 10
+    default: none
+    desc: Starting node ID of the blank to be generated.
+    link: '*NODE'
   - name: EID
     type: I
     width: 10
-    default: '1'
-    desc: Starting element ID of the blank to be generated
+    position: 20
+    default: none
+    desc: Starting element ID of the blank to be generated.
   - name: XCENT
     type: F
     width: 10
+    position: 30
     default: '0.0'
-    desc: X-coordinate of the center of the blank
+    desc: X-coordinate of the center of the blank.
   - name: YCENT
     type: F
     width: 10
+    position: 40
     default: '0.0'
-    desc: Y-coordinate of the center of the blank
+    desc: Y-coordinate of the center of the blank.
   - name: ZCENT
     type: F
     width: 10
+    position: 50
     default: '0.0'
-    desc: Z-coordinate of the center of the blank
-  - name: SHIFT1
+    desc: Z-coordinate of the center of the blank.
+  - name: XSHIFT
     type: F
     width: 10
+    position: 60
     default: '0.0'
-    desc: 'First shift distance of the blank in the following axis in the coordinate system (CID) defined. NPLANE.EQ.1: X-axis'
-  - name: SHIFT2
+    desc: Blank shifting distance in X-axis in coordinate system (CID) defined.
+  - name: YSHIFT
     type: F
     width: 10
+    position: 70
     default: '0.0'
-    desc: 'Second shift distance of the blank in the following axis in the coordinate system (CID) defined: NPLANE.EQ.1: Y
-      axis NPLANE.EQ.2: Z-axis NPLANE.EQ.3: X-axis About the Keyword: A flat and rectangular blank can be defined and meshed,
-      which can be trimmed with IGES curves to a desired blank shape with complex periphery and inner cutouts. The mesh orientation
-      is always parallel to the rectangular blank edge and can be changed by defining the field ANGLE. The blank outlines
-      and inner holes can be defined using IGES curves and included in *DEFINE_CURVE_TRIM_2D (not_3D). This feature is very
-      useful for interactive input deck set up of metal forming simulation. Example: A complete keyword example of generating
-      a flat blank with PID 1 is provided blow. Referring to Figure 16-40, the rectangular blank mesh is generated in the
-      global XY- plane with its center at the global origin and a size of 1100.0×1050.0 mm. The square element edge length
-      is 12 mm. The node and element ID numbers start at 8000 and 9000, respectively. An inner cut-out curve is provided by
-      the IGES file innerholes.iges, and the blank outer line is defined with the IGES file outerlines.iges. Both files are
-      included in the keyword *DEFINE_CURVE_TRIM_2D. A seed point is defined indicating the portion that remains after trimming.'
+    desc: Blank shifting distance in Y-axis in coordinate system (CID) defined.
+remarks: ''
 related:
 - '*CONTROL_FORMING_BLANKMESH'
 - '*CONTROL_TERMINATION'
 - '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_SYSTEM'
 - '*DEFINE_CURVE_TRIM_2D'
 - '*DEFINE_FORMING'
 - '*DEFINE_TRIM_SEED_POINT_COORDINATES'
@@ -114,6 +120,6 @@ related:
 - '*END'
 - '*INTERFACE_SPRINGBACK_LSDYNA'
 - '*MAT_TRANSVERSELY_ANISOTROPIC_ELASTIC_PLASTIC'
+- '*NODE'
 - '*PART'
 - '*SECTION_SHELL'
-notes: ''

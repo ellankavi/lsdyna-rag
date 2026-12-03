@@ -1,8 +1,6 @@
 keyword: '*ICFD_DATABASE_UINDEX'
 category: ICFD
-pages:
-- 425
-- 425
+source: pydyna+manual
 purpose: This keyword allows the user to have the solver calculate the uniformity index (See Remark 1).
 cards:
 - card: '1'
@@ -10,12 +8,21 @@ cards:
   - name: OUT
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: 'Determines if the solver should calculate the uniformity index. EQ.0: Off. EQ.1: On.'
-remarks: '1. Uniformity Index. The uniformity index is a post treatment quantity which measures how uniform the flow is through
-  a given section. It is especially useful in internal aerodynamics cases. It is expressed as : γ= 1 − 1 2nA∑ ⎣ ⎢⎢⎡√(ui−u̅)2
-  u̅ Ai ⎦ ⎥⎥⎤ n i=1 with Ai, the local cell area, A the total section area, ui the local velocity, u̅ the average velocity
-  through the section, and n the number of cells. Values close to 0 means that the flow is very unevenly distributed. This
-  can be used to identify bends, corners or turbulent effects. Values close to 1 imply smooth or equally distributed flow
-  through the surface.'
-notes: ''
+    options:
+    - '0'
+    - '1'
+    desc: 'Determines if the solver should calculate the uniformity index.
+
+      EQ.0: Off.
+
+      EQ.1: On.'
+remarks: '1. Uniformity Index. The uniformity index is a post treatment quantity which measures how uniform
+  the flow is through a given section. It is especially useful in internal aerodynamics cases. It is expressed
+  as : γ= 1 − 1 2nA∑ ⎣ ⎢⎢⎡√(ui−u̅)2 u̅ Ai ⎦ ⎥⎥⎤ n i=1 with Ai, the local cell area, A the total section
+  area, ui the local velocity, u̅ the average velocity through the section, and n the number of cells.
+  Values close to 0 means that the flow is very unevenly distributed. This can be used to identify bends,
+  corners or turbulent effects. Values close to 1 imply smooth or equally distributed flow through the
+  surface.'
+related: []

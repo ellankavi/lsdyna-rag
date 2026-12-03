@@ -1,8 +1,6 @@
 keyword: '*ICFD_BOUNDARY_CONJ_HEAT'
 category: ICFD
-pages:
-- 345
-- 345
+source: pydyna+manual
 purpose: Specify which boundary of the fluid domain will exchange heat with the solid.
 cards:
 - card: '1'
@@ -10,27 +8,34 @@ cards:
   - name: PID
     type: I
     width: 10
+    position: 0
     default: none
     desc: PID of the fluid surface in contact with the solid
   - name: CTYPE
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'Contact type: EQ.0: Constraint approach EQ.1: Mortar contact'
+    options:
+    - '0'
+    - '1'
+    desc: "Contact type:\nEQ.0:\tConstraint approach.\nEQ.1 : Mortar contact"
   - name: VAL
     type: F
     width: 10
-    default: '0.'
-    desc: Optional temperature drop if CTYPE = 0 or interface heat transfer coefficient if CTYPE = 1 (high value by default
-      to ensure perfect contact)
+    position: 20
+    default: '0.0'
+    desc: Optional Temperature drop if CTYPE=0 or Interface Heat Transfer Coefficient if CTYPE=1 (high
+      value by default to insure perfect contact)
   - name: SFLCID
     type: F
     width: 10
+    position: 30
     default: none
-    desc: 'Load curve ID giving a scale factor on VAL value as a function of time; see *DEFINE_CURVE, *DEFINE_CURVE_FUNCTION,
-      or *DEFINE_FUNCTION. If a *DEFINE_FUNCTION is used, the following parameters are allowed: f( x, y, z, vx, vy, vz, temp,
-      pres, time).'
+    desc: 'Load curve ID used to describe scale factor on VAL value versus time, see *DEFINE_CURVE, *DEFINE_CURVE_FUNCTION,
+      or *DEFINE_FUNCTION.  If a DEFINE_FUNCTION is used, the following parameters are allowed: f(x,y,z,vx,vy,vz,temp,pres,time). '
+remarks: ''
 related:
+- '*DEFINE_CURVE'
 - '*DEFINE_CURVE_FUNCTION'
 - '*DEFINE_FUNCTION'
-notes: ''

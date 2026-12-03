@@ -1,42 +1,51 @@
 keyword: '*CONSTRAINED_EULER_IN_EULER'
 category: CONSTRAINED
-pages:
-- 811
-- 812
-purpose: Define the coupling interaction between EULERIAN materials in two overlapping, geometrically similar, multi-material
-  Eulerian mesh sets. The command allows a frictionless "contact" between two or more different Eulerian materials.
+source: pydyna+manual
+purpose: Define the coupling interaction between EULERIAN materials in two overlapping, geometrically
+  similar, multi-material Eulerian mesh sets. The command allows a frictionless "contact" between two
+  or more different Eulerian materials.
 cards:
 - card: '1'
   fields:
-  - name: PSIDSLV PSIDMST
+  - name: PSID1
     type: I
     width: 10
+    position: 0
     default: '0'
+    desc: Part set ID of the 1st ALE or Eulerian set of mesh(es.
+    link: '*SET_PART'
+  - name: PSID2
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Part set ID of the 2nd ALE or Eulerian set of mesh(es).
+    link: '*SET_PART'
   - name: PFAC
-    type: I
-    width: 10
-    default: '0'
-    desc: A penalty factor for the coupling interaction between the two PSIDs.
-  - name: null
     type: F
     width: 10
+    position: 20
     default: '0.1'
-remarks: '1. Model Description. The 2 meshes must be of Eulerian formulation (the meshes are fixed in space, not moving).
-  Consider 2 overlapping Eulerian meshes. Each Eulerian mesh contains 2 physical materials, say a vacuum and a metal. This
-  card provides a frictionless "contact" or interaction between the 2 metals, since each resides in a different Eulerian mesh
-  system. Due to its restrictive nature, this option is currently only an experimental feature. 2. Contact Pressure. Contact
-  pressure is built up in two overlapping Eulerian elements if their combined material fill fraction exceeds 1.0 (penalty
-  formulation). 3. Materials. This feature needs to be combined with *MAT_VACUUM (element formulation 11). Example: Consider
-  an ALE/Eulerian multi-material model (ELFORM = 11) consisting of: PID 1 = *MAT_NULL (material 1) PID 2 = *MAT_VACUUM ⇒ PID
-  1 is merged at its boundary to PID 2. PID 3 = *MAT_NULL (material 3) PID 4 = *MAT_VACUUM ⇒ PID 3 is merged at its boundary
-  to PID 4. The mesh set containing PID 1 & 2 intersects or overlaps with the mesh set containing PID 3 & 4. PID 1 is given
-  an initial velocity in the positive x-direction. This will cause material 1 to contact material 3 (note that materials 2
-  & 4 are void). The interaction between materials 1 & 3 is possible by defining this coupling command. In this case material
-  1 can flow within the mesh region of PID 1 & 2 only, and material 3 can flow within the mesh region of PID 3 & 4 only. $...|....1....|....2....|....3....|....4....|....5....|....6....|....7....|...8
-  *ALE_MULTI-MATERIAL_GROUP $ SID SIDYTPE 1 1 2 1 3 1 4 1'
+    desc: A penalty factor for the coupling interaction between the two PSIDs.
+remarks: '1. Model Description. The 2 meshes must be of Eulerian formulation (the meshes are fixed in
+  space, not moving). Consider 2 overlapping Eulerian meshes. Each Eulerian mesh contains 2 physical materials,
+  say a vacuum and a metal. This card provides a frictionless "contact" or interaction between the 2 metals,
+  since each resides in a different Eulerian mesh system. Due to its restrictive nature, this option is
+  currently only an experimental feature. 2. Contact Pressure. Contact pressure is built up in two overlapping
+  Eulerian elements if their combined material fill fraction exceeds 1.0 (penalty formulation). 3. Materials.
+  This feature needs to be combined with *MAT_VACUUM (element formulation 11). Example: Consider an ALE/Eulerian
+  multi-material model (ELFORM = 11) consisting of: PID 1 = *MAT_NULL (material 1) PID 2 = *MAT_VACUUM
+  ⇒ PID 1 is merged at its boundary to PID 2. PID 3 = *MAT_NULL (material 3) PID 4 = *MAT_VACUUM ⇒ PID
+  3 is merged at its boundary to PID 4. The mesh set containing PID 1 & 2 intersects or overlaps with
+  the mesh set containing PID 3 & 4. PID 1 is given an initial velocity in the positive x-direction. This
+  will cause material 1 to contact material 3 (note that materials 2 & 4 are void). The interaction between
+  materials 1 & 3 is possible by defining this coupling command. In this case material 1 can flow within
+  the mesh region of PID 1 & 2 only, and material 3 can flow within the mesh region of PID 3 & 4 only.
+  $...|....1....|....2....|....3....|....4....|....5....|....6....|....7....|...8 *ALE_MULTI-MATERIAL_GROUP
+  $ SID SIDYTPE 1 1 2 1 3 1 4 1'
 related:
 - '*ALE_MULTI'
 - '*MAT_NULL'
 - '*MAT_VACUUM'
+- '*SET_PART'
 - '*SET_PART_LIST'
-notes: ''

@@ -1,20 +1,19 @@
 keyword: '*INCLUDE_COMPENSATION_TRIM_NODE'
 category: INCLUDE
-pages:
-- 2512
-- 2512
-purpose: Ensure tangency continuity in the neighborhood of a trim curve. These nodes can also be generated from *INTERFACE_COMPENSATION_3D_REFINE_RIGID.
+source: pydyna+manual
+purpose: Ensure tangency continuity in the neighborhood of a trim curve. These nodes can also be generated
+  from *INTERFACE_COMPENSATION_3D_REFINE_RIGID.
 cards:
 - card: '1'
   fields:
   - name: FILENAME
-    type: A80
-    width: 10
-    default: bndnd0.tmp
-    desc: 'File that contains a list of nodes (in type I10 per line) along part trim curves to ensure tangency during compensation.
-      This file can be generated from *INTERFACE_COMPENSATION_3D_- REFINE_RIGID. Revision Information: This keyword is available
-      as of Revision 114206.'
+    type: A
+    width: 256
+    position: 0
+    default: none
+    desc: Name of the keyword files containing nodes and elements information, with adaptive constraints
+      if exist. Currently all blanks must have the same numbers of nodes and elements.
+remarks: ''
 related:
 - '*INCLUDE'
 - '*INTERFACE_COMPENSATION_3D_REFINE_RIGID'
-notes: ''

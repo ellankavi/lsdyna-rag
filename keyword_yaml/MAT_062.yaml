@@ -1,52 +1,66 @@
 keyword: '*MAT_062'
 category: MAT
-pages:
-- 505
-- 506
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
-    desc: Mass density
+    position: 10
+    default: none
+    desc: Mass density.
   - name: E1
     type: F
     width: 10
-    desc: Initial Young's modulus, E1
+    position: 20
+    default: none
+    desc: Initial Young's modulus.
   - name: N1
     type: F
     width: 10
-    desc: Exponent in power law for Young's modulus, n1
+    position: 30
+    default: none
+    desc: Exponent in power law for Young's modulus.
   - name: V2
     type: F
     width: 10
-    desc: Viscous coefficient, V2
+    position: 40
+    default: none
+    desc: Viscous coefficient.
   - name: E2
     type: F
     width: 10
-    desc: Elastic modulus for viscosity, E2; see Remarks below.
+    position: 50
+    default: none
+    desc: Elastic modulus for viscosity.
   - name: N2
     type: F
     width: 10
-    desc: Exponent in power law for viscosity, n2
+    position: 60
+    default: none
+    desc: Exponent in power law for viscosity.
   - name: PR
     type: F
     width: 10
-    desc: Poisson's ratio, ν
-remarks: 'The model consists of a nonlinear elastic stiffness in parallel with a viscous damper. The elastic stiffness is
-  intended to limit total crush while the viscosity absorbs energy. The stiffness E2 exists to prevent timestep problems.
-  It is used for time step calculations as long as E1 t is smaller than E2. It has to be carefully chosen to take into account
-  the stiffening effects of the viscosity. Both E1 and V2 are nonlinear with crush as follows: E1 t= E1(V−n1) V2 t= V2|1 −V|n2
-  Here, V is the relative volume defined by the ratio of the current to initial volume. Viscosity generates a shear stress
-  given by τ= V2γ̇ . γ̇ is the engineering shear strain rate. Table showing typical values (units of N, mm, s): Variable Value
-  E1 0.0036 N1 4.0 V2 0.0015 E2 100.0 N2 0.2 PR 0.05'
+    position: 70
+    default: none
+    desc: Poisson's ratio.
+remarks: 'The model consists of a nonlinear elastic stiffness in parallel with a viscous damper. The elastic
+  stiffness is intended to limit total crush while the viscosity absorbs energy. The stiffness E2 exists
+  to prevent timestep problems. It is used for time step calculations as long as E1 t is smaller than
+  E2. It has to be carefully chosen to take into account the stiffening effects of the viscosity. Both
+  E1 and V2 are nonlinear with crush as follows: E1 t= E1(V−n1) V2 t= V2|1 −V|n2 Here, V is the relative
+  volume defined by the ratio of the current to initial volume. Viscosity generates a shear stress given
+  by τ= V2γ̇ . γ̇ is the engineering shear strain rate. Table showing typical values (units of N, mm,
+  s): Variable Value E1 0.0036 N1 4.0 V2 0.0015 E2 100.0 N2 0.2 PR 0.05'
 related:
 - '*MAT_VISCOUS_FOAM'
 - '*PART'
-notes: ''

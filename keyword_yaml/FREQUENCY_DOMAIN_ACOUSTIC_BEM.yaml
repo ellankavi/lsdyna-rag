@@ -1,282 +1,508 @@
 keyword: '*FREQUENCY_DOMAIN_ACOUSTIC_BEM'
-category: FREQUENCY_DOMAIN
-pages:
-- 2386
-- 2397
-purpose: Activate the boundary element method in frequency domain for acoustic problems. This keyword is ignored unless the
-  BEM=filename option is included in the LS-DYNA command line.
+category: FREQUENCY
+source: pydyna+manual
+purpose: Activate the boundary element method in frequency domain for acoustic problems. This keyword
+  is ignored unless the BEM=filename option is included in the LS-DYNA command line.
 cards:
 - card: '1'
   fields:
   - name: RO
     type: F
     width: 10
+    position: 0
     default: none
-    desc: 'Fluid density C Sound speed of the fluid: GT.0: Real constant sound speed LT.0: |C| is the load curve ID, which
-      defines the frequency dependent complex sound speed. See *FREQUENCY_- DOMAIN_ACOUSTIC_SOUND_SPEED.'
+    desc: Fluid Density.
   - name: C
     type: F
     width: 10
+    position: 10
     default: none
+    desc: "Sound speed of the fluid.\n GT.0: real constant sound speed.\n LT.0: |C| is the load curve
+      ID,which defines the frequency dependent complex sound speed.See *FREQUENCY_DOMAIN_ACOUSTIC_SOUND_SPEED."
   - name: FMIN
     type: F
     width: 10
+    position: 20
     default: none
-    desc: Minimum value of output frequencies
+    desc: Minimum value of output frequencies.
   - name: FMAX
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Maximum value of output frequencies
+    desc: Maximum value of output frequencies.
   - name: NFREQ
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: Number of output frequencies
+    desc: Number of output frequencies.
   - name: DTOUT
     type: F
     width: 10
+    position: 50
     default: '0.0'
-    desc: Time interval between writing velocity or acceleration, and pressure at boundary elements in the binary file, to
-      be proceeded at the end of LS-DYNA simulation.
+    desc: "Time interval between writing velocity or acceleration, and pressure at boundary\n\telements
+      in the binary file, to be proceeded at the end of LS-DYNA simulation."
   - name: TSTART
     type: F
     width: 10
+    position: 60
     default: '0.0'
-    desc: Start time for recording velocity or acceleration in LS-DYNA simulation. See Remark 1.
+    desc: Start time for recording velocity or acceleration in LS-DYNA simulation.
   - name: PREF
     type: F
     width: 10
+    position: 70
     default: '0.0'
-    desc: Reference pressure to be used to output pressure in dB, in the file Press_dB. If PREF = 0.0, the Press_dB file will
-      not be generated. A file called Press_Pa is generated and contains the pressure at the output nodes (see Card 2). See
-      Remark 2.
+    desc: "Reference pressure to be used to output pressure in dB, in file Press_dB. If\n\tRef_Pres=0,
+      Press_dB file will not be generated. A file called Press_Pa is\n\tgenerated and contains the pressure
+      at output nodes."
 - card: '2'
   fields:
   - name: NSIDEXT
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: Node ID, node set ID, or segment set ID of output exterior field points.
+    desc: Set ID, or Segment set ID of output exterior field points.
   - name: TYPEXT
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'Output exterior field point type: EQ.0: Node ID EQ.1: Node set ID EQ.2: Segment set ID'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Output exterior field point type.\n\tEQ.0: node ID.\n\tEQ.1: Node set ID.\n\tEQ.2: Segment
+      set ID."
   - name: NSIDINT
     type: I
     width: 10
+    position: 20
     default: '0'
-    desc: Node ID, node set ID, or segment set ID of output interior field points.
+    desc: Node set ID, or Segment set ID of output interior field points.
   - name: TYPINT
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: 'Output interior field point type: EQ.0: Node ID EQ.1: Node set ID EQ.2: Segment set ID'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Output interior field point type.\n\tEQ.0: node ID.\n\tEQ.1: Node set ID.\n\tEQ.2: Segment
+      set ID."
   - name: FFTWIN
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: 'FFT windows (Default = 0). See Remark 3. EQ.0: Rectangular window EQ.1: Hanning window EQ.2: Hamming window EQ.3:
-      Blackman window EQ.4: Raised cosine window EQ.5: Exponential window'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    desc: "FFT windows (Default=0).\n\tEQ.0: Rectangular window\n\tEQ.1: Hanning window\n\tEQ.2: Hamming
+      window\n\tEQ.3: Blackman window\n\tEQ.4: Raised cosine window\n\tEQ.5: Exponential window."
   - name: TRSLT
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: 'Request time domain results (see Remark 4): EQ.0: No time domain results are requested. EQ.1: Time domain results
-      are requested (Press_Pa_t gives'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "EQ.0: No time domain results are requested;\n\tEQ.1: Time domain results are requested.\n\tEQ.2:
+      time domain results are requested (Press_Pa_t gives real value pressure vs. time)."
   - name: IPFILE
     type: I
     width: 10
+    position: 60
     default: '0'
-    desc: 'Flag for output files (default = 0): EQ.0: Press_Pa (magnitude of pressure as a function of frequency), Press_dB
-      (sound pressure level or SPL as a function of frequency) and bepres (ASCII database file for LS-Prepost) are provided.
-      EQ.1: Press_Pa_real (the real part of the pressure as a function of frequency) and Press_Pa_imag (the imaginary part
-      of the pressure as a function of frequency) are provided, in addition to Press_Pa, Press_dB and bepres. EQ.10: Files
-      for IPFILE = 0 and fringe files for acoustic pressure. EQ.11: Files for IPFILE = 1 and fringe files for acoustic pressure.
-      EQ.20: Files for IPFILE = 0 and fringe files for sound pressure level. EQ.21: Files for IPFILE = 1 and fringe files
-      for sound pressure level. EQ.31: Files for IPFILE = 1 and fringe files for acoustic pressure (real part). EQ.41: Files
-      for IPFILE = 1 and fringe files for acoustic pressure (imaginary part).'
+    options:
+    - '0'
+    - '1'
+    - '10'
+    - '11'
+    - '20'
+    - '21'
+    - '31'
+    - '41'
+    desc: "Flag for output files (Default=0).\n\tEQ.0: Press_Pa (magnitude of pressure vs. frequency),
+      Press_dB (sound\n\tpressure level vs. frequency) and bepres (ASCII database file for LSPrepost)\n\tare
+      provided.\n\tEQ.1: Press_Pa_real (real part of the pressure vs. frequency) and\n\tPress_Pa_imag
+      (imaginary part of the pressure vs. frequency) are\n\tincluded, in addition to Press_Pa, Press_dB
+      and bepres.\n\tEQ.10: files for IPFILE = 0, and fringe files for acoustic pressure.\n\tEQ.11: files
+      for IPFILE = 1, and fringe files for acoustic pressure.\n\tEQ.20: files for IPFILE = 0, and fringe
+      files for sound pressure level.\n\tEQ.21: files for IPFILE = 1, and fringe files for sound pressure
+      level.\n\tEQ.31: files for IPFILE = 1, and fringe files for acoustic pressure(real part).\n\tEQ.41:
+      files for IPFILE = 1, and fringe files for acoustic pressure(imaginary part)."
   - name: IUNITS
     type: I
     width: 10
+    position: 70
     default: '0'
-    desc: 'Flag for unit changes (see Remark 5): EQ.0: Do not apply unit change. EQ.1: MKS units are used, no change needed.
-      EQ.2: Units: lbf × s2/in, inch, s, lbf, psi, etc. are used, changed to MKS in BEM Acoustic computation. EQ.3: Units:
-      kg, mm, ms, kN, GPa, etc. are used, changed to MKS in BEM acoustic computation. EQ.4: Units: ton, mm, s, N, MPa, etc.
-      are used, changed to MKS in BEM acoustic computation. Exponential FFT Window. Additional card for FFTWIN = 5.'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    desc: "Flag for unit changes\n\tEQ.0: No unit change applied;\n\tEQ.1: MKS units are used, no change
+      needed;\n\tEQ.2: Units (lbfxs2/in, inch, s, lbf, psi, etc.) are used, changed to MKS\n\t\tin BEM
+      Acoustic computation;\n\tEQ.3: Units (kg, mm, ms, kN, GPa, etc.) are used, changed to MKS in\n\t\tBEM
+      Acoustic computation;\n\tEQ.4: Units (ton, mm, s, N, MPa, etc.) are used, changed to MKS in\n\t\tBEM
+      Acoustic computation."
 - card: '3'
   fields:
   - name: METHOD
     type: I
     width: 10
+    position: 0
     default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    desc: "Method used in acoustic analysis (Default =0)\n\tEQ.0: Rayleigh method (very fast)\n\tEQ.1:
+      Kirchhoff method coupled to FEM for acoustics\n\t(*MAT_ACOUSTIC) (see Remark 4)\n\tEQ.2: Variational
+      Indirect BEM\n\tEQ.3: Collocation BEM\n\tEQ.4: Collocation BEM with Burton-Miller formulation for
+      exterior\n\tproblems (no irregular frequency phenomenon)."
   - name: MAXIT
     type: I
     width: 10
+    position: 10
     default: '100'
+    desc: "Maximum number of iterations for iterative solver (Default =100)\t(Used only if METHOD>=2)."
   - name: TOLITR
     type: F
     width: 10
-    default: 10-4
+    position: 20
+    default: 1E-4
+    desc: Tolerance for iterative solver (Default=1.E-4).
   - name: NDD
     type: I
     width: 10
+    position: 30
     default: '1'
+    desc: "Number of Domain Decomposition, used for memory saving.\n\tFor large problems, the boundary
+      mesh is decomposed into NDD\n\tdomains for less memory allocation.\n\tThis option is only used if
+      METHOD>=2.."
   - name: TOLLR
     type: F
     width: 10
-    default: 10-6
+    position: 40
+    default: 1E-6
+    desc: Tolerance for low rank approximation of dense matrix (Default=1.E-6).
   - name: TOLFCT
     type: F
     width: 10
-    default: 10-6
+    position: 50
+    default: 1E-6
+    desc: Tolerance in factorization of low rank matrix (Default=1.E-6).
   - name: IBDIM
     type: I
     width: 10
+    position: 60
     default: '1000'
+    desc: Inner iteration limit in GMRES iterative solver (Default=1000).
   - name: NPG
     type: I
     width: 10
+    position: 70
     default: '2'
+    desc: Number of Gauss integration points (Default=2).
 - card: '4'
   fields:
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: .
   - name: NBC
     type: I
     width: 10
+    position: 10
     default: '1'
+    desc: Number of boundary condition cards (Card 5) (default = 1).
   - name: RESTRT
     type: I
     width: 10
+    position: 20
     default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '-3'
+    - '4'
+    - '5'
+    desc: "This flag is used to save an LS-DYNA analysis if the binary output file in the (bem=filename)
+      option has not been changed(default = 0).\n EQ.0: LS-DYNA time domain analysis is processed and
+      generates a new binary file.\n EQ.1: LS-DYNA time domain analysis is not processed.The binary files
+      from previous run are used. The files include the binary output file filename, and the binary file
+      bin_velfreq, which saves the boundary velocity from FFT.\n EQ.2: LS-DYNA restarts from d3dump file
+      by using \"R=\"command line parameter. This is useful when the last run was interrupted by sense
+      switches such as \"sw1\".\n EQ.3: LS-DYNA reads in user provided velocity history saved in an ASCII
+      file, bevel.\nEQ.-3:\tLS-DYNA reads in user provided velocity spectrum saved in an ASCII file, bevelf\n
+      EQ.4: run acoustic computation on a boundary element mesh with velocity information given with a
+      denser finite element mesh in last run. This option requires both \"bem = filename\" and \"lbem
+      = filename2\" in the command line, where filename2 is the name of the binary file generated in the
+      last run with denser mesh.\n EQ.5: LS-DYNA time domain analysis is not processed. The binary file
+      filename from previous run is used. An FFT is performed to get the new frequency domain boundary
+      velocity and the results are saved in bin_velfreq."
   - name: IEDGE
     type: I
     width: 10
+    position: 30
     default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Free edge and multi-connection constraints option (default = 0).\n\tEQ.0: free edge and multi-connection
+      constraints not considered.\n\tEQ.1: free edge and multi-connection constraints considered.\n\tEQ.2:
+      only free edge constraints are considered.\n\tEQ.3: only multi-connection constraints are considered."
   - name: NOEL
     type: I
     width: 10
+    position: 40
     default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Location where normal velocity or acceleration is taken (default = 0).\n\tEQ.0: elements or
+      segments.\n\tEQ.1: nodes."
   - name: NFRUP
     type: I
     width: 10
+    position: 50
     default: '0'
+    desc: "Preconditioner update option.\n\tEQ.0: updated at every frequency.\n\tEQ.N: updated for every
+      N frequencies."
   - name: VELOUT
     type: I
     width: 10
+    position: 60
     default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Flag for writing out nodal or elemental velocity data.\n\tEQ.0: No writing out velocity data.\n\tEQ.1:
+      write out time domain velocity data (in x, y and z directions).\n\tEQ.2: write out frequency domain
+      velocity data (in normal direction)."
   - name: DBA
     type: I
     width: 10
+    position: 70
     default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    desc: "Flag for writing out weighted SPL file Press_dBA with different weighting options.\n\tEQ.0:
+      No writing out Press_dBA.\n\tEQ.1: write out Press_dBA and use A-weighting.\n\tEQ.2: write out Press_dBA
+      and use B-weighting.\n\tEQ.3: write out Press_dBA and use C-weighting.\n\tEQ.4: write out Press_dBA
+      and use D-weighting."
 - card: '5'
   fields:
-  - name: NSIDPC
+  - name: SSID
     type: I
     width: 10
+    position: 0
     default: '0'
+    desc: Part, part set ID, or segment set ID of boundary elements.
+  - name: SSTYPE
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Boundary element type:\n\tEQ.0: part Set ID\n\tEQ.1: part ID\n\tEQ.2: segment set ID."
+  - name: NORM
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "NORM should be set such that the normal vectors point away from the fluid.\n\tEQ.0: normal
+      vectors are not inverted (default).\n\tEQ.1: normal vectors are inverted."
+  - name: BEMTYPE
+    type: I
+    width: 10
+    position: 30
+    default: '0'
+    desc: "Type of input boundary values in BEM analysis.\n\tEQ.0: boundary velocity will be processed
+      in BEM analysis.\n\tEQ.1: boundary acceleration will be processed in BEM analysis.\n\tEQ.2: pressure
+      is prescribed and the real and imaginary parts are given by LC1 and LC2.\n\tEQ.3: normal velocity
+      is prescribed and the real and imaginary parts are given by LC1 and LC2.\n\tEQ.4: impedance is prescribed
+      and the real and imaginary parts are given by LC1 and LC2.\n\tEQ.-n: normal velocity (only real
+      part) is prescribed, through load\n\tcurve n. An amplitude versus. frequency load curve (with curve
+      ID n) needs to be defined."
+  - name: LC1
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Load curve ID for defining real part of pressure, normal velocity or impedance.
+    link: '*DEFINE_CURVE'
+  - name: LC2
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Load curve ID for defining imaginary part of pressure, normal velocity or impedance.
+    link: '*DEFINE_CURVE'
 - card: '6'
   fields:
-  - name: PID
-    type: I
+  - name: T_HOLD
+    type: F
     width: 10
-    default: '0'
-remarks: '6 7 VARIABLE DESCRIPTION METHOD Method used in acoustic analysis: EQ.0: Rayleigh method (very fast) EQ.1: Kirchhoff
-  method coupled to FEM for acoustics (*MAT_- ACOUSTIC). See Remark 6. EQ.2: Variational Indirect BEM VARIABLE DESCRIPTION
-  EQ.3: Collocation BEM EQ.4: Collocation BEM with Burton-Miller formulation for exterior problems (no irregular frequency
-  phenomenon) MAXIT Maximum number of iterations for iterative solver (default = 100) if METHOD ≥ 2. TOLITR Tolerance for
-  the iterative solver. The default value is 10−4. NDD Number of domain decompositions, used for memory saving. For large
-  problems, the boundary mesh is decomposed into NDD domains for less memory allocation. This option is only used if METHOD
-  ≥ 2. TOLLR Tolerance for low rank approximation of dense matrix (default = 10−6). TOLFCT Tolerance in factorization of the
-  low rank matrix (default = 10−6). IBDIM Inner iteration limit in GMRES iterative solver (default = 1000). NPG Number of
-  Gauss integration points (default = 2). Card 4 1 2 3 4 5 6 7 8 Variable NBC RESTRT IEDGE NOEL NFRUP VELOUT DBA Type I I
-  I I I I I Default 1 0 0 0 0 0 0 Remark 8 9 10 11 VARIABLE DESCRIPTION NBC Number of boundary condition cards (default =
-  1). See Card 4.1. RESTRT This flag is used to save an LS-DYNA analysis if the binary output file in the (bem=filename) option
-  has not been changed (default = 0). VARIABLE DESCRIPTION EQ.0: LS-DYNA time domain analysis is processed and generates a
-  new binary file. EQ.1: LS-DYNA time domain analysis is not processed. The binary files from previous run are used. The files
-  include the binary output file filename and the binary file bin_velfreq, which saves the boundary velocity from FFT. EQ.2:
-  LS-DYNA restarts from d3dump file by using "R=" command line parameter. This is useful when the last run was interrupted
-  by sense switches such as "sw1". EQ.3: LS-DYNA reads in user provided velocity history saved in an ASCII file, bevel. EQ.4:
-  Run acoustic computation on a boundary element mesh with velocity information given with a denser finite element mesh in
-  last run. This option requires both "bem = filename" and "lbem = filename2" in the command line, where filename2 is the
-  name of the binary file generated in the last run with denser mesh. EQ.5: LS-DYNA time domain analysis is not processed.
-  The binary file filename from previous run is used. An FFT is performed to get the new frequency domain boundary velocity
-  and the results are saved in bin_velfreq. IEDGE Free edge and multi-connection constraints option (default = 0): EQ.0: Free
-  edge and multi-connection constraints not considered. EQ.1: Free edge and multi-connection constraints considered. EQ.2:
-  Only free edge constraints are considered. EQ.3: Only multi-connection constraints are considered. NOEL Location where normal
-  velocity or acceleration is taken (default = 0): EQ.0: Elements or segments EQ.1: Nodes NFRUP Preconditioner update option:
-  EQ.0: Updated at every frequency. GE.1: Updated for every NFRUP frequencies. VARIABLE DESCRIPTION VELOUT Flag for writing
-  out nodal or elemental velocity data: EQ.0: Do not write out velocity data. EQ.1: Write out time domain velocity data (in
-  x, y and z directions). EQ.2: Write out frequency domain velocity data (in normal direction). DBA Flag for writing out weighted
-  SPL files with different weighting options: EQ.0: Do not write out weighted SPL files. EQ.1: Write out Press_dB(A) by using
-  A-weighting. EQ.2: Write out Press_dB(B) by using B-weighting. EQ.3: Write out Press_dB(C) by using C-weighting. EQ.4: Write
-  out Press_dB(D) by using D-weighting. Boundary Condition Cards. The deck must include NBC cards in this format: one for
-  each boundary condition. Card 4.1 1 2 3 4 5 6 7 8 Variable SSID SSTYPE NORM BEMTYP LC1 LC2 Type I I I I I I Default 0 0
-  0 0 0 0 Remark 12 VARIABLE DESCRIPTION SSID Part, part set ID, or segment set ID of boundary elements SSTYPE Boundary element
-  type: EQ.0: Part set ID EQ.1: Part ID EQ.2: Segment set ID VARIABLE DESCRIPTION NORM NORM should be set such that the normal
-  vectors point away from the fluid. EQ.0: Normal vectors are not inverted (default). EQ.1: Normal vectors are inverted. BEMTYP
-  Type of input boundary values in BEM analysis. EQ.0: Boundary velocity will be processed in BEM analysis. EQ.1: Boundary
-  acceleration will be processed in BEM analysis. EQ.2: Pressure is prescribed, and the real and imaginary parts are given
-  by LC1 and LC2. EQ.3: Normal velocity is prescribed, and the real and imaginary parts are given by LC1 and LC2. EQ.4: Impedance
-  is prescribed, and the real and imaginary parts are given by LC1 and LC2. LT.0: Normal velocity (only real part) is prescribed
-  through amplitude as a function of frequency load curve with curve ID |BEMTYP|. LC1 Load curve ID for defining real part
-  of pressure, normal velocity or impedance LC2 Load curve ID for defining imaginary part of pressure, normal velocity or
-  impedance Panel Contribution Card. Additional for PANEL_CONTRIBUTION keyword option. Card 5 1 2 3 4 5 6 7 8 Variable NSIDPC
-  Type I Default 0 Remark 13 VARIABLE DESCRIPTION NSIDPC Node set ID for the field points where panel contributions to SPL
-  (Sound Pressure Level) are requested Half Space Card. Additional card for HALF_SPACE keyword option. Card 6 1 2 3 4 5 6
-  7 8 Variable PID Type I Default 0 VARIABLE DESCRIPTION PID Plane ID for defining the half-space problem; see keyword *DEFINE_PLANE.
-  Remarks: 1. TSART Field. TSTART indicates the time at which velocity or acceleration and pressure are stored in the binary
-  file. 2. PREF Field. This reference pressure is required for the computation of the pressure in dB. Usually, in International
-  Unit System the reference pressure is 20 μPa. 3. FFT Windowing. Velocity or acceleration (pressure) is provided by LS-DYNA
-  analysis. They are written in a binary file (bem=filename). The boundary element method is processed after the LS-DYNA analysis.
-  An FFT algorithm is used to transform time domain data into frequency domain in order to use the boundary element method
-  for acoustics. To overcome the FFT leakage problem due to the truncation of the temporal response, several windows are proposed.
-  Windowing is used to have a periodic velocity, acceleration and pressure in order to use the FFT. 4. TRSLT Field. If time
-  domain results are requested, FMIN is changed to 0.0 in the code. 5. IUNITS Field. Units are automatically converted into
-  kg, m, s, N, and Pa so that the reference pressure will not be too small. For example, it may be as low as 20. × 10-15 GPa
-  if one uses the units kg, mm, ms, kN, and GPa, and this may result in truncation error in the computation, especially in
-  single precision version. 6. METHOD Field. The Rayleigh method is an approximation suitable only for external radiation
-  problems. It is very fast since there is no linear system to solve. The Kirchhoff method involves coupling the BEM and FEM
-  for acoustics (*MAT_ACOUSTIC) with a non-reflecting boundary condition; see *BOUNDARY_NON_REFLECTING. In this case, at least
-  one fluid layer with a non-reflecting boundary condition is merged with the vibrating structure. This additional fluid is
-  given in *MAT_ACOUSTIC by the same density and sound speed as used in this keyword. When used appropriately, both methods
-  provide a good approximation to a full BEM calculation for external problems. 7. NDD Field. The BEM formulation for large
-  and medium size problems (more than 2000 boundary elements) is memory and time consuming. In this case, LS-DYNA may be run
-  using the memory option. To save memory, domain decomposition can be used. 8. RESTRT Field. The binary file generated by
-  a previous run can be used for the next run by using the restart option. With the restart option the BEM calculation uses
-  the binary file generated from a previous calculation. In this case, the frequency range can be changed. However, the time
-  parameters should not be modified between calculations. 9. IEDGE Field. This field only applies to METHOD = 2, the Variational
-  Indirect BEM. 10. NOEL Field. This field specifies whether the element or nodal velocity (or acceleration) is taken from
-  FEM computation. NOEL should be 0 if Kirchhoff method (METHOD = 1) is used since elemental pressure is processed in FEM.
-  NOEL should be 0 if Burton-Miller collocation method (METHOD = 4) is used since a constant strength element formulation
-  is adopted. In other cases, it is strongly recommended to use element velocity or acceleration (NOEL = 0) if a T-Section
-  appears in the boundary element mesh. See Figure 22-1. 11. NFRUP Field. The preconditioner is obtained with the factorization
-  of the influence coefficient matrix. To conserve CPU time, it can be retained for several frequencies. By default (NFRUP
-  = 0), the preconditioner is updated for Figure 22-1. T-section. every frequency. Note that in MPP version, the preconditioner
-  is updated every NFRUP frequencies on each processor. 12. Boundary Condition Cards. Card 4.1 can be defined if the boundary
-  elements are composed of several panels. It can be defined multiple times if more than 2 panels are used. Each Card 4.1
-  defines one panel. 13. NSIDPC Field. The field points where the panel contribution analysis is requested must be one of
-  the field points for acoustic computation (it must be included in the nodes specified by the NSIDEXT or NSIDINT). The panels
-  are defined by Cards 4 and 4.1. 14. Element Sizing. To obtain accurate results, the element size should not be greater than
-  1/6 of the wave length  (= c/f where c is the wave speed and f is the frequency). 15. Acoustic Transfer Vector. The Acoustic
-  Transfer Vector can be obtained by including the option ATV in the keyword. It calculates acoustic pressure (and sound pressure
-  level) at field points due to unit normal velocity of each surface node. ATV is dependent on structure model, properties
-  of acoustic fluid as well as location of field points. When ATV option is included, the structure does not need any external
-  excitation, and the curve IDs LC1 and LC2 are ignored. A binary plot database d3atv can be obtained by setting BINARY =
-  1 in *DATABASE_FREQUENCY_BINARY_D3ATV. 16. Modal Acoustic Transfer Vector. The Modal Acoustic Transfer Vector (MATV) is
-  calculated when the MATV keyword option is included. The MATV option requires that the implicit eigenvalue solver be used,
-  which is activated by keywords *CONTROL_IMPLICIT_GENERAL, and *CONTROL_- IMPLICIT_EIGENVALUE. It calculates acoustic pressure
-  (and sound pressure level) at field points due to vibration in the form of eigenmodes. For each excitation frequency f,
-  LS-DYNA generates the pseudo-velocity boundary condition 2πif{φ}j, where i= √−1 is the imaginary unit and runs acoustic
-  computation for each field point, based on the psedo-velocity boundary conditions, to get the MATV matrices. The MATV matrices
-  are saved in binary file bin_bepressure for future use. Like ATV, MATV is also only dependent on structure model, properties
-  of acoustic fluids as well as the location of field points. 17. Output Files. The result files: Press_Pa, Press_dB, Press_Pa_real,
+    position: 0
+    default: '0.0'
+    desc: Hold-off period before the exponential window. The length of the hold-off period should coincide
+      with the pre-trigger time to reduce the effects of noise in the captured time domain data. It is
+      only used when FFTWIN = 5.
+  - name: DECAY
+    type: F
+    width: 10
+    position: 10
+    default: '0.02'
+    desc: Decay ratio at the end of capture duration. For example, if the DECAY = 0.02, it means that
+      the vibration is forced to decay to 2% of its amplitude within the capture duration. This field
+      is only used when FFTWIN = 5.
+remarks: '6 7 VARIABLE DESCRIPTION METHOD Method used in acoustic analysis: EQ.0: Rayleigh method (very
+  fast) EQ.1: Kirchhoff method coupled to FEM for acoustics (*MAT_- ACOUSTIC). See Remark 6. EQ.2: Variational
+  Indirect BEM VARIABLE DESCRIPTION EQ.3: Collocation BEM EQ.4: Collocation BEM with Burton-Miller formulation
+  for exterior problems (no irregular frequency phenomenon) MAXIT Maximum number of iterations for iterative
+  solver (default = 100) if METHOD ≥ 2. TOLITR Tolerance for the iterative solver. The default value is
+  10−4. NDD Number of domain decompositions, used for memory saving. For large problems, the boundary
+  mesh is decomposed into NDD domains for less memory allocation. This option is only used if METHOD ≥
+  2. TOLLR Tolerance for low rank approximation of dense matrix (default = 10−6). TOLFCT Tolerance in
+  factorization of the low rank matrix (default = 10−6). IBDIM Inner iteration limit in GMRES iterative
+  solver (default = 1000). NPG Number of Gauss integration points (default = 2). Card 4 1 2 3 4 5 6 7
+  8 Variable NBC RESTRT IEDGE NOEL NFRUP VELOUT DBA Type I I I I I I I Default 1 0 0 0 0 0 0 Remark 8
+  9 10 11 VARIABLE DESCRIPTION NBC Number of boundary condition cards (default = 1). See Card 4.1. RESTRT
+  This flag is used to save an LS-DYNA analysis if the binary output file in the (bem=filename) option
+  has not been changed (default = 0). VARIABLE DESCRIPTION EQ.0: LS-DYNA time domain analysis is processed
+  and generates a new binary file. EQ.1: LS-DYNA time domain analysis is not processed. The binary files
+  from previous run are used. The files include the binary output file filename and the binary file bin_velfreq,
+  which saves the boundary velocity from FFT. EQ.2: LS-DYNA restarts from d3dump file by using "R=" command
+  line parameter. This is useful when the last run was interrupted by sense switches such as "sw1". EQ.3:
+  LS-DYNA reads in user provided velocity history saved in an ASCII file, bevel. EQ.4: Run acoustic computation
+  on a boundary element mesh with velocity information given with a denser finite element mesh in last
+  run. This option requires both "bem = filename" and "lbem = filename2" in the command line, where filename2
+  is the name of the binary file generated in the last run with denser mesh. EQ.5: LS-DYNA time domain
+  analysis is not processed. The binary file filename from previous run is used. An FFT is performed to
+  get the new frequency domain boundary velocity and the results are saved in bin_velfreq. IEDGE Free
+  edge and multi-connection constraints option (default = 0): EQ.0: Free edge and multi-connection constraints
+  not considered. EQ.1: Free edge and multi-connection constraints considered. EQ.2: Only free edge constraints
+  are considered. EQ.3: Only multi-connection constraints are considered. NOEL Location where normal velocity
+  or acceleration is taken (default = 0): EQ.0: Elements or segments EQ.1: Nodes NFRUP Preconditioner
+  update option: EQ.0: Updated at every frequency. GE.1: Updated for every NFRUP frequencies. VARIABLE
+  DESCRIPTION VELOUT Flag for writing out nodal or elemental velocity data: EQ.0: Do not write out velocity
+  data. EQ.1: Write out time domain velocity data (in x, y and z directions). EQ.2: Write out frequency
+  domain velocity data (in normal direction). DBA Flag for writing out weighted SPL files with different
+  weighting options: EQ.0: Do not write out weighted SPL files. EQ.1: Write out Press_dB(A) by using A-weighting.
+  EQ.2: Write out Press_dB(B) by using B-weighting. EQ.3: Write out Press_dB(C) by using C-weighting.
+  EQ.4: Write out Press_dB(D) by using D-weighting. Boundary Condition Cards. The deck must include NBC
+  cards in this format: one for each boundary condition. Card 4.1 1 2 3 4 5 6 7 8 Variable SSID SSTYPE
+  NORM BEMTYP LC1 LC2 Type I I I I I I Default 0 0 0 0 0 0 Remark 12 VARIABLE DESCRIPTION SSID Part, part
+  set ID, or segment set ID of boundary elements SSTYPE Boundary element type: EQ.0: Part set ID EQ.1:
+  Part ID EQ.2: Segment set ID VARIABLE DESCRIPTION NORM NORM should be set such that the normal vectors
+  point away from the fluid. EQ.0: Normal vectors are not inverted (default). EQ.1: Normal vectors are
+  inverted. BEMTYP Type of input boundary values in BEM analysis. EQ.0: Boundary velocity will be processed
+  in BEM analysis. EQ.1: Boundary acceleration will be processed in BEM analysis. EQ.2: Pressure is prescribed,
+  and the real and imaginary parts are given by LC1 and LC2. EQ.3: Normal velocity is prescribed, and
+  the real and imaginary parts are given by LC1 and LC2. EQ.4: Impedance is prescribed, and the real and
+  imaginary parts are given by LC1 and LC2. LT.0: Normal velocity (only real part) is prescribed through
+  amplitude as a function of frequency load curve with curve ID |BEMTYP|. LC1 Load curve ID for defining
+  real part of pressure, normal velocity or impedance LC2 Load curve ID for defining imaginary part of
+  pressure, normal velocity or impedance Panel Contribution Card. Additional for PANEL_CONTRIBUTION keyword
+  option. Card 5 1 2 3 4 5 6 7 8 Variable NSIDPC Type I Default 0 Remark 13 VARIABLE DESCRIPTION NSIDPC
+  Node set ID for the field points where panel contributions to SPL (Sound Pressure Level) are requested
+  Half Space Card. Additional card for HALF_SPACE keyword option. Card 6 1 2 3 4 5 6 7 8 Variable PID
+  Type I Default 0 VARIABLE DESCRIPTION PID Plane ID for defining the half-space problem; see keyword
+  *DEFINE_PLANE. Remarks: 1. TSART Field. TSTART indicates the time at which velocity or acceleration
+  and pressure are stored in the binary file. 2. PREF Field. This reference pressure is required for the
+  computation of the pressure in dB. Usually, in International Unit System the reference pressure is 20
+  μPa. 3. FFT Windowing. Velocity or acceleration (pressure) is provided by LS-DYNA analysis. They are
+  written in a binary file (bem=filename). The boundary element method is processed after the LS-DYNA
+  analysis. An FFT algorithm is used to transform time domain data into frequency domain in order to use
+  the boundary element method for acoustics. To overcome the FFT leakage problem due to the truncation
+  of the temporal response, several windows are proposed. Windowing is used to have a periodic velocity,
+  acceleration and pressure in order to use the FFT. 4. TRSLT Field. If time domain results are requested,
+  FMIN is changed to 0.0 in the code. 5. IUNITS Field. Units are automatically converted into kg, m, s,
+  N, and Pa so that the reference pressure will not be too small. For example, it may be as low as 20.
+  × 10-15 GPa if one uses the units kg, mm, ms, kN, and GPa, and this may result in truncation error in
+  the computation, especially in single precision version. 6. METHOD Field. The Rayleigh method is an
+  approximation suitable only for external radiation problems. It is very fast since there is no linear
+  system to solve. The Kirchhoff method involves coupling the BEM and FEM for acoustics (*MAT_ACOUSTIC)
+  with a non-reflecting boundary condition; see *BOUNDARY_NON_REFLECTING. In this case, at least one fluid
+  layer with a non-reflecting boundary condition is merged with the vibrating structure. This additional
+  fluid is given in *MAT_ACOUSTIC by the same density and sound speed as used in this keyword. When used
+  appropriately, both methods provide a good approximation to a full BEM calculation for external problems.
+  7. NDD Field. The BEM formulation for large and medium size problems (more than 2000 boundary elements)
+  is memory and time consuming. In this case, LS-DYNA may be run using the memory option. To save memory,
+  domain decomposition can be used. 8. RESTRT Field. The binary file generated by a previous run can be
+  used for the next run by using the restart option. With the restart option the BEM calculation uses
+  the binary file generated from a previous calculation. In this case, the frequency range can be changed.
+  However, the time parameters should not be modified between calculations. 9. IEDGE Field. This field
+  only applies to METHOD = 2, the Variational Indirect BEM. 10. NOEL Field. This field specifies whether
+  the element or nodal velocity (or acceleration) is taken from FEM computation. NOEL should be 0 if Kirchhoff
+  method (METHOD = 1) is used since elemental pressure is processed in FEM. NOEL should be 0 if Burton-Miller
+  collocation method (METHOD = 4) is used since a constant strength element formulation is adopted. In
+  other cases, it is strongly recommended to use element velocity or acceleration (NOEL = 0) if a T-Section
+  appears in the boundary element mesh. See Figure 22-1. 11. NFRUP Field. The preconditioner is obtained
+  with the factorization of the influence coefficient matrix. To conserve CPU time, it can be retained
+  for several frequencies. By default (NFRUP = 0), the preconditioner is updated for Figure 22-1. T-section.
+  every frequency. Note that in MPP version, the preconditioner is updated every NFRUP frequencies on
+  each processor. 12. Boundary Condition Cards. Card 4.1 can be defined if the boundary elements are composed
+  of several panels. It can be defined multiple times if more than 2 panels are used. Each Card 4.1 defines
+  one panel. 13. NSIDPC Field. The field points where the panel contribution analysis is requested must
+  be one of the field points for acoustic computation (it must be included in the nodes specified by the
+  NSIDEXT or NSIDINT). The panels are defined by Cards 4 and 4.1. 14. Element Sizing. To obtain accurate
+  results, the element size should not be greater than 1/6 of the wave length  (= c/f where c is the
+  wave speed and f is the frequency). 15. Acoustic Transfer Vector. The Acoustic Transfer Vector can be
+  obtained by including the option ATV in the keyword. It calculates acoustic pressure (and sound pressure
+  level) at field points due to unit normal velocity of each surface node. ATV is dependent on structure
+  model, properties of acoustic fluid as well as location of field points. When ATV option is included,
+  the structure does not need any external excitation, and the curve IDs LC1 and LC2 are ignored. A binary
+  plot database d3atv can be obtained by setting BINARY = 1 in *DATABASE_FREQUENCY_BINARY_D3ATV. 16. Modal
+  Acoustic Transfer Vector. The Modal Acoustic Transfer Vector (MATV) is calculated when the MATV keyword
+  option is included. The MATV option requires that the implicit eigenvalue solver be used, which is activated
+  by keywords *CONTROL_IMPLICIT_GENERAL, and *CONTROL_- IMPLICIT_EIGENVALUE. It calculates acoustic pressure
+  (and sound pressure level) at field points due to vibration in the form of eigenmodes. For each excitation
+  frequency f, LS-DYNA generates the pseudo-velocity boundary condition 2πif{φ}j, where i= √−1 is the
+  imaginary unit and runs acoustic computation for each field point, based on the psedo-velocity boundary
+  conditions, to get the MATV matrices. The MATV matrices are saved in binary file bin_bepressure for
+  future use. Like ATV, MATV is also only dependent on structure model, properties of acoustic fluids
+  as well as the location of field points. 17. Output Files. The result files: Press_Pa, Press_dB, Press_Pa_real,
   Press_Pa_imag, Press_Pa_t and Press_dB_t have an xy-plot format that LSPrePost can read and plot.'
 related:
 - '*BOUNDARY_NON_REFLECTING'
 - '*CONTROL_IMPLICIT_GENERAL'
 - '*DATABASE_FREQUENCY_BINARY_D3ATV'
+- '*DEFINE_CURVE'
 - '*DEFINE_PLANE'
 - '*FREQUENCY_DOMAIN'
+- '*FREQUENCY_DOMAIN_ACOUSTIC_SOUND_SPEED'
 - '*MAT_ACOUSTIC'
-notes: ''

@@ -1,24 +1,25 @@
 keyword: '*INITIAL_VOID_SET'
 category: INITIAL
-pages:
-- 2649
-- 2649
-purpose: Define initial voided part set IDs or part numbers. This command can be used only when ELFORM = 12 in *SECTION_SOLID.
-  Void materials cannot be created during the calculation. Fluid elements which are evacuated, such as by a projectile moving
-  through the fluid, during the calculation are approximated as fluid elements with very low densities. The constitutive properties
-  of fluid materials used as voids must be identical to those of the materials which will fill the voided elements during
-  the calculation. Mixing of two fluids with different properties is not permitted with this option.
+source: pydyna+manual
+purpose: Define initial voided part set IDs or part numbers. This command can be used only when ELFORM
+  = 12 in *SECTION_SOLID. Void materials cannot be created during the calculation. Fluid elements which
+  are evacuated, such as by a projectile moving through the fluid, during the calculation are approximated
+  as fluid elements with very low densities. The constitutive properties of fluid materials used as voids
+  must be identical to those of the materials which will fill the voided elements during the calculation.
+  Mixing of two fluids with different properties is not permitted with this option.
 cards:
 - card: '1'
   fields:
-  - name: PSID/PID
+  - name: PSID
     type: I
     width: 10
+    position: 0
     default: none
-remarks: This void option and multiple materials per element, see *ALE_MULTI-MATERIAL_- GROUP are incompatible and cannot
-  be used together in the same run.
+    desc: Part set ID, see also *SET_PART.
+    link: '*SET_PART'
+remarks: This void option and multiple materials per element, see *ALE_MULTI-MATERIAL_- GROUP are incompatible
+  and cannot be used together in the same run.
 related:
 - '*ALE_MULTI'
 - '*SECTION_SOLID'
 - '*SET_PART'
-notes: ''

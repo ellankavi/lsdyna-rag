@@ -1,315 +1,418 @@
 keyword: '*MAT_HYSTERETIC_BEAM'
 category: MAT
-pages:
-- 1327
-- 1346
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
+    position: 0
     default: none
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Mass density E Young's modulus
+    desc: Mass density.
   - name: E
     type: F
     width: 10
+    position: 20
     default: none
+    desc: Young’s modulus.
   - name: PR
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Poisson's ratio
+    desc: Poisson’s ratio
   - name: IAX
     type: I
     width: 10
+    position: 40
     default: '1'
-    desc: 'Abscissa definition for axial yield force as a function of inelastic deformation/strain curves (LCAT and LCAC on
-      Card 2): EQ.1: plastic deformation (change in length) EQ.2: nominal plastic strain, that is, plastic deformation initial
-      length'
+    options:
+    - '1'
+    - '2'
+    desc: "Abscissa definition for axial yield force as a function of inelastic deformation/strain curves
+      (LCAT and LCAC on Card 2):\nEQ.1:\tplastic deformation(change in length)\nEQ.2 : nominal plastic
+      strain, that is,\n plastic deformation/ initial length."
   - name: ISURF
     type: I
     width: 10
+    position: 50
     default: '1'
-    desc: 'Yield surface type for interaction (see Remark 2): EQ.1: simple power law (default) EQ.2: power law based on resultant
-      moment EQ.3: skewed yield surface version of ISURF = 2 (see'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: "Yield surface type for interaction:\nEQ.1:\tsimple power law(default)\nEQ.2 : power law based
+      on resultant moment\nEQ.3 : skewed yield surface version of ISURF = 2"
   - name: IHARD
     type: I
     width: 10
+    position: 60
     default: '2'
-    desc: 'Hardening type during cyclic response (see Remark 6): EQ.1: cumulative absolute deformation EQ.2: peak deformation
-      EQ.3: peak deformation, yield-oriented EQ.4: peak deformation, peak-oriented'
+    options:
+    - '2'
+    - '1'
+    - '3'
+    - '4'
+    desc: "Hardening type during cyclic response \nEQ.1:\tcumulative absolute deformation\nEQ.2:\tpeak
+      deformation\nEQ.3 : peak deformation, yield - oriented\nEQ.4 : peak deformation, peak - oriented"
   - name: IFEMA
     type: I
     width: 10
+    position: 70
     default: '0'
-    desc: 'Flag for input of FEMA thresholds (Cards 8, 9 and 10; see Remarks 9 and 11): EQ.0: no input EQ.1: input of rotation
-      thresholds only EQ.2: input of rotation and axial strain thresholds EQ.3: input of rotation, axial strain and shear
-      strain thresholds'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Flag for input of FEMA thresholds \nEQ.0:\tno input\nEQ.1:\tinput of rotation thresholds only\nEQ.2
+      : input of rotation and axial strain thresholds\nEQ.3 : input of rotation, axial strainand shear
+      strain thresholds"
 - card: '2'
   fields:
   - name: LCPMS
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Load curve ID (See *DEFINE_CURVE) giving normalized yield moment as a function of plastic rotation at hinges about
-      the local s-axis. All values are positive.
+    desc: Load curve ID (See *DEFINE_CURVE) giving normalized yield moment as a function of plastic rotation
+      at hinges about the local s-axis. All values are positive
+    link: '*DEFINE_CURVE'
   - name: SFS
     type: F
     width: 10
+    position: 10
     default: '1.0'
-    desc: Representative yield moment for plastic hinges about local the saxis (scales the normalized moment from LCPMS)
+    desc: Representative yield moment for plastic hinges about local the s-axis (scales the normalized
+      moment from LCPMS) .
   - name: LCPMT
     type: I
     width: 10
-    default: LCPMS
-    desc: Load curve ID (See *DEFINE_CURVE) giving normalized yield moment as a function of plastic rotation at hinges about
-      the local t-axis. All values are positive.
+    position: 20
+    default: none
+    desc: Load curve ID (See *DEFINE_CURVE) giving normalized yield moment as a function of plastic rotation
+      at hinges about the local t-axis. All values are positive.
+    link: '*DEFINE_CURVE'
   - name: SFT
     type: F
     width: 10
-    default: SFS
-    desc: Representative yield moment for plastic hinges about local the taxis (scales the normalized moment from LCPMT)
+    position: 30
+    default: '1.0'
+    desc: Representative yield moment for plastic hinges about local the t-axis (scales the normalized
+      moment from LCPMT)
   - name: LCAT
     type: I
     width: 10
+    position: 40
     default: none
-    desc: Load curve ID (See *DEFINE_CURVE) giving normalized axial tensile yield force as a function of inelastic deformation/strain.
-      See IAX above for definition of deformation/strain. All values are positive. See *DEFINE_CURVE.
+    desc: Load curve ID (See *DEFINE_‌CURVE) giving normalized axial tensile yield force as a function
+      of inelastic deformation/strain.  See IAX above for definition of deformation/strain.  All values
+      are positive. See *DEFINE_‌CURVE.
+    link: '*DEFINE_CURVE'
   - name: SFAT
     type: F
     width: 10
+    position: 50
     default: '1.0'
-    desc: Representative tensile strength (scales the normalized force from LCAT)
+    desc: Representative tensile strength (scales the normalized force from LCAT
   - name: LCAC
     type: I
     width: 10
-    default: LCAT
-    desc: Load curve ID (See *DEFINE_CURVE) giving normalized axial compressive yield force as a function of inelastic deformation/strain.
-      See IAX above for definition of deformation/strain. All values are positive. See *DEFINE_CURVE.
+    position: 60
+    default: none
+    desc: Load curve ID (See *DEFINE_‌CURVE) giving normalized axial compressive yield force as a function
+      of inelastic deformation/strain.  See IAX above for definition of deformation/strain.  All values
+      are positive. See *DEFINE_‌CURVE.
+    link: '*DEFINE_CURVE'
   - name: SFAC
     type: F
     width: 10
-    default: SFAT
+    position: 70
+    default: '1.0'
     desc: Representative compressive strength (scales the normalized force from LCAC)
 - card: '3'
   fields:
   - name: ALPHA
     type: F
     width: 10
+    position: 0
     default: '2.0'
-    desc: 'Parameter to define moment-axial yield surface: GT.0.0: yield surface parameter ALPHA (must not be < 1.1); see
-      Remark 2. LT.0.0: user-defined yield surface for the local s-axis. |ALPHA| is the load curve ID giving the yield locus.
-      The abscissa is the moment about the local s-axis; the ordinate is the axial force (tensile positive). See Remark 4.'
+    desc: "Parameter to define moment-axial yield surface:\nGT.0.0:\tyield surface parameter ALPHA(must
+      not be < 1.1); see Remark 2.\nLT.0.0:\tuser - defined yield surface for the local s - axis. | ALPHA
+      | is the load curve ID giving the yield locus.The abscissa is the moment about the local s - axis;
+      the ordinate is the axial force(tensile positive)."
   - name: BETA
     type: F
     width: 10
+    position: 10
     default: '2.0'
-    desc: 'Parameter to define moment-axial yield surface: GT.0.0: yield surface parameter BETA (must not be < 1.1); see Remark
-      2. LT.0.0: user-defined yield surface for the local t-axis. |BETA| is the load curve ID giving the yield locus. Abscissa
-      is moment about the local t-axis; the ordinate is the axial'
+    desc: "Parameter to define moment-axial yield surface:\nGT.0.0:\tyield surface parameter BETA(must
+      not be < 1.1); see Remark 2.\nLT.0.0:\tuser - defined yield surface for the local t - axis. | BETA
+      | is the load curve ID giving the yield locus.Abscissa is moment about the local t - axis; the ordinate
+      is the axial force(tensile positive).."
   - name: GAMMA
     type: F
     width: 10
+    position: 20
     default: '2.0'
-    desc: Parameter to define yield surface which must not be < 1.1 (see Remark 2)
+    desc: Parameter to define yield surface which must not be < 1.1 .
   - name: F0
     type: F
     width: 10
-    default: '0.0'
-    desc: Force at which maximum yield moment is achieved (tensile positive; for reinforced concrete, a negative (compressive)
-      value would be entered).
+    position: 30
+    default: none
+    desc: Force at which maximum yield moment is achieved (tensile positive; for reinforced concrete,
+      a negative (compressive) value would be entered)
   - name: PINM
     type: F
     width: 10
+    position: 40
     default: '1.0'
-    desc: Pinching factor for flexural hysteresis (for IHARD = 3 or 4 only). See Remark 7.
+    desc: Pinching factor for flexural hysteresis (for IHARD = 3 or 4 only).  .
   - name: PINS
     type: F
     width: 10
+    position: 50
     default: '1.0'
-    desc: Pinching factor for shear hysteresis (for IHARD = 3 or 4 only). See Remark 7.
+    desc: 'Pinching factor for shear hysteresis (for IHARD = 3 or 4 only). '
   - name: HLOC1
     type: F
     width: 10
-    default: '0.0'
-    desc: 'Location of plastic Hinge 1 from Node 1 (see Remark 1): GE.0.0: HLOC1 is the distance of Hinge 1 to Node 1 divided
-      by element length. LT.0.0.AND.GT.-1.0: -HLOC1 is the distance of Hinge 1 to Node 1 divided by element length; deactivate
-      shear yielding. EQ.-1.0: deactivate Hinge 1. EQ.-10.0: deactivate shear yielding; Hinge 1 is located at Node 1. EQ.-11.0:
-      deactivate Hinge 1 and shear yielding.'
+    position: 60
+    default: none
+    desc: "Location of plastic Hinge 1 from Node 1 (see Remark 1):\nGE.0.0:\tHLOC1 is the distance of
+      Hinge 1 to Node 1 divided by element length.\nLT.0.0.AND.GT. - 1.0 : -HLOC1 is the distance of Hinge
+      1 to Node 1 divided by element length; deactivate shear yielding.\nEQ. - 1.0:\tdeactivate Hinge
+      1.\nEQ. - 10.0 : deactivate shear yielding; Hinge 1 is located at Node 1.\nEQ. - 11.0:\tdeactivate
+      Hinge 1 and shear yielding."
   - name: HLOC2
     type: F
     width: 10
-    default: '0.0'
-    desc: 'Location of plastic Hinge 2 from Node 2 (see Remark 1): GE.0.0: HLOC2 is the distance of Hinge 2 to Node 2 divided
-      by element length. LT.0.0.AND.GT.-1.0: HLOC2 is the distance of Hinge 2 to Node 2 divided by element length; deactivate
-      shear yielding. EQ.-1.0: deactivate Hinge 2. EQ.-10.0: deactivate shear yielding; Hinge 2 is located at Node 2. EQ.-11.0:
-      deactivate Hinge 2 and shear yielding.'
+    position: 70
+    default: none
+    desc: "Location of plastic Hinge 2 from Node 2 (see Remark 1):\nGE.0.0:\tHLOC2 is the distance of
+      Hinge 2 to Node 2 divided by element length.\nLT.0.0.AND.GT. - 1.0 : HLOC2 is the distance of Hinge
+      2 to Node 2 divided by element length; deactivate shear yielding.\nEQ. - 1.0:\tdeactivate Hinge
+      2.\nEQ. - 10.0 : deactivate shear yielding; Hinge 2 is located at Node 2.\nEQ. - 11.0:\tdeactivate
+      Hinge 2 and shear yielding."
 - card: '4'
   fields:
   - name: DELTAS
     type: F
     width: 10
-    default: '0.0'
-    desc: Parameter to define the skew for yield surface (ISURF = 3); see Remark 2.
+    position: 0
+    default: none
+    desc: 'Parameter to define the skew for yield surface (ISURF = 3); '
   - name: KAPPAS
     type: F
     width: 10
-    default: '0.0'
-    desc: Parameter to define the skew for yield surface (ISURF = 3); see Remark 2.
+    position: 10
+    default: none
+    desc: Parameter to define the skew for yield surface (ISURF = 3); .
   - name: DELTAT
     type: F
     width: 10
-    default: '0.0'
-    desc: Parameter to define the skew for yield surface (ISURF = 3); see Remark 2.
+    position: 20
+    default: none
+    desc: Parameter to define the skew for yield surface (ISURF = 3); .
   - name: KAPPAT
     type: F
     width: 10
-    default: '0.0'
-    desc: Parameter to define the skew for yield surface (ISURF = 3); see Remark 2.
-  - name: LCSHS
-    type: F
-    width: 10
+    position: 30
     default: none
-    desc: Load curve ID (see *DEFINE_CURVE) giving yield shear force as a function of inelastic shear strain (shear angle)
-      in the local sdirection (see Remark 10).
+    desc: 'Parameter to define the skew for yield surface (ISURF = 3); '
+  - name: LCSHS
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Load curve ID (see *DEFINE_CURVE) giving yield shear force as a function of inelastic shear
+      strain (shear angle) in the local s-direction .
+    link: '*DEFINE_CURVE'
   - name: SFSHS
     type: F
     width: 10
+    position: 50
     default: '1.0'
-    desc: 'Scale factor on yield shear force in the local s-direction (scales the force from LCSHS): GT.0.0: constant scale
-      factor LT.0.0: user-defined interaction with axial force. |SFSHS| is the load curve ID giving scale factor as a function
-      of normalized axial force (tensile is positive). The normalization uses SFAT for tensile force and SFAC for compressive
-      force. For example, point (−1.0, 0.5) on the curve defines a scale factor of 0.5 for compressive force of -SFAC.'
+    desc: "Scale factor on yield shear force in the local s-direction (scales the force from LCSHS):\nGT.0.0:\tconstant
+      scale factor\nLT.0.0 : user - defined interaction with axial force. | SFSHS | is the load curve
+      ID giving scale factor as a function of normalized axial force(tensile is positive).The normalization
+      uses SFAT for tensile forceand SFAC for compressive force.For example, point(-1.0,0.5) on the curve
+      defines a scale factor of 0.5 for compressive force of - SFAC"
   - name: LCSHT
-    type: F
+    type: I
     width: 10
-    default: LCSHS SFSHS
-    desc: Load curve ID (see *DEFINE_CURVE) giving yield shear force as a function of inelastic shear strain (shear angle)
-      in the local tdirection (see Remark 10).
+    position: 60
+    default: none
+    desc: Load curve ID (see *DEFINE_CURVE) giving yield shear force as a function of inelastic shear
+      strain (shear angle) in the local t-direction .
+    link: '*DEFINE_CURVE'
   - name: SFSHT
     type: F
     width: 10
-    desc: Scale factor on yield shear force in the local t-direction (scales the force from LCSHS).
+    position: 70
+    default: '1.0'
+    desc: "Scale factor on yield shear force in the local t-direction (scales the force from LCSHS).\nGT.0.0:\tconstant
+      scale factor\nLT.0.0 : user - defined interaction with axial force. | SFSHT|  is the load curve
+      ID giving scale factor as a function of normalized axial force(tensile is positive).The normalization
+      uses SFAT for tensile forceand SFAC for compressive force.For example, point(-1.0,0.5) on the curve
+      defines a scale factor of 0.5 for compressive force of - SFAC"
 - card: '5'
   fields:
   - name: HARDMS
     type: F
     width: 10
-    default: '0.0'
-    desc: Kinematic hardening modulus for moment about the local s-axis (see Remark 8)
+    position: 0
+    default: none
+    desc: Kinematic hardening modulus for moment about the local s-axis
   - name: GAMMS
     type: F
     width: 10
-    default: '0.0'
-    desc: Kinematic hardening limit for moment about the local s-axis (see Remark 8)
+    position: 10
+    default: none
+    desc: Kinematic hardening limit for moment about the local s-axis .
   - name: HARDMT
     type: F
     width: 10
-    default: HARDMS GAMMS
-    desc: Kinematic hardening modulus for moment about the local t-axis
+    position: 20
+    default: none
+    desc: Kinematic hardening modulus for moment about the local t-axis.
   - name: GAMMT
     type: F
     width: 10
-    default: '0.0'
+    position: 30
+    default: none
     desc: Kinematic hardening limit for moment about the local t-axis
   - name: HARDAT
     type: F
     width: 10
-    default: '0.0'
-    desc: Kinematic hardening modulus for tensile axial force
+    position: 40
+    default: none
+    desc: Kinematic hardening modulus for tensile axial force.
   - name: GAMAT
     type: F
     width: 10
-    default: HARDAT GAMAT
+    position: 50
+    default: none
     desc: Kinematic hardening limit for tensile axial force
   - name: HARDAC
     type: F
     width: 10
-    desc: Kinematic hardening modulus for compressive axial force
+    position: 60
+    default: none
+    desc: Kinematic hardening modulus for compressive axial force.
   - name: GAMAC
     type: F
     width: 10
+    position: 70
+    default: none
     desc: Kinematic hardening limit for compressive axial force
 - card: '6'
   fields:
-  - name: OMGMS1 OMGMS2 OMGMT1
+  - name: OMGMS1
     type: F
     width: 10
-    default: '0.0'
+    position: 0
+    default: none
+    desc: 'Damage evolution parameter ω_s1 for moment about the local s-axis '
+  - name: OMGMS2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Damage evolution parameter ω_s2 for moment about the local s-axis.
+  - name: OMGMT1
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: Damage evolution parameter ω_t1 for moment about the local t-axis.
   - name: OMGMT2
     type: F
     width: 10
-    default: '0.0'
-    desc: Damage evolution parameter ωt2 for moment about the local taxis
-  - name: OMGAT1 OMGAT2 OMGAC1 OMGAC2
+    position: 30
+    default: '2.0'
+    desc: Damage evolution parameter ω_t2 for moment about the local t-axis
+  - name: OMGAT1
     type: F
     width: 10
-    default: OMGMS1 OMGMS2
-  - name: null
+    position: 40
+    default: none
+    desc: Damage evolution parameter ω_at1 for tensile force.
+  - name: OMGAT2
     type: F
     width: 10
-    default: '0.0'
-  - name: null
+    position: 50
+    default: none
+    desc: Damage evolution parameter ω_at2 for tensile force
+  - name: OMGAC1
     type: F
     width: 10
-    default: '0.0'
-  - name: null
+    position: 60
+    default: '1.0'
+    desc: Damage evolution parameter ω_ac1 for compressive force.
+  - name: OMGAC2
     type: F
     width: 10
-    default: OMGAT1 OMGAT2
-  - name: null
-    type: F
-    width: 10
-  - name: null
-    type: F
-    width: 10
+    position: 70
+    default: '2.0'
+    desc: Damage evolution parameter ω_ac2 for compressive force
 - card: '7'
   fields:
   - name: RUMS
     type: F
     width: 10
-    default: '1020'
-    desc: Ultimate plastic rotation about s-axis for damage calculation (see Remark 9)
+    position: 0
+    default: '1.0E+20'
+    desc: 'Ultimate plastic rotation about s-axis for damage calculation '
   - name: RUMT
     type: F
     width: 10
-    default: RUMS
-    desc: Ultimate plastic rotation about t-axis for damage calculation
+    position: 10
+    default: '1.0E+20'
+    desc: Ultimate plastic rotation about t-axis for damage calculation.
   - name: DUAT
     type: F
     width: 10
-    default: '1020'
-    desc: Ultimate tensile plastic deformation/strain for damage calculation. See IAX above in Card 1 and Remark 9.
+    position: 20
+    default: '1.0E+20'
+    desc: Ultimate tensile plastic deformation/strain for damage calculation.
   - name: DUAC
     type: F
     width: 10
-    default: DUAT
-    desc: Ultimate compressive plastic deformation/strain for damage calculation. See IAX above in Card 1.
+    position: 30
+    default: '1.0E+20'
+    desc: Ultimate compressive plastic deformation/strain for damage calculation
   - name: LAM1
     type: F
     width: 10
-    default: '0.0'
-    desc: Damage evolution parameter
+    position: 40
+    default: none
+    desc: Damage evolution parameter.
   - name: LAM2
     type: F
     width: 10
-    default: LAM1
+    position: 50
+    default: none
     desc: Damage evolution parameter
   - name: SOFT1
     type: F
     width: 10
+    position: 60
     default: '3.0'
-    desc: Threshold index at which softening starts (see Remark 9)
+    desc: Threshold index at which softening starts .
   - name: SOFT2
     type: F
     width: 10
+    position: 70
     default: '4.0'
     desc: Threshold index at which the element is fully softened and to be removed
 - card: '8'
@@ -317,113 +420,168 @@ cards:
   - name: PRS1
     type: F
     width: 10
-    default: '1020'
+    position: 0
+    default: '1.0E+20'
+    desc: Plastic rotation thresholds 1 to 4 about s-axis
   - name: PRS2
     type: F
     width: 10
-    default: 2 × 1020 3 × 1020 4 × 1020
+    position: 10
+    default: '2.0E+20'
+    desc: Plastic rotation thresholds 1 to 4 about s-axis.
   - name: PRS3
     type: F
     width: 10
-    default: PRS1
+    position: 20
+    default: '3.0E+20'
+    desc: Plastic rotation thresholds 1 to 4 about s-axis.
   - name: PRS4
     type: F
     width: 10
-    default: PRS2
+    position: 30
+    default: '4.0E+20'
+    desc: Plastic rotation thresholds 1 to 4 about s-axis
   - name: PRT1
     type: F
     width: 10
-    default: PRS3
+    position: 40
+    default: '1.0E+20'
+    desc: Plastic rotation thresholds 1 to 4 about t-axis.
   - name: PRT2
     type: F
     width: 10
-    default: PRS4
+    position: 50
+    default: '2.0E+20'
+    desc: Plastic rotation thresholds 1 to 4 about t-axis
   - name: PRT3
     type: F
     width: 10
+    position: 60
+    default: '3.0E+20'
+    desc: Plastic rotation thresholds 1 to 4 about t-axis.
   - name: PRT4
     type: F
     width: 10
+    position: 70
+    default: '4.0E+20'
+    desc: Plastic rotation thresholds 1 to 4 about t-axis
 - card: '9'
   fields:
   - name: TS1
     type: F
     width: 10
-    default: '1020'
+    position: 0
+    default: '1.0E+20'
+    desc: Tensile plastic axial deformation/strain thresholds 1 to 4
   - name: TS2
     type: F
     width: 10
-    default: 2 × 1020 3 × 1020 4 × 1020
+    position: 10
+    default: '2.0E+20'
+    desc: Tensile plastic axial deformation/strain thresholds 1 to 4.
   - name: TS3
     type: F
     width: 10
-    default: TS1
+    position: 20
+    default: '3.0E+20'
+    desc: Tensile plastic axial deformation/strain thresholds 1 to 4.
   - name: TS4
     type: F
     width: 10
-    default: TS2
+    position: 30
+    default: '4.0E+20'
+    desc: Tensile plastic axial deformation/strain thresholds 1 to 4
   - name: CS1
     type: F
     width: 10
-    default: TS3
+    position: 40
+    default: '1.0E+20'
+    desc: Compressive plastic axial deformation/strain thresholds 1 to 4.
   - name: CS2
     type: F
     width: 10
-    default: TS4
+    position: 50
+    default: '2.0E+20'
+    desc: Compressive plastic axial deformation/strain thresholds 1 to 4
   - name: CS3
     type: F
     width: 10
+    position: 60
+    default: '3.0E+20'
+    desc: Compressive plastic axial deformation/strain thresholds 1 to 4.
   - name: CS4
     type: F
     width: 10
+    position: 70
+    default: '4.0E+20'
+    desc: Compressive plastic axial deformation/strain thresholds 1 to 4
 - card: '10'
   fields:
   - name: SS1
     type: F
     width: 10
-    default: '1020'
+    position: 0
+    default: '1.0E+20'
+    desc: Plastic shear strain thresholds 1 to 4 in the s-direction
   - name: SS2
     type: F
     width: 10
-    default: 2 × 1020 3 × 1020 4 × 1020
+    position: 10
+    default: '2.0E+20'
+    desc: Plastic shear strain thresholds 1 to 4 in the s-direction.
   - name: SS3
     type: F
     width: 10
-    default: SS1
+    position: 20
+    default: '3.0E+20'
+    desc: Plastic shear strain thresholds 1 to 4 in the s-direction.
   - name: SS4
     type: F
     width: 10
-    default: SS2
+    position: 30
+    default: '4.0E+20'
+    desc: Plastic shear strain thresholds 1 to 4 in the s-direction
   - name: ST1
     type: F
     width: 10
-    default: SS3
+    position: 40
+    default: '1.0E+20'
+    desc: Plastic shear strain thresholds 1 to 4 in the t-direction.
   - name: ST2
     type: F
     width: 10
-    default: SS4
+    position: 50
+    default: '2.0E+20'
+    desc: Plastic shear strain thresholds 1 to 4 in the t-direction
   - name: ST3
     type: F
     width: 10
+    position: 60
+    default: '3.0E+20'
+    desc: Plastic shear strain thresholds 1 to 4 in the t-direction.
   - name: ST4
     type: F
     width: 10
-remarks: '1. Plastic Hinge Locations. Two plastic hinges can be developed at userspecified locations. The default plastic
-  hinge locations are at the ends of the beam element. See Figure M209-1. 2. Yield Surface. Axial/moment interaction is defined
-  according to the setting of ISURF on Card 1 (see also Remark 4). a) ISURF = 1 (default, simple power law): ψ= ∣Ms−ms Mys
-  ∣ α + ∣Mt−mt Myt ∣ β + ∣F−f−F0 Fy−F0 ∣ γ −1 b) ISURF = 2 (power law based on resultant moment): ψ= ⎣ ⎢⎡(Ms−ms Mys ) 2 +
-  (Mt−mt Myt ) 2 ⎦ ⎥⎤ α 2 + ∣F−f−F0 Fy−F0 ∣ γ −1 c) ISURF = 3 (skew yield surface version of ISURF = 2; see Remark 5): ψ=
-  ⎩{⎨ {⎧ [(Ms−ms) + δs(F−f−F0) (1 −δsκs)Mys ] 2 + [(Mt−mt) + δt(F−f−F0) (1 −δtκt)Myt ] 2 ⎭}⎬ }⎫ α 2 + ∣∣∣∣(F−f−F0) + κs(Ms−ms)
-  + κt(Mt−mt) (1 −δsκs−δtκt)(Fy−F0) ∣∣∣∣ γ −1 In the above equations, Variable Definition Ms and Mt Moments about the s- and
-  t-axes, respectively F Axial force Mys and Myt Current yield moments Fy Current axial yield force, where Fy= { Fyt for (F−f)
-  ≥F0 −Fyc for (F−f) < F0 Fyt and Fyc Current tensile and compressive strengths, respectively ms, mt and f Current moments
-  and forces that determine the L HLOC1 × L HLOC2 × L Figure M209-1. Plastic hinge locations for HLOC1 > 0.0 and HLOC2 > 0.0
-  Variable Definition center of the yield surface. They are closely related to the Bauschinger effect or kinematic hardening
-  discussed below. α, β, and γ Input parameters ALPHA, BETA, and GAMMA on'
+    position: 70
+    default: '4.0E+20'
+    desc: Plastic shear strain thresholds 1 to 4 in the t-direction
+remarks: '1. Plastic Hinge Locations. Two plastic hinges can be developed at userspecified locations.
+  The default plastic hinge locations are at the ends of the beam element. See Figure M209-1. 2. Yield
+  Surface. Axial/moment interaction is defined according to the setting of ISURF on Card 1 (see also Remark
+  4). a) ISURF = 1 (default, simple power law): ψ= ∣Ms−ms Mys ∣ α + ∣Mt−mt Myt ∣ β + ∣F−f−F0 Fy−F0 ∣ γ
+  −1 b) ISURF = 2 (power law based on resultant moment): ψ= ⎣ ⎢⎡(Ms−ms Mys ) 2 + (Mt−mt Myt ) 2 ⎦ ⎥⎤ α
+  2 + ∣F−f−F0 Fy−F0 ∣ γ −1 c) ISURF = 3 (skew yield surface version of ISURF = 2; see Remark 5): ψ= ⎩{⎨
+  {⎧ [(Ms−ms) + δs(F−f−F0) (1 −δsκs)Mys ] 2 + [(Mt−mt) + δt(F−f−F0) (1 −δtκt)Myt ] 2 ⎭}⎬ }⎫ α 2 + ∣∣∣∣(F−f−F0)
+  + κs(Ms−ms) + κt(Mt−mt) (1 −δsκs−δtκt)(Fy−F0) ∣∣∣∣ γ −1 In the above equations, Variable Definition
+  Ms and Mt Moments about the s- and t-axes, respectively F Axial force Mys and Myt Current yield moments
+  Fy Current axial yield force, where Fy= { Fyt for (F−f) ≥F0 −Fyc for (F−f) < F0 Fyt and Fyc Current
+  tensile and compressive strengths, respectively ms, mt and f Current moments and forces that determine
+  the L HLOC1 × L HLOC2 × L Figure M209-1. Plastic hinge locations for HLOC1 > 0.0 and HLOC2 > 0.0 Variable
+  Definition center of the yield surface. They are closely related to the Bauschinger effect or kinematic
+  hardening discussed below. α, β, and γ Input parameters ALPHA, BETA, and GAMMA on'
 related:
 - '*DATABASE_EXTENT_BINARY'
+- '*DEFINE_'
 - '*DEFINE_CURVE'
 - '*MAT_191'
-- '*MAT_HYSTERETIC_BEAM'
 - '*PART'
-notes: ''

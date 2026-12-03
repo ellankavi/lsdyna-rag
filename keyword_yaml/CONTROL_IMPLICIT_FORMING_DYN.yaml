@@ -1,55 +1,65 @@
 keyword: '*CONTROL_IMPLICIT_FORMING_DYN'
 category: CONTROL
-pages:
-- 1449
-- 1464
-purpose: This keyword is used to perform implicit static analysis, especially for metal forming processes, such as gravity
-  loading, binder closing, flanging, and stamping subassembly simulation. A systematic study had been conducted to identify
-  the key factors affecting implicit convergence, and the preferred values are automatically set with this keyword. In addition
-  to forming application, this keyword can also be used in other applications, such as dummy loading and roof crush, etc.
-  The DYN option allows setting controls specifically for the dynamic relaxation phase. The SPR option allows setting controls
-  specifically for the springback phase. A related keyword is *CONTACT_AUTO_MOVE, where an empty distance between the tool
-  and blank can be automatically eliminated in a combined gravity and closing simulation for implicit static simulations.
+source: pydyna+manual
+purpose: This keyword is used to perform implicit static analysis, especially for metal forming processes,
+  such as gravity loading, binder closing, flanging, and stamping subassembly simulation. A systematic
+  study had been conducted to identify the key factors affecting implicit convergence, and the preferred
+  values are automatically set with this keyword. In addition to forming application, this keyword can
+  also be used in other applications, such as dummy loading and roof crush, etc. The DYN option allows
+  setting controls specifically for the dynamic relaxation phase. The SPR option allows setting controls
+  specifically for the springback phase. A related keyword is *CONTACT_AUTO_MOVE, where an empty distance
+  between the tool and blank can be automatically eliminated in a combined gravity and closing simulation
+  for implicit static simulations.
 cards:
 - card: '1'
   fields:
   - name: IOPTION
     type: I
     width: 10
+    position: 0
     default: '1'
-    desc: 'Solution type: EQ.1: Gravity loading simulation; see Remark 2 and examples: Gravity Loading, Flanging Simulation
-      Using IOPTION = 1, and Switching between Implicit Dynamic and Implicit Static for Gravity Loading. EQ.2: Binder closing
-      and flanging simulation; see Remark 2 and examples: Binder Closing, Binder Closing with Real Beads, and Flanging.'
+    options:
+    - '1'
+    - '2'
+    desc: "Solution type:\n\tEQ.1: Gravity loading simulation, see remarks below.\n\tEQ.2: Binder closing
+      and flanging simulation, see remarks below"
   - name: NSMIN
     type: I
     width: 10
-    default: see_below
+    position: 10
+    default: none
     desc: Minimum number of implicit steps for IOPTION = 2.
   - name: NSMAX
     type: I
     width: 10
+    position: 20
     default: '2'
-    desc: Maximum number of implicit steps for IOPTION = 2.
+    desc: Maximum number of implicit steps for IOPTION = 2
   - name: BIRTH
     type: F
     width: 10
+    position: 30
     default: '0.0'
-    desc: Birth time to activate this feature.
+    desc: Birth time to activate this feature
   - name: DEATH
     type: F
     width: 10
-    default: '1020'
-    desc: Death time.
+    position: 40
+    default: '1.e+20'
+    desc: Death time to activate this feature
   - name: PENCHK
     type: F
     width: 10
+    position: 50
     default: '0.0'
-    desc: Relative allowed penetration with respect to the part thickness in contact for IOPTION = 2.
+    desc: Relative allowed penetration with respect to the part thickness in contact for IOPTION = 2
   - name: DT0
     type: F
     width: 10
-    default: see_below
-    desc: Initial time step size that overrides the DT0 field defined in
+    position: 60
+    default: none
+    desc: Initial time step size that overrides the DT0 field defined in *CONTROL_IMPLICIT_GENERAL
+remarks: ''
 related:
 - '*BOUNDARY_PRESCRIBED_MOTION_RIGID'
 - '*CONTACT_AUTO_MOVE'
@@ -69,4 +79,3 @@ related:
 - '*PARAMETER'
 - '*PART'
 - '*SECTION_SHELL'
-notes: ''

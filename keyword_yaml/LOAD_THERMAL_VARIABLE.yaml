@@ -1,15 +1,97 @@
 keyword: '*LOAD_THERMAL_VARIABLE'
 category: LOAD
-pages:
-- 2910
-- 2911
-purpose: To define nodal temperatures that thermally load the structure. Nodal temperatures defined by the *LOAD_THERMAL_OPTION
-  method are all applied in a structural only analysis. They are ignored in a thermal only or coupled thermal/structural analysis,
-  see *CONTROL_THERMAL_OPTION. All the *LOAD_THERMAL options cannot be used in conjunction with each other. Only those of
-  the same thermal load type, as defined below in column 2, may be used together.
-cards: []
+source: pydyna+manual
+purpose: To define nodal temperatures that thermally load the structure. Nodal temperatures defined by
+  the *LOAD_THERMAL_OPTION method are all applied in a structural only analysis. They are ignored in a
+  thermal only or coupled thermal/structural analysis, see *CONTROL_THERMAL_OPTION. All the *LOAD_THERMAL
+  options cannot be used in conjunction with each other. Only those of the same thermal load type, as
+  defined below in column 2, may be used together.
+cards:
+- card: '1'
+  fields:
+  - name: NSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: 'Node set ID containing nodes, see *SET_NODE:
+
+      EQ.0: all nodes are included.'
+    link: '*SET_NODE'
+  - name: NSIDEX
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: Node set ID containing nodes that are exempted (optional), see *SET_ NODE.
+    link: '*SET_NODE'
+  - name: BOXID
+    type: I
+    width: 10
+    position: 20
+    default: '0'
+    desc: All nodes in box which belong to NSID are initialized. Others are excluded.
+    link: '*DEFINE_BOX'
+- card: '2'
+  fields:
+  - name: TS
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Scaled temperature.
+  - name: TB
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Base temperature.
+  - name: LCID
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Load curve ID that multiplies the scaled temperature, see *DEFINE_ CURVE.
+  - name: TSE
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Scaled temperature of the exempted nodes (optional).
+  - name: TBE
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Base temperature of the exempted nodes (optional).
+  - name: LCIDE
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Load curve ID that multiplies the scaled temperature of the exempted nodes (optional), see *DEFINE_CURVE.
+    link: '*DEFINE_CURVE'
+  - name: LCIDR
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Load curve ID that multiplies the scaled temperature for dynamic relaxation phase
+    link: '*DEFINE_CURVE'
+  - name: LCIDEDR
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Load curve ID that multiplies the scaled temperature of the exempted nodes (optional) for dynamic
+      relaxation phase.
+    link: '*DEFINE_CURVE'
+remarks: ''
 related:
 - '*CONTROL_THERMAL_OPTION'
+- '*DEFINE_'
+- '*DEFINE_BOX'
+- '*DEFINE_CURVE'
 - '*LOAD_THERMAL_CONSTANT_NODE'
 - '*LOAD_THERMAL_ELEMENT'
 - '*LOAD_THERMAL_LOAD_CURVE'
@@ -18,4 +100,5 @@ related:
 - '*LOAD_THERMAL_VARIABLE_ELEMENT'
 - '*LOAD_THERMAL_VARIABLE_NODE'
 - '*LOAD_THERMAL_VARIABLE_SHELL'
-notes: ''
+- '*SET_'
+- '*SET_NODE'

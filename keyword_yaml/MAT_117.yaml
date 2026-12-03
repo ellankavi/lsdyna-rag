@@ -1,146 +1,267 @@
 keyword: '*MAT_117'
 category: MAT
-pages:
-- 782
-- 784
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
-    desc: Mass density
+    position: 10
+    default: none
+    desc: Mass density.
 - card: '2'
   fields:
   - name: C11
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: C11 coefficient of the stiffness matrix.
   - name: C12
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: C12 coefficient of the stiffness matrix.
   - name: C22
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: C22 coefficient of the stiffness matrix.
   - name: C13
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: C13 coefficient of the stiffness matrix.
   - name: C23
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: C23 coefficient of the stiffness matrix.
   - name: C33
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: C33 coefficient of the stiffness matrix.
   - name: C14
     type: F
     width: 10
+    position: 60
+    default: none
+    desc: C14 coefficient of the stiffness matrix.
   - name: C24
     type: F
     width: 10
+    position: 70
+    default: none
+    desc: C24 coefficient of the stiffness matrix.
 - card: '3'
   fields:
   - name: C34
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: C34 coefficient of the stiffness matrix.
   - name: C44
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: C44 coefficient of the stiffness matrix.
   - name: C15
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: C15 coefficient of the stiffness matrix.
   - name: C25
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: C25 coefficient of the stiffness matrix.
   - name: C35
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: C35 coefficient of the stiffness matrix.
   - name: C45
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: C45 coefficient of the stiffness matrix.
   - name: C55
     type: F
     width: 10
+    position: 60
+    default: none
+    desc: C55 coefficient of the stiffness matrix.
   - name: C16
     type: F
     width: 10
+    position: 70
+    default: none
+    desc: C16 coefficient of the stiffness matrix.
 - card: '4'
   fields:
   - name: C26
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: C26 coefficient of the stiffness matrix.
   - name: C36
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: C36 coefficient of the stiffness matrix.
   - name: C46
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: C46 coefficient of the stiffness matrix.
   - name: C56
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: C56 coefficient of the stiffness matrix.
   - name: C66
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: C66 coefficient of the stiffness matrix.
   - name: AOPT
     type: F
     width: 10
-    desc: 'Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description): EQ.0.0: Locally orthotropic
-      with material axes determined by element nodes as shown in Figure M2-1. Nodes 1, 2, and 4 of an element are identical
-      to the nodes used for the definition of a coordinate system as by *DEFINE_- COORDINATE_NODES and then rotated about
-      the shell element normal by an angle BETA. EQ.2.0: Globally orthotropic with material axes determined by vectors defined
-      below, as with *DEFINE_COORDI-'
+    position: 50
+    default: none
+    desc: "Material axes option:\nEQ.0.0: locally orthotropic with material axes determined by\n\telement
+      nodes 1, 2, and 4 of an element are identical to the nodes used for the definition of a coordinate
+      system as by *DEFINE_COORDINATE_NODES, and then rotated about the shell element normal by the angle
+      BETA.\n\tEQ.2.0: globally orthotropic with material axes determined by vectors defined below, as
+      with *DEFINE_COORDI_NATE_VECTOR.\n\tEQ.3.0: locally orthotropic material axes determined by rotating
+      the material axes about the element normal by an angle,\n\tBETA, from a line in the plane of the
+      element defined by\tthe cross product of the vector v with the element normal.\n\tLT.0.0: the absolute
+      value of AOPT is a coordinate system ID number (CID on *DEFINE_COORDINATE_NODES,\n\t*DEFINE_COORDINATE_SYSTEM
+      or *DEFINE_COOR_DINATE_VECTOR). Available with the R3 release of Version 971 and later."
 - card: '5'
   fields:
+  - name: XP
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Defines x-coordinate of point p for AOPT = 1 and 4.
+  - name: YP
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Defines y-coordinate of point p for AOPT = 1 and 4.
+  - name: ZP
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Defines z-coordinate of point p for AOPT = 1 and 4.
   - name: A1
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Defines component of vector a for AOPT = 2.
   - name: A2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Defines component of vector a for AOPT = 2.
   - name: A3
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Defines component of vector a for AOPT = 2.
 - card: '6'
   fields:
   - name: V1
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Defines component of vector v for AOPT = 3 and 4.
   - name: V2
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Defines component of vector v for AOPT = 3 and 4.
   - name: V3
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Defines component of vector v for AOPT = 3 and 4.
   - name: D1
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Defines component of vector d for AOPT = 2.
   - name: D2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Defines component of vector d for AOPT = 2.
   - name: D3
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Defines component of vector d for AOPT = 2.
   - name: BETA
     type: F
     width: 10
-    desc: Μaterial angle in degrees for AOPT = 0 and 3. BETA may be overridden on the element card; see *ELEMENT_SHELL_BETA.
-remarks: 'The calculation of the force, Nij, and moment, Mij, stress resultants is given in terms of the membrane strains,
-  εi 0, and shell curvatures, κi, as: ⎣ ⎢⎢⎢⎢⎢⎢⎢⎡Nx Ny Nxy Mx My Mxy⎦ ⎥⎥⎥⎥⎥⎥⎥⎤ = ⎣ ⎢⎢⎢⎢⎢⎢⎡C11 C12 C13 C14 C15 C16 C21 C22 C23
-  C24 C25 C26 C31 C32 C33 C34 C35 C36 C41 C42 C43 C44 C45 C46 C51 C52 C53 C54 C55 C56 C61 C62 C63 C64 C65 C66⎦ ⎥⎥⎥⎥⎥⎥⎤ ⎣ ⎢⎢⎢⎢⎢⎢⎡εx
-  0 εy 0 εz 0 κx κy κz⎦ ⎥⎥⎥⎥⎥⎥⎤ where Cij= Cji. In this model this symmetric matrix is transformed into the element local
-  system and the coefficients are stored as element history variables. In *MAT_- COMPOSITE_DIRECT, the resultants are already
-  assumed to be given in the element local system which reduces the storage since the 21 coefficients are not stored as history
-  variables as part of the element data. The shell thickness is built into the coefficient matrix and, consequently, within
-  the part ID, which references this material ID. The thickness must be uniform.'
+    position: 60
+    default: none
+    desc: Material angle in degrees for AOPT = 3, may be overridden on the element card, see *ELEMENT_SHELL_BETA.
+remarks: 'The calculation of the force, Nij, and moment, Mij, stress resultants is given in terms of the
+  membrane strains, εi 0, and shell curvatures, κi, as: ⎣ ⎢⎢⎢⎢⎢⎢⎢⎡Nx Ny Nxy Mx My Mxy⎦ ⎥⎥⎥⎥⎥⎥⎥⎤ = ⎣ ⎢⎢⎢⎢⎢⎢⎡C11
+  C12 C13 C14 C15 C16 C21 C22 C23 C24 C25 C26 C31 C32 C33 C34 C35 C36 C41 C42 C43 C44 C45 C46 C51 C52
+  C53 C54 C55 C56 C61 C62 C63 C64 C65 C66⎦ ⎥⎥⎥⎥⎥⎥⎤ ⎣ ⎢⎢⎢⎢⎢⎢⎡εx 0 εy 0 εz 0 κx κy κz⎦ ⎥⎥⎥⎥⎥⎥⎤ where Cij=
+  Cji. In this model this symmetric matrix is transformed into the element local system and the coefficients
+  are stored as element history variables. In *MAT_- COMPOSITE_DIRECT, the resultants are already assumed
+  to be given in the element local system which reduces the storage since the 21 coefficients are not
+  stored as history variables as part of the element data. The shell thickness is built into the coefficient
+  matrix and, consequently, within the part ID, which references this material ID. The thickness must
+  be uniform.'
 related:
 - '*DEFINE_CO'
 - '*DEFINE_COORDI'
 - '*DEFINE_COORDINATE_NODES'
 - '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_COORDI_NATE_VECTOR'
+- '*DEFINE_COOR_DINATE_VECTOR'
 - '*ELEMENT_SHELL_BETA'
 - '*MAT'
 - '*PART'
-notes: ''

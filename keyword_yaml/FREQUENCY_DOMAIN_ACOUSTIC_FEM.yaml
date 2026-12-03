@@ -1,135 +1,197 @@
 keyword: '*FREQUENCY_DOMAIN_ACOUSTIC_FEM'
-category: FREQUENCY_DOMAIN
-pages:
-- 2398
-- 2403
-purpose: Define an interior acoustic problem and solve the problem with a frequency domain finite element method. When the
-  EIGENVALUE option is used, LS-DYNA computes eigenvalues and eigenvectors of the acoustic system.
+category: FREQUENCY
+source: pydyna+manual
+purpose: Define an interior acoustic problem and solve the problem with a frequency domain finite element
+  method. When the EIGENVALUE option is used, LS-DYNA computes eigenvalues and eigenvectors of the acoustic
+  system.
 cards:
 - card: '1'
   fields:
   - name: RO
     type: F
     width: 10
-    default: Rem 2
-    desc: 'Fluid density. C Sound speed of the fluid. GT.0: real constant sound speed. LT.0: |C| is the load curve ID, which
-      defines the frequency dependent complex sound speed. See *FREQUENCY_- DOMAIN_ACOUSTIC_SOUND_SPEED.'
+    position: 0
+    default: none
+    desc: Fluid density.
   - name: C
     type: F
     width: 10
+    position: 10
     default: none
+    desc: "Sound speed of the fluid.\n GT.0: real constant sound speed.\n LT.0: |C| is the load curve
+      ID,which defines the frequency dependent complex sound speed.See *FREQUENCY_DOMAIN_ACOUSTIC_SOUND_SPEED."
   - name: FMIN
     type: F
     width: 10
+    position: 20
     default: none
     desc: Minimum value of output frequencies.
   - name: FMAX
     type: F
     width: 10
+    position: 30
     default: none
     desc: Maximum value of output frequencies.
   - name: NFREQ
     type: I
     width: 10
+    position: 40
     default: '0'
     desc: Number of output frequencies.
   - name: DTOUT
     type: F
     width: 10
-    default: '0.0'
+    position: 50
+    default: '0'
     desc: Time step for writing velocity or acceleration in the binary file.
   - name: TSTART
     type: F
     width: 10
-    default: '0.0'
+    position: 60
+    default: '0'
     desc: Start time for recording velocity or acceleration in transient analysis.
   - name: PREF
     type: F
     width: 10
-    default: '0.0'
-    desc: Reference pressure for converting the acoustic pressure to dB. See Remark 3.
+    position: 70
+    default: '0'
+    desc: Reference pressure, for converting the acoustic pressure to dB.
 - card: '2'
   fields:
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 0
+    default: none
   - name: FFTWIN
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'FFT windows (Default = 0): EQ.0: rectangular window. EQ.1: Hanning window. EQ.2: Hamming window. EQ.3: Blackman
-      window. EQ.4: Raised cosine window.'
-  - name: MTXDMP
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    desc: "FFT windows (Default=0):\nEQ.0:\tRectangular window.\nEQ.1:\tHanning window.\nEQ.2:\tHamming
+      window.\nEQ.3:\tBlackman window.\nEQ.4:\tRaised cosine window."
+  - name: MIXDMP
     type: I
     width: 10
+    position: 20
     default: '0'
-    desc: 'Acoustic stiffness and mass matrices dumping (when using the option EIGENVALUE): EQ.0: no dumping. EQ.1: dumping
-      globally assembled acoustic stiffness and mass matrices in Harwell-Boeing sparse matrix format.'
-  - name: RESTRT
-    type: I
-    width: 10
-    default: '0'
-    desc: 'This flag is used to save an LS-DYNA time domain analysis if the binary output file (bin_femac) has not been changed
-      (Default = 0): EQ.0: LS-DYNA time domain analysis is processed and generates a new binary file (bin_femac) which saves
-      the boundary velocity history data. EQ.1: LS-DYNA time domain analysis is not processed. The binary file bin_femac from
-      the last run is used.'
+    options:
+    - '0'
+    - '1'
+    desc: "Acoustic stiffness and mass matrices dumping (when using the option EIGENVALUE):\nEQ.0:\tno
+      dumping.\nEQ.1:\tdumping globally assembled acoustic stiffness and mass matrices in Harwell-Boeing
+      sparse matrix format."
 - card: '3'
-  optional: true
   fields:
   - name: PID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Part ID or part set ID to define the acoustic domain.
+    desc: Part ID, or part set ID to define the acoustic domain.
   - name: PTYP
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'Set type: EQ.0: part; see *PART. EQ.1: part set; see *SET_PART.'
+    options:
+    - '0'
+    - '1'
+    desc: "Set type:\n EQ.0: part, see *PART.\n EQ.1: part set, see *SET_PART."
 - card: '4'
   fields:
   - name: SID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Part ID, part set ID, segment set ID, or node set ID to define where the vibration boundary condition is.
+    desc: Part ID, or part set ID, or segment set ID, or node set ID to define the boundary where vibration
+      boundary condition is provided
   - name: STYP
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'Set type: EQ.0: part; see *PART. EQ.1: part set; see *SET_PART. EQ.2: segment set; see *SET_SEGMENT.'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Set type:\n EQ.0: part, see *PART.\n EQ.1: part set, see *SET_PART.\n EQ.2: segment set, see
+      *SET_SEGMENT.\n EQ.3: node set, see *SET_NODE."
   - name: VAD
     type: I
     width: 10
+    position: 20
     default: '0'
-    desc: 'Boundary condition flag: EQ.0: velocity by steady state dynamics (SSD). EQ.1: velocity by transient analysis. EQ.2:
-      opening (zero pressure). EQ.11: velocity by LCID1 (amplitude) and LCID2 (phase). EQ.12: velocity by LCID1 (real) and
-      LCID2 (imaginary). EQ.21: acceleration by LCID1 (amplitude) and LCID2 (phase). EQ.22: acceleration by LCID1 (real) and
-      LCID2 (imaginary). EQ.31: displacement by LCID1 (amplitude) and LCID2 (phase). EQ.32: displacement by LCID1 (real) and
-      LCID2 (imaginary). EQ.41: impedance by LCID1 (amplitude) and LCID2 (phase). EQ.42: impedance by LCID1 (real) and LCID2
-      (imaginary). EQ.51: pressure by LCID1 (amplitude) and LCID2 (phase). EQ.52: pressure by LCID1 (real) and LCID2 (imaginary).'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '11'
+    - '12'
+    - '21'
+    - '22'
+    - '31'
+    - '32'
+    - '41'
+    - '42'
+    - '51'
+    - '52'
+    desc: "Boundary condition flag:\n EQ.0: velocity by steady state dynamics (SSD).\n EQ.1: velocity
+      by transient analysis.\n EQ.2: opening(zero pressure).\n EQ.11: velocity by LCID1 (amplitude) and
+      LCID2 (phase).\n EQ.12: velocity by LCID1 (real) and LCID2 (imaginary).\n EQ.21: acceleration by
+      LCID1 (amplitude) and LCID2 (phase).\n EQ.22: acceleration by LCID1 (real) and LCID2 (imaginary).\n
+      EQ.31: displacement by LCID1 (amplitude) and LCID2 (phase).\n EQ.32: displacement by LCID1 (real)
+      and LCID2 (imaginary).\n EQ.41: impedance by LCID1 (amplitude) and LCID2 (phase).\n EQ.42: impedance
+      by LCID1 (real) and LCID2 (imaginary).\n EQ.51: pressure by LCID1 (amplitude) and LCID2 (phase).\n
+      EQ.52: pressure by LCID1 (real) and LCID2 (imaginary)."
   - name: DOF
     type: I
     width: 10
-    default: none
-    desc: 'Applicable degrees-of-freedom: EQ.0: determined by steady state dynamics. EQ.1: x-translational degree-of-freedom,
-      EQ.2: y-translational degree-of-freedom, EQ.3: z-translational degree-of-freedom, EQ.4: translational motion in direction
-      given by VID, EQ.5: normal direction of the element or segment.'
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    desc: "Applicable degrees-of-freedom:\n EQ.0: determined by steady state dynamics.\n EQ.1: x-translational
+      degree-of-freedom,\n EQ.2: y-translational degree-of-freedom,\n EQ.3: z-translational degree-of-freedom,\n
+      EQ.4: translational motion in direction given by VID,\n EQ.5: normal direction of the element or
+      segment."
   - name: LCID1
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: Load curve ID to describe the amplitude (or real part) of velocity; see *DEFINE_CURVE.
+    desc: Load curve ID to describe the amplitude (or real part) of velocity, see *DEFINE_CURVE.
+    link: '*DEFINE_CURVE'
   - name: LCID2
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: Load curve ID to describe the phase (or imaginary part) of velocity; see *DEFINE_CURVE.
+    desc: Load curve ID to describe the phase (or imaginary part) of velocity, see *DEFINE_CURVE.
+    link: '*DEFINE_CURVE'
   - name: SF
     type: F
     width: 10
+    position: 60
     default: '1.0'
     desc: Load curve scale factor.
   - name: VID
     type: I
     width: 10
+    position: 70
     default: '0'
     desc: Vector ID for DOF values of 4.
 - card: '5'
@@ -137,55 +199,77 @@ cards:
   - name: NID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Node ID, node set ID, or segment set ID for acoustic result output.
+    desc: Node ID, or node set ID, or segment set ID for acoustic result output.
   - name: NTYP
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'Set type: EQ.0: Node; see *NODE. EQ.1: Node set; see *SET_NODE.'
+    options:
+    - '0'
+    - '1'
+    desc: "Set type:\n EQ.0: Node, see *NODE.\n EQ.1: Node set, see *SET_NODE."
   - name: IPFILE
     type: I
     width: 10
+    position: 20
     default: '0'
-    desc: 'Flag for output files (default = 0): EQ.0: Press_Pa (magnitude of pressure as function of frequency), Press_dB
-      (sound pressure level or SPL as a function of frequency) are provided. EQ.1: Press_Pa_real (real part of pressure as
-      a function of frequency) and Press_Pa_imag (imaginary part of pressure as a function of frequency) are provided, in
-      addition to Press_Pa, Press_dB.'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag for output files(default=0):\n EQ.0: Press_Pa(magnitude of pressure vs.frequency),Press_dB(sound
+      pressure level vs.frequency) are provided.\n EQ.1: Press_Pa_real(real part of pressure vs.frequency)
+      and Press_Pa_imag(imaginary part of pressure vs.frequency) are provided,in addition to Press_Pa,
+      Press_dB."
   - name: DBA
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: 'Flag for writing out weighted SPL files with different weighting options. EQ.0: No writing out weighted SPL files.
-      EQ.1: write out Press_dB(A) by using A-weighting. EQ.2: write out Press_dB(B) by using B-weighting. EQ.3: write out
-      Press_dB(C) by using C-weighting. EQ.4: write out Press_dB(D) by using D-weighting.'
-remarks: 1. Acoustic Problem. This command solves the interior acoustic problems which is governed by Helmholtz equation ∇2p+
-  k2p= 0 with the boundary condition ∂p∂n ⁄ = −iωρvn, where p is the acoustic pressure; k= ω/c is the wave number; ω is the
-  round frequency; c is the acoustic wave speed (sound speed); i= √−1 is the imaginary unit; ρ is the mass density; and vn
-  is the normal velocity. This command solves the acoustic problem in the frequency domain. 2. Mass Density. If mass density
-  RO is not given, the mass density of PID (the part which defines the acoustic domain), will be used 3. Reference Pressure.
-  PREF is the reference pressure to convert the acoustic pressure to dB Lp= 10 log10(p2 pref 2 ⁄ ). Note that generally pref
-  = 20 μPa for air. 4. Material Models for Acoustic Domain. If the boundary velocity is obtained from steady state dynamics
-  (VAD = 0) using the keyword *FREQUENCY_DO- MAIN_SSD, the part (PID) which defines the acoustic domain should use material
-  model *MAT_ELASTIC_FLUID which enables implicit eigenvalue analysis. If the boundary excitation is given by load curves
-  LCID1 and LCID2 (VAD > 0), the part (PID) which defines the acoustic domain can use any material model that is compatible
-  with 8-node hexahedron, 6-node pentahedron, or 4-node tetrahedron elements since only the mesh of the PID will be used in
-  the computation. For example, *MAT_ACOUSTIC or *MAT_ELASTIC_FLUID can be used. 5. Steady State Dynamics. If VAD = 0, the
-  boundary excitation is given as velocity obtained from steady state dynamics. The other parameters in Card 3 (DOF, LCID1,
-  LCID2, SF and VID) are ignored. 6. Multiple Boundary Condition Definitions. If a node's vibration boundary condition is
-  defined multiple times, only the last definition is considered. This happens usually when a node is on edge and shared by
-  two or more PART, SET_PART, SET_NODE, or SET_SEGMENT and a different vibration condition is defined on each of the SET_NODE
-  or SET_SEGMENT. See Figure 22-2. 7. Output Files. Results including acoustic pressure and SPL are given in d3acs binary
-  files, which can be accessed by LS-PrePost. Nodal pressure and SPL values for nodes specified by NID and NTYP are given
-  in ASCII file Press_Pa and Press_dB, which can be accessed by LS-PrePost. Press_Pa gives magnitude of the pressure. Press_dB
-  gives the SPL in terms of dB. 8. Frequencies and Steady State Dynamics. If the boundary velocity condition is given by Steady
-  State Dynamics (VAD = 0), the range and number of frequencies (FMIN, FMAX and NFREQ) should be compatible with the corresponding
-  parameters in Card 1 of the keyword *FREQUENCY_DOMAIN_- SSD. SET_SEGMENT 1 SET_SEGMENT 2 NODE shared by two SET_SEGMENT
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    desc: "Flag for writing out weighted SPL files with different weighting options.\nEQ.0:\tNo writing
+      out weighted SPL files.\nEQ.1:\twrite out Press_dB(A) by using A-weighting.\nEQ.2:\twrite out Press_dB(B)
+      by using B-weighting.\nEQ.3:\twrite out Press_dB(C) by using C-weighting.\nEQ.4:\twrite out Press_dB(D)
+      by using D-weighting."
+remarks: 1. Acoustic Problem. This command solves the interior acoustic problems which is governed by
+  Helmholtz equation ∇2p+ k2p= 0 with the boundary condition ∂p∂n ⁄ = −iωρvn, where p is the acoustic
+  pressure; k= ω/c is the wave number; ω is the round frequency; c is the acoustic wave speed (sound speed);
+  i= √−1 is the imaginary unit; ρ is the mass density; and vn is the normal velocity. This command solves
+  the acoustic problem in the frequency domain. 2. Mass Density. If mass density RO is not given, the
+  mass density of PID (the part which defines the acoustic domain), will be used 3. Reference Pressure.
+  PREF is the reference pressure to convert the acoustic pressure to dB Lp= 10 log10(p2 pref 2 ⁄ ). Note
+  that generally pref = 20 μPa for air. 4. Material Models for Acoustic Domain. If the boundary velocity
+  is obtained from steady state dynamics (VAD = 0) using the keyword *FREQUENCY_DO- MAIN_SSD, the part
+  (PID) which defines the acoustic domain should use material model *MAT_ELASTIC_FLUID which enables implicit
+  eigenvalue analysis. If the boundary excitation is given by load curves LCID1 and LCID2 (VAD > 0), the
+  part (PID) which defines the acoustic domain can use any material model that is compatible with 8-node
+  hexahedron, 6-node pentahedron, or 4-node tetrahedron elements since only the mesh of the PID will be
+  used in the computation. For example, *MAT_ACOUSTIC or *MAT_ELASTIC_FLUID can be used. 5. Steady State
+  Dynamics. If VAD = 0, the boundary excitation is given as velocity obtained from steady state dynamics.
+  The other parameters in Card 3 (DOF, LCID1, LCID2, SF and VID) are ignored. 6. Multiple Boundary Condition
+  Definitions. If a node's vibration boundary condition is defined multiple times, only the last definition
+  is considered. This happens usually when a node is on edge and shared by two or more PART, SET_PART,
+  SET_NODE, or SET_SEGMENT and a different vibration condition is defined on each of the SET_NODE or SET_SEGMENT.
+  See Figure 22-2. 7. Output Files. Results including acoustic pressure and SPL are given in d3acs binary
+  files, which can be accessed by LS-PrePost. Nodal pressure and SPL values for nodes specified by NID
+  and NTYP are given in ASCII file Press_Pa and Press_dB, which can be accessed by LS-PrePost. Press_Pa
+  gives magnitude of the pressure. Press_dB gives the SPL in terms of dB. 8. Frequencies and Steady State
+  Dynamics. If the boundary velocity condition is given by Steady State Dynamics (VAD = 0), the range
+  and number of frequencies (FMIN, FMAX and NFREQ) should be compatible with the corresponding parameters
+  in Card 1 of the keyword *FREQUENCY_DOMAIN_- SSD. SET_SEGMENT 1 SET_SEGMENT 2 NODE shared by two SET_SEGMENT
   Figure 22-2. Nodes with Multiple Boundary Conditions.
 related:
 - '*DEFINE_CURVE'
 - '*FREQUENCY_DO'
 - '*FREQUENCY_DOMAIN'
+- '*FREQUENCY_DOMAIN_ACOUSTIC_SOUND_SPEED'
 - '*MAT_ACOUSTIC'
 - '*MAT_ELASTIC_FLUID'
 - '*NODE'
@@ -193,4 +277,3 @@ related:
 - '*SET_NODE'
 - '*SET_PART'
 - '*SET_SEGMENT'
-notes: ''

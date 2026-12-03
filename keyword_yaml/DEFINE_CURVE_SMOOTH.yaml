@@ -1,54 +1,69 @@
 keyword: '*DEFINE_CURVE_SMOOTH'
 category: DEFINE
-pages:
-- 1972
-- 1973
-purpose: Define a smoothly varying curve using few parameters. This shape is useful for velocity control of tools in metal
-  forming applications.
+source: pydyna+manual
+purpose: Define a smoothly varying curve using few parameters. This shape is useful for velocity control
+  of tools in metal forming applications.
 cards:
 - card: '1'
   fields:
   - name: LCID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Load curve ID, must be unique
+    desc: Load curve ID. A unique number must be defined.
   - name: SIDR
     type: I
     width: 10
-    default: none
-    desc: 'Stress initialization by dynamic relaxation: EQ.0: Load curve is used in transient analysis only or for other applications.
-      EQ.1: Load curve is used in stress initialization but not transient analysis. Simulation Time 0.0 Velocity 0.0 Tstart
-      Tend Trise Trise dist = ∫v(t)dt Vmax Figure 16-21. Smooth curve created automatically using *DEFINE_CURVE_- SMOOTH.
-      This shape is commonly used to control velocity of tools in metal forming applications as shown in this figure but can
-      also be used for other applications in place of any standard load curve.'
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Stress initialization by dynamic relaxation:
+
+      EQ.0: Load curve used in transient analysis only or for other applications (default),
+
+      EQ.1: Load curve used in stress initialization but not transient analysis,
+
+      EQ.2: Load curve applies to both initialization and transient analysis.'
   - name: DIST
     type: F
     width: 10
+    position: 20
     default: none
-    desc: Total distance tool will travel (area under curve)
+    desc: Total distance tool will travel (area under curve).
   - name: TSTART
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Time curve starts to rise
+    desc: Time curve starts to rise.
   - name: TEND
     type: F
     width: 10
+    position: 40
     default: none
-    desc: Time curve returns to zero. If TEND is nonzero, VMAX will be computed automatically to satisfy required travel distance
-      DIST. Input either TEND or VMAX.
+    desc: 'Time curve returns to zero.
+
+      If TEND is nonzero, VMAX will be computed automatically to satisfy required travel distance DIST.
+      Input either TEND or VMAX.'
   - name: TRISE
     type: F
     width: 10
+    position: 50
     default: none
-    desc: Rise time
+    desc: Rise time.
   - name: VMAX
     type: F
     width: 10
+    position: 60
     default: none
-    desc: Maximum velocity (maximum value of curve). If VMAX is nonzero, TEND will be computed automatically to satisfy required
-      travel distance DIST. Input either TEND or VMAX.
+    desc: 'Maximum velocity (maximum value of curve).
+
+      If VMAX is nonzero, TEND will be computed automatically to satisfy required travel distance DIST.
+      Input either TEND or VMAX.'
+remarks: ''
 related:
 - '*DEFINE_CURVE'
-notes: ''

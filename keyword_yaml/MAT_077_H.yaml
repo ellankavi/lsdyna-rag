@@ -1,124 +1,244 @@
 keyword: '*MAT_077_H'
 category: MAT
-pages:
-- 575
-- 582
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
-    desc: Mass density
+    position: 10
+    default: none
+    desc: Mass density.
   - name: PR
     type: F
     width: 10
-    desc: 'Poisson''s ratio (> .49 is recommended, smaller values may not work and should not be used). If this is set to
-      a negative number, then the absolute value is used and an extra card is read for the Mullins effect. N Number of hyperelastic
-      constants to solve for from LCID1: EQ.0: set hyperelastic constants directly. EQ.1: solve for C10 and C01. EQ.2: solve
-      for C10, C01, C11, C20, and C02. EQ.3: solve for C10, C01, C11, C20, C02, and C30.'
+    position: 20
+    default: none
+    desc: "Poisson's ratio (> .49 is recommended, smaller values may not work\n and should not be used).
+      If this is set to a negative number, then the\n absolute value is used and an extra card is read
+      for Mullins effect."
   - name: N
     type: I
     width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: 'Number of constants to solve for:,
+
+      EQ.1: Solve for C10 and C01,
+
+      EQ.2: Solve for C10, C01, C11, C20, and C02,
+
+      EQ.3: Solve for C10, C01, C11, C20, C02, and C30'
   - name: NV
     type: I
     width: 10
-    desc: Number of Prony series terms used in fitting curve LCID2. If zero, the default is 6. Currently, the maximum number
-      is set to 12. Values less than 12, possibly 3 - 5 are recommended, since each term used adds significantly to the cost.
-      Caution should be exercised when taking the results from the fit. Preferably, all generated coefficients should be positive.
-      Negative values may lead to unstable results. Once a satisfactory fit has been achieved it is recommended that the coefficients
-      which are written into the output file be input in future runs. G Shear modulus for frequency independent damping. Frequency
-      independent damping is based on a spring and slider in series. The critical stress for the slider mechanism is SIGF
-      defined below. For the best results, the value of G should be 250 - 1000 times greater than SIGF.
+    position: 40
+    default: none
+    desc: Number of Prony series terms in fit. The default is 6. Currently, the maximum number is set
+      to 6. Values less than 6, possibly 3-5 are recommended, since each term used adds significantly
+      to the cost. Caution should be exercised when taking the results from the fit. Preferably, all generated
+      coefficients should be positive. Negative values may lead to unstable results. Once a satisfactory
+      fit has been achieved it is recommended that the coefficients which are written into the output
+      file be input in future runs.
   - name: G
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Shear modulus for frequency independent damping. Frequency independent damping is based of a
+      spring and slider in series. The critical stress for the slider mechanism is SIGF defined below.
+      For the best results, the value of G should be 250-1000 times greater than SIGF.
   - name: SIGF
     type: F
     width: 10
-    desc: Limit stress for frequency independent frictional damping
+    position: 60
+    default: none
+    desc: Limit stress for frequency independent, frictional, damping.
   - name: REF
     type: F
     width: 10
-    desc: 'Use reference geometry to initialize the stress tensor. The reference geometry is defined by the keyword: *INITIAL_-
-      FOAM_REFERENCE_GEOMETRY. EQ.0.0: off EQ.1.0: on Hysteresis Card. Additional card read in when PR < 0 (Mullins Effect).'
+    position: 70
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: 'Use reference geometry to initialize the stress tensor. The reference
+
+      geometry is defined by the keyword:*INITIAL_FOAM_REFERENCE_GEOMETRY (see there for more details).
+
+      EQ.0.0: off,
+
+      EQ.1.0: on..'
 - card: '2'
   fields:
   - name: TBHYS
     type: F
     width: 10
-    desc: Table ID for hysteresis, could be positive or negative; see Remarks 1 and 2. This only applies to solid elements.
-- card: 3a
+    position: 0
+    default: none
+    desc: Table ID for hysteresis, see Remarks.
+- card: '3'
   fields:
   - name: SGL
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Specimen gauge length.
   - name: SW
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Specimen width.
   - name: ST
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Specimen thickness.
   - name: LCID1
-    type: F
+    type: I
     width: 10
+    position: 30
+    default: none
+    desc: Load curve ID giving the force versus actual change in the gauge length.
+    link: '*DEFINE_CURVE'
   - name: DATA
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: 'Type of experimental data.
+
+      EQ.0.0: uniaxial data (Only option for this model)'
   - name: LCID2
-    type: F
+    type: I
     width: 10
+    position: 50
+    default: none
+    desc: "Load curve ID of relaxation curve. \nIf constants βi are determined via a least squares fit.
+      This relaxation curve is shown in Figure 20.25. This model ignores the constant stress."
+    link: '*DEFINE_CURVE'
   - name: BSTART
     type: F
     width: 10
+    position: 60
+    default: none
+    desc: In the fit, β1 is set to zero, β2 is set to BSTART, β3 is 10 times β2, β4 is 100 times grater
+      than β3, and so on. If zero, BSTART is determined by an iterative trial and error scheme.
   - name: TRAMP
     type: F
     width: 10
-- card: 3b
+    position: 70
+    default: none
+    desc: Optional ramp time for loading.
+- card: '4'
   fields:
   - name: C10
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: C10
   - name: C01
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: C01
   - name: C11
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: C11
   - name: C20
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: C20
   - name: C02
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: C02
   - name: C30
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: C30
   - name: THERML
     type: F
     width: 10
-- card: '4'
+    position: 60
+    default: none
+    desc: Flag for the thermal option. If THERML>0.0, then G, SIGF, C10 and C01 specify curve IDs giving
+      the values as functions of temperature, otherwise they specify the constants.
+- card: '5'
   fields:
-  - name: Gi
+  - name: GI
     type: F
     width: 10
-  - name: BETAi
+    position: 0
+    default: none
+    desc: Optional shear relaxation modulus for the i'th term.
+  - name: BETAI
     type: F
     width: 10
-  - name: Gj
+    position: 10
+    default: none
+    desc: Optional decay constant for the i'th term.
+  - name: GJ
     type: F
     width: 10
-  - name: SIGFj
+    position: 20
+    default: none
+    desc: 'Optional shear modulus for frequency independent damping represented
+
+      as the j''th spring and slider in series in parallel to the rest of the stress
+
+      contributions.'
+  - name: SIGFJ
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: 'Limit stress for frequency independent, frictional, damping represented
+
+      as the j''th spring and slider in series in parallel to the rest of the stress
+
+      contributions.'
+  - name: VFLAG
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Flag for the viscoelasticity formulation. This appears only on the first line defining Gi, BETAi,
+      and VFLAG. If VFLAG = 0, the standard viscoelasticity formulation is used (the default), and if
+      VFLAG = 1 (only applicable to solid elements), the viscoelasticity formulation using the instantaneous
+      elastic stress is used.
+remarks: ''
 related:
+- '*DEFINE_CURVE'
 - '*DEFINE_TABLE'
 - '*INITIAL'
+- '*INITIAL_FOAM_REFERENCE_GEOMETRY'
 - '*MAT_HYPERELASTIC_RUBBER'
 - '*PART'
-notes: ''

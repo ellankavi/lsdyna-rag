@@ -1,38 +1,43 @@
 keyword: '*FATIGUE_MULTIAXIAL'
 category: FATIGUE
-pages:
-- 2379
-- 2380
-purpose: Define criterion for multiaxial fatigue analysis. Many mechanical components experience multiaxial cyclic loadings
-  during their service life. Compared with the uniaxial fatigue problem, the multiaxial fatigue problem is more complex due
-  to the complex stress / strain states and loading histories. Fatigue cracks initiate and grow on certain critical planes
-  in the material.
+source: pydyna+manual
+purpose: Define criterion for multiaxial fatigue analysis. Many mechanical components experience multiaxial
+  cyclic loadings during their service life. Compared with the uniaxial fatigue problem, the multiaxial
+  fatigue problem is more complex due to the complex stress / strain states and loading histories. Fatigue
+  cracks initiate and grow on certain critical planes in the material.
 cards:
 - card: '1'
   fields:
   - name: MAXIAL
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: 'Multiaxial fatigue analysis criterion: EQ.0: Fatigue analysis using equivalent stress or strain index (defined
-      by INDEX in *FATIGUE) EQ.1: Fatigue analysis on multiple planes EQ.2: Fatigue analysis on critical plane which is determined
-      by the highest 1st principal stress or strain'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Multiaxial fatigue analysis criterion:\n\tEQ.0: fatigue analysis using equivalent stress or
+      strain index (defined by INDEX in *FATIGUE)\n\tEQ.1: fatigue analysis on multiple planes\n\tEQ.2:
+      fatigue analysis on critical plane which is determined\tby the highest 1st principal stress or strain"
   - name: NPLANE
     type: I
     width: 10
+    position: 10
     default: '18'
     desc: Number of planes for fatigue analysis (for MAXIAL = 1 only)
-remarks: 1. Multiaxial Fatigue Models. Several criteria have been implemented in LS-DYNA to run multiaxial fatigue problems.
-  a) With MAXIAL = 0, the multiaxial fatigue problem can be simplified to uniaxial fatigue problem using an equivalent scalar
-  stress or strain index, such as Von-Mises stress / strain and maximum principal stress / strain. The equivalent scalar stress
-  or strain index is defined by INDEX in *FATIGUE. b) With MAXIAL = 1, fatigue analysis can be performed on multiple predefined
-  planes. The highest fatigue damage value from the planes is taken as the fatigue damage value on that element. The number
-  of planes is de- fined by NPLANE, with the default value of 18. The inclination angles of the planes range from 0 to NPLANE
-  × δθ where δθ= 180° NPLANE ⁄ . This criterion is only valid for shell elements with plane stress condition (and this is
-  true for shell elements on the surface of the structure components). c) With MAXIAL = 2, fatigue analysis can be performed
-  on a critical plane. LS-DYNA goes through whole time history of stress / strain states and computes the principal stress
-  / strain at each time point. At the time point which gives the highest 1st principal stress / strain, orientation of the
-  principal plane is computed and this defines the critical plane for fatigue damage computation for the whole time history.
+remarks: 1. Multiaxial Fatigue Models. Several criteria have been implemented in LS-DYNA to run multiaxial
+  fatigue problems. a) With MAXIAL = 0, the multiaxial fatigue problem can be simplified to uniaxial fatigue
+  problem using an equivalent scalar stress or strain index, such as Von-Mises stress / strain and maximum
+  principal stress / strain. The equivalent scalar stress or strain index is defined by INDEX in *FATIGUE.
+  b) With MAXIAL = 1, fatigue analysis can be performed on multiple predefined planes. The highest fatigue
+  damage value from the planes is taken as the fatigue damage value on that element. The number of planes
+  is de- fined by NPLANE, with the default value of 18. The inclination angles of the planes range from
+  0 to NPLANE × δθ where δθ= 180° NPLANE ⁄ . This criterion is only valid for shell elements with plane
+  stress condition (and this is true for shell elements on the surface of the structure components). c)
+  With MAXIAL = 2, fatigue analysis can be performed on a critical plane. LS-DYNA goes through whole time
+  history of stress / strain states and computes the principal stress / strain at each time point. At
+  the time point which gives the highest 1st principal stress / strain, orientation of the principal plane
+  is computed and this defines the critical plane for fatigue damage computation for the whole time history.
 related:
 - '*FATIGUE'
-notes: ''

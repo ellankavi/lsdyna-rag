@@ -1,8 +1,6 @@
 keyword: '*INITIAL_VELOCITY_NODE'
 category: INITIAL
-pages:
-- 2642
-- 2642
+source: pydyna+manual
 purpose: Define initial nodal point velocities for a node.
 cards:
 - card: '1'
@@ -10,39 +8,57 @@ cards:
   - name: NID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Node ID
+    desc: Node ID.
+    link: '*NODE'
   - name: VX
     type: F
     width: 10
-    default: '0.'
-    desc: Initial translational velocity in x-direction
+    position: 10
+    default: '0.0'
+    desc: Initial translational velocity in x-direction.
   - name: VY
     type: F
     width: 10
-    default: '0.'
-    desc: Initial translational velocity in y-direction
+    position: 20
+    default: '0.0'
+    desc: Initial translational velocity in y-direction.
   - name: VZ
     type: F
     width: 10
-    default: '0.'
-    desc: Initial translational velocity in z-direction
+    position: 30
+    default: '0.0'
+    desc: Initial translational velocity in z-direction.
   - name: VXR
     type: F
     width: 10
-    default: '0.'
-    desc: Initial rotational velocity about the x-axis
+    position: 40
+    default: '0.0'
+    desc: Initial rotational velocity about the x-axis.
   - name: VYR
     type: F
     width: 10
-    default: '0.'
-    desc: Initial rotational velocity about the y-axis
+    position: 50
+    default: '0.0'
+    desc: Initial rotational velocity about the y-axis.
   - name: VZR
     type: F
     width: 10
-    default: '0.'
-    desc: Initial rotational velocity about the z-axis
+    position: 60
+    default: '0.0'
+    desc: Initial rotational velocity about the z-axis.
+  - name: ICID
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Local coordinate system ID. The specified velocities are in the local system if ICID is greater
+      than zero.
+    link: '*DEFINE_COORDINATE_SYSTEM'
+remarks: ''
 related:
+- '*DEFINE_COORDINATE_SYSTEM'
 - '*INCLUDE_TRANSFORM'
 - '*INITIAL_VELOCITY'
-notes: ''
+- '*NODE'

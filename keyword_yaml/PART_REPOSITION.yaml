@@ -1,189 +1,126 @@
 keyword: '*PART_REPOSITION'
 category: PART
-pages:
-- 2970
-- 2982
-purpose: Define parts, that is, combine material information, section properties, hourglass type, thermal properties, and
-  a flag for part adaptivity.
+source: pydyna+manual
+purpose: Define parts, that is, combine material information, section properties, hourglass type, thermal
+  properties, and a flag for part adaptivity.
 cards:
 - card: '1'
   fields:
-  - name: HEADING
-    type: C
-    width: 10
+  - name: TITLE
+    type: A
+    width: 80
+    position: 0
     default: none
-    desc: Heading for the part
+    desc: Heading for the part.
 - card: '2'
   fields:
   - name: PID
-    type: I/A
+    type: I
     width: 10
+    position: 0
     default: none
-    desc: Part identification. A unique number or label must be specified.
+    desc: Part ID.
   - name: SECID
-    type: I/A
+    type: I
     width: 10
+    position: 10
     default: none
-    desc: Section identification defined in a
+    desc: Section ID defined in *SECTION section.
+    link: '*SECTION'
   - name: MID
-    type: I/A
+    type: I
     width: 10
+    position: 20
     default: none
+    desc: Material ID defined in *MAT section.
+    link: '*MAT'
   - name: EOSID
-    type: I/A
+    type: I
     width: 10
+    position: 30
     default: '0'
+    desc: Equation of state ID defined in the *EOS section. Nonzero only for solid elements using an equation
+      of state to compute pressure.
   - name: HGID
-    type: I/A
+    type: I
     width: 10
+    position: 40
     default: '0'
+    desc: "Hourglass/bulk viscosity ID defined in *HOURGLASS section. \nEQ.0: default values are used."
+    link: '*HOURGLASS'
   - name: GRAV
     type: I
     width: 10
+    position: 50
     default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Part initialization for gravity loading. This option initializes hydrostatic pressure in the
+      part due to gravity acting on an overburden material. This option applies to brick elements only
+      and must be used with the *LOAD_DENSITY_DEPTH option:
+
+      EQ.0: all parts initialized,
+
+      EQ.1: only current material initialized.'
   - name: ADPOPT
     type: I
     width: 10
-    default: '0'
+    position: 60
+    default: none
+    desc: "Indicate if this part is adapted or not. See also *CONTROL_ADAPTIVITY.\nLT.0: R-adaptive remeshing
+      for 2-D solids, |ADPOPT| gives the load curve ID that defines the element size as a function of
+      time.\nEQ.0:Adaptive remeshing is inactive for this part ID.\nEQ.1:\th - adaptive for 3D shells
+      and for shell / solid / shell sandwich composites.\nEQ.2 : r - adaptive remeshing for 2D solids,
+      3D tetrahedrons and 3D EFG.\nEQ.3 : Axisymmetric r - adaptive remeshing for 3D solid(see Remark
+      6).\nEQ.9 : Passive h - adaptive for 3D shells.The elements in this part will not be split unless
+      their neighboring elements in other parts need to be split more than one level."
   - name: TMID
-    type: I/A
+    type: I
     width: 10
+    position: 70
     default: '0'
-    desc: Type I/A I/A I/A I/A I/A I I I/A Default none none none
+    desc: 'Thermal material property identication defined in the *MAT_THERMAL section. Thermal properties
+      must be specified for all solid, shell, and thick shell parts if a thermal or coupled thermal structual/analysis
+      is being performed. Beams and discrete elements are not considered in thermal analyses.
+
+      EQ.0: defaults to MID.'
 - card: '3'
-  fields:
-  - name: XC
-    type: F
-    width: 10
-  - name: YC
-    type: F
-    width: 10
-  - name: ZC
-    type: F
-    width: 10
-  - name: TM
-    type: F
-    width: 10
-  - name: IRCS
-    type: I
-    width: 10
-  - name: NODEID
-    type: I
-    width: 10
-- card: '4'
-  fields:
-  - name: IXX
-    type: F
-    width: 10
-  - name: IXY
-    type: F
-    width: 10
-  - name: IXZ
-    type: F
-    width: 10
-  - name: IYY
-    type: F
-    width: 10
-  - name: IYZ
-    type: F
-    width: 10
-  - name: IZZ
-    type: F
-    width: 10
-- card: '5'
-  fields:
-  - name: VTX
-    type: F
-    width: 10
-  - name: VTY
-    type: F
-    width: 10
-  - name: VTZ
-    type: F
-    width: 10
-  - name: VRX
-    type: F
-    width: 10
-  - name: VRY
-    type: F
-    width: 10
-  - name: VRZ
-    type: F
-    width: 10
-- card: '6'
-  fields:
-  - name: XL
-    type: F
-    width: 10
-  - name: YL
-    type: F
-    width: 10
-  - name: ZL
-    type: F
-    width: 10
-  - name: XLIP
-    type: F
-    width: 10
-  - name: YLIP
-    type: F
-    width: 10
-  - name: ZLIP
-    type: F
-    width: 10
-  - name: CID
-    type: I
-    width: 10
-- card: '7'
   fields:
   - name: CMSN
     type: I
     width: 10
-    default: 'LT.0: Absolute value is plane number.'
+    position: 0
+    default: none
+    desc: CAL3D segment number/MADYMO system number. See the numbering in the corresponding program.
   - name: MDEP
     type: I
     width: 10
-    default: MOVOPT
+    position: 10
+    default: '0'
+    desc: 'MADYMO ellipse/plane number:
+
+      GT.0: ellipse number,
+
+      EQ.0: default,
+
+      LT.0: absolute value is plane number.'
   - name: MOVOPT
     type: I
     width: 10
-    default: Flag to deactivate moving for merged rigid bodies, see *CONSTRAINED_RIGID_BODIES.  This option allows a merged
-      rigid
-- card: '8'
-  fields:
-  - name: FS
-    type: F
-    width: 10
-  - name: FD
-    type: F
-    width: 10
-  - name: DC
-    type: F
-    width: 10
-  - name: VC
-    type: F
-    width: 10
-  - name: OPTT
-    type: F
-    width: 10
-  - name: SFT
-    type: F
-    width: 10
-  - name: SSF
-    type: F
-    width: 10
-  - name: CPARM8
-    type: F
-    width: 10
-- card: '9'
-  fields:
-  - name: PRBF
-    type: I
-    width: 10
-- card: '10'
-  fields:
-  - name: ANSID
-    type: I
-    width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag to deactivate moving for merged rigid bodies, see *CONSTRAINED_RIGID_BODIES. This option
+      allows a merged rigid body to be fixed in space while the nodes and elements of the generated CAL3D/MADYMO
+      parts are repositioned:
+
+      EQ.0: merged rigid body is repositioned (default),
+
+      EQ.1: merged rigid body is not repositioned.'
+remarks: ''
 related:
 - '*CON'
 - '*CONSTRAINED_RIGID_BODIES'
@@ -196,6 +133,7 @@ related:
 - '*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE_MORTAR'
 - '*CONTACT_ERODING_SINGLE_SURFACE'
 - '*CONTACT_SINGLE_SURFACE'
+- '*CONTROL_ADAPTIVITY'
 - '*CONTROL_CONTACT'
 - '*CONTROL_OUT'
 - '*DATABASE_ASCII'
@@ -205,7 +143,8 @@ related:
 - '*INITIAL_VELOCITY'
 - '*LOAD_DENSI'
 - '*LOAD_DENSITY_DEPTH'
+- '*MAT'
 - '*MAT_RIGID'
 - '*MAT_THER'
+- '*MAT_THERMAL'
 - '*SECTION'
-notes: ''

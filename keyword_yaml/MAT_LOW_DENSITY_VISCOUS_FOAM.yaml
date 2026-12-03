@@ -1,161 +1,186 @@
 keyword: '*MAT_LOW_DENSITY_VISCOUS_FOAM'
 category: MAT
-pages:
-- 558
-- 563
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
+    position: 0
     default: none
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Mass density
+    desc: Mass density.
   - name: E
     type: F
     width: 10
+    position: 20
     default: none
+    desc: Young's modulus.
   - name: LCID
     type: I
     width: 10
+    position: 30
     default: none
-    desc: Load curve ID (see *DEFINE_CURVE) for nominal stress as a function of strain
+    desc: Load curve ID, see *DEFINE_CURVE, for nominal stress versus strain.
+    link: '*DEFINE_CURVE'
   - name: TC
     type: F
     width: 10
-    default: '1020'
-    desc: Tension cut-off stress
+    position: 40
+    default: '1.0E+20'
+    desc: Tension cut-off stress (default = 1.0E+20).
   - name: HU
     type: F
     width: 10
-    default: '1.'
-    desc: Hysteretic unloading factor between 0 and 1 (default = 1, that is, no energy dissipation); see Figure M57-1 and
-      Remark 3.
+    position: 50
+    default: '1.0'
+    desc: Hysteretic unloading factor between 0 and 1 (default=1, i.e., no energy dissipation).
   - name: BETA
     type: F
     width: 10
+    position: 60
     default: none
-    desc: 'β, decay constant to model creep in unloading (see Remark 3) EQ.0.0: no relaxation'
+    desc: 'beta, decay constant to model creep in unloading.
+
+      EQ:0 No relaxation (default).'
   - name: DAMP
     type: F
     width: 10
-    default: '0.05'
-    desc: 'Viscous coefficient (.05 < recommended value <.50) to model damping effects. LT.0.0: |DAMP| is the load curve ID
-      which defines the damping constant as a function of the maximum strain in compression defined as: εmax = max(1 −λ1,
-      1 −λ2, 1. −λ3) . In tension, the damping constant is set to the value corresponding to the strain at 0. The abscissa
-      should be defined from 0 to 1.'
+    position: 70
+    default: none
+    desc: Viscous coefficient (0.05 < recommended value < 0.50) to model damping effects.
 - card: '2'
   fields:
   - name: SHAPE
     type: F
     width: 10
+    position: 0
     default: '1.0'
-    desc: Shape factor for unloading which is active for nonzero values of HU. SHAPE less than one reduces the energy dissipation
-      and greater than one increases dissipation; see Figure M57-1.
+    desc: Shape factor for unloading. Active for nonzero values of the hysteretic unloading factor. Values
+      less than one reduces the energy dissipation and greater than one increases dissipation.
   - name: FAIL
     type: F
     width: 10
-    default: '0.0'
-    desc: 'Failure option after cutoff stress is reached:'
+    position: 10
+    default: none
+    desc: 'Failure option after cutoff stress is reached:
+
+      EQ.0.0: tensile stress remains at cut-off value (default),
+
+      EQ.1.0: tensile stress is reset to zero.'
   - name: BVFLAG
     type: F
     width: 10
-    default: '0.0'
-    desc: 'Bulk viscosity activation flag (see remarks below): EQ.0.0: no bulk viscosity (recommended) EQ.1.0: bulk viscosity
-      active'
+    position: 20
+    default: none
+    desc: 'Bulk viscosity activation flag:
+
+      EQ.0.0: no bulk viscosity (default),
+
+      EQ.1.0: bulk viscosity active.'
   - name: KCON
     type: F
     width: 10
-    default: '0.0'
-    desc: Stiffness coefficient for contact interface stiffness. If undefined, the maximum slope in the stress as a function
-      of strain curve is used. When the maximum slope is taken for the contact, the time step size for this material is reduced
-      for stability. In some cases, Δt may be significantly smaller, so defining a reasonable stiffness is recommended.
+    position: 30
+    default: none
+    desc: Stiffness coefficient for contact interface stiffness. Maximum slope in stress vs. strain curve
+      is used. When the maximum slope is taken for the contact, the time step size for this material is
+      reduced for stability. In some cases dt may be significantly smaller, and defining a reasonable
+      stiffness is recommended.
   - name: LCID2
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: Load curve ID of relaxation curve. If LCID2 > 0, constants Gi and βi are determined using a least squares fit. An
-      example is shown in Figure M76-1. This model ignores the constant stress.
+    desc: 'Load curve ID of relaxation curve. If LCID=0 the constants beta-i are determined via a least
+      squares fit.This model ignores the constant stress. '
+    link: '*DEFINE_CURVE'
   - name: BSTART
     type: F
     width: 10
-    default: '0.0'
-    desc: Fit parameter. In the fit, β1 is set to zero, β2 is set to BSTART, β3 is 10 times β2, β4 is 10 times greater than
-      β3 , and so on. If zero, BSTART = .01.
+    position: 50
+    default: none
+    desc: 'Fit parameter. In the fit, beta-1 is set to zero, beta-2 is set to BSTART, beta-3 is 10 times
+      beta-k-2 , beta-4 is 100 times greater than beta-3 , and so on.
+
+      EQ.0: BSTART= .01 (default).'
   - name: TRAMP
     type: F
     width: 10
-    default: '0.0'
-    desc: Optional ramp time for loading
+    position: 60
+    default: none
+    desc: Optional ramp time for loading.
   - name: NV
     type: I
     width: 10
+    position: 70
     default: '6'
-    desc: Number of terms in fit. Currently, the maximum number is 6. Since each term used adds significantly to the cost,
-      2 or 3 terms is recommended. Caution should be exercised when taking the results from the fit. Preferably, all generated
-      coefficients should be positive because negative values may lead to unstable results. Once a satisfactory fit has been
-      achieved, we recommend using the output coefficients in future runs.
-- card: 3a
+    desc: 'Number of terms in fit. Currently, the maximum number is set to 6. Values of 2 are 3 are recommended,
+      since each term used adds significantly to the cost. Caution should be exercised when taking the
+      results from the fit. Preferably, all generated coefficients should be positive. Negative values
+      may lead to unstable results. Once a satisfactory fit has been achieved it is recommended that the
+      coefficients which are written into the output file be input in future runs.
+
+      Default is set to 6.'
+- card: '3'
   fields:
-  - name: Gi
+  - name: GI
     type: F
     width: 10
-  - name: BETAi
+    position: 0
+    default: none
+    desc: Optional shear relaxation modulus for the i'th term.
+  - name: BETAI
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Optional decay constant for the i'th term.
   - name: REF
     type: F
     width: 10
-    desc: 'Use reference geometry to initialize the stress tensor. The reference geometry is defined by the keyword: *INITIAL_-
-      FOAM_REFERENCE_GEOMETRY. EQ.0.0: off EQ.1.0: on'
-- card: 3b
-  fields:
-  - name: LCID3
-    type: I
-    width: 10
-    desc: Load curve ID giving the magnitude of the shear modulus as a function of the frequency. LCID3 must use the same
-      frequencies as LCID4.
-  - name: LCID4
-    type: I
-    width: 10
-    desc: Load curve ID giving the phase angle of the shear modulus as a function of the frequency. LCID4 must use the same
-      frequencies as LCID3.
-  - name: SCALEW
-    type: I
-    width: 10
-    desc: 'Flag for the form of the frequency data: EQ.0: frequency is in cycles per unit time. EQ.1: circular frequency'
-  - name: SCALEA
-    type: I
-    width: 10
-    desc: 'Flag for the units of the phase angle: EQ.0: degrees EQ.1: radians'
-remarks: '1. Material Formulation. This viscoelastic foam material formulation models highly compressible viscous foams. The
-  hyperelastic formulation of this model follows that of Material 57. 2. Rate Effects. Rate effects are accounted for through
-  linear viscoelasticity by a convolution integral of the form σij r= ∫gijkl(t−τ) ∂εkl ∂τdτ t 0 , where gijkl(t−τ) is the
-  relaxation function. The stress tensor, σij r, augments the stresses determined from the foam, σij f; consequently, the
-  final stress, σij, is taken as the summation of the two contributions: σij= σij f+ σij r . Since we wish to include only
-  simple rate effects, the relaxation function is represented by up to six terms of the Prony series: g(t) = α0 + ∑αme−βmt
-  N m=1 . This model is effectively a Maxwell fluid which consists of a dampers and springs in series. The formulation is
-  performed in the local system of principal stretches where only the principal values of stress are computed and triaxial
-  coupling is avoided. Consequently, the one-dimensional nature of this foam material is unaffected by this addition of rate
-  effects. The addition of rate effects necessitates 42 additional history variables per integration point. The cost and memory
-  overhead of this model comes primarily from the need to "remember" the local system of principal stretches and the evaluation
-  of the viscous stress components. Frequency data can be fit to the Prony series. Using Fourier transforms the relationship
-  between the relaxation function and the frequency dependent data is Gs(ω) = α0 + ∑αm(ω/βm)2 1 + (ω/βm)2 N m=1 Gl(ω) = ∑αmω/βm
-  1 + ω/βm N m=1 where the storage modulus and loss modulus are defined in terms of the frequency dependent magnitude G and
-  phase angle φ given by load curves LCID3 and LCID4 respectively, Gs(ω) = G(ω) cos[φ(ω)] Gl(ω) = G(ω) sin[φ(ω)] 3. Hysteretic
-  Unloading. When hysteretic unloading is used, the reloading will follow the unloading curve if the decay constant, β, is
-  set to zero. If β is nonzero, the decay to the original loading curve is governed by the expression: 1 −e−βt The bulk viscosity,
-  which generates a rate dependent pressure, may cause an unexpected volumetric response and, consequently, it is optional
-  with this model. The hysteretic unloading factor results in the unloading curve to lie beneath the loading curve as shown
-  in Figure M57-1. This unloading provides energy dissipation which is reasonable in certain kinds of foam.'
+    position: 20
+    default: none
+    desc: 'Use reference geometry to initialize the stress tensor. The reference geometry is defined by
+      the keyword: *INITIAL_FOAM_REFERENC_GEOMETRY. This option is currently restricted to 8-noded solid
+      elements with one point integration.
+
+      EQ.0.0: off (default),
+
+      EQ.1.0: on.'
+remarks: '1. Material Formulation. This viscoelastic foam material formulation models highly compressible
+  viscous foams. The hyperelastic formulation of this model follows that of Material 57. 2. Rate Effects.
+  Rate effects are accounted for through linear viscoelasticity by a convolution integral of the form
+  σij r= ∫gijkl(t−τ) ∂εkl ∂τdτ t 0 , where gijkl(t−τ) is the relaxation function. The stress tensor, σij
+  r, augments the stresses determined from the foam, σij f; consequently, the final stress, σij, is taken
+  as the summation of the two contributions: σij= σij f+ σij r . Since we wish to include only simple
+  rate effects, the relaxation function is represented by up to six terms of the Prony series: g(t) =
+  α0 + ∑αme−βmt N m=1 . This model is effectively a Maxwell fluid which consists of a dampers and springs
+  in series. The formulation is performed in the local system of principal stretches where only the principal
+  values of stress are computed and triaxial coupling is avoided. Consequently, the one-dimensional nature
+  of this foam material is unaffected by this addition of rate effects. The addition of rate effects necessitates
+  42 additional history variables per integration point. The cost and memory overhead of this model comes
+  primarily from the need to "remember" the local system of principal stretches and the evaluation of
+  the viscous stress components. Frequency data can be fit to the Prony series. Using Fourier transforms
+  the relationship between the relaxation function and the frequency dependent data is Gs(ω) = α0 + ∑αm(ω/βm)2
+  1 + (ω/βm)2 N m=1 Gl(ω) = ∑αmω/βm 1 + ω/βm N m=1 where the storage modulus and loss modulus are defined
+  in terms of the frequency dependent magnitude G and phase angle φ given by load curves LCID3 and LCID4
+  respectively, Gs(ω) = G(ω) cos[φ(ω)] Gl(ω) = G(ω) sin[φ(ω)] 3. Hysteretic Unloading. When hysteretic
+  unloading is used, the reloading will follow the unloading curve if the decay constant, β, is set to
+  zero. If β is nonzero, the decay to the original loading curve is governed by the expression: 1 −e−βt
+  The bulk viscosity, which generates a rate dependent pressure, may cause an unexpected volumetric response
+  and, consequently, it is optional with this model. The hysteretic unloading factor results in the unloading
+  curve to lie beneath the loading curve as shown in Figure M57-1. This unloading provides energy dissipation
+  which is reasonable in certain kinds of foam.'
 related:
 - '*DEFINE_CURVE'
 - '*INITIAL'
+- '*INITIAL_FOAM_REFERENC_GEOMETRY'
 - '*PART'
-notes: ''

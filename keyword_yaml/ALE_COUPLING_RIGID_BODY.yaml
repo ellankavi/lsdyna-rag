@@ -1,57 +1,79 @@
 keyword: '*ALE_COUPLING_RIGID_BODY'
 category: ALE
-pages:
-- 520
-- 521
-purpose: This command serves as a simplified constraint type coupling method between ALE fluids and a Lagrange rigid body.
-  In certain FSI simulations structure deformation is either small or not of the interest. Often these structures are modeled
-  as rigid bodies to shorten the simulation time and reduce the complexity. For such kind of problems, a full scale ALE/FSI
-  simulation is costly in both simulation time and memory. This keyword provides a light-weight alternative FSI method for
-  systems with minimal structural response. It has a similar input format to *ALE_ESSENTIAL_BOUNDARY and maybe regarded as
-  being an extension of the essential boundary feature. The documentation for *ALE_- ESSENTIAL_BOUNDARY_BODY applies, in large
-  part, to this card also.
+source: pydyna+manual
+purpose: This command serves as a simplified constraint type coupling method between ALE fluids and a
+  Lagrange rigid body. In certain FSI simulations structure deformation is either small or not of the
+  interest. Often these structures are modeled as rigid bodies to shorten the simulation time and reduce
+  the complexity. For such kind of problems, a full scale ALE/FSI simulation is costly in both simulation
+  time and memory. This keyword provides a light-weight alternative FSI method for systems with minimal
+  structural response. It has a similar input format to *ALE_ESSENTIAL_BOUNDARY and maybe regarded as
+  being an extension of the essential boundary feature. The documentation for *ALE_- ESSENTIAL_BOUNDARY_BODY
+  applies, in large part, to this card also.
 cards:
 - card: '1'
   fields:
   - name: PID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Rigid body part ID
-  - name: NSID
+    desc: ' Rigid body part ID. '
+    link: '*PART'
+  - name: ESID
     type: I
     width: 10
+    position: 10
     default: none
-    desc: Node set ID defining ALE boundary nodes to follow rigid body motion
+    desc: 'Node set ID defining ALE boundary nodes to follow rigidRigid body motion. '
+    link: '*SET_NODE'
 - card: '2'
   fields:
   - name: ID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Set ID defining a part, part set or segment set ID of the ALE coupling interface
+    desc: 'Set ID defining a part, part set or segment set ID of the ALE coupling interface.   '
   - name: IDTYPE
     type: I
     width: 10
-    default: none
-    desc: 'Type of set ID: EQ.0: Part set ID (PSID) EQ.1: Part ID (PID) EQ.2: Segment set ID (SGSID)'
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: " Type of set ID:\nEQ.0:\tPartpart set ID(PSID)).\nEQ.1:\tPartpart ID(PID)).\nEQ.2:\tSegmentsegment
+      set ID(SGSID))."
   - name: ICTYPE
     type: I
     width: 10
+    position: 20
     default: '1'
-    desc: 'Constraint type: EQ.1: No flow through all directions EQ.2: No flow through normal direction (slip condition)'
-  - name: IEXCL
+    options:
+    - '1'
+    - '2'
+    desc: " Constraint type:\x01EQ.1:\tNo flow through all directions.\nEQ.2 : No flow through normal
+      direction. (slip condition) "
+  - name: IEXCLE
     type: I
     width: 10
+    position: 30
     default: none
-    desc: Segment Set ID to be excluded from applying ALE essential boundary condition. For example, inlet/outlet segments.
-remarks: For ICTYPE = 2, the constrained direction(s) at each surface node comes in part from knowing whether the node is
-  a surface node, an edge node, or a corner node. If the ALE mesh boundary is identified by part(s) (IDTYPE = 0/1), edge and
-  corner nodes are automatically detected during the segment generation process. However, this automatic detection is not
-  foolproof for complicated geometries. Identifying the ALE mesh boundary using segment sets (IDTYPE = 2) is generally preferred
-  for complicated geometries in order to avoid misidentification of edge and corner nodes. When segment sets are used, the
-  edge and corner nodes are identified by their presence in multiple segment sets where each segment set describes a more
-  or less smooth, continuous surface. The intersections of these surfaces are used to identify edge/corner nodes.
+    desc: ' Segment Set ID to be excluded from applying ALE essential boundary condition. For example,
+      inlet/outlet segments. '
+    link: '*SET_SEGMENT'
+remarks: For ICTYPE = 2, the constrained direction(s) at each surface node comes in part from knowing
+  whether the node is a surface node, an edge node, or a corner node. If the ALE mesh boundary is identified
+  by part(s) (IDTYPE = 0/1), edge and corner nodes are automatically detected during the segment generation
+  process. However, this automatic detection is not foolproof for complicated geometries. Identifying
+  the ALE mesh boundary using segment sets (IDTYPE = 2) is generally preferred for complicated geometries
+  in order to avoid misidentification of edge and corner nodes. When segment sets are used, the edge and
+  corner nodes are identified by their presence in multiple segment sets where each segment set describes
+  a more or less smooth, continuous surface. The intersections of these surfaces are used to identify
+  edge/corner nodes.
 related:
 - '*ALE_ESSENTIAL_BOUNDARY'
-notes: ''
+- '*PART'
+- '*SET_NODE'
+- '*SET_SEGMENT'

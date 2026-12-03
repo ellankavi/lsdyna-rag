@@ -1,60 +1,71 @@
 keyword: '*INITIAL_STRESS_DEPTH_SET'
 category: INITIAL
-pages:
-- 2606
-- 2607
-purpose: Initialize solid element stresses where stress is a function of depth. This feature is intended only for material
-  models whose stresses are updated incrementally and whose stress state does not depend on internal history variables.
+source: pydyna+manual
+purpose: Initialize solid element stresses where stress is a function of depth. This feature is intended
+  only for material models whose stresses are updated incrementally and whose stress state does not depend
+  on internal history variables.
 cards:
 - card: '1'
   fields:
-  - name: PID/PSID
+  - name: PSID
     type: I
     width: 10
+    position: 0
     default: none
+    desc: Part Set ID.
+    link: '*SET_PART'
   - name: RO_G
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Stress per unit elevation above datum, which is usually ρg= density × gravity.
+    desc: Stress per unit elevation above datum (usually = density x gravity)
   - name: ZDATUM
     type: F
     width: 10
+    position: 20
     default: none
-    desc: z-coordinate of datum
+    desc: Z-coordinate of datum
   - name: KFACT
     type: F
     width: 10
+    position: 30
     default: '0.0'
-    desc: x and y-stresses = KFACT × z-stress
+    desc: X- and Y-stress = KFACT x Z-stress
   - name: LC
     type: I
     width: 10
-    default: opt
-    desc: Optional curve of stress as a function of the z-coordinate (ZDATUM is ignored with this option)
+    position: 40
+    default: none
+    desc: Optional curve of stress vs z-coordinate (ZDATUM is ignored with this option)
   - name: LCH
     type: I
     width: 10
-    default: opt
-    desc: Optional curve of horizontal stress as function of the z-coordinate (KFACT is ignored with this option)
+    position: 50
+    default: none
+    desc: Optional curve of horizontal stress versus z-coordinate (KFACT is ignored with this option)
   - name: LCK0
     type: I
     width: 10
-    default: opt
-    desc: Optional curve of K0 (ratio of horizontal stress to vertical stress) as a function z-coordinate. KFACT and LCH are
-      ignored with this option. The x-axis of the curve is the z-coordinate, the y-axis is K0.
-remarks: 1. Model Description. With this keyword stress is calculated according to, σz = ROG × (Zelement −ZDATUM) , where
-  Zelement is the z-coordinate of the centroid of the element. It is assumed that the z-axis points vertically upwards. For
-  a 2D problem (axisymmetric or plane strain), replace z in this documentation with y. To generate compressive stresses, the
-  datum should be above the highest element, that is, the datum should have a more positive z-coordinate. For instance, this
-  is at the surface of the soil in geotechnics simulations. If the curve, LC, is defined, it overrides RO_G and ZDATUM. Note
-  that the points in the curve should be ordered with most negative z-coordinate first. 2. Pore Water. If pore water is present,
-  the stresses input here are effective (soil skeleton stresses only). The pore water pressures will automatically be initialized
-  to hydrostatic or by *INITIAL_PWP_DEPTH or *BOUNDARY_PWP_TA- BLE if those cards are present. 3. Stress at Integration Points.
-  For fully-integrated elements, the stress calculated for the element centroid is applied at all the integration points.
-  There is no stress gradation up the height of the element. This is to ensure equilibrium with gravity loading, which is
-  applied at the nodes and therefore results in stress that is uniformly distributed up the height of the element.
+    position: 60
+    default: none
+    desc: Optional curve of K0 (ratio of horizontal_stress/vertical_stress) versus coordinate. KFACT and
+      LCH are ignored with this option. The axis of the curve is the coordinate, the axis is K0.)
+remarks: 1. Model Description. With this keyword stress is calculated according to, σz = ROG × (Zelement
+  −ZDATUM) , where Zelement is the z-coordinate of the centroid of the element. It is assumed that the
+  z-axis points vertically upwards. For a 2D problem (axisymmetric or plane strain), replace z in this
+  documentation with y. To generate compressive stresses, the datum should be above the highest element,
+  that is, the datum should have a more positive z-coordinate. For instance, this is at the surface of
+  the soil in geotechnics simulations. If the curve, LC, is defined, it overrides RO_G and ZDATUM. Note
+  that the points in the curve should be ordered with most negative z-coordinate first. 2. Pore Water.
+  If pore water is present, the stresses input here are effective (soil skeleton stresses only). The pore
+  water pressures will automatically be initialized to hydrostatic or by *INITIAL_PWP_DEPTH or *BOUNDARY_PWP_TA-
+  BLE if those cards are present. 3. Stress at Integration Points. For fully-integrated elements, the
+  stress calculated for the element centroid is applied at all the integration points. There is no stress
+  gradation up the height of the element. This is to ensure equilibrium with gravity loading, which is
+  applied at the nodes and therefore results in stress that is uniformly distributed up the height of
+  the element.
 related:
 - '*BOUNDARY_PWP_TA'
 - '*INITIAL_PWP_DEPTH'
-notes: ''
+- '*SET_PART'

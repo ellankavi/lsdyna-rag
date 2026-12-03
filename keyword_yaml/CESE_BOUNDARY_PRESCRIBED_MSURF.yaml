@@ -1,135 +1,114 @@
 keyword: '*CESE_BOUNDARY_PRESCRIBED_MSURF'
 category: CESE
-pages:
-- 49
-- 52
-purpose: For the CESE compressible flow solver, set boundary values for velocity, density, pressure and temperature. Boundary
-  values are applied at the centroid of elements connected with this boundary. OPTION = SET and OPTION = SEGMENT are for user
-  defined meshes whereas OPTION = MSURF or MSURF_SET are associated with the automatic volume mesher (See *MESH keywords).
+source: pydyna+manual
+purpose: For the CESE compressible flow solver, set boundary values for velocity, density, pressure and
+  temperature. Boundary values are applied at the centroid of elements connected with this boundary. OPTION
+  = SET and OPTION = SEGMENT are for user defined meshes whereas OPTION = MSURF or MSURF_SET are associated
+  with the automatic volume mesher (See *MESH keywords).
 cards:
-- card: 1a
+- card: '1'
   fields:
-  - name: MSURFID
+  - name: SURFPRT
     type: I
     width: 10
+    position: 0
     default: none
-    desc: A mesh surface part ID referenced in *MESH_SURFACE_ELE- MENT cards
+    desc: A surface part ID referenced in *MESH_SURFACE_ELEMENT cards
   - name: IDCOMP
     type: I
     width: 10
+    position: 10
     default: none
-    desc: For inflow boundaries in problems involving chemical reacting flows, the chemical mixture of the fluid entering
-      the domain is defined with a *CHEMISTRY_COMPOSITION card with this ID.
-- card: 1b
-  fields:
-  - name: MSURF_S IDCOMP
-    type: I
-    width: 10
-    default: none
-  - name: null
-    type: I
-    width: 10
-    default: none
-- card: 1c
-  fields:
-  - name: SSID
-    type: I
-    width: 10
-    default: none
-    desc: Segment set ID N1, N2, ... Node ID's defining a segment
-  - name: IDCOMP
-    type: I
-    width: 10
-    default: none
-    desc: For inflow boundaries in problems involving chemical reacting flows, the chemical mixture of the fluid entering
-      the domain is defined with a *CHEMISTRY_COMPOSITION card with this ID.
-- card: 1d
-  fields:
-  - name: N1
-    type: I
-    width: 10
-    default: none
-  - name: N1
-    type: I
-    width: 10
-    default: none
-  - name: N3
-    type: I
-    width: 10
-    default: none
-  - name: N4
-    type: I
-    width: 10
-    default: none
-  - name: IDCOMP
-    type: I
-    width: 10
-    default: none
-    desc: For inflow boundaries in problems involving chemical reacting flows, the chemical mixture of the fluid entering
-      the domain is defined with a *CHEMISTRY_COMPOSITION card with this ID.
+    desc: For inflow boundaries in problems involving chemical reacting flows, the chemical mixture of
+      the fluid entering the domain as defined with a *CHEMISTRY_COMPOSITION card.
 - card: '2'
   fields:
   - name: LC_U
     type: I
     width: 10
-    desc: Load curve ID to describe the x-component of the velocity versus time; see *DEFINE_CURVE.
-  - name: LC_V
+    position: 0
+    default: none
+    desc: Load curve ID to describe the x-component of the velocity versus time
+    link: '*DEFINE_CURVE'
+  - name: 'LC_V '
     type: I
     width: 10
-    desc: Load curve ID to describe the y-component of the velocity versus time.
+    position: 10
+    default: none
+    desc: ' Load curve ID to describe the y-component of the velocity versus time.'
+    link: '*DEFINE_CURVE'
   - name: LC_W
     type: I
     width: 10
+    position: 20
+    default: none
     desc: Load curve ID to describe the z-component of the velocity versus time.
+    link: '*DEFINE_CURVE'
   - name: LC_RHO
     type: I
     width: 10
+    position: 30
+    default: none
     desc: Load curve ID to describe the density versus time.
-  - name: LC_P
+    link: '*DEFINE_CURVE'
+  - name: 'LC_P '
     type: I
     width: 10
+    position: 40
+    default: none
     desc: Load curve ID to describe the pressure versus time.
+    link: '*DEFINE_CURVE'
   - name: LC_T
     type: I
     width: 10
+    position: 50
+    default: none
     desc: Load curve ID to describe the temperature versus time.
+    link: '*DEFINE_CURVE'
 - card: '3'
   fields:
   - name: SF_U
     type: F
     width: 10
+    position: 0
     default: '1.0'
-    desc: Scale factor for LC_U (default = 1.0).
-  - name: SF_V
+    desc: Scale factor for LC_U
+  - name: 'SF_V '
     type: F
     width: 10
+    position: 10
     default: '1.0'
-    desc: Scale factor for LC_V (default = 1.0).
+    desc: Scale factor for LC_V
   - name: SF_W
     type: F
     width: 10
+    position: 20
     default: '1.0'
-    desc: Scale factor for LC_W (default = 1.0).
+    desc: Scale factor for LC_W
   - name: SF_RHO
     type: F
     width: 10
+    position: 30
     default: '1.0'
-    desc: Scale factor for LC_RHO (default = 1.0).
-  - name: SF_P
+    desc: Scale factor for LC_RHO
+  - name: 'SF_P '
     type: F
     width: 10
+    position: 40
     default: '1.0'
-    desc: Scale factor for LC_P (default = 1.0).
+    desc: Scale factor for LC_P
   - name: SF_T
     type: F
     width: 10
+    position: 50
     default: '1.0'
-    desc: Scale factor for LC_T (default = 1.0).
-remarks: 1. On each centroid or set of centroids, the variables (vx, vy, vz, ρ, P, T) that are given values must be consistent
-  and make the model well-posed (i.e., be such that the solution of the model exists, is unique and physical). 2. If any of
-  the load curves are 0, the corresponding variable will take the constant value of the corresponding scale factor. For instance,
-  if LC_RHO = 0, then the constant value of the density for this boundary condition will be SF_- RHO. 3. If a load ID is -1
-  for a given variable, then the boundary value for that variable is computed by the solver, and not specified by the user.
+    desc: Scale factor for LC_T
+remarks: 1. On each centroid or set of centroids, the variables (vx, vy, vz, ρ, P, T) that are given values
+  must be consistent and make the model well-posed (i.e., be such that the solution of the model exists,
+  is unique and physical). 2. If any of the load curves are 0, the corresponding variable will take the
+  constant value of the corresponding scale factor. For instance, if LC_RHO = 0, then the constant value
+  of the density for this boundary condition will be SF_- RHO. 3. If a load ID is -1 for a given variable,
+  then the boundary value for that variable is computed by the solver, and not specified by the user.
 related:
 - '*CHEMISTRY_COMPOSITION'
 - '*DEFINE_CURVE'
@@ -137,4 +116,3 @@ related:
 - '*LSO'
 - '*MESH_SURFACE_ELE'
 - '*MESH_SURFACE_ELEMENT'
-notes: ''

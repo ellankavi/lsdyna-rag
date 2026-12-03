@@ -1,72 +1,143 @@
 keyword: '*MAT_THERMAL_USER_DEFINED'
-category: MAT_THERMAL
-pages:
-- 1882
-- 1884
+category: MAT
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
-  - name: MID
-    type: A8
+  - name: TMID
+    type: I
     width: 10
-    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+    position: 0
+    default: none
+    desc: Thermal material identification. A unique number has to be specified.
   - name: RO
     type: F
     width: 10
-    desc: Thermal mass density
+    position: 10
+    default: none
+    desc: Mass density.
   - name: MT
-    type: F
+    type: I
     width: 10
-    desc: User material type (11-15 inclusive)
+    position: 20
+    default: '11'
+    options:
+    - '11'
+    - '12'
+    - '13'
+    - '14'
+    - '15'
+    desc: User material type (11-15 inclusive). A number between 11 and 15 has to be chosen.
   - name: LMC
-    type: F
+    type: I
     width: 10
-    desc: Length of material constants array. LMC must not be greater than 32.
-  - name: NVH
-    type: F
+    position: 30
+    default: none
+    desc: Length of material constant array which is equal to the number of material constants to be input.
+  - name: NHV
+    type: I
     width: 10
-    desc: Number of history variables
+    position: 40
+    default: none
+    desc: Number of history variables to be stored, see also Appendix A of users manual.
   - name: AOPT
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: "Material axes option of orthotropic materials (see MAT_OPTIONTROPIC_ELASTIC for more details).
+      Set if IORTHO = 1.0.\nEQ.0.0:\tLocally orthotropic with material axes by element nodes N1, N2and
+      N4\nEQ.1.0 : Locally orthotropic with material axes determined by a point, Image, in spaceand global
+      location of element center\nEQ.2.0 : Globally orthotropic with material axes determined by vectors\nEQ.3.0
+      : Locally orthotropic with first material axis orthogonal to element normal(defined by element nodes
+      N1, N2 and N4) and to a vector d - Third material direction corresponds to element normal.\nEQ.4.0
+      : Local orthogonal in cylindrical coordinates with the material axes determined by a vector Image,and
+      an originating point, Image, which define the centerline axis.\nLT.0.0 : The absolute value of AOPT
+      is a coordinate system ID number(CID on * DEFINE_COORDINATE_NODES, *DEFINE_COORDINATE_SYSTEM or
+      *DEFINE_COORDINATE_VECTOR)"
   - name: IORTHO
-    type: F
+    type: I
     width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Orthtropic flag:
+
+      EQ.0: non orthotropic material (default),
+
+      EQ.1: orthotropic material.'
   - name: IHVE
-    type: F
+    type: I
     width: 10
+    position: 70
+    default: none
+    desc: Address of bulk modulus in material constants array, see also Appendix A of users manual.
 - card: '2'
   fields:
-  - name: P1
+  - name: XP
     type: F
     width: 10
-  - name: P2
+    position: 0
+    default: none
+    desc: Coordinates of point p for AOPT = 1 and 4
+  - name: YP
     type: F
     width: 10
-  - name: P3
+    position: 10
+    default: none
+    desc: Coordinates of point p for AOPT = 1 and 4
+  - name: ZP
     type: F
     width: 10
-  - name: P4
+    position: 20
+    default: none
+    desc: Coordinates of point p for AOPT = 1 and 4
+  - name: A1
     type: F
     width: 10
-  - name: P5
+    position: 30
+    default: none
+    desc: Components of vector a for AOPT = 2
+  - name: A2
     type: F
     width: 10
-  - name: P6
+    position: 40
+    default: none
+    desc: Components of vector a for AOPT = 2
+  - name: A3
     type: F
     width: 10
-  - name: P7
+    position: 50
+    default: none
+    desc: Components of vector a for AOPT = 2
+- card: '3'
+  fields:
+  - name: D1
     type: F
     width: 10
-  - name: P8
+    position: 0
+    default: none
+    desc: Components of vector d for AOPT = 2, 3 and 4.
+  - name: D2
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Components of vector d for AOPT = 2, 3 and 4.
+  - name: D3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Components of vector d for AOPT = 2, 3 and 4
+remarks: ''
 related:
 - '*DEFINE_CO'
 - '*DEFINE_COORDINATE_NODES'
 - '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_COORDINATE_VECTOR'
 - '*INCLUDE_TRANS'
 - '*MAT_T11'
-- '*MAT_THERMAL_USER_DEFINED'
-notes: ''

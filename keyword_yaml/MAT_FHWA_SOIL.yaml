@@ -1,143 +1,185 @@
 keyword: '*MAT_FHWA_SOIL'
 category: MAT
-pages:
-- 1006
-- 1008
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
+    position: 0
     default: none
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    desc: Material identification. A unique unmber has to be chosen.
   - name: RO
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Mass density
+    desc: Mass density.
   - name: NPLOT
     type: I
     width: 10
+    position: 20
     default: '1'
-    desc: 'Controls what is written as component 7 to the d3plot database. LS-PrePost always blindly labels this component
-      as effective plastic strain. EQ.1: Effective strain EQ.2: Damage criterion threshold EQ.3: Damage (diso) EQ.4: Current
-      damage criterion EQ.5: Pore water pressure EQ.6: Current friction angle (phi)'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    desc: 'Plotting options
+
+      EQ.1: Effective Strain.
+
+      EQ.2: Damage Criterion Threshold.
+
+      EQ.3: Damage (diso).
+
+      EQ.4: Current Damage Criterion.
+
+      EQ.5: Not used.
+
+      EQ.6: Current Friction Angle (phi).'
   - name: SPGRAV
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Specific gravity of soil used to get porosity.
+    desc: Specific Gravity of Soil used to get porosity.
   - name: RHOWAT
     type: F
     width: 10
+    position: 40
     default: '1.0'
-    desc: Density of water in model units - used to determine air void strain (saturation)
+    desc: Density of water in model units - used to determine air void strain (saturation).
   - name: VN
     type: F
     width: 10
-    default: '0.0'
-    desc: Viscoplasticity parameter (strain-rate enhanced strength)
+    position: 50
+    default: none
+    desc: Viscoplasticity parameter (strain-rate enhanced strength).
   - name: GAMMAR
     type: F
     width: 10
-    default: '0.0'
-    desc: Viscoplasticity parameter (strain-rate enhanced strength)
-  - name: ITERMX
+    position: 60
+    default: none
+    desc: Viscoplasticity parameter (strain-rate enhanced strength).
+  - name: INTRMX
     type: I
     width: 10
+    position: 70
     default: '1'
-    desc: Maximum number of plasticity iterations (default 1) K Bulk modulus (non-zero) G Shear modulus (non-zero)
+    desc: Maximum number of plasticity iterations (default 1).
 - card: '2'
   fields:
   - name: K
     type: F
     width: 10
+    position: 0
     default: none
+    desc: Bulk Modulus (non-zero).
   - name: G
     type: F
     width: 10
+    position: 10
     default: none
+    desc: Shear modulus (non-zero).
   - name: PHIMAX
     type: F
     width: 10
+    position: 20
     default: none
-    desc: Peak shear strength angle (friction angle in radians)
+    desc: Peak Shear Strength Angle (friction angle) (radians).
   - name: AHYP
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Coefficient A for modified Drucker-Prager Surface
+    desc: Coefficient A for modified Drucker-Prager Surface.
   - name: COH
     type: F
     width: 10
+    position: 40
     default: none
-    desc: Cohesion ñ shear strength at zero confinement (overburden)
+    desc: Cohesion n Shear Strength at zero confinement (overburden).
   - name: ECCEN
     type: F
     width: 10
+    position: 50
     default: none
-    desc: Eccentricity parameter for third invariant effects
+    desc: Eccentricity parameter for third invariant effects.
   - name: AN
-    type: null
+    type: F
     width: 10
+    position: 60
     default: none
-    desc: Strain hardening percent of PHIMAX where non-linear effects start
+    desc: Strain hardening percent of phimax where non-linear effects start.
   - name: ET
-    type: null
+    type: F
     width: 10
+    position: 70
     default: none
-    desc: Strain hardening amount of non-linear effects
+    desc: Strain Hardening Amount of non-linear effects.
 - card: '3'
   fields:
   - name: MCONT
     type: F
     width: 10
+    position: 0
     default: none
-    desc: Moisture content of soil. It determines the amount of air voids and should be a value between 0.0 and 1.0.
+    desc: Moisture Content of Soil (Determines amount of air voids) (0-1.00)
   - name: PWD1
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Parameter for pore water effects on bulk modulus
+    desc: Parameter for pore water effects on bulk modulus.
   - name: PWKSK
     type: F
     width: 10
+    position: 20
     default: none
-    desc: Skeleton bulk modulus. Pore water parameter, ñ, set to zero to eliminate effects.
+    desc: Skeleton bulk modulus- Pore water parameter n set to zero to eliminate effects.
   - name: PWD2
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Parameter for pore water effects on the effective pressure (confinement)
+    desc: Parameter for pore waterr effects on the effective pressure (confinement).
   - name: PHIRES
     type: F
     width: 10
-    default: '0.0'
-    desc: The minimum internal friction angle in radians (residual shear strength)
+    position: 40
+    default: none
+    desc: The minimum internal friction angle, radians (residual shear strength).
   - name: DINT
     type: F
     width: 10
+    position: 50
     default: none
-    desc: Volumetric strain at initial damage threshold
+    desc: Volumetric Strain at Initial damage threshold, EMBED Equation.3.
   - name: VDFM
     type: F
     width: 10
+    position: 60
     default: none
-    desc: Void formation energy (like fracture energy)
+    desc: Void formation energy (like fracture energy).
   - name: DAMLEV
     type: F
     width: 10
+    position: 70
     default: none
-    desc: Level of damage that will cause element deletion (0.0 - 1.00)
+    desc: Level of damage that will cause element deletion (0.0-1.0).
 - card: '4'
   fields:
   - name: EPSMAX
     type: F
     width: 10
+    position: 0
     default: none
-    desc: Maximum principle failure strain
+    desc: Maximum principle failure strain.
+remarks: ''
 related:
 - '*PART'
-notes: ''

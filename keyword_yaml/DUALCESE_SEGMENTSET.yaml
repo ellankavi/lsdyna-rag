@@ -1,36 +1,43 @@
 keyword: '*DUALCESE_SEGMENTSET'
 category: DUALCESE
-pages:
-- 196
-- 198
-purpose: Define a set of segments. For three-dimensional geometries, a segment can be triangular or quadrilateral. For two-dimensional
-  geometries, a segment is a line defined by two nodes (with N3 = N2 and N4 = N2).
+source: pydyna+manual
+purpose: Define a set of segments. For three-dimensional geometries, a segment can be triangular or quadrilateral.
+  For two-dimensional geometries, a segment is a line defined by two nodes (with N3 = N2 and N4 = N2).
 cards:
 - card: '1'
   fields:
   - name: SID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Set ID. All segment sets should have a unique set ID.
-- card: 2a
+    desc: Set ID.  All segment sets should have a unique set ID
+- card: '2'
   fields:
   - name: N1
     type: I
     width: 10
-    desc: Nodal point n1
+    position: 0
+    default: none
+    desc: 'Nodal point N1 '
   - name: N2
     type: I
     width: 10
-    desc: Nodal point n2
+    position: 10
+    default: none
+    desc: 'Nodal point N2 '
   - name: N3
     type: I
     width: 10
-    desc: Nodal point n3
+    position: 20
+    default: none
+    desc: 'Nodal point N3.To define a line segement, set N3=N2 '
   - name: N4
     type: I
     width: 10
-    desc: Nodal point n4. To define a triangular segment, set N4 = N3.
+    position: 30
+    default: none
+    desc: 'Nodal point N4. To define a triangular segment N4=N3. To Define a line segement, set N4 = N2 '
+remarks: ''
 related:
 - '*DUALCESE'
-notes: ''

@@ -1,71 +1,86 @@
 keyword: '*MAT_ISOTROPIC_ELASTIC_FAILURE'
 category: MAT
-pages:
-- 242
-- 243
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
+    position: 0
     default: none
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Mass density G Shear modulus
+    desc: Mass density.
   - name: G
     type: F
     width: 10
+    position: 20
     default: none
+    desc: Shear modulus.
   - name: SIGY
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Yield stress
+    desc: Yield stress.
   - name: ETAN
     type: F
     width: 10
-    default: '0.0'
-    desc: Plastic hardening modulus
+    position: 40
+    default: none
+    desc: Plastic hardening modulus.
   - name: BULK
     type: F
     width: 10
+    position: 50
     default: none
-    desc: Bulk modulus
+    desc: Bulk modulus, K.
 - card: '2'
   fields:
   - name: EPF
     type: F
     width: 10
+    position: 0
     default: none
-    desc: Plastic failure strain
+    desc: Plastic failure strain.
   - name: PRF
     type: F
     width: 10
-    default: '0.0'
-    desc: Failure pressure (≤ 0.0)
+    position: 10
+    default: none
+    desc: Failure pressure (<= 0.0) (default = 0.0).
   - name: REM
     type: F
     width: 10
-    default: '0.0'
-    desc: 'Element erosion option: EQ.0.0: failed element eroded after failure. NE.0.0: element is kept, no removal except
-      by Δt below.'
+    position: 20
+    default: none
+    desc: 'Element erosion option:
+
+      EQ.0.0: failed element eroded after failure,
+
+      NE.0.0: element is kept, no removal except by Dt below.'
   - name: TREM
     type: F
     width: 10
-    default: '0.0'
-    desc: 'Δt for element removal: EQ.0.0: Δt is not considered (default). GT.0.0: element eroded if element time step size
-      falls below Δt.'
-remarks: When the effective plastic strain reaches the failure strain or when the pressure reaches the failure pressure, the
-  element loses its ability to carry tension and the deviatoric stresses are set to zero, causing the material to behave like
-  a fluid. If Δt for element removal is defined, the element removal option is ignored. The element erosion option based on
-  Δt must be used cautiously with the contact options. Nodes to surface contact is recommended with all nodes of the eroded
-  brick elements included in the node list. As the elements are eroded the mass remains and continues to interact with the
-  master surface.
+    position: 30
+    default: none
+    desc: 'Dt for element removal:
+
+      EQ.0.0: Dt is not considered (default),
+
+      GT.0.0: element eroded if element time step size falls below Dt.'
+remarks: When the effective plastic strain reaches the failure strain or when the pressure reaches the
+  failure pressure, the element loses its ability to carry tension and the deviatoric stresses are set
+  to zero, causing the material to behave like a fluid. If Δt for element removal is defined, the element
+  removal option is ignored. The element erosion option based on Δt must be used cautiously with the contact
+  options. Nodes to surface contact is recommended with all nodes of the eroded brick elements included
+  in the node list. As the elements are eroded the mass remains and continues to interact with the master
+  surface.
 related:
 - '*PART'
-notes: ''

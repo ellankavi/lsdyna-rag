@@ -1,115 +1,212 @@
 keyword: '*DATABASE_EXTENT_INTFOR'
 category: DATABASE
-pages:
-- 1786
-- 1789
-purpose: The following card controls to some extent the content of the optional intfor binary database. See also *DATABASE_BINARY_INTFOR.
-  The intfor database contains geometry and time history data pertaining to those contact surfaces which are flagged in *CONTACT
-  with the variables SPR and/or MPR. The name of the intfor database may be given either on the execution line using "s=filename",
-  or using the option FILE on *DATABASE_BINARY_INTFOR.
+source: pydyna+manual
+purpose: The following card controls to some extent the content of the optional intfor binary database.
+  See also *DATABASE_BINARY_INTFOR. The intfor database contains geometry and time history data pertaining
+  to those contact surfaces which are flagged in *CONTACT with the variables SPR and/or MPR. The name
+  of the intfor database may be given either on the execution line using "s=filename", or using the option
+  FILE on *DATABASE_BINARY_INTFOR.
 cards:
 - card: '1'
   fields:
   - name: NGLBV
     type: I
     width: 10
+    position: 0
     default: '1'
-    desc: 'Output global variables: EQ.-1: No, EQ.1: Yes (default).'
+    options:
+    - '1'
+    - '-1'
+    desc: 'Output option for global variables
+
+      EQ.-1: no
+
+      EQ.1: yes.'
   - name: NVELO
     type: I
     width: 10
+    position: 10
     default: '1'
-    desc: 'Output nodal velocity: EQ.-1: No, EQ.1: Yes (default).'
+    options:
+    - '1'
+    - '-1'
+    desc: 'Output option for nodal velocity
+
+      EQ.-1: no
+
+      EQ.1: yes.'
   - name: NPRESU
     type: I
     width: 10
+    position: 20
     default: '1'
-    desc: 'Output pressures: EQ.-1: No,'
+    options:
+    - '1'
+    - '-1'
+    - '2'
+    - '3'
+    desc: 'Output option for pressures
+
+      EQ.-1: no
+
+      EQ.1: output interface pressure only
+
+      EQ.2: output interface press and peak pressure
+
+      EQ.3: output interface pressure, peak pressure, and time to peak pressure.'
   - name: NSHEAR
     type: I
     width: 10
+    position: 30
     default: '1'
-    desc: 'Output shear stresses: EQ.-1: No, EQ.1: Shear stress in r-direction and s-direction (default).'
-  - name: NFORC
+    options:
+    - '1'
+    - '-1'
+    desc: 'Output option for shear stress in r and s-direction
+
+      EQ.-1: no
+
+      EQ.1: yes.'
+  - name: NFORCE
     type: I
     width: 10
+    position: 40
     default: '1'
-    desc: 'Output forces: EQ.-1: No, EQ.1: x-, y-, z-force at all nodes (default).'
+    options:
+    - '1'
+    - '-1'
+    desc: 'Output option for X, Y and Z-force at nodes
+
+      EQ.-1: no
+
+      EQ.1: yes.'
   - name: NGAPC
     type: I
     width: 10
+    position: 50
     default: '1'
-    desc: 'Output contact gaps at all nodes and surface energy density. For Mortar contact, see Remark 1. EQ.-1: No, EQ.1:
-      Yes (default).'
+    options:
+    - '1'
+    - '-1'
+    desc: 'Output option for contact gap at nodes and surface energy density
+
+      EQ.-1: no
+
+      EQ.1: yes.'
   - name: NFAIL
     type: I
     width: 10
+    position: 60
     default: '0'
-    desc: 'Flag for display of deleted contact segments: EQ.0: All segments are displayed (default). EQ.1: Remove deleted
-      contact segments from display.'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag for display of deleted contact segments
+
+      EQ.0: all segments are displayed,
+
+      EQ.1: remove deleted contact segments from display.'
   - name: IEVERF
     type: I
     width: 10
+    position: 70
     default: '0'
-    desc: 'Every interface force state for the intfor database is written to a separate file: EQ.0: More than one interface
-      force state can be on each intfor file (default). EQ.1: One interface force output state only on each intfor file.'
+    options:
+    - '0'
+    - '1'
+    desc: "Every interface force state for the  intfor  database is written to a separate file: \nEQ.0:
+      more than one interface force state can be on each intfor file,\n\tEQ.1: one interface force output
+      state only on each intfor file.."
 - card: '2'
   fields:
   - name: NWEAR
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: 'Output contact wear data; see *CONTACT_ADD_WEAR. EQ.0: No output (default). GE.1: Output wear depth. GE.2: Output
-      sliding distance.'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Output contact wear data, see *CONTACT_ADD_WEAR
+
+      EQ.0: No output.
+
+      EQ.1: Output wear depth.
+
+      EQ.2: Output wear depth and sliding distance.'
   - name: NWUSR
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: Number of user wear history variables to output from user defined wear routines; see *CONTACT_ADD_WEAR. See Remark
-      2.
+    desc: ' Number of user wear history variables to output from user defined wear routines, see *CONTACT_ADD_WEAR.'
   - name: NHUF
     type: I
     width: 10
+    position: 20
     default: '0'
-    desc: Number of user friction history variables to output from user defined friction routines; see *USER_INTERFACE_FRICTION
-      (MPP only). See Remark 2.
+    desc: 'Number of user friction history variables to output from user
+
+      defined friction routines; see *USER_INTERFACE_FRICTION
+
+      (MPP only). See Remark 2.'
   - name: NTIED
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: 'Output tied segments for Mortar contact. See Remark 3. EQ.0: No output EQ.1: Output'
+    options:
+    - '0'
+    - '1'
+    desc: ' Output tied segments for Mortar contact. See Remark 3.
+
+      EQ.0: No output
+
+      EQ.1: Output.'
   - name: NENG
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: 'Output contact energy density for Mortar contact and SOFT = 2 contact (see also ENGOUT on *CONTROL_OUTPUT): EQ.0:
-      No output EQ.1: Output'
+    options:
+    - '0'
+    - '1'
+    desc: " Output (total) sliding interface energy density for Mortar contact, see also ENGOUT on * CONTROL_OUTPUT.
+      \nEQ.0: No output\nEQ.1 : Output."
   - name: NPEN
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: 'Output penetration information for Mortar contact. A nodal field gives the penetration for each node (magnitude
-      and direction) in the sliding interface; see also PENOUT on *CONTROL_OUTPUT. EQ.0: No output EQ.1: Output absolute penetration
-      EQ.2: Output absolute and relative penetrations. Relative penetration is output as a percentage of the penetration at
-      which the contact is released.'
-remarks: 1. Gaps in Mortar Contact. Gaps in Mortar contact are measured with respect to the nominal contact surfaces of the
-  two interacting segments. For instance, if IGNORE = 2 on *CONTACT_...MORTAR, then an initial penetration d will dislocate
-  the slave contact surface in the negative direction of the slave surface normal n. If NGAPC = 1, the gap g reported to the
-  intfor file is still measured between the master and slave surface, neglecting this dislocation; thus only physical gaps
-  are reported. 2. Wear Outputs. Wear outputs are governed by NWEAR and NWUSR and require the use of a wear model associated
-  with the contact interface. For NWEAR the "wear depth" (NWEAR ≥ 1) and "sliding distance" (NWEAR ≥ 2) are listed under the
-  Nodal fringe menu in LS-PrePost. Following this, NWUSR user defined history variables are listed, corresponding to user
-  wear history variables in a user wear routine. These are listed in the order that they are stored in the wear routine; see
-  WTYPE ≤ 0 on *CONTACT_ADD_WEAR. 3. Mortar Tied Contacts. For all Mortar tied contacts, that is, *CONTACT_AUTOMATIC_SURFACE_TO_SURFACE_MORTAR_TIED,
-  *CONTACT_AUTOMATIC_SURFACE_TO_SURFACE_MORTAR_TIED_WELD, and *CONTACT_AUTOMATIC_SURFACE_TO_SURFACE_TIEBREAK_MORTAR. NTIED
-  will activate the output of an indicator stating whether a slave segment is tied (= 1) or not (= 0); nothing is shown on
-  the master side. When opening the intfor file in LS-PrePost, the fringe menu will have two entries titled "tied at top"
-  and "tied at bottom," corresponding to the top and bottom of a shell segment, respectively. The top and bottom labels are
-  with respect to the shell normal. For obvious reasons, solid segments will only have nonzero values for the "tied at top"
-  field. For tiebreak contact, these variables represent the relative adhesive strength in the contact, that is, 1 −D, where
-  D is the damage, so fully damaged segments will show 0 and undamaged segments will show 1. For the tied weld contact the
-  entries will give the segments that have been welded to the corresponding master side of the contact and can thus have only
-  0 (not welded) or 1 (welded).
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: " Output penetration info for Mortar contact. A nodal field gives the \npentration for each
+      node(magnitude and direction) in the sliding interface,\nsee also PENOUT on* CONTROL_OUTPUT.\nEQ.0
+      : No output\nGE.1 : Output absolute penetration\nGE.2 : Output relative penetration."
+remarks: 1. Gaps in Mortar Contact. Gaps in Mortar contact are measured with respect to the nominal contact
+  surfaces of the two interacting segments. For instance, if IGNORE = 2 on *CONTACT_...MORTAR, then an
+  initial penetration d will dislocate the slave contact surface in the negative direction of the slave
+  surface normal n. If NGAPC = 1, the gap g reported to the intfor file is still measured between the
+  master and slave surface, neglecting this dislocation; thus only physical gaps are reported. 2. Wear
+  Outputs. Wear outputs are governed by NWEAR and NWUSR and require the use of a wear model associated
+  with the contact interface. For NWEAR the "wear depth" (NWEAR ≥ 1) and "sliding distance" (NWEAR ≥ 2)
+  are listed under the Nodal fringe menu in LS-PrePost. Following this, NWUSR user defined history variables
+  are listed, corresponding to user wear history variables in a user wear routine. These are listed in
+  the order that they are stored in the wear routine; see WTYPE ≤ 0 on *CONTACT_ADD_WEAR. 3. Mortar Tied
+  Contacts. For all Mortar tied contacts, that is, *CONTACT_AUTOMATIC_SURFACE_TO_SURFACE_MORTAR_TIED,
+  *CONTACT_AUTOMATIC_SURFACE_TO_SURFACE_MORTAR_TIED_WELD, and *CONTACT_AUTOMATIC_SURFACE_TO_SURFACE_TIEBREAK_MORTAR.
+  NTIED will activate the output of an indicator stating whether a slave segment is tied (= 1) or not
+  (= 0); nothing is shown on the master side. When opening the intfor file in LS-PrePost, the fringe menu
+  will have two entries titled "tied at top" and "tied at bottom," corresponding to the top and bottom
+  of a shell segment, respectively. The top and bottom labels are with respect to the shell normal. For
+  obvious reasons, solid segments will only have nonzero values for the "tied at top" field. For tiebreak
+  contact, these variables represent the relative adhesive strength in the contact, that is, 1 −D, where
+  D is the damage, so fully damaged segments will show 0 and undamaged segments will show 1. For the tied
+  weld contact the entries will give the segments that have been welded to the corresponding master side
+  of the contact and can thus have only 0 (not welded) or 1 (welded).
 related:
 - '*CONTACT_ADD_WEAR'
 - '*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE_MORTAR_TIED_WELD'
@@ -117,4 +214,3 @@ related:
 - '*CONTROL_OUTPUT'
 - '*DATABASE_BINARY_INTFOR'
 - '*USER_INTERFACE_FRICTION'
-notes: ''

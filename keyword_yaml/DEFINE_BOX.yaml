@@ -1,13 +1,12 @@
 keyword: '*DEFINE_BOX'
 category: DEFINE
-pages:
-- 1861
-- 1863
-purpose: Define a box-shaped volume. Two diagonally opposite corner points of a box are specified in global or local coordinates
-  if the LOCAL option is active. The box volume is then used for various specifications for a variety of input options, such
-  as velocities, contact, etc. If the option, LOCAL, is active, a local coordinate system with two vectors (see Figure 16-10)
-  is defined. The vector cross product, z= x× vxy where vxy is a vector in the xyplane, determines the local z-axis. The local
-  y-axis is then given by y= z× x. A point, P, in the global coordinate system is considered to lie within the volume of the
+source: pydyna+manual
+purpose: Define a box-shaped volume. Two diagonally opposite corner points of a box are specified in global
+  or local coordinates if the LOCAL option is active. The box volume is then used for various specifications
+  for a variety of input options, such as velocities, contact, etc. If the option, LOCAL, is active, a
+  local coordinate system with two vectors (see Figure 16-10) is defined. The vector cross product, z=
+  x× vxy where vxy is a vector in the xyplane, determines the local z-axis. The local y-axis is then given
+  by y= z× x. A point, P, in the global coordinate system is considered to lie within the volume of the
   box if the coordinate P−C, where C is the global coordinate offset vector defined on
 cards:
 - card: '1'
@@ -15,88 +14,46 @@ cards:
   - name: BOXID
     type: I
     width: 10
+    position: 0
     default: '0'
     desc: Box ID. Define unique numbers.
   - name: XMN
     type: F
     width: 10
+    position: 10
     default: '0.0'
-    desc: Minimum x-coordinate. Define in the local coordinate system if the option LOCAL is active.
+    desc: Minimum x-coordinate.
   - name: XMX
     type: F
     width: 10
+    position: 20
     default: '0.0'
-    desc: Maximum x-coordinate. Define in the local coordinate system if the option LOCAL is active.
+    desc: Maximum x-coordinate.
   - name: YMN
     type: F
     width: 10
+    position: 30
     default: '0.0'
-    desc: Minimum y-coordinate. Define in the local coordinate system if the option LOCAL is active.
+    desc: Minimum y-coordinate.
   - name: YMX
     type: F
     width: 10
+    position: 40
     default: '0.0'
-    desc: Maximum y-coordinate. Define in the local coordinate system if the option LOCAL is active.
+    desc: Maximum y-coordinate.
   - name: ZMN
     type: F
     width: 10
+    position: 50
     default: '0.0'
-    desc: Minimum z-coordinate. Define in the local coordinate system if the option LOCAL is active.
+    desc: Minimum z-coordinate.
   - name: ZMX
     type: F
     width: 10
+    position: 60
     default: '0.0'
-    desc: Maximum z-coordinate. Define in the local coordinate system if the option LOCAL is active.
-- card: '2'
-  fields:
-  - name: XX
-    type: F
-    width: 10
-    default: '0.0'
-    desc: X-coordinate on local x-axis. Origin lies at (0,0,0). Define if the LOCAL option is active.
-  - name: YX
-    type: F
-    width: 10
-    default: '0.0'
-    desc: Y-coordinate on local x-axis. Define if the LOCAL option is active.
-  - name: ZX
-    type: F
-    width: 10
-    default: '0.0'
-    desc: Z-coordinate on local x-axis. Define if the LOCAL option is active.
-  - name: XV
-    type: F
-    width: 10
-    default: '0.0'
-    desc: X-coordinate of local xy-vector. Define if the LOCAL option is active.
-  - name: YV
-    type: F
-    width: 10
-    default: '0.0'
-    desc: Y-coordinate of local xy-vector. Define if the LOCAL option is active.
-  - name: ZV
-    type: F
-    width: 10
-    default: '0.0'
-    desc: Z-coordinate of local xy-vector. Define if the LOCAL option is active.
-- card: '3'
-  fields:
-  - name: CX
-    type: F
-    width: 10
-    default: '0.0'
-    desc: X-global coordinate of offset vector to origin of local system. Define if the LOCAL option is active.
-  - name: CY
-    type: F
-    width: 10
-    default: '0.0'
-    desc: Y-global coordinate of offset vector to origin of local system. Define if the LOCAL option is active.
-  - name: CZ
-    type: F
-    width: 10
-    default: '0.0'
-    desc: Z-global coordinate of offset vector to origin of local system. Define if the LOCAL option is active.
+    desc: Maximum z-coordinate.
+remarks: ''
 related:
 - '*DEFINE_TRANSFORMATION'
 - '*INCLUDE_TRANSFORM'
-notes: ''

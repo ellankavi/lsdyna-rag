@@ -1,45 +1,58 @@
 keyword: '*MAT_RAMBERG-OSGOOD'
 category: MAT
-pages:
-- 601
-- 602
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
-    desc: Mass density
+    position: 10
+    default: none
+    desc: Mass density.
   - name: GAMY
     type: F
     width: 10
-    desc: Reference shear strain, γy
+    position: 20
+    default: none
+    desc: Reference shear strain (gamma-y).
   - name: TAUY
     type: F
     width: 10
-    desc: Reference shear stress, τy
+    position: 30
+    default: none
+    desc: Reference shear stress (tau-y).
   - name: ALPHA
     type: F
     width: 10
-    desc: Stress coefficient, α R Stress exponent, r
+    position: 40
+    default: none
+    desc: Stress coefficient (alpha).
   - name: R
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Stress exponent (r).
   - name: BULK
     type: F
     width: 10
-    desc: Elastic bulk modulus
-remarks: 'The Ramberg-Osgood equation is an empirical constitutive relation to represent the one-dimensional elastic-plastic
-  behavior of many materials, including soils. This model allows a simple rate independent representation of the hysteretic
-  energy dissipation observed in soils subjected to cyclic shear deformation. For monotonic loading, the stress-strain relationship
-  is given by: γ γy = τ τy + α∣τ τy ∣ r for γ≥0 γ γy = τ τy −α∣τ τy ∣ r for γ< 0 where γ is the shear and τ is the stress.
-  The model approaches perfect plasticity as the stress exponent r→∞. These equations must be augmented to correctly model'
+    position: 60
+    default: none
+    desc: Elastic bulk modulus.
+remarks: 'The Ramberg-Osgood equation is an empirical constitutive relation to represent the one-dimensional
+  elastic-plastic behavior of many materials, including soils. This model allows a simple rate independent
+  representation of the hysteretic energy dissipation observed in soils subjected to cyclic shear deformation.
+  For monotonic loading, the stress-strain relationship is given by: γ γy = τ τy + α∣τ τy ∣ r for γ≥0
+  γ γy = τ τy −α∣τ τy ∣ r for γ< 0 where γ is the shear and τ is the stress. The model approaches perfect
+  plasticity as the stress exponent r→∞. These equations must be augmented to correctly model'
 related:
 - '*MAT_RAMBERG'
 - '*PART'
-notes: ''

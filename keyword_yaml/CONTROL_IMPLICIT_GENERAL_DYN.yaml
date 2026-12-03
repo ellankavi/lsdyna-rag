@@ -1,100 +1,152 @@
 keyword: '*CONTROL_IMPLICIT_GENERAL_DYN'
 category: CONTROL
-pages:
-- 1465
-- 1468
-purpose: Activate implicit analysis and define associated control parameters. This keyword is required for all implicit analyses.
-  The DYN option enables setting controls specifically for the dynamic relaxation phase. The SPR option enables setting controls
-  specifically for the springback phase.
+source: pydyna+manual
+purpose: Activate implicit analysis and define associated control parameters. This keyword is required
+  for all implicit analyses. The DYN option enables setting controls specifically for the dynamic relaxation
+  phase. The SPR option enables setting controls specifically for the springback phase.
 cards:
 - card: '1'
   fields:
   - name: IMFLAG
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: 'Implicit/Explicit analysis type flag (see Remark 1): EQ.0: explicit analysis EQ.1: implicit analysis EQ.2: explicit
-      followed by implicit, (seamless springback). *INTERFACE_SPRINGBACK_SEAMLESS is required to activate seamless springback.
-      EQ.4: implicit with automatic implicit-explicit switching EQ.5: implicit with automatic switching and mandatory implicit
-      finish EQ.6: explicit with intermittent eigenvalue extraction LT.0: curve ID = -IMFLAG specifies IMFLAG as a function
-      of time.'
+    desc: 'Implicit/Explicit switching flag
+
+      EQ.0: explicit analysis (default)
+
+      EQ.1: implicit analysis
+
+      EQ.2: explicit followed by one implicit step (springback analysis)
+
+      EQ.4: implicit with automatic implicit-explicit switching
+
+      EQ.5: implicit with automatic switching and mandatory implicit finish
+
+      EQ.6: explicit with intermittent eigenvalue extraction
+
+      EQ.-n: curve ID=n gives IMFLAG as a function of time.'
   - name: DT0
     type: F
     width: 10
+    position: 10
     default: none
-    desc: 'Initial time step size for implicit analysis. See Remarks 2 and 5. LT.0: eliminate negative principal stresses
-      in geometric (initial stress) stiffness. Initial time step is |DT0|.'
+    desc: "Initial time step size for implicit analysis.  See Remarks 2 and 5. \nLT.0:\teliminate negative
+      principal stresses in geometric(initial stress) stiffness.Initial time step is |DT0|."
   - name: IMFORM
     type: I
     width: 10
+    position: 20
     default: '2'
-    desc: 'Element formulation flag for seamless springback; see *INTER- FACE_SPRINGBACK_SEAMLESS. See Remark 3. EQ.1: switch
-      to fully integrated shell formulation for springback EQ.2: retain original element formulation (default)'
+    options:
+    - '2'
+    - '1'
+    desc: 'Element formulation switching flag
+
+      EQ.1: switch to fully integrated formulation for implicit springback
+
+      EQ.2: retain original element formulation (default).'
   - name: NSBS
     type: I
     width: 10
+    position: 30
     default: '1'
-    desc: Number of implicit steps in seamless springback; see *INTER- FACE_SPRINGBACK_SEAMLESS. See Remark 4.
+    desc: Number of steps in nonlinear springback (default = 1).
   - name: IGS
     type: I
     width: 10
+    position: 40
     default: '2'
-    desc: 'Geometric (initial stress) stiffness flag (see Remark 5): EQ.1: include EQ.2: ignore LT.0: include on part set
-      |IGS|'
+    options:
+    - '2'
+    - '1'
+    desc: "Geometric (initial stress) stiffness flag\nEQ.2: ignore(default)\nEQ.1: include \nLT.0:\tinclude
+      on part set |IGS|"
   - name: CNSTN
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: 'Indicator for consistent tangent stiffness (solid materials 3 & 115 only): EQ.0: do not use (default) EQ.1: use'
+    options:
+    - '0'
+    - '1'
+    desc: 'Indicator for consistent tangent stiffness:
+
+      EQ.0: do not use (default)
+
+      EQ.1: use.'
   - name: FORM
     type: I
     width: 10
+    position: 60
     default: '0'
-    desc: 'Fully integrated element formulation (IMFLAG = 2 and IMFORM = 1 only). See Remark 3. EQ.0: type 16 EQ.1: type 6'
+    options:
+    - '0'
+    - '1'
+    desc: 'Element formulation when using IMFORM flag.
+
+      EQ.0: type 16
+
+      EQ.1: type 6.'
   - name: ZERO_V
     type: I
     width: 10
+    position: 70
     default: '0'
-    desc: 'Zero out the velocity before switching from explicit to implicit. EQ.0: the velocities are not zeroed out. EQ.1:
-      the velocities are set to zero.'
-remarks: 1. Analysis Types. The default value 0 for IMFLAG indicates a standard explicit analysis will be performed. Using
-  value 1 causes an entirely implicit analysis to be performed. Value 2 is automatically activated when the keyword *IN- TERFACE_SPRINGBACK_SEAMLESS
-  is present, causing the analysis type to switch from explicit to implicit when the termination time is reached. Other nonzero
-  values for IMFLAG can also be used with *INTERFACE_SPRING- BACK_SEAMLESS. After this switch, the termination time is extended
-  by NSBS × DT0 or reset to twice its original value if DT0 = 0.0. The implicit simulation then proceeds until the new termination
-  time is reached. Contact interfaces are automatically disabled during the implicit phase of seamless springback analysis.
-  Furthermore, implicit stabilization (*CONTROL_IMPLIC- IT_STABILIZATION) and automatic step size adjustment (*CONTROL_IM-
-  PLICIT_AUTO) are on by default for seamless springback. When the automatic implicit-explicit switching option is activated
-  (IMFLAG = 4 or 5), the solution method will begin as implicit. If convergence of the equilibrium iterations fails, the solution
-  will automatically switch to explicit for a time interval of DTEXP (see *CONTROL_IMPLICIT_AUTO). After this time interval,
-  the solution method will switch back to implicit and attempt to proceed. The implicit simulation may be either static or
-  dynamic. When this feature is used in a static implicit job, simulation time is no longer arbitrary and must be chosen along
-  with DTEXP in a realistic way to cause efficient execution of any explicit phases. Mass scaling may also be activated (see
-  *CONTROL_TIMESTEP) and will apply only during the explicit phases of the calculation. In cases where much switching occurs,
-  users must exercise caution to ensure that negligible dynamic effects are introduced by the explicit phases. When IMFLAG
-  = 5, the final step of the simulation must be implicit. The termination time will be extended automatically as necessary,
-  until a successfully converged implicit step can be obtained. This is useful for example in difficult metal forming springback
-  simulations. When IMFLAG = 6, an explicit simulation will be performed. Eigenvalues will be extracted intermittently according
-  to a curve indicated by curve -NEIG on Explicit 0 Time Implicit 1 Solution Method Figure 12-83. Solution method, implicit
-  or explicit, controlled by a load curve. *CONTROL_IMPLICIT_EIGENVALUE. Beware that dynamic stress oscillations which may
-  occur in the explicit simulation will influence the geometric (initial stress) stiffness terms used in the eigen solution,
-  potentially producing misleading results and/or spurious modes. As an alternative, eigenvalues can also be extracted intermittently
-  during an implicit analysis, using IMFLAG = 1 and curve -NEIG. IMFLAG < 0 indicates a curve ID that gives the solution method
-  as a function of time. Define a curve value of zero during explicit phases, and a value of one during implicit phases. Use
-  steeply sloping sections between phases. An arbitrary number of formulation switches may be activated with this method.
-  See Figure 12-83. 2. Implicit Phase Initial Time Step Size. DT0 selects the initial time step size for the implicit phase
-  of a simulation. The step size may change during a multiple step simulation if the automatic time step size control feature
-  is active (see *CONTROL_IMPLICIT_AUTO). 3. Element Formulation Switching. An adaptive mesh must be activated when using
-  element formulation switching. For best springback accuracy, use of shell type 16 is recommended during the entire stamping
-  and springback analysis, in spite of the increased cost of using this element during the explicit stamping phase. 4. Seamless
-  Springback. The NSBS option allows a seamless springback analysis, invoked with *INTERFACE_SPRINGBACK_SEAMLESS, to use multiple
-  unloading steps. Implicit seamless springback begins at time, t= ENDTIM and finishes at t= ENDTIM + NSBS × DT0 were ENDTIM
-  is specified in *CONTROL_TERMINATION and DT0 is specified in *CONTROL_IM- PLICIT_GENERAL. 5. Geometric Stiffness. The geometric
-  stiffness (IGS) adds the effect of initial stress to the global stiffness matrix. This effect is seen in a piano string
-  whose natural frequency changes with tension. Geometric stiffness does not always improve nonlinear convergence, especially
-  when compressive stresses are present, so its inclusion is optional. Furthermore, the geometric stiffness may lead to convergence
-  problems with incompressible, or nearly incompressible, materials. To eliminate compressive stresses in the geometric stiffness,
-  set DT0 to a negative value.
+    options:
+    - '0'
+    - '1'
+    desc: 'Zero out the velocity before switching from explicit to implicit.
+
+      EQ.0: The velocities are not zeroed out.
+
+      EQ.1: The velocities are set to zero.'
+remarks: 1. Analysis Types. The default value 0 for IMFLAG indicates a standard explicit analysis will
+  be performed. Using value 1 causes an entirely implicit analysis to be performed. Value 2 is automatically
+  activated when the keyword *IN- TERFACE_SPRINGBACK_SEAMLESS is present, causing the analysis type to
+  switch from explicit to implicit when the termination time is reached. Other nonzero values for IMFLAG
+  can also be used with *INTERFACE_SPRING- BACK_SEAMLESS. After this switch, the termination time is extended
+  by NSBS × DT0 or reset to twice its original value if DT0 = 0.0. The implicit simulation then proceeds
+  until the new termination time is reached. Contact interfaces are automatically disabled during the
+  implicit phase of seamless springback analysis. Furthermore, implicit stabilization (*CONTROL_IMPLIC-
+  IT_STABILIZATION) and automatic step size adjustment (*CONTROL_IM- PLICIT_AUTO) are on by default for
+  seamless springback. When the automatic implicit-explicit switching option is activated (IMFLAG = 4
+  or 5), the solution method will begin as implicit. If convergence of the equilibrium iterations fails,
+  the solution will automatically switch to explicit for a time interval of DTEXP (see *CONTROL_IMPLICIT_AUTO).
+  After this time interval, the solution method will switch back to implicit and attempt to proceed. The
+  implicit simulation may be either static or dynamic. When this feature is used in a static implicit
+  job, simulation time is no longer arbitrary and must be chosen along with DTEXP in a realistic way to
+  cause efficient execution of any explicit phases. Mass scaling may also be activated (see *CONTROL_TIMESTEP)
+  and will apply only during the explicit phases of the calculation. In cases where much switching occurs,
+  users must exercise caution to ensure that negligible dynamic effects are introduced by the explicit
+  phases. When IMFLAG = 5, the final step of the simulation must be implicit. The termination time will
+  be extended automatically as necessary, until a successfully converged implicit step can be obtained.
+  This is useful for example in difficult metal forming springback simulations. When IMFLAG = 6, an explicit
+  simulation will be performed. Eigenvalues will be extracted intermittently according to a curve indicated
+  by curve -NEIG on Explicit 0 Time Implicit 1 Solution Method Figure 12-83. Solution method, implicit
+  or explicit, controlled by a load curve. *CONTROL_IMPLICIT_EIGENVALUE. Beware that dynamic stress oscillations
+  which may occur in the explicit simulation will influence the geometric (initial stress) stiffness terms
+  used in the eigen solution, potentially producing misleading results and/or spurious modes. As an alternative,
+  eigenvalues can also be extracted intermittently during an implicit analysis, using IMFLAG = 1 and curve
+  -NEIG. IMFLAG < 0 indicates a curve ID that gives the solution method as a function of time. Define
+  a curve value of zero during explicit phases, and a value of one during implicit phases. Use steeply
+  sloping sections between phases. An arbitrary number of formulation switches may be activated with this
+  method. See Figure 12-83. 2. Implicit Phase Initial Time Step Size. DT0 selects the initial time step
+  size for the implicit phase of a simulation. The step size may change during a multiple step simulation
+  if the automatic time step size control feature is active (see *CONTROL_IMPLICIT_AUTO). 3. Element Formulation
+  Switching. An adaptive mesh must be activated when using element formulation switching. For best springback
+  accuracy, use of shell type 16 is recommended during the entire stamping and springback analysis, in
+  spite of the increased cost of using this element during the explicit stamping phase. 4. Seamless Springback.
+  The NSBS option allows a seamless springback analysis, invoked with *INTERFACE_SPRINGBACK_SEAMLESS,
+  to use multiple unloading steps. Implicit seamless springback begins at time, t= ENDTIM and finishes
+  at t= ENDTIM + NSBS × DT0 were ENDTIM is specified in *CONTROL_TERMINATION and DT0 is specified in *CONTROL_IM-
+  PLICIT_GENERAL. 5. Geometric Stiffness. The geometric stiffness (IGS) adds the effect of initial stress
+  to the global stiffness matrix. This effect is seen in a piano string whose natural frequency changes
+  with tension. Geometric stiffness does not always improve nonlinear convergence, especially when compressive
+  stresses are present, so its inclusion is optional. Furthermore, the geometric stiffness may lead to
+  convergence problems with incompressible, or nearly incompressible, materials. To eliminate compressive
+  stresses in the geometric stiffness, set DT0 to a negative value.
 related:
 - '*CONTROL_IM'
 - '*CONTROL_IMPLIC'
@@ -106,4 +158,3 @@ related:
 - '*INTER'
 - '*INTERFACE_SPRING'
 - '*INTERFACE_SPRINGBACK_SEAMLESS'
-notes: ''

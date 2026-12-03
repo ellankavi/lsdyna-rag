@@ -1,42 +1,33 @@
 keyword: '*EM_RANDLES_EXOTHERMIC_REACTION'
 category: EM
-pages:
-- 302
-- 304
-purpose: This keyword allows the user to add an extra heat source term to the Randles circuit nodes in order to account for
-  thermal runaway situations.
+source: pydyna+manual
+purpose: This keyword allows the user to add an extra heat source term to the Randles circuit nodes in
+  order to account for thermal runaway situations.
 cards:
 - card: '1'
   fields:
-  - name: 'names   :'
+  - name: AREATYPE
     type: I
     width: 10
-    default: none
-  - name: Randles Circuit
+    position: 0
+    default: '2'
+    options:
+    - '2'
+    - '1'
+    - '3'
+    desc: "Works the same way as RDLAREA in *EM_RANDLES_SOLID or in *EM_RANDLES_TSHELL:\n EQ.1:The heat
+      source in FUNCTID is per unit area.\n EQ.2:Default. The heat source in FUNCTID is for the whole
+      cell(the whole cell is shorted).\n EQ.3:The heat source returned by FUNCTID is taken as is in each
+      Randles circuit."
+  - name: FUNCID
     type: I
     width: 10
+    position: 10
     default: none
-  - name: parameters
-    type: null
-    width: 10
-  - name: (r0, r10, c10 etc)
-    type: null
-    width: 10
-  - name: RDLTYPE = -1
-    type: null
-    width: 10
-  - name: Internal Short
-    type: null
-    width: 10
-  - name: Exothermic
-    type: null
-    width: 10
-  - name: reaction
-    type: null
-    width: 10
+    desc: ' DEFINE_FUNCTION ID giving the local heat source function of local parameters for the local
+      randle circuit.'
 remarks: '1. DEFINE FUNCTION variables available in EM_RANDLES keywords :'
 related:
 - '*DEFINE'
 - '*EM_RANDLES_SOLID'
 - '*EM_RANDLES_TSHELL'
-notes: ''

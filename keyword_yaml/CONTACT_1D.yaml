@@ -1,53 +1,60 @@
 keyword: '*CONTACT_1D'
 category: CONTACT
-pages:
-- 1137
-- 1137
+source: pydyna+manual
 purpose: Define one-dimensional slide lines for rebar in concrete.
 cards:
 - card: '1'
   fields:
-  - name: NSIDS
+  - name: NSIDR
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Nodal set ID for the slave nodes, see *SET_NODE.
-  - name: NSIDM
+    desc: Nodal set ID for the rebar nodes that slide along the concrete; see* SET_NODE
+    link: '*SET_NODE'
+  - name: NSIDC
     type: I
     width: 10
+    position: 10
     default: none
-    desc: Nodal set ID for the master nodes, see *SET_NODE.
+    desc: Nodal set ID for the concrete nodes that the rebar nodes may slide along; see* SET_NODE
+    link: '*SET_NODE'
   - name: ERR
     type: F
     width: 10
-    default: '0.'
-    desc: External radius of rebar
+    position: 20
+    default: '0.0'
+    desc: External radius of rebar.
   - name: SIGC
     type: F
     width: 10
-    default: '0.'
-    desc: Unconfined compressive strength of concrete, fc
+    position: 30
+    default: '0.0'
+    desc: Compressive strength of concrete.
   - name: GB
     type: F
     width: 10
-    default: '0.'
-    desc: Bond shear modulus
+    position: 40
+    default: '0.0'
+    desc: Bond shear modulus.
   - name: SMAX
     type: F
     width: 10
-    default: '0.'
-    desc: Maximum shear strain
+    position: 50
+    default: '0.0'
+    desc: Maximum shear strain displacement.
   - name: EXP
     type: F
     width: 10
-    default: '0.'
-    desc: Exponent in damage curve
-remarks: 'With this option the concrete is defined with solid elements and the rebar with truss elements, each with their
-  own unique set of nodal points. A string of spatially consecutive nodes, called slave nodes, related to the truss elements
-  may slide along another string of spatially consecutive nodes, called master nodes, related to the solid elements. The sliding
-  commences after the rebar debonds. The bond between the rebar and concrete is assumed to be elastic perfectly plastic. The
-  maximum allowable slip strain is given as: umax = SMAX × e−EXP×D where D is the damage parameter Dn+1 = Dn+ Δu. The shear
+    position: 60
+    default: '0.0'
+    desc: Exponent in damage curve.
+remarks: 'With this option the concrete is defined with solid elements and the rebar with truss elements,
+  each with their own unique set of nodal points. A string of spatially consecutive nodes, called slave
+  nodes, related to the truss elements may slide along another string of spatially consecutive nodes,
+  called master nodes, related to the solid elements. The sliding commences after the rebar debonds. The
+  bond between the rebar and concrete is assumed to be elastic perfectly plastic. The maximum allowable
+  slip strain is given as: umax = SMAX × e−EXP×D where D is the damage parameter Dn+1 = Dn+ Δu. The shear
   force, acting on area AS, at time n+ 1 is given as: fn+1 = min[fn−GB × As× Δu, GB × As× umax]'
 related:
 - '*SET_NODE'
-notes: ''

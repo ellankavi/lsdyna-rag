@@ -1,44 +1,57 @@
 keyword: '*CESE_INITIAL_SET'
 category: CESE
-pages:
-- 91
-- 91
-purpose: Specify initial conditions for the flow variables at the centroid of each element in a set of elements or at the
-  centroid of a single element.
+source: pydyna+manual
+purpose: Specify initial conditions for the flow variables at the centroid of each element in a set of
+  elements or at the centroid of a single element.
 cards:
 - card: '1'
   fields:
-  - name: EID/ESID
+  - name: ESID
     type: I
     width: 10
+    position: 0
     default: none
+    desc: Solid element set ID.
+    link: '*SET_SOLID'
   - name: U
     type: F
     width: 10
+    position: 10
     default: '0.0'
+    desc: x- velocity components respectively.
   - name: V
     type: F
     width: 10
+    position: 20
     default: '0.0'
+    desc: ' y- velocity components respectively.'
   - name: W
     type: F
     width: 10
+    position: 30
     default: '0.0'
+    desc: z- velocity components respectively.
   - name: RHO
     type: F
     width: 10
+    position: 40
     default: '1.225'
-    desc: Density, ρ P Pressure, P T Temperature, T
+    desc: Density.
   - name: P
     type: F
     width: 10
+    position: 50
     default: '0.0'
+    desc: Pressure .
   - name: T
     type: F
     width: 10
+    position: 60
     default: '0.0'
-remarks: 1. Required Input. Usually, only two of ρ, P, and T need to be specified (along with the velocity). If all three
-  are given, only ρ and P will be used. 2. Initial Condition Specification Priority. The priority of this card is higher than
-  *CESE_INITIAL, meaning that if an element is assigned an initial value by this card, *CESE_INITIAL will no longer apply
-  to that element.
-notes: ''
+    desc: Temperature .
+remarks: 1. Required Input. Usually, only two of ρ, P, and T need to be specified (along with the velocity).
+  If all three are given, only ρ and P will be used. 2. Initial Condition Specification Priority. The
+  priority of this card is higher than *CESE_INITIAL, meaning that if an element is assigned an initial
+  value by this card, *CESE_INITIAL will no longer apply to that element.
+related:
+- '*SET_SOLID'

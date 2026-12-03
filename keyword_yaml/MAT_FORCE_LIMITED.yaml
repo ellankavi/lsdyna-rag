@@ -1,244 +1,333 @@
 keyword: '*MAT_FORCE_LIMITED'
 category: MAT
-pages:
-- 322
-- 328
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
+    position: 0
     default: none
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Mass density E Young's modulus
+    desc: Mass density.
   - name: E
     type: F
     width: 10
+    position: 20
     default: none
+    desc: Young's modulus.
   - name: PR
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Poisson's ratio
+    desc: Poisson's ratio.
   - name: DF
     type: F
     width: 10
-    default: '0.0'
-    desc: Damping factor; see Remark 2. A proper control for the timestep must be maintained by the user.
+    position: 40
+    default: none
+    desc: Damping factor. A proper control for the timestep must be maintained by the user.!
   - name: IAFLC
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: 'Axial force load curve option: EQ.0: axial load curves are force as a function of strain. EQ.1: axial load curves
-      are force as a function of change in length.'
+    options:
+    - '0'
+    - '1'
+    desc: 'Axial force load curve option:
+
+      EQ.0: axial load curves are force as a function of strain.
+
+      EQ.1: axial load curves are force as a function of change in length.'
   - name: YTFLAG
     type: F
     width: 10
+    position: 60
     default: '0.0'
-    desc: 'Flag to allow beam to yield in tension: EQ.0.0: beam does not yield in tension. EQ.1.0: beam can yield in tension.'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: 'Flag to allow beam to yield in tension:
+
+      EQ.0.0: beam does not yield in tension (default),
+
+      EQ.1.0: beam can yield in tension.'
   - name: ASOFT
     type: F
     width: 10
-    default: '0.0'
-    desc: Axial elastic softening factor applied once hinge has formed. When a hinge has formed the stiffness is reduced by
-      this factor. If zero, this factor is ignored. M1, M2, ..., M8 Applied end moment for force as a function of (strain/change
-      in length) curve. At least one must be defined. A maximum of 8 moments can be defined. The values should be in ascending
-      order. LC1, LC2, ..., LC8 Load curve ID (see *DEFINE_CURVE) defining axial force (collapse load) as a function of strain/change
-      in length (see AOPT) for the corresponding applied end moment. Define the same number as end moments. Each curve must
-      contain the same number of points.
+    position: 70
+    default: none
+    desc: 'Axial elastic softening factor applied once hinge has formed. When a hinge has formed the stuffness
+      is reduced by this factor.
+
+      EQ.0: ASOFT is ignored.'
 - card: '2'
   fields:
   - name: M1
     type: F
     width: 10
+    position: 0
     default: none
+    desc: First end moment for force versus (strain/change in length) curve. Define at least one.
   - name: M2
     type: F
     width: 10
-    default: '0'
+    position: 10
+    default: none
+    desc: Second end moment for force versus (strain/change in length) curve.
   - name: M3
     type: F
     width: 10
-    default: '0'
+    position: 20
+    default: none
+    desc: Third end moment for force versus (strain/change in length) curve.
   - name: M4
     type: F
     width: 10
-    default: '0'
+    position: 30
+    default: none
+    desc: Fourth end moment for force versus (strain/change in length) curve.
   - name: M5
     type: F
     width: 10
-    default: '0'
+    position: 40
+    default: none
+    desc: Fifth end moment for force versus (strain/change in length) curve.
   - name: M6
     type: F
     width: 10
-    default: '0'
+    position: 50
+    default: none
+    desc: Sixth end moment for force versus (strain/change in length) curve.
   - name: M7
     type: F
     width: 10
-    default: '0'
+    position: 60
+    default: none
+    desc: Seventh end moment for force versus (strain/change in length) curve.
   - name: M8
     type: F
     width: 10
-    default: '0'
+    position: 70
+    default: none
+    desc: Eight moment for force versus (strain/change in length) curve.
 - card: '3'
   fields:
   - name: LC1
-    type: F
+    type: I
     width: 10
+    position: 0
     default: none
+    desc: Load curve ID (see *DEFINE_CURVE) defining axial force versus strain/change in length for the
+      first end moment.
+    link: '*DEFINE_CURVE'
   - name: LC2
-    type: F
+    type: I
     width: 10
+    position: 10
     default: '0'
+    desc: Load curve ID (see *DEFINE_CURVE) defining axial force versus strain/change in length for the
+      secomd end moment.
+    link: '*DEFINE_CURVE'
   - name: LC3
-    type: F
+    type: I
     width: 10
+    position: 20
     default: '0'
+    desc: Load curve ID (see *DEFINE_CURVE) defining axial force versus strain/change in length for the
+      third end moment.
+    link: '*DEFINE_CURVE'
   - name: LC4
-    type: F
+    type: I
     width: 10
+    position: 30
     default: '0'
+    desc: Load curve ID (see *DEFINE_CURVE) defining axial force versus strain/change in length for the
+      fourth end moment.
+    link: '*DEFINE_CURVE'
   - name: LC5
-    type: F
+    type: I
     width: 10
+    position: 40
     default: '0'
+    desc: Load curve ID (see *DEFINE_CURVE) defining axial force versus strain/change in length for the
+      fifth end moment.
+    link: '*DEFINE_CURVE'
   - name: LC6
-    type: F
+    type: I
     width: 10
+    position: 50
     default: '0'
+    desc: Load curve ID (see *DEFINE_CURVE) defining axial force versus strain/change in length for the
+      sixth end moment.
+    link: '*DEFINE_CURVE'
   - name: LC7
-    type: F
+    type: I
     width: 10
+    position: 60
     default: '0'
+    desc: Load curve ID (see *DEFINE_CURVE) defining axial force versus strain/change in length for the
+      seventh end moment.
+    link: '*DEFINE_CURVE'
   - name: LC8
-    type: F
+    type: I
     width: 10
+    position: 70
     default: '0'
+    desc: Load curve ID (see *DEFINE_CURVE) defining axial force versus strain/change in length for the
+      eight end moment.
+    link: '*DEFINE_CURVE'
 - card: '4'
   fields:
   - name: LPS1
-    type: F
+    type: I
     width: 10
+    position: 0
     default: '0'
-    desc: Load curve ID for plastic moment as a function of rotation about the s-axis at node 1. If zero, this load curve
-      is ignored.
+    desc: Load curve ID for plastic moment versus rotation about s-axis at node 1. If zero, LPS1 is ingored.
+    link: '*DEFINE_CURVE'
   - name: SFS1
     type: F
     width: 10
+    position: 10
     default: '1.0'
-    desc: Scale factor for plastic moment as a function of rotation curve about the s-axis at node 1. Default = 1.0.
+    desc: Scale factor for plastic moment versus rotation curve about s-axis at node 1 (default = 1.0).
   - name: LPS2
-    type: F
+    type: I
     width: 10
-    default: LPS1
-    desc: 'Load curve ID for plastic moment as a function of rotation about the s-axis at node 2. Default: LPS1.'
+    position: 20
+    default: '0'
+    desc: Load curve ID for plastic moment versus rotation about s-axis at node 2  (default = LPS1).
+    link: '*DEFINE_CURVE'
   - name: SFS2
     type: F
     width: 10
+    position: 30
     default: '1.0'
-    desc: 'Scale factor for plastic moment as a function of rotation curve about the s-axis at node 2. Default: SFS1.'
+    desc: Scale factor for plastic moment versus rotation curve about s-axis at node 2 (default = SFS1).
   - name: YMS1
     type: F
     width: 10
-    default: '1020'
-    desc: Yield moment about the s-axis at node 1 for interaction calculations (default set to 1020 to prevent interaction).
+    position: 40
+    default: '1.0E+20'
+    desc: Yield moment about s-axis at node 1 for interaction calculations (default = 1.0E+20).
   - name: YMS2
     type: F
     width: 10
-    default: YMS1
-    desc: Yield moment about s-axis at node 2 for interaction calculations (default set to YMS1).
+    position: 50
+    default: none
+    desc: Yield moment about s-axis at node 2 for interaction calculations (default = YMS1).
 - card: '5'
   fields:
   - name: LPT1
-    type: F
+    type: I
     width: 10
+    position: 0
     default: '0'
-    desc: Load curve ID for plastic moment as a function of rotation about the t-axis at node 1. If zero, this load curve
-      is ignored.
+    desc: Load curve ID for plastic moment versus rotation about t-axis at node 1. If zero, LPT1 is ignored.
+    link: '*DEFINE_CURVE'
   - name: SFT1
     type: F
     width: 10
+    position: 10
     default: '1.0'
-    desc: Scale factor for plastic moment as a function of rotation curve about the t-axis at node 1. Default = 1.0.
+    desc: Scale factor for plastic moment versus rotation curve about t-axis at node 1 (default = 1.0).
   - name: LPT2
-    type: F
+    type: I
     width: 10
-    default: LPT1
-    desc: 'Load curve ID for plastic moment as a function of rotation about the t-axis at node 2. Default: LPT1.'
+    position: 20
+    default: '0'
+    desc: Load curve ID for plastic moment versus rotation about t-axis at node 2 (default = LPT1).
+    link: '*DEFINE_CURVE'
   - name: SFT2
     type: F
     width: 10
+    position: 30
     default: '1.0'
-    desc: 'Scale factor for plastic moment as a function of rotation curve about the t-axis at node 2. Default: SFT1.'
+    desc: Scale factor for plastic moment versus rotation curve about t-axis at node 2 (default = SFS1).
   - name: YMT1
     type: F
     width: 10
-    default: '1020'
-    desc: Yield moment about the t-axis at node 1 for interaction calculations (default set to 1020 to prevent interactions)
+    position: 40
+    default: '1.0E+20'
+    desc: Yield moment about t-axis at node 1 for interaction calculations (default = 1.0E+20).
   - name: YMT2
     type: F
     width: 10
-    default: YMT1
-    desc: Yield moment about the t-axis at node 2 for interaction calculations (default set to YMT1)
+    position: 50
+    default: none
+    desc: Yield moment about t-axis at node 2 for interaction calculations (default = YMT1).
 - card: '6'
   fields:
   - name: LPR
-    type: F
+    type: I
     width: 10
+    position: 0
     default: '0'
-    desc: Load curve ID for plastic torsional moment as a function of rotation. If zero, this load curve is ignored.
+    desc: Load curve ID for plastic torsional moment versus rotation. If zero, LPR is ignored.
+    link: '*DEFINE_CURVE'
   - name: SFR
     type: F
     width: 10
+    position: 10
     default: '1.0'
-    desc: Scale factor for plastic torsional moment as a function of rotation (default = 1.0).
+    desc: Scale factor for plastic torsional moment versus rotation (default = 1.0).
   - name: YMR
     type: F
     width: 10
-    default: '1020'
-    desc: Torsional yield moment for interaction calculations (default set to 1020 to prevent interaction)
-remarks: '1. Load Curves. This material model is available for the Belytschko resultant beam element only. Plastic hinges
-  form at the ends of the beam when the moment reaches the plastic moment. The moment as a function rotation relationship
-  is specified by the user in the form of a load curve and scale factor. The points of the load curve are (plastic rotation
-  in radians, plastic moment). Both quantities should be positive for all points, with the first point being (0.0, initial
-  plastic moment). Within this constraint any form of characteristic may be used, including flat or falling curves. Different
-  load curves and scale factors may be specified at each node and about each of the local s and t axes. Axial collapse occurs
-  when the compressive axial load reaches the collapse load. Collapse load as a function of collapse deflection is specified
-  in the form of a load curve. The points of the load curve are either (true strain, collapse force) or (change in length,
-  collapse force). Both quanti- ties should be entered as positive for all points and will be interpreted as compressive.
-  The first point should be (0.0, initial collapse load). The collapse load may vary with end moment as well as with deflections.
-  In this case several load-deflection curves are defined, each corresponding to a different end moment. Each load curve should
-  have the same number of points and the same deflection values. The end moment is defined as the average of the absolute
-  moments at each end of the beam and is always positive. 2. Damping. Stiffness-proportional damping may be added using the
-  damping factor λ. This is defined as follows: λ= 2 × ξ ω where ξ is the damping factor at the reference frequency ω (in
-  radians per second). For example if 1% damping at 2Hz is required λ= 2 × 0.01 2π× 2 = 0.001592 . If damping is used, a small
-  timestep may be required. LS-DYNA does not check this, so to avoid instability it may be necessary to control the timestep
-  using a load curve. As a guide, the timestep required for any given element is multiplied by 0.3Lcλ ⁄ when damping is present
-  (L = element length, c = sound speed). 3. Moment Interaction. Plastic hinges can form due to the combined action of moments
-  about the three axes. This facility is activated only when yield moments are defined in the material input. A hinge forms
-  when the following condition is first satisfied: ⎝ ⎜⎛Mr Mryield⎠ ⎟⎞ 2 + ⎝ ⎜⎛ Ms Msyield⎠ ⎟⎞ 2 + ⎝ ⎜⎛Mt Mtyield⎠ ⎟⎞ 2 ≥1
-  , where Mr, Ms, Mt= current moment Mryield, Msyield, Mtyield = yield moment Note that scale factors for hinge behavior defined
-  in the input will also be applied to the yield moments: for example, Msyield in the above formula is given by the input
-  yield moment about the local axis times the input scale factor for the local s axis. For strain-softening characteristics,
-  the yield moment should generally be set equal to the initial peak of the moment-rotation load curve. On forming a hinge,
-  upper limit moments are set. These are given by Mrupper = max ⎝ ⎜⎛Mr, Mryield 2 ⎠ ⎟⎞ and similar conditions hold for Msupper
-  and Mtupper. Thereafter, the plastic moments will be given by Mrp= min(Mrupper, Mrcurve) where Mrp is the current plastic
-  moment and Mrcurve is the moment from the load curve at the current rotation scaled by the scale factor. Mspand Mtp satisfy
-  similar conditions. M1 M1 M2 M3 M4 M5 M6 M7 M8 Strain (or change in length; see IAFLC) Axial Force Figure M29-1. The force
-  magnitude is limited by the applied end moment. For an intermediate value of the end moment LS-DYNA interpolates between
-  the curves to determine the allowable force value. The effect of this is to provide an upper limit to the moment that can
-  be generated; it represents the softening effect of local buckling at a hinge site. Thus if a member is bent about is local
-  s-axis it will then be weaker in torsion and about its local t-axis. For moment-softening curves, the effect is to trim
-  off the initial peak (although if the curves subsequently harden, the final hardening will also be trimmed off). It is not
-  possible to make the plastic moment vary with axial load.'
+    position: 20
+    default: '1.0E+20'
+    desc: Torsional yield moment for interaction calculations (default = 1.0E+20).
+remarks: '1. Load Curves. This material model is available for the Belytschko resultant beam element only.
+  Plastic hinges form at the ends of the beam when the moment reaches the plastic moment. The moment as
+  a function rotation relationship is specified by the user in the form of a load curve and scale factor.
+  The points of the load curve are (plastic rotation in radians, plastic moment). Both quantities should
+  be positive for all points, with the first point being (0.0, initial plastic moment). Within this constraint
+  any form of characteristic may be used, including flat or falling curves. Different load curves and
+  scale factors may be specified at each node and about each of the local s and t axes. Axial collapse
+  occurs when the compressive axial load reaches the collapse load. Collapse load as a function of collapse
+  deflection is specified in the form of a load curve. The points of the load curve are either (true strain,
+  collapse force) or (change in length, collapse force). Both quanti- ties should be entered as positive
+  for all points and will be interpreted as compressive. The first point should be (0.0, initial collapse
+  load). The collapse load may vary with end moment as well as with deflections. In this case several
+  load-deflection curves are defined, each corresponding to a different end moment. Each load curve should
+  have the same number of points and the same deflection values. The end moment is defined as the average
+  of the absolute moments at each end of the beam and is always positive. 2. Damping. Stiffness-proportional
+  damping may be added using the damping factor λ. This is defined as follows: λ= 2 × ξ ω where ξ is the
+  damping factor at the reference frequency ω (in radians per second). For example if 1% damping at 2Hz
+  is required λ= 2 × 0.01 2π× 2 = 0.001592 . If damping is used, a small timestep may be required. LS-DYNA
+  does not check this, so to avoid instability it may be necessary to control the timestep using a load
+  curve. As a guide, the timestep required for any given element is multiplied by 0.3Lcλ ⁄ when damping
+  is present (L = element length, c = sound speed). 3. Moment Interaction. Plastic hinges can form due
+  to the combined action of moments about the three axes. This facility is activated only when yield moments
+  are defined in the material input. A hinge forms when the following condition is first satisfied: ⎝
+  ⎜⎛Mr Mryield⎠ ⎟⎞ 2 + ⎝ ⎜⎛ Ms Msyield⎠ ⎟⎞ 2 + ⎝ ⎜⎛Mt Mtyield⎠ ⎟⎞ 2 ≥1 , where Mr, Ms, Mt= current moment
+  Mryield, Msyield, Mtyield = yield moment Note that scale factors for hinge behavior defined in the input
+  will also be applied to the yield moments: for example, Msyield in the above formula is given by the
+  input yield moment about the local axis times the input scale factor for the local s axis. For strain-softening
+  characteristics, the yield moment should generally be set equal to the initial peak of the moment-rotation
+  load curve. On forming a hinge, upper limit moments are set. These are given by Mrupper = max ⎝ ⎜⎛Mr,
+  Mryield 2 ⎠ ⎟⎞ and similar conditions hold for Msupper and Mtupper. Thereafter, the plastic moments
+  will be given by Mrp= min(Mrupper, Mrcurve) where Mrp is the current plastic moment and Mrcurve is the
+  moment from the load curve at the current rotation scaled by the scale factor. Mspand Mtp satisfy similar
+  conditions. M1 M1 M2 M3 M4 M5 M6 M7 M8 Strain (or change in length; see IAFLC) Axial Force Figure M29-1.
+  The force magnitude is limited by the applied end moment. For an intermediate value of the end moment
+  LS-DYNA interpolates between the curves to determine the allowable force value. The effect of this is
+  to provide an upper limit to the moment that can be generated; it represents the softening effect of
+  local buckling at a hinge site. Thus if a member is bent about is local s-axis it will then be weaker
+  in torsion and about its local t-axis. For moment-softening curves, the effect is to trim off the initial
+  peak (although if the curves subsequently harden, the final hardening will also be trimmed off). It
+  is not possible to make the plastic moment vary with axial load.'
 related:
 - '*DEFINE_CURVE'
 - '*MAT_139'
 - '*PART'
-notes: ''

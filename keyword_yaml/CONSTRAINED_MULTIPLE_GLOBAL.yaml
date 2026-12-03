@@ -1,40 +1,52 @@
 keyword: '*CONSTRAINED_MULTIPLE_GLOBAL'
 category: CONSTRAINED
-pages:
-- 928
-- 930
-purpose: Define global multi-point constraints for imposing periodic boundary condition in displacement field.
+source: pydyna+manual
+purpose: Define global multi-point constraints for imposing periodic boundary condition in displacement
+  field.
 cards:
 - card: '1'
   fields:
   - name: ID
     type: I
     width: 10
-    default: 'NOTE: For each constraint equation include a set of cards consisting of'
+    position: 0
+    default: none
     desc: Constraint set identification. All constraint sets should have a unique set ID.
 - card: '2'
   fields:
   - name: NMP
     type: I
     width: 10
-    default: Coefficient Cards.  The next NMP cards adhere to this format.  Each card sets a single
+    position: 0
+    default: none
     desc: Number of nodes to be constrained mutually.
 - card: '3'
   fields:
   - name: NID
     type: I
     width: 10
-    default: VARIABLE
-    desc: Nodal ID
+    position: 0
+    default: none
+    desc: Nodal ID.
+    link: '*NODE'
   - name: DIR
     type: I
     width: 10
-    desc: 'Direction in three-dimensional space to be constrained EQ.1: x direction EQ.2: y direction EQ.3: z direction LT.0:
-      Extra DOFs for user defined element formulation (e.g. -1: the 1st extra DOF; -2: the 2nd extra DOF; ...)'
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: "Direction in three-dimensional space to be constrained\n\tEQ.1: x direction\n\tEQ.2: y direction\n\tEQ.3:
+      z direction."
   - name: COEF
     type: F
     width: 10
-    default: DESCRIPTION
+    position: 20
+    default: none
+    desc: Coefficient ¦Ánid in constraint equation.
+remarks: ''
 related:
 - '*CONSTRAINED'
-notes: ''
+- '*NODE'

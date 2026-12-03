@@ -1,175 +1,624 @@
 keyword: '*MAT_133'
 category: MAT
-pages:
-- 899
-- 913
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
-    desc: 'Mass density E Young''s modulus LE.0: -E is either a load curve ID for Young''s modulus as a function of plastic
-      strain or a table ID for Young''s modulus as a function of plastic strain and temperature.'
+    position: 10
+    default: none
+    desc: Mass density.
   - name: E
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Young's modulus.
   - name: PR
     type: F
     width: 10
-    desc: 'Poisson''s ratio LE.0: -PR is a load curve ID for Poisson''s ratio as a function of temperature.'
+    position: 30
+    default: none
+    desc: Poisson's ratio.
   - name: FIT
     type: F
     width: 10
-    desc: 'Material parameter fit flag: EQ.0.0: Material parameters are used directly on Card 3a. EQ.1.0: Material parameters
-      are determined from test data on Cards 3b.1 and 3b.2.'
+    position: 40
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: 'Material parameter fit flag:
+
+      EQ.0.0: Material parameters are used directly on card3.
+
+      EQ.1.0:Material parameter are determined from test data on card3 and 4'
   - name: BETA
     type: F
     width: 10
-    desc: Hardening parameter. Any value ranging from 0 (isotropic hardening) to 1 (kinematic hardening) may be input. This
-      field is ignored if the flow potential exponent A is input as a negative number.
+    position: 50
+    default: none
+    desc: Hardening parameter, 0<b<1.
   - name: ITER
     type: F
     width: 10
-    desc: 'Plastic iteration flag: EQ.0.0: Plane stress algorithm for stress return EQ.1.0: Secant iteration algorithm for
-      stress return ITER provides an option of using three secant iterations for determining the thickness strain increment
-      as experiments have shown that this leads to a more accurate prediction of shell thickness changes for rapid processes.
-      A significant increase in computation time is incurred with this option so it should be used only for applications associated
-      with high rates of loading and/or for implicit analysis.'
+    position: 60
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: "Plastic iteration flag: \nEQ.0.0:Plane stress algorithm for stress return.\nEQ.1.0:Secant iteration
+      algorithm for stress return."
   - name: ISCALE
     type: F
     width: 10
-    desc: 'Yield locus scaling flag: EQ.0.0: Scaling on - reference direction is the rolling direction (default) EQ.1.0: Scaling
-      off – reference direction arbitrary'
+    position: 70
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: 'Yield locus scaling flag:
+
+      EQ.0.0: Scaling on - reference direction=rolling direction (default)
+
+      EQ.1.0: Scaling off - reference direction arbitrary'
 - card: '2'
   fields:
   - name: K
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: "material parameter. \nHARD.EQ.1.0:k strength coefficient for exponential hardening.\nEQ.2.0:
+      a in voce hardening law"
   - name: E0
     type: F
     width: 10
-    desc: 'Material parameter: HARD.EQ.1.0: e0, strain at yield for exponential hardening HARD.EQ.2.0: b in Voce hardening
-      law HARD.EQ.4.0: ε0, strain at yield for Gosh hardening HARD.EQ.5.0: b in Hocket-Sherby hardening law N Material parameter:
-      HARD.EQ.1.0: n, exponent for exponential hardening HARD.EQ.2.0: c in Voce hardening law HARD.EQ.4.0: n, exponent for
-      Gosh hardening HARD.EQ.5.0: c in Hocket-Sherby hardening law C Cowper-Symonds strain rate parameter, C; see Remark 1.
-      P Cowper-Symonds strain rate parameter, p; see Remark 1. σy v(εp, ε̇p) = σy(εp) ⎝ ⎜⎛1 + [ ε̇p C] 1/p ⎠ ⎟⎞'
+    position: 10
+    default: none
+    desc: epsilon-0, strain corresponding to the initial yield or b in Voce.
   - name: N
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: n, hardening exponent for yield strength or c in Voce.
   - name: C
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: epsilon-SR0, in powerlaw rate sensitivity.
   - name: P
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: m, exponent for strain rate effects.
   - name: HARD
     type: F
     width: 10
-    desc: 'Hardening law: EQ.1.0: Exponential hardening: σy= k(ε0 + εp) n'
+    position: 50
+    default: '1'
+    desc: "Hardening law:\nEQ.1.0: Exponential hardening\nEQ.2.0: Voce hardening\nEQ.3.0: Hansel hardening\nEQ.4.0:
+      Gosh hardening\nEQ.5.0: Hocket-Sherby hardening\nLT.0.0: absolute value defines load curve ID or
+      table ID. If it is a load curve, then yield stress is a function of plastic strain.\n If it is a
+      table, then yield stress is a function of either plastic strain and plastic strain rate in case
+      of a 2D table,\n or, a function of plastic strain, plastic strain rate, and temperature in case
+      of a 3D table"
   - name: A
     type: F
     width: 10
-- card: 3a
+    position: 60
+    default: none
+    desc: Flow potential exponent.
+- card: '3'
+  fields:
+  - name: CRC1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Chaboche-Roussilier kinematic hardening parameter1
+  - name: CRA1
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Chaboche-Roussilier kinematic hardening parameter
+  - name: CRC2
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Chaboche-Roussilier kinematic hardening parameter
+  - name: CRA2
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Chaboche-Roussilier kinematic hardening parameter
+  - name: CRC3
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Chaboche-Roussilier kinematic hardening parameter
+  - name: CRA3
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Chaboche-Roussilier kinematic hardening parameter
+  - name: CRC4
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Chaboche-Roussilier kinematic hardening parameter
+  - name: CRA4
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Chaboche-Roussilier kinematic hardening parameter
+- card: '4'
   fields:
   - name: ALPHA1
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Alpha1
   - name: ALPHA2
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Alpha2
   - name: ALPHA3
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Alpha3
   - name: ALPHA4
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Alpha4
   - name: ALPHA5
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Alpha5
   - name: ALPHA6
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Alpha6
   - name: ALPHA7
     type: F
     width: 10
+    position: 60
+    default: none
+    desc: Alpha7
   - name: ALPHA8
     type: F
     width: 10
+    position: 70
+    default: none
+    desc: Alpha8
 - card: '5'
+  fields:
+  - name: SIG00
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: "Yield stress in 00 direction\n\tLT.0.0:\t-SIG00 is load curve ID, defining this stress as a
+      function of temperature"
+  - name: SIG45
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: "Yield stress in 45 direction\n LT.0.0:\t-SIG45 is load curve ID, defining this stress as a
+      function of temperature"
+  - name: SIG90
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: "Yield stress in 90 direction\n LT.0.0:\t-SIG90 is load curve ID, defining this stress as a
+      function of temperature"
+  - name: R00
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: "R-value in 00 direction\n LT.0.0:\t-R00 is load curve ID, defining this value as a function
+      of temperature"
+  - name: R45
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: "R-value in 45 direction\n LT.0.0:\t-R45 is load curve ID, defining this value as a function
+      of temperature"
+  - name: R90
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: "R-value in 90 direction\n LT.0.0:\t-R90 is load curve ID, defining this value as a function
+      of temperature."
+- card: '6'
+  fields:
+  - name: SIGXX
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: xx-component of stress on yield surface (see Remark 2).
+  - name: SIGYY
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: yy-component of stress on yield surface (see Remark 2).
+  - name: SIGXY
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: xy-component of stress on yield surface (see Remark 2).
+  - name: DXX
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: xx-component of tangent to yield surface (see Remark 2)
+  - name: DYY
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: yy-component of tangent to yield surface (see Remark 2)
+  - name: DXY
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: xy-component of tangent to yield surface (see Remark 2)
+- card: '7'
   fields:
   - name: AOPT
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: "Material axes option:\nEQ.0.0: locally orthotropic with material axes determined by\n\telement
+      nodes 1, 2, and 4, as with *DEFINE_COORDINATE_NODES, and then rotated about the shell element normal
+      by the angle BETA.\n\tEQ.2.0: globally orthotropic with material axes determined by vectors defined
+      below, as with *DEFINE_COORDI_NATE_VECTOR.\n\tEQ.3.0: locally orthotropic material axes determined
+      by rotating the material axes about the element normal by an angle,\n\tBETA, from a line in the
+      plane of the element defined by\tthe cross product of the vector v with the element normal.\n\tLT.0.0:
+      the absolute value of AOPT is a coordinate system ID number (CID on *DEFINE_COORDINATE_NODES,\n\t*DEFINE_COORDINATE_SYSTEM
+      or *DEFINE_COOR_DINATE_VECTOR). Available with the R3 release of Version 971 and later."
   - name: OFFANG
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Offset angle for AOPT = 3.
   - name: P4
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: 'Material parameter:
+
+      HARD.EQ.4.0: p in Gosh hardening law
+
+      HARD.EQ:5.0: q in Hocket-Sherby hardening law.'
   - name: HTFLAG
-    type: F
+    type: I
     width: 10
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Heat treatment flag (see remarks):
+
+      HTFLAG.EQ.0: Preforming stage
+
+      HTFLAG.EQ.1: Heat treatment stage
+
+      HTFLAG.EQ.2: Postforming stage.'
   - name: HTA
-    type: F
+    type: I
     width: 10
+    position: 40
+    default: none
+    desc: Load curve/Table ID for postforming parameter A.
+    link: '*DEFINE_CURVE'
   - name: HTB
-    type: F
+    type: I
     width: 10
+    position: 50
+    default: none
+    desc: Load curve/Table ID for postforming parameter B.
+    link: '*DEFINE_CURVE'
   - name: HTC
-    type: F
+    type: I
     width: 10
+    position: 60
+    default: none
+    desc: Load curve/Table ID for postforming parameter C.
+    link: '*DEFINE_CURVE'
   - name: HTD
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Load curve/Table ID for postforming parameter D.
+    link: '*DEFINE_CURVE'
+- card: '8'
+  fields:
+  - name: 'NULL'
     type: F
     width: 10
-- card: '6'
-  fields:
+    position: 0
+    default: none
+  - name: 'NULL'
+    type: F
+    width: 10
+    position: 10
+    default: none
+  - name: 'NULL'
+    type: F
+    width: 10
+    position: 20
+    default: none
   - name: A1
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Components of vector a for AOPT = 2.
   - name: A2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Components of vector a for AOPT = 2.
   - name: A3
     type: F
     width: 10
-- card: '7'
+    position: 50
+    default: none
+    desc: Components of vector a for AOPT = 2.
+- card: '9'
   fields:
   - name: V1
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Component of vector v for AOPT = 3.
   - name: V2
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Component of vector v for AOPT = 3.
   - name: V3
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Component of vector v for AOPT = 3.
   - name: D1
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Component of vector d for AOPT = 2.
   - name: D2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Component of vector d for AOPT = 2.
   - name: D3
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Component of vector d for AOPT = 2.
   - name: USRFAIL
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'User defined failure flag
+
+      EQ.0: no user subroutine is called
+
+      EQ.1: user subroutine matusr_24 in dyn21.f is called.'
+- card: '10'
+  fields:
+  - name: CP
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: 'Adiabatic temperature calculation option:
+
+      EQ.0.0: Adiabatic temperature calculation is disabled.
+
+      GT.0.0: CP is the specific heat Cp. Adiabatic temperature calculation is enabled.'
+  - name: T0
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Initial temperature T0 of the material if adiabatic temperature calculation is enabled.
+  - name: TREF
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Reference temperature for output of the yield stress as history variable.
+  - name: TA0
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Reference temperature TA0, the absolute zero for the used temperature scale, e.g. -273.15 if
+      the Celsius scale is used and 0.0 if the Kelvin scale is used.
+- card: '11'
+  fields:
+  - name: A
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Martensite rate equation parameter A.
+  - name: B
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Martensite rate equation parameter B.
+  - name: C
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Martensite rate equation parameter C.
+  - name: D
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Martensite rate equation parameter D.
+  - name: P
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Martensite rate equation parameter P.
+  - name: Q
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Martensite rate equation parameter Q.
+  - name: E0MART
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Martensite rate equation parameter E0(mart).
+  - name: VM0
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: 'The initial volume fraction of martensite 0.0<Vm0<1.0 may be initialised using two different
+      methods:
+
+      GT.0.0: Vm0 is set to VM0.
+
+      LT.0.0: Can be used only when there are initial plastic strains Ep
+
+      present, e.g. when using *INITIAL_STRESS_SHELL. The absolute
+
+      value of VM0 is then the load curve ID for a function f that sets
+
+      Vm0 = f(Ep). The function f must be a monotonically nondecreasing function of Ep.'
+- card: '12'
+  fields:
+  - name: AHS
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Hardening law parameter AHS.
+  - name: BHS
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Hardening law parameter BHS.
+  - name: M
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Hardening law parameter m.
+  - name: N
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Hardening law parameter n.
+  - name: EPS0
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Hardening law parameter E0.
+  - name: HMART
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Hardening law parameter.
+  - name: K1
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Hardening law parameter K1.
+  - name: K2
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Hardening law parameter K2.
+remarks: ''
 related:
 - '*DEFINE_CO'
 - '*DEFINE_COORDI'
 - '*DEFINE_COORDINATE_NODES'
 - '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_COORDI_NATE_VECTOR'
+- '*DEFINE_COOR_DINATE_VECTOR'
+- '*DEFINE_CURVE'
 - '*DEFINE_MATERIAL_HISTORIES'
 - '*INITIAL_STRESS'
+- '*INITIAL_STRESS_SHELL'
 - '*INTERFACE_SPRINGBACK'
 - '*MAT_BARLAT_YLD2000'
 - '*MAT_OPTIONTROPIC_ELASTIC'
 - '*PART'
-notes: ''

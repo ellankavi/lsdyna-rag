@@ -1,280 +1,366 @@
 keyword: '*FREQUENCY_DOMAIN_RANDOM_VIBRATION'
-category: FREQUENCY_DOMAIN
-pages:
-- 2426
-- 2441
-purpose: Set random vibration control options. When the FATIGUE keyword option is used, compute fatigue life of structures
-  or parts under random vibration (see Remark 2).
+category: FREQUENCY
+source: pydyna+manual
+purpose: Set random vibration control options. When the FATIGUE keyword option is used, compute fatigue
+  life of structures or parts under random vibration (see Remark 2).
 cards:
 - card: '1'
   fields:
   - name: MDMIN
     type: I
     width: 10
+    position: 0
     default: '1'
-    desc: First mode in modal superposition method (optional)
+    desc: The first mode in modal superposition method (optional).
   - name: MDMAX
     type: I
     width: 10
-    default: optional
-    desc: Last mode in modal superposition method (optional)
+    position: 10
+    default: none
+    desc: The last mode in modal superposition method (optional).
   - name: FNMIN
     type: F
     width: 10
+    position: 20
     default: '0.0'
-    desc: Minimum natural frequency in modal superposition method (optional)
+    desc: The minimum natural frequency in modal superposition method(optional).
   - name: FNMAX
     type: F
     width: 10
-    default: optional
-    desc: Maximum natural frequency in modal superposition method (optional)
+    position: 30
+    default: none
+    desc: The maximum natural frequency in modal superposition method(optional).
   - name: RESTRT
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: 'Restart option (see Remark 4): EQ.0: a new modal analysis is performed. EQ.1: restart with d3eigv. EQ.2: sum up
-      precomputed random vibration PSD and RMS results only.'
-  - name: RESTRM
+    options:
+    - '0'
+    - '1'
+    desc: "Restart option.\n    EQ.0: A new modal analysis is performed,\n    EQ.1: Restart with d3eigv."
+  - name: UNUSED
     type: I
     width: 10
-    default: '0'
+    position: 50
+    default: none
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 60
+    default: none
 - card: '2'
   fields:
   - name: DAMPF
     type: F
     width: 10
+    position: 0
     default: '0.0'
     desc: Modal damping coefficient, ζ.
   - name: LCDAM
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: Load Curve ID defining mode dependent modal damping coefficient ζ.
+    desc: Load Curve ID defining mode dependent modal damping coefficient, ζ.
+    link: '*DEFINE_CURVE'
   - name: LCTYP
     type: I
     width: 10
+    position: 20
     default: '0'
-    desc: 'Type of load curve defining modal damping coefficient: EQ.0: abscissa value defines frequency. EQ.1: abscissa value
-      defines mode number.'
+    options:
+    - '0'
+    - '1'
+    desc: "Type of load curve defining modal damping coefficient\n\tEQ.0: Abscissa value defines frequency,\n\tEQ.1:
+      Abscissa value defines mode number."
   - name: DMPMAS
     type: F
     width: 10
+    position: 30
     default: '0.0'
     desc: Mass proportional damping constant α, in Rayleigh damping.
   - name: DMPSTF
     type: F
     width: 10
+    position: 40
     default: '0.0'
     desc: Stiffness proportional damping constant β, in Rayleigh damping.
   - name: DMPTYP
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: 'Type of damping: EQ.0: modal damping EQ.1: broadband damping'
+    options:
+    - '0'
+    - '1'
+    desc: "Type of damping\n\tEQ.0: modal damping.\n\tEQ.1: broadband damping."
 - card: '3'
   fields:
   - name: VAFLAG
     type: I
     width: 10
-    default: none
-    desc: 'Loading type: EQ.0: no random vibration analysis EQ.1: base acceleration EQ.2: random pressure EQ.3: plane wave
-      EQ.4: shock wave EQ.5: progressive wave EQ.6: reverberant wave EQ.7: turbulent boundary layer wave EQ.8: nodal force
-      EQ.9: base velocity EQ.10: base displacement EQ.11: enforced acceleration by large mass method (see Remark 15) EQ.12:
-      enforced velocity by large mass method (see Remark 15) EQ.13: enforced displacement by large mass method (see Remark
-      15)'
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    desc: "Loading type:\n\tEQ.0: No random vibration analysis.\n\tEQ.1: Base acceleration.\n\tEQ.2: Random
+      pressure.\n\tEQ.3: Plane wave.\n\tEQ.4: Shock wave.\n\tEQ.5: Progressive wave.\n\tEQ.6: Reverberant
+      wave.\n\tEQ.7: Turbulent boundary layer wave.\n\tEQ.8: Nodal force."
   - name: METHOD
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'Method for modal response analysis (see Remark 6): EQ.0: method set automatically by LS-DYNA (recommended) EQ.1:
-      modal superposition method EQ.2: modal acceleration method EQ.3: modal truncation augmentation method'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "method for modal response analysis.\n\tEQ.0: method set automatically by LS-DYNA (recommended)\n\tEQ.1:
+      modal superposition method\n\tEQ.2: modal acceleration method\n\tEQ.3: modal truncation augmentation
+      method."
   - name: UNIT
     type: I
     width: 10
-    default: none
-    desc: 'Flag for acceleration unit conversion (see Remark 7): EQ.0: use [length unit]/[time unit]2 as unit of acceleration.
-      EQ.1: use g as unit for acceleration and SI units (Newton, kg, meter, second, etc.) elsewhere. EQ.2: use g as unit for
-      acceleration and engineering units (lbf, lbf × second2/inch, inch, second, etc.) elsewhere. EQ.3: use g as unit for
-      acceleration and units (kN, kg, mm, ms, GPa, etc.) elsewhere.'
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '-1'
+    desc: "Flag for acceleration unit conversion:\n\tEQ.0: use [length unit]/[time unit]2 as unit of acceleration.\n\tEQ.1:
+      use g as unit for acceleration, and SI units (Newton, kg, meter,\n\tsecond, etc.) elsewhere.\n\tEQ.2:
+      use g as unit for acceleration, and Engineering units (lbf,\n\tlbf×second2/inch, inch, second, etc.)
+      elsewhere.\n\tEQ.3:use g as unit for acceleration, and units (kN, kg, mm, ms, GPa, etc.) elsewhere.\nEQ.4:\tUse
+      g as unit for acceleration, and units (Newton, ton, mm, second, MPa, etc.) elsewhere.\n\tEQ.-1 use
+      g as unit for acceleration and provide the multiplier for\n\tconverting g to [length unit]/[time
+      unit]2."
   - name: UMLT
     type: F
     width: 10
-    default: see_below
-    desc: Multiplier for converting g to [length unit]/[time unit]2 (used only for UNIT = -1).
+    position: 30
+    default: none
+    desc: Multiplier for converting g to [length unit]/[time unit]2(used only for UNIT = -1).
   - name: VAPSD
     type: I
     width: 10
-    default: none
-    desc: 'Flag for PSD output: EQ.0: absolute PSD output is requested. EQ.1: relative PSD output is requested (used only
-      for VAFLAG = 1).'
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag for PSD output:\n\tEQ.0: Absolute PSD output is requested.\n\tEQ.1: Relative PSD output
+      is requested (used only for VAFLAG=1)."
   - name: VARMS
     type: I
     width: 10
-    default: none
-    desc: 'Flag for RMS output: EQ.0: absolute RMS output is requested. EQ.1: relative RMS output is requested (used only
-      for VAFLAG = 1).'
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag for RMS output:\n\tEQ.0: Absolute RMS output is requested.\n\tEQ.1: Relative RMS output
+      is requested (used only for VAFLAG=1)."
   - name: NAPSD
     type: I
     width: 10
+    position: 60
     default: '1'
-    desc: Number of auto PSD load definition. Card 5 is repeated NAPSD times; one for each auto PSD load definition. The default
-      value is 1.
+    desc: Number of auto PSD load definition. Card 5 is repeated "NAPSD" number of times,one for each
+      auto PSD load definition. The default value is 1.
   - name: NCPSD
     type: I
     width: 10
+    position: 70
     default: '0'
-    desc: Number of cross PSD load definition. Card 6 is repeated NCPSD times; one for each cross PSD load definition. The
-      default value is 0.
+    desc: Number of cross PSD load definition. Card 6 is repeated "NCPSD" times,one for each cross PSD
+      load definition. The default value is 0.
 - card: '4'
   fields:
   - name: LDTYP
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: 'Excitation load (LDPSD in Card 5) type: EQ.0: PSD EQ.1: SPL (for plane wave only) EQ.2: time history load'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Excitation load (LDPSD in card 5) type:\n\tEQ.0: PSD.\n\tEQ.1: SPL (for plane wave only).\n\tEQ.2:
+      time history load."
   - name: IPANELU
     type: I
     width: 10
-    default: '0'
-    desc: Number of strips in U-direction (used only for VAFLAG = 5, 6, 7). See Remark 3.
+    position: 10
+    default: none
+    desc: Number of strips in U direction (used only for VAFLAG=5, 6, 7).
   - name: IPANELV
     type: I
     width: 10
-    default: '0'
-    desc: Number of strips in V-direction (used only for VAFLAG = 5, 6, 7). See Remark 3.
+    position: 20
+    default: none
+    desc: Number of strips in V direction (used only for VAFLAG=5, 6, 7).
   - name: TEMPER
     type: F
     width: 10
+    position: 30
     default: '0.0'
-    desc: Temperature
+    desc: Temperature.
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 40
+    default: none
   - name: LDFLAG
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: 'Type of loading curves: EQ.0: log-log interpolation (default) EQ.1: semi-log interpolation EQ.2: linear-linear
-      interpolation'
-  - name: ICOARSE TCOARSE
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Type of loading curves.\n EQ.0: Log-Log interpolation(default).\n EQ.1: Semi-Log interpolation.\n
+      EQ.2: Linear-Linear interpolation.\n"
+  - name: ICOARSE
     type: I
     width: 10
+    position: 60
     default: '0'
-  - name: null
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Option for PSD curve coarsening:\nEQ.0:\tNo coarsening, use original data (default).\nEQ.1:\tCoarsening
+      by keeping only peaks and troughs.\nEQ.2:\tCoarsening by removing intermediate points whose slope
+      change percentage is less than prescribed tolerance (TCOARSE)."
+  - name: TCOARSE
     type: F
     width: 10
+    position: 70
     default: '0.1'
+    desc: Tolerance for slope change percentage for removing intermediate points from PSD curve (default
+      is 0.1), for ICOARSE  =  2.
 - card: '5'
   fields:
   - name: SID
     type: I
     width: 10
-    default: see_below
-    desc: 'GE.0: Set ID for the panel exposed to acoustic environment, or the nodes subjected to nodal force excitation, or
-      nodal acceleration excitation. For VAFLAG = 1, base acceleration, leave this as blank LT.0: used to define the cross-PSD.
-      |SID| is the ID of the load cases.'
+    position: 0
+    default: none
+    desc: "GE.0: Set ID for the panel exposed to acoustic environment,or the nodes subjected to nodal
+      force excitation,or nodal acceleration excitation.For VAFLAG = 1,base acceleration,leave this as
+      blank\n LT.0: used to define the cross-PSD.|SID| is the ID of the load cases."
   - name: STYPE
     type: I
     width: 10
+    position: 10
     default: none
-    desc: 'Flag specifying meaning of SID: EQ.0: node EQ.1: node set EQ.2: segment set EQ.3: part EQ.4: part set LT.0: used
-      to define the cross-PSD. |STYPE| is the ID of the load cases.'
+    desc: "Flag specifying meaning of SID.\n\t\tEQ. 0: Node\n\t\tEQ. 1: Node Set\n\t\tEQ. 2: Segment Set\n\t\tEQ.
+      3: Part\n\t\tEQ. 4: Part Set\n\t\tLT.0: used to define the cross-psd.|STYPE| is the ID of the load
+      cases."
   - name: DOF
     type: I
     width: 10
-    default: none
-    desc: 'Applicable degrees-of-freedom for nodal force excitation or base acceleration (DOF = 1, 2, and 3), or wave direction:
-      EQ.0: translational movement in direction given by vector'
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Applicable degrees-of-freedom for nodal force excitation or base acceleration(DOF = 1, 2 and
+      3),or wave direction:\n\tEQ.0: translational movement in direction given by vector VID,\n\tEQ.1:
+      x-translational degree-of-freedom,\n\tEQ.2: y-translational degree-of-freedom,\n\tEQ.3: z-translational
+      degree-of-freedom."
   - name: LDPSD
     type: I
     width: 10
+    position: 30
     default: none
-    desc: Load curve for PSD, SPL, or time history excitation
+    desc: Load curve for PSD, SPL or time history excitation.
+    link: '*DEFINE_CURVE'
   - name: LDVEL
     type: I
     width: 10
-    default: '0'
-    desc: Load curve for phase velocity
+    position: 40
+    default: none
+    desc: Load curve for phase velocity.
+    link: '*DEFINE_CURVE'
   - name: LDFLW
     type: I
     width: 10
-    default: '0'
-    desc: Load curve for exponential decay for TBL in flow-wise direction
+    position: 50
+    default: none
+    desc: Load curve for exponential decay for TBL in flow-wise direction.
+    link: '*DEFINE_CURVE'
   - name: LDSPN
     type: I
     width: 10
-    default: '0'
-    desc: Load curve for exponential decay for TBL in span-wise direction CID/VID Coordinate system ID for defining wave direction,
-      see *DEFINE_- COORDINATE_SYSTEM; or vector ID for defining load direction for nodal force or base excitation, see *DEFINE_VECTOR.
-      Cross PSD Cards. Include NCPSD cards of this format, one per excitation.
-  - name: CID/VID
+    position: 60
+    default: none
+    desc: Load curve for exponential decay for TBL in span-wise direction.
+    link: '*DEFINE_CURVE'
+  - name: CID
     type: I
     width: 10
-    default: '0'
+    position: 70
+    default: none
+    desc: "Coordinate system ID for defining wave direction, see\n\t*DEFINE_COORDINATE_SYSTEM; or Vector
+      ID for defining load\n\tdirection for nodal force, or base excitation, see *DEFINE_VECTOR."
+    link: '*DEFINE_COORDINATE_SYSTEM'
 - card: '6'
   fields:
   - name: LOAD_I
     type: I
     width: 10
+    position: 0
     default: none
-    desc: ID of load i for cross PSD
+    desc: ID of load i for cross PSD.
   - name: LOAD_J
     type: I
     width: 10
+    position: 10
     default: none
-    desc: ID of load j for cross PSD
+    desc: ID of load j for cross PSD.
   - name: LCTYP2
     type: I
     width: 10
+    position: 20
     default: '0'
-    desc: 'Type of load curves (LDPSD1 and LDPSD2) for defining cross PSD: EQ.0: LDPSD1 defines real part and LDPSD2 defines
-      imaginary part. EQ.1: LDPSD1 defines magnitude and LDPSD2 defines phase angle (in degrees). EQ.2: LDPSD1 defines magnitude
-      and LDPSD2 defines phase angle (in radians).'
+    options:
+    - '0'
+    - '1'
+    desc: "Type of load curves (LDPSD1 and LDPSD2) for defining cross PSD:\n \tEQ.0:LDPSD1 defines real
+      part and LDPSD2 defines imaginary part\n\tEQ.1:LDPSD1 defines magnitude and LDPSD2 defines phase
+      angle."
   - name: LDPSD1
     type: I
     width: 10
+    position: 30
     default: none
-    desc: Load curve for real part or magnitude of cross PSD
+    desc: Load curve for real part or magnitude of cross PSD.
+    link: '*DEFINE_CURVE'
   - name: LDPSD2
     type: I
     width: 10
+    position: 40
     default: none
-    desc: Load curve for imaginary part or phase angle of cross PSD
-- card: '7'
-  fields:
-  - name: MFTG
-    type: I
-    width: 10
-    default: '0'
-    desc: 'Method for random fatigue analysis: EQ.0: no fatigue analysis EQ.1: Steinberg''s three-band method EQ.2: Dirlik
-      method EQ.3: Narrow band method EQ.4: Wirsching method EQ.5: Chaudhury and Dover method EQ.6: Tunna method EQ.7: Hancock
-      method EQ.8: Lalanne method.'
-  - name: NFTG
-    type: I
-    width: 10
-    default: '1'
-    desc: 'Field specifying the number of S - N curves to be defined: GE.0: number of S - N curves defined by Cards 7.1a and
-      7.1b which are included in the required combination to get to "NFTG" number of cards, one for each S - N fatigue curve
-      definition. The default value is 1. EQ.-999: S - N curves are defined through *MAT_ADD_FA- TIGUE.'
-  - name: STRTYP
-    type: I
-    width: 10
-    default: '0'
-    desc: 'Stress type of S - N curve in fatigue analysis: EQ.0: von-mises stress EQ.1: maximum principal stress (not implemented)
-      EQ.2: maximum shear stress (not implemented) EQ.-n: the nth stress component'
-  - name: TEXPOS
-    type: F
-    width: 10
-    default: '0.0'
-    desc: Exposure time
-  - name: STRSF
-    type: F
-    width: 10
-    default: '1.0'
-    desc: 'Stress scale factor to accommodate different ordinates in S - N curve: EQ.1: used if the ordinate in S - N curve
-      is stress range (default) EQ.2: used if the ordinate in S - N curve is stress amplitude'
-  - name: INFTG
-    type: I
-    width: 10
-    default: '0'
-    desc: 'Flag for including initial damage ratio (see Remark 5): EQ.0: no initial damage ratio,'
+    desc: Load curve for imaginary part or phase angle of cross PSD.
+    link: '*DEFINE_CURVE'
+remarks: ''
 related:
 - '*CONTROL_FREQUENCY_DOMAIN'
 - '*CONTROL_IMPLICIT'
@@ -283,9 +369,9 @@ related:
 - '*DATABASE_FREQUENCY_BINARY_D3RMS_SUMMA'
 - '*DATABASE_HISTORY_SHELL'
 - '*DATABASE_HISTORY_TSHELL'
+- '*DEFINE_COORDINATE_SYSTEM'
 - '*DEFINE_CURVE'
 - '*DEFINE_VECTOR'
 - '*ELEMENT_MASS'
 - '*FREQUENCY_DOMAIN'
 - '*MAT_ADD_FA'
-notes: ''

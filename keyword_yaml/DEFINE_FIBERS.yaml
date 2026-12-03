@@ -1,112 +1,157 @@
 keyword: '*DEFINE_FIBERS'
 category: DEFINE
-pages:
-- 2051
-- 2055
-purpose: Define carbon fibers and their related properties in a matrix for a one-step inverse forming simulation. This keyword
-  works only with the keyword *CONTROL_- FORMING_ONESTEP. A double precision executable is required with this keyword.
+source: pydyna+manual
+purpose: Define carbon fibers and their related properties in a matrix for a one-step inverse forming
+  simulation. This keyword works only with the keyword *CONTROL_- FORMING_ONESTEP. A double precision
+  executable is required with this keyword.
 cards:
 - card: '1'
   fields:
   - name: IDF
     type: I
     width: 10
+    position: 0
     default: none
-    desc: ID of a fiber set to be defined. It must be unique number; see Figure 16-39.
+    desc: ID of a fiber set to be defined, must be unique number.
   - name: IDP
     type: I
     width: 10
+    position: 10
     default: none
-    desc: Part ID of the matrix material associated with the fiber set; see Figure 16-39.
+    desc: Part ID of the matrix material associated with the fiber set.
+    link: '*PART'
   - name: NUMF
     type: I
     width: 10
+    position: 20
     default: none
-    desc: Number of fiber orientations; see Figure 16-39. N1, N2 Direction from Node 1 (N1) to Node 2 (N2) defines the reference
-      fiber orientation; see Figure 16-39. If not defined or zero, Card 3 is required.
+    desc: Number of fiber orientations.
   - name: N1
     type: I
     width: 10
-    default: optional optional
+    position: 30
+    default: none
+    desc: Direction from Node 1 (N1) to Node 2 (N2) defines the reference fiber orientation.
+    link: '*NODE'
   - name: N2
     type: I
     width: 10
+    position: 40
     default: none
+    desc: Direction from Node 1 (N1) to Node 2 (N2) defines the reference fiber orientation.
+    link: '*NODE'
   - name: EFB
     type: F
     width: 10
+    position: 50
     default: none
-    desc: Effective stiffness of the fiber in its orientation which typically equals Young's Modulus times fiber cross sectional
-      area fraction. Fiber cross sectional area fraction is typically between 0.25 and 0.5.
+    desc: "Effective stiffness of the fiber in its orientation, which typically equals to \nYoung’s Modulus
+      times fiber cross sectional area fraction.  \nFiber cross sectional area fraction is typically between
+      0.25 and 0.5."
   - name: SHR
-    type: F/I
+    type: F
     width: 10
-    default: '1.0'
-    desc: 'Shear stiffness of the fiber: GT.0: shear stiffness, LT.0: |SHR| is the load curve ID defining shear stiffness
-      as a function of shear strain.'
+    position: 50
+    default: none
+    desc: "Shear stiffness of the fiber:\n\tGT.0:\tshear stiffness,\n\tLT.0:\t|SHR| is theload curve ID
+      defining shear stiffness vs. shear strain."
   - name: HRGLS
     type: F
     width: 10
-    desc: Hourglass coefficient for stiffness type hourglass control. ALPHA1, ALPHA2,
+    position: 50
+    default: '1.0'
+    desc: Hourglass coefficient for stiffness type hourglass control. Default=1.0.
 - card: '2'
   fields:
   - name: ALPHA1
     type: F
     width: 10
+    position: 0
     default: none
+    desc: "Initial orientation angles of the first, second and third fibers relative\n to reference fiber
+      orientation defined by N1-N2, respectively."
   - name: ALPHA2
     type: F
     width: 10
+    position: 10
     default: none
+    desc: "Initial orientation angles of the first, second and third fibers relative\n to reference fiber
+      orientation defined by N1-N2, respectively."
   - name: ALPHA3
     type: F
     width: 10
+    position: 20
     default: none
-    desc: Initial orientation angles of the first, second and third fibers relative to reference fiber orientation defined
-      by N2 −N1, respectively. X1, Y1, Z1, X2, Y2, Z2 If N1 and N2 are undefined, or zero, Card 3 is required to define the
-      coordinates for N1 and N2. The Z1 and Z2 coordinate values must be defined close to the part. Based on the coordinate
-      inputs, LS-DYNA will find the nearest nodes to define N1 and N2 from the model. See Figure 16-39.
-- card: '2'
+    desc: "Initial orientation angles of the first, second and third fibers relative\n to reference fiber
+      orientation defined by N1-N2, respectively."
+- card: '3'
   fields:
   - name: X1
     type: F
     width: 10
+    position: 0
     default: none
+    desc: "If N1 and N2 are undefined, or zero, a third card is required to define the coordinates for
+      N1 and N2.\n  The Z1 and Z2 coordinate values must be defined close to the part.\n  Based on the
+      coordinate inputs, LS-DYNA will find the nearest nodes to define N1 and N2 from the model."
   - name: Y1
     type: F
     width: 10
+    position: 10
     default: none
+    desc: "If N1 and N2 are undefined, or zero, a third card is required to define the coordinates for
+      N1 and N2.\n  The Z1 and Z2 coordinate values must be defined close to the part.\n  Based on the
+      coordinate inputs, LS-DYNA will find the nearest nodes to define N1 and N2 from the model."
   - name: Z1
     type: F
     width: 10
+    position: 20
     default: none
+    desc: "If N1 and N2 are undefined, or zero, a third card is required to define the coordinates for
+      N1 and N2.\n  The Z1 and Z2 coordinate values must be defined close to the part.\n  Based on the
+      coordinate inputs, LS-DYNA will find the nearest nodes to define N1 and N2 from the model."
   - name: X2
     type: F
     width: 10
+    position: 30
     default: none
+    desc: "If N1 and N2 are undefined, or zero, a third card is required to define the coordinates for
+      N1 and N2.\n  The Z1 and Z2 coordinate values must be defined close to the part.\n  Based on the
+      coordinate inputs, LS-DYNA will find the nearest nodes to define N1 and N2 from the model."
   - name: Y2
     type: F
     width: 10
+    position: 40
     default: none
+    desc: "If N1 and N2 are undefined, or zero, a third card is required to define the coordinates for
+      N1 and N2.\n  The Z1 and Z2 coordinate values must be defined close to the part.\n  Based on the
+      coordinate inputs, LS-DYNA will find the nearest nodes to define N1 and N2 from the model."
   - name: Z2
     type: F
     width: 10
+    position: 50
     default: none
-remarks: '1. Matrix Material. *MAT_024 is supported to define the matrix material. 2. Predicted Flat Blank Orientation. The
-  method of orienting the unfolded blank with three nodes defined in *CONTROL_FORMING_ONESTEP_AU- TO_CONSTRAINT is disabled
-  when *DEFINE_FIBERS is used. Use the dynain (not repositioned.k) file for the predicted flat blank. 3. Coulomb Friction.
-  Coulomb friction can be specified with *CONTROL_- FORMING_ONESTEP_FRICTION. 4. Draw Bead Forces. Use of *CONTROL_FORMING_ONESTEP_DRAWBEAD
-  is not recommended. 5. Matrix Element Direction. Element direction of the matrix must be consistent. The directions can
-  be displayed in LS-PrePost4.6, under EleTol → EleEdit → Direction → Shell → Vector → Apply. To align all element directions
-  with an existing element direction, use EleTol → EleEdit → Direction → Shell → Orient → Pick seed → Apply. 6. Output for
-  Visualization. *ELEMENT_FIBER_INFO and *ELEMENT_BEAM (new part IDs) are automatically created and output in onestepresult
-  file to display the fiber orientations after forming in LS-PrePost; see Figure 16-39. Additional history variables are written
-  in the onestepresult file to display various angles in color contours (see Figure 16-39): a) History variable #1: the angle
-  between two fibers, b) History variable #2: the angle between the first fiber and the element direction, c) History variable
-  #3: the angle between the second fiber and the element direction. These color contour fringe plots can be overlaid with
-  beam elements to verify the fiber orientations. To request history variable output, set NEIPS in *DATABASE_EXTENT_BINARY
-  to a minimum of 3. Example: A partial keyword example below defines a fiber set ID 1 in a matrix material with part ID 121.
-  The first and second fiber orientations are at 45° and 135°, respectively, from the reference fiber direction. $---+----1----+----2----+----3----+----4----+----5----+----6----+----7----+----8'
+    desc: "If N1 and N2 are undefined, or zero, a third card is required to define the coordinates for
+      N1 and N2.\n  The Z1 and Z2 coordinate values must be defined close to the part.\n  Based on the
+      coordinate inputs, LS-DYNA will find the nearest nodes to define N1 and N2 from the model."
+remarks: '1. Matrix Material. *MAT_024 is supported to define the matrix material. 2. Predicted Flat Blank
+  Orientation. The method of orienting the unfolded blank with three nodes defined in *CONTROL_FORMING_ONESTEP_AU-
+  TO_CONSTRAINT is disabled when *DEFINE_FIBERS is used. Use the dynain (not repositioned.k) file for
+  the predicted flat blank. 3. Coulomb Friction. Coulomb friction can be specified with *CONTROL_- FORMING_ONESTEP_FRICTION.
+  4. Draw Bead Forces. Use of *CONTROL_FORMING_ONESTEP_DRAWBEAD is not recommended. 5. Matrix Element
+  Direction. Element direction of the matrix must be consistent. The directions can be displayed in LS-PrePost4.6,
+  under EleTol → EleEdit → Direction → Shell → Vector → Apply. To align all element directions with an
+  existing element direction, use EleTol → EleEdit → Direction → Shell → Orient → Pick seed → Apply. 6.
+  Output for Visualization. *ELEMENT_FIBER_INFO and *ELEMENT_BEAM (new part IDs) are automatically created
+  and output in onestepresult file to display the fiber orientations after forming in LS-PrePost; see
+  Figure 16-39. Additional history variables are written in the onestepresult file to display various
+  angles in color contours (see Figure 16-39): a) History variable #1: the angle between two fibers, b)
+  History variable #2: the angle between the first fiber and the element direction, c) History variable
+  #3: the angle between the second fiber and the element direction. These color contour fringe plots can
+  be overlaid with beam elements to verify the fiber orientations. To request history variable output,
+  set NEIPS in *DATABASE_EXTENT_BINARY to a minimum of 3. Example: A partial keyword example below defines
+  a fiber set ID 1 in a matrix material with part ID 121. The first and second fiber orientations are
+  at 45° and 135°, respectively, from the reference fiber direction. $---+----1----+----2----+----3----+----4----+----5----+----6----+----7----+----8'
 related:
 - '*CONTROL_FORMING_ONESTEP_AU'
 - '*CONTROL_FORMING_ONESTEP_DRAWBEAD'
@@ -115,4 +160,5 @@ related:
 - '*ELEMENT_BEAM'
 - '*ELEMENT_FIBER_INFO'
 - '*MAT_024'
-notes: ''
+- '*NODE'
+- '*PART'

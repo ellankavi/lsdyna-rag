@@ -1,61 +1,67 @@
 keyword: '*CONTROL_FORMING_TRAVEL'
 category: CONTROL
-pages:
-- 1392
-- 1393
-purpose: This keyword allows user to define tool travel for each phase in a stamping process simulation. The entire simulation
-  process can be divided into multiple phases corresponding to the steps of an actual metal forming process. This keyword
-  is to be used for tools that are pre-positioned above the sheet blank (or below the blank) and ready for forming. For tools
-  that are pre-positioned at their home positions, *CONTROL_FORMING_TRAVEL should be used. This keyword is used together with
-  *CONTROL_FORMING_USER.
+source: pydyna+manual
+purpose: This keyword allows user to define tool travel for each phase in a stamping process simulation.
+  The entire simulation process can be divided into multiple phases corresponding to the steps of an actual
+  metal forming process. This keyword is to be used for tools that are pre-positioned above the sheet
+  blank (or below the blank) and ready for forming. For tools that are pre-positioned at their home positions,
+  *CONTROL_FORMING_TRAVEL should be used. This keyword is used together with *CONTROL_FORMING_USER.
 cards:
 - card: '1'
   fields:
   - name: PID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Part ID of a stamping tool, as defined in *PART.
+    desc: Part ID
+    link: '*PART'
   - name: VID
     type: I
     width: 10
+    position: 10
     default: none
-    desc: Vector ID defining the direction of travel for the tool defined by the PID.
+    desc: Vector ID defining the tool's movement orientation
+    link: '*DEFINE_VECTOR'
   - name: TRAVEL
     type: F
     width: 10
+    position: 20
     default: none
-    desc: The distance in which the tool will be traveled to complete forming in the direction specified by the VID. If TRAVEL
-      is defined, it is unnecessary to define TARGET.
+    desc: Move PID a certain distance
   - name: TARGET
     type: I
     width: 10
+    position: 30
     default: none
-    desc: Target tool PID, as defined in *PART. The tool (defined by PID) will be traveled to where the TARGET tool is to
-      complete forming.
+    desc: Move PID to meet TARGET
+    link: '*PART'
   - name: GAP
     type: F
     width: 10
-    default: 1.0t
-    desc: The minimum distance between the tool (PID) and TARGET tool at the home position (forming complete). The GAP is
-      by default the sheet blank thickness "t".
+    position: 40
+    default: none
+    desc: The minimum distance between PID and TARGET
   - name: PHASE
     type: I
     width: 10
+    position: 50
     default: none
-    desc: Phase number, starting sequentially from 1. For example, phase 1 is the binder closing, and phase 2 is the drawing
-      operation.
+    desc: Phase number
   - name: FOLLOW
     type: I
     width: 10
+    position: 60
     default: none
-    desc: Part ID of a stamping tool to be followed by the tool (PID). When this variable is defined, the distance between
-      the tool (PID) and part ID defined by FOLLOW, will remain constant during the phase.
-remarks: FOLLOW can be used to reduce total simulation time. For example, in a toggle draw, the upper punch travels together
-  with the upper binder during binder closing phase, thus reducing the upper travel distance during the draw, shortening the
-  overall termination time. An example is provided in manual pages under *CONTROL_FORMING_USER.
+    desc: PID can also move by following the part defined in FOLLOW. During this phase, the distance between
+      PID and FOLLOW will Be constant
+    link: '*PART'
+remarks: FOLLOW can be used to reduce total simulation time. For example, in a toggle draw, the upper
+  punch travels together with the upper binder during binder closing phase, thus reducing the upper travel
+  distance during the draw, shortening the overall termination time. An example is provided in manual
+  pages under *CONTROL_FORMING_USER.
 related:
 - '*CONTROL_FORMING_AUTOPOSITION_PARAME'
 - '*CONTROL_FORMING_USER'
+- '*DEFINE_VECTOR'
 - '*PART'
-notes: ''

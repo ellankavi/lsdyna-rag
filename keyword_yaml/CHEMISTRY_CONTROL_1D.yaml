@@ -1,61 +1,61 @@
 keyword: '*CHEMISTRY_CONTROL_1D'
 category: CHEMISTRY
-pages:
-- 114
-- 115
-purpose: Loads a previously-computed one-dimensional detonation. It is then available for use in the CESE solver for initializing
-  a computation. In the product regions, this card overrides the initialization of the *CESE_INITIAL_CHEMISTRY_... cards.
+source: pydyna+manual
+purpose: Loads a previously-computed one-dimensional detonation. It is then available for use in the CESE
+  solver for initializing a computation. In the product regions, this card overrides the initialization
+  of the *CESE_INITIAL_CHEMISTRY_... cards.
 cards:
 - card: '1'
   fields:
   - name: ID
     type: I
     width: 10
+    position: 0
     default: none
     desc: Identifier for this one-dimensional detonation solution.
   - name: XYZD
     type: F
     width: 10
+    position: 10
     default: none
     desc: Position of the detonation front in the DETDIR direction.
   - name: DETDIR
     type: I
     width: 10
+    position: 20
     default: none
-    desc: 'Detonation propagation direction EQ.1: x EQ.2: y EQ.3: z'
+    desc: Detonation propagation direction (1 => X; 2 => Y; 3 => Z)
   - name: CSP_SEL
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: 'CSP solver option: EQ.0: Do not use the CSP solver, and ignore the AMPL and YCUT parameters (default). GT.0: Use
-      the CSP solver, with the AMPL and YCUT parameters.'
+    desc: "CSP solver option: \n EQ.0: Do not use the CSP solver, and ignore the AMPL and YCUT parameters
+      (default). \n GT.0: Use the CSP solver, with the AMPL and YCUT parameters."
 - card: '2'
   fields:
   - name: FILE
     type: A
-    width: 10
+    width: 256
+    position: 0
+    default: none
     desc: Name of the LSDA file containing the one-dimensional solution.
-  - name: null
-    type: CSP Parameters Card Include cards for each chemical species in the following format
-    width: 10
-  - name: null
-    type: when CSP_SEL  >  0. This input ends at the next keyword ("*") card.
-    width: 10
 - card: '3'
   fields:
   - name: AMPL
     type: F
     width: 10
+    position: 0
     default: none
-    desc: Relative accuracy for the mass fraction of a chemical species in the chemkin input file.
+    desc: Relative accuracy for the mass fraction of a chemical species in the Chemkin input file.
   - name: YCUT
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Absolute accuracy for the mass fraction of a chemical species in the chemkin input file.
-remarks: 1. If CSP_SEL > 0, then instead of using the full chemistry solver, the computational singular perturbation (CSP)
-  method solver is used.
+    desc: Absolute accuracy for the mass fraction of a chemical species in the Chemkin input file.
+remarks: 1. If CSP_SEL > 0, then instead of using the full chemistry solver, the computational singular
+  perturbation (CSP) method solver is used.
 related:
 - '*CESE_INITIAL_CHEMISTRY'
 - '*CHEMISTRY'
-notes: ''

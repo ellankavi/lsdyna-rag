@@ -1,8 +1,6 @@
 keyword: '*DEFINE_QUASAR_COUPLING'
 category: DEFINE
-pages:
-- 2138
-- 2139
+source: pydyna+manual
 purpose: Define LS-DYNA node/node set that interacts with Cadlm's QUASAR ROM model.
 cards:
 - card: '1'
@@ -10,35 +8,146 @@ cards:
   - name: NODE
     type: I
     width: 10
+    position: 0
+    default: none
     desc: Coupled node/node set
   - name: TYPE
     type: I
     width: 10
-    desc: 'Region type: EQ.0: Node ID EQ.1: Node set ID'
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Region type:\nEQ.0:\tnode ID\nEQ.1 : node set ID"
   - name: ROMID
     type: I
     width: 10
-    desc: Cadlm's ROM ID
+    position: 20
+    default: none
+    desc: Cadlm’s ROM ID
   - name: PID
     type: I
     width: 10
+    position: 30
+    default: none
     desc: LS-DYNA Part/Part set ID
   - name: PTYPE
     type: I
     width: 10
-    desc: 'Type for PID: EQ.0: Part ID (default) EQ.1: Part set ID'
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Type for PID:\nEQ.0:\tpart ID(Default)\nEQ.1 : part set ID"
+  - name: IOPT
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Option for exchanging data between LS-DYNA/Cadlm Quasar \nEQ.0:\tDefault.LS - DYNA output nodal
+      translational and rotational coordinates and input nodal translational and rotational forces\nEQ.1
+      : LS - DYNA output nodal translational and rotational displacements and input nodal translational
+      and rotational forces\nEQ.2 : LS - DYNA output nodal translational coordinates and input nodal translational
+      forces\nEQ.3 : LS - DYNA output nodal translational displacements and input nodal translational
+      forces"
+  - name: CID
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Reference coordinate system for transform data from LS-DYNA global system to Quasar local system
+    link: '*DEFINE_CURVE'
+  - name: EX_ID
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: Node set to exclude from Quasar output.  LS-DYNA still expects the complete set of data. (Quasar
+      can predict the forces from a reduced data set.)
+    link: '*SET_NODE'
 - card: '2'
   fields:
-  - name: FILENAME1
-    type: A80
+  - name: FRCFRQ
+    type: I
     width: 10
-    desc: LS-DYNA output file to QUASAR
+    position: 0
+    default: none
+    desc: Number of cycles between QUASAR force updates for the coupling interface
 - card: '3'
   fields:
-  - name: FILENAME2
-    type: A80
-    width: 10
+  - name: ENCNAME1
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: LS-DYNA output file to QUASAR
+- card: '4'
+  fields:
+  - name: ENCNAME2
+    type: A
+    width: 80
+    position: 0
+    default: none
     desc: QUASAR output file to LS-DYNA
+- card: '5'
+  fields:
+  - name: VAR1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: User defined constant
+  - name: VAR2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: User defined constant
+  - name: VAR3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: User defined constant
+  - name: VAR4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: User defined constant
+  - name: VAR5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: User defined constant
+  - name: VAR6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: User defined constant
+  - name: VAR7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: User defined constant
+  - name: VAR8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: User defined constant
+remarks: ''
 related:
 - '*DEFINE'
-notes: ''
+- '*DEFINE_CURVE'
+- '*SET_NODE'

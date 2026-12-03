@@ -1,65 +1,76 @@
 keyword: '*DEFINE_CURVE_BOX_ADAPTIVITY'
 category: DEFINE
-pages:
-- 1929
-- 1933
-purpose: To define a polygon adaptive box for sheet metal forming. This keyword is applicable to shell elements. This keyword
-  is used with *CONTROL_ADAPTIVE. This keyword is similar to *DEFINE_BOX_ADAPTIVE.
+source: pydyna+manual
+purpose: To define a polygon adaptive box for sheet metal forming. This keyword is applicable to shell
+  elements. This keyword is used with *CONTROL_ADAPTIVE. This keyword is similar to *DEFINE_BOX_ADAPTIVE.
 cards:
 - card: '1'
   fields:
   - name: ID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: 'Curve ID; must be unique. The curve must be closed: its first and last point must coincide. See Examples.'
+    desc: "Curve ID; must be unique. The curve must be closed: its first and\n\tlast point must coincide.
+      See Examples"
   - name: PID
     type: I
     width: 10
+    position: 10
     default: none
-    desc: Sheet blank Part ID, as in *PART.
+    desc: Sheet blank Part ID, as in *PART
+    link: '*PART'
   - name: LEVEL
     type: I
     width: 10
+    position: 20
     default: none
-    desc: Adaptive refinement levels, similar to the field MAXLVL in *CONTROL_ADAPTIVE. See Remark 1.
+    desc: "Adaptive refinement levels, similar to the field MAXLVL in\n\t*CONTROL_ADAPTIVE. See Remark"
   - name: DIST1
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Depth in the Z-direction that the curve defined with Card 2 will be extruded. Currently this variable must be input
-      as a negative value. The box depth in the Z-direction will be extended in the – Z-direction by Zmin −|DIST1| and in
-      +Z-direction by Zmax + |DIST1|, where Zmin and Zmax are the minimum and maximum Z coordinates in all the (X, Y, Z) data
-      points input with Card 2.
+    desc: "Depth in the ..-direction that the curve defined with Card 2 will\n\tbe extruded. Currently
+      this variable must be input as a negative value."
 - card: '2'
   fields:
   - name: X
     type: F
-    width: 10
+    width: 20
+    position: 0
     default: none
+    desc: X coordinate of a point on the curve.
   - name: Y
     type: F
-    width: 10
+    width: 20
+    position: 20
     default: none
+    desc: Y coordinate of a point on the curve.
   - name: Z
     type: F
-    width: 10
+    width: 20
+    position: 40
     default: none
-remarks: '1. Mesh Refinement Definition. Within the polygon, the variable LEVEL has priority over MAXLVL in *CONTROL_ADAPTIVE,
-  but is limited by the minimum element size controlled by ADPSIZE. A larger LEVEL than MAXLVL value will enable more mesh
-  refinement within the polygon, up to the size defined by ADPSIZE, than outside of the box. However, mesh refinement when
-  LEVEL > MAXLVL is not recommended. This keyword (and *DEFINE_- BOX_ADAPTIVE) is intended for the MAXLVL > LEVEL case in
-  which the polygon box excludes the local areas of interest. For this case, refinement inside the local areas will be controlled
-  by MAXLVL while outside of the area will be controlled by LEVEL as shown in Figure 16-12. 2. Advantages. With this keyword
-  only one box needs to be defined to specify the selected region while *DEFINE_ADAPTIVE_BOX requires multiple boxes to be
-  defined for the same region as shown in Figure 16-13. 3. Curve Location. The 3D curve (closed polygon) defined by (X, Y,
-  Z) data pairs should be near the sheet blank after the blank is auto-positioned in the beginning of a simulation. Similar
-  to *DEFINE_BOX_ADAPTIVE, only the elements on the sheet blank initially within the polygon will be considered for use with
-  this keyword. Local coordinate system is not supported at the moment. 4. IGES Format. The 3D curve can be converted from
-  IGES format to the format required here following the procedure outlined in keyword *INTERFACE_- BLANKSIZE. Examples: A
-  partial keyword example is provided below, where inside the polygon mesh has no refinement (LEVEL = 1), while outside of
-  the box the mesh is refined 5 levels (MAXLVL = 5). The final minimum element size is defined as 0.4. It is noted that the
-  first point and last point of the polygon are the same, closing the polygon box.'
+    desc: Z coordinate of a point on the curve.
+remarks: '1. Mesh Refinement Definition. Within the polygon, the variable LEVEL has priority over MAXLVL
+  in *CONTROL_ADAPTIVE, but is limited by the minimum element size controlled by ADPSIZE. A larger LEVEL
+  than MAXLVL value will enable more mesh refinement within the polygon, up to the size defined by ADPSIZE,
+  than outside of the box. However, mesh refinement when LEVEL > MAXLVL is not recommended. This keyword
+  (and *DEFINE_- BOX_ADAPTIVE) is intended for the MAXLVL > LEVEL case in which the polygon box excludes
+  the local areas of interest. For this case, refinement inside the local areas will be controlled by
+  MAXLVL while outside of the area will be controlled by LEVEL as shown in Figure 16-12. 2. Advantages.
+  With this keyword only one box needs to be defined to specify the selected region while *DEFINE_ADAPTIVE_BOX
+  requires multiple boxes to be defined for the same region as shown in Figure 16-13. 3. Curve Location.
+  The 3D curve (closed polygon) defined by (X, Y, Z) data pairs should be near the sheet blank after the
+  blank is auto-positioned in the beginning of a simulation. Similar to *DEFINE_BOX_ADAPTIVE, only the
+  elements on the sheet blank initially within the polygon will be considered for use with this keyword.
+  Local coordinate system is not supported at the moment. 4. IGES Format. The 3D curve can be converted
+  from IGES format to the format required here following the procedure outlined in keyword *INTERFACE_-
+  BLANKSIZE. Examples: A partial keyword example is provided below, where inside the polygon mesh has
+  no refinement (LEVEL = 1), while outside of the box the mesh is refined 5 levels (MAXLVL = 5). The final
+  minimum element size is defined as 0.4. It is noted that the first point and last point of the polygon
+  are the same, closing the polygon box.'
 related:
 - '*CONTROL_ADAPTIVE'
 - '*DEFINE_ADAPTIVE_BOX'
@@ -67,4 +78,3 @@ related:
 - '*DEFIN_BOX_ADAPTIVE'
 - '*INTERFACE'
 - '*PART'
-notes: ''

@@ -1,106 +1,108 @@
 keyword: '*CONTROL_FORMING_AUTOPOSITION_PARAMETER'
 category: CONTROL
-pages:
-- 1286
-- 1293
-purpose: 'The purpose of this keyword is to calculate the minimum required separation distances among forming tools for initial
-  tool and blank positioning in metal forming simulation. It is applicable to sheet blanks with shell and solid elements.
-  It does not, actually, move the part; for that, see *PART_MOVE. NOTE: This keyword requires that the model begins in its
-  home position. While processing this card, LS-DYNA moves the parts to match the auto-position results so that auto-position
-  operations correctly compose. Upon completion of the auto-positioning phase, the parts are returned to their home positions.'
+source: pydyna+manual
+purpose: 'The purpose of this keyword is to calculate the minimum required separation distances among
+  forming tools for initial tool and blank positioning in metal forming simulation. It is applicable to
+  sheet blanks with shell and solid elements. It does not, actually, move the part; for that, see *PART_MOVE.
+  NOTE: This keyword requires that the model begins in its home position. While processing this card,
+  LS-DYNA moves the parts to match the auto-position results so that auto-position operations correctly
+  compose. Upon completion of the auto-positioning phase, the parts are returned to their home positions.'
 cards:
 - card: '1'
   fields:
   - name: PID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Part ID. This part will be moved based on the following controlling parameters. When the option SET is activated,
-      PID becomes part set ID, defined by *SET_PART_LIST. This is useful in defining tailorwelded blanks, where two pieces
-      of the blank must be moved simultaneously.
+    desc: Part ID. This part will be moved based on the following controlling parameters.
+    link: '*PART'
   - name: CID
     type: I
     width: 10
-    default: global
-    desc: Coordinate ID set with *DEFINE_COORDINATE_SYSTEM or *DEFINE_COORDINATE_VECTOR. The default is the global coordinate
-      system.
+    position: 10
+    default: none
+    desc: "Coordinate ID set with *DEFINE_COORDINATE_SYSTEM or *DEFINE_COORDINATE_VECTOR. The default
+      is the global coordinate system. \nLT.0: | CID | is vector ID giving the direction the part will
+      be moved"
+    link: '*DEFINE_COORDINATE_SYSTEM'
   - name: DIR
     type: I
     width: 10
-    default: none
-    desc: 'Direction in which the part will be moved: EQ.1: x-direction, EQ.2: y-direction, EQ.3: z-direction.'
+    position: 20
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: "Direction that the part will be moved \t\n.EQ.1:  x direction\t\n.EQ.2:  y direction\t\n.EQ.3:
+      \ z direction"
   - name: MPID
     type: I
     width: 10
+    position: 30
     default: none
-    desc: Master part ID, whose position is to be referenced by PID for positioning. When the option SET is activated, MPID
-      becomes a part set ID, defined by *SET_PART_LIST.
-  - name: POSITION PREMOVE
+    desc: 'Part ID. The part (with PID) will be moved based on part defined by MPID. '
+    link: '*PART'
+  - name: POSITION
     type: I
     width: 10
-    default: '0'
+    position: 40
+    default: '1'
+    options:
+    - '1'
+    - '-1'
+    desc: ".EQ1: means that PID is above MPID\t.EQ-1: means that PID is below MPID"
+  - name: PREMOVE
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: PID is moved with a value of PREMOVE. If this parameter is defined, it is unnecessary to define
+      MPID
   - name: THICK
     type: F
     width: 10
-    default: '0.0'
-    desc: One half of this distance value (THICK) will be used to separate the tools and the blank. The same value must be
-      used in all defined move operations under this keyword. The calculation error of the separation distance is one half
-      of THICK.
-  - name: PORDER
-    type: F
-    width: 10
-    default: '0.0'
-    desc: 'The name of the parameter without the ampersand "&," as defined in *PARAMETER, or the position or order of the
-      parameter defined in the *PARAMETER list. Background: In a line-die (multi-stage) simulation, initial positioning of
-      the tools and blank is one of the major issues preventing several die processes from being run automatically from a
-      single job submission. The most basic method for running a line-die simulation is to chain a series of calculations
-      together using the previous calculation''s partially formed blank, written to a dynain file, as a part of the input
-      for the next calculation. Since the partial results are unknown until the preceding calculation completes, the tools
-      need to be repositioned before the next calculation. Without this card the repositioning step must be done by hand using
-      a preprocessor. With the combination of this card and the LS-DYNA case driver (see *CASE card) or a continuous run script
-      (works for both Linux and Windows), the repositioning can be fully automated, enabling a complete line-die simulation
-      to be performed with a single job submission. Workflow: This card requires that all parts start in their home (tool
-      closed) position. It calculates how far the parts need to be moved to prevent initial penetration. The results are stored
-      into the parameter listed in the PORDER field to be used for a part move operation. 1. For each defined move operation
-      a *PARAMETER card must initialize the parameter referred to in the PORDER field. 2. All tools must start in home position
-      including desired final gaps. 3. The required distance between each contact pair is calculated and stored in the initialized
-      parameter named in the PORDER field. Starting with Revision 124103, if the separation distance cannot be found, such
-      as when MPID is not found or is out of position, or DIR is not input correctly, the value of PREMOVE will be returned
-      instead of a very large number. 4. The parts are repositioned through a distance based on the value written to the parameter
-      PORDER using the *PART_MOVE card. 5. The *PARAMETER_EXPRESSION can be used to evaluate expressions depending on the
-      move distances, such as times and tool move speeds. 6. The *CASE feature, can be used to chain together the sub-processes
-      in a line die (process chain) simulation. Alternatively, a continuous run script (for both Linux and Windows environment)
-      can be generated for an entire process chain simulation using the Metal Forming GUI starting in LS-PrePost 4.3.'
-  - name: null
-    type: I/A
-    width: 10
+    position: 60
     default: none
-remarks: '1. Order Dependence. Input associated with this keyword is order sensitive. The following order should be observed:
-  a) All model information including all elements and node b) Part definitions (see *PART) c) Part set definitions (see *SET_PART_LIST)
-  d) *PARAMETER initialization e) This keyword f) *PARAMETER_EXPRESSION g) *PART_MOVE 2. New Keyword Input with Positioned
-  Model. This keyword can also be used to generate a new keyword input (dynain) containing the fully positioned model (without
-  actually running the entire simulation). This procedure is identical to a full calculation except that the *PARAMETER_EXPRESSION
-  keyword, the *CONTROL_TERMINATION keyword, and tool kinematic definitions are omitted. 3. Local Coordinate Systems and Computed
-  Parameters. When working in local coordinate systems, the sign of the computed parameter may not necessarily correspond
-  to its intended use. In this case, the absolute value function, ABS, for the *PARAMETER_EXPRESSION keyword is especially
-  useful. 4. PREMOVE. Cards with the PREMOVE field set are processed before all other *CONTROL_FORMING_AUTOPOSITON cards,
-  regardless of their location in the input deck. The PREMOVE field serves to modify the initial state on which the calculations
-  of the other AUTOPOSITON cards are based. For instance, when a binder is moved downward with the PREMOVE feature, it will
-  be in its post-PREMOVE position for all other AUTOPOSITION calculations. But, as is the case with the other AUTOPOSITON
-  cards, the model will be returned to its home position upon completion of the AUTOPOSITION phase. Note that the master part,
-  MPID, and the POSITION fields are ignored when the PREMOVE field is set, and that the PREMOVE value is copied into the PORDER
-  parameter. 5. CALCULATED MOVE DISTANCE. Calculated move distance for each part will be displayed in the beginning of the
-  messag file. All parameters (defined and calculated) can be found in the d3hsp file. 6. LS-PrePost. This feature is implemented
-  starting in LS-PrePost4.0 eZSetup for metal forming in both explicit and implicit application. Example 1: An air draw process
-  like the one shown in Figure 12-21 provides a clear illustration of how this card, and, in particular, the PREMOVE field
-  is used to specify the lower binder''s travel distance. 1. The card with the PREMOVE field set, the third AUTOPOSITON card,
-  is processed first. It moves lower binder 183 mm upward from its home position, and it will form the base configuration
-  for other AUTOPOSITION cards. It will also store this move into &bindmv. Note that although the POSITION and MPID fields
-  are set, they are ignored. 2. The first autoposition card, which will be the second one processed, calculates the minimum
-  offset distance (&blankmv) necessary for the blank (part set 1) to clear part set 9999, which consists of the lower binder
-  (PID = 2), which is in its post-PREMOVE location, and of the lower punch (PID = &lpunid). 3. The next card determines the
-  minimum offset (&updiemv) necessary to bring the upper die (part set 3) as close to the blank as possible without penetrating.
-  This calculation proceeds under the assumption that the blank part set has been moved through &blankmv.'
+    desc: Part thickness
+  - name: PORDER
+    type: A
+    width: 10
+    position: 70
+    default: none
+    desc: The name of the parameters in the parameter list.
+remarks: '1. Order Dependence. Input associated with this keyword is order sensitive. The following order
+  should be observed: a) All model information including all elements and node b) Part definitions (see
+  *PART) c) Part set definitions (see *SET_PART_LIST) d) *PARAMETER initialization e) This keyword f)
+  *PARAMETER_EXPRESSION g) *PART_MOVE 2. New Keyword Input with Positioned Model. This keyword can also
+  be used to generate a new keyword input (dynain) containing the fully positioned model (without actually
+  running the entire simulation). This procedure is identical to a full calculation except that the *PARAMETER_EXPRESSION
+  keyword, the *CONTROL_TERMINATION keyword, and tool kinematic definitions are omitted. 3. Local Coordinate
+  Systems and Computed Parameters. When working in local coordinate systems, the sign of the computed
+  parameter may not necessarily correspond to its intended use. In this case, the absolute value function,
+  ABS, for the *PARAMETER_EXPRESSION keyword is especially useful. 4. PREMOVE. Cards with the PREMOVE
+  field set are processed before all other *CONTROL_FORMING_AUTOPOSITON cards, regardless of their location
+  in the input deck. The PREMOVE field serves to modify the initial state on which the calculations of
+  the other AUTOPOSITON cards are based. For instance, when a binder is moved downward with the PREMOVE
+  feature, it will be in its post-PREMOVE position for all other AUTOPOSITION calculations. But, as is
+  the case with the other AUTOPOSITON cards, the model will be returned to its home position upon completion
+  of the AUTOPOSITION phase. Note that the master part, MPID, and the POSITION fields are ignored when
+  the PREMOVE field is set, and that the PREMOVE value is copied into the PORDER parameter. 5. CALCULATED
+  MOVE DISTANCE. Calculated move distance for each part will be displayed in the beginning of the messag
+  file. All parameters (defined and calculated) can be found in the d3hsp file. 6. LS-PrePost. This feature
+  is implemented starting in LS-PrePost4.0 eZSetup for metal forming in both explicit and implicit application.
+  Example 1: An air draw process like the one shown in Figure 12-21 provides a clear illustration of how
+  this card, and, in particular, the PREMOVE field is used to specify the lower binder''s travel distance.
+  1. The card with the PREMOVE field set, the third AUTOPOSITON card, is processed first. It moves lower
+  binder 183 mm upward from its home position, and it will form the base configuration for other AUTOPOSITION
+  cards. It will also store this move into &bindmv. Note that although the POSITION and MPID fields are
+  set, they are ignored. 2. The first autoposition card, which will be the second one processed, calculates
+  the minimum offset distance (&blankmv) necessary for the blank (part set 1) to clear part set 9999,
+  which consists of the lower binder (PID = 2), which is in its post-PREMOVE location, and of the lower
+  punch (PID = &lpunid). 3. The next card determines the minimum offset (&updiemv) necessary to bring
+  the upper die (part set 3) as close to the blank as possible without penetrating. This calculation proceeds
+  under the assumption that the blank part set has been moved through &blankmv.'
 related:
 - '*CASE'
 - '*CONTROL_FORMING_AUTOPOSION_PARAMETER_SET'
@@ -112,6 +114,6 @@ related:
 - '*DEFINE_COORINDATE_VECTOR'
 - '*INCLUDE'
 - '*PARAMETER_EXPRESSION'
+- '*PART'
 - '*PART_MOVE'
 - '*SET_PART_LIST'
-notes: ''

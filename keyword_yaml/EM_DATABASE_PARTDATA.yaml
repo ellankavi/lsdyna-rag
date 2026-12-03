@@ -1,8 +1,6 @@
 keyword: '*EM_DATABASE_PARTDATA'
 category: EM
-pages:
-- 241
-- 241
+source: pydyna+manual
 purpose: This keyword enables the output of EM data for every part defined. .
 cards:
 - card: '1'
@@ -10,13 +8,20 @@ cards:
   - name: OUTLV
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: 'Determines if the output file should be dumped. EQ.0: No output file is generated. EQ.1: The output file is generated.'
+    options:
+    - '0'
+    - '1'
+    desc: "Determines if the output file should be dumped. \n EQ.0: No output file is generated. \n EQ.1:
+      The output file is generated."
   - name: DTOUT
     type: F
     width: 10
-    default: '0.'
+    position: 10
+    default: '0.0'
     desc: Time interval to print the output. If DTOUT is equal to 0.0, then the EM timestep will be used.
-remarks: 1. The file name for this database is em_partData_XXX.dat with XXX the part ID. 2. Outputs the part EM energies of
-  the part as well as the Lorentz force. Also outputs the part kinetic energy and the part plastic work energy.
-notes: ''
+remarks: 1. The file name for this database is em_partData_XXX.dat with XXX the part ID. 2. Outputs the
+  part EM energies of the part as well as the Lorentz force. Also outputs the part kinetic energy and
+  the part plastic work energy.
+related: []

@@ -1,131 +1,193 @@
 keyword: '*INITIAL_VEHICLE_KINEMATICS'
 category: INITIAL
-pages:
-- 2635
-- 2638
-purpose: Define initial kinematical information for a vehicle. In its initial orientation, the vehicle's yaw, pitch, and roll
-  axes must be aligned with the global axes. Successive simple rotations are taken about these body fixed axes.
+source: pydyna+manual
+purpose: Define initial kinematical information for a vehicle. In its initial orientation, the vehicle's
+  yaw, pitch, and roll axes must be aligned with the global axes. Successive simple rotations are taken
+  about these body fixed axes.
 cards:
 - card: '1'
   fields:
   - name: GRAV
     type: I
     width: 10
-    default: none
-    desc: 'Gravity direction code (see Remark 1): EQ.0: gravity not considered EQ.1: global +x direction EQ.-1: global −x
-      direction EQ.2: global +y direction EQ.-2: global −y direction EQ.3: global +z direction EQ.-3: global −z direction
-      Note: this must be the same for all vehicles present in the model.'
+    position: 0
+    default: '1'
+    options:
+    - '1'
+    - '-1'
+    - '2'
+    - '-2'
+    - '3'
+    - '-3'
+    desc: 'Gravity direction code:
+
+      EQ.1: Global +x direction,
+
+      EQ.-1: Global -x direction,
+
+      EQ.2: Global +y direction,
+
+      EQ.-2: Global -y direction,
+
+      EQ.3 Global +z direction,
+
+      EQ.-3: Global -z direction.
+
+      Note: This must be the same for all vehicles present in the model.'
   - name: PSID
     type: I
     width: 10
+    position: 10
     default: none
-    desc: Part set ID
+    desc: Part set ID, see also *SET_PART.
+    link: '*SET_PART'
   - name: XO
     type: F
     width: 10
-    default: '0.'
-    desc: x-coordinate of initial position of mass center
+    position: 20
+    default: '0.0'
+    desc: x-coordinate of initial position of mass center.
   - name: YO
     type: F
     width: 10
-    default: '0.'
-    desc: y-coordinate of initial position of mass center
+    position: 30
+    default: '0.0'
+    desc: y-coordinate of initial position of mass center.
   - name: ZO
     type: F
     width: 10
-    default: '0.'
-    desc: z-coordinate of initial position of mass center
+    position: 40
+    default: '0.0'
+    desc: z-coordinate of initial position of mass center.
   - name: XF
     type: F
     width: 10
-    default: '0.'
-    desc: x-coordinate of final position of mass center
+    position: 50
+    default: '0.0'
+    desc: x-coordinate of final position of mass center.
   - name: YF
     type: F
     width: 10
-    default: '0.'
-    desc: y-coordinate of final position of mass center yaw pitch roll X Y gravity Z Figure 25-3. The vehicle pictured is
-      to be oriented with a successive rotation sequence about the yaw, pitch, and roll axes, respectively. Accordingly, AAXIS
-      = 3, BAXIS = 1, and CAXIS = 2. The direction of gravity is given by GRAV = -3.
+    position: 60
+    default: '0.0'
+    desc: y-coordinate of final position of mass center.
   - name: ZF
     type: F
     width: 10
-    default: '0.'
-    desc: z-coordinate of final position of mass center
+    position: 70
+    default: '0.0'
+    desc: z-coordinate of final position of mass center.
 - card: '2'
   fields:
   - name: VX
     type: F
     width: 10
-    default: '0.'
-    desc: global x-component of mass center velocity
+    position: 0
+    default: '0.0'
+    desc: x-component of mass center velocity.
   - name: VY
     type: F
     width: 10
-    default: '0.'
-    desc: global y-component of mass center velocity
+    position: 10
+    default: '0.0'
+    desc: y-component of mass center velocity.
   - name: VZ
     type: F
     width: 10
-    default: '0.'
-    desc: global z-component of mass center velocity
+    position: 20
+    default: '0.0'
+    desc: z-component of mass center velocity.
   - name: AAXIS
     type: I
     width: 10
-    default: '0'
-    desc: 'First rotation axis code. EQ.1: initially aligned with global x-axis EQ.2: initially aligned with global y-axis
-      EQ.3: initially aligned with global z-axis'
+    position: 30
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: 'First rotation axis code:
+
+      EQ.1: Initially aligned with global x-axis,
+
+      EQ.2: Initially aligned with global y-axis,
+
+      EQ.3: Initially aligned with global z-axis.'
   - name: BAXIS
     type: I
     width: 10
-    default: '0'
-    desc: Second rotation axis code
+    position: 40
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: 'Second rotation axis code:
+
+      EQ.1: Initially aligned with global x-axis,
+
+      EQ.2: Initially aligned with global y-axis,
+
+      EQ.3: Initially aligned with global z-axis.'
   - name: CAXIS
     type: I
     width: 10
-    default: '0'
-    desc: Third rotation axis code
-  - name: IVADD
-    type: I
-    width: 10
-    default: '2'
-    desc: 'Flag for velocity overwrite / add: EQ.1: add to pre-defined velocities. EQ.2: overwrite pre-defined velocities
-      (default).'
+    position: 50
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: 'Third rotation axis code:
+
+      EQ.1: Initially aligned with global x-axis,
+
+      EQ.2: Initially aligned with global y-axis,
+
+      EQ.3: Initially aligned with global z-axis.'
 - card: '3'
   fields:
   - name: AANG
     type: F
     width: 10
-    default: '0.'
-    desc: Rotation angle about the first rotation axis (degrees)
+    position: 0
+    default: '0.0'
+    desc: Rotation angle about the first rotation axis (degrees).
   - name: BANG
     type: F
     width: 10
-    default: '0.'
-    desc: Rotation angle about the second rotation axis (degrees)
+    position: 10
+    default: '0.0'
+    desc: Rotation angle about the second rotation axis (degrees).
   - name: CANG
     type: F
     width: 10
-    default: '0.'
-    desc: Rotation angle about the third rotation axis (degrees)
+    position: 20
+    default: '0.0'
+    desc: Rotation angle about the third rotation axis (degrees).
   - name: WA
     type: F
     width: 10
-    default: '0.'
-    desc: Angular velocity component for the x body-fixed axis (radian/second)
+    position: 30
+    default: '0.0'
+    desc: Angular velocity component for the first axis (radian/second).
   - name: WB
     type: F
     width: 10
-    default: '0.'
-    desc: Angular velocity component for the y body-fixed axis (radian/second)
+    position: 40
+    default: '0.0'
+    desc: Angular velocity component for the second axis (radian/second).
   - name: WC
     type: F
     width: 10
-    default: '0.'
-    desc: Angular velocity component for the z body-fixed axis (radian/second)
-remarks: 1. GRAV. The GRAV field is used to preserve the spatial location in the direction specified. To illustrate this feature,
-  suppose a part set that represents a vehicle is initially oriented such that the wheels are on the ground (the ground plane)
-  at Z = 100 and gravity is in the -Z-direction. To perform a roof drop simula- tion, the part set of the vehicle must be
-  re-oriented, but the ground plane must be maintained. To do this, GRAV must be set to -3 which preserves Z = 100 as the
-  lowest Z-coordinate, thereby maintaining the ground plane.
-notes: ''
+    position: 50
+    default: '0.0'
+    desc: Angular velocity component for the third axis (radian/second).
+remarks: 1. GRAV. The GRAV field is used to preserve the spatial location in the direction specified.
+  To illustrate this feature, suppose a part set that represents a vehicle is initially oriented such
+  that the wheels are on the ground (the ground plane) at Z = 100 and gravity is in the -Z-direction.
+  To perform a roof drop simula- tion, the part set of the vehicle must be re-oriented, but the ground
+  plane must be maintained. To do this, GRAV must be set to -3 which preserves Z = 100 as the lowest Z-coordinate,
+  thereby maintaining the ground plane.
+related:
+- '*SET_PART'

@@ -1,68 +1,94 @@
 keyword: '*LOAD_SEGMENT_SET_ANGLE'
 category: LOAD
-pages:
-- 2879
-- 2880
-purpose: Apply a traction load over a segment set that is dependent on the orientation of a vector. An example application
-  is applying a pressure to a cylinder as a function of the crank angle in an automobile engine. The pressure and node numbering
-  convention follows Figure 29-11.
+source: pydyna+manual
+purpose: Apply a traction load over a segment set that is dependent on the orientation of a vector. An
+  example application is applying a pressure to a cylinder as a function of the crank angle in an automobile
+  engine. The pressure and node numbering convention follows Figure 29-11.
 cards:
 - card: '1'
   fields:
   - name: ID
     type: I
     width: 10
+    position: 0
     default: none
     desc: Loading ID
-  - name: IDSS
+  - name: SSID
     type: I
     width: 10
+    position: 10
     default: none
-    desc: Segment set ID.
+    desc: Segment set ID
+    link: '*SET_SEGMENT'
   - name: LCID
     type: I
     width: 10
+    position: 20
     default: none
-    desc: Load curve or function ID defining the traction as a function of the angle. If IOPTP, defined below, is 0, define
-      the abscissa between 0 and 2π radians or 0 and 360 degrees depending on IOPTD.
-  - name: SCALE
+    desc: Load curve or function ID defining the traction as a function of the angle.  If IOPT=0 below,
+      define the abscissa between 0 and 2??radians or 0 and 360 degrees if IOPD=1.
+  - name: SF
     type: F
     width: 10
-    default: '1.'
+    position: 30
+    default: '1.0'
     desc: Scale factor on value of the load curve or function.
   - name: IOPTP
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: 'Flag for periodicity of load curve LCID: EQ.0: Requires the load curve to be defined between 0 and 2π.'
+    options:
+    - '0'
+    - '1'
+    desc: Flag for periodicity. The default (IOPTP=0) requires the load curve to be defined between 0
+      and 2?. This is useful, for example, for modeling an engine that is running at a steady state since
+      each rotation will experience the same loading. To model a transient response, IOPTP=1 uses a load
+      curve defined over the full range of angles, permitting a different response on the second and subsequent
+      revolutions.
   - name: IOPTD
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: 'Flag for specifying angle units of the load curve LCID: EQ.0: Load curve or function argument is in radians. EQ.1:
-      Load curve or function argument is in degrees.'
+    options:
+    - '0'
+    - '1'
+    desc: Flag for specifying if the load curve or function argument is in radians (IOPTD=0, the default)
+      or degrees (IOPTD=1).
 - card: '2'
   fields:
   - name: N1
     type: I
     width: 10
+    position: 0
     default: none
-    desc: α, initial angle
+    desc: The node specifying the tail of the rotating vector
+    link: '*NODE'
   - name: N2
     type: I
     width: 10
+    position: 10
     default: none
-    desc: The node specifying the head of the rotating vector. See Figure 29-12.
+    desc: The node specifying the head of the rotating vector
+    link: '*NODE'
   - name: NA
     type: I
     width: 10
+    position: 20
     default: none
-    desc: The node specifying the head of the vector defining the axis of rotation. The node N1 specifies the tail. See Figure
-      29-12.
+    desc: The node specifying the head of the vector defining the axis of rotation. The node N1 specifies
+      the tail.
+    link: '*NODE'
   - name: NI
     type: I
     width: 10
+    position: 30
     default: none
-    desc: The node specifying the orientation of the vector at an angle of zero. If the initial angle is zero, NI should be
-      equal to N2. See Figure 29-12. x z y
-notes: ''
+    desc: The node specifying the orientation of the vector at an angle of zero. If the initial angle
+      is zero, NI should be equal to N2.
+    link: '*NODE'
+remarks: ''
+related:
+- '*NODE'
+- '*SET_SEGMENT'

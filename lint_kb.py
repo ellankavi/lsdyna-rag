@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""lint_kb.py — KB sanity check for keyword_yaml2/.
+"""lint_kb.py — KB sanity check for keyword_yaml/.
 
 Run at the end of every KB build (wired into build_kb_from_pydyna.py) and
-standalone:  python lint_kb.py [keyword_yaml2]
+standalone:  python lint_kb.py [keyword_yaml]
 
 Hard problems (returned, and gate the build):
   * empty / 0-byte YAML files      — an exact match shadows every find_yaml
@@ -112,7 +112,7 @@ def lint(kb_dir) -> list[str]:
 
 
 def main() -> int:
-    kb_dir = sys.argv[1] if len(sys.argv) > 1 else "keyword_yaml2"
+    kb_dir = sys.argv[1] if len(sys.argv) > 1 else "keyword_yaml"
     problems = lint(kb_dir)
     return 1 if problems else 0
 

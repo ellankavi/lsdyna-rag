@@ -1,32 +1,38 @@
 keyword: '*CONTROL_FORMING_STRAIN_RATIO_SMOOTH'
 category: CONTROL
-pages:
-- 1376
-- 1377
-purpose: In explicit methods, the output strain path looks smooth, but the strain incremental ratio, β (= dε2/dε1) can oscillate
-  significantly during each step and will result in significant error in formability prediction. This keyword uses a smoothing
-  algorithm to smooth the beta value when calculating the Formability Index, which is designed to better calculate formability
-  by considering a non-linear strain path. This keyword must be used with the NLP option in *MAT_36, *MAT_37, *MAT_125, or
-  *MAT_226 for shell elements only. It is jointly developed with Ford Motor Company.
+source: pydyna+manual
+purpose: In explicit methods, the output strain path looks smooth, but the strain incremental ratio, β
+  (= dε2/dε1) can oscillate significantly during each step and will result in significant error in formability
+  prediction. This keyword uses a smoothing algorithm to smooth the beta value when calculating the Formability
+  Index, which is designed to better calculate formability by considering a non-linear strain path. This
+  keyword must be used with the NLP option in *MAT_36, *MAT_37, *MAT_125, or *MAT_226 for shell elements
+  only. It is jointly developed with Ford Motor Company.
 cards:
 - card: '1'
   fields:
-  - name: DT/CYCLE WEIGHT
+  - name: DT/CYCLE
     type: F
     width: 10
+    position: 0
     default: none
-  - name: null
+    desc: "Flag for output option (time interval or cycle number).\n\tLT.0:\tthe absolute value is the
+      time interval between outputs.\n\tGT.0:\tnumber of cycles between outputs"
+  - name: WEIGHT
     type: F
     width: 10
+    position: 10
     default: none
-remarks: 'The incremental change of in-plane major and minor strains are smoothed according to the following formula: ∆ε1(n−1)
-  × (1 −α) + dε1(n) × α ∆ε2(n−1) × (1 −α) + dε2(n) × α where, dε1(n) and dε2(n) are incremental changes of ε1 and ε2 in the
-  current time step n, ∆ε1(n−1) and ∆ε2(n−1) are incremental changes of ε1 and ε2 in the previous time step n−1. The weighting
-  coefficient α regulates the smoothness of the incremental changes in ε1 and ε2. With the smoothed incremental major and
-  minor strains, β is: β= ∆ε2(n−1) × (1 −α) + dε2(n) × α ∆ε1(n−1) × (1 −α) + dε1(n) × α . The lower limit of β is the minimum
-  strain ratio defined in the FLD curve. Note that β is stored in history variable #2. A partial keyword deck that illustrates
-  using this keyword is shown below. The material model is *MAT_36. Note NEIPS is set to 3 so three history variables that
-  include formability index (F.I.), strain ratio β and effective plastic strain ε̅ are output.'
+    desc: Coefficient a in equation below
+remarks: 'The incremental change of in-plane major and minor strains are smoothed according to the following
+  formula: ∆ε1(n−1) × (1 −α) + dε1(n) × α ∆ε2(n−1) × (1 −α) + dε2(n) × α where, dε1(n) and dε2(n) are
+  incremental changes of ε1 and ε2 in the current time step n, ∆ε1(n−1) and ∆ε2(n−1) are incremental changes
+  of ε1 and ε2 in the previous time step n−1. The weighting coefficient α regulates the smoothness of
+  the incremental changes in ε1 and ε2. With the smoothed incremental major and minor strains, β is: β=
+  ∆ε2(n−1) × (1 −α) + dε2(n) × α ∆ε1(n−1) × (1 −α) + dε1(n) × α . The lower limit of β is the minimum
+  strain ratio defined in the FLD curve. Note that β is stored in history variable #2. A partial keyword
+  deck that illustrates using this keyword is shown below. The material model is *MAT_36. Note NEIPS is
+  set to 3 so three history variables that include formability index (F.I.), strain ratio β and effective
+  plastic strain ε̅ are output.'
 related:
 - '*CONTROL'
 - '*DATABASE_EXTENT_BINARY'
@@ -36,4 +42,3 @@ related:
 - '*MAT_3'
 - '*MAT_36'
 - '*MAT_37'
-notes: ''

@@ -1,8 +1,6 @@
 keyword: '*ICFD_CONTROL_POROUS'
 category: ICFD
-pages:
-- 393
-- 393
+source: pydyna+manual
 purpose: This keyword modifies the porous media solve.
 cards:
 - card: '1'
@@ -10,12 +8,16 @@ cards:
   - name: PMSTYPE
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: 'Indicates the porous media solve type. EQ.0: Anisotropic Generalized Navier-Stokes model for porous media (See
-      *ICFD_MODEL_POROUS) using Fractional step method. EQ.1: Anisotropic Darcy-Forcheimer model using a Monolithic approach
-      for the solve. This method is better suited for very low Reynolds flows through porous media (Frequently encountered
-      in Resin Transfer Molding (RTM) applications).'
-remarks: 1. When using the Anisotropic Darcy-Forcheimer model, the convective term in the Navier Stokes formulation is neglected.
+    options:
+    - '0'
+    - '1'
+    desc: "Indicates the porous media solve type.\n EQ.0: Anisotropic Generalized Navier-Stokes model
+      for porous media (See *ICFD_MODEL_POROUS) using Fractional step method.\n Anisotropic Darcy-Forcheimer
+      model using a Monolithic approach for the solve. This method is better suited for very low Reynolds
+      flows through porous media."
+remarks: 1. When using the Anisotropic Darcy-Forcheimer model, the convective term in the Navier Stokes
+  formulation is neglected.
 related:
 - '*ICFD_MODEL_POROUS'
-notes: ''

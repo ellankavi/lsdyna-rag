@@ -1,45 +1,107 @@
 keyword: '*DEFINE_DE_ACTIVE_REGION'
 category: DEFINE
-pages:
-- 2001
-- 2002
-purpose: To define an interested region for Discrete Elements (DE) for high efficiency collision pair searching. Any DE leaving
-  this domain will not be considered in the future DE searching and also disabled in the contact algorithm.
+source: pydyna+manual
+purpose: To define an interested region for Discrete Elements (DE) for high efficiency collision pair
+  searching. Any DE leaving this domain will not be considered in the future DE searching and also disabled
+  in the contact algorithm.
 cards:
 - card: '1'
   fields:
   - name: ID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Set ID/Box ID/Node ID
+    desc: 'Set ID/Box ID/Node ID '
   - name: TYPE
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'Type for ID: EQ.0: Part set ID EQ.1: Box ID EQ.2: Node ID XM, YM, ZM For TYPE = 0 or 1, factor for region''s margin
-      on each direction based on region length. The static coordinates limits are determined either by the part set or box.
-      To provide a buffer zone, these factors, XM, YM, and ZM, can be used. The margin in each direction is calculated in
-      the following way:'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "EQ.0: Part set ID\n 1: BOX ID\nEQ.2: Node ID\nEQ.3: Noide ID (box shaped region that moves
+      with this node)"
   - name: XM/R
     type: F
     width: 10
-    default: '0.'
+    position: 20
+    default: none
+    desc: 'For TYPE = 0 or 1, factor for region''s margin on each direction based on region length.The
+      static coordinates limits are determined either by part set or box option. To extended those limits
+      to provide a buffer zone, these factors can be used. The margin in each direction is calculated
+      in the following way.
+
+      Limits for X-direction: Xmin, Xmax
+
+      DX = Xmax-Xmin
+
+      X_margin = Xm*DX
+
+      Xmax = Xmax + X_margin
+
+      Xmin = Xmin - X_margin,R is the radius of the region with center at Node ID (TYPE=2),'
   - name: YM
     type: F
     width: 10
-    default: '0.'
+    position: 30
+    default: none
+    desc: 'For TYPE = 0 or 1, Factor for region''s margin on each direction based on region length.The
+      static coordinates limits are determined either by part set or box option. To extended those limits
+      to provide a buffer zone, these factors can be used. The margin in each direction is calculated
+      in the following way.
+
+      Limits for Y-direction: Ymin, Ymax
+
+      DY = Ymax-Ymin
+
+      Y_margin = Ym*DY
+
+      Ymax = Ymax + Y_margin
+
+      Ymin = Ymin - Y_margin. R is the radius of the region with center at Node ID (TYPE=2),'
   - name: ZM
     type: F
     width: 10
-    default: '0.'
+    position: 40
+    default: none
+    desc: 'For TYPE = 0 or 1, Factor for region''s margin on each direction based on region length.The
+      static coordinates limits are determined either by part set or box option. To extended those limits
+      to provide a buffer zone, these factors can be used. The margin in each direction is calculated
+      in the following way.
+
+      Limits for Z-direction: Zmin, Zmax
+
+      DZ = Zmax-Zmin
+
+      Z_margin = Zm*DZ
+
+      Zmax = Zmax + Z_margin
+
+      Zmin = Zmin - Z_margin. R is the radius of the region with center at Node ID (TYPE=2),'
   - name: TBIRTH
     type: F
     width: 10
-    default: '0.'
+    position: 50
+    default: none
+    desc: 'Birth time for the active region when Node ID is used (TYPE=2). '
   - name: TDEATH
     type: F
     width: 10
-    default: '1020'
-    desc: Birth and death times for the active region when Node ID is used (TYPE = 2)
-notes: ''
+    position: 60
+    default: '1.E+20'
+    desc: 'Death time for the active region when Node ID is used (TYPE=2). '
+  - name: NFREQ
+    type: I
+    width: 10
+    position: 70
+    default: '1'
+    desc: Number of cycles between updates the region's location for they =3
+remarks: ''
+related:
+- '*DX'
+- '*DY'
+- '*DZ'

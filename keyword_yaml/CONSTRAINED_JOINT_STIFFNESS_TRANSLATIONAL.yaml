@@ -1,51 +1,197 @@
 keyword: '*CONSTRAINED_JOINT_STIFFNESS_TRANSLATIONAL'
 category: CONSTRAINED
-pages:
-- 876
-- 896
-purpose: Define optional rotational, translational or cylindrical joint stiffness for joints defined by *CONSTRAINED_JOINT_OPTION.
-  These definitions apply to all joints even though degrees of freedom that are considered in the joint stiffness capability
-  may be constrained out in some joint types. The energy that is dissipated with the joint stiffness option is written for
-  each joint in joint force file with the default name, jntforc. In the global energy balance this energy is included with
-  the energy of the discrete elements, that is, the springs and dampers.
+source: pydyna+manual
+purpose: Define optional rotational, translational or cylindrical joint stiffness for joints defined by
+  *CONSTRAINED_JOINT_OPTION. These definitions apply to all joints even though degrees of freedom that
+  are considered in the joint stiffness capability may be constrained out in some joint types. The energy
+  that is dissipated with the joint stiffness option is written for each joint in joint force file with
+  the default name, jntforc. In the global energy balance this energy is included with the energy of the
+  discrete elements, that is, the springs and dampers.
 cards:
 - card: '1'
   fields:
   - name: JSID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Joint stiffness ID
+    desc: Joint stiffness ID.
   - name: PIDA
     type: I
     width: 10
+    position: 10
     default: none
-    desc: Part ID for rigid body A; see *PART.
+    desc: Part ID for rigid body A, see *PART.
+    link: '*PART'
   - name: PIDB
     type: I
     width: 10
+    position: 20
     default: none
-    desc: Part ID for rigid body B; see *PART.
+    desc: Part ID for rigid body B, see *PART.
+    link: '*PART'
   - name: CIDA
     type: I
     width: 10
+    position: 30
     default: none
-    desc: Coordinate ID for rigid body A; see *DEFINE_COORDINATE_- OPTION. For the translational and cylindrical stiffnesses,
-      the local coordinate system must be defined by nodal points, *DEFINE_COORDINATE_NODES, since the first nodal point in
-      each coordinate system is used to track the motion.
+    desc: Coordinate ID for rigid body A, see *DEFINE_COORDINATE_OPTION.
+    link: '*DEFINE_COORDINATE_SYSTEM'
   - name: CIDB
     type: I
     width: 10
-    default: CIDA
-    desc: Coordinate ID for rigid body B. If zero, the coordinate ID for rigid body A is used; see *DEFINE_COORDINATE_OPTION.
-      For the translational and cylindrical stiffnesses, the local coordinate system must be defined by nodal points, *DEFINE_-
-      COORDINATE_NODES, since the first nodal point in each coordinate system is used to track the motion.
+    position: 40
+    default: '0'
+    desc: 'Coordinate ID for rigid body B.
+
+      If zero, the coordinate ID for rigid body A is used (default).See *DEFINE_COORDINATE_OPTION.'
+    link: '*DEFINE_COORDINATE_SYSTEM'
   - name: JID
     type: I
     width: 10
-    default: '0'
-    desc: 'Joint ID for the joint reaction forces. If zero, tables can not be used in place of load curves for defining the
-      frictional moments. Flexion-Torsion Joint Stiffness Cards:'
+    position: 50
+    default: none
+    desc: Joint ID for the joint reaction forces. If zero, tables can t be used in place of load curves
+      for defining the frictional moments.
+- card: '2'
+  fields:
+  - name: LCIDX
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: Load curve ID for x force versus x-translational relative displacement between the origins of
+      CIDA and CIDB based on the x-direction of CIDB. If zero, the applied force is set to 0.0. See *DEFINE_CURVE.
+    link: '*DEFINE_CURVE'
+  - name: LCIDY
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: Load curve ID for y force versus y-translational relative displacement between the origins of
+      CIDA and CIDB based on the y-direction of CIDB.  If zero, the applied force is set to 0.0. See *DEFINE_CURVE.
+    link: '*DEFINE_CURVE'
+  - name: LCIDZ
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: Load curve ID for z force versus z-translational relative displacement between the origins of
+      CIDA and CIDB based on the z-direction of CIDB.  If zero, the applied force is set to 0.0. See *DEFINE_CURVE.
+    link: '*DEFINE_CURVE'
+  - name: DLCIDX
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Load curve ID for x damping force versus rate of x-translational displacement per unit time
+      between the origins of CIDA and CIDB based on the x-direction of CIDB.  If zero, damping is not
+      considered.  See *DEFINE_CURVE.
+    link: '*DEFINE_CURVE'
+  - name: DLCIDY
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Load curve ID for y damping force versus rate of y-translational displacement per unit time
+      between the origins of CIDA and CIDB based on the y-direction of CIDB.  If zero, damping is not
+      considered.  See *DEFINE_CURVE.
+    link: '*DEFINE_CURVE'
+  - name: DLCIDZ
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Load curve ID for z damping force versus rate of z-translational displacement per unit time
+      between the origins of CIDA and CIDB based on the z-direction of CIDB.  If zero, damping is not
+      considered.  See *DEFINE_CURVE.
+    link: '*DEFINE_CURVE'
+- card: '3'
+  fields:
+  - name: ESX
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: Elastic stiffness for friction and stop displacement for x-translation.  If zero, friction and
+      stop angles are inactive for x-translation.
+  - name: FFX
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: Frictional force limiting value for x-translation.  If zero, friction is inactive for x-translation.  This
+      option may also be thought of as an elastic-plastic spring.  If a negative value is input then the
+      absolute value is taken as the load curve ID defining the yield force versus x-translation.
+  - name: ESY
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: Elastic stiffness for friction and stop displacement for y-translation.   If zero, friction
+      and stop angles are inactive for y-translation.
+  - name: FFY
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: Frictional force limiting value for y-translation.  If zero, friction is inactive for y-translation.  This
+      option may also be thought of as an elastic-plastic spring.  If a negative value is input then the
+      absolute value is taken as the load curve ID defining the yield force versus y-translation.
+  - name: ESZ
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Elastic stiffness for friction and stop displacement for z-translation.  If zero, friction and
+      stop angles are inactive for z-translation.
+  - name: FFZ
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: 'Frictional force limiting value for z-translation.  If zero, friction is inactive for z-translation.  This
+      option may also be thought of as an elastic-plastic spring.  If a negative value is input then the
+      absolute value is taken as the load curve ID defining the yield force versus z-translation. '
+- card: '4'
+  fields:
+  - name: NSDX
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Stop displacement for negative x-translation.  Ignored if zero.
+  - name: PSDX
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Stop displacement for positive x-translation.  Ignored if zero.
+  - name: NSDY
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Stop displacement for negative y-translation.  Ignored if zero.
+  - name: PSDY
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Stop displacement for positive y-translation.  Ignored if zero.
+  - name: NSDZ
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Stop displacement for negative z-translation.  Ignored if zero.
+  - name: PSDZ
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Stop displacement for positive z-translation.  Ignored if zero.
+remarks: ''
 related:
 - '*CONSTRAINED_JOINT_OPTION'
 - '*CONSTRAINED_JOINT_REVOLUTE'
@@ -54,7 +200,7 @@ related:
 - '*CONTROL_RIGID'
 - '*DEFINE_COORDINATE_NODES'
 - '*DEFINE_COORDINATE_OPTION'
+- '*DEFINE_COORDINATE_SYSTEM'
 - '*DEFINE_CURVE'
 - '*DEFINE_TABLE'
 - '*PART'
-notes: ''

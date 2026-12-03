@@ -1,69 +1,97 @@
 keyword: '*MAT_ARRUDA_BOYCE_RUBBER'
 category: MAT
-pages:
-- 876
-- 878
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
-    desc: Mass density K Bulk modulus G Shear modulus N Number of statistical links
+    position: 10
+    default: none
+    desc: Mass density.
   - name: K
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Bulk modulus.
   - name: G
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Shear modulus.
   - name: N
-    type: F
+    type: I
     width: 10
+    position: 40
+    default: none
+    desc: Number of statistical links.
 - card: '2'
   fields:
   - name: LCID
-    type: F
+    type: F/I
     width: 10
-    desc: Optional load curve ID of relaxation curve if constants Gi and βi
+    position: 0
+    default: '0'
+    desc: 'Optional load curve ID of relaxation curve.
+
+      Constants beta-i are determined via a least squares fit. This model ignores the constant stress.'
+    link: '*DEFINE_CURVE'
   - name: TRAMP
     type: F
     width: 10
-    desc: Optional ramp time for loading
+    position: 10
+    default: none
+    desc: Optional ramp time for loading.
   - name: NT
     type: F
     width: 10
-    desc: Number of Prony series terms in optional fit. If zero, the default is 6. Currently, the maximum number is 6. Values
-      less than 6, possibly 3-5 are recommended, since each term used adds significantly to the cost. Caution should be exercised
-      when taking the results from the fit. Always check the results of the fit in the output file. Preferably, all generated
-      coefficients should be positive. Negative values may lead to unstable results. Once a satisfactory fit has been achieved,
-      it is recommended that the coefficients which are written into the output file be input in future runs. Gi Optional
-      shear relaxation modulus for the ith term. BETAi Optional decay constant if ith term.
+    position: 20
+    default: '6'
+    desc: Number of Prony series terms in optional fit. Currently, the maximum number is 6. Values less
+      than 6, possibly 3-5 are recommended, since each term used adds significantly to the cost. Default
+      is set to 6. Caution should be exercised when taking the results from the fit. Always check the
+      results of the fit in the output file. Preferably, all generated coefficients should be positive.
+      Negative values may lead to unstable results. Once a satisfactory fit has been achieved it is recommended
+      that the coefficients which are written into the output file be input in future runs.
 - card: '3'
   fields:
-  - name: Gi
+  - name: GI
     type: F
     width: 10
-  - name: BETAi
+    position: 0
+    default: none
+    desc: Optional shear relaxation modulus for the i'th term. Define up to six cards
+  - name: BETAI
     type: F
     width: 10
-remarks: 'Rubber is generally considered to be fully incompressible since the bulk modulus greatly exceeds the shear modulus
-  in magnitude. To model the rubber as an unconstrained material a hydrostatic work term, WH(J), is included in the strain
-  energy functional which is function of the relative volume, J, [Ogden 1984]: W(J1, J2, J) = nkθ[1 2 (J1 −3) + 1 20N(J1 2
-  −9) + 11 1050N2 (J1 3 −27)] + nkθ[ 19 7000N3 (J1 4 −81) + 519 673750N4 (J1 5 −243)] + WH(J) , where the hydrostatic work
-  term is in terms of the bulk modulus, K, and the third invariant, J, as: WH(J) = K 2 (J−1)2 Rate effects are taken into
-  account through linear viscoelasticity by a convolution integral of the form: σij= ∫gijkl(t−τ) ∂εkl ∂τ t 0 dτ , or in terms
-  of the second Piola-Kirchhoff stress, Sij, and Green''s strain tensor, Eij, Sij= ∫Gijkl t 0 (t−τ) ∂Ekl ∂τdτ , where gijkl(t−τ)
-  and Gijkl(t−τ) are the relaxation functions for the different stress measures. This stress is added to the stress tensor
-  determined from the strain energy functional. If we wish to include only simple rate effects, the relaxation function is
-  represented by up to six terms from the Prony series: g(t) = α0 + ∑αme−βmt N m=1 given by, g(t) = ∑Gie−βit n i=1 . This
-  model is effectively a Maxwell fluid which consists of a dampers and springs in series. We characterize this in the input
-  by shear moduli, Gi, and decay constants, βi. The viscoelastic behavior is optional and an arbitrary number of terms may
-  be used.'
+    position: 10
+    default: none
+    desc: 'Optional decay constant for the i''th term. '
+remarks: 'Rubber is generally considered to be fully incompressible since the bulk modulus greatly exceeds
+  the shear modulus in magnitude. To model the rubber as an unconstrained material a hydrostatic work
+  term, WH(J), is included in the strain energy functional which is function of the relative volume, J,
+  [Ogden 1984]: W(J1, J2, J) = nkθ[1 2 (J1 −3) + 1 20N(J1 2 −9) + 11 1050N2 (J1 3 −27)] + nkθ[ 19 7000N3
+  (J1 4 −81) + 519 673750N4 (J1 5 −243)] + WH(J) , where the hydrostatic work term is in terms of the
+  bulk modulus, K, and the third invariant, J, as: WH(J) = K 2 (J−1)2 Rate effects are taken into account
+  through linear viscoelasticity by a convolution integral of the form: σij= ∫gijkl(t−τ) ∂εkl ∂τ t 0 dτ
+  , or in terms of the second Piola-Kirchhoff stress, Sij, and Green''s strain tensor, Eij, Sij= ∫Gijkl
+  t 0 (t−τ) ∂Ekl ∂τdτ , where gijkl(t−τ) and Gijkl(t−τ) are the relaxation functions for the different
+  stress measures. This stress is added to the stress tensor determined from the strain energy functional.
+  If we wish to include only simple rate effects, the relaxation function is represented by up to six
+  terms from the Prony series: g(t) = α0 + ∑αme−βmt N m=1 given by, g(t) = ∑Gie−βit n i=1 . This model
+  is effectively a Maxwell fluid which consists of a dampers and springs in series. We characterize this
+  in the input by shear moduli, Gi, and decay constants, βi. The viscoelastic behavior is optional and
+  an arbitrary number of terms may be used.'
 related:
+- '*DEFINE_CURVE'
 - '*PART'
-notes: ''

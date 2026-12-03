@@ -1,167 +1,262 @@
 keyword: '*MAT_280'
 category: MAT
-pages:
-- 1763
-- 1769
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A8
+    type: I
     width: 10
-    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+    position: 0
+    default: none
+    desc: Material identification. A unique number or label must be specified.
   - name: RO
     type: F
     width: 10
-    desc: Mass density, ρ E Young's modulus, E
+    position: 10
+    default: none
+    desc: the material density.
   - name: E
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Young's modulus.
   - name: PR
     type: F
     width: 10
-    desc: Poisson's ratio, ν
+    position: 30
+    default: none
+    desc: Poisson's ratio.
+  - name: '-'
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: .
+  - name: '-'
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: .
   - name: IMOD
     type: F
     width: 10
-    desc: 'Flag to choose degradation procedure when critical stress is reached: EQ.0.0: softening in NCYCR load steps. Define
-      SFSTI, SFSTR, and NCYCR (default). EQ.1.0: damage model for softening. Define ILAW, AT, BT, AC, and BC.'
+    position: 60
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    - '2.0'
+    - '10.0'
+    - '11.0'
+    - '12.0'
+    desc: "Flag to choose degradation procedure, when critical stress is reached.\nEQ.0.0:\tSoftening
+      in NCYCR load steps. Define SFSTI, SFSTR, and NCYCR (default).\nEQ.1.0:\tDamage model for softening.
+      Define ILAW, AT, BT, AC, and BC.\nEQ.2.0 : Drucker - Prager\nEQ.10.0 : Rankine with modified compressive
+      failure\nEQ.11.0 : Mohr - Coulomb with modified compressive failure\nEQ.12.0 : Drucker - Prager
+      with modified compressive failure"
   - name: ILAW
     type: F
     width: 10
-    desc: 'Flag to choose damage evolution law if IMOD = 1.0 (see Remark 5): EQ.0.0: same damage evolution for tensile and
-      compressive failure (default) EQ.1.0: different damage evolution for tensile failure and compressive failure.'
+    position: 70
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: "Flag to choose damage evolution law if IMOD=1.0, see Remarks.\nEQ.0.0:\tSame damage evolution
+      for tensile and compressive failure (default).\nEQ.1.0:\tDifferent damage evolution for tensile
+      failure and compressive failure."
 - card: '2'
   fields:
   - name: FMOD
     type: F
     width: 10
-    desc: 'Flag to choose between failure criteria (see Remark 1): EQ.0.0: Rankine maximum stress (default) EQ.1.0: Mohr-Coulomb
-      EQ.2.0: Drucker-Prager'
+    position: 0
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    - '2.0'
+    desc: "Flag to choose between failure criteria, see Remarks.\n\tEQ.0.0: Rankine maximum stress (default),\n\tEQ.1.0:
+      Mohr-Coulomb,\n\tEQ.2.0: Drucker-Prager."
   - name: FT
     type: F
     width: 10
-    desc: Tensile strength, ft.
+    position: 10
+    default: none
+    desc: "GT.0.0:\tconstant value\nLT.0.0:\tload curve ID = |FT| , which defines tensile strength as
+      a function of effective strain rate(RFILTF is recommended).If used with FTSCL>0, |FT| defines a
+      curve for tensile strength vs. strain rate and FTSCL scales the strength values from that curve
+      as long as the material is intact. If cracked, neighbors get non-scaled values from that curve.
+      RATENL is set to zero in that case."
   - name: FC
     type: F
     width: 10
-    desc: Compressive strength, fc.
+    position: 20
+    default: none
+    desc: Compressive strength.
   - name: AT
     type: F
     width: 10
-    desc: Tensile damage evolution parameter αt. Can be interpreted as the residual load carrying capacity ratio for tensile
-      failure ranging from 0 to 1.
+    position: 30
+    default: none
+    desc: Tensile damage evolution parameter α_t. Can be interpreted as the residual load carrying capacity
+      ratio for tensile failure ranging from 0 to 1..
   - name: BT
-    type: F
+    type: I
     width: 10
-    desc: Tensile damage evolution parameter, βt. It controls the softening velocity for tensile failure.
+    position: 40
+    default: none
+    desc: Tensile damage evolution parameter β_t. It controls the softening velocity for tensile failure.
   - name: AC
-    type: F
+    type: I
     width: 10
-    desc: Compressive damage evolution parameter, αc. Can be interpreted as the residual load carrying capacity ratio for
-      compressive failure ranging from 0 to 1.
+    position: 50
+    default: none
+    desc: Compressive damage evolution parameter α_t. Can be interpreted as the residual load carrying
+      capacity ratio for compressive failure ranging from 0 to 1.
   - name: BC
     type: F
     width: 10
-    desc: Compressive damage evolution parameter βc. It controls the softening velocity for compressive failure.
+    position: 60
+    default: none
+    desc: Compressive damage evolution parameter β_t. It controls the softening velocity for compressive
+      failure.
   - name: FTSCL
     type: F
     width: 10
-    desc: 'Scale factor for the tensile strength (default = 1.0): FTmod = FTSCL × FT If RATENL = 0.0 (see Card 4), then the
-      tensile strength drops to its original value, FT, as soon as the first crack happens in the associated part. In this
-      case, FTSCL > 1.0 can be helpful to model high force peaks in impact events.'
+    position: 70
+    default: '1.0'
+    desc: "Scale factor for the tensile strength: FTmod = FTSCL * FT. \nAs soon as the first crack happens
+      in the associated part, tensile strength drops to its original value, FT.\n Default value is 1.0,
+      values >1.0 can be helpful to grasp high force peaks in impact events."
 - card: '3'
   fields:
   - name: SFSTI
     type: F
     width: 10
-    desc: Scale factor for stiffness after failure. For example, SFSTI = 0.001 means that stiffness is reduced to 0.1% of
-      the elastic stiffness at failure.
+    position: 0
+    default: none
+    desc: "Scale factor for stiffness in case of failure, e.g. SFSTI = 0.1 means\n\tthat stiffness is
+      reduced to 10% of the stiffness at failure."
   - name: SFSTR
     type: F
     width: 10
-    desc: Scale factor for stress in case of failure. For example, SFSTR = 0.01 means that stress is reduced to 1% of the
-      failure stress at failure.
+    position: 10
+    default: none
+    desc: "Scale factor for stress in case of failure, e.g. SFSTR = 0.1 means that\n\tstress is reduced
+      to 10% of the stress at failure."
   - name: CRIN
     type: F
     width: 10
+    position: 20
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: "Flag for crack strain initialization\n\tEQ.0.0: initial crack strain is strain at failure (default),\n\tEQ.1.0:
+      initial crack strain is zero."
   - name: ECRCL
     type: F
     width: 10
-    desc: Crack strain necessary to reactivate certain stress components after crack closure
+    position: 30
+    default: none
+    desc: "Crack strain necessary to reactivate certain stress components after\tcrack closure.."
   - name: NCYCR
     type: F
     width: 10
-    desc: Number of cycles in which the stress is reduced to SFSTR × failure stress
+    position: 40
+    default: none
+    desc: Number of cycles in which the stress is reduced to SFSTR*failure stress.
   - name: NIPF
     type: F
     width: 10
-    desc: Number of failed through thickness integration points needed to fail all through thickness integration points for
-      IMOD = 0
+    position: 50
+    default: none
+    desc: Number of failed through thickness integration points to fail all through thickness integration
+      points.
 - card: '4'
   fields:
   - name: EPSCR
     type: F
     width: 10
-    desc: 'Critical value to trigger element deletion. This can be useful to get rid of highly distorted elements. GT.0.0:
-      EPSCR is effective critical strain. LT.0.0: |EPSCR| is critical crack opening displacement.'
+    position: 0
+    default: none
+    desc: Effective critical strain to trigger element deletion. This can be useful to get rid of highly
+      distorted elements.
   - name: ENGCRT
     type: F
     width: 10
+    position: 10
+    default: none
     desc: Critical energy for nonlocal failure criterion; see Remark 6.
   - name: RADCRT
     type: F
     width: 10
+    position: 20
+    default: none
     desc: Critical radius for nonlocal failure criterion; see Remark 6.
   - name: RATENL
     type: F
     width: 10
-    desc: Quasi-static strain rate threshold variable which activates a nonlocal, strain rate dependent tensile strength adaption;
-      see Remark 7.
+    position: 30
+    default: none
+    desc: Quasi-static strain rate threshold variable which activates a nonlocal, strain rate dependent
+      tensile strength adaption; see Remark 7.
   - name: RFILTF
     type: F
     width: 10
-    desc: Smoothing factor on the effective strain rate for the evaluation of the current tensile strength if RATENL > 0.0;
-      see Remark 7. ε̇n avg = RFILTF × ε̇n−1 avg + (1 −RFILTF) × ε̇n
-remarks: '1. Plane Stress Failure Criteria. The underlying material behavior before failure is isotropic, small strain linear
-  elasticity with Young''s modulus, E, and Poisson''s ratio, ν. Asymmetric (tension-compression dependent) failure happens
-  as soon as one of the following plane stress failure criteria is violated. a) Rankine Maximum Stress. For FMOD = 0, a maximum
-  stress criterion (Rankine) is used where principal stresses, σ1 and σ2, are bound by tensile strength, ft, and compressive
-  strength, fc, as follows: −fc< {σ1, σ2} < ft b) Mohr-Coulomb. With FMOD = 1, the Mohr-Coulomb criterion with expressions
-  in four different categories is used: σ1 > 0 and σ2 > 0: max (σ1 ft , σ2 ft ) < 1 σ1 < 0 and σ2 < 0: max (−σ1 fc , −σ2 fc
-  ) < 1 σ1 > 0 and σ2 < 0: σ1 ft −σ2 fc < 1 σ1 < 0 and σ2 > 0: −σ1 fc + σ2 ft < 1 c) Drucker-Prager. For FMOD = 2, the plane
-  stress Drucker-Prager criterion is given by: 1 2fc [(fc ft −1) (σ1 + σ2) + (fc ft + 1) √σ1 2 + σ2 2 −σ1σ2] < 1 2. Crack
-  Formation. As soon as failure happens in the tensile regime, a crack occurs perpendicular to the maximum principal stress
-  direction. That means a crack coordinate system is set up and stored, defined by a relative angle with respect to the element
-  coordinate system. Appropriate stress and stiffness tensor components (e.g. normal to the crack) are reduced according to
-  SFSTR and SFSTI if IMOD = 0. The stress reduction takes place in a period of NCYCR time step cycles. For IMOD = 1.0 the
-  stress and stiffness tensor are reduced by a damage model (see Remark 5). A second crack orthogonal to the first crack is
-  possible which can open and close independently from the first one, further reducing the element stiffness. 3. Crack Closure.
-  To deal with crack closure, the current strain in principal stress direction is stored as initial crack strain (ICRIN =
-  0, default) or the initial crack strain is set to zero (ICRIN = 1). After failure, the crack strain is tracked, so that
-  later crack closure will be detected. If that is the case, appropriate stress and stiffness tensor components (e.g. compressive)
-  are reactivated so that e.g. under pressure a load could be carried and cause a nonzero stress perpendicular to the crack.
-  4. Number of Failed Integration Points. If the critical number of failed integration points (NIPF) in one element is reached,
-  all integration points over the element thickness fail as well. The default value of NIPF=1 resembles the fact, that a crack
-  in a glass plate immediately runs through the thickness. 5. Damage Model. Starting with the release of LS-DYNA version R10,
-  a damage model for stress and stiffness softening can be activated with IMOD = 1. The corresponding evolution law for ILAW
-  = 0 is given by: D= ⎩{⎨ {⎧ 0 for κ≤κ0 1 −κ0 κ(1 −αt,c+ αt,ce−βt,c(κ−κ0)) otherwise meaning tensile and compressive failure
-  are treated in the same fashion. However, with ILAW = 1 the damage evolution for tensile failure is given by: D= ⎩{⎨ {⎧
-  0 for κ≤κ0 1 −κ0 κ(1 −αt+ αte−βt(κ−κ0)) otherwise while damage for compressive failure evolves as (more delayed stress reduction):
-  D= ⎩{⎨ {⎧ 0 for κ≤κ0 1 −κ0 κ(1 −αc) −αce−βc(κ−κ0) otherwise 6. Nonlocal Failure. A nonlocal failure criterion which is mainly
-  intended for windshield impact can be defined using ENGCRT and RADCRT. The same procedure is used as in *MAT_ADD_EROSION;
-  see Remark 1i there. 7. Strain Rate Dependent, Nonlocal Failure Stress. If RATENL > 0.0, all elements in the appropriate
-  part are initialized with a tensile strength of FTSCL × FT. If one integration point in an element fails, then the tensile
-  strength in the neighboring elements is set to FT ̃ where FT ̃ = ⎩{{{{{{{{{{⎨ {{{{{{{{{{⎧ FT if ε̇avg ≤RATENL FT + (FTSCL
-  × FT −FT) ln ( ε̇smooth RATENL) ln( ε̇max RATENL) if RATENL < ε̇avg < ε̇max FTSCL × FT if ε̇avg > ε̇max 8. History Variables.
-  This material has the following additional history variables that can be output to the d3plot file. History Variable # Description
-  1 Crack flag: EQ.0: no crack EQ.1: one crack EQ.2: two cracks EQ.-1: failed under compression 2 Direction of 1st principle
-  stress as angle in radians with respect to the element direction. The shell normal defines the positive angle direction.
-  The 1st crack direction is perpendicular to the direction of 1st principle stress. History Variable # Description 3 Angle
-  in radians that defines the orthogonal to the 2nd crack direction (with respect to the element direction). 4 Failure criterion
-  value, see Remark 1 7 Current tensile strength value'
+    position: 40
+    default: none
+    desc: Smoothing factor on the effective strain rate for the evaluation of the current tensile strength
+      if RATENL > 0.0; see Remark 7.
+remarks: '1. Plane Stress Failure Criteria. The underlying material behavior before failure is isotropic,
+  small strain linear elasticity with Young''s modulus, E, and Poisson''s ratio, ν. Asymmetric (tension-compression
+  dependent) failure happens as soon as one of the following plane stress failure criteria is violated.
+  a) Rankine Maximum Stress. For FMOD = 0, a maximum stress criterion (Rankine) is used where principal
+  stresses, σ1 and σ2, are bound by tensile strength, ft, and compressive strength, fc, as follows: −fc<
+  {σ1, σ2} < ft b) Mohr-Coulomb. With FMOD = 1, the Mohr-Coulomb criterion with expressions in four different
+  categories is used: σ1 > 0 and σ2 > 0: max (σ1 ft , σ2 ft ) < 1 σ1 < 0 and σ2 < 0: max (−σ1 fc , −σ2
+  fc ) < 1 σ1 > 0 and σ2 < 0: σ1 ft −σ2 fc < 1 σ1 < 0 and σ2 > 0: −σ1 fc + σ2 ft < 1 c) Drucker-Prager.
+  For FMOD = 2, the plane stress Drucker-Prager criterion is given by: 1 2fc [(fc ft −1) (σ1 + σ2) + (fc
+  ft + 1) √σ1 2 + σ2 2 −σ1σ2] < 1 2. Crack Formation. As soon as failure happens in the tensile regime,
+  a crack occurs perpendicular to the maximum principal stress direction. That means a crack coordinate
+  system is set up and stored, defined by a relative angle with respect to the element coordinate system.
+  Appropriate stress and stiffness tensor components (e.g. normal to the crack) are reduced according
+  to SFSTR and SFSTI if IMOD = 0. The stress reduction takes place in a period of NCYCR time step cycles.
+  For IMOD = 1.0 the stress and stiffness tensor are reduced by a damage model (see Remark 5). A second
+  crack orthogonal to the first crack is possible which can open and close independently from the first
+  one, further reducing the element stiffness. 3. Crack Closure. To deal with crack closure, the current
+  strain in principal stress direction is stored as initial crack strain (ICRIN = 0, default) or the initial
+  crack strain is set to zero (ICRIN = 1). After failure, the crack strain is tracked, so that later crack
+  closure will be detected. If that is the case, appropriate stress and stiffness tensor components (e.g.
+  compressive) are reactivated so that e.g. under pressure a load could be carried and cause a nonzero
+  stress perpendicular to the crack. 4. Number of Failed Integration Points. If the critical number of
+  failed integration points (NIPF) in one element is reached, all integration points over the element
+  thickness fail as well. The default value of NIPF=1 resembles the fact, that a crack in a glass plate
+  immediately runs through the thickness. 5. Damage Model. Starting with the release of LS-DYNA version
+  R10, a damage model for stress and stiffness softening can be activated with IMOD = 1. The corresponding
+  evolution law for ILAW = 0 is given by: D= ⎩{⎨ {⎧ 0 for κ≤κ0 1 −κ0 κ(1 −αt,c+ αt,ce−βt,c(κ−κ0)) otherwise
+  meaning tensile and compressive failure are treated in the same fashion. However, with ILAW = 1 the
+  damage evolution for tensile failure is given by: D= ⎩{⎨ {⎧ 0 for κ≤κ0 1 −κ0 κ(1 −αt+ αte−βt(κ−κ0))
+  otherwise while damage for compressive failure evolves as (more delayed stress reduction): D= ⎩{⎨ {⎧
+  0 for κ≤κ0 1 −κ0 κ(1 −αc) −αce−βc(κ−κ0) otherwise 6. Nonlocal Failure. A nonlocal failure criterion
+  which is mainly intended for windshield impact can be defined using ENGCRT and RADCRT. The same procedure
+  is used as in *MAT_ADD_EROSION; see Remark 1i there. 7. Strain Rate Dependent, Nonlocal Failure Stress.
+  If RATENL > 0.0, all elements in the appropriate part are initialized with a tensile strength of FTSCL
+  × FT. If one integration point in an element fails, then the tensile strength in the neighboring elements
+  is set to FT ̃ where FT ̃ = ⎩{{{{{{{{{{⎨ {{{{{{{{{{⎧ FT if ε̇avg ≤RATENL FT + (FTSCL × FT −FT) ln (
+  ε̇smooth RATENL) ln( ε̇max RATENL) if RATENL < ε̇avg < ε̇max FTSCL × FT if ε̇avg > ε̇max 8. History
+  Variables. This material has the following additional history variables that can be output to the d3plot
+  file. History Variable # Description 1 Crack flag: EQ.0: no crack EQ.1: one crack EQ.2: two cracks EQ.-1:
+  failed under compression 2 Direction of 1st principle stress as angle in radians with respect to the
+  element direction. The shell normal defines the positive angle direction. The 1st crack direction is
+  perpendicular to the direction of 1st principle stress. History Variable # Description 3 Angle in radians
+  that defines the orthogonal to the 2nd crack direction (with respect to the element direction). 4 Failure
+  criterion value, see Remark 1 7 Current tensile strength value'
 related:
 - '*MAT_ADD_EROSION'
 - '*MAT_GLASS'
-notes: ''

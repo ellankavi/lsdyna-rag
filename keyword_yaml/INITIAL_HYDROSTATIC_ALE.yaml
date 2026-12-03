@@ -1,73 +1,95 @@
 keyword: '*INITIAL_HYDROSTATIC_ALE'
 category: INITIAL
-pages:
-- 2573
-- 2575
-purpose: When an ALE model contains one or more regular (not reservoir-type) ALE parts (ELFORM = 11 and AET = 0), this command
-  may be used to initialize the hydrostatic pressure field in the regular ALE domain due to gravity. The *LOAD_- BODY_(OPTION)
-  keyword must be defined.
+source: pydyna+manual
+purpose: When an ALE model contains one or more regular (not reservoir-type) ALE parts (ELFORM = 11 and
+  AET = 0), this command may be used to initialize the hydrostatic pressure field in the regular ALE domain
+  due to gravity. The *LOAD_- BODY_(OPTION) keyword must be defined.
 cards:
 - card: '1'
   fields:
   - name: ALESID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: ALESID is a set ID defining the ALE domain/mesh whose hydrostatic pressure field due to gravity is being initialized
-      by this keyword. See Remark 2 and 4.
+    desc: Set ID.
   - name: STYPE
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'ALESID set type. See Remark 4. EQ.0: Part set ID (PSID), EQ.1: Part ID (PID), EQ.2: Solid set ID (SSID).'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Set type for the SID above:  EQ.0:  SID is a part set ID ; EQ.1:  SID is a part ID.
+
+      EQ.2: Solid set ID (SSID).'
   - name: VECID
     type: I
     width: 10
+    position: 20
     default: none
-    desc: Vector ID of a vector defining the direction of gravity.
+    desc: A vector ID defining the direction of gravitational acceleration.
+    link: '*DEFINE_VECTOR'
   - name: GRAV
     type: F
     width: 10
-    default: '0.0'
-    desc: Magnitude of the Gravitational acceleration. For example, in metric units the value is usually set to 9.80665 m/s2.
+    position: 30
+    default: none
+    desc: Magnitude of the gravitational acceleration.
   - name: PBASE
     type: F
     width: 10
-    default: '0.0'
-    desc: Nominal or reference pressure at the top surface of all fluid layers. By convention, the gravity direction points
-      from the top layer to the bottom layer. Each fluid layer must be represented by an ALE multi-material group ID (AMMGID
-      or MMG). See Remark 1.
+    position: 40
+    default: '0'
+    desc: The "base" pressure of each fluid layer.  This is the ambient pressure at the top of each ALE
+      material (fluid) layer to be initialized.  Each layer must be represented by one ALE multi-material
+      group ID (AMMG).
+  - name: '-'
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: unused
 - card: '2'
   fields:
   - name: NID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Node ID defining the top of an ALE fluid (AMMG) layer.
+    desc: Node ID defining the top location of a material/fluid layer.
+    link: '*NODE'
   - name: MMGBLO
     type: I
     width: 10
+    position: 10
     default: none
-    desc: AMMG ID of the fluid layer immediately below this NID. Each node is defined in association with one AMMG layer below
-      it. See Remark 3.
-remarks: '1. Pressure in Multi-Layer Fluids. For models using multi-layer ALE Fluids the pressure at the top surface of the
-  top fluid layer is set to PBASE and the hydrostatic pressure is computed as following P= Pbase + ∑ρighi Nlayers i=1 . 2.
-  Limitations on Element Formulation. This keyword applies only to the regular ALE parts with ELFORM = 11 and AET = 0 on the
-  *SECTION_SOLID and *SECTION_ALE2D cards (not reservoir-type). This keyword cannot be used to initialize reservoir-type ALE
-  parts (AET = 4). Also, ramping functions are not supported, so the loading is done in one step at t= 0. For initializing
-  reservoir-type ALE domain, please review the *ALE_AMBIENT_HYDROSTA- TIC keyword. 3. Limitation on EOS Model. The keyword
-  only supports *EOS_GRUNEISEN and *EOS_LINEAR_POLYNOMIAL, but only in the following two cases: c3 = c4 = c5 = c6 = 0, E0
-  = 0 c4 = c5 > 0, c1 = c2 = c3 = c6 = 0, V0 = 0. 4. Structured ALE usage. When used with structured ALE, the PART and PART
-  set options might not make too much sense. This is because all elements inside a structured ALE mesh are assigned to one
-  single PART ID. If we want to prescribe initial hydrostatic pressure for all the elements inside the structured mesh, we
-  can certainly use that PART ID. But if we only want to do that to some elements, we must generate a solid set which contains
-  those structured ALE elements. This is done by using the *SET_SOLID_GENERAL keyword with SALECPT option and STYPE = 2 (solid
-  element set ID) on this keyword. Example: Model Summary: Consider a model consisting of 2 ALE parts, air on top of water.
-  H1 = AMMG1 = Air part above. H2 = AMMG2 = Water part below. $...|....1....|....2....|....3....|....4....|....5....|....6....|....7....|....8
-  $ (non-ambient) ALE materials (fluids) listed from top to bottom: $ $ NID AT TOP OF A LAYER SURFACE ALE MATERIAL LAYER BELOW
-  THIS NODE $ TOP OF 1st LAYER -------> 1722 ---------------------------------------- $ Air above = PID 1 = H1 = AMMG1 (AET=0)
-  $ TOP OF 2nd LAYER -------> 1712 ---------------------------------------- $ Water below = PID 2 = H2 = AMMG2 (AET=0) $ BOTTOM
-  ----------------------------------------------------------------------- $...|....1....|....2....|....3....|....4....|....5....|....6....|....7....|....8'
+    desc: AMMG ID of the fluid layer immediately below this NID. Each node is defined in association with
+      one AMMG layer below it. See Remark 3.  In case of S-ALE, AMMG name (AMMGNM) could be also used
+      in place of AMMGID.
+remarks: '1. Pressure in Multi-Layer Fluids. For models using multi-layer ALE Fluids the pressure at the
+  top surface of the top fluid layer is set to PBASE and the hydrostatic pressure is computed as following
+  P= Pbase + ∑ρighi Nlayers i=1 . 2. Limitations on Element Formulation. This keyword applies only to
+  the regular ALE parts with ELFORM = 11 and AET = 0 on the *SECTION_SOLID and *SECTION_ALE2D cards (not
+  reservoir-type). This keyword cannot be used to initialize reservoir-type ALE parts (AET = 4). Also,
+  ramping functions are not supported, so the loading is done in one step at t= 0. For initializing reservoir-type
+  ALE domain, please review the *ALE_AMBIENT_HYDROSTA- TIC keyword. 3. Limitation on EOS Model. The keyword
+  only supports *EOS_GRUNEISEN and *EOS_LINEAR_POLYNOMIAL, but only in the following two cases: c3 = c4
+  = c5 = c6 = 0, E0 = 0 c4 = c5 > 0, c1 = c2 = c3 = c6 = 0, V0 = 0. 4. Structured ALE usage. When used
+  with structured ALE, the PART and PART set options might not make too much sense. This is because all
+  elements inside a structured ALE mesh are assigned to one single PART ID. If we want to prescribe initial
+  hydrostatic pressure for all the elements inside the structured mesh, we can certainly use that PART
+  ID. But if we only want to do that to some elements, we must generate a solid set which contains those
+  structured ALE elements. This is done by using the *SET_SOLID_GENERAL keyword with SALECPT option and
+  STYPE = 2 (solid element set ID) on this keyword. Example: Model Summary: Consider a model consisting
+  of 2 ALE parts, air on top of water. H1 = AMMG1 = Air part above. H2 = AMMG2 = Water part below. $...|....1....|....2....|....3....|....4....|....5....|....6....|....7....|....8
+  $ (non-ambient) ALE materials (fluids) listed from top to bottom: $ $ NID AT TOP OF A LAYER SURFACE
+  ALE MATERIAL LAYER BELOW THIS NODE $ TOP OF 1st LAYER -------> 1722 ----------------------------------------
+  $ Air above = PID 1 = H1 = AMMG1 (AET=0) $ TOP OF 2nd LAYER -------> 1712 ----------------------------------------
+  $ Water below = PID 2 = H2 = AMMG2 (AET=0) $ BOTTOM -----------------------------------------------------------------------
+  $...|....1....|....2....|....3....|....4....|....5....|....6....|....7....|....8'
 related:
 - '*ALE_AMBIENT_HYDROSTA'
 - '*ALE_MULTI'
@@ -76,8 +98,8 @@ related:
 - '*EOS_GRUNEISEN'
 - '*EOS_LINEAR_POLYNOMIAL'
 - '*LOAD_BODY_Y'
+- '*NODE'
 - '*SECTION_ALE2D'
 - '*SECTION_SOLID'
 - '*SET_PART_LIST'
 - '*SET_SOLID_GENERAL'
-notes: ''

@@ -1,27 +1,26 @@
 keyword: '*CONTROL_MPP_DECOMPOSITION_FILE'
 category: CONTROL
-pages:
-- 1543
-- 1543
-purpose: 'Allow for pre-decomposition and a subsequent run or runs without having to do the decomposition. OPTION specifies
-  the action type. The following options are accepted: <BLANK> READ WRITE When the keyword option READ is used, LS-DYNA expects
-  you to have placed the predecomposition file in the working directory. The job will be terminated if the file is not there.
-  When WRITE is used, LS-DYNA will create the file. The job will be terminated if the pre-decomposition file is in the working
-  directory.'
+source: pydyna+manual
+purpose: 'Allow for pre-decomposition and a subsequent run or runs without having to do the decomposition.
+  OPTION specifies the action type. The following options are accepted: <BLANK> READ WRITE When the keyword
+  option READ is used, LS-DYNA expects you to have placed the predecomposition file in the working directory.
+  The job will be terminated if the file is not there. When WRITE is used, LS-DYNA will create the file.
+  The job will be terminated if the pre-decomposition file is in the working directory.'
 cards:
 - card: '1'
   fields:
-  - name: NAME
-    type: A80
-    width: 10
+  - name: FILENAME
+    type: A
+    width: 80
+    position: 0
     default: none
-    desc: Name of a file containing (or to contain) a decomposition record.
-remarks: 'If the indicated file does not exist, it is created with a copy of the decomposition information from this run.
-  If the file exists, it is read and the decomposition steps can be skipped. The original run that created the file must be
-  for a number of processors that is a multiple of the number of processors currently being used. Thus, a problem can be decomposed
-  once for, say, 48 processors. Subsequent runs are then possible on any number that divides 48: 1, 2, 3, 4, 6, etc. Since
-  the decomposition phase generally requires more memory than execution, this allows large models to be decomposed on one
-  system and run on another (provided the systems have compatible binary formats).'
+    desc: Name of a file containing (or to contain ) a decomposition record.
+remarks: 'If the indicated file does not exist, it is created with a copy of the decomposition information
+  from this run. If the file exists, it is read and the decomposition steps can be skipped. The original
+  run that created the file must be for a number of processors that is a multiple of the number of processors
+  currently being used. Thus, a problem can be decomposed once for, say, 48 processors. Subsequent runs
+  are then possible on any number that divides 48: 1, 2, 3, 4, 6, etc. Since the decomposition phase generally
+  requires more memory than execution, this allows large models to be decomposed on one system and run
+  on another (provided the systems have compatible binary formats).'
 related:
 - '*CONTROL'
-notes: ''

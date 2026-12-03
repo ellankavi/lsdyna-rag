@@ -1,70 +1,94 @@
 keyword: '*MAT_131'
 category: MAT
-pages:
-- 891
-- 893
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
-    desc: Mass density E Young's modulus
+    position: 10
+    default: none
+    desc: Mass density.
   - name: E
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Young's modulus.
   - name: PR
     type: F
     width: 10
-    desc: Poisson's ratio
+    position: 30
+    default: none
+    desc: Poisson's ratio.
   - name: ISPL
     type: I
     width: 10
-    desc: 'Failure option: EQ.0: Maximum principal stress criterion EQ.5: Smeared crack model EQ.6: Damage model based on
-      modified von Mises strain'
-  - name: SIGF
+    position: 40
+    default: none
+    desc: 'Failure option:
+
+      EQ.0: Maximum principal stress criterion
+
+      EQ.5: Smeared crack model
+
+      EQ.6: Damage model based on modified von Mises strain'
+  - name: SIGY
     type: F
     width: 10
-    desc: Peak stress
+    position: 50
+    default: none
+    desc: Yield stress.
   - name: GK
     type: F
     width: 10
+    position: 60
+    default: none
     desc: Critical energy release rate
   - name: SR
     type: F
     width: 10
-    desc: Strength ratio
-remarks: The following documentation is taken nearly verbatim from the documentation of Lemmen and Meijer [2001]. Three methods
-  are offered to model progressive failure. The maximum principal stress criterion detects failure if the maximum (most tensile)
-  principal stress exceeds σmax. Upon failure, the material can no longer carry stress. The second failure model is the smeared
-  crack model with linear softening stress-strain using equivalent uniaxial strains. Failure is assumed to be perpendicular
-  to the principal strain directions. A rotational crack concept is employed in which the crack directions are related to
-  the current directions of principal strain. Therefore, crack directions may rotate in time. Principal stresses are expressed
-  as ⎝ ⎜⎛ σ1 σ2 σ3⎠ ⎟⎞= ⎣ ⎢⎢⎡E̅̅̅̅1 0 0 0 E̅̅̅̅2 0 0 0 E̅̅̅̅3⎦ ⎥⎥⎤ ⎝ ⎜⎜⎛ε̃1 ε̃2 ε̃3⎠ ⎟⎟⎞= ⎝ ⎜⎜⎜⎛E̅̅̅̅1ε̃1 E̅̅̅̅2ε̃2 E̅̅̅̅3ε̃3⎠
-  ⎟⎟⎟⎞ (131.1) with E̅̅̅̅1, E̅̅̅̅2 and E̅̅̅̅3 as secant stiffness in the terms that depend on internal variables. In the model
-  developed for DYCOSS it has been assumed that there is no interaction between the three directions in which case stresses
-  simply follow from σj(ε̃j) = ⎩{{{⎨ {{{⎧Eε̃j if 0 ≤ε̃j≤ε̃j,ini σ̅̅̅̅ (1 − ε̃j−ε̃j,ini ε̃j,ult −ε̃j,ini ) if ε̃j,ini < ε̃j≤ε̃j,ult
-  0 if ε̃j> ε̃j,ult (131.2) with σ̅̅̅̅ the ultimate stress, ε̃j,ini the damage threshold, and ε̃j,ult the ultimate strain
-  in jdirection. The damage threshold is defined as ε̃j,ini = σ̅̅̅̅ E . (131.3) The ultimate strain is obtained by relating
-  the crack growth energy and the dissipated energy ∫∫σ̅̅̅̅dε̃j,ultdV= GA (131.4) with G as the energy release rate, V as
-  the element volume and A as the area perpendicular to the principal strain direction. The one point elements in LS-DYNA
-  have a single integration point and the integral over the volume may be replaced by the volume. For linear softening it
-  follows ε̃j,ult = 2GA Vσ̅̅̅̅ . (131.5) The above formulation may be regarded as a damage equivalent to the maximum principle
-  stress criterion. The third model is a damage model represented by Brekelmans et. al [1991]. Here the Cauchy stress tensor,
-  σ, is expressed as σ= (1 −D)Eε (131.6) where D represents the current damage and the factor 1 −D is the reduction factor
-  caused by damage. The scalar damage variable is expressed as function of a so-called damage equivalent strain εd D= D(εd)
-  = 1 −εini(εult −εd) εd(εult −εini) , (131.7) where εd= k−1 2k(1 −2v) J1 + 1 2k √( k−1 1 −2vJ1) 2 + 6k (1 + v)2 J2 . (131.8)
-  Here the constant k represents the ratio of the strength in tension over the strength in compression k= σult ,tension σult,
-  compression , (131.9) J1 and J2 are the first and second invariant of the strain tensor representing the volumetric and
-  the deviatoric straining, respectively J1 = tr(ε) J2 = tr(ε⋅ε) −1 3 [tr(ε)]2 (131.10) If the compression and tension strength
-  are equal, the dependency on the volumetric strain vanishes in (131.8) and failure is shear dominated. If the compressive
-  strength is much larger than the strength in tension, k becomes small and the J1 terms in (131.8) dominate the behavior.
+    position: 70
+    default: none
+    desc: Strength ratio.
+remarks: The following documentation is taken nearly verbatim from the documentation of Lemmen and Meijer
+  [2001]. Three methods are offered to model progressive failure. The maximum principal stress criterion
+  detects failure if the maximum (most tensile) principal stress exceeds σmax. Upon failure, the material
+  can no longer carry stress. The second failure model is the smeared crack model with linear softening
+  stress-strain using equivalent uniaxial strains. Failure is assumed to be perpendicular to the principal
+  strain directions. A rotational crack concept is employed in which the crack directions are related
+  to the current directions of principal strain. Therefore, crack directions may rotate in time. Principal
+  stresses are expressed as ⎝ ⎜⎛ σ1 σ2 σ3⎠ ⎟⎞= ⎣ ⎢⎢⎡E̅̅̅̅1 0 0 0 E̅̅̅̅2 0 0 0 E̅̅̅̅3⎦ ⎥⎥⎤ ⎝ ⎜⎜⎛ε̃1 ε̃2
+  ε̃3⎠ ⎟⎟⎞= ⎝ ⎜⎜⎜⎛E̅̅̅̅1ε̃1 E̅̅̅̅2ε̃2 E̅̅̅̅3ε̃3⎠ ⎟⎟⎟⎞ (131.1) with E̅̅̅̅1, E̅̅̅̅2 and E̅̅̅̅3 as secant
+  stiffness in the terms that depend on internal variables. In the model developed for DYCOSS it has been
+  assumed that there is no interaction between the three directions in which case stresses simply follow
+  from σj(ε̃j) = ⎩{{{⎨ {{{⎧Eε̃j if 0 ≤ε̃j≤ε̃j,ini σ̅̅̅̅ (1 − ε̃j−ε̃j,ini ε̃j,ult −ε̃j,ini ) if ε̃j,ini
+  < ε̃j≤ε̃j,ult 0 if ε̃j> ε̃j,ult (131.2) with σ̅̅̅̅ the ultimate stress, ε̃j,ini the damage threshold,
+  and ε̃j,ult the ultimate strain in jdirection. The damage threshold is defined as ε̃j,ini = σ̅̅̅̅ E
+  . (131.3) The ultimate strain is obtained by relating the crack growth energy and the dissipated energy
+  ∫∫σ̅̅̅̅dε̃j,ultdV= GA (131.4) with G as the energy release rate, V as the element volume and A as the
+  area perpendicular to the principal strain direction. The one point elements in LS-DYNA have a single
+  integration point and the integral over the volume may be replaced by the volume. For linear softening
+  it follows ε̃j,ult = 2GA Vσ̅̅̅̅ . (131.5) The above formulation may be regarded as a damage equivalent
+  to the maximum principle stress criterion. The third model is a damage model represented by Brekelmans
+  et. al [1991]. Here the Cauchy stress tensor, σ, is expressed as σ= (1 −D)Eε (131.6) where D represents
+  the current damage and the factor 1 −D is the reduction factor caused by damage. The scalar damage variable
+  is expressed as function of a so-called damage equivalent strain εd D= D(εd) = 1 −εini(εult −εd) εd(εult
+  −εini) , (131.7) where εd= k−1 2k(1 −2v) J1 + 1 2k √( k−1 1 −2vJ1) 2 + 6k (1 + v)2 J2 . (131.8) Here
+  the constant k represents the ratio of the strength in tension over the strength in compression k= σult
+  ,tension σult, compression , (131.9) J1 and J2 are the first and second invariant of the strain tensor
+  representing the volumetric and the deviatoric straining, respectively J1 = tr(ε) J2 = tr(ε⋅ε) −1 3
+  [tr(ε)]2 (131.10) If the compression and tension strength are equal, the dependency on the volumetric
+  strain vanishes in (131.8) and failure is shear dominated. If the compressive strength is much larger
+  than the strength in tension, k becomes small and the J1 terms in (131.8) dominate the behavior.
 related:
 - '*MAT_ISOTROPIC_SMEARED_CRACK'
 - '*PART'
-notes: ''

@@ -1,8 +1,6 @@
 keyword: '*SENSOR_DEFINE_FORCE'
 category: SENSOR
-pages:
-- 3165
-- 3166
+source: pydyna+manual
 purpose: Define a force transducer type sensor.
 cards:
 - card: '1'
@@ -10,28 +8,57 @@ cards:
   - name: SENSID
     type: I
     width: 10
+    position: 0
+    default: none
     desc: Sensor ID.
   - name: FTYPE
     type: A
     width: 10
-    desc: Force type. See Table 38-3.
+    position: 10
+    default: AIRBAG
+    options:
+    - AIRBAG
+    - CONTACT
+    - CONTACT2D
+    - CPM
+    - JOINT
+    - JOINTSTIF
+    - PRESC-MOT
+    - RWALL
+    - SPC
+    - SPOTWELD
+    - XSECTION
+    desc: Force type.
   - name: TYPEID
     type: I
     width: 10
-    desc: (Enter ID defined in following KEYWORD commands)
+    position: 20
+    default: none
+    desc: ID defined in the associated KEYWORD command
   - name: VID
-    type: A/I
+    type: A
     width: 10
-    desc: 'Vector along which the forces is measured. EQ.X: x-direction in coordinate system CRD EQ.Y: y-direction in coordinate
-      system CRD EQ.Z: z-direction in coordinate system CRD EQ.M: force magnitude EQ.XMOMENT: x-direction moment for JOINT,
-      JOINTSTIF, PRESC-MOT or SPC EQ.YMOMENT: y-direction moment for JOINT, JOINTSTIF, PRESC-MOT or SPC EQ.ZMOMENT: z-direction
-      moment for JOINT, JOINTSTIF, PRESC-MOT or SPC EQ.MMOMENT: moment magnitude for JOINT, JOINTSTIF, PRESC-MOT or SPC VID∈{INT}:
-      vector ID n in coordinate system CRD'
+    position: 30
+    default: none
+    desc: "Vector along which the forces is measured.\nEQ.X:x-direction in coordinate system CRD.\nEQ.Y:y-direction
+      in coordinate system CRD.\nEQ.Z:z-direction in coordinate system CRD.\nEQ.XL:\tx-direction in the
+      local coordinate system, in JOINTSTIF only.\nEQ.YL:\ty - direction in the local coordinate system,
+      in JOINTSTIF only.\nEQ.ZL : z - direction in the local coordinate system, in JOINTSTIF only.\nEQ.M:
+      Force magnitude.\nEQ.XMOMENT:\tx-direction moment for JOINT.\nEQ.YMOMENT:\ty-direction moment for
+      JOINT.\nEQ.ZMOMENT:\tz-direction moment for JOINT.\nEQ.XLMOMENT:\tx-direction moment for the local
+      coordinate system, in JOINTSTIF only.\nEQ.YLMOMENT:\ty - direction moment for the local coordinate
+      system, in JOINTSTIF only.\nEQ.ZLMOMENT : z - direction moment for the local coordinate system,
+      in JOINTSTIF only.\nEQ.MMOMENT: Moment magnitude for JOINT, JOINTSTIF, PRESC-MOT or SPC.\nEQ.n:\t\tVector
+      ID n in coordinate system CRD."
+    link: '*DEFINE_COORDINATE_SYSTEM'
   - name: CRD
     type: I
     width: 10
-    desc: Optional coordinate system, defined by *DEFINE_COORDI- NATE_NODES, to which vector VID is attached. If blank, the
-      global coordinate system is assumed.
+    position: 40
+    default: none
+    desc: Coordinate system, defined by *DEFINE_COORDINATE_NODES, to which VECT is attached.
+    link: '*DEFINE_COORDINATE_SYSTEM'
+remarks: ''
 related:
 - '*AIRBAG_PARTICLE'
 - '*BOUNDARY_PRESCRIBED_MOTION'
@@ -41,5 +68,6 @@ related:
 - '*CONTACT_2D'
 - '*DATABASE_CROSS_SECTION'
 - '*DEFINE_COORDI'
+- '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
 - '*RIGIDWALL'
-notes: ''

@@ -1,83 +1,131 @@
 keyword: '*MAT_SOIL_CONCRETE'
 category: MAT
-pages:
-- 589
-- 592
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
-    desc: Mass density G Shear modulus K Bulk modulus
+    position: 10
+    default: none
+    desc: Mass density.
   - name: G
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Shear modulus.
   - name: K
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Bulk modulus.
   - name: LCPV
-    type: F
+    type: I
     width: 10
-    desc: Load curve ID for pressure as a function of volumetric strain. The pressure as a function of volumetric strain curve
-      is defined in compression only. The sign convention requires that both pressure and compressive strain be defined as
-      positive values where the compressive strain is taken as the negative value of the natural logarithm of the relative
-      volume.
+    position: 40
+    default: none
+    desc: 'Load curve ID for pressure versus volumetric strain. Defined in compression only. The sign
+      convention requires that both pressure and compressive strain be defined as positive values where
+      the compressive strain is taken as the negative value of the natural logrithm of the relative volume. '
+    link: '*DEFINE_CURVE'
   - name: LCYP
-    type: F
+    type: I
     width: 10
-    desc: 'Load curve ID for yield as a function of pressure: GT.0: von Mises stress as a function of pressure, LT.0: Second
-      stress invariant, J2, as a function of pressure. This curve must be defined.'
+    position: 50
+    default: none
+    desc: 'Load curve ID for yield versus pressure:
+
+      GT.0: von Mises stress versus pressure,
+
+      LT.0: Second stress invariant,J2 ,versus pressure. This curve must be defined.'
+    link: '*DEFINE_CURVE'
   - name: LCFP
-    type: F
+    type: I
     width: 10
-    desc: Load curve ID for plastic strain at which fracture begins as a
+    position: 60
+    default: '0'
+    desc: Load curve ID for plastic strain at which fracture begins versus pressure.  This load curve
+      ID must be defined if B>0.0.
+    link: '*DEFINE_CURVE'
   - name: LCRP
-    type: F
+    type: I
     width: 10
-    desc: Load curve ID for plastic strain at which residual strength is reached as a function of pressure. LCRP must be defined
-      if B > 0.0.
+    position: 70
+    default: '0'
+    desc: Load curve ID for plastic strain at which residual strength is reached versus pressure. This
+      load curve ID must be defined if B>0.0.
+    link: '*DEFINE_CURVE'
 - card: '2'
   fields:
   - name: PC
     type: F
     width: 10
+    position: 0
+    default: none
     desc: Pressure cutoff for tensile fracture
   - name: OUT
     type: F
     width: 10
-    desc: 'Output option for plastic strain in database: EQ.0: Volumetric plastic strain EQ.1: Deviatoric plastic strain B
-      Residual strength factor after cracking; see Figure M78-1.'
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Output option for plastic strain in database:
+
+      EQ.0: volumetric plastic strain (default),
+
+      EQ.1: deviatoric plastic strain.'
   - name: B
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Residual strength factor after cracking.
   - name: FAIL
     type: F
     width: 10
-    desc: 'Flag for failure: EQ.0: No failure EQ.1: When pressure reaches failure, pressure element is eroded. EQ.2: When
-      pressure reaches failure, pressure element loses its ability to carry tension.'
-remarks: 'Pressure is positive in compression. Volumetric strain is defined as the natural log of the relative volume and
-  is positive in compression where the relative volume, V, is the ratio of the current volume to the initial volume. The tabulated
-  data should be given in ε1 ε2 εp 1.0 b f Figure M78-1. Strength reduction factor. order of increasing compression. If the
-  pressure drops below the cutoff value specified, it is reset to that value and the deviatoric stress state is eliminated.
-  If the load curve ID (LCYP) is provided as a positive number, the deviatoric, perfectly plastic, pressure dependent, yield
-  function, φ, is given as φ= √3J2 −F(p) = σy−F(p) where, F(p) is a tabulated function of yield stress as a function of pressure,
-  and the second invariant, J2, is defined in terms of the deviatoric stress tensor as: J2 = 1 2 SijSij . If LCYP is negative,
-  then the yield function becomes: φ= J2 −F(p) . If cracking is invoked by setting the residual strength factor, B, on Card
-  2 to a value between 0.0 and 1.0, the yield stress is multiplied by a factor f which reduces with plastic strain according
-  to a trilinear law as shown in Figure M78-1. b= residual strength factor ε1 = plastic stain at which cracking begins ε2
-  = plastic stain at which residual strength is reached ε1 and ε2 are tabulated functions of pressure that are defined by
-  load curves, see Figure M78-2. The values on the curves are strain as a function of pressure and should be entered in order
-  of increasing pressure. The strain values should always increase monotonically with pressure. By properly defining the load
-  curves, it is possible to obtain the desired strength and ductility over a range of pressures; see Figure M78-3. P ε ε2
-  ε1 Figure M78-2. Cracking strain versus pressure. Yield stress Plastic strain p1 p2 p3 Figure M78-3. Yield stress as a function
-  of plastic strain.'
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Flag for failure:
+
+      EQ.0: no failure (default),
+
+      EQ:1: When pressure reaches failure pressure element is eroded,
+
+      EQ.2: When pressure reaches failure pressure element loses it ability to carry tension.'
+remarks: 'Pressure is positive in compression. Volumetric strain is defined as the natural log of the
+  relative volume and is positive in compression where the relative volume, V, is the ratio of the current
+  volume to the initial volume. The tabulated data should be given in ε1 ε2 εp 1.0 b f Figure M78-1. Strength
+  reduction factor. order of increasing compression. If the pressure drops below the cutoff value specified,
+  it is reset to that value and the deviatoric stress state is eliminated. If the load curve ID (LCYP)
+  is provided as a positive number, the deviatoric, perfectly plastic, pressure dependent, yield function,
+  φ, is given as φ= √3J2 −F(p) = σy−F(p) where, F(p) is a tabulated function of yield stress as a function
+  of pressure, and the second invariant, J2, is defined in terms of the deviatoric stress tensor as: J2
+  = 1 2 SijSij . If LCYP is negative, then the yield function becomes: φ= J2 −F(p) . If cracking is invoked
+  by setting the residual strength factor, B, on Card 2 to a value between 0.0 and 1.0, the yield stress
+  is multiplied by a factor f which reduces with plastic strain according to a trilinear law as shown
+  in Figure M78-1. b= residual strength factor ε1 = plastic stain at which cracking begins ε2 = plastic
+  stain at which residual strength is reached ε1 and ε2 are tabulated functions of pressure that are defined
+  by load curves, see Figure M78-2. The values on the curves are strain as a function of pressure and
+  should be entered in order of increasing pressure. The strain values should always increase monotonically
+  with pressure. By properly defining the load curves, it is possible to obtain the desired strength and
+  ductility over a range of pressures; see Figure M78-3. P ε ε2 ε1 Figure M78-2. Cracking strain versus
+  pressure. Yield stress Plastic strain p1 p2 p3 Figure M78-3. Yield stress as a function of plastic strain.'
 related:
-- '*MAT_SOIL_CONCRETE'
+- '*DEFINE_CURVE'
 - '*PART'
-notes: ''

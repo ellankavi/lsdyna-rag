@@ -1,166 +1,305 @@
 keyword: '*MAT_132'
 category: MAT
-pages:
-- 894
-- 898
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
+    position: 10
+    default: none
     desc: Mass density.
   - name: EA
     type: F
     width: 10
-    desc: Young's modulus in a-direction, Ea
+    position: 20
+    default: none
+    desc: Young's modulus in a-direction.
   - name: EB
     type: F
     width: 10
-    desc: Young's modulus in b-direction, Eb
+    position: 30
+    default: none
+    desc: Young's modulus in b-direction.
   - name: EC
     type: F
     width: 10
-    desc: Young's modulus in c-direction, Ec
+    position: 40
+    default: none
+    desc: Young's modulus in c-direction.
   - name: PRBA
     type: F
     width: 10
-    desc: Poisson's ratio ba, νba
+    position: 50
+    default: none
+    desc: Poisson's ratio ba.
   - name: PRCA
     type: F
     width: 10
-    desc: Poisson's ratio ca, νca
+    position: 60
+    default: none
+    desc: Poisson's ratio ca.
   - name: PRCB
     type: F
     width: 10
-    desc: Poisson's ratio cb, νcb
+    position: 70
+    default: none
+    desc: Poisson's ratio cb.
 - card: '2'
   fields:
   - name: UINS
     type: F
     width: 10
-    desc: Ultimate interlaminar normal stress
+    position: 0
+    default: none
+    desc: Ultimate interlaminar normal stress.
   - name: UISS
     type: F
     width: 10
-    desc: Ultimate interlaminar shear stress
+    position: 10
+    default: none
+    desc: Ultimate interlaminar shear stress.
   - name: CERRMI
     type: F
     width: 10
-    desc: Critical energy release rate mode I
+    position: 20
+    default: none
+    desc: Critical energy release rate mode i
   - name: CERRMII
     type: F
     width: 10
-    desc: Critical energy release rate mode II
+    position: 30
+    default: none
+    desc: Critical energy release rate mode ii
   - name: IND
-    type: I
+    type: F
     width: 10
-    desc: 'Interlaminar normal direction: EQ.1.0: Along local a-axis EQ.2.0: Along local b-axis EQ.3.0: Along local c-axis'
+    position: 40
+    default: '1.0'
+    options:
+    - '1.0'
+    - '2.0'
+    - '3.0'
+    desc: Interlaminar normal direction.
   - name: ISD
-    type: I
+    type: F
     width: 10
-    desc: 'Interlaminar shear direction : EQ.4.0: Along local ab-axis EQ.5.0: Along local bc-axis EQ.6.0: Along local ca-axis'
+    position: 50
+    default: '4.0'
+    options:
+    - '4.0'
+    - '5.0'
+    - '6.0'
+    desc: Interlaminar normal direction.
 - card: '3'
   fields:
   - name: GAB
     type: F
     width: 10
-    desc: Shear modulus ab, Gab
+    position: 0
+    default: none
+    desc: Shear modulus ab.
   - name: GBC
     type: F
     width: 10
-    desc: Shear modulus bc, Gbc
+    position: 10
+    default: none
+    desc: Shear modulus bc.
   - name: GCA
     type: F
     width: 10
-    desc: Shear modulus ca, Gca
+    position: 20
+    default: none
+    desc: Shear modulus ca.
   - name: AOPT
     type: F
     width: 10
-    desc: 'Material axes option (see Figure M2-1): EQ.0.0: Locally orthotropic with material axes determined by'
+    position: 30
+    default: none
+    desc: "Material axes option (see MAT_OPTIONTROPIC_ELASTIC, particularly the Material Directions section,
+      for details):\nEQ.0.0:\tLocally orthotropic with material axes determined by element nodes 1, 2,and
+      4, as with* DEFINE_COORDINATE_NODES.For shells only, the material axes are then rotated about the
+      normal vector to the surface of the shell by the angle BETA.\nEQ.1.0 : Locally orthotropic with
+      material axes determined by a point, P, in spaceand the global location of the element center; this
+      is the a - direction.This option is for solid elements only.\nEQ.2.0:\tGlobally orthotropic with
+      material axes determined by vectors defined below, as with* DEFINE_COORDINATE_VECTOR\nEQ.3.0 : Locally
+      orthotropic material axes determined by a vector v and the normal vector to the plane of the element.The
+      plane of a solid element is the midsurface between the inner surface and outer surface defined by
+      the first four nodes and the last four nodes of the connectivity of the element, respectively.Thus,
+      for solid elements, AOPT = 3 is only available for hexahedrons.a is determined by taking the cross
+      product of v with the normal vector, b is determined by taking the cross product of the normal vector
+      with a,and c is the normal vector.Then aand b are rotated about c by an angle BETA.BETA may be set
+      in the keyword input for the element or in the input for this keyword.Note that for solids, the
+      material axes may be switched depending on the choice of MACF.The switch may occur before or after
+      applying BETA depending on the value of MACF.\nEQ.4.0 : Locally orthotropic in a cylindrical coordinate
+      system with the material axes determined by a vector v,and an originating point, P, which define
+      the centerline axis.This option is for solid elements only.\nLT.0.0 : The absolute value of AOPT
+      is a coordinate system ID number(CID on * DEFINE_COORDINATE_OPTION)."
 - card: '4'
   fields:
   - name: XP
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: x-coordinate of point p for AOPT = 1 and 4.
   - name: YP
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: y-coordinate of point p for AOPT = 1 and 4.
   - name: ZP
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: z-coordinate of point p for AOPT = 1 and 4.
   - name: A1
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Component of vector a for AOPT = 2.
   - name: A2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Component of vector a for AOPT = 2.
   - name: A3
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Component of vector a for AOPT = 2.
   - name: MACF
     type: I
     width: 10
-    desc: 'Material axes change flag for brick elements: EQ.1: No change (default) EQ.2: Switch material axes a and b. EQ.3:
-      Switch material axes a and c. EQ.4: Switch material axes b and c. V1 V2 V3 Define components of vector v for AOPT =
-      3 and 4.'
+    position: 60
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '-4'
+    - '-3'
+    - '-2'
+    desc: 'Material axes change flag for solid elements:
+
+      EQ.1 : No change, default
+
+      EQ.2 : Switch material axes a and b after BETA rotation
+
+      EQ.3 : Switch material axes a and c after BETA rotation
+
+      EQ.4 : Switch material axes b and c after BETA rotation
+
+      EQ. - 4 : Switch material axes b and c before BETA rotation
+
+      EQ. - 3 : Switch material axes a and c before BETA rotation
+
+      EQ. - 2 : Switch material axes a and b before BETA rotation
+
+      Figure Error!Reference source not found.indicates when LS - DYNA applies MACF during the process
+      to obtain the final material axes.If BETA on * ELEMENT_SOLID_{OPTION} is defined, then that BETA
+      is used for the rotation for all AOPT options.Otherwise, if AOPT = 3, the BETA input on Card 5 rotates
+      the axes.For all other values of AOPT, the material axes will be switched as specified by MACF,
+      but no BETA rotation will be performed.'
 - card: '5'
   fields:
   - name: V1
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Component of vector v for AOPT = 3 and 4.
   - name: V2
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Component of vector v for AOPT = 3 and 4.
   - name: V3
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Component of vector v for AOPT = 3 and 4.
   - name: D1
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Component of vector d for AOPT = 2.
   - name: D2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Component of vector d for AOPT = 2.
   - name: D3
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Component of vector d for AOPT = 2.
   - name: BETA
     type: F
     width: 10
-    desc: Material angle in degrees for AOPT = 3. It may be overridden on the element card; see *ELEMENT_SOLID_ORTHO.
+    position: 60
+    default: none
+    desc: Material angle in degrees for AOPT = 3, which may be overridden on the element card, see *ELEMENT_SHELL.
   - name: REF
     type: F
     width: 10
-    desc: 'Use reference geometry to initialize the stress tensor. The reference geometry is defined by the keyword *INITIAL_FOAM_-
-      REFERENCE_GEOMETRY. EQ.0.0: Off EQ.1.0: On'
-remarks: 'This is an orthotropic material with optional delamination failure for brittle composites. The elastic formulation
-  is identical to the DYNA3D model that uses total strain formulation. The constitutive matrix C that relates to global components
-  of stress to the global components of strain is defined as: C = TTCLT where T is the transformation matrix between the local
-  material coordinate system and the global system and CLis the constitutive matrix defined in terms of the material constants
-  of the local orthogonal material axes a, b, and c (see DYNA3D use manual). Failure is described using linear softening stress
-  strain curves for the interlaminar normal and interlaminar shear directions. The current implementation for failure is essentially
-  two-dimensional. Damage can occur in the interlaminar normal direction and a single interlaminar shear direction. The orientation
-  of these directions with respect to the principal material directions must be specified by the user. Based on specified
-  values for the ultimate stress and the critical energy release rate bounding surfaces are defined as fn= σn−σ̅̅̅̅n(εn) fs=
-  σs−σ̅̅̅̅s(εs) where the subscripts n and s refer to the normal and shear component. If stresses exceed the bounding surfaces,
-  inelastic straining occurs. The ultimate strain is obtained by relating the crack growth energy and the dissipated energy.
-  For solid elements with a single integration point it can be derived to obtain εi,ult = 2GiA Vσi,ult with Gi as the critical
-  energy release rate, V as the element volume, A as the area perpendicular to the active normal direction and σi, ult as
-  the ultimate stress. For the normal component failure can only occur under tensile loading. For the shear component the
-  behavior is symmetric around zero. The resulting stress bounds are depicted in Figure M132-1. Unloading is modeled with
-  a Secant stiffness. τult τ -τult εs εn σn σn,ult Figure M132-1. Shows stress bounds for the active normal component (left)
-  and the archive shear component (right).'
+    position: 70
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: 'Use reference geometry to initialize the stress tensor, see *INITIAL_FOAM_REFERENCE_GEOMETRY
+      (Only 8-noded solid elements with one point integration):
+
+      EQ.0.0: off (default),
+
+      EQ.1.0: on.'
+remarks: 'This is an orthotropic material with optional delamination failure for brittle composites. The
+  elastic formulation is identical to the DYNA3D model that uses total strain formulation. The constitutive
+  matrix C that relates to global components of stress to the global components of strain is defined as:
+  C = TTCLT where T is the transformation matrix between the local material coordinate system and the
+  global system and CLis the constitutive matrix defined in terms of the material constants of the local
+  orthogonal material axes a, b, and c (see DYNA3D use manual). Failure is described using linear softening
+  stress strain curves for the interlaminar normal and interlaminar shear directions. The current implementation
+  for failure is essentially two-dimensional. Damage can occur in the interlaminar normal direction and
+  a single interlaminar shear direction. The orientation of these directions with respect to the principal
+  material directions must be specified by the user. Based on specified values for the ultimate stress
+  and the critical energy release rate bounding surfaces are defined as fn= σn−σ̅̅̅̅n(εn) fs= σs−σ̅̅̅̅s(εs)
+  where the subscripts n and s refer to the normal and shear component. If stresses exceed the bounding
+  surfaces, inelastic straining occurs. The ultimate strain is obtained by relating the crack growth energy
+  and the dissipated energy. For solid elements with a single integration point it can be derived to obtain
+  εi,ult = 2GiA Vσi,ult with Gi as the critical energy release rate, V as the element volume, A as the
+  area perpendicular to the active normal direction and σi, ult as the ultimate stress. For the normal
+  component failure can only occur under tensile loading. For the shear component the behavior is symmetric
+  around zero. The resulting stress bounds are depicted in Figure M132-1. Unloading is modeled with a
+  Secant stiffness. τult τ -τult εs εn σn σn,ult Figure M132-1. Shows stress bounds for the active normal
+  component (left) and the archive shear component (right).'
 related:
 - '*DEFINE_CO'
 - '*DEFINE_COORDI'
 - '*DEFINE_COORDINATE_NODES'
 - '*DEFINE_COORDINATE_SYSTEM'
+- '*ELEMENT_SHELL'
 - '*ELEMENT_SOLID_ORTHO'
 - '*INITIAL_FOAM'
+- '*INITIAL_FOAM_REFERENCE_GEOMETRY'
 - '*PART'
-notes: ''

@@ -1,166 +1,277 @@
 keyword: '*FREQUENCY_DOMAIN_RESPONSE_SPECTRUM'
-category: FREQUENCY_DOMAIN
-pages:
-- 2442
-- 2451
-purpose: Perform a response spectrum computation to obtain the peak response of a structure. This feature uses the modal superposition
-  method to evaluate the maximum response of a structure subjected to input response spectrum load, such as the acceleration
-  spectrum load in earthquake engineering. The DDAM option causes LSDYNA to perform a DDAM (Dynamic Design Analysis Method)
-  shock spectrum analysis, which is a U.S. Navy methodology for qualifying shipboard equipment and supporting structures subject
-  to dynamic loading caused by underwater explosions (UNDEX).
+category: FREQUENCY
+source: pydyna+manual
+purpose: Perform a response spectrum computation to obtain the peak response of a structure. This feature
+  uses the modal superposition method to evaluate the maximum response of a structure subjected to input
+  response spectrum load, such as the acceleration spectrum load in earthquake engineering. The DDAM option
+  causes LSDYNA to perform a DDAM (Dynamic Design Analysis Method) shock spectrum analysis, which is a
+  U.S. Navy methodology for qualifying shipboard equipment and supporting structures subject to dynamic
+  loading caused by underwater explosions (UNDEX).
 cards:
 - card: '1'
   fields:
   - name: MDMIN
     type: I
     width: 10
+    position: 0
     default: '1'
     desc: The first mode in modal superposition method (optional).
   - name: MDMAX
     type: I
     width: 10
-    default: optional
+    position: 10
+    default: none
     desc: The last mode in modal superposition method (optional).
   - name: FNMIN
     type: F
     width: 10
+    position: 20
     default: '0.0'
     desc: The minimum natural frequency in modal superposition method (optional).
   - name: FNMAX
     type: F
     width: 10
-    default: optional
+    position: 30
+    default: none
     desc: The maximum natural frequency in modal superposition method (optional).
   - name: RESTRT
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: 'Restart option: EQ.0: A new run including modal analysis, EQ.1: Restart with d3eigv family files created elsewhere.'
+    options:
+    - '0'
+    - '1'
+    desc: "Restart option\n EQ.0: A new run including modal analysis,\n EQ.1: Restart with d3eigv family
+      files created elsewhere."
   - name: MCOMB
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: 'Method for combination of modes: EQ.0: SRSS method EQ.1: NRC Grouping method EQ.2: Complete Quadratic Combination
-      method (CQC) EQ.3: Double Sum method based on Rosenblueth-Elorduy'
+    desc: "Method for combination of modes:\n EQ.0: SRSS method,\n EQ.1: NRC Grouping method,\n EQ.2:
+      Complete Quadratic Combination method (CQC),\n EQ.3: Double Sum method,\n EQ.4: NRL-SUM method,\n
+      EQ.-4:\tNRL-SUM method with CSM (Closely Spaced Modes) treatment.  The CSM pairs are automatically
+      identified.\nEQ. - 14:\tNRL - SUM method with CSM(Closely Spaced Modes) treatment, where the CSM
+      pairs are defined by SID(Mode set ID, see * SET_MODE) in Card 5\nEQ.5: Double Sum method based on
+      Gupta-Cordero coefficient,\n EQ.6: Double Sum method based on modified Gupta-Cordero coefficient,\n
+      EQ.7: Rosenblueth method.\nEQ.8: \tAbsolute value method (ABS)\nEQ.99:combining results provided
+      by two mode combination methods defined in Card 1.1 with corresponding weights defined in Card 1.2"
   - name: RELATV
     type: I
     width: 10
+    position: 60
     default: '0'
-    desc: 'Type of nodal displacement, velocity and acceleration results: EQ.0: Relative values (with respect to the ground)
-      are provided. EQ.1: Absolute values are provided.'
+    options:
+    - '0'
+    - '1'
+    desc: 'Type of nodal displacement, velocity and acceleration results:/n EQ.0: Relative values (with
+      respect to the ground) are provided,/n EQ.1: Absolute values are provided.'
+  - name: MPRS
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Multi-point or multidirectional response combination method:\nEQ.0:\tSRSS.\nEQ.1 : 100 - 40
+      - 40 rule(Newmark method).\nEQ.2:\t100-40-40 rule (Newmark method) with coefficient 0.4 replaced
+      by R40 in Card 1a"
 - card: '2'
+  fields:
+  - name: MCOMB1
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: 'mode combination method for which results will be combined to the other combination method.
+      It can have any value from the MCOMB description other than 99 '
+  - name: MCOMB2
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    desc: 'mode combination method for which results will be combined to the other combination method.
+      It can have any value from the MCOMB description other than 99 '
+- card: '3'
+  fields:
+  - name: W1
+    type: F
+    width: 10
+    position: 0
+    default: '0.5'
+    desc: 'Weight for the results given bythe MCOMB combination '
+  - name: W1
+    type: F
+    width: 10
+    position: 10
+    default: '0.5'
+    desc: 'Weight for the results given bythe MCOMB combination '
+- card: '4'
+  fields:
+  - name: R40
+    type: F
+    width: 10
+    position: 0
+    default: '0.4'
+    desc: 'Coefficient to replace 0.4 in 100-40-40 rule '
+- card: '5'
   fields:
   - name: DAMPF
     type: F
     width: 10
+    position: 0
     default: none
-    desc: Modal damping ratio, ζ. If LCDAMP is defined, this field is ignored.
+    desc: Modal damping ratio, ζ.
   - name: LCDAMP
     type: I
     width: 10
-    default: '0'
+    position: 10
+    default: none
     desc: Load Curve ID for defining frequency dependent modal damping ratio ζ.
+    link: '*DEFINE_CURVE'
   - name: LDTYP
     type: I
     width: 10
+    position: 20
     default: '0'
-    desc: 'Type of load curve for LCDAMP: EQ.0: Abscissa value defines frequency, EQ.1: Abscissa value defines mode number.'
+    options:
+    - '0'
+    - '1'
+    desc: "Type of load curve for LCDAMP\n EQ.0: Abscissa value defines frequency,\n EQ.1: Abscissa value
+      defines mode number."
   - name: DMPMAS
     type: F
     width: 10
+    position: 30
     default: '0.0'
     desc: Mass proportional damping constant α, in Rayleigh damping.
   - name: DMPSTF
     type: F
     width: 10
+    position: 40
     default: '0.0'
     desc: Stiffness proportional damping constant β, in Rayleigh damping.
-- card: 3a
+- card: '6'
   fields:
   - name: LCTYP
     type: I
     width: 10
-    default: none
-    desc: 'Load curve type for defining the input spectrum: EQ.0: base velocity (as a function of natural frequency), EQ.1:
-      base acceleration (as a function of natural frequency), EQ.2: base displacement (as a function of natural frequency),
-      EQ.3: nodal force (as a function of natural frequency), EQ.4: pressure (as a function of natural frequency), EQ.5: base
-      velocity (as a function of natural period), EQ.6: base acceleration (as a function of natural period), EQ.7: base displacement
-      (as a function of natural period), EQ.8: nodal force (as a function of natural period), EQ.9: pressure (as a function
-      of natural period), EQ.10: base velocity time history, EQ.11: base acceleration time history,'
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    - '9'
+    - '10'
+    - '11'
+    - '12'
+    desc: 'Load curve type for defining the input spectrum.
+
+      EQ.0: base velocity (vs. natural frequency),
+
+      EQ.1: base acceleration (vs. natural frequency),
+
+      EQ.2: base displacement (vs. natural frequency),
+
+      EQ.3: nodal force (vs. natural frequency),
+
+      EQ.4: pressure (vs. natural frequency),
+
+      EQ.5: base velocity (vs. natural period),
+
+      EQ.6: base acceleration (vs. natural period),
+
+      EQ.7: base displacement (vs. natural period),
+
+      EQ.8: nodal force (vs. natural period),
+
+      EQ.9: pressure (vs. natural period),
+
+      EQ.10: base velocity time history,
+
+      EQ.11: base acceleration time history,
+
+      EQ.12: base displacement time history.'
   - name: DOF
     type: I
     width: 10
-    default: none
-    desc: 'Applicable degrees-of-freedom for excitation input: EQ.1: x-translational degree-of-freedom, EQ.2: y-translational
-      degree-of-freedom, EQ.3: z-translational degree-of-freedom, EQ.4: translational movement in direction given by vector
-      VID. LC/TBID Load curve or table ID, see *DEFINE_TABLE, defining the response spectrum for frequencies. If the table
-      definition is used, a family of curves are defined for discrete critical damping ratios.'
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    desc: "Applicable degrees-of-freedom for excitation input:\n EQ. 1: x-translational degree-of-freedom,\n
+      EQ. 2: y-translational degree-of-freedom,\n EQ. 3: z-translational degree-of-freedom,\n EQ. 4: translational
+      movement in direction given by vector VID."
   - name: LC/TBID
     type: I
     width: 10
-    default: '0'
+    position: 20
+    default: none
+    desc: Load curve or table ID, see *DEFINE_TABLE, defining the response spectrum for frequencies. If
+      the table definition is used a family of curves are defined for discrete critical damping ratios.
+    link: '*DEFINE_CURVE'
   - name: SF
     type: F
     width: 10
+    position: 30
     default: '1.0'
     desc: Scale factor for the input load spectrum.
   - name: VID
     type: I
     width: 10
-    default: '0'
-    desc: 'Direction of shock load EQ.1: x-direction EQ.2: y-direction EQ.3: z-direction LT.0: direction is given by vector
-      |"VID" |'
+    position: 40
+    default: none
+    desc: Vector ID for DOF values of 4.
   - name: LNID
     type: I
     width: 10
+    position: 50
     default: none
-    desc: Node ID, or node set ID, or segment set ID where the excitation is applied. If the input load is given as base excitation
-      spectrum, LNID = 0.
+    desc: Node ID, or node set ID, or segment set ID where the excitation is applied. If the input load
+      is given as base excitation spectrum, LNID=0
   - name: LNTYP
     type: I
     width: 10
-    default: none
-    desc: 'Set type for LNID: EQ.1: Node, see *NODE, EQ.2: Node set, see *SET_NODE, EQ.3: Segment set, see *SET_SEGMENT, EQ.4:
-      Part, see *PART, EQ.5: Part set, see *SET_PART.'
+    position: 60
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    desc: "Set type for LNID:\n EQ.1: Node, see *NODE,\n EQ.2: Node set, see *SET_NODE,\n EQ.3: Segment
+      set, see *SET_SEGMENT,\n EQ.4: Part, see *PART,\n EQ.5: Part set, see *SET_PART."
   - name: INFLAG
     type: I
     width: 10
+    position: 70
     default: '0'
-    desc: 'Frequency interpolation option: EQ.0: Logarithmic interpolation, EQ.1: Semi-logarithmic interpolation, EQ.2: Linear
-      interpolation. DDAM Spectrum Analysis Card. This card is included if and only if the DDAM keyword option is used.'
-- card: 4a
-  fields:
-  - name: SHPTYP
-    type: I
-    width: 10
-    default: '1'
-    desc: 'Ship type: EQ.1: Submarine EQ.2: Surface ship'
-  - name: MOUNT
-    type: I
-    width: 10
-    default: '1'
-    desc: 'Mount type: EQ.1: Hull Mounted System EQ.2: Deck Mounted System EQ.3: Shell Plating Mounted System'
-  - name: MOVEMT
-    type: I
-    width: 10
-    default: '1'
-    desc: 'Movement type: EQ.1: Vertical EQ.2: Athwartship EQ.3: Fore and Aft'
-  - name: MATTYP
-    type: I
-    width: 10
-    default: '1'
-    desc: 'Material type: EQ.1: Elastic EQ.2: Elasto-plastic Acceleration Spectrum Coefficients Card. This card is included
-      for the DDAM keyword option if and only if STD = -1.'
-- card: '5'
-  fields:
-  - name: SID
-    type: I
-    width: 10
-    default: none
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Frequency interpolation option\n EQ.0: Logarithmic interpolation,\n EQ.1: Semi-logarithmic
+      interpolation.\n EQ.2: Linear interpolation."
+remarks: ''
 related:
 - '*CONTROL_IMPLICIT_EIGENVALUE'
 - '*CONTROL_IMPLICIT_GENERAL'
 - '*CONTROL_TERMINATION'
+- '*DEFINE_CURVE'
 - '*DEFINE_TABLE'
 - '*FREQUENCY_DOMAIN_PATH'
 - '*NODE'
@@ -169,4 +280,3 @@ related:
 - '*SET_NODE'
 - '*SET_PART'
 - '*SET_SEGMENT'
-notes: ''

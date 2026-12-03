@@ -1,28 +1,26 @@
 keyword: '*INCLUDE_COMPENSATION_TRIM_CURVE'
 category: INCLUDE
-pages:
-- 2511
-- 2511
-purpose: Map trim curves of current tools onto the compensated tools. This keyword is used when springback predication is
-  performed after trimming.
+source: pydyna+manual
+purpose: Map trim curves of current tools onto the compensated tools. This keyword is used when springback
+  predication is performed after trimming.
 cards:
 - card: '1'
   fields:
   - name: FILENAME
-    type: A80
-    width: 10
+    type: A
+    width: 256
+    position: 0
     default: none
-    desc: Name of the keyword file containing x, y, z coordinates as defined using keyword *DEFINE_CURVE_TRIM_3D (only TCTYPE
-      = 0 or 1 is supported). This option is used to map the trim curve to the new, compensated tooling mesh for next iterative
-      simulation.
-remarks: 'If the trimming curve is in IGES format, a new file, geocur.trm, will be generated after trimming. The file contains
-  XYZ data of the trim curves under the keyword *DEFINE_- CURVE_TRIM_{OPTIONS}, which is used for the compensation run. Note
-  that the variable TCTYPE in the keyword must be set to "0" (or "1") for the compensation. Length of lines everywhere in
-  the compensated part are calculated according to springback amounts (including the die expansion factors, therefore no die
-  expansion needs to be included in the NC machining of the compensated tooling). The manual pages for *INTERFACE_BLANKSIZE
-  contain a procedure to convert IGES files to XYZ format in LS-PrePost. Revision Information: This keyword is available as
-  of Revision 60398.'
+    desc: Name of the keyword files containing nodes and elements information, with adaptive constraints
+      if exist. Currently all blanks must have the same numbers of nodes and elements.
+remarks: 'If the trimming curve is in IGES format, a new file, geocur.trm, will be generated after trimming.
+  The file contains XYZ data of the trim curves under the keyword *DEFINE_- CURVE_TRIM_{OPTIONS}, which
+  is used for the compensation run. Note that the variable TCTYPE in the keyword must be set to "0" (or
+  "1") for the compensation. Length of lines everywhere in the compensated part are calculated according
+  to springback amounts (including the die expansion factors, therefore no die expansion needs to be included
+  in the NC machining of the compensated tooling). The manual pages for *INTERFACE_BLANKSIZE contain a
+  procedure to convert IGES files to XYZ format in LS-PrePost. Revision Information: This keyword is available
+  as of Revision 60398.'
 related:
 - '*DEFINE_CURVE_TRIM_3D'
 - '*INTERFACE_BLANKSIZE'
-notes: ''

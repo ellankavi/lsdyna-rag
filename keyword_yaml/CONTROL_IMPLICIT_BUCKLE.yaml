@@ -1,56 +1,74 @@
 keyword: '*CONTROL_IMPLICIT_BUCKLE'
 category: CONTROL
-pages:
-- 1433
-- 1434
-purpose: Activate implicit buckling analysis when termination time is reached (see also *CONTROL_IMPLICIT_GENERAL). Optionally,
-  buckling analyses are performed at intermittent times.
+source: pydyna+manual
+purpose: Activate implicit buckling analysis when termination time is reached (see also *CONTROL_IMPLICIT_GENERAL).
+  Optionally, buckling analyses are performed at intermittent times.
 cards:
 - card: '1'
   fields:
   - name: NMODE
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: 'Number of buckling modes to compute: EQ.0: none (default) GT.0: compute n lowest buckling modes LT.0: curve ID
-      = (-NEIG) used for intermittent buckling analysis'
+    desc: 'Number of buckling modes to compute:
+
+      EQ.0: none (default)
+
+      EQ.n: compute n lowest buckling modes
+
+      LT.0: curve ID = (-NEIG) used for intermittent buckling analysis'
   - name: BCKMTH
     type: I
     width: 10
-    default: see_below
-    desc: 'Method used to extract buckling modes: EQ.1: Use Block Shift and Invert Lanczos. Default of all problems not using
-      *CONTROL_IMPLICIT_INERTIA_- RELIEF. EQ.2: Use Power Method. Only valid option for problems using *CONTROL_IMPLICIT_INERTIA_RELIEF.
-      Optional for other problems. See Remarks.'
-remarks: '1. Buckling Eigenproblem. Buckling analysis is performed at the end of a static implicit simulation or at specified
-  times during the simulation. The simulation may be linear or nonlinear but must be implicit. After loads have been applied
-  to the model, the buckling eigenproblem is solved: [KM+ λKG]{u} = 0 where KM is the material tangent stiffness matrix, and
-  the geometric or initial stress stiffness matrix KG is a function of internal stress in the model. The low- est n eigenvalues
-  and eigenvectors are computed. The eigenvalues, written to text file eigout, represent multipliers to the applied loads
-  which give buckling loads. The eigenvectors, written to binary database d3eigv, represent buckling mode shapes. These modes
-  can be viewed and animated using LS-PrePost. 2. NMODE. When NMODE > 0, eigenvalues will be computed at the termination time
-  and LS-DYNA will terminate. When NMODE < 0, an intermittent buckling analysis will be performed. This is a transient simulation
-  during which loads are applied, with buckling modes computed periodically during the simulation. Changes in geometry, stress,
-  material, and contact conditions will affect the buckling modes. The transient simulation must be implicit. The curve ID
-  = -NMODE indicates when to extract the buckling modes, and how many to extract. Define one curve point at each desired extraction
-  time, with a function value equal to the number of buckling modes desired at that time. A d3plot database will be produced
-  for the transient solution results. Consecutively numbered d3eigv and eigout databases will be produced for each intermittent
-  extraction. The extraction time is indicated in each database''s analysis title. 3. Solver. The buckling modes can be computed
-  using either Block Shift and Invert Lanczos or the Power Method. It is strongly recommended that the Block Shift and Invert
-  Lanczos method is used as it is a more powerful and robust algorithm. For problems using *CONTROL_IMPLICIT_INERTIA_RE- LIEF
-  the Power Method must be used and any input value for BCKMTH will be overridden with the required value of 2. There may
-  be some problems, which are not using *CONTROL_IMPLICIT_INERTIA_RELIEF, where the Power Method may be more efficient than
-  Block Shift and Invert Lanczos. But the Power Method is not as robust and reliable as Lanczos and results should be verified.
-  Furthermore convergence of the Power Method is better for buckling problems where the expected buckling mode is close to
-  one in magnitude and the dominant mode is separated from the secondary modes. The number of modes extracted via the Power
-  Method should be kept in the range of 1 to 5. 4. Geometric Stiffness. The geometric stiffness terms needed for buckling
-  analysis will be automatically computed when the buckling analysis time is reached, regardless of the value of the geometric
-  stiffness flag IGS on *CONTROL_IMPLICIT_GENERAL. 5. Executable Precision. A double precision executable should be used for
-  best accuracy in buckling analysis. 6. Applicable Parameters. Parameters CENTER, LFLAG, LFTEND, RFLAG, RHTEND and SHFSCL
-  from *CONTROL_IMPLICIT_EIGENVALUE are applicable to buckling analysis. For buckling analysis CENTER, LFTEND, RHTEND and
-  SHFSCL are in units of the eigenvalue spectrum.'
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    desc: 'Method used to extract buckling modes
+
+      EQ.1: Use Block Shift and Invert Lanczos. Default of all problems
+
+      not using *CONTROL_IMPLICIT_INERTIA_RELIEF.
+
+      EQ.2: Use Power Method. Only valid option for problems using
+
+      *CONTROL_IMPLICIT_INERTIA_RELIEF. Optional for other problems. See Remarks'
+remarks: '1. Buckling Eigenproblem. Buckling analysis is performed at the end of a static implicit simulation
+  or at specified times during the simulation. The simulation may be linear or nonlinear but must be implicit.
+  After loads have been applied to the model, the buckling eigenproblem is solved: [KM+ λKG]{u} = 0 where
+  KM is the material tangent stiffness matrix, and the geometric or initial stress stiffness matrix KG
+  is a function of internal stress in the model. The low- est n eigenvalues and eigenvectors are computed.
+  The eigenvalues, written to text file eigout, represent multipliers to the applied loads which give
+  buckling loads. The eigenvectors, written to binary database d3eigv, represent buckling mode shapes.
+  These modes can be viewed and animated using LS-PrePost. 2. NMODE. When NMODE > 0, eigenvalues will
+  be computed at the termination time and LS-DYNA will terminate. When NMODE < 0, an intermittent buckling
+  analysis will be performed. This is a transient simulation during which loads are applied, with buckling
+  modes computed periodically during the simulation. Changes in geometry, stress, material, and contact
+  conditions will affect the buckling modes. The transient simulation must be implicit. The curve ID =
+  -NMODE indicates when to extract the buckling modes, and how many to extract. Define one curve point
+  at each desired extraction time, with a function value equal to the number of buckling modes desired
+  at that time. A d3plot database will be produced for the transient solution results. Consecutively numbered
+  d3eigv and eigout databases will be produced for each intermittent extraction. The extraction time is
+  indicated in each database''s analysis title. 3. Solver. The buckling modes can be computed using either
+  Block Shift and Invert Lanczos or the Power Method. It is strongly recommended that the Block Shift
+  and Invert Lanczos method is used as it is a more powerful and robust algorithm. For problems using
+  *CONTROL_IMPLICIT_INERTIA_RE- LIEF the Power Method must be used and any input value for BCKMTH will
+  be overridden with the required value of 2. There may be some problems, which are not using *CONTROL_IMPLICIT_INERTIA_RELIEF,
+  where the Power Method may be more efficient than Block Shift and Invert Lanczos. But the Power Method
+  is not as robust and reliable as Lanczos and results should be verified. Furthermore convergence of
+  the Power Method is better for buckling problems where the expected buckling mode is close to one in
+  magnitude and the dominant mode is separated from the secondary modes. The number of modes extracted
+  via the Power Method should be kept in the range of 1 to 5. 4. Geometric Stiffness. The geometric stiffness
+  terms needed for buckling analysis will be automatically computed when the buckling analysis time is
+  reached, regardless of the value of the geometric stiffness flag IGS on *CONTROL_IMPLICIT_GENERAL. 5.
+  Executable Precision. A double precision executable should be used for best accuracy in buckling analysis.
+  6. Applicable Parameters. Parameters CENTER, LFLAG, LFTEND, RFLAG, RHTEND and SHFSCL from *CONTROL_IMPLICIT_EIGENVALUE
+  are applicable to buckling analysis. For buckling analysis CENTER, LFTEND, RHTEND and SHFSCL are in
+  units of the eigenvalue spectrum.'
 related:
 - '*CONTROL_IMPLICIT_EIGENVALUE'
 - '*CONTROL_IMPLICIT_GENERAL'
 - '*CONTROL_IMPLICIT_INERTIA_RE'
 - '*CONTROL_IMPLICIT_INERTIA_RELIEF'
-notes: ''

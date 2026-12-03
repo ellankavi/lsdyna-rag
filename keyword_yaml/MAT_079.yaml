@@ -1,231 +1,315 @@
 keyword: '*MAT_079'
 category: MAT
-pages:
-- 593
-- 600
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
-    desc: Mass density
+    position: 10
+    default: none
+    desc: Mass density.
   - name: K0
     type: F
     width: 10
-    desc: Bulk modulus at the reference pressure
+    position: 20
+    default: none
+    desc: Bulk modulus at the reference pressure.
   - name: P0
     type: F
     width: 10
-    desc: Cut-off/datum pressure. P0 is irrelevant if B= A1 = A2 = 0. Otherwise, P0 must be < 0 (meaning tensile); a very
-      small negative value is acceptable. Below this pressure, stiffness and strength go to zero. This is also the "zero"
-      pressure for pressurevarying properties. B Exponent for the pressure-sensitive elastic moduli, b. See Remarks. B must
-      be in the range 0 ≤B< 1, and values too close to 1 are not recommended because the pressure becomes indeterminate.
+    position: 30
+    default: none
+    desc: Cut-off/datum pressure (must be 0 <= i.e tensile). Below thie pressure, stiffness and strength
+      disappears; this is also the zero pressure for pressure-varying properties.
   - name: B
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Exponent for pressure-sensitive modulis b. b must lie in the range 0 <= b < 1. Values close
+      to 1 are not recommended because the pressure becomes indeterminate.
   - name: A0
     type: F
     width: 10
-    desc: Yield function constant a0 (default = 1.0); see Material Type 5.
+    position: 50
+    default: '1.0'
+    desc: Yield function constant ao (default = 1.0), see Mateiral Type 5.
   - name: A1
     type: F
     width: 10
-    desc: Yield function constant a1(default = 0.0); see Material Type 5.
+    position: 60
+    default: none
+    desc: Yield function constant a1 (default = 0.0), see Material Type 5.
   - name: A2
     type: F
     width: 10
-    desc: Yield function constant a2 (default = 0.0); see Material Type 5.
+    position: 70
+    default: none
+    desc: Yield function constant a2 (default = 0.0), see Material Type 5.
 - card: '2'
   fields:
   - name: DF
     type: F
     width: 10
-    desc: 'Damping factor (must be in the range 0 ≤ DF ≤ 1): EQ.0: no damping EQ.1: maximum damping'
+    position: 0
+    default: none
+    desc: "Damping factor. Must be in the range 0 <= df <=1: \nEQ.0: no damping,\nEQ.1: maximum damping."
   - name: RP
     type: F
     width: 10
-    desc: Reference pressure for following input data
+    position: 10
+    default: none
+    desc: Reference pressure for following input data.
   - name: LCID
-    type: F
+    type: I
     width: 10
-    desc: Load curve ID defining shear stress as a function of shear strain. Up to ten points may be defined in the load curve.
-      See *DEFINE_CURVE.
+    position: 20
+    default: none
+    desc: Load curve ID defining shear strain verses shear stress. Upto 20 points may be defined in the
+      load curve. See *DEFINE_CURVE.
+    link: '*DEFINE_CURVE'
   - name: SFLC
     type: F
     width: 10
+    position: 30
+    default: '1.0'
+    desc: Scale factor to apply to shear stress in LCID.
   - name: DIL_A
     type: F
     width: 10
-    desc: Dilation parameter A
+    position: 40
+    default: none
+    desc: Dilation parameter A.
   - name: DIL_B
     type: F
     width: 10
-    desc: Dilation parameter B
+    position: 50
+    default: none
+    desc: Dilation parameter B.
   - name: DIL_C
     type: F
     width: 10
-    desc: Dilation parameter C
+    position: 60
+    default: none
+    desc: Dilation parameter C.
   - name: DIL_D
     type: F
     width: 10
-    desc: Dilation parameter D
+    position: 70
+    default: none
+    desc: Dilation parameter D.
 - card: '3'
   fields:
   - name: GAM1
     type: F
     width: 10
-    desc: γ1, shear strain (ignored if LCID is nonzero)
+    position: 0
+    default: none
+    desc: Shear strain gamma-1 (ignored if LCID is non zero).
   - name: GAM2
     type: F
     width: 10
-    desc: γ2, shear strain (ignored if LCID is nonzero)
+    position: 10
+    default: none
+    desc: Shear strain gamma-2 (ignored if LCID is non zero).
   - name: GAM3
     type: F
     width: 10
-    desc: γ3, shear strain (ignored if LCID is nonzero)
+    position: 20
+    default: none
+    desc: Shear strain gamma-3 (ignored if LCID is non zero).
   - name: GAM4
     type: F
     width: 10
-    desc: γ4, shear strain (ignored if LCID is nonzero)
+    position: 30
+    default: none
+    desc: Shear strain gamma-4 (ignored if LCID is non zero).
   - name: GAM5
     type: F
     width: 10
-    desc: γ5, shear strain (ignored if LCID is nonzero)
+    position: 40
+    default: none
+    desc: Shear strain gamma-5 (ignored if LCID is non zero).
   - name: LCD
     type: I
     width: 10
-    desc: Optional load curve ID defining damping ratio of hysteresis at different strain amplitudes (overrides Masing rules
-      for unload/reload). The x-axis is shear strain; the y-axis is the damping ratio (such as 0.05 for 5% damping). The strains
-      (x-axis values) of curve LCD must be identical to those of curve LCID.
+    position: 50
+    default: none
+    desc: ' Optional load curve ID defining damping ratio of hysteresis at different strain amplitudes
+      (overrides Masing rules for unload/reload).  The x-axis is shear strain; the y-axis is the damping
+      ratio (such as 0.05 for 5% damping). The strains (x-axis values) of curve LCD must be identical
+      to those of curve LCID.'
+    link: '*DEFINE_CURVE'
   - name: LCSR
     type: I
     width: 10
-    desc: Load curve ID defining plastic strain rate scaling effect on yield stress. See *DEFINE_CURVE. The x-axis is plastic
-      strain rate; the y-axis is the yield enhancement factor.
+    position: 60
+    default: none
+    desc: Load curve ID defining plastic strain rate scaling effect on yield stress. See *DEFINE_CURVE.  The
+      x-axis is plastic strain rate; the y-axis is the yield enhancement factor.
+    link: '*DEFINE_CURVE'
   - name: PINIT
     type: I
     width: 10
-    desc: 'Flag for pressure sensitivity. Positive values apply to both B (elastic stiffness scaling) and the A0, A1, A2 equations
-      (strength scaling). Negative values apply only to B, while the A0, A1, A2 equations use the current pressure like PINIT
-      = 0. |PINT|.EQ.0: Use current pressure (will vary during the analysis). |PINT|.EQ.1: Use pressure from initial stress
-      state. |PINT|.EQ.2: Use initial "plane stress" pressure (σv+ σh)/2. |PINT|.EQ.3: User (compressive) initial vertical
-      stress.'
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Flag for pressure sensitivity (B and A0, A1, A2 equations):\nEQ.0: Use current pressure (will
+      vary during the analysis)\nEQ.1: Use pressure from initial stress state\nEQ.2: Use initial \"plane
+      stress\" pressure \nEQ.3: Use (compressive) initial vertical stres."
 - card: '4'
   fields:
   - name: TAU1
     type: F
     width: 10
-    desc: τ1, shear stress at γ1(ignored if LCID is nonzero)
+    position: 0
+    default: none
+    desc: Shear stress at gamma-1 (ignored if LCID is non zero).
   - name: TAU2
     type: F
     width: 10
-    desc: τ2, shear stress at γ2 (ignored if LCID is nonzero)
+    position: 10
+    default: none
+    desc: Shear stress at gamma-2 (ignored if LCID is non zero).
   - name: TAU3
     type: F
     width: 10
-    desc: τ3, shear stress at γ3 (ignored if LCID is nonzero)
+    position: 20
+    default: none
+    desc: Shear stress at gamma-3 (ignored if LCID is non zero).
   - name: TAU4
     type: F
     width: 10
-    desc: τ4, shear stress at γ4 (ignored if LCID is nonzero)
+    position: 30
+    default: none
+    desc: Shear stress at gamma-4 (ignored if LCID is non zero).
   - name: TAU5
     type: F
     width: 10
-    desc: τ5, shear stress at γ5 (ignored if LCID is nonzero)
-  - name: FLAG5
-    type: This card is included if FLAG5 = 1.
+    position: 40
+    default: none
+    desc: Shear stress at gamma-5 (ignored if LCID is non zero).
+  - name: 'FLAG5 '
+    type: I
     width: 10
-    desc: If FLAG5 = 1, optional Card 5 will be read.
+    position: 50
+    default: none
+    desc: If FLAG5 = 1, optional Card 5 will be read. .
 - card: '5'
   fields:
   - name: SIGTH
     type: F
     width: 10
-    desc: Threshold shear stress ratio for cyclic degradation
+    position: 0
+    default: none
+    desc: ' Threshold shear stress ratio for cyclic degradation'
   - name: SIGR
     type: F
     width: 10
-    desc: Residual shear stress ratio for cyclic degradation
+    position: 10
+    default: none
+    desc: 'Residual shear stress ratio for cyclic degradation '
   - name: CHI
     type: F
     width: 10
-    desc: Cyclic degradation parameter
-remarks: 'The elastic moduli G and K are pressure sensitive: G(p) = G0(p−p0)b (pref −p0)b K(p) = K0(p−p0)b (pref −p0)b In
-  the above G0 and K0 are the input values, p is the current pressure, and p0 is the cutoff or datum pressure (must be zero
-  or negative). If p falls below p0 (meaning becomes more tensile), the shear stresses are set to zero and the pressure is
-  set to p0. Thus, the material has no stiffness or strength in tension. The pressure in compression is calculated as follows:
-  p= pref [−K0 pref ln(V)] 1 (1−b) ⁄ where V is the relative volume, that is, the ratio between the original and current volume.
-  This formula results in an instantaneous bulk modulus that is proportional to pb whose value at the reference pressure is
-  equal to K0 (1 −b) ⁄ . The stress-strain pairs define a shear stress as a function of shear strain curve. The first point
-  on the curve is assumed by default to be (0,0) and does not need to be entered. The slope of the curve must decrease with
-  increasing γ. This curves applies at the reference pressure; at other pressures the curve is scaled by τ(p, γ) τ(pref, γ)
-  = √ [a0 + a1(p−p0) + a2(p−p0)2] [a0 + a1(pref −p0) + a2(pref −p0)2] The constants a0, a1, and a2 govern the pressure sensitivity
-  of the yield stress. Only the ratios between these values are important - the absolute stress values are taken from the
-  stress-strain curve. The shear stress-strain curve (with points (τ1, γ1), (τ2, γ2),..., (τN, γN)) is converted into a series
-  of N elastic perfectly plastic curves such that ∑(τi, (γ)) = τ(γ), as shown in Figure M79-1. Each elastic perfectly plastic
-  curve represents one "layer" in the material model. Deviatoric stresses are stored and calculated separately for each layer.
-  The total deviatoric stress is the sum of the deviatoric stresses in each layer. By this method, hysteretic (energy-absorbing)
-  stress-strain curves are generated in response to any strain cycle of amplitude greater than the lowest yield strain of
-  any layer. The example below (Figure M79-2) shows response to small and large strain cycles superposed on the input curve
-  (thick line labeled backbone curve). Figure M79-1. Family of stress-strain curves shear stress shear strain elasto-plastic
-  1 elasto-plastic 2 elasto-plastic 3 elasto-plastic 4 low pressure -60 -40 -20 0 20 40 60 -0.2 -0.1 0 0.1 0.2 0.3 0.4 shear
-  stress (kPa) shear strain % backbone curve shear strain amplitude: 0.16% shear strain amplitude: 0.06% Figure M79-2. Small
-  and large strain cycles superposed on the input curve Definition of shear strain and shear stress: Different definitions
-  of "shear strain" and "shear stress" are possible when applied to three-dimensional stress states. MAT_079 uses the following
-  definitions: • Input shear stress is treated by the material model as, 0.5 × Von Mises Stress = √(3σ′i: σ′i8 ⁄ ). • Input
-  shear strain is treated by the material model as 1.5 × Von Mises Strain = √(3ε′i: ε′i2 ⁄ ). For a particular stress or strain
-  state (defined by the relationship between the three principal stresses or strains), a scaling factor may be needed in order
-  to convert between the definitions given above and the shear stress or strain that an engineer would expect. The MAT_079
-  definitions of shear stress and shear strain are derived from triaxial testing in which one principal stress is applied,
-  while the other two principal stresses are equal to a confining stress which is held constant, meaning principal stresses
-  and strains have the form (a, b, b). If instead the user wishes the input curve to represent a test in which a pure shear
-  strain is applied over a hydrostatic pressure, such as a shearbox text, then we recommend scaling both the x-axis and the
-  y-axis of the curve by 0.866. This factor assumes principal stresses of the form (p+ t, p−t, p) where t is the applied shear
-  stress, and similarly for the principal strains. Pressure Sensitivity: The yield stresses of the layers, and hence the stress
-  at each point on the shear stressstrain input curve, vary with pressure according to constants A0, A1 and A2. The elastic
-  moduli, and hence also the slope of each section of shear stress-strain curve, vary with pressure according to constant
-  B. These effects combine to modify the shear stress-strain curve according to pressure as shown in Figure M79-3. Pressure
-  sensitivity can make the solution sensitive to numerical noise. In cases where the expected pressure changes are small compared
-  to the initial stress state, using pressure from the initial stress state instead of current pressure as the basis for the
-  pressure sensitivity (option PINIT) may be preferable. This causes the bulk modulus and shear stress-strain curve to be
-  calculated once for each element at the start of the analysis and to remain fixed thereafter. Positive settings of PINIT
-  affect both stiffness scaling (calculated using B) and strength scaling (calculated using A0, A1 and A2). If PINIT options
-  2 ("plane stress" pressure) or 3 (vertical stress) are used, these quantities substitute for pressure p in the equations
-  above. Input values of pref and p0 should then also be "plane stress" pressure or vertical stress, respectively. Negative
-  settings of PINIT have these effects only on stiffness scaling (B), while the strength scaling is calculated from the current
-  pressure as for PINIT = 0. If PINIT is used, B is allowed to be as high as 1.0 (stiffness proportional to initial pressure);
-  otherwise, values of B higher than about 0.5 are not recommended. Dilatancy: Parameters DIL_A, DIL_B, DIL_C and DIL_D control
-  the compaction and dilatancy that occur in sandy soils as a result of shearing motion. If this facility is used together
-  with pore water pressure (see *CONTROL_PORE_FLUID), liquefaction can be modeled. However, note that the compaction/dilatancy
-  algorithm used in this material model is very unsophisticated compared to recently published research findings. The dilatancy
-  is expressed as a volume strain, γv: εv = εr + εg εr = DIL_A(Γ)DIL_B εg = ∫(dγxz 2 + dγyz 2 ) 1 2 ⁄ DIL_C + DIL_D × ∫(dγxz
-  2 + dγyz 2 ) 1 2 ⁄ Γ = (γxz 2 + γyz 2 ) 1 2 ⁄ γxz= 2εxz γyz= 2εyz shear stress shear strain high pressure (P2) low pressure
-  (P1) θ1 ≠ θ2, slope varies with pressure according to B θ1 θ2 at different P, same point on the input stress-strain curve
-  will be reached at different strain stress varies with pressure according to A0, A1, and A2 Figure M79-3. γrdescribes the
-  dilation of the soil due to the magnitude of the shear strains; this is caused by the soil particles having to climb over
-  each other to develop shear strain. γg describes compaction of the soil due to collapse of weak areas and voids, caused
-  by continuous shear straining. Recommended inputs for sandy soil if dilatancy is to be modelled: DIL_A - 10 DIL_B - 1.6
-  DIL_C - 100 DIL_D - 2.5 DIL_A and DIL_B may cause instabilities in some models. Strain rate sensitivity: Strain rate effect
-  is accounted for by scaling the yield stress of each layer as the userspecified strain rate effect is accounted for by scaling
-  the yield stress of each layer as the user-specified function of plastic strain rate. The stress-strain curve defined by
-  LCID is for quasi-static loading. Scale factor (on the y-axis) as a function of strain rate (on the xaxis) is defined in
-  curve LCSR. All scale factors must be equal to or larger than 1.0. Because the rate enhancement factor applies to the strength
-  but not the stiffness, and is calculated separately for each layer, an overall enhancement factor between 1.0 and the value
-  in LSCR will be observed in situations where not all the layers are yielding. Cyclic degradation: Cyclic degradation is
-  accounted for by reducing the size of all yield surfaces proportionally based on the accumulation of the damage strain.
-  The strength reduction factor, f, is determined by the following equation: f= 1 −(1 −ΣR) (1 −e −χγd 1−ΣR) where Σ is the
-  shear stress ratio (defined as current shear stress divided by shear strength at the current pressure); ΣR is the residual
-  shear strength ratio SIGR; χ is the input parameter CHI; and γd is the damage strain, defined as the summation of absolute
-  incremental changes in Von Mises strain that accumulate whenever the threshold shear stress ratio SIGTH is exceeded.'
+    position: 20
+    default: none
+    desc: ' Cyclic degradation parameter'
+remarks: 'The elastic moduli G and K are pressure sensitive: G(p) = G0(p−p0)b (pref −p0)b K(p) = K0(p−p0)b
+  (pref −p0)b In the above G0 and K0 are the input values, p is the current pressure, and p0 is the cutoff
+  or datum pressure (must be zero or negative). If p falls below p0 (meaning becomes more tensile), the
+  shear stresses are set to zero and the pressure is set to p0. Thus, the material has no stiffness or
+  strength in tension. The pressure in compression is calculated as follows: p= pref [−K0 pref ln(V)]
+  1 (1−b) ⁄ where V is the relative volume, that is, the ratio between the original and current volume.
+  This formula results in an instantaneous bulk modulus that is proportional to pb whose value at the
+  reference pressure is equal to K0 (1 −b) ⁄ . The stress-strain pairs define a shear stress as a function
+  of shear strain curve. The first point on the curve is assumed by default to be (0,0) and does not need
+  to be entered. The slope of the curve must decrease with increasing γ. This curves applies at the reference
+  pressure; at other pressures the curve is scaled by τ(p, γ) τ(pref, γ) = √ [a0 + a1(p−p0) + a2(p−p0)2]
+  [a0 + a1(pref −p0) + a2(pref −p0)2] The constants a0, a1, and a2 govern the pressure sensitivity of
+  the yield stress. Only the ratios between these values are important - the absolute stress values are
+  taken from the stress-strain curve. The shear stress-strain curve (with points (τ1, γ1), (τ2, γ2),...,
+  (τN, γN)) is converted into a series of N elastic perfectly plastic curves such that ∑(τi, (γ)) = τ(γ),
+  as shown in Figure M79-1. Each elastic perfectly plastic curve represents one "layer" in the material
+  model. Deviatoric stresses are stored and calculated separately for each layer. The total deviatoric
+  stress is the sum of the deviatoric stresses in each layer. By this method, hysteretic (energy-absorbing)
+  stress-strain curves are generated in response to any strain cycle of amplitude greater than the lowest
+  yield strain of any layer. The example below (Figure M79-2) shows response to small and large strain
+  cycles superposed on the input curve (thick line labeled backbone curve). Figure M79-1. Family of stress-strain
+  curves shear stress shear strain elasto-plastic 1 elasto-plastic 2 elasto-plastic 3 elasto-plastic 4
+  low pressure -60 -40 -20 0 20 40 60 -0.2 -0.1 0 0.1 0.2 0.3 0.4 shear stress (kPa) shear strain % backbone
+  curve shear strain amplitude: 0.16% shear strain amplitude: 0.06% Figure M79-2. Small and large strain
+  cycles superposed on the input curve Definition of shear strain and shear stress: Different definitions
+  of "shear strain" and "shear stress" are possible when applied to three-dimensional stress states. MAT_079
+  uses the following definitions: • Input shear stress is treated by the material model as, 0.5 × Von
+  Mises Stress = √(3σ′i: σ′i8 ⁄ ). • Input shear strain is treated by the material model as 1.5 × Von
+  Mises Strain = √(3ε′i: ε′i2 ⁄ ). For a particular stress or strain state (defined by the relationship
+  between the three principal stresses or strains), a scaling factor may be needed in order to convert
+  between the definitions given above and the shear stress or strain that an engineer would expect. The
+  MAT_079 definitions of shear stress and shear strain are derived from triaxial testing in which one
+  principal stress is applied, while the other two principal stresses are equal to a confining stress
+  which is held constant, meaning principal stresses and strains have the form (a, b, b). If instead the
+  user wishes the input curve to represent a test in which a pure shear strain is applied over a hydrostatic
+  pressure, such as a shearbox text, then we recommend scaling both the x-axis and the y-axis of the curve
+  by 0.866. This factor assumes principal stresses of the form (p+ t, p−t, p) where t is the applied shear
+  stress, and similarly for the principal strains. Pressure Sensitivity: The yield stresses of the layers,
+  and hence the stress at each point on the shear stressstrain input curve, vary with pressure according
+  to constants A0, A1 and A2. The elastic moduli, and hence also the slope of each section of shear stress-strain
+  curve, vary with pressure according to constant B. These effects combine to modify the shear stress-strain
+  curve according to pressure as shown in Figure M79-3. Pressure sensitivity can make the solution sensitive
+  to numerical noise. In cases where the expected pressure changes are small compared to the initial stress
+  state, using pressure from the initial stress state instead of current pressure as the basis for the
+  pressure sensitivity (option PINIT) may be preferable. This causes the bulk modulus and shear stress-strain
+  curve to be calculated once for each element at the start of the analysis and to remain fixed thereafter.
+  Positive settings of PINIT affect both stiffness scaling (calculated using B) and strength scaling (calculated
+  using A0, A1 and A2). If PINIT options 2 ("plane stress" pressure) or 3 (vertical stress) are used,
+  these quantities substitute for pressure p in the equations above. Input values of pref and p0 should
+  then also be "plane stress" pressure or vertical stress, respectively. Negative settings of PINIT have
+  these effects only on stiffness scaling (B), while the strength scaling is calculated from the current
+  pressure as for PINIT = 0. If PINIT is used, B is allowed to be as high as 1.0 (stiffness proportional
+  to initial pressure); otherwise, values of B higher than about 0.5 are not recommended. Dilatancy: Parameters
+  DIL_A, DIL_B, DIL_C and DIL_D control the compaction and dilatancy that occur in sandy soils as a result
+  of shearing motion. If this facility is used together with pore water pressure (see *CONTROL_PORE_FLUID),
+  liquefaction can be modeled. However, note that the compaction/dilatancy algorithm used in this material
+  model is very unsophisticated compared to recently published research findings. The dilatancy is expressed
+  as a volume strain, γv: εv = εr + εg εr = DIL_A(Γ)DIL_B εg = ∫(dγxz 2 + dγyz 2 ) 1 2 ⁄ DIL_C + DIL_D
+  × ∫(dγxz 2 + dγyz 2 ) 1 2 ⁄ Γ = (γxz 2 + γyz 2 ) 1 2 ⁄ γxz= 2εxz γyz= 2εyz shear stress shear strain
+  high pressure (P2) low pressure (P1) θ1 ≠ θ2, slope varies with pressure according to B θ1 θ2 at different
+  P, same point on the input stress-strain curve will be reached at different strain stress varies with
+  pressure according to A0, A1, and A2 Figure M79-3. γrdescribes the dilation of the soil due to the magnitude
+  of the shear strains; this is caused by the soil particles having to climb over each other to develop
+  shear strain. γg describes compaction of the soil due to collapse of weak areas and voids, caused by
+  continuous shear straining. Recommended inputs for sandy soil if dilatancy is to be modelled: DIL_A
+  - 10 DIL_B - 1.6 DIL_C - 100 DIL_D - 2.5 DIL_A and DIL_B may cause instabilities in some models. Strain
+  rate sensitivity: Strain rate effect is accounted for by scaling the yield stress of each layer as the
+  userspecified strain rate effect is accounted for by scaling the yield stress of each layer as the user-specified
+  function of plastic strain rate. The stress-strain curve defined by LCID is for quasi-static loading.
+  Scale factor (on the y-axis) as a function of strain rate (on the xaxis) is defined in curve LCSR. All
+  scale factors must be equal to or larger than 1.0. Because the rate enhancement factor applies to the
+  strength but not the stiffness, and is calculated separately for each layer, an overall enhancement
+  factor between 1.0 and the value in LSCR will be observed in situations where not all the layers are
+  yielding. Cyclic degradation: Cyclic degradation is accounted for by reducing the size of all yield
+  surfaces proportionally based on the accumulation of the damage strain. The strength reduction factor,
+  f, is determined by the following equation: f= 1 −(1 −ΣR) (1 −e −χγd 1−ΣR) where Σ is the shear stress
+  ratio (defined as current shear stress divided by shear strength at the current pressure); ΣR is the
+  residual shear strength ratio SIGR; χ is the input parameter CHI; and γd is the damage strain, defined
+  as the summation of absolute incremental changes in Von Mises strain that accumulate whenever the threshold
+  shear stress ratio SIGTH is exceeded.'
 related:
 - '*CONTROL_PORE_FLUID'
 - '*DEFINE_CURVE'
 - '*MAT_HYSTERETIC_SOIL'
 - '*PART'
-notes: ''

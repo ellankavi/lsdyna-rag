@@ -1,34 +1,19 @@
 keyword: '*INCLUDE_COMPENSATION_SYMMETRIC_LINES'
 category: INCLUDE
-pages:
-- 2508
-- 2509
-purpose: Ensure the compensated rigid tools are symmetric if the part has a symmetrical condition. This keyword is used with
-  *INTERFACE_COMPENSATION_- 3D for METHOD = 7 or 8.
+source: pydyna+manual
+purpose: Ensure the compensated rigid tools are symmetric if the part has a symmetrical condition. This
+  keyword is used with *INTERFACE_COMPENSATION_- 3D for METHOD = 7 or 8.
 cards:
 - card: '1'
   fields:
-  - name: SYMID
-    type: I
-    width: 10
-    default: '1'
-    desc: ID of the symmetric condition being defined.
-  - name: SYMXY
-    type: I
-    width: 10
+  - name: FILENAME
+    type: A
+    width: 256
+    position: 0
     default: none
-    desc: 'Code defining symmetric boundary conditions: EQ.1: symmetric about y-axis. EQ.2: symmetric about x-axis. X0, Y0
-      Coordinates of a point on the symmetric plane. Example: In a complete keyword input example below, part set ID 1 is
-      being compensated with symmetric boundary condition about x-axis. The symmetric plane passes a point with coordinates
-      of x= 101.5, and y= 0.0.'
-  - name: X0
-    type: F
-    width: 10
-    default: '0.0'
-  - name: Y0
-    type: F
-    width: 10
-    default: '0.0'
+    desc: Name of the keyword files containing nodes and elements information, with adaptive constraints
+      if exist. Currently all blanks must have the same numbers of nodes and elements.
+remarks: ''
 related:
 - '*END'
 - '*INCLUDE_COMPENSATION_BLANK_AFTER_SPRINGBACK'
@@ -39,4 +24,3 @@ related:
 - '*INTERFACE_COMPENSATION_NEW'
 - '*KEYWORD'
 - '*SET_PART_LIST'
-notes: ''

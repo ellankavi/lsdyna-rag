@@ -1,8 +1,6 @@
 keyword: '*CONSTRAINED_EXTRA_NODES_SET'
 category: CONSTRAINED
-pages:
-- 813
-- 814
+source: pydyna+manual
 purpose: Define extra nodes for rigid body.
 cards:
 - card: '1'
@@ -10,31 +8,37 @@ cards:
   - name: PID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: 'Part ID of rigid body to which the nodes will be added, see *PART. NID / NSID Node (keyword option: NODE) or node
-      set ID (keyword option: SET), see *SET_NODE, of added nodes.'
-  - name: NID/NSID
+    desc: Part ID of rigid body to which the nodes will be added, see *PART.
+    link: '*PART'
+  - name: NSID
     type: I
     width: 10
+    position: 10
     default: none
+    desc: Node set ID of added nodes, see *SET_NODE.
+    link: '*SET_NODE'
   - name: IFLAG
     type: I
     width: 10
+    position: 20
     default: '0'
-    desc: This flag is meaningful if and only if the inertia properties of the Part ID are defined in PART_INERTIA. If set
-      to unity, the centerof-gravity, the translational mass, and the inertia matrix of the PID will be updated to reflect
-      the merged nodal masses of the node or node set. If IFLAG is defaulted to zero, the merged nodes will not affect the
-      properties defined in PART_INERTIA since it is assumed the properties already account for merged nodes.
-remarks: 'Extra nodes for rigid bodies may be placed anywhere, even outside the body, and they are assumed to be part of the
-  rigid body. They have many uses including: 1. The definition of draw beads in metal forming applications by listing nodes
-  along the draw bead. 2. Placing nodes where joints will be attached between rigid bodies. 3. Defining a node where point
-  loads are to be applied or where springs may be attached. 4. Defining a lumped mass at a particular location. The coordinates
-  of the extra nodes are updated according to the rigid body motion. Examples: $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+    desc: "This flag is meaningful if and only if the inertia properties of the Part ID\nare defined in
+      PART_INERTIA. If set to unity, the center-of-gravity, the\ntranslational mass, and the inertia matrix
+      of the PID will be updated to reflect the \nmerged nodal masses of the node or node set. If IFLAG
+      is defaulted to zero, the merged nodes will not affect the properties defined in\nPART_INERTIA since
+      it is assumed the properties already account for merged nodes."
+remarks: 'Extra nodes for rigid bodies may be placed anywhere, even outside the body, and they are assumed
+  to be part of the rigid body. They have many uses including: 1. The definition of draw beads in metal
+  forming applications by listing nodes along the draw bead. 2. Placing nodes where joints will be attached
+  between rigid bodies. 3. Defining a node where point loads are to be applied or where springs may be
+  attached. 4. Defining a lumped mass at a particular location. The coordinates of the extra nodes are
+  updated according to the rigid body motion. Examples: $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
   $ $$$$ *CONSTRAINED_EXTRA_NODES_NODE $ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
   $ $ Rigidly attach nodes 285 and 4576 to part 14. (Part 14 MUST be a rigid body.) $'
 related:
 - '*CONSTRAINED_EXTRA_NODES_NODE'
-- '*CONSTRAINED_EXTRA_NODES_SET'
 - '*PART'
+- '*SET_NODE'
 - '*SET_NODE_LIST'
-notes: ''

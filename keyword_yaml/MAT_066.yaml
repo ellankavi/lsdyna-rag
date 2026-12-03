@@ -1,106 +1,144 @@
 keyword: '*MAT_066'
 category: MAT
-pages:
-- 517
-- 519
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
-    desc: Mass density; see also "volume" in the *SECTION_BEAM definition.
+    position: 10
+    default: none
+    desc: Mass density, see also volume in the *SECTION_BEAM definition.
   - name: TKR
     type: F
     width: 10
-    desc: Translational stiffness along local r-axis; see Remarks 1 and 2 below.
+    position: 20
+    default: none
+    desc: Translational stiffness about local r-axis.
   - name: TKS
     type: F
     width: 10
-    desc: Translational stiffness along local s-axis
+    position: 30
+    default: none
+    desc: Translational stiffness about local s-axis.
   - name: TKT
     type: F
     width: 10
-    desc: Translational stiffness along local t-axis
+    position: 40
+    default: none
+    desc: Translational stiffness about local t-axis.
   - name: RKR
     type: F
     width: 10
-    desc: Rotational stiffness about the local r-axis
+    position: 50
+    default: none
+    desc: Rotational stiffness about the local r-axis.
   - name: RKS
     type: F
     width: 10
-    desc: Rotational stiffness about the local s-axis
+    position: 60
+    default: none
+    desc: Rotational stiffness about the local s-axis.
   - name: RKT
     type: F
     width: 10
-    desc: Rotational stiffness about the local t-axis
+    position: 70
+    default: none
+    desc: Rotational stiffness about the local t-axis.
 - card: '2'
   fields:
   - name: TDR
     type: F
     width: 10
-    desc: Translational viscous damper along local r-axis (optional)
+    position: 0
+    default: none
+    desc: Translational viscous damper about local r-axis (optional).
   - name: TDS
     type: F
     width: 10
-    desc: Translational viscous damper along local s-axis (optional)
+    position: 10
+    default: none
+    desc: Translational viscous damper about local s-axis (optional).
   - name: TDT
     type: F
     width: 10
-    desc: Translational viscous damper along local t-axis (optional)
+    position: 20
+    default: none
+    desc: Translational viscous damper about local t-axis (opitonal).
   - name: RDR
     type: F
     width: 10
-    desc: Rotational viscous damper about the local r-axis (optional)
+    position: 30
+    default: none
+    desc: Rotational viscous damper about the local r-axis (optional).
   - name: RDS
     type: F
     width: 10
-    desc: Rotational viscous damper about the local s-axis (optional)
+    position: 40
+    default: none
+    desc: Rotational viscous damper about the local s-axis (optional).
   - name: RDT
     type: F
     width: 10
-    desc: Rotational viscous damper about the local t-axis (optional)
+    position: 50
+    default: none
+    desc: Rotational viscous damper about the local t-axis (optional).
 - card: '3'
   fields:
   - name: FOR
     type: F
     width: 10
-    desc: Preload force in r-direction (optional)
+    position: 0
+    default: none
+    desc: Preload force in r-direction
   - name: FOS
     type: F
     width: 10
-    desc: Preload force in s-direction (optional)
+    position: 10
+    default: none
+    desc: Preload force in s-direction
   - name: FOT
     type: F
     width: 10
-    desc: Preload force in t-direction (optional)
+    position: 20
+    default: none
+    desc: Preload force in t-direction
   - name: MOR
     type: F
     width: 10
-    desc: Preload moment about r-axis (optional)
+    position: 30
+    default: none
+    desc: Preload moment about r-axis
   - name: MOS
     type: F
     width: 10
-    desc: Preload moment about s-axis (optional)
+    position: 40
+    default: none
+    desc: Preload moment about s-axis
   - name: MOT
     type: F
     width: 10
-    desc: Preload moment about t-axis (optional)
-remarks: 1. Coordinate System and Orientation. The formulation of the discrete beam (type 6) assumes that the beam is of zero
-  length and requires no orientation node. A small distance between the nodes joined by the beam is permitted. The local coordinate
-  system which determines (r, s, t) is given by the coordinate ID (see *DEFINE_COORDINATE_OPTION) in the cross-sectional input
-  (see *SECTION_BEAM), where the global system is the default. The local co- ordinate system axes can rotate with either node
-  of the beam or an average rotation of both nodes (see SCOOR variable in *SECTION_BEAM). 2. Null Stiffness. For null stiffness
-  coefficients, no forces corresponding to these null values will develop. The viscous damping coefficients are optional.
-  3. Rotational Displacement. Rotational displacement is measured in radians.
+    position: 50
+    default: none
+    desc: Preload moment about t-axis
+remarks: 1. Coordinate System and Orientation. The formulation of the discrete beam (type 6) assumes that
+  the beam is of zero length and requires no orientation node. A small distance between the nodes joined
+  by the beam is permitted. The local coordinate system which determines (r, s, t) is given by the coordinate
+  ID (see *DEFINE_COORDINATE_OPTION) in the cross-sectional input (see *SECTION_BEAM), where the global
+  system is the default. The local co- ordinate system axes can rotate with either node of the beam or
+  an average rotation of both nodes (see SCOOR variable in *SECTION_BEAM). 2. Null Stiffness. For null
+  stiffness coefficients, no forces corresponding to these null values will develop. The viscous damping
+  coefficients are optional. 3. Rotational Displacement. Rotational displacement is measured in radians.
 related:
 - '*DEFINE_COORDINATE_OPTION'
 - '*MAT_LINEAR_ELASTIC_DISCRETE_BEAM'
 - '*PART'
 - '*SECTION_BEAM'
-notes: ''

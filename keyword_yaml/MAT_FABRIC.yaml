@@ -1,615 +1,852 @@
 keyword: '*MAT_FABRIC'
 category: MAT
-pages:
-- 350
-- 376
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
-    desc: Mass density
+    position: 10
+    default: none
+    desc: Mass density.
   - name: EA
     type: F
     width: 10
-    desc: Young's modulus - longitudinal direction. For an isotropic elastic fabric material, only EA and PRBA are defined;
-      they are used as the isotropic Young's modulus and Poisson's ratio, respectively. The input for the fiber directions
-      and liner should be input as zero for the isotropic elastic fabric.
+    position: 20
+    default: none
+    desc: Young's modulus - longitudinal direction. For an isotopic elastic fabric material only EA and
+      PRBA are defined and are used as the isotropic Young's modulus and Poisson's ratio, respectively.
+      The input for the fiber directions and liner should be input as zero for the isotropic elastic fabric.
   - name: EB
     type: F
     width: 10
+    position: 30
+    default: none
     desc: Young's modulus - transverse direction, set to zero for isotropic elastic material.
+  - name: '-'
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: unused.
   - name: PRBA
     type: F
     width: 10
-    desc: νba, Minor Poisson's ratio ba direction
+    position: 50
+    default: none
+    desc: Minor Poisson's ratio ba direction.
   - name: PRAB
     type: F
     width: 10
-    desc: νab, Major Poisson's ratio ab direction (see Remark 15)
+    position: 60
+    default: none
+    desc: Major Poisson's ratio ca direction, set to zero for isotropic elastic material.
+  - name: '-'
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: unused.
 - card: '2'
   fields:
   - name: GAB
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Shear modulus ab direction, set to zero for isotropic elastic material.
+  - name: '-'
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: unused.
+  - name: '-'
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: unused.
   - name: CSE
     type: F
     width: 10
+    position: 30
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: 'Compressive stress elimination option:
+
+      EQ.0.0: don''t eliminate compressive stresses (default),
+
+      EQ.1.0: eliminate compressive stresses (does not apply to linear).'
   - name: EL
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Young's modulus for elastic liner (required if LRATIO>0).
   - name: PRL
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Poisson's ratio for elastic liner (required if LRATIO>0).
   - name: LRATIO
     type: F
     width: 10
+    position: 60
+    default: none
+    desc: A non-zero value activates the elastic liner and defines the ratio of liner thickness to total
+      fabric thickness (optional).
   - name: DAMP
     type: F
     width: 10
-    desc: Type F
-- card: 3a
+    position: 70
+    default: none
+    desc: Rayleigh damping coefficient.  A 0.05 coefficient is recommended corresponding to 5% of critical
+      damping.  Sometimes larger values are necessary
+- card: '3'
   fields:
   - name: AOPT
     type: F
     width: 10
-  - name: X2
-    type: F
-    width: 10
-  - name: X3
-    type: F
-    width: 10
-  - name: ELA
-    type: F
-    width: 10
-  - name: LNRC
-    type: F
-    width: 10
-  - name: FORM
-    type: F
-    width: 10
-  - name: FVOPT
-    type: F
-    width: 10
-  - name: TSRFAC
-    type: F
-    width: 10
-- card: 3b
-  fields:
-  - name: AOPT
-    type: F
-    width: 10
+    position: 0
+    default: none
+    desc: "Material axes option:\nEQ.0.0: locally orthotropic with material axes determined by\n\telement
+      nodes 1, 2, and 4, as with *DEFINE_COORDINATE_NODES, and then rotated about the shell element normal
+      by the angle BETA.\n\tEQ.2.0: globally orthotropic with material axes determined by vectors defined
+      below, as with *DEFINE_COORDI_NATE_VECTOR.\n\tEQ.3.0: locally orthotropic material axes determined
+      by rotating the material axes about the element normal by an angle,\n\tBETA, from a line in the
+      plane of the element defined by\tthe cross product of the vector v with the element normal.\n\tLT.0.0:
+      the absolute value of AOPT is a coordinate system ID number (CID on *DEFINE_COORDINATE_NODES,\n\t*DEFINE_COORDINATE_SYSTEM
+      or *DEFINE_COOR_DINATE_VECTOR). Available with the R3 release of Version 971 and later."
   - name: FLC
-    type: F
+    type: F/I
     width: 10
+    position: 10
+    default: none
+    desc: 'Fabric leakage coefficient (optional), FLC
+
+      LT.0.0: |FLC| is the load curve ID of the curve defining FLC versus time.'
   - name: FAC
-    type: F
+    type: F/I
     width: 10
+    position: 20
+    default: none
+    desc: 'Fabric area coefficient (optional), FAC
+
+      LT.0.0: |FAC| is the load curve ID of the curve defining FAC versus ABSOLUTE pressure.'
   - name: ELA
-    type: F
+    type: F/I
     width: 10
+    position: 30
+    default: none
+    desc: 'Effective leakage area for blocked fabric, ELA.
+
+      LT.0.0: |ELA| is the load curve ID of the curve defining ELA versus time. The default value of zero
+      assumes that no leakage occurs. A value of .10 would assume that 10% of the blocked fabric is leaking
+      gas.'
   - name: LNRC
     type: F
     width: 10
+    position: 40
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: 'Flag to turn off compression in liner until the reference geometry is reached.
+
+      EQ.0.0: off (default),
+
+      EQ.1.0: on.'
   - name: FORM
-    type: F
+    type: I
     width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '12'
+    - '13'
+    - '14'
+    - '-14'
+    - '24'
+    desc: 'Flag to modify membrane formulation for fabric material:
+
+      EQ.0: Least costly and very reliable (default).
+
+      EQ.1:invarient local membrane coordinate system
+
+      EQ.2:Green-Lagrange strain formulation
+
+      EQ.3:large strain with nonorthogonal material angles.
+
+      EQ.4:large strain with nonorthogonal material angles and nonlinear stress strain behavior. Define
+      optional load curve IDs on optional card.
+
+      EQ12,13,14 are the updated versions of forms 2,3,4 respectively
+
+      EQ.#14.0: Same as form 14, but invokes reading of card 7
+
+      EQ.24.0: Enhanced version of formulation 14. See Remark 11.'
   - name: FVOPT
-    type: F
+    type: I
     width: 10
+    position: 60
+    default: '0'
+    desc: "Fabric venting option. \nEQ. 1: Wang-Nefske formulas for venting through an orifice are used.
+      Blockage is not considered. \nEQ. 2: Wang-Nefske formulas for venting through an orifice are used.
+      Blockage of venting area due to contact is considered. \nEQ. 3: Leakage formulas of Graefe, Krummheuer,
+      and Siejak [1990] are used. Blockage is not considered. \nEQ. 4: Leakage formulas of Graefe, Krummheuer,
+      and Siejak [1990] are used. Blockage of venting area due to contact is considered. \nEQ. 5: Leakage
+      formulas based on flow through a porous media are used. Blockage is not considered. \nEQ. 6: Leakage
+      formulas based on flow through a porous media are used. Blockage of venting area due to contact
+      is considered. \nEQ. 7: Leakage is based on gas volume outflow versus pressure load curve. Blockage
+      is not considered. Absolute pressure is used in the porous-velocity-versus-pressure load curve,
+      given as FAC in the *MAT_FABRIC card. \nEQ. 8: Leakage is based on gas volume outflow versus pressure
+      load curve. Blockage of venting or porous area due to contact is considered. Absolute pressure is
+      used in the porous-velocity-versus-pressure load curve, given as FAC in the *MAT_FABRIC card.\nLT.0:\t|FVOPT|
+      defines the same fabric venting options as above, but a new formula for the leakage area is used
+      to replace the element area. See Remark 16."
   - name: TSRFAC
-    type: F
+    type: F/I
     width: 10
-- card: 3c
-  fields:
-  - name: AOPT
-    type: F
-    width: 10
-  - name: FLC
-    type: F
-    width: 10
-  - name: FAC
-    type: F
-    width: 10
-  - name: ELA
-    type: F
-    width: 10
-  - name: LNRC
-    type: F
-    width: 10
-  - name: FORM
-    type: F
-    width: 10
-  - name: FVOPT
-    type: F
-    width: 10
-  - name: TSRFAC
-    type: F
-    width: 10
-- card: 3d
-  fields:
-  - name: AOPT
-    type: F
-    width: 10
-  - name: FLC
-    type: F
-    width: 10
-  - name: FAC
-    type: F
-    width: 10
-  - name: ELA
-    type: F
-    width: 10
-  - name: LNRC
-    type: F
-    width: 10
-  - name: FORM
-    type: F
-    width: 10
-  - name: FVOPT
-    type: F
-    width: 10
-  - name: TSRFAC
-    type: F
-    width: 10
-- card: 3e
-  fields:
-  - name: AOPT
-    type: F
-    width: 10
-  - name: FLC
-    type: F
-    width: 10
-  - name: FAC
-    type: F
-    width: 10
-  - name: ELA
-    type: F
-    width: 10
-  - name: LNRC
-    type: F
-    width: 10
-  - name: FORM
-    type: F
-    width: 10
-  - name: FVOPT
-    type: F
-    width: 10
-  - name: TSRFAC
-    type: F
-    width: 10
+    position: 70
+    default: '0'
+    desc: "Tensile stress cutoff reduction factor: \nLT.0: |TSRFAC| is the load curve ID of the curve
+      defining TSRFAC versus time.\nGT.0 and LT.1:\tTSRFAC applied from time 0.\nGE.1:\tTSRFAC is the
+      ID of a curve that defines TSRFAC versus time using an alternate method (not available for FORM=0
+      or 1)."
 - card: '4'
   fields:
-  - name: L
-    type: F
+  - name: UNUSED
+    type: I
     width: 10
-  - name: R
-    type: F
-    width: 10
-  - name: C1
-    type: F
-    width: 10
-  - name: C2
-    type: F
-    width: 10
-  - name: C3
-    type: F
-    width: 10
-- card: '5'
-  fields:
+    position: 0
+    default: none
   - name: RGBRTH
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: "Material dependent birth time of airbag reference geometry. Nonzero\n RGBRTH overwrites the
+      birth time defined in the *AIRBAG_REFERENCE_GEOMETRY_BIRTH section. RGBRTH also applies to\nreference
+      geometry defined by *AIRBAG_SHELL_REFERENCE_GEOMETRY"
   - name: A0REF
-    type: F
+    type: I
     width: 10
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Calculation option of initial area, A0, used for airbag porosity leakage calculation.\nEQ.0.:\tdefault.
+      \ Use the initial geometry defined in *NODE.\nEQ.1.:\tUse the reference geometry defined in *AIRBAG_REFERENCE_GEOMETRY
+      or *AIRBAG_SHELL_REFERENCE_GEOMETRY."
   - name: A1
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Component of vector a for AOPT = 2.
   - name: A2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Component of vector a for AOPT = 2.
   - name: A3
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Component of vector a for AOPT = 2.
   - name: X0
     type: F
     width: 10
+    position: 60
+    default: none
+    desc: 'Coefficients of Anagonye and Wang [1999] porosity equation for the leakage area:      '
   - name: X1
     type: F
     width: 10
-- card: '6'
+    position: 70
+    default: none
+    desc: 'Coefficients of Anagonye and Wang [1999] porosity equation for the leakage area:      '
+- card: '5'
   fields:
   - name: V1
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Component of vector v for AOPT = 3.
   - name: V2
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Component of vector v for AOPT = 3.
   - name: V3
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Component of vector v for AOPT = 3.
+  - name: '-'
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: unused
+  - name: '-'
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: unused
+  - name: '-'
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: unused
   - name: BETA
     type: F
     width: 10
+    position: 60
+    default: none
+    desc: Material angle in degrees for AOPT=3, may be overridden on the element card, see *ELEMENT_SHELL_BETA.
   - name: ISREFG
     type: I
     width: 10
-- card: '7'
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Initial stress by reference geometry for FORM=12
+
+      EQ.0.0:  default.  Not active.
+
+      EQ.1.0:  active'
+- card: '6'
   fields:
   - name: LCA
     type: I
     width: 10
+    position: 0
+    default: '0'
+    desc: Load curve ID for stress versus strain along the a-axis fiber; available when FORM=4 only. If
+      zero, EA is used.
+    link: '*DEFINE_CURVE'
   - name: LCB
     type: I
     width: 10
+    position: 10
+    default: '0'
+    desc: Load curve ID for stress versus strain along the b-axis fiber; available when FORM=4 only. If
+      zero, EB is used.
+    link: '*DEFINE_CURVE'
   - name: LCAB
     type: I
     width: 10
+    position: 20
+    default: '0'
+    desc: Load curve ID for stress versus strain in the ab-plane; available when FORM=4 only. If zero,
+      GAB is used.
+    link: '*DEFINE_CURVE'
   - name: LCUA
     type: I
     width: 10
+    position: 30
+    default: '0'
+    desc: Unload/reload curve ID for stress versus strain along the a-axis fiber; available when FORM=4
+      only. If zero, LCA is used.
+    link: '*DEFINE_CURVE'
   - name: LCUB
     type: I
     width: 10
+    position: 40
+    default: '0'
+    desc: Load curve ID for stress versus strain along the b-axis fiber; available when FORM=4 only. If
+      zero, LCB is used.
+    link: '*DEFINE_CURVE'
   - name: LCUAB
     type: I
     width: 10
+    position: 50
+    default: '0'
+    desc: Load curve ID for stress versus strain in the ab-plane; available when FORM=4 only. If zero,
+      LCAB is used.
+    link: '*DEFINE_CURVE'
   - name: RL
     type: F
     width: 10
-- card: '8'
+    position: 60
+    default: none
+    desc: Optional reloading parameter for FORM=14.  Values between 0.0 (reloading on unloading curve-default)
+      and 1.0 (reloading on a minimum linear slope between unloading curve and loading curve) are possible.
+- card: '7'
   fields:
   - name: LCAA
     type: I
     width: 10
+    position: 0
+    default: none
+    desc: Load curve or table ID. Load curve ID defines the stress along the a-axis fiber versus biaxial
+      strain. Table ID defines for each directional strain rate a load curve representing stress along
+      the a-axis fiber versus biaxial strain. Available for FORM=-14 only, if zero, LCA is used.
+    link: '*DEFINE_CURVE'
   - name: LCBB
     type: I
     width: 10
+    position: 10
+    default: none
+    desc: Load curve or table ID. Load curve ID defines the stress along the b-axis fiber versus biaxial
+      strain. Table ID defines for each directional strain rate a load curve representing stress along
+      the b-axis fiber versus biaxial strain. Available for FORM=-14 only, if zero, LCB is used.
+    link: '*DEFINE_CURVE'
   - name: H
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Normalized hysteresis parameter between 0 and 1.
   - name: DT
-    type: F
+    type: I
     width: 10
+    position: 30
+    default: none
+    desc: 'Strain rate averaging option.
+
+      EQ.0.0: Strain rate is evaluated using a running average.
+
+      LT.0.0: Strain rate is evaluated using average of last 11 time steps.
+
+      GT.0.0: Strain rate is averaged over the last DT time units.'
+  - name: ' '
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: NOT USED
   - name: ECOAT
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Young's modulus of coat material, see remark 14.
   - name: SCOAT
     type: F
     width: 10
+    position: 60
+    default: none
+    desc: Yield stress of coat material, see remark 14.
   - name: TCOAT
     type: F
     width: 10
-remarks: '1 4 4 4 VARIABLE DESCRIPTION GAB Gab, shear modulus in the ab direction. Set to zero for an isotropic elastic material.
-  CSE Compressive stress elimination option (see Remark 1): EQ.0.0: Do not eliminate compressive stresses (default). EQ.1.0:
-  Eliminate compressive stresses. This option does not apply to the liner. EL Young''s modulus for elastic liner (required
-  if LRATIO > 0) PRL Poisson''s ratio for elastic liner (required if LRATIO > 0) LRATIO A non-zero value activates the elastic
-  liner and defines the ratio of liner thickness to total fabric thickness (optional). DAMP Rayleigh damping coefficient.
-  A 0.05 coefficient is recommended corresponding to 5% of critical damping. Sometimes larger values are necessary. This card
-  is included if and only if 0 < X0 < 1 (see Card 5). Card 3a 1 2 3 4 5 6 7 8 Variable AOPT X2 X3 ELA LNRC FORM FVOPT TSRFAC
-  Type F F F F F F F F VARIABLE DESCRIPTION AOPT Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description).
-  Also, please refer to Remark 5 for additional information specific to fiber directions for fabrics: EQ.0.0: Locally orthotropic
-  with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES, and then rotated about the
-  element normal by an angle BETA EQ.2.0: Globally orthotropic with material axes determined by vectors defined below, as
-  with *DEFINE_COORDI- NATE_VECTOR EQ.3.0: Locally orthotropic material axes determined by rotating the material axes about
-  the element normal by an angle, BETA, from a line in the plane of the element defined by the cross product of the vector
-  v with the element normal LT.0.0: The absolute value of AOPT is a coordinate system ID number (CID on *DEFINE_COORDINATE_NODES,
-  *DEFINE_COORDINATE_SYSTEM or *DEFINE_CO- ORDINATE_VECTOR). Available in R3 version of 971 and later. X2 Coefficient of the
-  porosity from the equation in Anagonye and Wang [1999] X3 Coefficient of the porosity equation of Anagonye and Wang [1999]
-  ELA Effective leakage area for blocked fabric, ELA (see Remark 3): LT.0.0: |ELA| is the load curve ID of the curve defining
-  ELA as a function of time. The default value of zero assumes that no leakage occurs. A value of .10 would assume that 10%
-  of the blocked fabric is leaking gas. LNRC Flag to turn off compression in liner until the reference geometry is reached,
-  that is, the fabric element becomes tensile (see Remark 4): EQ.0.0: Off EQ.1.0: On EQ.2.0: Liner''s resistance force follows
-  the strain restoration factor, TSRFAC. VARIABLE DESCRIPTION FORM Flag to modify membrane formulation for fabric material:
-  EQ.0.0: Default. Least costly and very reliable. EQ.1.0: Invariant local membrane coordinate system EQ.2.0: Green-Lagrange
-  strain formulation EQ.3.0: Large strain with nonorthogonal material angles. See Remark 5. EQ.4.0: Large strain with nonorthogonal
-  material angles and nonlinear stress strain behavior. Define optional load curve IDs on optional card. EQ.12.0: Enhanced
-  version of formulation 2. See Remark 11. EQ.13.0: Enhanced version of formulation 3. See Remark 11. EQ.14.0: Enhanced version
-  of formulation 4. See Remark 11. EQ.-14.0: Same as formulation 14 but invokes reading of Card 8. See Remark 14. EQ.24.0:
-  Enhanced version of formulation 14. See Remark 11. FVOPT Fabric venting option (see Remark 9). EQ.1: Wang-Nefske formulas
-  for venting through an orifice are used. Blockage is not considered. EQ.2: Wang-Nefske formulas for venting through an orifice
-  are used. Blockage of venting area due to contact is considered. EQ.3: Leakage formulas of Graefe, Krummheuer, and Siejak
-  [1990] are used. Blockage is not considered. EQ.4: Leakage formulas of Graefe, Krummheuer, and Siejak [1990] are used. Blockage
-  of venting area due to contact is considered. EQ.5: Leakage formulas based on flow through a porous media are used. Blockage
-  is not considered. EQ.6: Leakage formulas based on flow through a porous media are used. Blockage of venting area due to
-  contact is considered. EQ.7: Leakage is based on gas volume outflow versus pressure load curve [Lian, 2000]. Blockage is
-  not considered. Absolute pressure is used in the porous-velocity-versuspressure load curve, given as FAC in the *MAT_FABRIC
-  VARIABLE DESCRIPTION card. EQ.8: Leakage is based on gas volume outflow versus pressure load curve [Lian 2000]. Blockage
-  of venting or porous area due to contact is considered. Absolute pressure is used in the porous-velocity-versus-pressure
-  load curve, given as FAC in the *MAT_FABRIC card. LT.0: |FVOPT| defines the same fabric venting options as above, but a
-  new formula for the leakage area is used to replace the element area. See Remark 16. Note: See Remark 17 for FVOPT option
-  for CPM (*AIRBAG_PARTICLE) bags. TSRFAC Strain restoration factor (see Remark 10): LT.0: |TSRFAC| is the ID of a curve defining
-  TSRFAC as a function of time. GT.0 and LT.1: TSRFAC applied from time 0. GE.1: TSRFAC is the ID of a curve that defines
-  TSRFAC as a function of time using an alternate method (not available for FORM = 0 or 1). This card is included if and only
-  if X0 = 0 or X = -1 and FVOPT < 7. Card 3b 1 2 3 4 5 6 7 8 Variable AOPT FLC FAC ELA LNRC FORM FVOPT TSRFAC Type F F F F
-  F F F F Remarks 2 2 3 4 11 9 10 VARIABLE DESCRIPTION AOPT Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more
-  complete description). Also, please refer to Remark 5 for additional information specific to fiber directions for fabrics:
-  EQ.0.0: Locally orthotropic with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES,
-  and then rotated about the element normal by an angle BETA VARIABLE DESCRIPTION EQ.2.0: Globally orthotropic with material
-  axes determined by vectors defined below, as with *DEFINE_COORDI- NATE_VECTOR EQ.3.0: Locally orthotropic material axes
-  determined by rotating the material axes about the element normal by an angle, BETA, from a line in the plane of the element
-  defined by the cross product of the vector v with the element normal LT.0.0: The absolute value of AOPT is a coordinate
-  system ID number (CID on *DEFINE_COORDINATE_NODES, *DEFINE_COORDINATE_SYSTEM or *DEFINE_CO- ORDINATE_VECTOR). Available
-  in R3 version of 971 and later. FLC Optional porous leakage flow coefficient. (See theory manual.) GE.0: Porous leakage
-  flow coefficient. LT.0: |FLC| is interpreted as a load curve ID defining FLC as a function of time. FAC Optional characteristic
-  fabric parameter. (See theory manual.) GE.0: Characteristic fabric parameter LT.0: |FAC| is interpreted as a load curve
-  ID defining FAC as a function of absolute pressure. ELA Effective leakage area for blocked fabric, ELA (see Remark 3): LT.0.0:
-  |ELA| is the load curve ID of the curve defining ELA as a function of time. The default value of zero assumes that no leakage
-  occurs. A value of .10 would assume that 10% of the blocked fabric is leaking gas. LNRC Flag to turn off compression in
-  liner until the reference geometry is reached, that is, the fabric element becomes tensile: EQ.0.0: Off EQ.1.0: On FORM
-  Flag to modify membrane formulation for fabric material: EQ.0.0: Default. Least costly and very reliable. EQ.1.0: Invariant
-  local membrane coordinate system VARIABLE DESCRIPTION EQ.2.0: Green-Lagrange strain formulation EQ.3.0: Large strain with
-  nonorthogonal material angles. See Remark 5. EQ.4.0: Large strain with nonorthogonal material angles and nonlinear stress
-  strain behavior. Define optional load curve IDs on optional card. EQ.12.0: Enhanced version of formulation 2. See Remark
-  11. EQ.13.0: Enhanced version of formulation 3. See Remark 11. EQ.14.0: Enhanced version of formulation 4. See Remark 11.
-  EQ.-14.0: Same as formulation 14 but invokes reading of Card 8. See Remark 14. EQ.24.0: Enhanced version of formulation
-  14. See Remark 11. FVOPT Fabric venting option. EQ.1: Wang-Nefske formulas for venting through an orifice are used. Blockage
-  is not considered. EQ.2: Wang-Nefske formulas for venting through an orifice are used. Blockage of venting area due to contact
-  is considered. EQ.3: Leakage formulas of Graefe, Krummheuer, and Siejak [1990] are used. Blockage is not considered. EQ.4:
-  Leakage formulas of Graefe, Krummheuer, and Siejak [1990] are used. Blockage of venting area due to contact is considered.
-  EQ.5: Leakage formulas based on flow through a porous media are used. Blockage is not considered. EQ.6: Leakage formulas
-  based on flow through a porous media are used. Blockage of venting area due to contact is considered. LT.0: |FVOPT| defines
-  the same fabric venting options as above, but a new formula for the leakage area is used to replace the element area. See
-  Remark 16. Note: See Remark 17 for FVOPT option for CPM (*AIRBAG_PARTICLE) bags. TSRFAC Strain restoration factor: LT.0:
-  |TSRFAC| is the ID of a curve defining TSRFAC VARIABLE DESCRIPTION as a function of time. GT.0 and LT.1: TSRFAC applied
-  from time 0. GE.1: TSRFAC is the ID of a curve that defines TSRFAC as a function of time using an alternate method (not
-  available for FORM = 0 or 1). This card is included if and only if X0 = 0 or X0 = -1 and FVOPT ≥ 7. Card 3c 1 2 3 4 5 6
-  7 8 Variable AOPT FLC FAC ELA LNRC FORM FVOPT TSRFAC Type F F F F F F F F Remarks 2 2 3 4 11 9 10 VARIABLE DESCRIPTION AOPT
-  Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description). Also, please refer to Remark 5 for
-  additional information specific to fiber directions for fabrics: EQ.0.0: Locally orthotropic with material axes determined
-  by element nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES, and then rotated about the element normal by an angle
-  BETA EQ.2.0: Globally orthotropic with material axes determined by vectors defined below, as with *DEFINE_COORDI- NATE_VECTOR
-  EQ.3.0: Locally orthotropic material axes determined by rotating the material axes about the element normal by an angle,
-  BETA, from a line in the plane of the element defined by the cross product of the vector v with the element normal LT.0.0:
-  The absolute value of AOPT is a coordinate system ID number (CID on *DEFINE_COORDINATE_NODES, *DEFINE_COORDINATE_SYSTEM
-  or *DEFINE_CO- ORDINATE_VECTOR). Available in R3 version of 971 and later. VARIABLE DESCRIPTION FLC Optional porous leakage
-  flow coefficient. (See theory manual.) GE.0: Porous leakage flow coefficient LT.0: |FLC| is interpreted as a load curve
-  ID defining FLC as a function of time. FAC Optional characteristic fabric parameter. (See theory manual.) GE.0: Characteristic
-  fabric parameter LT.0: |FAC| is interpreted as a load curve ID giving leakage volume flux rate as a function of absolute
-  pressure. The volume flux (per area) rate (per time) has the dimensions of d(volflux) dt ⁄ ≈[length]3 ([length]2[time])
-  ⁄ ≈[length] [time] ⁄ , equivalent to relative porous gas speed. ELA Effective leakage area for blocked fabric, ELA (see
-  Remark 3): LT.0.0: |ELA| is the load curve ID of the curve defining ELA as a function of time. The default value of zero
-  assumes that no leakage occurs. A value of .10 would assume that 10% of the blocked fabric is leaking gas. LNRC Flag to
-  turn off compression in liner until the reference geometry is reached, that is, the fabric element becomes tensile: EQ.0.0:
-  Off EQ.1.0: On FORM Flag to modify membrane formulation for fabric material: EQ.0.0: Default. Least costly and very reliable.
-  EQ.1.0: Invariant local membrane coordinate system EQ.2.0: Green-Lagrange strain formulation EQ.3.0: Large strain with nonorthogonal
-  material angles. See Remark 5. EQ.4.0: Large strain with nonorthogonal material angles and nonlinear stress strain behavior.
-  Define optional load curve IDs on optional card. VARIABLE DESCRIPTION EQ.12.0: Enhanced version of formulation 2. See Remark
-  11. EQ.13.0: Enhanced version of formulation 3. See Remark 11. EQ.14.0: Enhanced version of formulation 4. See Remark 11.
-  EQ.-14.0: Same as formulation 14 but invokes reading of Card 8. See Remark 14. EQ.24.0: Enhanced version of formulation
-  14. See Remark 11. FVOPT Fabric venting option: EQ.7: Leakage is based on gas volume outflow versus pressure load curve
-  [Lian, 2000]. Blockage is not considered. Absolute pressure is used in the porous-velocity-versuspressure load curve, given
-  as FAC in the *MAT_FABRIC card. EQ.8: Leakage is based on gas volume outflow versus pressure load curve [Lian 2000]. Blockage
-  of venting or porous area due to contact is considered. Absolute pressure is used in the porous-velocity-versus-pressure
-  load curve, given as FAC in the *MAT_FABRIC card. Note: See Remark 17 for FVOPT option for CPM (*AIRBAG_PARTICLE) bags.
-  TSRFAC Strain restoration factor: LT.0: |TSRFAC| is the ID of a curve defining TSRFAC as a function of time. GT.0 and LT.1:
-  TSRFAC applied from time 0. GE.1: TSRFAC is the ID of a curve that defines TSRFAC as a function of time using an alternate
-  method (not available for FORM = 0 or 1). ELA Effective leakage area for blocked fabric, ELA (see Remark 3): LT.0.0: |ELA|
-  is the load curve ID of the curve defining ELA as a function of time. The default value of zero assumes that no leakage
-  occurs. A value of .10 would assume that 10% of the blocked fabric is leaking gas. This card is included if and only if
-  X0 = 1 and FVOPT < 7. Card 3d 1 2 3 4 5 6 7 8 Variable AOPT FLC FAC ELA LNRC FORM FVOPT TSRFAC Type F F F F F F F F Remarks
-  2 2 3 4 11 9 10 VARIABLE DESCRIPTION AOPT Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description).
-  Also, please refer to Remark 5 for additional information specific to fiber directions for fabrics: EQ.0.0: Locally orthotropic
-  with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES, and then rotated about the
-  element normal by an angle BETA EQ.2.0: Globally orthotropic with material axes determined by vectors defined below, as
-  with *DEFINE_COORDI- NATE_VECTOR EQ.3.0: Locally orthotropic material axes determined by rotating the material axes about
-  the element normal by an angle, BETA, from a line in the plane of the element defined by the cross product of the vector
-  v with the element normal LT.0.0: The absolute value of AOPT is a coordinate system ID number (CID on *DEFINE_COORDINATE_NODES,
-  *DEFINE_COORDINATE_SYSTEM or *DEFINE_CO- ORDINATE_VECTOR). Available in R3 version of 971 and later. FLC Optional porous
-  leakage flow coefficient. (See theory manual.) GE.0: Porous leakage flow coefficient. LT.0: |FLC| is interpreted as a load
-  curve ID defining FLC as a function of the stretching ratio defined as rs= A/A0. See notes below. FAC Optional characteristic
-  fabric parameter. (See theory manual.) VARIABLE DESCRIPTION GE.0: Characteristic fabric parameter LT.0: |FAC| is interpreted
-  as a load curve defining FAC as a function of the pressure ratio rp= Pair/Pbag. See Remark 2 below. ELA Effective leakage
-  area for blocked fabric, ELA (see Remark 3): LT.0.0: |ELA| is the load curve ID of the curve defining ELA as a function
-  of time. The default value of zero assumes that no leakage occurs. A value of .10 would assume that 10% of the blocked fabric
-  is leaking gas. LNRC Flag to turn off compression in liner until the reference geometry is reached, that is, the fabric
-  element becomes tensile: EQ.0.0: Off EQ.1.0: On FORM Flag to modify membrane formulation for fabric material: EQ.0.0: Default.
-  Least costly and very reliable. EQ.1.0: Invariant local membrane coordinate system EQ.2.0: Green-Lagrange strain formulation
-  EQ.3.0: Large strain with nonorthogonal material angles. See Remark 5. EQ.4.0: Large strain with nonorthogonal material
-  angles and nonlinear stress strain behavior. Define optional load curve IDs on optional card. EQ.12.0: Enhanced version
-  of formulation 2. See Remark 11. EQ.13.0: Enhanced version of formulation 3. See Remark 11. EQ.14.0: Enhanced version of
-  formulation 4. See Remark 11. EQ.-14.0: Same as formulation 14 but invokes reading of Card 8. See Remark 14. EQ.24.0: Enhanced
-  version of formulation 14. See Remark 11. FVOPT Fabric venting option. EQ.1: Wang-Nefske formulas for venting through an
-  orifice are used. Blockage is not considered. EQ.2: Wang-Nefske formulas for venting through an orifice are VARIABLE DESCRIPTION
-  used. Blockage of venting area due to contact is considered. EQ.3: Leakage formulas of Graefe, Krummheuer, and Siejak [1990]
-  are used. Blockage is not considered. EQ.4: Leakage formulas of Graefe, Krummheuer, and Siejak [1990] are used. Blockage
-  of venting area due to contact is considered. EQ.5: Leakage formulas based on flow through a porous media are used. Blockage
-  is not considered. EQ.6: Leakage formulas based on flow through a porous media are LT.0: |FVOPT| defines the same fabric
-  venting options as above, but a new formula for the leakage area is used to replace the element area. See Remark 16. Note:
-  See Remark 17 for FVOPT option for CPM (*AIRBAG_PARTICLE) bags. TSRFAC Strain restoration factor: LT.0: |TSRFAC| is the
-  ID of a curve defining TSRFAC as a function of time. GT.0 and LT.1: TSRFAC applied from time 0. GE.1: TSRFAC is the ID of
-  a curve that defines TSRFAC as a function of time using an alternate method (not available for FORM = 0 or 1). This card
-  is included if and only if X0 = 1 and FVOPT ≥ 7. Card 3e 1 2 3 4 5 6 7 8 Variable AOPT FLC FAC ELA LNRC FORM FVOPT TSRFAC
-  Type F F F F F F F F Remarks 2 2 3 4 11 9 10 VARIABLE DESCRIPTION AOPT Material axes option (see MAT_OPTIONTROPIC_ELASTIC
-  for a more complete description). Also, please refer to Remark 5 for additional information specific to fiber directions
-  for fabrics: EQ.0.0: Locally orthotropic with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI-
-  NATE_NODES, and then rotated about the element normal by an angle BETA EQ.2.0: Globally orthotropic with material axes determined
-  by vectors defined below, as with *DEFINE_COORDI- NATE_VECTOR EQ.3.0: Locally orthotropic material axes determined by rotating
-  the material axes about the element normal by an angle, BETA, from a line in the plane of the element defined by the cross
-  product of the vector v with the element normal LT.0.0: The absolute value of AOPT is a coordinate system ID number (CID
-  on *DEFINE_COORDINATE_NODES, *DEFINE_COORDINATE_SYSTEM or *DEFINE_CO- ORDINATE_VECTOR). Available in R3 version of 971 and
-  later. FLC Optional porous leakage flow coefficient. (See theory manual.) GE.0: Porous leakage flow coefficient. LT.0: |FLC|
-  is interpreted as a load curve ID defining FLC as a function of the stretching ratio defined as rs= A/A0. See notes below.
-  FAC Optional characteristic fabric parameter. (See theory manual.) GE.0: Characteristic fabric parameter LT.0: |FAC| is
-  interpreted as a load curve defining leakage volume flux rate versus the pressure ratio defined as rp= Pair/Pbag. See Remark
-  2 below. The volume flux (per area) rate (per time) has the unit of d(volflux) dt ⁄ ≈[length]3 ([length]2[time]) ⁄ ≈[length]
-  [time] ⁄ , equivalent to relative porous gas speed. VARIABLE DESCRIPTION ELA Effective leakage area for blocked fabric,
-  ELA (see Remark 3): LT.0.0: |ELA| is the load curve ID of the curve defining ELA as a function of time. The default value
-  of zero assumes that no leakage occurs. A value of .10 would assume that 10% of the blocked fabric is leaking gas. LNRC
-  Flag to turn off compression in liner until the reference geometry is reached, that is, the fabric element becomes tensile:
-  EQ.0.0: Off EQ.1.0: On FORM Flag to modify membrane formulation for fabric material: EQ.0.0: Default. Least costly and very
-  reliable. EQ.1.0: Invariant local membrane coordinate system EQ.2.0: Green-Lagrange strain formulation EQ.3.0: Large strain
-  with nonorthogonal material angles. See Remark 5. EQ.4.0: Large strain with nonorthogonal material angles and nonlinear
-  stress strain behavior. Define optional load curve IDs on optional card. EQ.12.0: Enhanced version of formulation 2. See
-  Remark 11. EQ.13.0: Enhanced version of formulation 3. See Remark 11. EQ.14.0: Enhanced version of formulation 4. See Remark
-  11. EQ.-14.0: Same as formulation 14 but invokes reading of Card 8. See Remark 14. EQ.24.0: Enhanced version of formulation
-  14. See Remark 11. FVOPT Fabric venting option. EQ.7: Leakage is based on gas volume outflow versus pressure load curve
-  [Lian, 2000]. Blockage is not considered. Absolute pressure is used in the porous-velocity-versuspressure load curve, given
-  as FAC in the *MAT_FABRIC card. EQ.8: Leakage is based on gas volume outflow versus pressure load curve [Lian 2000]. Blockage
-  of venting or porous area due to contact is considered. Absolute pressure is used in the porous-velocity-versus-pressure
-  load curve, VARIABLE DESCRIPTION given as FAC in the *MAT_FABRIC card. Note: See Remark 17 for FVOPT option for CPM (*AIRBAG_PARTICLE)
-  bags. TSRFAC Strain restoration factor: LT.0: |TSRFAC| is the ID of a curve defining TSRFAC as a function of time. GT.0
-  and LT.1: TSRFAC applied from time 0. GE.1: TSRFAC is the ID of a curve that defines TSRFAC as a function of time using
-  an alternate method (not available for FORM = 0 or 1). Additional card for FVOPT < 0. Card 4 1 2 3 4 5 6 7 8 Variable L
-  R C1 C2 C3 Type F F F F F VARIABLE DESCRIPTION L Dimension of unit cell (length) R Radius of yarn (length) C1 Pressure coefficient
-  (dependent on unit system) C2 Pressure exponent C3 Strain coefficient Card 5 1 2 3 4 5 6 7 8 Variable RGBRTH A0REF A1 A2
-  A3 X0 X1 Type F F F F F F F VARIABLE DESCRIPTION RGBRTH Material dependent birth time of airbag reference geometry. Nonzero
-  RGBRTH overwrites the birth time defined in the *AIRBAG_- REFERENCE_GEOMETRY_BIRTH keyword. RGBRTH also applies to reference
-  geometry defined by *AIRBAG_SHELL_REF- ERENCE_GEOMETRY. A0REF Calculation option of initial area, A0, used for airbag porosity
-  leakage calculation. EQ.0.: Default. Use the initial geometry defined in *NODE. EQ.1.: Use the reference geometry defined
-  in *AIRBAG_REF- ERENCE_GEOMETRY or *AIRBAG_SHELL_REFER- ENCE_GEOMETRY. A1, A2, A3 Components of vector a for AOPT = 2 X0,
-  X1 Coefficients of Anagonye and Wang [1999] porosity equation for the leakage area: Aleak = A0(X0 + X1rs+ X2rp+ X3rsrp)
-  X0.EQ.-1: Compressing seal vent option. The leakage area is evaluated as Aleak = max(Acurrent −A0, 0). Card 6 1 2 3 4 5
-  6 7 8 Variable V1 V2 V3 BETA ISREFG Type F F F F I VARIABLE DESCRIPTION V1, V2, V3 Components of vector v for AOPT = 3 BETA
-  Material angle in degrees for AOPT = 0 and 3, may be overridden on the element card, see *ELEMENT_SHELL_BETA. ISREFG Initialize
-  stress by *AIRBAG_REFERENCE_GEOMETRY. This option applies only to FORM = 12. Note that *MAT_FABRIC cannot be initialized
-  using a dynain file because *INITIAL_- STRESS_SHELL is not applicable to *MAT_FABRIC. EQ.0.0: Default. Not active. EQ.1.0:
-  Active Additional card for FORM = 4, 14, -14, or 24. Card 7 1 2 3 4 5 6 7 8 Variable LCA LCB LCAB LCUA LCUB LCUAB RL Type
-  I I I I I I F VARIABLE DESCRIPTION LCA Load curve or table ID. Load curve ID defines the stress as a function of uniaxial
-  strain along the a-axis fiber. Table ID defines for each strain rate a load curve representing stress as a function of uniaxial
-  strain along the a-axis fiber. The load curve is available for FORM = 4, 14, –14, and 24 while the table is allowed only
-  for FORM = -14. If zero, EA is used. For FORM = 14, -14, and 24, this curve can be defined in both tension and compression;
-  see Remark 6 below. LCB Load curve or table ID. Load curve ID defines the stress as a function of uniaxial strain along
-  the b-axis fiber. Table ID defines for each strain rate a load curve representing stress as a function of uniaxial strain
-  along the b-axis fiber. The load curve is available for FORM = 4, 14, -14, and 24 while the table is allowed only for FORM
-  = -14. If zero, EB is used. For FORM = 14, -14, and 24, this curve can be defined in both tension and compression; see Remark
-  6 below. LCAB Load curve ID for shear stress as a function of shear strain in the ab-plane. If zero, GAB is used. LCUA Unload/reload
-  curve ID for stress as a function of strain along the a-axis fiber. If zero, LCA is used. LCUB Unload/reload curve ID for
-  stress as a function of strain along the b-axis fiber. If zero, LCB is used. LCUAB Unload/reload curve ID for shear stress
-  as a function of shear strain in the ab-plane. If zero, LCAB is used. RL Optional reloading parameter for FORM = 14 and
-  24. Values between 0.0 (reloading on unloading curve-default) and 1.0 (reloading on a minimum linear slope between unloading
-  curve and loading curve) are possible. Additional card for FORM = -14. Card 8 1 2 3 4 5 6 7 8 Variable LCAA LCBB H DT ECOAT
-  SCOAT TCOAT Type I I F F F F F VARIABLE DESCRIPTION LCAA Load curve or table ID. Load curve ID defines the stress along
-  the a-axis fiber as a function of biaxial strain. Table ID defines for each directional strain rate a load curve representing
-  stress along the aaxis fiber as a function of biaxial strain. If zero, LCA is used. LCBB Load curve or table ID. Load curve
-  ID defines the stress along the b-axis fiber as a function of biaxial strain. Table ID defines for each directional strain
-  rate a load curve representing stress along the baxis fiber as a function of biaxial strain. If zero, LCB is used. H Normalized
-  hysteresis parameter between 0 and 1 DT Strain rate averaging option: EQ.0.0: Strain rate is evaluated using a running average
-  LT.0.0: Strain rate is evaluated using average of last 11 time steps GT.0.0: Strain rate is averaged over the last DT time
-  units ECOAT Young''s modulus of coat material; see Remark 14. SCOAT Yield stress of coat material; see Remark 14. TCOAT
-  Thickness of coat material, may be positive or negative; see Remark 14. Remarks: 1. The Compressive Stress Elimination Option
-  for Airbag Wrinkling. Setting CSE = 1 switches off compressive stress in the fabric, thereby eliminating wrinkles. Without
-  this "no compression" option, the geometry of the bag''s wrinkles controls the amount of mesh refinement. In eliminating
-  the wrinkles, this feature reduces the number of elements needed to attain an accurate solution. The no compression option
-  can allow elements to collapse to a line which can lead to elements becoming tangled. The elastic liner option is one way
-  to add some stiffness in compression to prevent this, see Remark 4. Alternatively, when using fabric formulations 14, -14,
-  or 24 (see FORM) tangling can be reduced by defining stress/strain curves that include negative strain and stress values.
-  See Remark 6. 2. Porosity. The parameters FLC and FAC are optional for the Wang-Nefske and Hybrid inflation models. It is
-  possible for the airbag to be constructed of multiple fabrics having different values for porosity and permeability. Typically,
-  FLC and FAC must be determined experimentally and their variations in time or with pressure are optional to allow for maximum
-  flexibility. 3. Effects of Airbag-Structure Interaction on Porosity. To calculate the leakage of gas through the fabric
-  it is necessary to accurately determine the leakage area. The dynamics of the airbag may cause the leakage area to change
-  during the course of the simulation. In particular, the deformation may change the leakage area, but the leakage area may
-  also decrease when the contact between the airbag and the structure blocks the flow. LS-DYNA can check the interaction of
-  the bag with the structure and split the areas into regions that are blocked and unblocked depending on whether the regions
-  are in or not in contact, respectively. Blockage effects may be controlled with the ELA field. 4. Elastic Liner. An optional
-  elastic liner can be defined using EL, PRL and LRATIO. The liner is an isotropic layer that acts in both tension and compression.
-  However, setting, LNRC to 1.0 eliminates compressive stress in the liner until both principle stresses are tensile. The
-  compressive stress elimination option, CSE = 1, has no influence on the liner behavior. 5. Fiber Axes. For formulations
-  0, 1, and 2, (see FORM) the a-axis and b-axis fiber directions are assumed to be orthogonal and are completely defined by
-  the material axes option, AOPT = 0, 2, or 3. For FORM = 3, 4, 13, or 14, the fiber directions are not assumed to be orthogonal
-  and must be specified using the ICOMP = 1 option on *SECTION_SHELL. Offset angles should be input into the B1 and B2 fields
-  used normally for integration points 1 and 2. The a-axis and b-axis directions will then be offset from the a-axis direction
-  as determined by the material axis option, AOPT = 0, 2, or 3. When reference geometry is defined, the material axes are
-  computed using coordinates from the reference geometry. The material axes are determined by computing the angle between
-  the element system and the material direction. 6. Stress as a function of Strain Curves. For formulations (see FORM) 4,
-  14, - 14, and 24, 2nd Piola-Kirchhoff stress as a function of Green''s strain curves may be defined for a-axis, b-axis,
-  and shear stresses for loading and also for unloading and reloading. Alternatively, the a-axis and b-axis curves can be
-  input us- ing engineering stress as a function of strain by setting DATYP = -2 on *DEFINE_CURVE. Additionally, for formulations
-  14, -14, and 24, the uniaxial loading curves LCA and LCB may be defined for negative values of strain and stress, that is,
-  a straightforward extension of the curves into the compressive region. This is available for modeling the compressive stresses
-  resulting from tight folding of airbags. The a-axis and b-axis stress follow the curves for the entire defined strain region
-  and if compressive behavior is desired the user should preferably make sure the curve covers all strains of interest. For
-  strains below the first point on the curve, the curve is extrapolated using the stiffness from the constant values, EA or
-  EB. Shear stress/strain behavior is assumed symmetric and curves should be defined for positive strain only. However, formulations
-  14, -14, and 24 allow the extending of the curves in the negative strain region to model asymmetric behavior. The asymmetric
-  option cannot be used with a shear stress unload curve. If a load curve is omitted, the stress is calculated from the appropriate
-  constant modulus, EA, EB, or GAB. 7. Yield Behavior. When formulations 4, 14, -14, and 24 (see FORM) are used with loading
-  and unloading curves the initial yield strain is set equal to the strain of the first point in the load curve having a stress
-  greater than zero. When the current strain exceeds the yield strain, the stress follows the load curve and the yield strain
-  is updated to the current strain. When unloading occurs, the unload/reload curve is shifted along the x-axis until it intersects
-  the load curve at the current yield strain and then the stress is calculated from the shifted curve. When using unloading
-  curves, compressive stress elimination should be active to prevent the fibers from developing compressive stress during
-  unloading when the strain remains tensile. To use this option, the unload curve should have a nonnegative second derivate
-  so that the curve will shift right as the yield stress increases. In fact, if a shift to the left would be needed, the unload
-  curves is not used and unloading will follow the load curve instead. If LCUA, LCUB, or LCUAB are input with negative curve
-  ID values, then unloading is handled differently. Instead of shifting the unload curve along the x-axis, the curve is stretched
-  in both the x-direction and y-direction such that the first point remains anchored at (0,0) and the initial intersection
-  point of the curves is moved to the current yield point. This option guarantees the stress remains tensile while the strain
-  is tensile, so compressive stress elimination is not necessary. To use this option the unload curve should have an initial
-  slope less steep than the load curve and should steepen such that it intersects the load curve at some positive strain value.
-  8. Shear Unload-Reload, Fabric Formulation, and LS-DYNA version. With release 6.0.0 of version 971, LS-DYNA changed the
-  way that unload/reload curves for shear stress-strain relations are interpreted. Let f be the shear stress unload-reload
-  curve LCUAB. Then, σab= c2f(c1εab) where the scale factors c1 and c2 depend on the fabric form (see FORM) and version of
-  LS-DYNA. Fabric form 4 14 and -14 24 c1 c2 c1 c2 c1 c2 LS971 R5.1.0 and earlier 2 1 2 1 - - LS971 R6.0.0 to R7.0 2 1 1 2
-  - - LS-DYNA R7.1 and later 2 1 1 2 1 1 When switching fabric forms or versions, the curve scale factors SFA and SFO on *DEFINE_CURVE
-  can be used to offset this behavior. 9. Per Material Venting Option. The FVOPT flag allows an airbag fabric venting equation
-  to be assigned to a material. The anticipated use for this option is to allow a vent to be defined using FVOPT = 1 or 2
-  for one material and fabric leakage to be defined for using FVOPT = 3, 4, 5, or 6 for other materials. In order to use FVOPT,
-  a venting option must first be defined for the airbag using the OPT parameter on *AIRBAG_WANG_NEFSKE or *AIRBAG_HYBRID.
-  If OPT = 0, then FVOPT is ignored. If OPT is defined and FVOPT is omitted, then FVOPT is set equal to OPT. 10. TSRFAC Option
-  to Restore Element Strains. Airbags that use a reference geometry will typically have nonzero strains at the start of the
-  calculation. To prevent such initial strains from prematurely opening an airbag, initial strains are stored and subtracted
-  from the measured strain throughout the calculation. σ= f(ε−εinitial) • Fabric formulations 2, 3, and 4 (see FORM) subtract
-  off only the initial tensile strains so these forms are typically used with CSE = 1 and LNRC = 1. • Fabric formulations
-  12, 13, 14, -14, and 24 subtract off the total initial strains, so these forms may be used with CSE = 0 or 1 and LNRC =
-  0 or 1. A side effect of this strain modification is that airbags may not achieve the correct volume when they open. Therefore,
-  the TSRFAC option is imple- mented to reduce the stored initial strain values over time thereby restoring the total stain
-  which drives the airbag towards the correct volume. During each cycle, the stored initial strains are scaled by (1.0 −TSRFAC).
-  A small value on the order of 0.0001 is typically sufficient to restore the strains in a few milliseconds of simulation
-  time. σ= f(ε−εadjustment) The adjustment to restore initial strain is then, εadjustment = εinitial ∏[1 −TSFRAC] i . a) Time
-  Dependent TSRFAC. When TSRFAC ˂ 0, |TSRFAC| becomes the ID of a curve that defines TSRFAC as a function of time. To delay
-  the effect of TSRFAC, the curve ordinate value should be initially zero and should ramp up to a small number to restore
-  the strain at an appropriate time during the simulation. The adjustment to restore initial strain is then, εadjustment(ti)
-  = εinitial ∏[1 −TSFRAC(ti)] i . To prevent airbags from opening prematurely, it is recommended to use the load curve option
-  of TSRFAC to delay the strain restoration until the airbag is partially opened due to pressure loading. b) Alternate Time
-  Dependent TSRFAC. For fabric formulations 2 and higher, a second curve option is invoked by setting TSRFAC ≥ 1 where TSRFAC
-  is again the ID of a curve that defines TSRFAC as a function of time. Like the first curve option, the stored initial strain
-  values are scaled by (1.0 −TSRFAC), but the modified initial strains are not saved, so the effect of TSRFAC does not accumulate.
-  In this case the adjustment to eliminate initial strain εadjustment(ti) = [1 −TSFRAC(ti)]εinitial. Therefore, the curve
-  should ramp up from zero to one to fully restore the strain. This option gives the user better control of the rate of restoring
-  the strain as it is a function of time rather than solution time step. 11. Enhancements to the Material Formulations. Material
-  formulations (see FORM) 12, 13, and 14 are enhanced versions of formulations 2, 3, and 4, respectively. The most notable
-  difference in their behavior is apparent when a reference geometry is used for the fabric. As discussed in Remark 10, the
-  strain is modified to prevent initial strains from prematurely opening an airbag at the start of a calculation. Formulations
-  2, 3, and 4 subtract the initial tensile strains, while the enhanced formulations subtract the total initial strains. Therefore,
-  the enhanced formula- tions can be used without setting CSE = 1 and LNRC = 1 since compressive stress cutoff is not needed
-  to prevent initial airbag movement. Formulations 2, 3, and 4 need compressive stress cutoff when used with a reference geometry
-  or they can generate compressive stress at the start of a calculation. Available for formulation 12 only, the ISREFG parameter
-  activates an option to calculate the initial stress by using a reference geometry. Material formulation 24 is an enhanced
-  version of formulation 14 implementing a correction for Poisson''s effects when stress as a function of strain curves are
-  input for the a-fiber or b-fiber. Also, for formulation 24, the outputted stress and strain in the elout or d3plot database
-  files is engineering stress and strain rather than the 2nd Piola Kirchoff and Green''s strain used by formulations other
-  than 0 and 1. 12. Noise Reduction for the Strain Rate Measure. If tables are used, then the strain rate measure is the time
-  derivative of the Green-Lagrange strain in the direction of interest. To suppress noise, the strain rate is averaged according
-  to the value of DT. If DT > 0, it is recommended to use a large enough value to suppress the noise, while being small enough
-  to not lose important information in the signal. 13. Hysteresis. The hysteresis parameter H defines the fraction of dissipated
-  energy during a load cycle in terms of the maximum possible dissipated energy. Referring to the Figure M34-1, Figure M34-1.
-  A1 A2 E S loading unloading reloading'
+    position: 70
+    default: none
+    desc: Thickness of coat material, see remark 14.
+remarks: '1 4 4 4 VARIABLE DESCRIPTION GAB Gab, shear modulus in the ab direction. Set to zero for an
+  isotropic elastic material. CSE Compressive stress elimination option (see Remark 1): EQ.0.0: Do not
+  eliminate compressive stresses (default). EQ.1.0: Eliminate compressive stresses. This option does not
+  apply to the liner. EL Young''s modulus for elastic liner (required if LRATIO > 0) PRL Poisson''s ratio
+  for elastic liner (required if LRATIO > 0) LRATIO A non-zero value activates the elastic liner and defines
+  the ratio of liner thickness to total fabric thickness (optional). DAMP Rayleigh damping coefficient.
+  A 0.05 coefficient is recommended corresponding to 5% of critical damping. Sometimes larger values are
+  necessary. This card is included if and only if 0 < X0 < 1 (see Card 5). Card 3a 1 2 3 4 5 6 7 8 Variable
+  AOPT X2 X3 ELA LNRC FORM FVOPT TSRFAC Type F F F F F F F F VARIABLE DESCRIPTION AOPT Material axes option
+  (see MAT_OPTIONTROPIC_ELASTIC for a more complete description). Also, please refer to Remark 5 for additional
+  information specific to fiber directions for fabrics: EQ.0.0: Locally orthotropic with material axes
+  determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES, and then rotated about
+  the element normal by an angle BETA EQ.2.0: Globally orthotropic with material axes determined by vectors
+  defined below, as with *DEFINE_COORDI- NATE_VECTOR EQ.3.0: Locally orthotropic material axes determined
+  by rotating the material axes about the element normal by an angle, BETA, from a line in the plane of
+  the element defined by the cross product of the vector v with the element normal LT.0.0: The absolute
+  value of AOPT is a coordinate system ID number (CID on *DEFINE_COORDINATE_NODES, *DEFINE_COORDINATE_SYSTEM
+  or *DEFINE_CO- ORDINATE_VECTOR). Available in R3 version of 971 and later. X2 Coefficient of the porosity
+  from the equation in Anagonye and Wang [1999] X3 Coefficient of the porosity equation of Anagonye and
+  Wang [1999] ELA Effective leakage area for blocked fabric, ELA (see Remark 3): LT.0.0: |ELA| is the
+  load curve ID of the curve defining ELA as a function of time. The default value of zero assumes that
+  no leakage occurs. A value of .10 would assume that 10% of the blocked fabric is leaking gas. LNRC Flag
+  to turn off compression in liner until the reference geometry is reached, that is, the fabric element
+  becomes tensile (see Remark 4): EQ.0.0: Off EQ.1.0: On EQ.2.0: Liner''s resistance force follows the
+  strain restoration factor, TSRFAC. VARIABLE DESCRIPTION FORM Flag to modify membrane formulation for
+  fabric material: EQ.0.0: Default. Least costly and very reliable. EQ.1.0: Invariant local membrane coordinate
+  system EQ.2.0: Green-Lagrange strain formulation EQ.3.0: Large strain with nonorthogonal material angles.
+  See Remark 5. EQ.4.0: Large strain with nonorthogonal material angles and nonlinear stress strain behavior.
+  Define optional load curve IDs on optional card. EQ.12.0: Enhanced version of formulation 2. See Remark
+  11. EQ.13.0: Enhanced version of formulation 3. See Remark 11. EQ.14.0: Enhanced version of formulation
+  4. See Remark 11. EQ.-14.0: Same as formulation 14 but invokes reading of Card 8. See Remark 14. EQ.24.0:
+  Enhanced version of formulation 14. See Remark 11. FVOPT Fabric venting option (see Remark 9). EQ.1:
+  Wang-Nefske formulas for venting through an orifice are used. Blockage is not considered. EQ.2: Wang-Nefske
+  formulas for venting through an orifice are used. Blockage of venting area due to contact is considered.
+  EQ.3: Leakage formulas of Graefe, Krummheuer, and Siejak [1990] are used. Blockage is not considered.
+  EQ.4: Leakage formulas of Graefe, Krummheuer, and Siejak [1990] are used. Blockage of venting area due
+  to contact is considered. EQ.5: Leakage formulas based on flow through a porous media are used. Blockage
+  is not considered. EQ.6: Leakage formulas based on flow through a porous media are used. Blockage of
+  venting area due to contact is considered. EQ.7: Leakage is based on gas volume outflow versus pressure
+  load curve [Lian, 2000]. Blockage is not considered. Absolute pressure is used in the porous-velocity-versuspressure
+  load curve, given as FAC in the *MAT_FABRIC VARIABLE DESCRIPTION card. EQ.8: Leakage is based on gas
+  volume outflow versus pressure load curve [Lian 2000]. Blockage of venting or porous area due to contact
+  is considered. Absolute pressure is used in the porous-velocity-versus-pressure load curve, given as
+  FAC in the *MAT_FABRIC card. LT.0: |FVOPT| defines the same fabric venting options as above, but a new
+  formula for the leakage area is used to replace the element area. See Remark 16. Note: See Remark 17
+  for FVOPT option for CPM (*AIRBAG_PARTICLE) bags. TSRFAC Strain restoration factor (see Remark 10):
+  LT.0: |TSRFAC| is the ID of a curve defining TSRFAC as a function of time. GT.0 and LT.1: TSRFAC applied
+  from time 0. GE.1: TSRFAC is the ID of a curve that defines TSRFAC as a function of time using an alternate
+  method (not available for FORM = 0 or 1). This card is included if and only if X0 = 0 or X = -1 and
+  FVOPT < 7. Card 3b 1 2 3 4 5 6 7 8 Variable AOPT FLC FAC ELA LNRC FORM FVOPT TSRFAC Type F F F F F F
+  F F Remarks 2 2 3 4 11 9 10 VARIABLE DESCRIPTION AOPT Material axes option (see MAT_OPTIONTROPIC_ELASTIC
+  for a more complete description). Also, please refer to Remark 5 for additional information specific
+  to fiber directions for fabrics: EQ.0.0: Locally orthotropic with material axes determined by element
+  nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES, and then rotated about the element normal by
+  an angle BETA VARIABLE DESCRIPTION EQ.2.0: Globally orthotropic with material axes determined by vectors
+  defined below, as with *DEFINE_COORDI- NATE_VECTOR EQ.3.0: Locally orthotropic material axes determined
+  by rotating the material axes about the element normal by an angle, BETA, from a line in the plane of
+  the element defined by the cross product of the vector v with the element normal LT.0.0: The absolute
+  value of AOPT is a coordinate system ID number (CID on *DEFINE_COORDINATE_NODES, *DEFINE_COORDINATE_SYSTEM
+  or *DEFINE_CO- ORDINATE_VECTOR). Available in R3 version of 971 and later. FLC Optional porous leakage
+  flow coefficient. (See theory manual.) GE.0: Porous leakage flow coefficient. LT.0: |FLC| is interpreted
+  as a load curve ID defining FLC as a function of time. FAC Optional characteristic fabric parameter.
+  (See theory manual.) GE.0: Characteristic fabric parameter LT.0: |FAC| is interpreted as a load curve
+  ID defining FAC as a function of absolute pressure. ELA Effective leakage area for blocked fabric, ELA
+  (see Remark 3): LT.0.0: |ELA| is the load curve ID of the curve defining ELA as a function of time.
+  The default value of zero assumes that no leakage occurs. A value of .10 would assume that 10% of the
+  blocked fabric is leaking gas. LNRC Flag to turn off compression in liner until the reference geometry
+  is reached, that is, the fabric element becomes tensile: EQ.0.0: Off EQ.1.0: On FORM Flag to modify
+  membrane formulation for fabric material: EQ.0.0: Default. Least costly and very reliable. EQ.1.0: Invariant
+  local membrane coordinate system VARIABLE DESCRIPTION EQ.2.0: Green-Lagrange strain formulation EQ.3.0:
+  Large strain with nonorthogonal material angles. See Remark 5. EQ.4.0: Large strain with nonorthogonal
+  material angles and nonlinear stress strain behavior. Define optional load curve IDs on optional card.
+  EQ.12.0: Enhanced version of formulation 2. See Remark 11. EQ.13.0: Enhanced version of formulation
+  3. See Remark 11. EQ.14.0: Enhanced version of formulation 4. See Remark 11. EQ.-14.0: Same as formulation
+  14 but invokes reading of Card 8. See Remark 14. EQ.24.0: Enhanced version of formulation 14. See Remark
+  11. FVOPT Fabric venting option. EQ.1: Wang-Nefske formulas for venting through an orifice are used.
+  Blockage is not considered. EQ.2: Wang-Nefske formulas for venting through an orifice are used. Blockage
+  of venting area due to contact is considered. EQ.3: Leakage formulas of Graefe, Krummheuer, and Siejak
+  [1990] are used. Blockage is not considered. EQ.4: Leakage formulas of Graefe, Krummheuer, and Siejak
+  [1990] are used. Blockage of venting area due to contact is considered. EQ.5: Leakage formulas based
+  on flow through a porous media are used. Blockage is not considered. EQ.6: Leakage formulas based on
+  flow through a porous media are used. Blockage of venting area due to contact is considered. LT.0: |FVOPT|
+  defines the same fabric venting options as above, but a new formula for the leakage area is used to
+  replace the element area. See Remark 16. Note: See Remark 17 for FVOPT option for CPM (*AIRBAG_PARTICLE)
+  bags. TSRFAC Strain restoration factor: LT.0: |TSRFAC| is the ID of a curve defining TSRFAC VARIABLE
+  DESCRIPTION as a function of time. GT.0 and LT.1: TSRFAC applied from time 0. GE.1: TSRFAC is the ID
+  of a curve that defines TSRFAC as a function of time using an alternate method (not available for FORM
+  = 0 or 1). This card is included if and only if X0 = 0 or X0 = -1 and FVOPT ≥ 7. Card 3c 1 2 3 4 5 6
+  7 8 Variable AOPT FLC FAC ELA LNRC FORM FVOPT TSRFAC Type F F F F F F F F Remarks 2 2 3 4 11 9 10 VARIABLE
+  DESCRIPTION AOPT Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description).
+  Also, please refer to Remark 5 for additional information specific to fiber directions for fabrics:
+  EQ.0.0: Locally orthotropic with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI-
+  NATE_NODES, and then rotated about the element normal by an angle BETA EQ.2.0: Globally orthotropic
+  with material axes determined by vectors defined below, as with *DEFINE_COORDI- NATE_VECTOR EQ.3.0:
+  Locally orthotropic material axes determined by rotating the material axes about the element normal
+  by an angle, BETA, from a line in the plane of the element defined by the cross product of the vector
+  v with the element normal LT.0.0: The absolute value of AOPT is a coordinate system ID number (CID on
+  *DEFINE_COORDINATE_NODES, *DEFINE_COORDINATE_SYSTEM or *DEFINE_CO- ORDINATE_VECTOR). Available in R3
+  version of 971 and later. VARIABLE DESCRIPTION FLC Optional porous leakage flow coefficient. (See theory
+  manual.) GE.0: Porous leakage flow coefficient LT.0: |FLC| is interpreted as a load curve ID defining
+  FLC as a function of time. FAC Optional characteristic fabric parameter. (See theory manual.) GE.0:
+  Characteristic fabric parameter LT.0: |FAC| is interpreted as a load curve ID giving leakage volume
+  flux rate as a function of absolute pressure. The volume flux (per area) rate (per time) has the dimensions
+  of d(volflux) dt ⁄ ≈[length]3 ([length]2[time]) ⁄ ≈[length] [time] ⁄ , equivalent to relative porous
+  gas speed. ELA Effective leakage area for blocked fabric, ELA (see Remark 3): LT.0.0: |ELA| is the load
+  curve ID of the curve defining ELA as a function of time. The default value of zero assumes that no
+  leakage occurs. A value of .10 would assume that 10% of the blocked fabric is leaking gas. LNRC Flag
+  to turn off compression in liner until the reference geometry is reached, that is, the fabric element
+  becomes tensile: EQ.0.0: Off EQ.1.0: On FORM Flag to modify membrane formulation for fabric material:
+  EQ.0.0: Default. Least costly and very reliable. EQ.1.0: Invariant local membrane coordinate system
+  EQ.2.0: Green-Lagrange strain formulation EQ.3.0: Large strain with nonorthogonal material angles. See
+  Remark 5. EQ.4.0: Large strain with nonorthogonal material angles and nonlinear stress strain behavior.
+  Define optional load curve IDs on optional card. VARIABLE DESCRIPTION EQ.12.0: Enhanced version of formulation
+  2. See Remark 11. EQ.13.0: Enhanced version of formulation 3. See Remark 11. EQ.14.0: Enhanced version
+  of formulation 4. See Remark 11. EQ.-14.0: Same as formulation 14 but invokes reading of Card 8. See
+  Remark 14. EQ.24.0: Enhanced version of formulation 14. See Remark 11. FVOPT Fabric venting option:
+  EQ.7: Leakage is based on gas volume outflow versus pressure load curve [Lian, 2000]. Blockage is not
+  considered. Absolute pressure is used in the porous-velocity-versuspressure load curve, given as FAC
+  in the *MAT_FABRIC card. EQ.8: Leakage is based on gas volume outflow versus pressure load curve [Lian
+  2000]. Blockage of venting or porous area due to contact is considered. Absolute pressure is used in
+  the porous-velocity-versus-pressure load curve, given as FAC in the *MAT_FABRIC card. Note: See Remark
+  17 for FVOPT option for CPM (*AIRBAG_PARTICLE) bags. TSRFAC Strain restoration factor: LT.0: |TSRFAC|
+  is the ID of a curve defining TSRFAC as a function of time. GT.0 and LT.1: TSRFAC applied from time
+  0. GE.1: TSRFAC is the ID of a curve that defines TSRFAC as a function of time using an alternate method
+  (not available for FORM = 0 or 1). ELA Effective leakage area for blocked fabric, ELA (see Remark 3):
+  LT.0.0: |ELA| is the load curve ID of the curve defining ELA as a function of time. The default value
+  of zero assumes that no leakage occurs. A value of .10 would assume that 10% of the blocked fabric is
+  leaking gas. This card is included if and only if X0 = 1 and FVOPT < 7. Card 3d 1 2 3 4 5 6 7 8 Variable
+  AOPT FLC FAC ELA LNRC FORM FVOPT TSRFAC Type F F F F F F F F Remarks 2 2 3 4 11 9 10 VARIABLE DESCRIPTION
+  AOPT Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description). Also, please
+  refer to Remark 5 for additional information specific to fiber directions for fabrics: EQ.0.0: Locally
+  orthotropic with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES,
+  and then rotated about the element normal by an angle BETA EQ.2.0: Globally orthotropic with material
+  axes determined by vectors defined below, as with *DEFINE_COORDI- NATE_VECTOR EQ.3.0: Locally orthotropic
+  material axes determined by rotating the material axes about the element normal by an angle, BETA, from
+  a line in the plane of the element defined by the cross product of the vector v with the element normal
+  LT.0.0: The absolute value of AOPT is a coordinate system ID number (CID on *DEFINE_COORDINATE_NODES,
+  *DEFINE_COORDINATE_SYSTEM or *DEFINE_CO- ORDINATE_VECTOR). Available in R3 version of 971 and later.
+  FLC Optional porous leakage flow coefficient. (See theory manual.) GE.0: Porous leakage flow coefficient.
+  LT.0: |FLC| is interpreted as a load curve ID defining FLC as a function of the stretching ratio defined
+  as rs= A/A0. See notes below. FAC Optional characteristic fabric parameter. (See theory manual.) VARIABLE
+  DESCRIPTION GE.0: Characteristic fabric parameter LT.0: |FAC| is interpreted as a load curve defining
+  FAC as a function of the pressure ratio rp= Pair/Pbag. See Remark 2 below. ELA Effective leakage area
+  for blocked fabric, ELA (see Remark 3): LT.0.0: |ELA| is the load curve ID of the curve defining ELA
+  as a function of time. The default value of zero assumes that no leakage occurs. A value of .10 would
+  assume that 10% of the blocked fabric is leaking gas. LNRC Flag to turn off compression in liner until
+  the reference geometry is reached, that is, the fabric element becomes tensile: EQ.0.0: Off EQ.1.0:
+  On FORM Flag to modify membrane formulation for fabric material: EQ.0.0: Default. Least costly and very
+  reliable. EQ.1.0: Invariant local membrane coordinate system EQ.2.0: Green-Lagrange strain formulation
+  EQ.3.0: Large strain with nonorthogonal material angles. See Remark 5. EQ.4.0: Large strain with nonorthogonal
+  material angles and nonlinear stress strain behavior. Define optional load curve IDs on optional card.
+  EQ.12.0: Enhanced version of formulation 2. See Remark 11. EQ.13.0: Enhanced version of formulation
+  3. See Remark 11. EQ.14.0: Enhanced version of formulation 4. See Remark 11. EQ.-14.0: Same as formulation
+  14 but invokes reading of Card 8. See Remark 14. EQ.24.0: Enhanced version of formulation 14. See Remark
+  11. FVOPT Fabric venting option. EQ.1: Wang-Nefske formulas for venting through an orifice are used.
+  Blockage is not considered. EQ.2: Wang-Nefske formulas for venting through an orifice are VARIABLE DESCRIPTION
+  used. Blockage of venting area due to contact is considered. EQ.3: Leakage formulas of Graefe, Krummheuer,
+  and Siejak [1990] are used. Blockage is not considered. EQ.4: Leakage formulas of Graefe, Krummheuer,
+  and Siejak [1990] are used. Blockage of venting area due to contact is considered. EQ.5: Leakage formulas
+  based on flow through a porous media are used. Blockage is not considered. EQ.6: Leakage formulas based
+  on flow through a porous media are LT.0: |FVOPT| defines the same fabric venting options as above, but
+  a new formula for the leakage area is used to replace the element area. See Remark 16. Note: See Remark
+  17 for FVOPT option for CPM (*AIRBAG_PARTICLE) bags. TSRFAC Strain restoration factor: LT.0: |TSRFAC|
+  is the ID of a curve defining TSRFAC as a function of time. GT.0 and LT.1: TSRFAC applied from time
+  0. GE.1: TSRFAC is the ID of a curve that defines TSRFAC as a function of time using an alternate method
+  (not available for FORM = 0 or 1). This card is included if and only if X0 = 1 and FVOPT ≥ 7. Card 3e
+  1 2 3 4 5 6 7 8 Variable AOPT FLC FAC ELA LNRC FORM FVOPT TSRFAC Type F F F F F F F F Remarks 2 2 3
+  4 11 9 10 VARIABLE DESCRIPTION AOPT Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete
+  description). Also, please refer to Remark 5 for additional information specific to fiber directions
+  for fabrics: EQ.0.0: Locally orthotropic with material axes determined by element nodes 1, 2, and 4,
+  as with *DEFINE_COORDI- NATE_NODES, and then rotated about the element normal by an angle BETA EQ.2.0:
+  Globally orthotropic with material axes determined by vectors defined below, as with *DEFINE_COORDI-
+  NATE_VECTOR EQ.3.0: Locally orthotropic material axes determined by rotating the material axes about
+  the element normal by an angle, BETA, from a line in the plane of the element defined by the cross product
+  of the vector v with the element normal LT.0.0: The absolute value of AOPT is a coordinate system ID
+  number (CID on *DEFINE_COORDINATE_NODES, *DEFINE_COORDINATE_SYSTEM or *DEFINE_CO- ORDINATE_VECTOR).
+  Available in R3 version of 971 and later. FLC Optional porous leakage flow coefficient. (See theory
+  manual.) GE.0: Porous leakage flow coefficient. LT.0: |FLC| is interpreted as a load curve ID defining
+  FLC as a function of the stretching ratio defined as rs= A/A0. See notes below. FAC Optional characteristic
+  fabric parameter. (See theory manual.) GE.0: Characteristic fabric parameter LT.0: |FAC| is interpreted
+  as a load curve defining leakage volume flux rate versus the pressure ratio defined as rp= Pair/Pbag.
+  See Remark 2 below. The volume flux (per area) rate (per time) has the unit of d(volflux) dt ⁄ ≈[length]3
+  ([length]2[time]) ⁄ ≈[length] [time] ⁄ , equivalent to relative porous gas speed. VARIABLE DESCRIPTION
+  ELA Effective leakage area for blocked fabric, ELA (see Remark 3): LT.0.0: |ELA| is the load curve ID
+  of the curve defining ELA as a function of time. The default value of zero assumes that no leakage occurs.
+  A value of .10 would assume that 10% of the blocked fabric is leaking gas. LNRC Flag to turn off compression
+  in liner until the reference geometry is reached, that is, the fabric element becomes tensile: EQ.0.0:
+  Off EQ.1.0: On FORM Flag to modify membrane formulation for fabric material: EQ.0.0: Default. Least
+  costly and very reliable. EQ.1.0: Invariant local membrane coordinate system EQ.2.0: Green-Lagrange
+  strain formulation EQ.3.0: Large strain with nonorthogonal material angles. See Remark 5. EQ.4.0: Large
+  strain with nonorthogonal material angles and nonlinear stress strain behavior. Define optional load
+  curve IDs on optional card. EQ.12.0: Enhanced version of formulation 2. See Remark 11. EQ.13.0: Enhanced
+  version of formulation 3. See Remark 11. EQ.14.0: Enhanced version of formulation 4. See Remark 11.
+  EQ.-14.0: Same as formulation 14 but invokes reading of Card 8. See Remark 14. EQ.24.0: Enhanced version
+  of formulation 14. See Remark 11. FVOPT Fabric venting option. EQ.7: Leakage is based on gas volume
+  outflow versus pressure load curve [Lian, 2000]. Blockage is not considered. Absolute pressure is used
+  in the porous-velocity-versuspressure load curve, given as FAC in the *MAT_FABRIC card. EQ.8: Leakage
+  is based on gas volume outflow versus pressure load curve [Lian 2000]. Blockage of venting or porous
+  area due to contact is considered. Absolute pressure is used in the porous-velocity-versus-pressure
+  load curve, VARIABLE DESCRIPTION given as FAC in the *MAT_FABRIC card. Note: See Remark 17 for FVOPT
+  option for CPM (*AIRBAG_PARTICLE) bags. TSRFAC Strain restoration factor: LT.0: |TSRFAC| is the ID of
+  a curve defining TSRFAC as a function of time. GT.0 and LT.1: TSRFAC applied from time 0. GE.1: TSRFAC
+  is the ID of a curve that defines TSRFAC as a function of time using an alternate method (not available
+  for FORM = 0 or 1). Additional card for FVOPT < 0. Card 4 1 2 3 4 5 6 7 8 Variable L R C1 C2 C3 Type
+  F F F F F VARIABLE DESCRIPTION L Dimension of unit cell (length) R Radius of yarn (length) C1 Pressure
+  coefficient (dependent on unit system) C2 Pressure exponent C3 Strain coefficient Card 5 1 2 3 4 5 6
+  7 8 Variable RGBRTH A0REF A1 A2 A3 X0 X1 Type F F F F F F F VARIABLE DESCRIPTION RGBRTH Material dependent
+  birth time of airbag reference geometry. Nonzero RGBRTH overwrites the birth time defined in the *AIRBAG_-
+  REFERENCE_GEOMETRY_BIRTH keyword. RGBRTH also applies to reference geometry defined by *AIRBAG_SHELL_REF-
+  ERENCE_GEOMETRY. A0REF Calculation option of initial area, A0, used for airbag porosity leakage calculation.
+  EQ.0.: Default. Use the initial geometry defined in *NODE. EQ.1.: Use the reference geometry defined
+  in *AIRBAG_REF- ERENCE_GEOMETRY or *AIRBAG_SHELL_REFER- ENCE_GEOMETRY. A1, A2, A3 Components of vector
+  a for AOPT = 2 X0, X1 Coefficients of Anagonye and Wang [1999] porosity equation for the leakage area:
+  Aleak = A0(X0 + X1rs+ X2rp+ X3rsrp) X0.EQ.-1: Compressing seal vent option. The leakage area is evaluated
+  as Aleak = max(Acurrent −A0, 0). Card 6 1 2 3 4 5 6 7 8 Variable V1 V2 V3 BETA ISREFG Type F F F F I
+  VARIABLE DESCRIPTION V1, V2, V3 Components of vector v for AOPT = 3 BETA Material angle in degrees for
+  AOPT = 0 and 3, may be overridden on the element card, see *ELEMENT_SHELL_BETA. ISREFG Initialize stress
+  by *AIRBAG_REFERENCE_GEOMETRY. This option applies only to FORM = 12. Note that *MAT_FABRIC cannot be
+  initialized using a dynain file because *INITIAL_- STRESS_SHELL is not applicable to *MAT_FABRIC. EQ.0.0:
+  Default. Not active. EQ.1.0: Active Additional card for FORM = 4, 14, -14, or 24. Card 7 1 2 3 4 5 6
+  7 8 Variable LCA LCB LCAB LCUA LCUB LCUAB RL Type I I I I I I F VARIABLE DESCRIPTION LCA Load curve
+  or table ID. Load curve ID defines the stress as a function of uniaxial strain along the a-axis fiber.
+  Table ID defines for each strain rate a load curve representing stress as a function of uniaxial strain
+  along the a-axis fiber. The load curve is available for FORM = 4, 14, –14, and 24 while the table is
+  allowed only for FORM = -14. If zero, EA is used. For FORM = 14, -14, and 24, this curve can be defined
+  in both tension and compression; see Remark 6 below. LCB Load curve or table ID. Load curve ID defines
+  the stress as a function of uniaxial strain along the b-axis fiber. Table ID defines for each strain
+  rate a load curve representing stress as a function of uniaxial strain along the b-axis fiber. The load
+  curve is available for FORM = 4, 14, -14, and 24 while the table is allowed only for FORM = -14. If
+  zero, EB is used. For FORM = 14, -14, and 24, this curve can be defined in both tension and compression;
+  see Remark 6 below. LCAB Load curve ID for shear stress as a function of shear strain in the ab-plane.
+  If zero, GAB is used. LCUA Unload/reload curve ID for stress as a function of strain along the a-axis
+  fiber. If zero, LCA is used. LCUB Unload/reload curve ID for stress as a function of strain along the
+  b-axis fiber. If zero, LCB is used. LCUAB Unload/reload curve ID for shear stress as a function of shear
+  strain in the ab-plane. If zero, LCAB is used. RL Optional reloading parameter for FORM = 14 and 24.
+  Values between 0.0 (reloading on unloading curve-default) and 1.0 (reloading on a minimum linear slope
+  between unloading curve and loading curve) are possible. Additional card for FORM = -14. Card 8 1 2
+  3 4 5 6 7 8 Variable LCAA LCBB H DT ECOAT SCOAT TCOAT Type I I F F F F F VARIABLE DESCRIPTION LCAA Load
+  curve or table ID. Load curve ID defines the stress along the a-axis fiber as a function of biaxial
+  strain. Table ID defines for each directional strain rate a load curve representing stress along the
+  aaxis fiber as a function of biaxial strain. If zero, LCA is used. LCBB Load curve or table ID. Load
+  curve ID defines the stress along the b-axis fiber as a function of biaxial strain. Table ID defines
+  for each directional strain rate a load curve representing stress along the baxis fiber as a function
+  of biaxial strain. If zero, LCB is used. H Normalized hysteresis parameter between 0 and 1 DT Strain
+  rate averaging option: EQ.0.0: Strain rate is evaluated using a running average LT.0.0: Strain rate
+  is evaluated using average of last 11 time steps GT.0.0: Strain rate is averaged over the last DT time
+  units ECOAT Young''s modulus of coat material; see Remark 14. SCOAT Yield stress of coat material; see
+  Remark 14. TCOAT Thickness of coat material, may be positive or negative; see Remark 14. Remarks: 1.
+  The Compressive Stress Elimination Option for Airbag Wrinkling. Setting CSE = 1 switches off compressive
+  stress in the fabric, thereby eliminating wrinkles. Without this "no compression" option, the geometry
+  of the bag''s wrinkles controls the amount of mesh refinement. In eliminating the wrinkles, this feature
+  reduces the number of elements needed to attain an accurate solution. The no compression option can
+  allow elements to collapse to a line which can lead to elements becoming tangled. The elastic liner
+  option is one way to add some stiffness in compression to prevent this, see Remark 4. Alternatively,
+  when using fabric formulations 14, -14, or 24 (see FORM) tangling can be reduced by defining stress/strain
+  curves that include negative strain and stress values. See Remark 6. 2. Porosity. The parameters FLC
+  and FAC are optional for the Wang-Nefske and Hybrid inflation models. It is possible for the airbag
+  to be constructed of multiple fabrics having different values for porosity and permeability. Typically,
+  FLC and FAC must be determined experimentally and their variations in time or with pressure are optional
+  to allow for maximum flexibility. 3. Effects of Airbag-Structure Interaction on Porosity. To calculate
+  the leakage of gas through the fabric it is necessary to accurately determine the leakage area. The
+  dynamics of the airbag may cause the leakage area to change during the course of the simulation. In
+  particular, the deformation may change the leakage area, but the leakage area may also decrease when
+  the contact between the airbag and the structure blocks the flow. LS-DYNA can check the interaction
+  of the bag with the structure and split the areas into regions that are blocked and unblocked depending
+  on whether the regions are in or not in contact, respectively. Blockage effects may be controlled with
+  the ELA field. 4. Elastic Liner. An optional elastic liner can be defined using EL, PRL and LRATIO.
+  The liner is an isotropic layer that acts in both tension and compression. However, setting, LNRC to
+  1.0 eliminates compressive stress in the liner until both principle stresses are tensile. The compressive
+  stress elimination option, CSE = 1, has no influence on the liner behavior. 5. Fiber Axes. For formulations
+  0, 1, and 2, (see FORM) the a-axis and b-axis fiber directions are assumed to be orthogonal and are
+  completely defined by the material axes option, AOPT = 0, 2, or 3. For FORM = 3, 4, 13, or 14, the fiber
+  directions are not assumed to be orthogonal and must be specified using the ICOMP = 1 option on *SECTION_SHELL.
+  Offset angles should be input into the B1 and B2 fields used normally for integration points 1 and 2.
+  The a-axis and b-axis directions will then be offset from the a-axis direction as determined by the
+  material axis option, AOPT = 0, 2, or 3. When reference geometry is defined, the material axes are computed
+  using coordinates from the reference geometry. The material axes are determined by computing the angle
+  between the element system and the material direction. 6. Stress as a function of Strain Curves. For
+  formulations (see FORM) 4, 14, - 14, and 24, 2nd Piola-Kirchhoff stress as a function of Green''s strain
+  curves may be defined for a-axis, b-axis, and shear stresses for loading and also for unloading and
+  reloading. Alternatively, the a-axis and b-axis curves can be input us- ing engineering stress as a
+  function of strain by setting DATYP = -2 on *DEFINE_CURVE. Additionally, for formulations 14, -14, and
+  24, the uniaxial loading curves LCA and LCB may be defined for negative values of strain and stress,
+  that is, a straightforward extension of the curves into the compressive region. This is available for
+  modeling the compressive stresses resulting from tight folding of airbags. The a-axis and b-axis stress
+  follow the curves for the entire defined strain region and if compressive behavior is desired the user
+  should preferably make sure the curve covers all strains of interest. For strains below the first point
+  on the curve, the curve is extrapolated using the stiffness from the constant values, EA or EB. Shear
+  stress/strain behavior is assumed symmetric and curves should be defined for positive strain only. However,
+  formulations 14, -14, and 24 allow the extending of the curves in the negative strain region to model
+  asymmetric behavior. The asymmetric option cannot be used with a shear stress unload curve. If a load
+  curve is omitted, the stress is calculated from the appropriate constant modulus, EA, EB, or GAB. 7.
+  Yield Behavior. When formulations 4, 14, -14, and 24 (see FORM) are used with loading and unloading
+  curves the initial yield strain is set equal to the strain of the first point in the load curve having
+  a stress greater than zero. When the current strain exceeds the yield strain, the stress follows the
+  load curve and the yield strain is updated to the current strain. When unloading occurs, the unload/reload
+  curve is shifted along the x-axis until it intersects the load curve at the current yield strain and
+  then the stress is calculated from the shifted curve. When using unloading curves, compressive stress
+  elimination should be active to prevent the fibers from developing compressive stress during unloading
+  when the strain remains tensile. To use this option, the unload curve should have a nonnegative second
+  derivate so that the curve will shift right as the yield stress increases. In fact, if a shift to the
+  left would be needed, the unload curves is not used and unloading will follow the load curve instead.
+  If LCUA, LCUB, or LCUAB are input with negative curve ID values, then unloading is handled differently.
+  Instead of shifting the unload curve along the x-axis, the curve is stretched in both the x-direction
+  and y-direction such that the first point remains anchored at (0,0) and the initial intersection point
+  of the curves is moved to the current yield point. This option guarantees the stress remains tensile
+  while the strain is tensile, so compressive stress elimination is not necessary. To use this option
+  the unload curve should have an initial slope less steep than the load curve and should steepen such
+  that it intersects the load curve at some positive strain value. 8. Shear Unload-Reload, Fabric Formulation,
+  and LS-DYNA version. With release 6.0.0 of version 971, LS-DYNA changed the way that unload/reload curves
+  for shear stress-strain relations are interpreted. Let f be the shear stress unload-reload curve LCUAB.
+  Then, σab= c2f(c1εab) where the scale factors c1 and c2 depend on the fabric form (see FORM) and version
+  of LS-DYNA. Fabric form 4 14 and -14 24 c1 c2 c1 c2 c1 c2 LS971 R5.1.0 and earlier 2 1 2 1 - - LS971
+  R6.0.0 to R7.0 2 1 1 2 - - LS-DYNA R7.1 and later 2 1 1 2 1 1 When switching fabric forms or versions,
+  the curve scale factors SFA and SFO on *DEFINE_CURVE can be used to offset this behavior. 9. Per Material
+  Venting Option. The FVOPT flag allows an airbag fabric venting equation to be assigned to a material.
+  The anticipated use for this option is to allow a vent to be defined using FVOPT = 1 or 2 for one material
+  and fabric leakage to be defined for using FVOPT = 3, 4, 5, or 6 for other materials. In order to use
+  FVOPT, a venting option must first be defined for the airbag using the OPT parameter on *AIRBAG_WANG_NEFSKE
+  or *AIRBAG_HYBRID. If OPT = 0, then FVOPT is ignored. If OPT is defined and FVOPT is omitted, then FVOPT
+  is set equal to OPT. 10. TSRFAC Option to Restore Element Strains. Airbags that use a reference geometry
+  will typically have nonzero strains at the start of the calculation. To prevent such initial strains
+  from prematurely opening an airbag, initial strains are stored and subtracted from the measured strain
+  throughout the calculation. σ= f(ε−εinitial) • Fabric formulations 2, 3, and 4 (see FORM) subtract off
+  only the initial tensile strains so these forms are typically used with CSE = 1 and LNRC = 1. • Fabric
+  formulations 12, 13, 14, -14, and 24 subtract off the total initial strains, so these forms may be used
+  with CSE = 0 or 1 and LNRC = 0 or 1. A side effect of this strain modification is that airbags may not
+  achieve the correct volume when they open. Therefore, the TSRFAC option is imple- mented to reduce the
+  stored initial strain values over time thereby restoring the total stain which drives the airbag towards
+  the correct volume. During each cycle, the stored initial strains are scaled by (1.0 −TSRFAC). A small
+  value on the order of 0.0001 is typically sufficient to restore the strains in a few milliseconds of
+  simulation time. σ= f(ε−εadjustment) The adjustment to restore initial strain is then, εadjustment =
+  εinitial ∏[1 −TSFRAC] i . a) Time Dependent TSRFAC. When TSRFAC ˂ 0, |TSRFAC| becomes the ID of a curve
+  that defines TSRFAC as a function of time. To delay the effect of TSRFAC, the curve ordinate value should
+  be initially zero and should ramp up to a small number to restore the strain at an appropriate time
+  during the simulation. The adjustment to restore initial strain is then, εadjustment(ti) = εinitial
+  ∏[1 −TSFRAC(ti)] i . To prevent airbags from opening prematurely, it is recommended to use the load
+  curve option of TSRFAC to delay the strain restoration until the airbag is partially opened due to pressure
+  loading. b) Alternate Time Dependent TSRFAC. For fabric formulations 2 and higher, a second curve option
+  is invoked by setting TSRFAC ≥ 1 where TSRFAC is again the ID of a curve that defines TSRFAC as a function
+  of time. Like the first curve option, the stored initial strain values are scaled by (1.0 −TSRFAC),
+  but the modified initial strains are not saved, so the effect of TSRFAC does not accumulate. In this
+  case the adjustment to eliminate initial strain εadjustment(ti) = [1 −TSFRAC(ti)]εinitial. Therefore,
+  the curve should ramp up from zero to one to fully restore the strain. This option gives the user better
+  control of the rate of restoring the strain as it is a function of time rather than solution time step.
+  11. Enhancements to the Material Formulations. Material formulations (see FORM) 12, 13, and 14 are enhanced
+  versions of formulations 2, 3, and 4, respectively. The most notable difference in their behavior is
+  apparent when a reference geometry is used for the fabric. As discussed in Remark 10, the strain is
+  modified to prevent initial strains from prematurely opening an airbag at the start of a calculation.
+  Formulations 2, 3, and 4 subtract the initial tensile strains, while the enhanced formulations subtract
+  the total initial strains. Therefore, the enhanced formula- tions can be used without setting CSE =
+  1 and LNRC = 1 since compressive stress cutoff is not needed to prevent initial airbag movement. Formulations
+  2, 3, and 4 need compressive stress cutoff when used with a reference geometry or they can generate
+  compressive stress at the start of a calculation. Available for formulation 12 only, the ISREFG parameter
+  activates an option to calculate the initial stress by using a reference geometry. Material formulation
+  24 is an enhanced version of formulation 14 implementing a correction for Poisson''s effects when stress
+  as a function of strain curves are input for the a-fiber or b-fiber. Also, for formulation 24, the outputted
+  stress and strain in the elout or d3plot database files is engineering stress and strain rather than
+  the 2nd Piola Kirchoff and Green''s strain used by formulations other than 0 and 1. 12. Noise Reduction
+  for the Strain Rate Measure. If tables are used, then the strain rate measure is the time derivative
+  of the Green-Lagrange strain in the direction of interest. To suppress noise, the strain rate is averaged
+  according to the value of DT. If DT > 0, it is recommended to use a large enough value to suppress the
+  noise, while being small enough to not lose important information in the signal. 13. Hysteresis. The
+  hysteresis parameter H defines the fraction of dissipated energy during a load cycle in terms of the
+  maximum possible dissipated energy. Referring to the Figure M34-1, Figure M34-1. A1 A2 E S loading unloading
+  reloading'
 related:
 - '*AIRBAG_HYBRID'
 - '*AIRBAG_PARTICLE'
 - '*AIRBAG_REF'
 - '*AIRBAG_REFERENCE_GEOMETRY'
+- '*AIRBAG_REFERENCE_GEOMETRY_BIRTH'
 - '*AIRBAG_SHELL_REF'
 - '*AIRBAG_SHELL_REFER'
+- '*AIRBAG_SHELL_REFERENCE_GEOMETRY'
 - '*AIRBAG_WANG_NEFSKE'
 - '*DEFINE_CO'
 - '*DEFINE_COORDI'
 - '*DEFINE_COORDINATE_NODES'
 - '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_COORDI_NATE_VECTOR'
+- '*DEFINE_COOR_DINATE_VECTOR'
 - '*DEFINE_CURVE'
 - '*ELEMENT_SHELL_BETA'
 - '*INITIAL'
-- '*MAT_FABRIC'
 - '*NODE'
 - '*PART'
 - '*SECTION_SHELL'
-notes: ''

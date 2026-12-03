@@ -1,20 +1,27 @@
 keyword: '*CONTROL_AIRBAG'
 category: CONTROL
-pages:
-- 1206
-- 1206
+source: pydyna+manual
 purpose: Global control parameters for CV AIRBAG.
 cards:
 - card: '1'
   fields:
-  - name: IVOLERR
+  - name: CKERR
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: 'Flag to check and report any open (free) edge of a CV airbag: EQ.0: Do not check airbag surface for free edges
-      (default). EQ.1: Check for free edges, and if there is a free edge in the airbag surface, output nodes of the free edge
-      to d3hsp, issue a warning, and continue the run. EQ.2: Check for free edges and if there is a free edge in the airbag
-      surface, output nodes of the free edge to d3hsp, issue an error, and terminate the run.'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Flag to check and report of CV airbag segments for the input \na.open(free) edge\nb.segment
+      should come from SHELL / SOLID element \nEQ.0:\tDo not check(default).\nEQ.1 : Check for free edges,and
+      if there is a free edge in the airbag surface, output nodes of the free edge to d3hsp, issue a warning,and
+      continue the run.Check for segment,and if there is a segment not from an element, output the segment
+      to d3hsp, issue a error messageand terminate the run.\nEQ.2 : Check for free edgesand if there is
+      a free edge in the airbag surface, output nodes of the free edge to d3hsp, issue an error,and terminate
+      the run.Check for segment,and if there is a segment not from an element, output the segment to d3hsp,
+      issue a error messageand terminate the run."
+remarks: ''
 related:
 - '*CONTROL'
-notes: ''

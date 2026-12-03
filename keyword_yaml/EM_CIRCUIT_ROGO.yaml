@@ -1,35 +1,43 @@
 keyword: '*EM_CIRCUIT_ROGO'
 category: EM
-pages:
-- 212
-- 212
+source: pydyna+manual
 purpose: Define Rogowsky coils to measure a global current vs time through a segment set or a node set.
 cards:
 - card: '1'
   fields:
-  - name: ROGID
+  - name: ROGOID
     type: I
     width: 10
-    default: '0'
-    desc: Rogowsky coil ID
+    position: 0
+    default: none
+    desc: Rogowsky coil ID.
   - name: SETID
     type: I
     width: 10
-    default: '0'
-    desc: Segment or node set ID
+    position: 10
+    default: none
+    desc: Segment or node set ID.
   - name: SETTYPE
     type: I
     width: 10
-    default: '0'
-    desc: 'Type of set: EQ.1: Segment set EQ.2: Node set (not available yet}'
+    position: 20
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    desc: "Type of set:\n    EQ.1: Segment set\n    EQ.2: Node set (not available yet)\n"
   - name: CURTYP
     type: I
     width: 10
-    default: '0'
-    desc: 'Type of current measured: EQ.1: Volume current EQ.2: Surface current (not available yet} EQ.3: Magnetic field flow
-      (B field times Area)'
-remarks: 1. An ASCII file "em_rogo_xxx" , with xxx representing the rogoId, is generated for each *EM_CIRCUIT_ROGO card giving
-  the value of the current or the magnetic field vs time.
+    position: 30
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: "Type of current measured:\n    EQ.1: Volume current\n    EQ.2: Surface current (not available
+      yet_\n    EQ.3: Magnetic field flow (B field times Area)"
+remarks: 1. An ASCII file "em_rogo_xxx" , with xxx representing the rogoId, is generated for each *EM_CIRCUIT_ROGO
+  card giving the value of the current or the magnetic field vs time.
 related:
 - '*EM'
-notes: ''

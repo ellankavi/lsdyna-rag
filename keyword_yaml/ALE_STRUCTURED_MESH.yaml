@@ -1,103 +1,148 @@
 keyword: '*ALE_STRUCTURED_MESH'
 category: ALE
-pages:
-- 593
-- 596
-purpose: 'Generate a structured 3D mesh and invoke the Structured ALE (S-ALE) solver. Spacing parameters are input through
-  one or more of the *ALE_STRUC- TURED_MESH_CONTROL_POINTS cards. The local coordinate system is defined using the *ALE_STRUCTURED_MESH
-  card. In certain contexts, it is advantageous to use structured meshes. With structured meshes the element and node connectivity
-  are straightforward and the searching algorithm used for ALE coupling is greatly simplified. Also, numerous checks are avoided
-  because these meshes include only hex elements. The S-ALE solver supports SMP, MPP and MPP hybrid configurations. All three
-  implementations require less simulation time and memory usage than the regular ALE solver. We, therefore, encourage using
-  the S-ALE solver when the ALE mesh is structured. Once an ALE mesh is generated using *ALE_STRUCTURED_MESH card, this card
-  invokes the S-ALE and performs the ALE advection time step. For fluid-structure interaction, *ALE_STRUCTURED_FSI is recommended
-  over *CONSTRAINED_LA- GRANGE_IN_SOLID. *ALE_STRUCTURED_FSI has a better, automated leakage detection and control, has a
-  much cleaner and easier input, and is designed for the SALE solver. This keyword can be used multiple times. In each occurrence
-  an independent, separate mesh is constructed. These meshes can occupy different spatial domains or the same spatial domain.
-  Simulations are executed in those meshes independently. There are two related keywords: *ALE_STRUCTURED_MESH_TRIM to trim/untrim
-  the generated mesh and *ALE_STRUCTURED_MESH_MOTION to control the mesh motion during the simulation.'
+source: pydyna+manual
+purpose: 'Generate a structured 3D mesh and invoke the Structured ALE (S-ALE) solver. Spacing parameters
+  are input through one or more of the *ALE_STRUC- TURED_MESH_CONTROL_POINTS cards. The local coordinate
+  system is defined using the *ALE_STRUCTURED_MESH card. In certain contexts, it is advantageous to use
+  structured meshes. With structured meshes the element and node connectivity are straightforward and
+  the searching algorithm used for ALE coupling is greatly simplified. Also, numerous checks are avoided
+  because these meshes include only hex elements. The S-ALE solver supports SMP, MPP and MPP hybrid configurations.
+  All three implementations require less simulation time and memory usage than the regular ALE solver.
+  We, therefore, encourage using the S-ALE solver when the ALE mesh is structured. Once an ALE mesh is
+  generated using *ALE_STRUCTURED_MESH card, this card invokes the S-ALE and performs the ALE advection
+  time step. For fluid-structure interaction, *ALE_STRUCTURED_FSI is recommended over *CONSTRAINED_LA-
+  GRANGE_IN_SOLID. *ALE_STRUCTURED_FSI has a better, automated leakage detection and control, has a much
+  cleaner and easier input, and is designed for the SALE solver. This keyword can be used multiple times.
+  In each occurrence an independent, separate mesh is constructed. These meshes can occupy different spatial
+  domains or the same spatial domain. Simulations are executed in those meshes independently. There are
+  two related keywords: *ALE_STRUCTURED_MESH_TRIM to trim/untrim the generated mesh and *ALE_STRUCTURED_MESH_MOTION
+  to control the mesh motion during the simulation.'
 cards:
 - card: '1'
   fields:
   - name: MSHID
     type: I
     width: 10
+    position: 0
     default: '0'
     desc: S-ALE Mesh ID. A unique number must be specified.
   - name: DPID
     type: I
     width: 10
+    position: 10
     default: none
-    desc: Default Part ID. The elements generated are assigned to DPID. This part definition is automatically generated during
-      the input phase and contains neither material nor element formulation information. Please see Remark 1.
+    desc: "Default Part ID. The elements generated will be with DPID.\n\tDPID refers to an empty part
+      contains no material and used to\n\treference the mesh only. This part definition is automatically\n\tgenerated
+      during the input phase and contains no material and\n\telement formulation information. Please see
+      remark 1."
   - name: NBID
     type: I
     width: 10
+    position: 20
     default: '0'
     desc: Nodes are generated and assigned with node IDs starting from NBID.
   - name: EBID
     type: I
     width: 10
+    position: 30
     default: '0'
     desc: Elements are generated and assigned with element IDs starting from EBID.
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: UNUSED
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: UNUSED
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: UNUSED
   - name: TDEATH
     type: F
     width: 10
-    default: '1016'
-    desc: Death time for this mesh. Please see Remark 3. CPIDX, CPIDY, CPIDZ Control point IDs defining node ID/value pairs
-      along each local axis. See *ALE_STRUCTURED_MESH_- CONTROL_POINTS. Setting CPIDX to 0 or -1 invokes the ALE to S-ALE
-      converter. Please see Remark 4.
+    position: 70
+    default: 1.0E16
+    desc: Death time for this mesh.Please see Remark 3.
 - card: '2'
   fields:
   - name: CPIDX
     type: I
     width: 10
+    position: 0
     default: none
+    desc: "Control point IDs defining node ID/value pairs along each local\taxis. See *ALE_STRUCTURED_MESH_CONTROL_POINTS.Setting
+      CPIDX to 0 or -1 invokes the ALE to S-ALE converter. Please see Remark 4. Note that for 2D problems
+      CPIDZ is ignored."
   - name: CPIDY
     type: I
     width: 10
+    position: 10
     default: none
+    desc: Control point IDs defining node ID/value pairs along each local axis. See *ALE_STRUCTURED_MESH_CONTROL_POINTS.Setting
+      CPIDX to 0 or -1 invokes the ALE to S-ALE converter. Please see Remark 4. Note that for 2D problems
+      CPIDZ is ignored.
   - name: CPIDZ
     type: I
     width: 10
+    position: 20
     default: none
+    desc: "Control point IDs defining node ID/value pairs along each local\taxis. See *ALE_STRUCTURED_MESH_CONTROL_POINTS.Setting
+      CPIDX to 0 or -1 invokes the ALE to S-ALE converter. Please see Remark 4. Note that for 2D problems
+      CPIDZ is ignored."
   - name: NID0
     type: I
     width: 10
+    position: 30
     default: none
-    desc: NID0 sets the mesh's origin node. During the simulation, prescribed motion applied to this node applies to the entire
-      structure S-ALE mesh.
+    desc: "NID0 specifies the mesh origin node at the input phase. Later\n\tduring the simulation, prescribed
+      motion applied to this node\n\tgives the generated mesh the translational motion."
+    link: '*NODE'
   - name: LCSID
     type: I
     width: 10
+    position: 40
     default: none
     desc: Local coordinate system ID. Please see Remark 2.
-remarks: '1. DPID. DPID only consists of elements and nodes. It does not include material properties or integration rules.
-  The requirement that a part ID be specified for these automatically generated S-ALE solid elements exists only to satisfy
-  the legacy rule that every element must be associated with a part. Users do not need to set up the *PART card for DPID.
-  All PART definitions used in this card only refer to the mesh, not material. 2. LCSID. The local coordinate system is defined
-  on the data cards associated with the *DEFINE_COORDINATE keyword. This local coordinate system specifies the three cardinal
-  directions used for generating the structured ALE mesh. The structured mesh can be made to rotate by specifying a rotating
-  local coordinate system. To define a rotating local coordinate system, use the *DEFINE_COORDINATE_NODES keyword with FLAG
-  = 1 and then apply prescribed motion to the three coordinate nodes. 3. TDEATH. This option provides a way to terminate an
-  ALE calculation while Lagrangian parts still evolve. Once this death time is reached, all elements belonging to this mesh
-  are deleted. In addition to that, ALE FSI cards, including *ALE_STRUCTURED_FSI, *CONSTRAINED_LAGRANGE_IN_SOLID and *ALE_COUPLING_NODAL_OPTION,
-  are checked to see if related ALE elements were deleted. If no ALE elements are left on the fluid side for certain coupling
-  cards, this coupling card is disabled from further calculation as well. For example, consider a 2-stage simulation. In the
-  first stage Lagrange structures are under certain loadings from ALE fluids through ALE/FSI. Later in the second stage we
-  continue simulating the Lagrange structure behavior while stopping all ALE related calculations by setting TDEATH to the
-  start time of the 2nd stage. 4. ALE to S-ALE Converter. For existing ALE models with rectilinear meshes, *ALE_STRUCTURED_MESH
-  can invoke the conversion of the ALE mesh into an S-ALE mesh. To use this feature, add a *ALE_STRUCTURED_MESH card in the
-  model input with CPIDX = -1 or 0 leaving all other fields blank. LS-DYNA will then convert all ALE keywords to the S-ALE
-  format and write the modified input to a file named saleconvrt.inc. The solver used to perform the analysis depends on the
-  value of CPIDX. If -1, the S-ALE solver is used; if 0, the ALE solver is used. 5. Merging Meshes. Two or more separated,
-  but adjacent sub-meshes can be merged to form a mesh of complex shape. To do that, first set up the two or more sub-meshes;
-  make sure their mesh spacing are the same at their interfaces so that these interface nodes collides with each other (a
-  tolerance of 1/100 element size is allowed); and finally use the SAME DPID in those *ALE_STRUC- TURED_MESH cards. The code
-  automatically checks and merges sub-meshes with the same DPID. Example: The following example generates a regular evenly
-  distributed 0.2 by 0.2 by 0.2 box mesh that has 22 nodes along each direction. The generated mesh is aligned to the local
-  coordinate system specified by nodes 2, 3, and 4 with an origin at node 1. All the elements inside the mesh are assigned
-  to part 1. Note that part 1 is not explicitly defined in the input. The necessary part definition is automatically generated
+    link: '*DEFINE_COORDINATE_SYSTEM'
+remarks: '1. DPID. DPID only consists of elements and nodes. It does not include material properties or
+  integration rules. The requirement that a part ID be specified for these automatically generated S-ALE
+  solid elements exists only to satisfy the legacy rule that every element must be associated with a part.
+  Users do not need to set up the *PART card for DPID. All PART definitions used in this card only refer
+  to the mesh, not material. 2. LCSID. The local coordinate system is defined on the data cards associated
+  with the *DEFINE_COORDINATE keyword. This local coordinate system specifies the three cardinal directions
+  used for generating the structured ALE mesh. The structured mesh can be made to rotate by specifying
+  a rotating local coordinate system. To define a rotating local coordinate system, use the *DEFINE_COORDINATE_NODES
+  keyword with FLAG = 1 and then apply prescribed motion to the three coordinate nodes. 3. TDEATH. This
+  option provides a way to terminate an ALE calculation while Lagrangian parts still evolve. Once this
+  death time is reached, all elements belonging to this mesh are deleted. In addition to that, ALE FSI
+  cards, including *ALE_STRUCTURED_FSI, *CONSTRAINED_LAGRANGE_IN_SOLID and *ALE_COUPLING_NODAL_OPTION,
+  are checked to see if related ALE elements were deleted. If no ALE elements are left on the fluid side
+  for certain coupling cards, this coupling card is disabled from further calculation as well. For example,
+  consider a 2-stage simulation. In the first stage Lagrange structures are under certain loadings from
+  ALE fluids through ALE/FSI. Later in the second stage we continue simulating the Lagrange structure
+  behavior while stopping all ALE related calculations by setting TDEATH to the start time of the 2nd
+  stage. 4. ALE to S-ALE Converter. For existing ALE models with rectilinear meshes, *ALE_STRUCTURED_MESH
+  can invoke the conversion of the ALE mesh into an S-ALE mesh. To use this feature, add a *ALE_STRUCTURED_MESH
+  card in the model input with CPIDX = -1 or 0 leaving all other fields blank. LS-DYNA will then convert
+  all ALE keywords to the S-ALE format and write the modified input to a file named saleconvrt.inc. The
+  solver used to perform the analysis depends on the value of CPIDX. If -1, the S-ALE solver is used;
+  if 0, the ALE solver is used. 5. Merging Meshes. Two or more separated, but adjacent sub-meshes can
+  be merged to form a mesh of complex shape. To do that, first set up the two or more sub-meshes; make
+  sure their mesh spacing are the same at their interfaces so that these interface nodes collides with
+  each other (a tolerance of 1/100 element size is allowed); and finally use the SAME DPID in those *ALE_STRUC-
+  TURED_MESH cards. The code automatically checks and merges sub-meshes with the same DPID. Example: The
+  following example generates a regular evenly distributed 0.2 by 0.2 by 0.2 box mesh that has 22 nodes
+  along each direction. The generated mesh is aligned to the local coordinate system specified by nodes
+  2, 3, and 4 with an origin at node 1. All the elements inside the mesh are assigned to part 1. Note
+  that part 1 is not explicitly defined in the input. The necessary part definition is automatically generated
   and contains neither material definitions nor integration rules.'
 related:
 - '*ALE_COUPLING_NODAL_OPTION'
@@ -109,7 +154,7 @@ related:
 - '*CONSTRAINED_LA'
 - '*CONSTRAINED_LAGRANGE_IN_SOLID'
 - '*DEFINE_COORDINATE_NODES'
+- '*DEFINE_COORDINATE_SYSTEM'
 - '*END'
 - '*NODE'
 - '*PART'
-notes: ''

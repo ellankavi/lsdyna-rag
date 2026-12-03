@@ -1,8 +1,6 @@
 keyword: '*CONTROL_ACOUSTIC'
 category: CONTROL
-pages:
-- 1173
-- 1173
+source: pydyna+manual
 purpose: Define control parameters for transient acoustic solutions.
 cards:
 - card: '1'
@@ -10,16 +8,22 @@ cards:
   - name: MACDVP
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: 'Calculate the nodal displacements and velocities of *MAT_- ACOUSTIC volume elements for inclusion in d3plot and
-      timehistory files. EQ.0: Acoustic nodal motions will not be calculated EQ.1: Acoustic nodal motions will be calculated'
-remarks: 1. Solution Costs. Acoustic simulations using *MAT_ACOUSTIC volume elements (ELFORM = 8 and ELFORM = 14) solve for
-  the displacement potential. The infinitesimal motions of the acoustic nodes can then be found from the gradient of the displacement
-  and velocity potentials. This is purely a postprocessing endeavor and has no effect on the predicted pressures and structural
-  response. Calculating these motions will, however, roughly double the cost of the acoustic solution, so it is not done by
-  default. 2. Model Validity. The acoustic theory underpinning *MAT_ACOUSTIC volume elements presumes infinitesimal motions.
-  In the presence of larger motions the pressure calculations will proceed regardless, but the calculation of acoustic nodal
-  motions can then be unreliable.
+    options:
+    - '0'
+    - '1'
+    desc: "Calculate the nodal displacements and velocities of *MAT_‌ACOUSTIC volume elements for inclusion
+      in d3plot and time-history files.\nEQ.0:\tAcoustic nodal motions will not be calculated\nEQ.1 :
+      Acoustic nodal motions will be calculated"
+remarks: 1. Solution Costs. Acoustic simulations using *MAT_ACOUSTIC volume elements (ELFORM = 8 and ELFORM
+  = 14) solve for the displacement potential. The infinitesimal motions of the acoustic nodes can then
+  be found from the gradient of the displacement and velocity potentials. This is purely a postprocessing
+  endeavor and has no effect on the predicted pressures and structural response. Calculating these motions
+  will, however, roughly double the cost of the acoustic solution, so it is not done by default. 2. Model
+  Validity. The acoustic theory underpinning *MAT_ACOUSTIC volume elements presumes infinitesimal motions.
+  In the presence of larger motions the pressure calculations will proceed regardless, but the calculation
+  of acoustic nodal motions can then be unreliable.
 related:
+- '*MAT_'
 - '*MAT_ACOUSTIC'
-notes: ''

@@ -1,45 +1,55 @@
 keyword: '*DEFINE_DE_COHESIVE'
 category: DEFINE
-pages:
-- 2007
-- 2008
-purpose: Define a cohesive force mode for discrete element spheres. This keyword overrides the values set in *CONTROL_DISCRETE_ELEMENT.
+source: pydyna+manual
+purpose: Define a cohesive force mode for discrete element spheres. This keyword overrides the values
+  set in *CONTROL_DISCRETE_ELEMENT.
 cards:
 - card: '1'
   fields:
   - name: SID
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: Node set ID, part set ID or part ID defining DES with cohesive force
-  - name: STYPE
+    desc: Node set ID, part set ID or part ID defining DES with cohesive force.
+  - name: STYP
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'SID type: EQ.0: node set EQ.1: part set EQ.2: part'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "SID type:\n\tEQ.0:\tNode set\n\tEQ.1:\tPart set\n\tEQ.2: Part."
 - card: '2'
   fields:
   - name: GAMMA
     type: F
     width: 10
-    default: '0.'
-    desc: Liquid surface tension
+    position: 0
+    default: '0.0'
+    desc: Liquid surface tension.
   - name: VOL
     type: F
     width: 10
-    default: '0.'
-    desc: Volume fraction
+    position: 10
+    default: '0.0'
+    desc: Volume fraction.
   - name: ANG
     type: F
     width: 10
-    default: '0.'
-    desc: Contact angle
+    position: 20
+    default: '0.0'
+    desc: Contact angle.
   - name: GAP
     type: F
     width: 10
-    default: '0.'
-    desc: Spatial limit for the existence of liquid bridge between particles. A liquid bridge will exist when the distance
-      between two particles is less or equal to min(GAP, drup) where drup is the
+    position: 30
+    default: '0.0'
+    desc: "Spatial limit for the existence of liquid bridge between particles.\n A liquid bridge will
+      exist when the distance between two particles is less or equal to min(GAP, drup)\n  where drup is
+      the rupture distance of the bridge automatically calculated by LS-DYNA."
+remarks: ''
 related:
 - '*CONTROL_DISCRETE_ELEMENT'
-notes: ''

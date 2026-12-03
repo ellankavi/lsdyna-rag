@@ -1,105 +1,199 @@
 keyword: '*MAT_122'
 category: MAT
-pages:
-- 827
-- 830
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be chosen.
   - name: RO
     type: F
     width: 10
-    desc: Mass density E Young's modulus, E
+    position: 10
+    default: none
+    desc: Mass density.
   - name: E
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Young's modulus, E.
   - name: PR
     type: F
     width: 10
-    desc: Poisson's ratio, ν
+    position: 30
+    default: none
+    desc: Poisson's ratio, v.
   - name: HR
     type: F
     width: 10
-    desc: 'Hardening rule: EQ.1.0: Linear (default) EQ.2.0: Exponential EQ.3.0: Load curve'
-  - name: P1
-    type: F
-    width: 10
-    desc: 'Material parameter: HR.EQ.1.0: Tangent modulus HR.EQ.2.0: k, strength coefficient for exponential hardening'
-  - name: P2
-    type: F
-    width: 10
-    desc: 'Material parameter: HR.EQ.1.0: Yield stress HR.EQ.2.0: n, exponent'
+    position: 40
+    default: '1.0'
+    options:
+    - '1.0'
+    - '2.0'
+    - '3.0'
+    desc: 'Hardening rule:
+
+      EQ.1.0: linear (default),
+
+      EQ.2.0: exponential.
+
+      EQ3.0: load curve.'
 - card: '2'
   fields:
   - name: R00
     type: F
     width: 10
-    desc: R00, Lankford parameter determined from experiments
+    position: 0
+    default: none
+    desc: R00, Lankford parameter determined from experiments.
   - name: R45
     type: F
     width: 10
-    desc: R45, Lankford parameter determined from experiments
+    position: 10
+    default: none
+    desc: R45, Lankford parameter determined from experiments.
   - name: R90
     type: F
     width: 10
-    desc: R90, Lankford parameter determined from experiments
-  - name: LCID
-    type: F
+    position: 20
+    default: none
+    desc: R90, Lankford parameter determined from experiments.
+  - name: LC00
+    type: I
     width: 10
-    desc: Load curve ID for the load curve hardening rule
-  - name: E0
-    type: F
+    position: 30
+    default: none
+    desc: Load curve ID for the yield curve in the 0° direction
+    link: '*DEFINE_CURVE'
+  - name: ICONV
+    type: I
     width: 10
-    desc: ε0 for determining initial yield stress for exponential hardening. (default = 0.0)
+    position: 40
+    default: none
+    desc: "Convexity option:\nEQ.0.0:\tconvexity of the yield surface is not enforced.\nEQ.1.0 : convexity
+      of the yield surface is enforced."
+  - name: LC90
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Load curve ID for the yield curve in the 90° direction
+    link: '*DEFINE_CURVE'
+  - name: LC45
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Load curve ID for the yield curve in the 45° direction
+    link: '*DEFINE_CURVE'
+  - name: LCEX
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: "Absolute value is load curve ID for the yield curve in shear or biaxial:\nGT.0.0:\tshear yield
+      is provided\nLT.0.0 : biaxial yield is provided"
 - card: '3'
   fields:
   - name: AOPT
-    type: F
+    type: I
     width: 10
-    desc: 'Material axes option (see *MAT_OPTIONTROPIC_ELASTIC for a more complete description): EQ.0.0: Locally orthotropic
-      with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES. The material axes are
-      then rotated about the shell element normal by an angle BETA. EQ.2.0: Globally orthotropic with material axes determined
-      by the vector a defined below, as with *DEFINE_COOR-'
+    position: 0
+    default: none
+    desc: "Material axes option:\nEQ.0.0: locally orthotropic with material axes determined by\n\telement
+      nodes 1, 2, and 4, as with *DEFINE_COORDINATE_NODES, and then rotated about the shell element normal
+      by the angle BETA.\n\tEQ.2.0: globally orthotropic with material axes determined by vectors defined
+      below, as with *DEFINE_COORDI_NATE_VECTOR.\n\tEQ.3.0: locally orthotropic material axes determined
+      by rotating the material axes about the element normal by an angle,\n\tBETA, from a line in the
+      plane of the element defined by\tthe cross product of the vector v with the element normal.\n\tLT.0.0:
+      the absolute value of AOPT is a coordinate system ID number (CID on *DEFINE_COORDINATE_NODES,\n\t*DEFINE_COORDINATE_SYSTEM
+      or *DEFINE_COOR_DINATE_VECTOR). Available with the R3 release of Version 971 and later."
 - card: '4'
   fields:
+  - name: '-'
+    type: I
+    width: 10
+    position: 0
+    default: none
+  - name: '-'
+    type: I
+    width: 10
+    position: 10
+    default: none
+  - name: '-'
+    type: I
+    width: 10
+    position: 20
+    default: none
   - name: A1
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Components of vector a for AOPT = 2.
   - name: A2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Components of vector a for AOPT = 2.
   - name: A3
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Components of vector a for AOPT = 2.
 - card: '5'
   fields:
   - name: V1
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Components of vector v for AOPT = 3.
   - name: V2
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Components of vector v for AOPT = 3.
   - name: V3
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Components of vector v for AOPT = 3.
   - name: D1
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Components of vector d for AOPT = 2.
   - name: D2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Components of vector d for AOPT = 2.
   - name: D3
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Components of vector d for AOPT = 2.
   - name: BETA
     type: F
     width: 10
-    desc: Μaterial angle in degrees for AOPT = 0 and 3. It may be overridden on the element card; see *ELEMENT_SHELL_BETA.
+    position: 60
+    default: none
+    desc: Material angle in degrees for AOPT = 3, may be overridden on the element card, see *ELEMENT_SHELL_BETA.
 remarks: 'The calculated effective stress is stored in history variable #4.'
 related:
 - '*DEFINE_CO'
@@ -107,8 +201,13 @@ related:
 - '*DEFINE_COORDI'
 - '*DEFINE_COORDINATE_NODES'
 - '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_COORDINATE_VECTOR'
+- '*DEFINE_COORDI_NATE_VECTOR'
+- '*DEFINE_COOR_DINATE_VECTOR'
+- '*DEFINE_CURVE'
 - '*ELEMENT_SHELL_BETA'
+- '*ELEMENT_SOLID_ORTHO'
 - '*MAT_HILL_3R'
+- '*MAT_HILL_3R_3D'
 - '*MAT_OPTIONTROPIC_ELASTIC'
 - '*PART'
-notes: ''

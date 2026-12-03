@@ -1,106 +1,142 @@
 keyword: '*INITIAL_DETONATION'
 category: INITIAL
-pages:
-- 2554
-- 2557
+source: pydyna+manual
 purpose: Define points to initiate the location of high explosive detonations in part ID's that use *MAT_HIGH_EXPLOSIVE_BURN
-  (*MAT_008). Also see *CONTROL_EXPLO- SIVE_SHADOW. If no *INITIAL_DETONATION is defined, detonation occurs in all the high
-  explosive elements at time = 0.
+  (*MAT_008). Also see *CONTROL_EXPLO- SIVE_SHADOW. If no *INITIAL_DETONATION is defined, detonation occurs
+  in all the high explosive elements at time = 0.
 cards:
 - card: '1'
   fields:
   - name: PID
     type: I
     width: 10
-    default: all HE
-    desc: 'Part ID of the high explosive to be lit, except in the case where the high explosive is modeled using an ALE formulation,
-      in which case PID is the part ID of the mesh where the high explosive material to be lit initially resides. However,
-      two other options are available: EQ.-1: an acoustic boundary, also, *BOUNDARY_USA_SUR- FACE, EQ.0: all high explosive
-      materials are considered. LT.-1: |PID| is the ID of a part set (*SET_PART) X x-coordinate of detonation point, see Figure
-      25-1. Y y-coordinate of detonation point. Z z-coordinate of detonation point.'
+    position: 0
+    default: none
+    desc: "Part ID of the high explosive to be lit, except in the case where the high explosive is modeled
+      using an ALE formulation, in which case PID is the part ID of the mesh where the high explosive
+      material to be lit initially resides.  However, two other options are available:\nEQ.-1:\tan acoustic
+      boundary, also, *BOUNDARY_USA_SURFACE,\nEQ.0:\tall high explosive materials are considered.\nLT.-1:
+      \   |PID| is the ID of a part set (*SET_PART)"
+    link: '*PART'
   - name: X
     type: F
     width: 10
-    default: '0.'
+    position: 10
+    default: '0.0'
+    desc: x-coordinate of detonation point.
   - name: Y
     type: F
     width: 10
-    default: '0.'
+    position: 20
+    default: '0.0'
+    desc: y-coordinate of detonation point.
   - name: Z
     type: F
     width: 10
-    default: '0.'
+    position: 30
+    default: '0.0'
+    desc: z-coordinate of detonation point.
   - name: LT
     type: F
     width: 10
-    default: '0.'
-    desc: Lighting time for detonation point. This time is ignored for an acoustic boundary.
+    position: 40
+    default: '0.0'
+    desc: Lighting time for detonation point (ignored for accustic boundary).
+  - name: '-'
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: -.
   - name: MMGSET
     type: I
     width: 10
-    default: '0'
-    desc: ID of *SET_MULTI-MATERIAL_GROUP_LIST selecting the explosive ALE groups to be lit in the mesh defined by PID.
+    position: 60
+    default: none
+    desc: ID of *SET_MULTI-MATERIAL_GROUP_LIST selecting the explosive ALE groups to be lit in the mesh
+      defined by PID.
 - card: '2'
   fields:
   - name: PEAK
     type: F
     width: 10
-    desc: Peak pressure, po, of incident pressure pulse. See Remark 3.
+    position: 0
+    default: none
+    desc: Peak pressure,po ,of incident pressure pulse.
   - name: DECAY
     type: F
     width: 10
-    desc: Decay constant, τ. See Remark 3.
+    position: 10
+    default: none
+    desc: Decay constant, tau.
   - name: XS
     type: F
     width: 10
-    desc: x-coordinate of standoff point; see Figure 25-1.
+    position: 20
+    default: '0.0'
+    desc: x-coordinate of standoff point.
   - name: YS
     type: F
     width: 10
-    desc: y-coordinate of standoff point
+    position: 30
+    default: '0.0'
+    desc: y-coordinate of standoff point.
   - name: ZS
     type: F
     width: 10
-    desc: z-coordinate of standoff point
+    position: 40
+    default: '0.0'
+    desc: z-coordinate of standoff point.
   - name: NID
     type: I
     width: 10
-    desc: Reference node ID near structure
-remarks: '1. Lighting Time. For solid elements (not acoustic) two options are available. If the control card option, *CONTROL_EXPLOSIVE_SHADOW,
-  is not used the lighting time for an explosive element is computed using the distance from the center of the element to
-  the nearest detonation point, Ld; the detonation velocity, D; and the lighting time for the detonator, td: tL= td+ Ld D.
-  The detonation velocity for this default option is taken from the element whose lighting time is computed and does not account
-  for the possibilities that the detonation wave may travel through other explosives with different detonation velocities
-  or that the line of sight may pass outside of the explosive material. If the control card option, *CONTROL_EXPLOSIVE_SHADOW,
-  is defined, the lighting time is based on the shortest distance through the explosive material. If inert obstacles exist
-  within the explosive material, the lighting time will account for the extra time required for the detonation wave to travel
-  around the obstacles. The lighting times also automatically accounts for variations in the detonation velocity if different
-  explosives are used. No additional input is required for this option, but care must be taken when setting up the input.
-  This option works for two and three-dimensional solid elements. It is recommended that for best results: a) Keep the explosive
-  mesh as uniform as possible with elements of roughly the same dimensions. b) Inert obstacle such as wave shapers within
-  the explosive must be somewhat larger than the characteristic element dimension for the automatic tracking to function properly.
-  Generally, a factor of two should suffice. The characteristic element dimension is found by checking all explosive elements
-  for the largest diagonal. c) The detonation points should be either within or on the boundary of the explosive. Offset points
-  may fail to initiate the explosive. When LT is nonzero, the detonation point is fixed to the explosive material at t = 0
-  and moves as the explosive material moves prior to detonation. d) Check the computed lighting times in the post processor
-  LS-PrePost. The lighting times may be displayed at time = 0., state 1, by plotting component 7 (a component normally reserved
-  for plastic strain) for the explosive material. The lighting times are stored as negative numbers. The negative lighting
-  time is replaced by the burn fraction when the element ignites. Detonation point Acoustic mesh boundary is treated as a
-  transmitting boundary. Structure Standoff point Pressure profile at standoff point Reference node where pressure begins
-  at t=0. This node is typically one element away from the structure. Figure 25-1. Initialization of the initial pressures
-  due to an explosive disturbance is performed in the acoustic media. LS-DYNA automatically determines the acoustic mesh boundary
-  and applies the pressure time history to the boundary. This option is only applicable to the acoustic element formulation,
-  see *SECTION_SOLID. 2. Line Detonations. Line detonations may be approximated by using a sufficient number of detonation
-  points to define the line. Too many detonation points may result in significant initialization cost. 3. Acoustic Boundary.
-  The pressure as a function of time curve for the acoustic boundary is defined by: p(t) = poe−t τ.'
+    position: 50
+    default: '0'
+    desc: Reference node ID near structure.
+    link: '*NODE'
+remarks: '1. Lighting Time. For solid elements (not acoustic) two options are available. If the control
+  card option, *CONTROL_EXPLOSIVE_SHADOW, is not used the lighting time for an explosive element is computed
+  using the distance from the center of the element to the nearest detonation point, Ld; the detonation
+  velocity, D; and the lighting time for the detonator, td: tL= td+ Ld D. The detonation velocity for
+  this default option is taken from the element whose lighting time is computed and does not account for
+  the possibilities that the detonation wave may travel through other explosives with different detonation
+  velocities or that the line of sight may pass outside of the explosive material. If the control card
+  option, *CONTROL_EXPLOSIVE_SHADOW, is defined, the lighting time is based on the shortest distance through
+  the explosive material. If inert obstacles exist within the explosive material, the lighting time will
+  account for the extra time required for the detonation wave to travel around the obstacles. The lighting
+  times also automatically accounts for variations in the detonation velocity if different explosives
+  are used. No additional input is required for this option, but care must be taken when setting up the
+  input. This option works for two and three-dimensional solid elements. It is recommended that for best
+  results: a) Keep the explosive mesh as uniform as possible with elements of roughly the same dimensions.
+  b) Inert obstacle such as wave shapers within the explosive must be somewhat larger than the characteristic
+  element dimension for the automatic tracking to function properly. Generally, a factor of two should
+  suffice. The characteristic element dimension is found by checking all explosive elements for the largest
+  diagonal. c) The detonation points should be either within or on the boundary of the explosive. Offset
+  points may fail to initiate the explosive. When LT is nonzero, the detonation point is fixed to the
+  explosive material at t = 0 and moves as the explosive material moves prior to detonation. d) Check
+  the computed lighting times in the post processor LS-PrePost. The lighting times may be displayed at
+  time = 0., state 1, by plotting component 7 (a component normally reserved for plastic strain) for the
+  explosive material. The lighting times are stored as negative numbers. The negative lighting time is
+  replaced by the burn fraction when the element ignites. Detonation point Acoustic mesh boundary is treated
+  as a transmitting boundary. Structure Standoff point Pressure profile at standoff point Reference node
+  where pressure begins at t=0. This node is typically one element away from the structure. Figure 25-1.
+  Initialization of the initial pressures due to an explosive disturbance is performed in the acoustic
+  media. LS-DYNA automatically determines the acoustic mesh boundary and applies the pressure time history
+  to the boundary. This option is only applicable to the acoustic element formulation, see *SECTION_SOLID.
+  2. Line Detonations. Line detonations may be approximated by using a sufficient number of detonation
+  points to define the line. Too many detonation points may result in significant initialization cost.
+  3. Acoustic Boundary. The pressure as a function of time curve for the acoustic boundary is defined
+  by: p(t) = poe−t τ.'
 related:
 - '*BOUNDARY_USA_SUR'
+- '*BOUNDARY_USA_SURFACE'
 - '*CONTROL_EXPLO'
 - '*CONTROL_EXPLOSIVE_SHADOW'
 - '*INITIAL'
 - '*MAT_008'
 - '*MAT_HIGH_EXPLOSIVE_BURN'
+- '*NODE'
+- '*PART'
 - '*SECTION_SOLID'
 - '*SET_MULTI'
 - '*SET_PART'
-notes: ''

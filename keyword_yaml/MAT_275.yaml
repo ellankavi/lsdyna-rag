@@ -1,133 +1,419 @@
 keyword: '*MAT_275'
 category: MAT
-pages:
-- 1736
-- 1743
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A8
+    type: I
     width: 10
-    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
-    desc: Mass density K Elastic bulk modulus
+    position: 10
+    default: none
+    desc: Mass Density
   - name: K
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Elastic bulk modulus
 - card: '2'
   fields:
   - name: A0
     type: F
     width: 10
-    desc: Rate dependent understress viscoplastic parameter
+    position: 0
+    default: none
+    desc: Rate dependent understress viscoplastic parameter.
   - name: B0
     type: F
     width: 10
-    desc: Rate independent understress plasticity parameter
+    position: 10
+    default: none
+    desc: Rate independent understress plasticity parameter.
   - name: A1
     type: F
     width: 10
-    desc: Rate dependent overstress viscoplastic parameter
+    position: 20
+    default: none
+    desc: Rate dependent overstress viscoplastic parameter.
   - name: B1
     type: F
     width: 10
-    desc: Rate independent overstress plasticity parameter M Exponential hardening parameter
+    position: 30
+    default: none
+    desc: Rate independent overstress plasticity parameter.
   - name: M
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Exponential hardening parameter
   - name: KAPAS
     type: F
     width: 10
-    desc: Saturated yield strain
+    position: 50
+    default: none
+    desc: Saturated yield strain.
   - name: KAPA0
     type: F
     width: 10
-    desc: Initial yield strain
+    position: 60
+    default: none
+    desc: Initial yield strain.
   - name: SHEAR
     type: F
     width: 10
-    desc: Elastic shear modulus
-remarks: 'The Cauchy stress for this smooth viscoelastic viscoplastic material is given by σ= K(J−1)I+ ∑si 6 i=1 , where K
-  is the elastic bulk modulus provided on the first card and J= det(F) is the relative volume with F being the total deformation
-  gradient. The deviatoric stresses, si, are coming from the HJR (Hollenstein-Jabareen-Rubin) elements in parallel. Up to
-  6 such elements can be defined for the deviatoric response and a rheological representation of one is shown in Figure 0-1.
-  Each element is associated with 8 material parameters that are provided on the optional cards and characterize its inelastic
-  response. All this allows for a wide range of stress strain relationships. The critical part involves estimating parameters
-  for a given test suite. Some elaboration on the physical interpretation of the individual parameters in the context of uniaxial
-  stress is given following a general description of the model. We analyze one HJR element by letting B̅̅̅̅̅ denote the associated
-  isochoric elastic left Cauchy-Green tensor. Define B̃ = B̅̅̅̅̅ −1 3 αI, where α= tr(B̅̅̅̅̅) . The evolution of B̅̅̅̅̅ is
-  given by B̅̅̅̅̅̇ = LB̅̅̅̅̅ + B̅̅̅̅̅LT −2 3 tr(D)B̅̅̅̅̅ −Γ̇A, where A= B̅̅̅̅̅ −[ 3 tr(B̅̅̅̅̅−1)] I , Figure 0-1. Rheological
-  representation of an HJR element, including the associated parameters. κ(κ0, κs, m) F F b0 b1 G a0 a1 where D is the rate-of-deformation
-  and Γ̇ governs the inelastic deformation. The functional form of Γ̇ is summarized in the following set of equations Γ̇ =
-  Γ̇0 + ⟨g⟩Γ̇1 Γ̇i= ai+ biε̇, i= 0,1 g= 1 −κ γ̃ where ⟨g⟩= max(0, g) ε̇ = √2 3 D̃ : D̃ D̃ = D−1 3 tr(D)I γ̃ = √3 8 B̃ ∶B̃
-  κ̇ = mΓ̇1⟨g⟩(κs−κ) A hyperelastic law with a strain energy potential for the distortional deformation given by ψ(α) = G
-  2 (α−3) yields a contribution to the deviatoric Cauchy stress of s= GJ−1B̃ . 0.0 0.2 0.4 0.6 0.8 1.0 1.2 0.0 1.0 2.0 3.0
-  4.0 5.0 6.0 7.0 8.0 9.0 10.0 Stress Time a0 = 0.0 a0 = 0.5 a0 = 1.0 a0 = 2.0 Figure M275-1. Influence of parameter a0 on
-  stress relaxation In uniaxial stress at constant total distortional rate of deformation ±ε̇ (tension or compression), these
-  equations can be reduced to scalar correspondents b̅̇ b̅ = 2 ⎝ ⎜⎜⎛±ε̇−Γ̇ b̅√b̅ −1 2b̅√b̅ + 1⎠ ⎟⎟⎞ τ= G ⎝ ⎜⎛b̅ −1 √b̅⎠ ⎟⎞
-  (M275.1) where b̅ is the component of B̅̅̅̅̅ in the direction of deformation and τ is the uniaxial Kirchhoff stress. The
-  evolution of Γ follows the equations above with γ̃ = 1 2 ∣b̅ −1/√b̅∣. Even though analytical solutions may be out of reach,
-  this would be the basis for estimating as well as interpreting the material parameters. Obviously the shear modulus G (SHEAR)
-  provides the elastic deviatoric stiffness, for a purely elastic material just define one such parameter and leave out all
-  the other parameters on the same card. If several cards are used, the effective elastic shear stiffness is the sum of the
-  contributions from each of the corresponding HJR elements. An interesting observation is that the stress in a HJR element
-  saturates to a value given by the solution of b̅ to b̅√b̅ (±2 −{b0 + b1 + a0 + a1 ε̇ }) ± 2√b̅κs(b1 + a1 ε̇) + (±1 + {b0
-  + b1 + a0 + a1 ε̇ }) = 0 (M275.2) -0.300 -0.200 -0.100 0.000 0.100 0.200 0.300 -15.0 -10.0 -5.0 0.0 5.0 10.0 15.0 Stress
-  Strain % b0 = 0 b0 = 5 b0 = 25 b0 = 50 Figure M275-2. Influence of b0 in cyclic loading in tension (+) and compression (−),
-  followed by application of (M275.1) above, assuming that b0 + b1 + a0 + a1 ε̇ > 2 in tension and b0 + b1 + a0 + a1 ε̇ >
-  1 in compression. This expression will be used in special cases below when examining each inelastic material parameter individually;
-  the material parameters above are input on the HJR element cards as A0, B0, A1, B1 and KAPAS. A Maxwell material is obtained
-  by providing an element with a nonzero a0 (A0) and with other parameters set to zero. This parameter should be interpreted
-  as the viscoelastic relaxation coefficient determining the rate at which the stress relaxes to zero (see parameter BETA
-  in *MAT_VISCOELASTIC). In Figure M275-1 a stress relaxation is shown for a strain controlled problem using two HJR elements
-  and normalized material parameters using a bulk modulus of K= 1. For the first element G= 0.5 and for the other G= 1 while
-  a0 varies; all other parameters are zero. The engineering strain is ramped to 50% from t= 0 to t= 1 and then kept constant.
-  The response is very similar to other viscoelastic models in LS-DYNA. Not surprisingly, a HJR element with a0 > 0 (and a1
-  = b1 = 0) will always relax to zero stress, which follows from (M275.1) and (M275.2); thus the relaxed stress in this case
-  comes from the purely elastic element. A general viscoelastic material can be obtained by putting several such HJR elements
-  in parallel, in analogy to *MAT_GENERAL_VISCOELASTIC. -0.08 -0.05 -0.03 0.00 0.02 0.05 0.07 0.0 0.5 1.0 1.5 2.0 2.5 3.0
-  3.5 4.0 4.5 5.0 Stress Strain % b1 = 100 b1 = 200 b1 = 500 b1 = 1000 Figure M275-3. Effect of b1 in cyclic loading For a
-  nonzero b0 (B0) with other parameters set to zero, a rate independent plastic response is obtained exhibiting zero yield
-  stress, that is, inelastic strains develop immediately upon loading. From (M275.2) the value of b0 determines the saturated
-  stress value for the associated HJR element by (M275.1) and b̅ = (b0 ± 1 b0 ∓2) 2/3 in tension (+) and compression (−),
-  respectively. A smooth response is obtained that is characterized by hysteresis as shown in Figure M275-2. The same material
-  parameters as in the previous example are used with the exception of varying b0 instead of a0. The deformation is controlled
-  by a cyclic Cauchy stress between −0.25 and 0.25; for larger b0 a hysteresis is observed. It should however be mentioned
-  that the hysteresis vanishes as b0 →∞ as the stress for the second element saturates quickly to a small value, so it is
-  not trivial to quantitatively estimate the amount of hysteresis for a given parameter setting and deformation. Rate independent
-  plasticity with a nonzero yield stress can be obtained by a nonzero b1 (B1) in combination with parameters κ0 (KAPA0), κs
-  (KAPAS) and m (M). The yield stress in the sense of von Mises is given by σY= 2GJ−1κ from which κ is interpreted as the
-  current yield strain. Here b1 determines the amount of overstress through (M275.1) and (M275.2), requiring the solution
-  of a non-trivial -0.08 -0.05 -0.03 0.00 0.02 0.05 0.07 0.0 0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0 4.5 5.0 Stress Strain % m = 0.1
-  m = 0.2 m = 0.5 m = 1.0 Figure M275-4. Softening response in cyclic loading for various values of m polynomial equation.
-  This is exemplified in Figure M275-3 using one HJR element with K= 1, G= 1.5, κ0 = κs= 0.01 and m= 0. The engineering strain
-  is ramped up to 5% and down to 0 and b1 is varied with all other parameters zero; the response tends to an elastic-perfectly
-  plastic as b1 increases. The saturated stress value for b1 →∞ can be calculated as b̅ = ⎣ ⎢⎢⎡ ⎝ ⎜⎜⎛1 2 + √1 4 ∓8κs3 27 ⎠
-  ⎟⎟⎞ 1/3 + ⎝ ⎜⎜⎛1 2 −√1 4 ∓8κs3 27 ⎠ ⎟⎟⎞ 1/3 ⎦ ⎥⎥⎤ 2 (M275.3) employing (M275.1). Isotropic strain hardening (κs> κ0) or
-  softening (κs< κ0) is obtained with m> 0; κ tends exponentially towards κs at a rate determined by m. Using b1 = 1000 (meaning
-  very little overstress), κ0 = 0.02, and κs= 0.01 while varying m, the softening response in Figure M275-4 is obtained. The
-  rate at which the element hardens is difficult to quantitatively estimate, but presumably it depends not only on m but also
-  on b1. It is important to note however that for small to moderate b1 the model appears to harden with m= 0, which is due
-  to larger overstress. The hardening determined by m can be determined from a loading, unloading and reloading cycle to detect
-  how the the yield strain κ changes; see Hollenstein et.al. [2013]. Finally, a1 (A1) is the viscoplastic parameter determining
-  how stress responds to change in strain rate. Its interpretation is very similar to that of a0; stress increases with increasing
-  loading rate and relaxes to the saturated stress value given by (M275.1) and (M275.2). In Figure M275-5 a rate dependency
-  is illustrated for K= 1, G= 1.5, κ0 = κs= -0.075 -0.050 -0.025 0.000 0.025 0.050 0.075 0.100 0.125 0.0 0.5 1.0 1.5 2.0 2.5
-  3.0 3.5 4.0 4.5 5.0 Stress Strain % de/dt = 0.2 de/dt = 4.0 de/dt = 10.0 de/dt = 20.0 Figure M275-5. Strain rate dependence
-  for a1 = 1000 and b1 = 10 0.01 and m= 0, where we have set a1 = 1000 and b1 = 10. The engineering strain rate varies from
-  0.2 to 20 and for small strain rates (M275.3) can be used for estimating the saturated stress, but in general (M275.2) must
-  be used. Putting several HJR elements in parallel can thus provide a fairly general combination of viscoelastic/viscoplastic
-  response with isotropic hardening/softening, but this of course requires a rich test suite and a good way of estimating
-  the material parameters. Presumably it is often sufficient to neglect some effects and work with only a subset of the material
-  parameters. For post-processing, the effective plastic strain in this model is defined as εp= √2 3 εp∶εp , where εp= εt−εe
-  is a crude estimation of the difference between total and elastic strain. We set εt= 1 2J[B−1 3 tr(B)I] εe= 1 2G[σ−1 3 tr(σ)I]
-  where B= J−2/3FFT and G here is the sum of all shear moduli defined on the HJR element cards. Note that this does not correspond
-  to the traditional measure of effective plastic strain which should be accounted for when validating results.'
+    position: 70
+    default: none
+    desc: Elastic shear modulus.
+- card: '3'
+  fields:
+  - name: A0
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Rate dependent understress viscoplastic parameter.
+  - name: B0
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Rate independent understress plasticity parameter.
+  - name: A1
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Rate dependent overstress viscoplastic parameter.
+  - name: B1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Rate independent overstress plasticity parameter.
+  - name: M
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Exponential hardening parameter
+  - name: KAPAS
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Saturated yield strain.
+  - name: KAPA0
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Initial yield strain.
+  - name: SHEAR
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Elastic shear modulus.
+- card: '4'
+  fields:
+  - name: A0
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Rate dependent understress viscoplastic parameter.
+  - name: B0
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Rate independent understress plasticity parameter.
+  - name: A1
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Rate dependent overstress viscoplastic parameter.
+  - name: B1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Rate independent overstress plasticity parameter.
+  - name: M
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Exponential hardening parameter
+  - name: KAPAS
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Saturated yield strain.
+  - name: KAPA0
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Initial yield strain.
+  - name: SHEAR
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Elastic shear modulus.
+- card: '5'
+  fields:
+  - name: A0
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Rate dependent understress viscoplastic parameter.
+  - name: B0
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Rate independent understress plasticity parameter.
+  - name: A1
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Rate dependent overstress viscoplastic parameter.
+  - name: B1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Rate independent overstress plasticity parameter.
+  - name: M
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Exponential hardening parameter
+  - name: KAPAS
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Saturated yield strain.
+  - name: KAPA0
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Initial yield strain.
+  - name: SHEAR
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Elastic shear modulus.
+- card: '6'
+  fields:
+  - name: A0
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Rate dependent understress viscoplastic parameter.
+  - name: B0
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Rate independent understress plasticity parameter.
+  - name: A1
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Rate dependent overstress viscoplastic parameter.
+  - name: B1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Rate independent overstress plasticity parameter.
+  - name: M
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Exponential hardening parameter
+  - name: KAPAS
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Saturated yield strain.
+  - name: KAPA0
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Initial yield strain.
+  - name: SHEAR
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Elastic shear modulus.
+- card: '7'
+  fields:
+  - name: A0
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Rate dependent understress viscoplastic parameter.
+  - name: B0
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Rate independent understress plasticity parameter.
+  - name: A1
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Rate dependent overstress viscoplastic parameter.
+  - name: B1
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Rate independent overstress plasticity parameter.
+  - name: M
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: Exponential hardening parameter
+  - name: KAPAS
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: Saturated yield strain.
+  - name: KAPA0
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: Initial yield strain.
+  - name: SHEAR
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: Elastic shear modulus.
+remarks: 'The Cauchy stress for this smooth viscoelastic viscoplastic material is given by σ= K(J−1)I+
+  ∑si 6 i=1 , where K is the elastic bulk modulus provided on the first card and J= det(F) is the relative
+  volume with F being the total deformation gradient. The deviatoric stresses, si, are coming from the
+  HJR (Hollenstein-Jabareen-Rubin) elements in parallel. Up to 6 such elements can be defined for the
+  deviatoric response and a rheological representation of one is shown in Figure 0-1. Each element is
+  associated with 8 material parameters that are provided on the optional cards and characterize its inelastic
+  response. All this allows for a wide range of stress strain relationships. The critical part involves
+  estimating parameters for a given test suite. Some elaboration on the physical interpretation of the
+  individual parameters in the context of uniaxial stress is given following a general description of
+  the model. We analyze one HJR element by letting B̅̅̅̅̅ denote the associated isochoric elastic left
+  Cauchy-Green tensor. Define B̃ = B̅̅̅̅̅ −1 3 αI, where α= tr(B̅̅̅̅̅) . The evolution of B̅̅̅̅̅ is given
+  by B̅̅̅̅̅̇ = LB̅̅̅̅̅ + B̅̅̅̅̅LT −2 3 tr(D)B̅̅̅̅̅ −Γ̇A, where A= B̅̅̅̅̅ −[ 3 tr(B̅̅̅̅̅−1)] I , Figure
+  0-1. Rheological representation of an HJR element, including the associated parameters. κ(κ0, κs, m)
+  F F b0 b1 G a0 a1 where D is the rate-of-deformation and Γ̇ governs the inelastic deformation. The functional
+  form of Γ̇ is summarized in the following set of equations Γ̇ = Γ̇0 + ⟨g⟩Γ̇1 Γ̇i= ai+ biε̇, i= 0,1 g=
+  1 −κ γ̃ where ⟨g⟩= max(0, g) ε̇ = √2 3 D̃ : D̃ D̃ = D−1 3 tr(D)I γ̃ = √3 8 B̃ ∶B̃ κ̇ = mΓ̇1⟨g⟩(κs−κ)
+  A hyperelastic law with a strain energy potential for the distortional deformation given by ψ(α) = G
+  2 (α−3) yields a contribution to the deviatoric Cauchy stress of s= GJ−1B̃ . 0.0 0.2 0.4 0.6 0.8 1.0
+  1.2 0.0 1.0 2.0 3.0 4.0 5.0 6.0 7.0 8.0 9.0 10.0 Stress Time a0 = 0.0 a0 = 0.5 a0 = 1.0 a0 = 2.0 Figure
+  M275-1. Influence of parameter a0 on stress relaxation In uniaxial stress at constant total distortional
+  rate of deformation ±ε̇ (tension or compression), these equations can be reduced to scalar correspondents
+  b̅̇ b̅ = 2 ⎝ ⎜⎜⎛±ε̇−Γ̇ b̅√b̅ −1 2b̅√b̅ + 1⎠ ⎟⎟⎞ τ= G ⎝ ⎜⎛b̅ −1 √b̅⎠ ⎟⎞ (M275.1) where b̅ is the component
+  of B̅̅̅̅̅ in the direction of deformation and τ is the uniaxial Kirchhoff stress. The evolution of Γ
+  follows the equations above with γ̃ = 1 2 ∣b̅ −1/√b̅∣. Even though analytical solutions may be out of
+  reach, this would be the basis for estimating as well as interpreting the material parameters. Obviously
+  the shear modulus G (SHEAR) provides the elastic deviatoric stiffness, for a purely elastic material
+  just define one such parameter and leave out all the other parameters on the same card. If several cards
+  are used, the effective elastic shear stiffness is the sum of the contributions from each of the corresponding
+  HJR elements. An interesting observation is that the stress in a HJR element saturates to a value given
+  by the solution of b̅ to b̅√b̅ (±2 −{b0 + b1 + a0 + a1 ε̇ }) ± 2√b̅κs(b1 + a1 ε̇) + (±1 + {b0 + b1 +
+  a0 + a1 ε̇ }) = 0 (M275.2) -0.300 -0.200 -0.100 0.000 0.100 0.200 0.300 -15.0 -10.0 -5.0 0.0 5.0 10.0
+  15.0 Stress Strain % b0 = 0 b0 = 5 b0 = 25 b0 = 50 Figure M275-2. Influence of b0 in cyclic loading
+  in tension (+) and compression (−), followed by application of (M275.1) above, assuming that b0 + b1
+  + a0 + a1 ε̇ > 2 in tension and b0 + b1 + a0 + a1 ε̇ > 1 in compression. This expression will be used
+  in special cases below when examining each inelastic material parameter individually; the material parameters
+  above are input on the HJR element cards as A0, B0, A1, B1 and KAPAS. A Maxwell material is obtained
+  by providing an element with a nonzero a0 (A0) and with other parameters set to zero. This parameter
+  should be interpreted as the viscoelastic relaxation coefficient determining the rate at which the stress
+  relaxes to zero (see parameter BETA in *MAT_VISCOELASTIC). In Figure M275-1 a stress relaxation is shown
+  for a strain controlled problem using two HJR elements and normalized material parameters using a bulk
+  modulus of K= 1. For the first element G= 0.5 and for the other G= 1 while a0 varies; all other parameters
+  are zero. The engineering strain is ramped to 50% from t= 0 to t= 1 and then kept constant. The response
+  is very similar to other viscoelastic models in LS-DYNA. Not surprisingly, a HJR element with a0 > 0
+  (and a1 = b1 = 0) will always relax to zero stress, which follows from (M275.1) and (M275.2); thus the
+  relaxed stress in this case comes from the purely elastic element. A general viscoelastic material can
+  be obtained by putting several such HJR elements in parallel, in analogy to *MAT_GENERAL_VISCOELASTIC.
+  -0.08 -0.05 -0.03 0.00 0.02 0.05 0.07 0.0 0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0 4.5 5.0 Stress Strain % b1
+  = 100 b1 = 200 b1 = 500 b1 = 1000 Figure M275-3. Effect of b1 in cyclic loading For a nonzero b0 (B0)
+  with other parameters set to zero, a rate independent plastic response is obtained exhibiting zero yield
+  stress, that is, inelastic strains develop immediately upon loading. From (M275.2) the value of b0 determines
+  the saturated stress value for the associated HJR element by (M275.1) and b̅ = (b0 ± 1 b0 ∓2) 2/3 in
+  tension (+) and compression (−), respectively. A smooth response is obtained that is characterized by
+  hysteresis as shown in Figure M275-2. The same material parameters as in the previous example are used
+  with the exception of varying b0 instead of a0. The deformation is controlled by a cyclic Cauchy stress
+  between −0.25 and 0.25; for larger b0 a hysteresis is observed. It should however be mentioned that
+  the hysteresis vanishes as b0 →∞ as the stress for the second element saturates quickly to a small value,
+  so it is not trivial to quantitatively estimate the amount of hysteresis for a given parameter setting
+  and deformation. Rate independent plasticity with a nonzero yield stress can be obtained by a nonzero
+  b1 (B1) in combination with parameters κ0 (KAPA0), κs (KAPAS) and m (M). The yield stress in the sense
+  of von Mises is given by σY= 2GJ−1κ from which κ is interpreted as the current yield strain. Here b1
+  determines the amount of overstress through (M275.1) and (M275.2), requiring the solution of a non-trivial
+  -0.08 -0.05 -0.03 0.00 0.02 0.05 0.07 0.0 0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0 4.5 5.0 Stress Strain % m
+  = 0.1 m = 0.2 m = 0.5 m = 1.0 Figure M275-4. Softening response in cyclic loading for various values
+  of m polynomial equation. This is exemplified in Figure M275-3 using one HJR element with K= 1, G= 1.5,
+  κ0 = κs= 0.01 and m= 0. The engineering strain is ramped up to 5% and down to 0 and b1 is varied with
+  all other parameters zero; the response tends to an elastic-perfectly plastic as b1 increases. The saturated
+  stress value for b1 →∞ can be calculated as b̅ = ⎣ ⎢⎢⎡ ⎝ ⎜⎜⎛1 2 + √1 4 ∓8κs3 27 ⎠ ⎟⎟⎞ 1/3 + ⎝ ⎜⎜⎛1 2
+  −√1 4 ∓8κs3 27 ⎠ ⎟⎟⎞ 1/3 ⎦ ⎥⎥⎤ 2 (M275.3) employing (M275.1). Isotropic strain hardening (κs> κ0) or
+  softening (κs< κ0) is obtained with m> 0; κ tends exponentially towards κs at a rate determined by m.
+  Using b1 = 1000 (meaning very little overstress), κ0 = 0.02, and κs= 0.01 while varying m, the softening
+  response in Figure M275-4 is obtained. The rate at which the element hardens is difficult to quantitatively
+  estimate, but presumably it depends not only on m but also on b1. It is important to note however that
+  for small to moderate b1 the model appears to harden with m= 0, which is due to larger overstress. The
+  hardening determined by m can be determined from a loading, unloading and reloading cycle to detect
+  how the the yield strain κ changes; see Hollenstein et.al. [2013]. Finally, a1 (A1) is the viscoplastic
+  parameter determining how stress responds to change in strain rate. Its interpretation is very similar
+  to that of a0; stress increases with increasing loading rate and relaxes to the saturated stress value
+  given by (M275.1) and (M275.2). In Figure M275-5 a rate dependency is illustrated for K= 1, G= 1.5,
+  κ0 = κs= -0.075 -0.050 -0.025 0.000 0.025 0.050 0.075 0.100 0.125 0.0 0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0
+  4.5 5.0 Stress Strain % de/dt = 0.2 de/dt = 4.0 de/dt = 10.0 de/dt = 20.0 Figure M275-5. Strain rate
+  dependence for a1 = 1000 and b1 = 10 0.01 and m= 0, where we have set a1 = 1000 and b1 = 10. The engineering
+  strain rate varies from 0.2 to 20 and for small strain rates (M275.3) can be used for estimating the
+  saturated stress, but in general (M275.2) must be used. Putting several HJR elements in parallel can
+  thus provide a fairly general combination of viscoelastic/viscoplastic response with isotropic hardening/softening,
+  but this of course requires a rich test suite and a good way of estimating the material parameters.
+  Presumably it is often sufficient to neglect some effects and work with only a subset of the material
+  parameters. For post-processing, the effective plastic strain in this model is defined as εp= √2 3 εp∶εp
+  , where εp= εt−εe is a crude estimation of the difference between total and elastic strain. We set εt=
+  1 2J[B−1 3 tr(B)I] εe= 1 2G[σ−1 3 tr(σ)I] where B= J−2/3FFT and G here is the sum of all shear moduli
+  defined on the HJR element cards. Note that this does not correspond to the traditional measure of effective
+  plastic strain which should be accounted for when validating results.'
 related:
 - '*MAT_GENERAL_VISCOELASTIC'
 - '*MAT_VISCOELASTIC'
-notes: ''

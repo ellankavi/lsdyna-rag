@@ -37,8 +37,7 @@ DEFAULT_WIDTH = 10
 # third_party/pydyna/additional-cards.json. When a deck keyword carries such a
 # suffix, we prepend the matching shared card so the title/ID line aligns to a
 # wide A-field (and is thus left verbatim) instead of the base card's numeric
-# fields. Gated on ``source: pydyna*`` so the old PDF-derived KB — whose goldens
-# must stay byte-identical until regolden — is never touched.
+# fields. Only applied to docs with ``source: pydyna*`` (every doc in the KB).
 _SHARED_CARDS = {
     "TITLE":    [{"name": "TITLE", "type": "A", "width": 80}],
     "ID":       [{"name": "ID", "type": "I", "width": 10}],
@@ -110,7 +109,7 @@ def _card_types(card: dict) -> list[str]:
 # but their YAML schema splits them across multiple cards — so the card-by-card
 # formatter can't realign them (a 10-token *ELEMENT_SOLID line matches neither the
 # 2-field nor the 8-field card). These keywords use a flat per-field width vector
-# instead, mirroring the parser's WIDTH_OVERRIDES. Short lists extend by repeating
+# instead (inherited from the retired PDF parser). Short lists extend by repeating
 # the last width (e.g. *ELEMENT_SOLID: all I8 for however many node IDs).
 _MESH_BASE = {
     "*NODE":             [8, 16, 16, 16, 8, 8],
@@ -461,7 +460,7 @@ def main():
     ap.add_argument("-o", "--output", help="Write to this path instead of stdout")
     ap.add_argument("--in-place", action="store_true",
                     help="Rewrite the input file; original saved as <path>.bak")
-    ap.add_argument("--yaml-dir", default="keyword_yaml2")
+    ap.add_argument("--yaml-dir", default="keyword_yaml")
     args = ap.parse_args()
 
     if not os.path.exists(args.path):

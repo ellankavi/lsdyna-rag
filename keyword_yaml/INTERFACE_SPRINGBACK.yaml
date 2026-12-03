@@ -1,137 +1,206 @@
 keyword: '*INTERFACE_SPRINGBACK'
 category: INTERFACE
-pages:
-- 2760
-- 2767
-purpose: This keyword causes LS-DYNA to, upon termination, write the final state of the system to an output file so that the
-  results can be used as input for other subsequent calculations, such as trimming, springback, flanging, and hemming. Also,
-  if a sense switch "swb", "swc", or "swd" is issued while the analysis is in progress, the current state will be written
-  to an output file (see "SENSE SWITCH CONTROLS" in the Getting Started section for details). In addition to the analysis
-  results, the output can optionally contain additional nodal constraints. The keyword name, which contains SPRING- BACK,
-  is due to historical reasons as this feature is not limited to springback applications. All the options, except SEAMLESS,
-  are used to control the output of the forming information. With the SEAMLESS option, LS-DYNA will automatically run the
-  springback analysis after the termination time of the explicit or implicit dynamic analysis. See Remarks for Seamless Springback
-  for more details.
+source: pydyna+manual
+purpose: This keyword causes LS-DYNA to, upon termination, write the final state of the system to an output
+  file so that the results can be used as input for other subsequent calculations, such as trimming, springback,
+  flanging, and hemming. Also, if a sense switch "swb", "swc", or "swd" is issued while the analysis is
+  in progress, the current state will be written to an output file (see "SENSE SWITCH CONTROLS" in the
+  Getting Started section for details). In addition to the analysis results, the output can optionally
+  contain additional nodal constraints. The keyword name, which contains SPRING- BACK, is due to historical
+  reasons as this feature is not limited to springback applications. All the options, except SEAMLESS,
+  are used to control the output of the forming information. With the SEAMLESS option, LS-DYNA will automatically
+  run the springback analysis after the termination time of the explicit or implicit dynamic analysis.
+  See Remarks for Seamless Springback for more details.
 cards:
 - card: '1'
   fields:
   - name: PSID
     type: I
     width: 10
-    desc: Part set ID. See *SET_PART.
+    position: 0
+    default: none
+    desc: Part set ID for springback, see * SET_PART.
+    link: '*SET_PART'
   - name: NSHV
     type: I
     width: 10
-    desc: Number of shell or solid history variables (beyond the six stresses and effective plastic strain) to be initialized
-      in the interface file. For solids, one additional state variable (initial volume) is also written. If NSHV is nonzero,
-      the element formulations, unit system, and constitutive models should not change between runs. If NHSV exceeds the number
-      of integration point history variables required by the constitutive model, only the number required is written; therefore,
-      if in doubt, set NHSV to a large number, such as 100.
+    position: 10
+    default: none
+    desc: Number of additional shell history variables to be initialized. The shell stresses and plastic
+      strains are written to the interface file. If NSHV is nonzero, the shell formulations and constitutive
+      models should not change between runs.
   - name: FTYPE
     type: I
     width: 10
-    desc: 'File type (see Remark 6): EQ.0: ASCII EQ.1: Binary EQ.2: Both ASCII and binary. EQ.3: LSDA format (for LSDYNA option
-      only)'
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '10'
+    - '11'
+    - '12'
+    desc: 'EQ:0 ascii output.
+
+      EQ:1 binary output.
+
+      EQ:2 ascii and binary output.
+
+      EQ.3: LSDA format
+
+      EQ.10: ASCII large format (see *INITIAL_STRESS_SHELL)
+
+      EQ.11: binary large format
+
+      EQ.12: both ASCII and binary large format'
+  - name: '-'
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: _
   - name: FTENSR
     type: I
     width: 10
-    desc: 'Flag for dumping tensor data from the element history variables into the dynain file. EQ.0: Don''t dump tensor
-      data from element history variables EQ.1: Dump any tensor data from element history variables into the dynain file in
-      GLOBAL coordinate system. Currently, only Material 190 supports this option.'
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag for dumping tensor data from the element history variables into the dynain file.
+
+      EQ.0: Dont dump tensor data from element history variables
+
+      EQ.1: Dump any tensor data from element history variables into
+
+      the dynain file in GLOBAL coordinate system. Currently, only Material 190 supports this option'
   - name: NTHHSV
     type: I
     width: 10
-    desc: Number of thermal history variables.
+    position: 50
+    default: none
+    desc: Number of thermal history variables
   - name: RFLAG
     type: I
     width: 10
-    desc: 'Flag to carry over reference quantities, such as the reference geometry for hyperelastic materials: EQ.0: Default,
-      do not output. EQ.1: Output reference coordinates and nodal masses.'
+    position: 60
+    default: none
+    desc: "Flag to carry over reference quantities, for hyperelastic materials and such.\nEQ.0:\tdefault,
+      do not output.\nEQ.1:\toutput reference coordinates and nodal masses."
   - name: INTSTRN
     type: I
     width: 10
-    desc: 'Output of strains for shells; see also *INITIAL_STRAIN_SHELL. EQ.0: Only at the innermost and outermost integration
-      points, EQ.1: At all through-thickness integration points.'
+    position: 70
+    default: none
+    desc: Output of strains at all integration points of shell element is requested, see also *INITIAL_STRAIN_SHELL
 - card: '2'
   fields:
   - name: OPTC
     type: A
     width: 10
+    position: 0
+    default: OPTCARD
+    options:
+    - OPTCARD
+    desc: '&'
   - name: SLDO
     type: I
     width: 10
-    desc: 'Output of solid element data as EQ.0: *ELEMENT_SOLID, or EQ.1: *ELEMENT_SOLID_ORTHO.'
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Output of solid element data as\nEQ.0:\t*ELEMENT_SOLID, or\nEQ.1:\t*ELEMENT_SOLID_ORTHO(only
+      for anisotropic material)."
   - name: NCYC
     type: I
     width: 10
-    desc: Number of process cycles this simulation corresponds to in the simulation of wear processes; see Remark 7.
+    position: 20
+    default: none
+    desc: Number of process cycles this simulation corresponds to in the simulation of wear processes
   - name: FSPLIT
     type: I
     width: 10
-    desc: 'Flag for splitting of the dynain file (only for ASCII format): EQ.0: dynain file written in one piece. EQ.1: Output
-      is divided into two files: dynain_geo including the geometry data and dynain_ini including initial stresses and strains.'
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag for splitting of the dynain file (only for ASCII format).\nEQ.0:\tdynain file written
+      in one piece.\nEQ.1:\tOutput is divided into two files, dynain_geo including the geometry data and
+      dynain_ini including initial stresses and strains."
   - name: NDFLAG
     type: I
     width: 10
-    desc: 'Flag to dump nodes into dynain file: EQ.0: Default, dump only SPH and element nodes'
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag to dump nodes into dynain file.
+
+      EQ.0: default, dump only sph and element nodes
+
+      EQ.1: dump all nodes.'
   - name: CFLAG
     type: I
     width: 10
-    desc: 'Output contact state: EQ.0: Default, do not output. EQ.1: Output contact state, currently only Mortar segment pair
-      information and selected tied contacts with restrictions; see Remark 8.'
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Output contact state.
+
+      EQ.0: default, do not output
+
+      EQ.1: output contact state, currently only Mortar segment pair information and selected tied contacts
+      with restrictions.'
   - name: HFLAG
     type: I
     width: 10
-    desc: 'Output hourglass state, only valid for FTYPE = 3: EQ.0: Default, do not output. EQ.1: Output hourglass stresses
-      for carrying over to the next simulation.'
-- card: '3'
-  fields:
-  - name: NID
-    type: I
-    width: 10
-    desc: Node ID, see *NODE.
-  - name: TC
-    type: F
-    width: 10
-    desc: 'Translational Constraint: EQ.0: No constraints EQ.1: Constrained x displacement EQ.2: Constrained y displacement
-      EQ.3: Constrained z displacement EQ.4: Constrained x and y displacements EQ.5: Constrained y and z displacements EQ.6:
-      Constrained z and x displacements EQ.7: Constrained x, y, and z displacements'
-  - name: RC
-    type: F
-    width: 10
-    desc: 'Rotational constraint: EQ.0: No constraints EQ.1: Constrained x rotation EQ.2: Constrained y rotation EQ.3: Constrained
-      z rotation EQ.4: Constrained x and y rotations EQ.5: Constrained y and z rotations EQ.6: Constrained z and x rotations
-      EQ.7: Constrained x, y, and z rotations'
-remarks: '1. NOTHICKNESS Option. The NOTHICKNESS option is available when the keyword''s first option is either LSDYNA or
-  NASTRAN. With the NOTHICK- NESS option the shell element thickness is not output. 2. Filenames. The file name for the LSDYNA
-  option is dynain and for NASTRAN is nastin. 3. Trimming. Trimming is available for the adaptive mesh, but it requires manual
-  intervention. To trim an adaptive mesh, use the following procedure: a) Generate the file, dynain, using the keyword *INTERFACE_SPRING-
-  BACK_LSDYNA. b) Prepare a new input deck including the dynain file. c) Add the keyword *ELEMENT_TRIM to this new deck. d)
-  Add the keyword *DEFINE_CURVE_TRIM to this new deck. e) Run this new input deck with i=input_file_name. The adaptive constraints
-  are eliminated by remeshing and the trimming is performed. f) In case this new trimmed mesh is needed, run a zero termination
-  time job and output the file generated using the keyword, *INTERFACE_SPRING- BACK_LSDYNA. 4. Temperature. The file new_temp_ic.inc
-  will be created for a thermal solution and a coupled thermal-mechanical solution. The file new_temp_ic.inc is a KEYWORD
-  include file containing new temperature initial conditions for the nodes belonging to the PSID. a) For thermal user materials
-  it is possible to dump thermal history variables. See the NTHHSV field. 5. Velocity. Nodal velocities from the final state
-  are included in the dynain file when using the LSDA format (FTYPE = 3), or during a staged construction analysis (see *CONTROL_STAGED_CONSTRUCTION),
-  but are otherwise not output. 6. FTYPE. The choice of format size in field FTYPE is only available for shell stresses and
-  shell history data; see parameter LARGE on *INITIAL_STRESS_- SHELL. For solid and beam elements, always the large format
-  is written to dynain; that is LARGE is automatically set to 1 on *INITIAL_STRESS_SOLID and *INITIAL_STRESS_BEAM, respectively.
-  7. NCYC. When simulating wear processes, this represents the number of process cycles this particular simulation corresponds
-  to and *INITIAL_CONTACT_- WEAR cards are generated accordingly in the dynain file (only ASCII format supported). Cards will
-  only be generated for nodes in contact interfaces associated with a *CONTACT_ADD_WEAR, and having SPR or MPR set to 2 on
-  the first card on *CONTACT. This wear data is in a subsequent simulation accounted for NCYC times when modifying the worn
-  geometry, or alternatively processed in LS-PrePost. 8. CFLAG. Transferring contact state, particularly tied information,
-  may be important for multistage simulations. Setting CFLAG to 1 will output Mortar contact segment pairs for sliding, tied,
-  tiebreak, and tied weld options. The resulting dynain.lsda, which must use the LSDA format (FTYPE = 3), can be included
-  in a subsequent simulation to restore the contact state. The LS-DYNA version or core count as wells as the contact type
-  (for instance changing from tied weld to simple tied) may be changed between simulations if the contact ID and node IDs
-  making up the segments remain unchanged. If parts or elements are removed between simulations and these happen to contain
-  segments that are in the dynain.lsda file, these pairs will be simply ignored. This option provides a flexibility that is
-  appealing for multistage processes. For sliding contact, typically the ignore and friction state is transferred. Concerning
-  non-Mortar tied contacts, the contacts recommended along with the implicit accuracy option, IACC on *CONTROL_ACCURACY, are
-  supported for implicit-implicit transitions and non-groupable option. More specifically, the supported contact formulations
-  are'
+    position: 60
+    default: none
+    desc: "Output hourglass state, only valid for FTYPE=3: \nEQ.0:\tdefault, do not output.\nEQ.1:\toutput
+      hourglass stresses for carrying over to next simulation."
+remarks: '1. NOTHICKNESS Option. The NOTHICKNESS option is available when the keyword''s first option
+  is either LSDYNA or NASTRAN. With the NOTHICK- NESS option the shell element thickness is not output.
+  2. Filenames. The file name for the LSDYNA option is dynain and for NASTRAN is nastin. 3. Trimming.
+  Trimming is available for the adaptive mesh, but it requires manual intervention. To trim an adaptive
+  mesh, use the following procedure: a) Generate the file, dynain, using the keyword *INTERFACE_SPRING-
+  BACK_LSDYNA. b) Prepare a new input deck including the dynain file. c) Add the keyword *ELEMENT_TRIM
+  to this new deck. d) Add the keyword *DEFINE_CURVE_TRIM to this new deck. e) Run this new input deck
+  with i=input_file_name. The adaptive constraints are eliminated by remeshing and the trimming is performed.
+  f) In case this new trimmed mesh is needed, run a zero termination time job and output the file generated
+  using the keyword, *INTERFACE_SPRING- BACK_LSDYNA. 4. Temperature. The file new_temp_ic.inc will be
+  created for a thermal solution and a coupled thermal-mechanical solution. The file new_temp_ic.inc is
+  a KEYWORD include file containing new temperature initial conditions for the nodes belonging to the
+  PSID. a) For thermal user materials it is possible to dump thermal history variables. See the NTHHSV
+  field. 5. Velocity. Nodal velocities from the final state are included in the dynain file when using
+  the LSDA format (FTYPE = 3), or during a staged construction analysis (see *CONTROL_STAGED_CONSTRUCTION),
+  but are otherwise not output. 6. FTYPE. The choice of format size in field FTYPE is only available for
+  shell stresses and shell history data; see parameter LARGE on *INITIAL_STRESS_- SHELL. For solid and
+  beam elements, always the large format is written to dynain; that is LARGE is automatically set to 1
+  on *INITIAL_STRESS_SOLID and *INITIAL_STRESS_BEAM, respectively. 7. NCYC. When simulating wear processes,
+  this represents the number of process cycles this particular simulation corresponds to and *INITIAL_CONTACT_-
+  WEAR cards are generated accordingly in the dynain file (only ASCII format supported). Cards will only
+  be generated for nodes in contact interfaces associated with a *CONTACT_ADD_WEAR, and having SPR or
+  MPR set to 2 on the first card on *CONTACT. This wear data is in a subsequent simulation accounted for
+  NCYC times when modifying the worn geometry, or alternatively processed in LS-PrePost. 8. CFLAG. Transferring
+  contact state, particularly tied information, may be important for multistage simulations. Setting CFLAG
+  to 1 will output Mortar contact segment pairs for sliding, tied, tiebreak, and tied weld options. The
+  resulting dynain.lsda, which must use the LSDA format (FTYPE = 3), can be included in a subsequent simulation
+  to restore the contact state. The LS-DYNA version or core count as wells as the contact type (for instance
+  changing from tied weld to simple tied) may be changed between simulations if the contact ID and node
+  IDs making up the segments remain unchanged. If parts or elements are removed between simulations and
+  these happen to contain segments that are in the dynain.lsda file, these pairs will be simply ignored.
+  This option provides a flexibility that is appealing for multistage processes. For sliding contact,
+  typically the ignore and friction state is transferred. Concerning non-Mortar tied contacts, the contacts
+  recommended along with the implicit accuracy option, IACC on *CONTROL_ACCURACY, are supported for implicit-implicit
+  transitions and non-groupable option. More specifically, the supported contact formulations are'
 related:
 - '*CONTACT_ADD_WEAR'
 - '*CONTACT_TIED_SHELL_EDGE_TO_SURFACE_BEAM_OFFSET'
@@ -144,6 +213,7 @@ related:
 - '*CONTROL_STAGED_CONSTRUCTION'
 - '*CONTROL_TERMINATION'
 - '*DEFINE_CURVE_TRIM'
+- '*ELEMENT_SOLID'
 - '*ELEMENT_SOLID_ORTHO'
 - '*ELEMENT_TRIM'
 - '*INITIAL_CONTACT'
@@ -157,4 +227,3 @@ related:
 - '*INTERFACE_SPRINGBACK_SEAMLESS'
 - '*NODE'
 - '*SET_PART'
-notes: ''

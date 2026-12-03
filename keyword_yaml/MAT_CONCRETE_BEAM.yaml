@@ -1,103 +1,144 @@
 keyword: '*MAT_CONCRETE_BEAM'
 category: MAT
-pages:
-- 1278
-- 1280
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A8
+    type: I
     width: 10
+    position: 0
     default: none
-    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Mass density
+    desc: Mass density.
   - name: E
     type: F
     width: 10
+    position: 20
     default: none
+    desc: Young's modulus.
   - name: PR
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Poisson's ratio
+    desc: Poisson's ratio.
   - name: SIGY
     type: F
     width: 10
+    position: 40
     default: none
-    desc: Yield stress
+    desc: Yield stress.
   - name: ETAN
     type: F
     width: 10
-    default: '0.0'
-    desc: Tangent modulus; ignored if LCSS > 0
+    position: 50
+    default: none
+    desc: 'Tangent modulus.
+
+      Ignored if LCSS.GT.0 is defined.'
   - name: FAIL
     type: F
     width: 10
-    default: '1020'
-    desc: 'Failure flag: LT.0.0: user defined failure subroutine is called to determine failure. EQ.0.0: failure is not considered.
-      This option is recommended if failure is not of interest since many calculations will be saved. GT.0.0: plastic strain
-      to failure. When the plastic strain reaches this value, the element is deleted from the calculation.'
+    position: 60
+    default: '10.E+20'
+    desc: 'Failure flag:
+
+      LT.0.0: user defined failure subroutine is called to determine failure
+
+      EQ.0.0: Failure is not considered. This option is recommended if failure is not of interest since
+      many caluculations will be saved (default),
+
+      GT.0.0: Plastic strain to failure. When the plastic strain reaches this value, the element is deleted
+      from the calculation.'
   - name: TDEL
     type: F
     width: 10
-    default: '1020'
-    desc: Minimum time step size for automatic element deletion. C Strain rate parameter, C; see Remarks below. P Strain rate
-      parameter, p; see Remarks below.
+    position: 70
+    default: '10.0E+20'
+    desc: 'Minimum time step size for automatic element deletion.
+
+      Default is set to 10.0E+20'
 - card: '2'
   fields:
   - name: C
     type: F
     width: 10
-    default: '0'
+    position: 0
+    default: none
+    desc: Strain rate parameter.
   - name: P
     type: F
     width: 10
-    default: '0'
+    position: 10
+    default: none
+    desc: Strain rate parameter.
   - name: LCSS
-    type: F
+    type: I
     width: 10
+    position: 20
     default: '0'
-    desc: Load curve ID or Table ID. Load curve ID defining effective stress as a function of effective plastic strain. The
-      table ID defines for each strain rate value a load curve ID giving the stress as a function of effective plastic strain
-      for that rate; see Figure M16-1 Stress as a function of effective plastic strain curve for the lowest value of strain
-      rate is used if the strain rate falls below the minimum value. Likewise, the stress as a function of effective plastic
-      strain curve for the highest value of strain rate is used if the strain rate exceeds the maximum value. The strain rate
-      parameters (C and p) and the curve ID, LCSR, are ignored if a Table ID is defined.
+    desc: Load curve ID or Table ID. Load curve ID defining effective stress versus effective plastic
+      strain. The table ID defines for each strain rate value a load curve ID giving the stress versus
+      effective plastic strain for that rate. The stress versus effective plastic strain curve for the
+      lowest value of strain rate is used if the strain rate falls below the minimum value. Likewise,
+      the stress versus effective plastic strain curve for the highest value of strain rate is used if
+      the strain rate exceeds the maximum value.
+    link: '*DEFINE_CURVE'
   - name: LCSR
-    type: F
+    type: I
     width: 10
+    position: 30
     default: '0'
-    desc: Load curve ID defining strain rate scaling effect on yield stress
+    desc: Load curve ID defining strain rate scaling effect on yield stress.
+    link: '*DEFINE_CURVE'
 - card: '3'
   fields:
   - name: NOTEN
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: 'No-tension flag: EQ.0: beam takes tension. EQ.1: beam takes no tension. EQ.2: beam takes tension up to value given
-      by TENCUT.'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'No-tension flag:
+
+      EQ:0 beam takes tension,
+
+      EQ:1 beam takes no tension,
+
+      EQ:2 beam takes tension up to value given by TENCUT.'
   - name: TENCUT
     type: F
     width: 10
-    default: '1015'
-    desc: Tension cutoff value
+    position: 10
+    default: '1.0E+15'
+    desc: Tension cutoff value.
   - name: SDR
     type: F
     width: 10
-    default: '0.0'
-    desc: Stiffness degradation factor
-remarks: The stress strain behavior may be treated using a bilinear stress strain curve through defining the tangent modulus,
-  ETAN. An effective stress as a function of effective plastic strain curve (LCSS) may be input instead of defining ETAN.
-  The cost is roughly the same for either approach. The most general approach is to use the table definition (LCSS) discussed
-  below. Three options to account for strain rate effects are possible. 1. Strain rate may be accounted for using the Cowper
-  and Symonds model which scales the yield stress with the factor 1 + (ε̇ C) 1 p ⁄ where ε̇ is the strain rate. ε̇ = √ε̇ijε̇ij.
-  2. For complete generality a load curve (LCSR) to scale the yield stress may be input instead. In this curve the scale factor
-  as a function of strain rate is defined. 3. If different stress as a function of strain curves can be provided for various
-  strain rates, the option using the reference to a table (LCSS) can be used.
-notes: ''
+    position: 20
+    default: none
+    desc: 'Stiffness degradation factor.
+
+      Default is set to 0.0'
+remarks: The stress strain behavior may be treated using a bilinear stress strain curve through defining
+  the tangent modulus, ETAN. An effective stress as a function of effective plastic strain curve (LCSS)
+  may be input instead of defining ETAN. The cost is roughly the same for either approach. The most general
+  approach is to use the table definition (LCSS) discussed below. Three options to account for strain
+  rate effects are possible. 1. Strain rate may be accounted for using the Cowper and Symonds model which
+  scales the yield stress with the factor 1 + (ε̇ C) 1 p ⁄ where ε̇ is the strain rate. ε̇ = √ε̇ijε̇ij.
+  2. For complete generality a load curve (LCSR) to scale the yield stress may be input instead. In this
+  curve the scale factor as a function of strain rate is defined. 3. If different stress as a function
+  of strain curves can be provided for various strain rates, the option using the reference to a table
+  (LCSS) can be used.
+related:
+- '*DEFINE_CURVE'

@@ -1,86 +1,102 @@
 keyword: '*CONTROL_SPOTWELD_BEAM'
 category: CONTROL
-pages:
-- 1654
-- 1657
-purpose: Provides factors for scaling the failure force resultants of beam spot welds as a function of their parametric location
-  on the contact segment and the size of the segment. Also, an option is provided to replace beam welds with solid hexahedron
-  element clusters.
+source: pydyna+manual
+purpose: Provides factors for scaling the failure force resultants of beam spot welds as a function of
+  their parametric location on the contact segment and the size of the segment. Also, an option is provided
+  to replace beam welds with solid hexahedron element clusters.
 cards:
 - card: '1'
   fields:
   - name: LCT
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: Load curve ID for scaling the response in tension based on the shell element size.
+    desc: Load curve ID for scaling the response in tension based on the shell element size
+    link: '*DEFINE_CURVE'
   - name: LCS
     type: I
     width: 10
-    default: '0'
+    position: 10
+    default: none
     desc: Load curve ID for scaling the response in shear based on the shell element size.
+    link: '*DEFINE_CURVE'
   - name: T_ORT
     type: I
     width: 10
+    position: 20
     default: '0'
-    desc: Table ID for scaling the tension response (and shear response if T_ORS = 0) based on the location of the beam node
-      relative to the centroid of the shell.
+    desc: Table ID for scaling the tension response (and shear response if T_ORS=0) based on the location
+      of the beam node relative to the centroid of the shell.
   - name: PRTFLG
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: 'Set this flag to 1 to print for each spot weld attachment: the beam, node, and shell ID''s, the parametric coordinates
-      that define the constraint location, the angle used in the table lookup, and the three scale factors obtained from the
-      load curves and table lookup. See Figure 12-87.'
+    desc: 'Set this flag to 1 to print for each spotweld attachment: the beam, node, and shell ID''s,
+      the parametric coordinates that define the constraint location, the angle used in the table lookup,
+      and the three scale factors obtained from the load curves and table lookup.'
   - name: T_ORS
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: Optional table ID for scaling the shear response based on the location of the beam node relative to the centroid
-      of the shell.
+    desc: Optional table ID for scaling the shear response based on the location of the beam node relative
+      to the centroid of the shell.
   - name: RPBHX
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: 'Replace each spot weld beam element with a cluster of RPBHX solid elements. The net cross-section of the cluster
-      of elements is dimensioned to have the same area as the replaced beam. RPBHX may be set to 1, 4, or 8. When RPBHX is
-      set to 4 or 8, a table is generated to output the force and moment resultants into the SWFORC file if this file is active.
-      This table is described by the keyword: *DEFINE_HEX_SPOTWELD_ASSEMBLY. The IDs of the beam elements are used as the
-      cluster spot weld IDs so the'
+    desc: 'Replace each spot weld beam element with a cluster of RPBHX solid elements.  RPBHX may be set
+      to 1, 4, or 8.  When RPBHX is set to 4 or 8, a table is generated to output the force and moment
+      resultants into the SWFORC file, if this file is active.  This table is described by the keyword:
+      *DEFINE_HEX_SPOTWELD_ASSEMBLY.   The ID''s of the beam elements are used as the cluster spot weld
+      ID''s so the ID''s in the SWFORC file are unchanged.  The beam elements are automatically deleted
+      from the calculation, and the section and material data is automatically changed to be used with
+      solid elements.'
   - name: BMSID
     type: I
     width: 10
+    position: 60
     default: '0'
-    desc: Optional beam set ID defining the beam element IDs that are to be converted to hex assemblies. If zero, all spot
-      weld beam elements are converted to hex assemblies.
+    desc: Optional beam setID defining the beam element ID's that are to be converted to hex assemblies.
+      If zero, all spotweld beam elements are converted to hex assemblies. See the keyword, *SET_BEAM_GENERAL
+      for an efficient way of defining beam sets
   - name: ID_OFF
     type: I
     width: 10
+    position: 70
     default: '0'
-    desc: This optional ID offset applies if and only if BMSID is nonzero. Beams, which share part IDs with beams that are
-      converted to hex assemblies, will be assigned new part IDs by adding to the original part ID the value of ID_OFF. If
-      ID_OFF is zero, the new part ID for such beams will be assigned to be larger than the largest part ID in the model.
-remarks: 'The load curves and table provide a means of scaling the response of the beam spot welds to reduce any mesh dependencies
-  for failure model 6 in *MAT_SPOTWELD. Figure 12-88 shows such dependencies that can lead to premature spot weld failure.
-  Separate scale factors are calculated for each of the beam''s nodes. The scale factors sT, ss, sOT, and sOS are calculated
-  using LCT, LCS, T_ORT, and T_ORS, respectively, and are introduced in the failure criteria, [sTsOTσrr σrrF(ε̇eff) ] 2 +
-  [ sSsOSτ τF(ε̇eff)] 2 −1 = 0 . If a curve or table is given an ID of 0, its scale factor is set to 1.0. The load curves
-  LCT and LCS are functions of the characteristic size of the shell element used in the time step Figure 12-87. Definition
-  of parameters for table definition. Θ d D s t V calculation at the start of the calculation. The orientation table is a
-  function of the spot weld''s isoparametric coordinate location on the shell element. A vector V is defined from the centroid
-  of the shell to the contact point of the beam''s node. The arguments for the orientation table are the angle: Θ = tan−1
-  [min(|s|, |t|) max(|s|, |t|)], and the normalized distance d̅= dD ⁄ = max(|s|, |t|). See Figure 12-87. The table is periodic
-  over a range of 0 (V aligned with either the s or t axis) to 45 degrees (V is along the diagonal of the element). The table
-  is specified by the angle of V in degrees, ranging from 0 to 45, and the individual curves give the scale factor as a function
-  of the normalized distance of the beam node, d̅, for a constant angle. CROSS TENSION 0.00 0.20 0.40 0.60 0.80 1.00 1.20
-  0 2 4 6 8 10 12 MESH SIZE (mm) RUPTURE FORCE vs. 10mm_mesh dynamic static EDGE DIRECTION 0.00 0.20 0.40 0.60 0.80 1.00 1.20
-  Center Point1 Point2 Point3 Point4 Edge SPOT BEAM LOCATION RUPUTURE FORCE vs. Center location Both side One side SHEAR 0.00
-  0.20 0.40 0.60 0.80 1.00 1.20 0 2 4 6 8 10 12 MESH SIZE (mm) RUPTURE FORCE vs. 10mm_mesh dynamic static CORNER DIRECTION
-  0.00 0.20 0.40 0.60 0.80 1.00 1.20 Center Point1 Point2 Point3 Point4 Corner SPOT BEAM LOCATION RUPUTURE FORCE vs. Center
-  location Both side One side Figure 12-88 The failure force resultants can depend both on mesh size and the location of weld
-  relative to the center of the contact segment'
+    desc: This optional ID offset applies if and only if BMSID is nonzero. Beams, which share part ID's
+      with beams that are converted to hex assemblies, will be assigned new part ID's by adding to the
+      original part ID the value of ID_OFF. If ID_OFF is zero the new part ID for such beams will be assigned
+      to be larger than the largest part ID in the model
+remarks: 'The load curves and table provide a means of scaling the response of the beam spot welds to
+  reduce any mesh dependencies for failure model 6 in *MAT_SPOTWELD. Figure 12-88 shows such dependencies
+  that can lead to premature spot weld failure. Separate scale factors are calculated for each of the
+  beam''s nodes. The scale factors sT, ss, sOT, and sOS are calculated using LCT, LCS, T_ORT, and T_ORS,
+  respectively, and are introduced in the failure criteria, [sTsOTσrr σrrF(ε̇eff) ] 2 + [ sSsOSτ τF(ε̇eff)]
+  2 −1 = 0 . If a curve or table is given an ID of 0, its scale factor is set to 1.0. The load curves
+  LCT and LCS are functions of the characteristic size of the shell element used in the time step Figure
+  12-87. Definition of parameters for table definition. Θ d D s t V calculation at the start of the calculation.
+  The orientation table is a function of the spot weld''s isoparametric coordinate location on the shell
+  element. A vector V is defined from the centroid of the shell to the contact point of the beam''s node.
+  The arguments for the orientation table are the angle: Θ = tan−1 [min(|s|, |t|) max(|s|, |t|)], and
+  the normalized distance d̅= dD ⁄ = max(|s|, |t|). See Figure 12-87. The table is periodic over a range
+  of 0 (V aligned with either the s or t axis) to 45 degrees (V is along the diagonal of the element).
+  The table is specified by the angle of V in degrees, ranging from 0 to 45, and the individual curves
+  give the scale factor as a function of the normalized distance of the beam node, d̅, for a constant
+  angle. CROSS TENSION 0.00 0.20 0.40 0.60 0.80 1.00 1.20 0 2 4 6 8 10 12 MESH SIZE (mm) RUPTURE FORCE
+  vs. 10mm_mesh dynamic static EDGE DIRECTION 0.00 0.20 0.40 0.60 0.80 1.00 1.20 Center Point1 Point2
+  Point3 Point4 Edge SPOT BEAM LOCATION RUPUTURE FORCE vs. Center location Both side One side SHEAR 0.00
+  0.20 0.40 0.60 0.80 1.00 1.20 0 2 4 6 8 10 12 MESH SIZE (mm) RUPTURE FORCE vs. 10mm_mesh dynamic static
+  CORNER DIRECTION 0.00 0.20 0.40 0.60 0.80 1.00 1.20 Center Point1 Point2 Point3 Point4 Corner SPOT BEAM
+  LOCATION RUPUTURE FORCE vs. Center location Both side One side Figure 12-88 The failure force resultants
+  can depend both on mesh size and the location of weld relative to the center of the contact segment'
 related:
 - '*CONTROL'
+- '*DEFINE_CURVE'
 - '*DEFINE_HEX_SPOTWELD_ASSEMBLY'
 - '*MAT_SPOTWELD'
-notes: ''
+- '*SET_BEAM_GENERAL'

@@ -1,299 +1,368 @@
 keyword: '*FREQUENCY_DOMAIN_SSD_FRF'
-category: FREQUENCY_DOMAIN
-pages:
-- 2463
-- 2474
-purpose: Compute steady state dynamic response due to given spectrum of harmonic excitations. When the FATIGUE option is applied,
-  LS-DYNA also calculates the cumulative fatigue damage ratio. When the FRF option is applied, LS-DYNA calculates the steady
-  state dynamic response due to unit load, which is equivalent to Frequency Response Function (FRF). When the ERP option is
-  used, LS-DYNA also calculates the Equivalent Radiated Power (ERP) due to vibration. When the DIRECT or DIRECT_FREQUENCY_DEPENDENT
-  option is applied, LS-DYNA performs the steady state dynamic analysis using a direct method, instead of the mode-based method.
+category: FREQUENCY
+source: pydyna+manual
+purpose: Compute steady state dynamic response due to given spectrum of harmonic excitations. When the
+  FATIGUE option is applied, LS-DYNA also calculates the cumulative fatigue damage ratio. When the FRF
+  option is applied, LS-DYNA calculates the steady state dynamic response due to unit load, which is equivalent
+  to Frequency Response Function (FRF). When the ERP option is used, LS-DYNA also calculates the Equivalent
+  Radiated Power (ERP) due to vibration. When the DIRECT or DIRECT_FREQUENCY_DEPENDENT option is applied,
+  LS-DYNA performs the steady state dynamic analysis using a direct method, instead of the mode-based
+  method.
 cards:
 - card: '1'
   fields:
   - name: MDMIN
     type: I
     width: 10
+    position: 0
     default: '1'
     desc: The first mode in modal superposition method (optional).
   - name: MDMAX
     type: I
     width: 10
-    default: optional
-    desc: The last mode in modal superposition method (optional). See Remark 3. MDMAX should not be 0 for a restart run based
-      on existing modal analysis results (RESTMD = 1 or 2); see Remark 4.
+    position: 10
+    default: none
+    desc: The last mode in modal superposition method (optional).
   - name: FNMIN
     type: F
     width: 10
+    position: 20
     default: '0.0'
-    desc: The minimum natural frequency in modal superposition method (optional).
+    desc: The minimum natural frequency in modal superposition method(optional).
   - name: FNMAX
     type: F
     width: 10
-    default: optional
-    desc: The maximum natural frequency in modal superposition method (optional). See Remark 3.
+    position: 30
+    default: none
+    desc: The maximum natural frequency in modal superposition method(optional).
   - name: RESTMD
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: 'Restart option: EQ.0: A new modal analysis is performed, EQ.1: Restart with d3eigv, EQ.2: Restart with modeshp
-      binary scratch file.'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Restart option.\n    EQ.0: A new modal analysis is performed,\n    EQ.1: Restart with d3eigv,\n
+      \   EQ.2: Restart with \"modeshp\" binary scratch file."
   - name: RESTDP
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: 'Restart option: EQ.-1: A new run with writing dumpssd for future restart, EQ.0: A new run without writing dumpssd,
-      EQ.1: Restart with dumpssd with writing new dumpssd for future restart, EQ.2: Restart with dumpssd without writing new
-      dumpssd.'
+    options:
+    - '0'
+    - '1'
+    desc: "Restart option.\n    EQ.0: A new run without dumpssd,\n    EQ.1: Restart with dumpssd."
   - name: LCFLAG
     type: I
     width: 10
+    position: 60
     default: '0'
-    desc: 'Load curve definition flag: EQ.0: Load curves are given as amplitude / phase angle (defined in degrees in the range
-      (-180°, 180°]). EQ.1: Load curves are given as real / imaginary components.'
+    options:
+    - '0'
+    - '1'
+    desc: "Load Curve definition flag.\n  EQ.0: load curves are given as amplitude / phase angle,\n  EQ.1:
+      load curves are given as real / imaginary components."
   - name: RELATV
     type: I
     width: 10
+    position: 70
     default: '0'
-    desc: 'Flag for displacement, velocity and acceleration results: EQ.0: Absolute values are requested. EQ.1: Relative values
-      are requested (for VAD = 2, 3 and 4 only; see Card 6).'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag for displacement, velocity and acceleration results:\n EQ.0: absolute values are requested,\n
+      EQ.1: relative values are requested (for VAD = 2, 3 and 4 only)."
 - card: '2'
   fields:
   - name: DAMPF
     type: F
     width: 10
+    position: 0
     default: '0.0'
     desc: Modal damping coefficient, ζ.
   - name: LCDAM
     type: I
     width: 10
+    position: 10
     default: '0'
     desc: Load Curve ID defining mode dependent modal damping coefficient ζ.
+    link: '*DEFINE_CURVE'
   - name: LCTYP
     type: I
     width: 10
+    position: 20
     default: '0'
-    desc: 'Type of load curve defining modal damping coefficient: EQ.0: Abscissa value defines frequency. EQ.1: Abscissa value
-      defines mode number.'
+    desc: "Type of load curve defining modal damping coefficient\n    EQ.0: Abscissa value defines frequency,\n
+      \   EQ.1: Abscissa value defines mode number."
   - name: DMPMAS
     type: F
     width: 10
+    position: 30
     default: '0.0'
-    desc: Mass proportional damping constant α, in Rayleigh damping.
+    desc: Mass proportional damping constant α, in Rayleigh damping..
   - name: DMPSTF
     type: F
     width: 10
+    position: 40
     default: '0.0'
-    desc: Stiffness proportional damping constant β, in Rayleigh damping
+    desc: Stiffness proportional damping constant β, in Rayleigh damping.
   - name: DMPFLG
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: 'Damping flag: EQ.0: Use modal damping coefficient ζ defined by DAMPF or LCDAM or Rayleigh damping defined by DMPMAS
-      and DMPSTF in this card. EQ.1: Use damping defined by *DAMPING_PART_MASS and *DAMPING_PART_STIFFNESS.'
+    options:
+    - '0'
+    - '1'
+    desc: "Damping flag:\n EQ.0: use modal damping coefficient ζ,defined by DAMPF, or LCDAM, or Rayleigh
+      damping defined by DMPMAS and DMPSTF in this card.\n EQ.1: use damping defined by *DAMPING_PART_MASS
+      and *DAMPING_PART_STIFFNESS."
 - card: '3'
   fields:
-  - name: ISTRESS MEMORY
+  - name: UNUSED
     type: I
     width: 10
+    position: 0
+    default: none
+    desc: ' '
+  - name: ISTRESS
+    type: I
+    width: 10
+    position: 10
+    default: none
+  - name: MEMORY
+    type: I
+    width: 10
+    position: 20
     default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Memory flag:\n EQ.0: modal superposition will be performed in-core. This is helpful to speed
+      up the simulation.\n EQ.1: modal superposition will be performed out-of-core. This is needed for
+      some large scale problems which require huge memory (beyond the memory available)."
   - name: NERP
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: Number of ERP panels.
+    desc: Number of ERP panels
   - name: STRTYP
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: 'Stress used in fatigue analysis: EQ.0: Von Mises stress, EQ.1: Maximum principal stress, EQ.2: Maximum shear stress.'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Stress used in fatigue analysis:\n EQ.0: Von Mises stress,\n EQ.1: Maximum principal stress,\n
+      EQ.2: Maximum shear stress."
   - name: NOUT
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: Part, part set, segment set, or node set ID for response output (use with acoustic computation). See NOTYP below.
-      See Remark 6.
+    desc: Part, part set, segment set, or node set ID for response output (use with acoustic computation).
+      See NOTYP below.
   - name: NOTYP
     type: I
     width: 10
+    position: 60
     default: '0'
-    desc: 'Type of NOUT: EQ.0: part set ID (not implemented) EQ.1: part ID (not implemented) EQ.2: segment set ID EQ.3: node
-      set ID EQ.-2: segment set ID which mismatches with acoustic boundary nodes. Mapping of velocity or acceleration to the
-      acoustic boundary nodes is performed.'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '-2'
+    desc: "Type of NOUT:\n    EQ.0: part set ID (not implemented),\n    EQ.1: part ID (not implemented),\n
+      \   EQ.2: segment set ID,\n    EQ.3: node set ID\n    EQ.-2: segment set ID which mismatches with
+      acoustic boundary nodes. Mapping of velocity or acceleration to the acoustic boundary nodes is performed."
   - name: NOVA
     type: I
     width: 10
+    position: 70
     default: '0'
-    desc: 'Response output type: EQ.0: velocity, EQ.1: acceleration.'
-  - name: null
-    type: I
-    width: 10
-    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Response output type:\n    EQ.0: velocity,\n    EQ.1: acceleration."
 - card: '4'
-  fields:
-  - name: RO
-    type: F
-    width: 10
-    default: none
-    desc: Fluid density. C Sound speed of the fluid.
-  - name: C
-    type: F
-    width: 10
-    default: none
-  - name: ERPRLF
-    type: F
-    width: 10
-    default: '1.0'
-    desc: ERP radiation loss factor.
-  - name: ERPREF
-    type: F
-    width: 10
-    default: '0.0'
-    desc: ERP reference value. This is used to convert the absolute ERP value to ERP in decibels (dB).
-  - name: RADEFF
-    type: I
-    width: 10
-    default: '0'
-    desc: 'Radiation efficiency computation flag: EQ.0: radiation efficiency computation is not requested. EQ.1: radiation
-      efficiency computation is requested.'
-- card: '5'
-  fields:
-  - name: PID
-    type: I
-    width: 10
-    default: none
-    desc: Part, part set, or segment set ID for ERP computation. See PTYP below.
-  - name: PTYP
-    type: I
-    width: 10
-    default: '0'
-    desc: 'Type of PID: EQ.0: part ID EQ.1: part set ID EQ.2: segment set ID Excitation Loads. Repeat this card if multiple
-      as many times as needed if multiple excitation loads are presents.'
-- card: '6'
   fields:
   - name: NID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Node, node set, or segment set ID for excitation input. See NTYP below. See Remark 7.
+    desc: Node, Node set,Segment set ID for excitation input.See NTYP below.
   - name: NTYP
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'Type of NID: EQ.0: node ID EQ.1: node set ID EQ.2: segment set ID'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Type of NID:\n    EQ.0: node ID,\n    EQ.1: node set ID,\n    EQ.2: segment set ID."
   - name: DOF
     type: I
     width: 10
-    default: none
-    desc: 'Applicable degrees-of-freedom for excitation input (ignored if VAD = 1): EQ.1: x-translational degree-of-freedom
-      or x-rotational degreeof-freedom (for torque excitation, VAD = 8) EQ.2: y-translational degree-of-freedom, or y-rotational
-      degreeof-freedom (for torque excitation, VAD = 8) EQ.3: z-translational degree-of-freedom, or z-rotational degreeof-freedom
-      (for torque excitation, VAD = 8) EQ.4: translational movement in direction given by vector VID, or rotational movement
-      with axis given by vector VID (for torque excitation, VAD = 8)'
+    position: 20
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    desc: "Applicable degrees-of-freedom for excitation input(ignored if VAD=1).\n    EQ. 1: x-translational
+      degree-of-freedom x-rotational degree-of-freedom (for torque excitation, VAD=8),\n    EQ. 2: y-translational
+      degree-of-freedom or y-rotational degree-of-freedom (for torque excitation, VAD=8),\n    EQ. 3:
+      z-translational degree-of-freedom or z-rotational degree-of-freedom (for torque excitation, VAD=8),\n
+      \   EQ. 4: translational movement in direction given by vector VID or rotational movement with axis
+      given by vector VID (for torque excitation, VAD=8)."
   - name: VAD
     type: I
     width: 10
-    default: none
-    desc: 'Excitation input type: EQ.0: nodal force EQ.1: pressure EQ.2: base velocity EQ.3: base acceleration'
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    - '9'
+    - '10'
+    - '11'
+    - '12'
+    - '13'
+    - '14'
+    desc: "Excitation input type:\n    EQ.0: nodal force,\n    EQ.1: pressure\n    EQ.2: base velocity,\n
+      \   EQ.3: base acceleration,\n    EQ.4: base displacement,\n    EQ.5: enforced velocity by large
+      mass method (see remark 10),\n    EQ.6: enforced acceleration by large mass method (see remark 10),\n
+      \   EQ.7: enforced displacement by large mass method (see remark 10).\n    EQ.8: torque.\n    EQ.9:
+      base angular velocity,\n    EQ.10: base angular acceleration,\n    EQ.11: base angular displacement.\n
+      \   EQ.12: enforced velocity (for DIRECT type keyword options only)\n    EQ.13: enforced acceleration
+      (for DIRECT type keyword options only)\n    EQ.14: enforced displacement (for DIRECT type keyword
+      options only)"
   - name: LC1
     type: I
     width: 10
+    position: 40
     default: none
-    desc: Load Curve ID defining amplitude (LCFLAG = 0) or real (inphase) part (LCFLAG = 1) of load as a function of frequency.
-      It is not used if the keyword option FRF is active.
+    desc: Load Curve ID defining amplitude (LCFLAG=0) or real (in-phase) part (LCFLAG=1) of load as a
+      function of frequency
+    link: '*DEFINE_CURVE'
   - name: LC2
     type: I
     width: 10
+    position: 50
     default: none
-    desc: Load Curve ID defining phase angle (LCFLAG = 0) or imaginary (out-phase) part (LCFLAG = 1) of load as a function
-      of frequency. It is not used if the keyword option FRF is active.
+    desc: Load Curve ID defining phase angle (LCFLAG=0) or imaginary (out-phase) part (LCFLAG=1) of load
+      as a function of frequency.
+    link: '*DEFINE_CURVE'
   - name: SF
     type: F
     width: 10
-    default: '1.0'
-    desc: Scale factor for the load. This scale factor applies to the amplitude of load (LCFLAG = 0) or real and imaginary
-      parts of load (LCFLAG = 1).
+    position: 60
+    default: '0'
+    desc: Scale factor for the load.
   - name: VID
     type: I
     width: 10
+    position: 70
     default: '0'
-    desc: Vector ID for DOF = 4 for excitation input; see *DEFINE_VEC- TOR. Load Duration Card. This card is read only when
-      the FATIGUE keyword option is used.
-- card: '7'
-  fields:
-  - name: LCFTG
-    type: I
-    width: 10
-    default: none
-    desc: Load Curve ID defining duration of excitation for each frequency
-remarks: '1. Direct Methods. When the option DIRECT or DIRECT_FREQUENCY_DE- PENDENT is not used, this feature computes steady
-  state dynamic response due to harmonic excitation spectrum by modal superposition method. When the keyword option DIRECT
-  or DIRECT_FREQUENCY_DEPENDENT is used, a direct method is used. For the direct method, the unknown primary variables are
-  the nodal displacements. A system of dynamic equations is formed in frequency domain and solved directly, without projecting
-  the displacement variables into the modal space. 2. Modal Superposition Method and Required Keywords. Natural frequencies
-  and mode shapes are needed for running the modal superposition method. Thus, the keyword *CONTROL_IMPLICIT_EIGENVALUE must
-  be included in input. 3. Modes. MDMIN/MDMAX and FNMIN/FNMAX together determine which modes are used in modal superposition
-  method. The first mode must have a mode number ≥ MDMIN, and frequency ≥ FNMIN; the last mode must have mode number ≤ MDMAX,
-  and frequency ≤ FNMAX. When MDMAX or FNMAX is not given, the last mode in modal superposition method is the last mode available
-  in FILENM. 4. Restarts. Restart option RESTMD = 1 is used if mode analysis has been done previously. In this case, LS-DYNA
-  skips modal analysis and reads in d3eigv family files generated previously. Restart option RESTMD = 2 is used if a SSD analysis
-  has been done for the same model previously and the binary scratch file modeshp exists. The modeshp file saves the condensed
-  modal shape (and modal stress if there is any) data. Therefore, the SSD analysis can be restarted with the existing modeshap
-  file if no changes have been made to the modal structure, boundary conditions, and material models. Restarting SSD with
-  RESTMD = 2 is faster than restarting SSD with RESTMD = 1 because of the saved modal shapes. For RESTMD = 1 or 2, always
-  use MDMIN = 1 and MDMAX = number of modes given by modal analysis (can be found from ASCII file eigout or from d3eigv files
-  using LS-PREPOST). To add the contribution of additional modes to previous SSD results, restart option RESTDP = 1 is used.
-  In this case, LS-DYNA reads in the binary dump file dumpssd which contains previous SSD results and adds the contribution
-  from new modes. For RESTDP = 1, the new modal analysis (RESTMD = 0) or the d3eigv family files created elsewhere (RESTMD
-  = 1) should exclude the modes used in previous SSD computation. To do this, set LFLAG (and RFLAG, if necessary) and a nonzero
-  LFTEND (and RHTEND) in *CONTROL_- IMPLICIT_EIGENVALUE. The RESTDP option can also be used if the frequency range for modal
-  analysis is divided into segments and modal analysis is performed for each frequency range separately. To add some acoustic
-  field nodes and run BEM/FEM acoustic computation after SSD, the RESTMD and RESTDP options still work even if the number
-  of nodes may be changed after a previous modal analysis, provided that the IDs of the old nodes are not changed. 5. Damping.
-  Damping can be prescribed in several ways: a) To use a constant modal damping coefficient  for all the modes, define DAMPF
-  only. LCDMP, LCTYP, DMPMAS and DMPSTF are ignored. b) To use mode dependent modal damping, define a load curve (*DEFINE_-
-  CURVE) and specify that if the abscissa value defines the frequency or mode number by LCTYP. DMPMAS and DMPSTF are ignored.
-  c) To use Rayleigh damping, define DMPMAS (α) and DMPSTF (β). Keep DAMPF as its default (0.0) and keep LCDMP and LCTYP as
-  0. The damping matrix in Rayleigh damping is defined as C= M+ K, where, C, M and K are the damping, mass and stiffness
-  matrices, respectively. 6. Nodal Output and Acoustic Analysis. NOUT and NOTYP are used to define the nodes where velocity
-  or acceleration are requested to be written to a binary file bin_ssd or other filename defined by "bem=filename" (see keyword
-  *FREQUENCY_DOMAIN_ACOUSTIC_BEM) on the command line. The velocity or acceleration data in this file can be used by the BEM
-  or FEM acoustic solver to perform a vibro-acoustic analysis. If structure nodes and acoustic boundary nodes are mismatched,
-  the option NOTYP = -2 can be used. The velocity or acceleration data given at a structure segment set NOUT is mapped to
-  acoustic boundary nodes. 7. Base Velocity, Acceleration and Displacement. For base velocity, base acceleration or base displacement
-  (VAD=2, 3 or 4) excitations, the parameters NID, NTYP are not used and can be blank. The base velocity, base acceleration
-  and base displacement cases are treated by applying inertia force to the structure. 8. Large Mass Method. For the cases
-  with enforced motion excitation such as nodal velocity, acceleration, or displacement, the large mass method can be used
-  to compute the SSD results. The excitation input can be given as enforced motion curves (VAD = 5, 6, 7). To use the large
-  mass method, a large mass must be attached to the nodes where the enforced motion is applied by using the keyword *ELEMENT_MASS_{OPTION},
-  and the large mass per node (MPN) must be reported in the keyword *CONTROL_FREQUENCY_DO- MAIN. For more details, please
-  refer to *CONTROL_FREQUENCY_DOMAIN. 9. Displacement, Velocity, and Acceleration Results. Displacement, velocity and acceleration
-  results are output into ASCII file NODOUT_SSD. The nodes to be output to NODOUT_SSD are specified by card *DATABASE_HISTORY_-
-  NODE. The frequencies for the nodal results in NODOUT_SSD are specified by card *DATABASE_FREQUENCY_ASCII_NODOUT_SSD. If
-  the card *DATABASE_FREQUENCY_ASCII_NODOUT_SSD is not defined, the frequencies for the nodal results in NODOUT_SSD are same
-  as those in D3SSD binary database, which is defined by card *DATABASE_FREQUENCY_BINARY_D3SSD. 10. Stress and Strain Results.
-  Stress (and strain) results are output into ASCII file ELOUT_SSD. The solid, beam, shell and thick shell elements to be
-  output to ELOUT_SSD are specified by the following cards: *DATABASE_HISTORY_SOLID_{OPTION} *DATABASE_HISTORY_BEAM_{OPTION}
-  *DATABASE_HISTORY_SHELL_{OPTION} *DATABASE_HISTORY_TSHELL_{OPTION} The frequencies for the element stress / strain results
-  in ELOUT_SSD are specified by card *DATABASE_FREQUENCY_ASCII_ELOUT_SSD. If the card *DATABASE_FREQUENCY_ASCII_ELOUT_SSD
-  is not defined, the frequencies for the element stress / strain results in ELOUT_SSD are same as those in D3SSD binary database,
-  which is defined by card *DATABASE_FREQUEN- CY_BINARY_D3SSD. 11. Phase Angle Units. The phase angle is given in degrees
-  in the range (-180°, 180°], for both the input decks and output databases (e.g. D3SSD, NODOUT_- SSD, and ELOUT_SSD). 12.
-  Fatigue. When the FATIGUE keyword option is used, the cumulative fatigue damage ratio due to the harmonic vibration is computed
-  and saved in binary plot database d3ftg. The *MATERIAL_ADD_FATIGUE keyword is needed to define the S-N fatigue curve for
-  each material. 13. FRF. When the FRF keyword option is present, LS-DYNA calculates the steady state dynamic response due
-  to unit load spectrum. Numerically it is equivalent to Frequency Response Function (FRF). In this case, LC1 and LC2 are
-  not used and can be blank. LS-DYNA generates unit load spectrum, according to the excitation location, the excitation degree-of-freedom
-  and the excitation type defined by NID, NTYP, DOF and VAD in Card 6. This is useful if the user is interested in getting
-  FRF fringe plot at some frequencies, or if the user would like to get the stress (and strain) FRF results. The name of the
-  binary database is changed to D3FRF. 14. Frequency Dependent Material Properties. For the option DIRECT_FRE- QUENCY_DEPENDENT,
-  the damping and stiffness matrices can change with frequency, as the material properties can change with frequency. The
-  keyword *MAT_ADD_CHANGE can be used to define the properties of a material model, which change with frequency. 15. Radiation
-  Efficiency. For the keyword option ERP and RADEFF = 1, radiated acoustic power can be computed using the Rayleigh integral.
-  Radiation efficiency is computed as the ratio between the radiated acoustic power and the absolute ERP values. The radiated
-  acoustic power results are saved in an ASCII xyplot database radiated_power. The radiation efficiency results are saved
-  in an ASCII xyplot database radiation_efficiency. The computation is suitable for a baffled plate vibrating in out-of-plane
-  motion and placed in light fluid, such as air.'
+    desc: Vector ID for DOF=4 for excitation input, see *DEFINE_VECTOR.
+    link: '*DEFINE_VECTOR'
+remarks: '1. Direct Methods. When the option DIRECT or DIRECT_FREQUENCY_DE- PENDENT is not used, this
+  feature computes steady state dynamic response due to harmonic excitation spectrum by modal superposition
+  method. When the keyword option DIRECT or DIRECT_FREQUENCY_DEPENDENT is used, a direct method is used.
+  For the direct method, the unknown primary variables are the nodal displacements. A system of dynamic
+  equations is formed in frequency domain and solved directly, without projecting the displacement variables
+  into the modal space. 2. Modal Superposition Method and Required Keywords. Natural frequencies and mode
+  shapes are needed for running the modal superposition method. Thus, the keyword *CONTROL_IMPLICIT_EIGENVALUE
+  must be included in input. 3. Modes. MDMIN/MDMAX and FNMIN/FNMAX together determine which modes are
+  used in modal superposition method. The first mode must have a mode number ≥ MDMIN, and frequency ≥
+  FNMIN; the last mode must have mode number ≤ MDMAX, and frequency ≤ FNMAX. When MDMAX or FNMAX is not
+  given, the last mode in modal superposition method is the last mode available in FILENM. 4. Restarts.
+  Restart option RESTMD = 1 is used if mode analysis has been done previously. In this case, LS-DYNA skips
+  modal analysis and reads in d3eigv family files generated previously. Restart option RESTMD = 2 is used
+  if a SSD analysis has been done for the same model previously and the binary scratch file modeshp exists.
+  The modeshp file saves the condensed modal shape (and modal stress if there is any) data. Therefore,
+  the SSD analysis can be restarted with the existing modeshap file if no changes have been made to the
+  modal structure, boundary conditions, and material models. Restarting SSD with RESTMD = 2 is faster
+  than restarting SSD with RESTMD = 1 because of the saved modal shapes. For RESTMD = 1 or 2, always use
+  MDMIN = 1 and MDMAX = number of modes given by modal analysis (can be found from ASCII file eigout or
+  from d3eigv files using LS-PREPOST). To add the contribution of additional modes to previous SSD results,
+  restart option RESTDP = 1 is used. In this case, LS-DYNA reads in the binary dump file dumpssd which
+  contains previous SSD results and adds the contribution from new modes. For RESTDP = 1, the new modal
+  analysis (RESTMD = 0) or the d3eigv family files created elsewhere (RESTMD = 1) should exclude the modes
+  used in previous SSD computation. To do this, set LFLAG (and RFLAG, if necessary) and a nonzero LFTEND
+  (and RHTEND) in *CONTROL_- IMPLICIT_EIGENVALUE. The RESTDP option can also be used if the frequency
+  range for modal analysis is divided into segments and modal analysis is performed for each frequency
+  range separately. To add some acoustic field nodes and run BEM/FEM acoustic computation after SSD, the
+  RESTMD and RESTDP options still work even if the number of nodes may be changed after a previous modal
+  analysis, provided that the IDs of the old nodes are not changed. 5. Damping. Damping can be prescribed
+  in several ways: a) To use a constant modal damping coefficient  for all the modes, define DAMPF only.
+  LCDMP, LCTYP, DMPMAS and DMPSTF are ignored. b) To use mode dependent modal damping, define a load curve
+  (*DEFINE_- CURVE) and specify that if the abscissa value defines the frequency or mode number by LCTYP.
+  DMPMAS and DMPSTF are ignored. c) To use Rayleigh damping, define DMPMAS (α) and DMPSTF (β). Keep DAMPF
+  as its default (0.0) and keep LCDMP and LCTYP as 0. The damping matrix in Rayleigh damping is defined
+  as C= M+ K, where, C, M and K are the damping, mass and stiffness matrices, respectively. 6. Nodal
+  Output and Acoustic Analysis. NOUT and NOTYP are used to define the nodes where velocity or acceleration
+  are requested to be written to a binary file bin_ssd or other filename defined by "bem=filename" (see
+  keyword *FREQUENCY_DOMAIN_ACOUSTIC_BEM) on the command line. The velocity or acceleration data in this
+  file can be used by the BEM or FEM acoustic solver to perform a vibro-acoustic analysis. If structure
+  nodes and acoustic boundary nodes are mismatched, the option NOTYP = -2 can be used. The velocity or
+  acceleration data given at a structure segment set NOUT is mapped to acoustic boundary nodes. 7. Base
+  Velocity, Acceleration and Displacement. For base velocity, base acceleration or base displacement (VAD=2,
+  3 or 4) excitations, the parameters NID, NTYP are not used and can be blank. The base velocity, base
+  acceleration and base displacement cases are treated by applying inertia force to the structure. 8.
+  Large Mass Method. For the cases with enforced motion excitation such as nodal velocity, acceleration,
+  or displacement, the large mass method can be used to compute the SSD results. The excitation input
+  can be given as enforced motion curves (VAD = 5, 6, 7). To use the large mass method, a large mass must
+  be attached to the nodes where the enforced motion is applied by using the keyword *ELEMENT_MASS_{OPTION},
+  and the large mass per node (MPN) must be reported in the keyword *CONTROL_FREQUENCY_DO- MAIN. For more
+  details, please refer to *CONTROL_FREQUENCY_DOMAIN. 9. Displacement, Velocity, and Acceleration Results.
+  Displacement, velocity and acceleration results are output into ASCII file NODOUT_SSD. The nodes to
+  be output to NODOUT_SSD are specified by card *DATABASE_HISTORY_- NODE. The frequencies for the nodal
+  results in NODOUT_SSD are specified by card *DATABASE_FREQUENCY_ASCII_NODOUT_SSD. If the card *DATABASE_FREQUENCY_ASCII_NODOUT_SSD
+  is not defined, the frequencies for the nodal results in NODOUT_SSD are same as those in D3SSD binary
+  database, which is defined by card *DATABASE_FREQUENCY_BINARY_D3SSD. 10. Stress and Strain Results.
+  Stress (and strain) results are output into ASCII file ELOUT_SSD. The solid, beam, shell and thick shell
+  elements to be output to ELOUT_SSD are specified by the following cards: *DATABASE_HISTORY_SOLID_{OPTION}
+  *DATABASE_HISTORY_BEAM_{OPTION} *DATABASE_HISTORY_SHELL_{OPTION} *DATABASE_HISTORY_TSHELL_{OPTION} The
+  frequencies for the element stress / strain results in ELOUT_SSD are specified by card *DATABASE_FREQUENCY_ASCII_ELOUT_SSD.
+  If the card *DATABASE_FREQUENCY_ASCII_ELOUT_SSD is not defined, the frequencies for the element stress
+  / strain results in ELOUT_SSD are same as those in D3SSD binary database, which is defined by card *DATABASE_FREQUEN-
+  CY_BINARY_D3SSD. 11. Phase Angle Units. The phase angle is given in degrees in the range (-180°, 180°],
+  for both the input decks and output databases (e.g. D3SSD, NODOUT_- SSD, and ELOUT_SSD). 12. Fatigue.
+  When the FATIGUE keyword option is used, the cumulative fatigue damage ratio due to the harmonic vibration
+  is computed and saved in binary plot database d3ftg. The *MATERIAL_ADD_FATIGUE keyword is needed to
+  define the S-N fatigue curve for each material. 13. FRF. When the FRF keyword option is present, LS-DYNA
+  calculates the steady state dynamic response due to unit load spectrum. Numerically it is equivalent
+  to Frequency Response Function (FRF). In this case, LC1 and LC2 are not used and can be blank. LS-DYNA
+  generates unit load spectrum, according to the excitation location, the excitation degree-of-freedom
+  and the excitation type defined by NID, NTYP, DOF and VAD in Card 6. This is useful if the user is interested
+  in getting FRF fringe plot at some frequencies, or if the user would like to get the stress (and strain)
+  FRF results. The name of the binary database is changed to D3FRF. 14. Frequency Dependent Material Properties.
+  For the option DIRECT_FRE- QUENCY_DEPENDENT, the damping and stiffness matrices can change with frequency,
+  as the material properties can change with frequency. The keyword *MAT_ADD_CHANGE can be used to define
+  the properties of a material model, which change with frequency. 15. Radiation Efficiency. For the keyword
+  option ERP and RADEFF = 1, radiated acoustic power can be computed using the Rayleigh integral. Radiation
+  efficiency is computed as the ratio between the radiated acoustic power and the absolute ERP values.
+  The radiated acoustic power results are saved in an ASCII xyplot database radiated_power. The radiation
+  efficiency results are saved in an ASCII xyplot database radiation_efficiency. The computation is suitable
+  for a baffled plate vibrating in out-of-plane motion and placed in light fluid, such as air.'
 related:
 - '*CONTROL_FREQUENCY_DO'
 - '*CONTROL_FREQUENCY_DOMAIN'
@@ -308,9 +377,10 @@ related:
 - '*DATABASE_HISTORY_SHELL'
 - '*DATABASE_HISTORY_SOLID'
 - '*DATABASE_HISTORY_TSHELL'
+- '*DEFINE_CURVE'
 - '*DEFINE_VEC'
+- '*DEFINE_VECTOR'
 - '*ELEMENT_MASS'
 - '*FREQUENCY_DOMAIN_ACOUSTIC_BEM'
 - '*MATERIAL_ADD_FATIGUE'
 - '*MAT_ADD_CHANGE'
-notes: ''

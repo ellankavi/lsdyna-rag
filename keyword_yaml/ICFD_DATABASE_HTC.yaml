@@ -1,42 +1,85 @@
 keyword: '*ICFD_DATABASE_HTC'
 category: ICFD
-pages:
-- 415
-- 416
-purpose: This keyword allows the user to trigger the calculation of the Heat transfer coefficient using different methods
-  and to control the output options.
+source: pydyna+manual
+purpose: This keyword allows the user to trigger the calculation of the Heat transfer coefficient using
+  different methods and to control the output options.
 cards:
 - card: '1'
   fields:
   - name: OUT
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: 'Determines if the solver should calculate the heat transfer coefficient and how to output it : EQ.0: No HTC calculation
-      EQ.1: HTC calculated and output in LSPP as a surface variable. EQ.2: The solver will also look for FSI boundaries and
-      output the HTC value at the solid nodes in an ASCII file called icfdhtci.dat. EQ.3: The solver will also look for FSI
-      boundaries that are part of SEGMENT_SETS and output the HTC for those segments in an ASCII file called icfd_convseg.****.key
-      in a format that can directly read by LS-DYNA for a subsequent pure structural thermal analysis.'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: 'Determines if the solver should calculate the heat transfer coefficient and how to output it:
+
+      EQ.0:No HTC calculation
+
+      EQ.1:HTC calculated and output in LSPP as a surface variable.
+
+      EQ.2:The solver will also look for FSI boundaries and output the HTC value at the solid nodes in
+      an ASCII file called icfdhtci.dat.
+
+      EQ.3:The solver will also look for FSI boundaries that are part of SEGMENT_SETS and output the HTC
+      for those segments in an ASCII file called icfd_convseg.****.key in a format that can directly read
+      by LS-DYNA for a subsequent pure structural thermal analysis.'
   - name: HTC
     type: I
     width: 10
-    default: '0.'
-    desc: 'Determines how the HTC is calculated. EQ.0: Automatically calculated by the solver based on the average temperature
-      flowing through the pipe section (See Remark 1). EQ.1: User imposed value (See Remark 2).'
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Determines how the bulk temperature is defined.\n EQ.0: Automatically calculated by the solver
+      based on the average temperature flowing through the pipe section\n EQ.1: User imposed value"
   - name: TB
     type: F
     width: 10
-    default: '0.'
+    position: 20
+    default: '0.0'
     desc: Value of the bulk temperature if HTC = 1.
+  - name: '-'
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: '-'
+  - name: '-'
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: '-'
+  - name: '-'
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: '-'
+  - name: '-'
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: '-'
   - name: OUTDT
     type: F
     width: 10
-    default: '0.'
-    desc: Output frequency of the HTC in the various ASCII files. If left to 0., the solver will output the HTC at every timestep.
-remarks: '1. The heat transfer coefficient is frequently used in thermal applications to estimate the effect of the fluid
-  cooling and it derived from a CFD calculation. 2. The heat transfer coefficient is defined as follows: h= q Ts−Tb with q
-  the heat flux, Ts the surface temperature and Tb the so called "bulk" temperature. For external aerodynamic applications,
-  this bulk temperature is often defined as a constant (ambient or far field conditions, HTC = 1). However, for internal aerodynamic
-  application, this temperature is often defined as an average temperature flowing through the pipe section with the flow
-  velocity being used as a weighting factor (HTC = 0).'
-notes: ''
+    position: 70
+    default: '0.0'
+    desc: Output frequency of the HTC in the various ASCII files. If left to 0.,the solver will output
+      the HTC at every timestep.
+remarks: '1. The heat transfer coefficient is frequently used in thermal applications to estimate the
+  effect of the fluid cooling and it derived from a CFD calculation. 2. The heat transfer coefficient
+  is defined as follows: h= q Ts−Tb with q the heat flux, Ts the surface temperature and Tb the so called
+  "bulk" temperature. For external aerodynamic applications, this bulk temperature is often defined as
+  a constant (ambient or far field conditions, HTC = 1). However, for internal aerodynamic application,
+  this temperature is often defined as an average temperature flowing through the pipe section with the
+  flow velocity being used as a weighting factor (HTC = 0).'
+related: []

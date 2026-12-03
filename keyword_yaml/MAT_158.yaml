@@ -1,233 +1,327 @@
 keyword: '*MAT_158'
 category: MAT
-pages:
-- 1064
-- 1070
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
-    desc: Mass density
+    position: 10
+    default: none
+    desc: Mass density.
   - name: EA
     type: F
     width: 10
-    desc: Ea, Young's modulus - longitudinal direction
+    position: 20
+    default: none
+    desc: .
   - name: EB
     type: F
     width: 10
-    desc: Eb, Young's modulus - transverse direction (EC) Ec, Young's modulus - normal direction (not used)
-  - name: (EC)
+    position: 30
+    default: none
+    desc: .
+  - name: EC
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: .
   - name: PRBA
     type: F
     width: 10
-    desc: νba, Poisson's ratio ba
-  - name: TAU1
+    position: 50
+    default: none
+    desc: .
+  - name: TAUI
     type: F
     width: 10
-    desc: τ1, stress limit of the first slightly nonlinear part of the shear stress as a function of shear strain curve. The
-      values τ1 and γ1 are used to define a curve of shear stress as a function of shear strain. These values are input if
-      FS, defined in Card 3, is set -1.
+    position: 60
+    default: none
+    desc: .
   - name: GAMMA1
     type: F
     width: 10
-    desc: γ1, strain limit of the first slightly nonlinear part of the shear stress as a function of shear strain curve
+    position: 70
+    default: none
+    desc: .
 - card: '2'
   fields:
   - name: GAB
     type: F
     width: 10
-    desc: Gab, shear modulus ab
+    position: 0
+    default: none
   - name: GBC
     type: F
     width: 10
-    desc: Gbc, shear modulus bc
+    position: 10
+    default: none
+    desc: .
   - name: GCA
     type: F
     width: 10
-    desc: Gca, shear modulus ca
+    position: 20
+    default: none
+    desc: .
   - name: SLIMT1
     type: F
     width: 10
-    desc: Factor to determine the minimum stress limit after stress maximum (fiber tension)
+    position: 30
+    default: none
+    desc: .
   - name: SLIMC1
     type: F
     width: 10
-    desc: Factor to determine the minimum stress limit after stress maximum (fiber compression)
+    position: 40
+    default: none
+    desc: .
   - name: SLIMT2
     type: F
     width: 10
-    desc: Factor to determine the minimum stress limit after stress maximum (matrix tension)
+    position: 50
+    default: none
+    desc: .
   - name: SLIMC2
     type: F
     width: 10
-    desc: Factor to determine the minimum stress limit after stress maximum (matrix compression)
-  - name: SLIMS
+    position: 60
+    default: none
+    desc: .
+  - name: SLIMs
     type: F
     width: 10
-    desc: Factor to determine the minimum stress limit after stress maximum (shear)
+    position: 70
+    default: none
+    desc: .
 - card: '3'
   fields:
   - name: AOPT
     type: F
     width: 10
-    desc: 'Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description): EQ.0.0: Locally orthotropic
-      with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES, and then rotated about
-      the shell element normal by the angle BETA EQ.2.0: Globally orthotropic with material axes determined by vectors defined
-      below, as with *DEFINE_COORDI-'
+    position: 0
+    default: none
+    desc: "Material axes option:\nEQ.0.0: locally orthotropic with material axes determined by\n\telement
+      nodes 1, 2, and 4, as with *DEFINE_COORDINATE_NODES, and then rotated about the shell element normal
+      by the angle BETA.\n\tEQ.2.0: globally orthotropic with material axes determined by vectors defined
+      below, as with *DEFINE_COORDI_NATE_VECTOR.\n\tEQ.3.0: locally orthotropic material axes determined
+      by rotating the material axes about the element normal by an angle,\n\tBETA, from a line in the
+      plane of the element defined by\tthe cross product of the vector v with the element normal.\n\tLT.0.0:
+      the absolute value of AOPT is a coordinate system ID number (CID on *DEFINE_COORDINATE_NODES,\n\t*DEFINE_COORDINATE_SYSTEM
+      or *DEFINE_COOR_DINATE_VECTOR). Available with the R3 release of Version 971 and later."
   - name: TSIZE
     type: F
     width: 10
-    desc: Time step for automatic element deletion
+    position: 10
+    default: none
+    desc: .
   - name: ERODS
     type: F
     width: 10
-    desc: Maximum effective strain for element layer failure. A value of unity would equal 100% strain.
+    position: 20
+    default: none
+    desc: .
   - name: SOFT
     type: F
     width: 10
-    desc: Softening reduction factor for strength in the crashfront.
-  - name: FS
+    position: 30
+    default: none
+    desc: .
+  - name: SF
     type: F
     width: 10
-    desc: 'Failure surface type: EQ.1.0: Smooth failure surface with a quadratic criterion for both the fiber (a) and transverse
-      (b) directions. This option can be used with complete laminates and fabrics. EQ.0.0: Smooth failure surface in the transverse
-      (b) direction with a limiting value in the fiber (a) direction. This model is appropriate for unidirectional (UD) layered
-      composites only. EQ.-1: Faceted failure surface. When the strength values are reached, then damage evolves in tension
-      and compression for both the fiber and transverse direction. Shear behavior is also considered. This option can be used
-      with complete laminates and fabrics.'
+    position: 40
+    default: none
+    desc: .
 - card: '4'
   fields:
   - name: XP
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Define coordinates of point p for AOPT = 1
   - name: YP
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Define coordinates of point p for AOPT = 1.
   - name: ZP
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Define coordinates of point p for AOPT = 1.
   - name: A1
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Define components of vector a for AOPT = 2..
   - name: A2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Define components of vector a for AOPT = 2..
   - name: A3
     type: F
     width: 10
-  - name: PRCA
-    type: F
-    width: 10
-    desc: νca, Poisson's ratio ca (default = PRBA)
-  - name: PRCB
-    type: F
-    width: 10
-    desc: νcb, Poisson's ratio cb (default = PRBA)
+    position: 50
+    default: none
+    desc: Define components of vector a for AOPT = 2..
 - card: '5'
   fields:
   - name: V1
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Define components of vector v for AOPT = 3
   - name: V2
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Define components of vector v for AOPT = 3.
   - name: V3
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Define components of vector v for AOPT = 3.
   - name: D1
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Define components of vector d for AOPT = 2..
   - name: D2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Define components of vector d for AOPT = 2..
   - name: D3
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Define components of vector d for AOPT = 2..
   - name: BETA
     type: F
     width: 10
-    desc: Material angle in degrees for AOPT = 0 and 3. BETA may be overridden on the element card; see *ELEMENT_SHELL_BETA.
+    position: 60
+    default: none
+    desc: .
 - card: '6'
   fields:
   - name: E11C
     type: F
     width: 10
-    desc: Strain at longitudinal compressive strength, a-axis
+    position: 0
+    default: none
   - name: E11T
     type: F
     width: 10
-    desc: Strain at longitudinal tensile strength, a-axis
+    position: 10
+    default: none
+    desc: .
   - name: E22C
     type: F
     width: 10
-    desc: Strain at transverse compressive strength, b-axis
+    position: 20
+    default: none
+    desc: .
   - name: E22T
     type: F
     width: 10
-    desc: Strain at transverse tensile strength, b-axis
+    position: 30
+    default: none
+    desc: .
   - name: GMS
     type: F
     width: 10
-    desc: Strain at shear strength, ab-plane
+    position: 40
+    default: none
+    desc: .
 - card: '7'
   fields:
   - name: XC
     type: F
     width: 10
-    desc: Longitudinal compressive strength; see Remark 2 of *MAT_058.
+    position: 0
+    default: none
   - name: XT
     type: F
     width: 10
-    desc: Longitudinal tensile strength; see Remark 2 of *MAT_058.
+    position: 10
+    default: none
+    desc: .
   - name: YC
     type: F
     width: 10
-    desc: Transverse compressive strength, b-axis, see Remark 2 of *MAT_- 058.
+    position: 20
+    default: none
+    desc: .
   - name: YT
     type: F
     width: 10
-    desc: Transverse tensile strength, b-axis; see Remark 2 of *MAT_058.
+    position: 30
+    default: none
+    desc: .
   - name: SC
     type: F
     width: 10
-    desc: Shear strength, ab-plane; see Remark 2 of *MAT_058.
+    position: 40
+    default: none
+    desc: .
 - card: '8'
   fields:
   - name: K
     type: F
     width: 10
+    position: 0
+    default: none
 - card: '9'
   fields:
-  - name: Gi
+  - name: GI
     type: F
     width: 10
-  - name: BETAi
+    position: 0
+    default: none
+  - name: BETAI
     type: F
     width: 10
-remarks: '1. Related Material. See the Remarks for material type 58, *MAT_LAMINAT- ED_COMPOSITE_FABRIC, for the treatment
-  of the composite material. 2. Rate Effects. Rate effects are taken into account through a Maxwell model using linear viscoelasticity
-  by a convolution integral of the form: σij= ∫gijkl(t−τ) ∂εkl ∂τdτ t 0 , where gijkl(t−τ) is the relaxation functions for
-  the different stress measures. This stress is added to the stress tensor determined from the strain energy functional. Since
-  we wish to include only simple rate effects, the relaxation function is represented by six terms from the Prony series:
-  g(t) = ∑Gme−βmt N m=1 We characterize this in the input by the shear moduli, Gi, and decay constants, βi. An arbitrary number
-  of terms, not exceeding 6, may be used when applying the viscoelastic model. The composite failure is not directly affected
-  by the presence of the viscous stress tensor.'
+    position: 10
+    default: none
+    desc: .
+remarks: '1. Related Material. See the Remarks for material type 58, *MAT_LAMINAT- ED_COMPOSITE_FABRIC,
+  for the treatment of the composite material. 2. Rate Effects. Rate effects are taken into account through
+  a Maxwell model using linear viscoelasticity by a convolution integral of the form: σij= ∫gijkl(t−τ)
+  ∂εkl ∂τdτ t 0 , where gijkl(t−τ) is the relaxation functions for the different stress measures. This
+  stress is added to the stress tensor determined from the strain energy functional. Since we wish to
+  include only simple rate effects, the relaxation function is represented by six terms from the Prony
+  series: g(t) = ∑Gme−βmt N m=1 We characterize this in the input by the shear moduli, Gi, and decay constants,
+  βi. An arbitrary number of terms, not exceeding 6, may be used when applying the viscoelastic model.
+  The composite failure is not directly affected by the presence of the viscous stress tensor.'
 related:
 - '*DEFINE_CO'
 - '*DEFINE_COORDI'
 - '*DEFINE_COORDINATE_NODES'
 - '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_COORDI_NATE_VECTOR'
+- '*DEFINE_COOR_DINATE_VECTOR'
 - '*ELEMENT_SHELL_BETA'
 - '*MAT_058'
 - '*MAT_LAMINAT'
 - '*PART'
-notes: ''

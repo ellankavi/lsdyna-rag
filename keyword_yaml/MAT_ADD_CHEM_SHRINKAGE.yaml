@@ -1,8 +1,6 @@
 keyword: '*MAT_ADD_CHEM_SHRINKAGE'
 category: MAT
-pages:
-- 107
-- 108
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
@@ -10,26 +8,31 @@ cards:
   - name: PID
     type: I
     width: 10
+    position: 0
     default: none
     desc: Part ID for which the chemical shrinkage effect applies
+    link: '*PART'
   - name: LCID
     type: I
     width: 10
+    position: 10
     default: none
-    desc: Load curve ID (see *DEFINE_CURVE) defining the chemical shrinkage coefficient, β, or a proxy in experiments for
-      the chemical shrinkage coefficient, α, as a function of temperature, T. If α as a function of T is defined, α is converted
-      to the chemical shrinkage coefficient by LS-DYNA (see Remark 2).
-remarks: '1. Chemical Shrinkage Effect on Strain. If the chemical shrinkage effect is included, the strain rate tensor, ε̇,
-  is given by ε̇ = ε̇e+ ε̇p+ ε̇c . Here, ε̇e is the elastic strain rate tensor, ε̇p is the plastic strain rate tensor, and
-  ε̇c is the chemical shrinkage strain rate tensor. ε̇c is given by ε̇c= βṪI . Here β is the chemical shrinkage coefficient
-  and Ṫ is the rate of temperature change. 2. Chemical Shrinkage Coefficient. The chemical shrinkage coefficient can be defined
-  in two ways with LCID: either directly or through the proxy variable from experiments, α. If α is defined as the ordinate,
-  LS-DYNA internally converts the ordinate of the load curve, LCID, to β: β= (1 −α)3 −1 . Note that DATTYP on *DEFINE_CURVE
-  must be set to -100 if LCID defines α as a function of temperature. 3. Thermal Expansion with Shrinkage Effects. If both
-  thermal expansion and chemical shrinkage effects are modeled in one simulation, the thermal expansion should be defined
-  with *MAT_THERMAL_ISOTROPIC_TITLE. The TITLE keyword option must be defined to distinguish between the thermal expansion
-  and chemical shrinkage.'
+    desc: Load curve ID (see *DEFINE_CURVE) defining the chemical shrinkage coefficient, β, or a proxy
+      in experiments for the chemical shrinkage coefficient, α as a function of temperature, T. If α as
+      a function of T is defined, α is converted to the chemical shrinkage coefficient by LS-DYNA
+    link: '*DEFINE_CURVE'
+remarks: '1. Chemical Shrinkage Effect on Strain. If the chemical shrinkage effect is included, the strain
+  rate tensor, ε̇, is given by ε̇ = ε̇e+ ε̇p+ ε̇c . Here, ε̇e is the elastic strain rate tensor, ε̇p is
+  the plastic strain rate tensor, and ε̇c is the chemical shrinkage strain rate tensor. ε̇c is given by
+  ε̇c= βṪI . Here β is the chemical shrinkage coefficient and Ṫ is the rate of temperature change. 2.
+  Chemical Shrinkage Coefficient. The chemical shrinkage coefficient can be defined in two ways with LCID:
+  either directly or through the proxy variable from experiments, α. If α is defined as the ordinate,
+  LS-DYNA internally converts the ordinate of the load curve, LCID, to β: β= (1 −α)3 −1 . Note that DATTYP
+  on *DEFINE_CURVE must be set to -100 if LCID defines α as a function of temperature. 3. Thermal Expansion
+  with Shrinkage Effects. If both thermal expansion and chemical shrinkage effects are modeled in one
+  simulation, the thermal expansion should be defined with *MAT_THERMAL_ISOTROPIC_TITLE. The TITLE keyword
+  option must be defined to distinguish between the thermal expansion and chemical shrinkage.'
 related:
 - '*DEFINE_CURVE'
 - '*MAT_THERMAL_ISOTROPIC_TITLE'
-notes: ''
+- '*PART'

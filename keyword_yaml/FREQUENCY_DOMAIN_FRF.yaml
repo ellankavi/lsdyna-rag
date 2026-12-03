@@ -1,205 +1,308 @@
 keyword: '*FREQUENCY_DOMAIN_FRF'
-category: FREQUENCY_DOMAIN
-pages:
-- 2412
-- 2418
-purpose: 'This keyword computes frequency response functions due to nodal excitations. NOTE: Natural frequencies and mode
-  shapes are needed for computing the frequency response functions. Thus, keyword *CONTROL_IMPLICIT_EIGENVALUE must be included
-  in input. See Remark 1.'
+category: FREQUENCY
+source: pydyna+manual
+purpose: 'This keyword computes frequency response functions due to nodal excitations. NOTE: Natural frequencies
+  and mode shapes are needed for computing the frequency response functions. Thus, keyword *CONTROL_IMPLICIT_EIGENVALUE
+  must be included in input. See Remark 1.'
 cards:
 - card: '1'
   fields:
   - name: N1
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Node / Node set / Segment set ID for excitation input. When VAD1, the excitation type, is set to 1, which is acceleration,
-      this field is ignored.
+    desc: Node / Node set/Segment set ID for excitation input.When VAD1,the excitation type, is set to
+      1, which is acceleration, this field is ignored.
   - name: N1TYP
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'Type of N1: EQ.0: node ID, EQ.1: node set ID, EQ.2: segment set ID. When VAD1, the excitation type, is set to 1,
-      which is acceleration, this field is ignored.'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Type of N1:\n EQ.0: node ID,\n EQ.1: node set ID,\n EQ.2: segment set ID.\nWhen VAD1, the excitation
+      type, is set to 1, which is acceleration,this field is ignored."
   - name: DOF1
     type: I
     width: 10
-    default: none
-    desc: 'Applicable degrees-of-freedom for excitation input (ignored if VAD1 = 4): EQ.0: translational movement in direction
-      given by vector VID1, EQ.1: x-translational degree-of-freedom, or x-rotational degree-of-freedom (for torque excitation,
-      VAD1 = 8) EQ.2: y-translational degree-of-freedom, or y-rotational degree-of-freedom (for torque excitation, VAD1 =
-      8), EQ.3: z-translational degree-of-freedom, or z-rotational degree-of-freedom (for torque excitation, VAD1 = 8).'
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Applicable degrees-of-freedom for excitation input (ignored if VAD1 = 4):\n\tEQ.0: translational
+      movement in direction given by vector VID1,\n\tEQ.1: x-translational degree-of-freedom,or x-rotational
+      degree-of-freedom (for torque excitation, VAD1 = 8)\n\tEQ.2: y-translational degree-of-freedom,or
+      y-rotational degree-of-freedom (for torque excitation, VAD1 = 8),\n\tEQ.3: z-translational degree-of-freedom,or
+      z-rotational degree-of-freedom (for torque excitation, VAD1 = 8)."
   - name: VAD1
     type: I
     width: 10
+    position: 30
     default: '3'
-    desc: 'Excitation input type: EQ.0: base velocity, EQ.1: base acceleration, EQ.2: base displacement, EQ.3: nodal force,'
+    options:
+    - '3'
+    - '0'
+    - '1'
+    - '2'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    - '9'
+    - '10'
+    - '11'
+    desc: "Excitation input type:\n EQ.0: base velocity,\n EQ.1: base acceleration,\n EQ.2: base displacement,\n
+      EQ.3: nodal force,\n EQ.4: pressure.\n EQ.5: enforced velocity by large mass method.\n EQ.6: enforced
+      acceleration by large mass method,\n EQ.7: enforced displacement by large mass method.\n EQ.8: torque.\n
+      EQ.9: base angular velocity,\n EQ.10: base angular acceleration,\n EQ.11: base angular displacement"
   - name: VID1
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: Vector ID for DOF1 = 0 for excitation input, see *DEFINE_VEC- TOR.
+    desc: Vector ID for DOF1=0 for excitation input, see *DEFINE_VECTOR.
+    link: '*DEFINE_VECTOR'
   - name: FNMAX
     type: F
     width: 10
+    position: 50
     default: '0.0'
-    desc: Optional maximum natural frequency employed in FRF computation. See Remark 3.
+    desc: Optional maximum natural frequency employed in FRF computation.
   - name: MDMIN
     type: I
     width: 10
+    position: 60
     default: '0'
-    desc: The first mode employed in FRF computation (optional). See Remarks 3 and 4.
+    desc: The first mode employed in FRF computation (optional).
   - name: MDMAX
     type: I
     width: 10
+    position: 70
     default: '0'
-    desc: The last mode employed in FRF computation (optional). It should be set as a positive integer in a restart run (RESTRT
-      = 1 or 3) based on the number of eigenmodes available in the existing d3eigv database. See Remarks 3 and 4.
+    desc: "The last mode employed in FRF computation (optional).It should be set as a positive integer
+      in a restart run(RESTRT = 1or3) based\ton the number of eigenmodes available in the existing d3eigv
+      database."
 - card: '2'
   fields:
   - name: DAMPF
     type: F
     width: 10
+    position: 0
     default: '0.0'
-    desc: Modal damping coefficient, ζ. See Remark 5.
+    desc: Modal damping coefficient ζ.
   - name: LCDAM
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: Load Curve ID defining mode dependent modal damping coefficient, ζ. See Remark 5.
+    desc: Load Curve ID defining mode dependent modal damping coefficient ζ.
+    link: '*DEFINE_CURVE'
   - name: LCTYP
     type: I
     width: 10
+    position: 20
     default: '0'
-    desc: 'Type of load curve defining modal damping coefficient: EQ.0: Abscissa value defines frequency, EQ.1: Abscissa value
-      defines mode number. See Remark 5.'
+    options:
+    - '0'
+    - '1'
+    desc: "Type of load curve defining modal damping coefficient:\n EQ.0: Abscissa value defines frequency,\n
+      EQ.1: Abscissa value defines mode number."
   - name: DMPMAS
     type: F
     width: 10
+    position: 30
     default: '0.0'
-    desc: Mass proportional damping constant, α, in Rayleigh damping. See Remark 5.
+    desc: Mass proportional damping constant α, in Rayleigh damping.
   - name: DMPSTF
     type: F
     width: 10
+    position: 40
     default: '0.0'
-    desc: Stiffness proportional damping constant, β, in Rayleigh damping. See Remark 5.
+    desc: Stiffness proportional damping constant β, in Rayleigh damping.
 - card: '3'
   fields:
   - name: N2
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Node / Node set / Segment set ID for response output.
+    desc: Node / Node set/Segment set ID for response output.
   - name: N2TYP
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'Type of N2: EQ.0: node ID, EQ.1: node set ID, EQ.2: segment set ID.'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Type of N2:\n EQ.0: node ID,\n EQ.1: node set ID,\n EQ.2: segment set ID."
   - name: DOF2
     type: I
     width: 10
-    default: none
-    desc: 'Applicable degrees-of-freedom for response output: EQ.0: direction given by vector VID2, EQ.1: x-translational
-      degree-of-freedom, EQ.2: y-translational degree-of-freedom, EQ.3: z-translational degree-of-freedom, EQ.4: x-rotational
-      degree-of-freedom, EQ.5: y-rotational degree-of-freedom, EQ.6: z-rotational degree-of-freedom, EQ.7: x, y and z-translational
-      degrees-of-freedom, EQ.8: x, y and z-rotational degrees-of-freedom.'
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    desc: "Applicable degrees-of-freedom for response output:\n EQ.0: direction given by vector VID2,\n
+      EQ.1: x-translational degree-of-freedom,\n EQ.2: y-translational degree-of-freedom,\n EQ.3: z-translational
+      degree-of-freedom,\n EQ.4: x-rotational degree-of-freedom,\n EQ.5: y-rotational degree-of-freedom,\n
+      EQ.6: z-rotational degree-of-freedom,\n EQ.7: x, y and z-translational degrees-of-freedom,\n EQ.8:
+      x, y and z-rotational degrees-of-freedom."
   - name: VAD2
     type: I
     width: 10
+    position: 30
     default: '2'
-    desc: 'Response output type: EQ.0: velocity, EQ.1: acceleration, EQ.2: displacement, EQ.3: nodal force (see Remark 8).'
+    options:
+    - '2'
+    - '0'
+    - '1'
+    - '3'
+    desc: "Response output type:\n EQ.0: velocity,\n EQ.1: acceleration,\n EQ.2: displacement,\n EQ.3:
+      nodal force."
   - name: VID2
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: Vector ID for DOF2 = 0 for response direction; see *DEFINE_- VECTOR.
+    desc: Vector ID for DOF2 = 0 for response direction, see *DEFINE_VECTOR.
+    link: '*DEFINE_VECTOR'
   - name: RELATV
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: 'FLAG for displacement, velocity and acceleration results: EQ.0: absolute values are requested, EQ.1: relative values
-      are requested (for VAD1 = 0, 1, 2 only).'
+    options:
+    - '0'
+    - '1'
+    desc: "FLAG for displacement, velocity and acceleration results:\n EQ.0: absolute values are requested,\n
+      EQ.1: relative values are requested (for VAD1=0,1,2 only)."
 - card: '4'
   fields:
   - name: FMIN
     type: F
     width: 10
+    position: 0
     default: none
-    desc: Minimum frequency for FRF output (cycles/time). See Remark 6.
+    desc: Minimum frequency for FRF output (cycles/time).
   - name: FMAX
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Maximum frequency for FRF output (cycles/time). See Remark 6.
+    desc: Maximum frequency for FRF output (cycles/time).
   - name: NFREQ
     type: I
     width: 10
+    position: 20
     default: '2'
-    desc: Number of frequencies for FRF output. See Remark 6.
+    desc: Number of frequencies for FRF output.
   - name: FSPACE
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: 'Frequency spacing option for FRF output: EQ.0: linear, EQ.1: logarithmic, EQ.2: biased. See Remark 6.'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Frequency spacing option for FRF output:\n EQ.0: linear,\n EQ.1: logarithmic,\n EQ.2: biased."
   - name: LCFREQ
     type: I
     width: 10
+    position: 40
     default: none
-    desc: Load Curve ID defining the frequencies for FRF output. See Remark 6.
+    desc: Load Curve ID defining the frequencies for FRF output.
+    link: '*DEFINE_CURVE'
   - name: RESTRT
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: 'Restart option: EQ.0: initial run, EQ.1: restart with d3eigv family files, EQ.2: restart with dumpfrf, EQ.3: restart
-      with d3eigv family files and dumpfrf. See Remark 7.'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Restart option:\n EQ.0: initial run,\n EQ.1: restart with d3eigv family files,\n EQ.2: restart
+      with dumpfrf,\n EQ.3: restart with d3eigv family files and dumpfrf."
   - name: OUTPUT
     type: I
     width: 10
+    position: 60
     default: '0'
-    desc: 'Output option: EQ.0: write amplitude and phase angle pairs, EQ.1: write real and imaginary pairs.'
-remarks: '1. Frequency Response Functions. The FRF (frequency response functions) can be given as Displacement/Force (called
-  Admittance, Compliance, or Receptance), Velocity/Force (called Mobility), Acceleration/Force (called Accelerance, Inertance),
-  etc. 2. Enforced Motion. The excitation input can be given as enforced motion (VAD1 = 5, 6, 7). Large mass method is used
-  for this type of excitation input. The user need to attach a large mass to the nodes where the enforced motion is applied
-  by using the keyword *ELEMENT_MASS_{OPTION}, and report the large mass per node (MPN) in the keyword *CONTROL_FREQUENCY_DO-
-  MAIN. For more details, please refer to *CONTROL_FREQUENCY_DOMAIN. 3. Maximum Frequency. FNMAX decides how many natural
-  vibration modes are adopted in FRF computation. LS-DYNA uses only modes with lower or equal frequency than FNMAX in FRF
-  computation. If FNMAX is not given, the number of modes for the FRF computation is the same as the number of modes, NEIG,
-  from the *CONTROL_IMPLICIT_EIGENVALUE keyword card, unless MDMIN and MDMAX are prescribed (see Remark 5). 4. Maximum/Minimum
-  Mode. MDMIN and MDMAX decide which mode(s) are adopted in FRF computation. This option is useful for calculating the contribution
-  from a single mode (MDMIN = MDMAX) or several modes (MDMIN < MDMAX). If only MDMIN is given, LS-DYNA uses the single mode
-  (MDMIN) to compute FRF. In a restart run based on existing eigenmode database d3eigv (RESTRT = 1 or 3), MDMAX should be
-  a positive integer which is equal to or less than the number of eigenmodes available in d3eigv. 5. Damping. Damping can
-  be prescribed in several ways: a) To use a constant modal damping coefficient ζ for all the modes, define DAMPF only. LCDMP,
-  LCTYP, DMPMAS and DMPSTF are ignored. b) To use mode dependent modal damping, define a load curve (*DEFINE_- CURVE) and
-  specify that if the abscissa value defines the frequency or mode number by LCTYP. DMPMAS and DMPSTF are ignored. c) To use
-  Rayleigh damping, define DMPMAS (α) and DMPSTF (β) and keep DAMPF as 0.0, and keep LCDMP, LCTYP as 0. The damping matrix
-  in Rayleigh damping is defined as C= αM+ βK, where, C, M and K are the damping, mass and stiffness matrices respectively.
-  6. Frequency Points. There are two methods to define the frequencies. a) The first method is to define FMIN, FMAX, NFREQ
-  and FSPACE. FMIN and FMAX specify the frequency range of interest and NFREQ specifies the number of frequencies at which
-  results are required. FSPACE specifies the type of frequency spacing (linear, logarithmic or biased) to be used. Linear
-  Spacing Biased Spacing mode n mode n+1 mode n+2 fmin fmin fmax fmax Logarithmic Spacing fmin fmax Figure 22-3. Spacing options
-  of the frequency points. These frequency points for which results are required can be spaced equally along the frequency
-  axis (on a linear or logarithmic scale). Or they can be biased toward the eigenfrequencies (the frequency points are placed
-  closer together at eigenfrequencies in the frequency range) so that the detailed definition of the response close to resonance
-  frequencies can be obtained. See Figure 22-3. b) The second method is to use a load curve (LCFREQ) to define the frequencies
-  of interest. 7. RESTRT Field. To save time in subsequent runs, the modal analysis stored in the d3eigv file during the first
-  run can be reused by setting RESTRT = 1. RESTRT = 2 or 3 is used when the user wants to add extra vibration modes to the
-  FRF computation. After the initial FRF computation, the number of vibration modes may not be enough. For example, in the
-  initial computation, the only vibration modes used may be up to 500 Hz. However, vibration modes at higher frequencies are
-  needed, so just computing the extra modes (frequencies above 500 Hz) and adding the contribution from these extra modes
-  to the previous FRF results is more efficient. For RESTRT = 2, LS-DYNA runs a new modal analysis, reads in the previous
-  FRF results (stored in the binary dump file dumpfrf), and adds the contribution from the new modes. For RESTRT = 3, LS-DYNA
-  reads in d3eigv family files generated elsewhere, reads in dumpfrf, and adds the contribution from the new modes. 8. Nodal
-  Force Response Output. For nodal force response (VAD2 = 3), the same nodes (or node set) need to be defined in *DATABASE_NODAL_-
-  FORCE_GROUP. In addition, the MSTRES field for the *CONTROL_IMPLIC- IT_EIGENVALUE keyword must be set to 1.'
+    options:
+    - '0'
+    - '1'
+    desc: "Output option:\n EQ.0: write amplitude and phase angle pairs,\n EQ.1: write real and imaginary
+      pairs."
+remarks: '1. Frequency Response Functions. The FRF (frequency response functions) can be given as Displacement/Force
+  (called Admittance, Compliance, or Receptance), Velocity/Force (called Mobility), Acceleration/Force
+  (called Accelerance, Inertance), etc. 2. Enforced Motion. The excitation input can be given as enforced
+  motion (VAD1 = 5, 6, 7). Large mass method is used for this type of excitation input. The user need
+  to attach a large mass to the nodes where the enforced motion is applied by using the keyword *ELEMENT_MASS_{OPTION},
+  and report the large mass per node (MPN) in the keyword *CONTROL_FREQUENCY_DO- MAIN. For more details,
+  please refer to *CONTROL_FREQUENCY_DOMAIN. 3. Maximum Frequency. FNMAX decides how many natural vibration
+  modes are adopted in FRF computation. LS-DYNA uses only modes with lower or equal frequency than FNMAX
+  in FRF computation. If FNMAX is not given, the number of modes for the FRF computation is the same as
+  the number of modes, NEIG, from the *CONTROL_IMPLICIT_EIGENVALUE keyword card, unless MDMIN and MDMAX
+  are prescribed (see Remark 5). 4. Maximum/Minimum Mode. MDMIN and MDMAX decide which mode(s) are adopted
+  in FRF computation. This option is useful for calculating the contribution from a single mode (MDMIN
+  = MDMAX) or several modes (MDMIN < MDMAX). If only MDMIN is given, LS-DYNA uses the single mode (MDMIN)
+  to compute FRF. In a restart run based on existing eigenmode database d3eigv (RESTRT = 1 or 3), MDMAX
+  should be a positive integer which is equal to or less than the number of eigenmodes available in d3eigv.
+  5. Damping. Damping can be prescribed in several ways: a) To use a constant modal damping coefficient
+  ζ for all the modes, define DAMPF only. LCDMP, LCTYP, DMPMAS and DMPSTF are ignored. b) To use mode
+  dependent modal damping, define a load curve (*DEFINE_- CURVE) and specify that if the abscissa value
+  defines the frequency or mode number by LCTYP. DMPMAS and DMPSTF are ignored. c) To use Rayleigh damping,
+  define DMPMAS (α) and DMPSTF (β) and keep DAMPF as 0.0, and keep LCDMP, LCTYP as 0. The damping matrix
+  in Rayleigh damping is defined as C= αM+ βK, where, C, M and K are the damping, mass and stiffness matrices
+  respectively. 6. Frequency Points. There are two methods to define the frequencies. a) The first method
+  is to define FMIN, FMAX, NFREQ and FSPACE. FMIN and FMAX specify the frequency range of interest and
+  NFREQ specifies the number of frequencies at which results are required. FSPACE specifies the type of
+  frequency spacing (linear, logarithmic or biased) to be used. Linear Spacing Biased Spacing mode n mode
+  n+1 mode n+2 fmin fmin fmax fmax Logarithmic Spacing fmin fmax Figure 22-3. Spacing options of the frequency
+  points. These frequency points for which results are required can be spaced equally along the frequency
+  axis (on a linear or logarithmic scale). Or they can be biased toward the eigenfrequencies (the frequency
+  points are placed closer together at eigenfrequencies in the frequency range) so that the detailed definition
+  of the response close to resonance frequencies can be obtained. See Figure 22-3. b) The second method
+  is to use a load curve (LCFREQ) to define the frequencies of interest. 7. RESTRT Field. To save time
+  in subsequent runs, the modal analysis stored in the d3eigv file during the first run can be reused
+  by setting RESTRT = 1. RESTRT = 2 or 3 is used when the user wants to add extra vibration modes to the
+  FRF computation. After the initial FRF computation, the number of vibration modes may not be enough.
+  For example, in the initial computation, the only vibration modes used may be up to 500 Hz. However,
+  vibration modes at higher frequencies are needed, so just computing the extra modes (frequencies above
+  500 Hz) and adding the contribution from these extra modes to the previous FRF results is more efficient.
+  For RESTRT = 2, LS-DYNA runs a new modal analysis, reads in the previous FRF results (stored in the
+  binary dump file dumpfrf), and adds the contribution from the new modes. For RESTRT = 3, LS-DYNA reads
+  in d3eigv family files generated elsewhere, reads in dumpfrf, and adds the contribution from the new
+  modes. 8. Nodal Force Response Output. For nodal force response (VAD2 = 3), the same nodes (or node
+  set) need to be defined in *DATABASE_NODAL_- FORCE_GROUP. In addition, the MSTRES field for the *CONTROL_IMPLIC-
+  IT_EIGENVALUE keyword must be set to 1.'
 related:
 - '*CONTROL_FREQUENCY_DO'
 - '*CONTROL_FREQUENCY_DOMAIN'
 - '*CONTROL_IMPLIC'
 - '*CONTROL_IMPLICIT_EIGENVALUE'
 - '*DATABASE_NODAL'
+- '*DEFINE_CURVE'
 - '*DEFINE_VEC'
+- '*DEFINE_VECTOR'
 - '*ELEMENT_MASS'
 - '*FREQUENCY_DOMAIN'
-notes: ''

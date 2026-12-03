@@ -1,20 +1,27 @@
 keyword: '*CONTROL_MPP_DECOMPOSITION_OUTDECOMP'
 category: CONTROL
-pages:
-- 1547
-- 1547
-purpose: Instructs the program to output element's ownership data to file for postprocessor to show state data from different
-  processors.
+source: pydyna+manual
+purpose: Instructs the program to output element's ownership data to file for postprocessor to show state
+  data from different processors.
 cards:
 - card: '1'
   fields:
-  - name: TYPE
+  - name: ITYPE
     type: I
     width: 10
-    default: none
-remarks: '1. PFILE. Command in partition file (pfile): OUTDECOMP ITYPE. 2. LS-PrePost. When ITYPE is set to 1, the elements
-  assigned to any particular core can be viewed and animated by LS-PrePost by (1) reading the d3plot data, and then (2) selecting
-  Models → Views → MPP → Load → decomp_parts.lsprepost.'
+    position: 0
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: "1: database in ls-prepost format to file decomp_parts.lsprepost.\n    2: database in animator
+      format to file decomp_parts.ses\nEQ.3:\tdatabase in LS-PrePost format with d3plot state number.\n
+      \ This allows lsprepost to show the matching d3plot with the decomposition for\n *CONTROL_MPP_DECOMPOSITION_REDECOMPOSITION
+      decomp_parts.lsprepost_s######"
+remarks: '1. PFILE. Command in partition file (pfile): OUTDECOMP ITYPE. 2. LS-PrePost. When ITYPE is set
+  to 1, the elements assigned to any particular core can be viewed and animated by LS-PrePost by (1) reading
+  the d3plot data, and then (2) selecting Models → Views → MPP → Load → decomp_parts.lsprepost.'
 related:
 - '*CONTROL_MPP_DECOM'
-notes: ''
+- '*CONTROL_MPP_DECOMPOSITION_REDECOMPOSITION'

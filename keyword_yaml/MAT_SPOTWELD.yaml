@@ -1,274 +1,117 @@
 keyword: '*MAT_SPOTWELD'
 category: MAT
-pages:
-- 676
-- 699
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
-    desc: Mass density E Young's modulus. If input as negative, a uniaxial option for solid spot welds is invoked; see "Uniaxial
-      option" in remarks.
+    position: 10
+    default: none
+    desc: Mass density.
   - name: E
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Young's modulus.
   - name: PR
     type: F
     width: 10
-    desc: Poisson's ratio
+    position: 30
+    default: none
+    desc: Poisson's ratio.
   - name: SIGY
     type: F
     width: 10
-    desc: 'Yield Stress: GT.0: Initial yield stress EQ.0: Default to 1% of E LT.0: A yield curve or table is assigned by |SIGY|;
-      see Remark 5.'
+    position: 40
+    default: none
+    desc: "GT.0:Initial yield stress.\n LT.0: A yield curve or table is assigned by |SIGY|."
   - name: EH
     type: F
     width: 10
-    desc: Plastic hardening modulus, Eh
+    position: 50
+    default: none
+    desc: Plastic hardening modulus, Eh.
   - name: DT
     type: F
     width: 10
-    desc: Time step size for mass scaling, Δt
+    position: 60
+    default: none
+    desc: Time step size for mass scaling, Delta t.
   - name: TFAIL
     type: F
     width: 10
-    desc: Failure time if nonzero. If zero, this option is ignored.
-- card: 2a
+    position: 70
+    default: none
+    desc: Failure time if nonzero. If zero this option is ignored.
+- card: '2'
   fields:
   - name: EFAIL
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Effective plastic strain in weld material at failure.  The plastic strain must exceed the rupture
+      strain (RS) at each integration point before deletion occurs.  See Card 3.
   - name: NRR
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: "Axial force resultant Nrrf or maximum axial stress at failure depending on the value of OPT
+      (see below). \nIf zero, failure due to this component is not considered."
   - name: NRS
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: "Force resultant Nrsf or maximum shear stress Tf at failure depending on the value of OPT (see
+      below). \nIf zero, failure due to this component is not considered."
   - name: NRT
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: "Force resultant NrtF at failure. \nIf zero, failure due to this component is not considered."
   - name: MRR
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: "Torsional moment resultant Mrrf at failure. \nIf zero, failure due to this component is not
+      considered."
   - name: MSS
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: "Moment resultant MssF at failure. \nIf zero, failure due to this component is not considered."
   - name: MTT
     type: F
     width: 10
+    position: 60
+    default: none
+    desc: "Moment resultant MttF at failure. \nIf zero, failure due to this component is not considered."
   - name: NF
     type: F
     width: 10
-- card: 2b
-  fields:
-  - name: EFAIL
-    type: F
-    width: 10
-  - name: NRR
-    type: F
-    width: 10
-  - name: NRS
-    type: F
-    width: 10
-  - name: NRT
-    type: F
-    width: 10
-  - name: MRR
-    type: F
-    width: 10
-  - name: MSS
-    type: F
-    width: 10
-  - name: MTT
-    type: F
-    width: 10
-  - name: NF
-    type: F
-    width: 10
-- card: 2c
-  fields:
-  - name: EFAIL
-    type: F
-    width: 10
-  - name: SIGAX
-    type: F
-    width: 10
-  - name: SIGTAU
-    type: F
-    width: 10
-  - name: NF
-    type: F
-    width: 10
-- card: 2d
-  fields:
-  - name: EFAIL
-    type: F
-    width: 10
-  - name: USRV1
-    type: F
-    width: 10
-  - name: USRV2
-    type: F
-    width: 10
-  - name: USRV3
-    type: F
-    width: 10
-  - name: USRV4
-    type: F
-    width: 10
-  - name: USRV5
-    type: F
-    width: 10
-  - name: USRV6
-    type: F
-    width: 10
-  - name: NF
-    type: F
-    width: 10
-- card: 2e
-  fields:
-  - name: EFAIL
-    type: F
-    width: 10
-  - name: ZD
-    type: F
-    width: 10
-  - name: ZT
-    type: F
-    width: 10
-  - name: ZALP1
-    type: F
-    width: 10
-  - name: ZALP2
-    type: F
-    width: 10
-  - name: ZALP3
-    type: F
-    width: 10
-  - name: ZRRAD
-    type: F
-    width: 10
-  - name: NF
-    type: F
-    width: 10
-- card: 2f
-  fields:
-  - name: EFAIL
-    type: F
-    width: 10
-  - name: ZD
-    type: F
-    width: 10
-  - name: ZT
-    type: F
-    width: 10
-  - name: ZT2
-    type: F
-    width: 10
-- card: 2g
-  fields:
-  - name: EFAIL
-    type: F
-    width: 10
-  - name: NF
-    type: F
-    width: 10
-- card: 2h
-  fields:
-  - name: EFAIL
-    type: F
-    width: 10
-  - name: LCT
-    type: F
-    width: 10
-  - name: LCC
-    type: F
-    width: 10
-  - name: NF
-    type: F
-    width: 10
-- card: '3'
-  fields:
-  - name: RS
-    type: F
-    width: 10
-  - name: OPT
-    type: F
-    width: 10
-  - name: FVAL
-    type: F
-    width: 10
-  - name: TRUE_T
-    type: F
-    width: 10
-  - name: ASFF
-    type: I
-    width: 10
-  - name: BETA
-    type: F
-    width: 10
-  - name: DMGOPT
-    type: F
-    width: 10
-- card: '4'
-  fields:
-  - name: USRV7
-    type: F
-    width: 10
-  - name: USRV8
-    type: F
-    width: 10
-  - name: USRV9
-    type: F
-    width: 10
-  - name: USRV10
-    type: F
-    width: 10
-  - name: USRV11
-    type: F
-    width: 10
-  - name: USRV12
-    type: F
-    width: 10
-  - name: USRV13
-    type: F
-    width: 10
-  - name: USRV14
-    type: F
-    width: 10
-- card: '5'
-  fields:
-  - name: USRV15
-    type: F
-    width: 10
-  - name: USRV16
-    type: F
-    width: 10
-  - name: USRV17
-    type: F
-    width: 10
-  - name: USRV18
-    type: F
-    width: 10
-  - name: USRV19
-    type: F
-    width: 10
-  - name: USRV20
-    type: F
-    width: 10
-  - name: USRV21
-    type: F
-    width: 10
-  - name: USRV22
-    type: F
-    width: 10
+    position: 70
+    default: none
+    desc: Number of force vectors stored for filtering (default = 0). Default is recommended unless oscillatory
+      resultant forces are observed in the time history databases. Even though these welds should not
+      oscillate significantly, this option was added for consistency with the other spot weld options.
+      NF affects the storage since it is necessary to store the resultant forces as history variables.
+      When NF is nonzero, the resultants in the output databases are filtered.
+remarks: ''
 related:
 - '*CONSTRAINED_EXTRA_NODES_OPTION'
 - '*CONTACT_SPOTWELD'
@@ -282,4 +125,3 @@ related:
 - '*DEFINE_SPOW'
 - '*MAT_SPOTWELD_DAIM'
 - '*PART'
-notes: ''

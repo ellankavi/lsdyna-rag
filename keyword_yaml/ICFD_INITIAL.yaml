@@ -1,8 +1,6 @@
 keyword: '*ICFD_INITIAL'
 category: ICFD
-pages:
-- 436
-- 436
+source: pydyna+manual
 purpose: Simple initialization of velocity and temperature within a volume.
 cards:
 - card: '1'
@@ -10,39 +8,60 @@ cards:
   - name: PID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Part ID for the volume elements or the surface elements where the values are initialized (see *ICFD_PART_VOL and
-      *ICFD_- PART). PID = 0 to assign the initial condition to all nodes at once. Vx x coordinate for the velocity. Vy y
-      coordinate for the velocity. Vz z coordinate for the velocity. T Initial temperature. P Initial Pressure.
+    desc: Part ID for the volume elements or the surface elements where the values are initialized (see
+      *ICFD_PART_VOL and *ICFD_PART).PID = 0 to assign the initial condition to all nodes at once.
   - name: Vx
     type: F
     width: 10
+    position: 10
     default: none
+    desc: x coordinate for the velocity.
   - name: Vy
     type: F
     width: 10
+    position: 20
     default: none
+    desc: y coordinate for the velocity.
   - name: Vz
     type: F
     width: 10
+    position: 30
     default: none
+    desc: z coordinate for the velocity.
   - name: T
     type: F
     width: 10
+    position: 40
     default: none
+    desc: Initial temperature.
   - name: P
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Initial Pressure.
+  - name: ' '
+    type: I
+    width: 10
+    position: 60
     default: none
   - name: DFUNC
     type: I
     width: 10
+    position: 70
     default: '0'
-    desc: 'Option to define initial conditions using *DEFINE_FUNCTION EQ.0: Turned off. EQ.1: Turned on. All previous flags
-      for initial velocity, pressure and temperature now refer to *DEFINE_FUNC- TION IDs. The following parameters are allowed
-      : f(x, y, z), allowing to define initial profiles function of coordinates.'
+    options:
+    - '0'
+    - '1'
+    desc: "Option to define initial conditions using *DEFINE_FUNCTION \nEQ.0:\tTurned off.\nEQ.1:\tTurned
+      on. All previous flags for initial velocity, pressure and temperature now refer to *DEFINE_FUNCTION
+      IDs. The following parameters are allowed : f(x,y,z), allowing to define initial profiles function
+      of coordinates."
+remarks: ''
 related:
 - '*DEFINE_FUNC'
 - '*DEFINE_FUNCTION'
+- '*ICFD_PART'
 - '*ICFD_PART_VOL'
-notes: ''

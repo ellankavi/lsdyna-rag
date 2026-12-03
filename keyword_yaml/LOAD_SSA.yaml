@@ -1,139 +1,184 @@
 keyword: '*LOAD_SSA'
 category: LOAD
-pages:
-- 2892
-- 2895
-purpose: The Sub-Sea Analysis (SSA) capability allows a simple and efficient way of loading the structure to account for the
-  effects of the primary shock wave and the subsequent bubble oscillations of an underwater explosion. It achieves its efficiency
-  by approximating the pressure scattered by air and water-backed plates and the pressure transmitted through a water-back
-  plate. The loading incorporates the plane wave approximation for direct shock response and the virtual mass approximation
-  for bubble response. *LOAD_SSA does not implement a doubly asymptotic approximation of transient fluid-structure interaction.
+source: pydyna+manual
+purpose: The Sub-Sea Analysis (SSA) capability allows a simple and efficient way of loading the structure
+  to account for the effects of the primary shock wave and the subsequent bubble oscillations of an underwater
+  explosion. It achieves its efficiency by approximating the pressure scattered by air and water-backed
+  plates and the pressure transmitted through a water-back plate. The loading incorporates the plane wave
+  approximation for direct shock response and the virtual mass approximation for bubble response. *LOAD_SSA
+  does not implement a doubly asymptotic approximation of transient fluid-structure interaction.
 cards:
 - card: '1'
   fields:
   - name: VS
     type: F
     width: 10
+    position: 0
     default: none
-    desc: Sound speed in fluid
+    desc: Sound speed in fluid.
   - name: DS
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Density of fluid
+    desc: Density of fluid.
   - name: REFL
-    type: I
+    type: F
     width: 10
+    position: 20
     default: '0'
-    desc: 'Consider reflections from sea floor. EQ.0: off EQ.1: on'
+    options:
+    - '0'
+    - '1'
+    desc: 'Consider reflections from sea floor:
+
+      EQ.0: off,
+
+      EQ.1: on.'
   - name: ZB
     type: F
     width: 10
-    default: '0.'
-    desc: Z coordinate of sea floor if REFL = 1, otherwise, not used.
+    position: 30
+    default: '0.0'
+    desc: z-coordinate of sea floor. Define only if REFL=1.
   - name: ZSURF
     type: F
     width: 10
-    default: '0.'
-    desc: Z coordinate of sea surface
+    position: 40
+    default: '0.0'
+    desc: z-coordinate of sea surface.
   - name: FPSID
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: 'Part set ID of parts subject to flood control. See Remark 2. Use the *SET_PART_COLUMN option where the parameters
-      A1 and A2 must be defined as follows: Parameter A1: Flooding status: EQ.1.0: Fluid on both sides. EQ.2.0: Fluid outside,
-      air inside. EQ.3.0: Air outside, fluid inside. EQ.4.0: Material or part is ignored. Parameter A2: Tubular outer diameter
-      of beam elements. For shell elements this input must be greater than zero for loading.'
+    desc: 'Part set ID of parts subject to flood control. Use the *PART_SET_COLUMN option where the parameters
+      A1 and A2 must be defined as follows:
+
+      Parameter A1: Flooding status:
+
+      EQ.1.0: Fluid on both sides,
+
+      EQ.2.0: Fluid outside, air inside,
+
+      EQ.3.0: Air outside, fluid inside,
+
+      EQ.4.0: Material or part is ignored.
+
+      Parameter A2:
+
+      Tubular outer diameter of beam elements. For shell elements this input must be greater than zero
+      for loading.'
+    link: '*SET_PART'
   - name: PSID
     type: I
     width: 10
+    position: 60
     default: '0'
-    desc: 'Part set IDs of parts defining the wet surface. The elements defining these parts must have their outward normals
-      pointing into the fluid. See Figure 29-14. EQ.0: all parts are included. GT.0: the part set ID.'
-  - name: NPTS
-    type: I
-    width: 10
-    default: '1'
-    desc: Number of integration points for computing pressure (1 or 4) A Shock pressure parameter
+    desc: 'Part set ID of parts defining the wet surface. The elements defining these parts must have
+      their outward normals pointing into the fluid.
+
+      EQ.0: all parts are included,
+
+      GT.0: define n part ID''s in the *SET_PART_COLUMN keyword.'
+    link: '*SET_PART'
 - card: '2'
   fields:
   - name: A
     type: F
     width: 10
+    position: 0
     default: none
+    desc: Shock pressure parameter.
   - name: ALPHA
     type: F
     width: 10
+    position: 10
     default: none
-    desc: α, shock pressure parameter
+    desc: Shock pressure parameter.
   - name: GAMMA
     type: F
     width: 10
+    position: 20
     default: none
-    desc: γ, time constant parameter
+    desc: Time constant parameter.
   - name: KTHETA
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Kθ, time constant parameter
+    desc: Time constant parameter.
   - name: KAPPA
     type: F
     width: 10
+    position: 40
     default: none
-    desc: κ, ratio of specific heat capacities
+    desc: Ratio of specific heat capacities.
 - card: '3'
   fields:
   - name: XS
     type: F
     width: 10
+    position: 0
     default: none
-    desc: X coordinate of charge
+    desc: x-coordinate of charge.
   - name: YS
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Y coordinate of charge
+    desc: y-coordinate of charge.
   - name: ZS
     type: F
     width: 10
+    position: 20
     default: none
-    desc: Z coordinate of charge W Weight of charge
+    desc: z-coordinate of charge.
   - name: W
     type: F
     width: 10
+    position: 30
     default: none
+    desc: Weight of charge.
   - name: TDELY
     type: F
     width: 10
+    position: 40
     default: none
-    desc: Time delay before charge detonates
+    desc: Time delay before charge detonates.
   - name: RAD
     type: F
     width: 10
+    position: 50
     default: none
-    desc: Charge radius
+    desc: Charge radius.
   - name: CZ
     type: F
     width: 10
+    position: 60
     default: none
-    desc: Charge depth
-remarks: '1. Units. SSA assumes the model is in MKS units. If it is in another system of units, *CONTROL_COUPLING should be
-  used to account for the conversion. 2. Flooding Status. The "flooding status" is instrumental in determining how the model
-  parts are loaded. If A1 = 1.0, the front of the plate as defined by the outward normal is exposed to the incident pressure.
-  The back of the plate is not exposed to the incident pressure but feels a transmitted pressure that re- Elements covering
-  the surface must have outward facing normal vectors Figure 29-14. The shell elements interacting with the fluid must be
-  numbered such that their outward normal vector points into the fluid media. sists plate motion. If A1 = 2.0, then the plate
-  has fluid on the outside as determined by the outward normal. It is exposed to the incident pressure and feels the scattered
-  pressure. No loading is applied to the back side. If A1 = 3.0, then air is on the front of the plate and water is on the
-  back. Neither the front nor the back of the plate is exposed to the incident pressure, but the motion of the plate is resisted
-  by pressure generated on the back of the plate when it moves. Transmitted pressures are assumed not to strike another plate.
-  3. Pressure History of Primary Shockwave. The pressure history of the primary shockwave at a point in space through which
-  a detonation wave passes is given as: P(t) = Pme −t θ where Pm and the time constant θ below are functions of the type and
-  weight W of the explosive charge and the distance Q from the charge. Ppeak= A[W1/3 Q] α θ= KθW1/3 [W1/3 Q] γ where A, α,
-  γ, and Kθ are constants for the explosive being used. 4. Model Orientation. The positive global Z-direction points vertically
-  upward, from the sea floor to water surface. The finite element model must be oriented accordingly.'
+    desc: Water depth.
+remarks: '1. Units. SSA assumes the model is in MKS units. If it is in another system of units, *CONTROL_COUPLING
+  should be used to account for the conversion. 2. Flooding Status. The "flooding status" is instrumental
+  in determining how the model parts are loaded. If A1 = 1.0, the front of the plate as defined by the
+  outward normal is exposed to the incident pressure. The back of the plate is not exposed to the incident
+  pressure but feels a transmitted pressure that re- Elements covering the surface must have outward facing
+  normal vectors Figure 29-14. The shell elements interacting with the fluid must be numbered such that
+  their outward normal vector points into the fluid media. sists plate motion. If A1 = 2.0, then the plate
+  has fluid on the outside as determined by the outward normal. It is exposed to the incident pressure
+  and feels the scattered pressure. No loading is applied to the back side. If A1 = 3.0, then air is on
+  the front of the plate and water is on the back. Neither the front nor the back of the plate is exposed
+  to the incident pressure, but the motion of the plate is resisted by pressure generated on the back
+  of the plate when it moves. Transmitted pressures are assumed not to strike another plate. 3. Pressure
+  History of Primary Shockwave. The pressure history of the primary shockwave at a point in space through
+  which a detonation wave passes is given as: P(t) = Pme −t θ where Pm and the time constant θ below are
+  functions of the type and weight W of the explosive charge and the distance Q from the charge. Ppeak=
+  A[W1/3 Q] α θ= KθW1/3 [W1/3 Q] γ where A, α, γ, and Kθ are constants for the explosive being used. 4.
+  Model Orientation. The positive global Z-direction points vertically upward, from the sea floor to water
+  surface. The finite element model must be oriented accordingly.'
 related:
 - '*CONTROL_COUPLING'
 - '*LOAD'
+- '*PART_SET_COLUMN'
+- '*SET_PART'
 - '*SET_PART_COLUMN'
-notes: ''

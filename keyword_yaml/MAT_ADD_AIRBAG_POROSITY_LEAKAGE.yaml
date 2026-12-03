@@ -1,240 +1,82 @@
 keyword: '*MAT_ADD_AIRBAG_POROSITY_LEAKAGE'
 category: MAT
-pages:
-- 99
-- 106
+source: pydyna+manual
 purpose: ''
 cards:
-- card: 1a
+- card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
+    position: 0
     default: none
     desc: Material ID for which the porosity leakage property applies
-  - name: X2
+    link: '*MAT'
+  - name: X2/FLC
     type: F
     width: 10
+    position: 10
     default: none
-    desc: X2 is one of the coefficients of the porosity in the equation of Anagonye and Wang [1999]. (Defined below in description
-      for X0/X1)
-  - name: X3
+    desc: "X2 is one of the coefficients of the porosity in the equation of Anagonye  and Wang [1999].
+      \ (Defined below in description for X0/X1)\nOptional fabric porous leakage flow coefficient:\nGE.0.0:\tfabric
+      porous leakage flow coefficient\nLT.0.0 : | FLC | is the load curve ID of the curve defining FLC
+      as a function of time."
+  - name: X3/FAC
     type: F
     width: 10
+    position: 20
     default: '1.0'
-    desc: X3 is one of the coefficients of the porosity in the equation of Anagonye and Wang [1999]. (Defined below in description
-      for X0/X1)
+    desc: "X3 is one of the coefficients of the porosity in the equation of Anagonye and Wang [1999].
+      \ (Defined below in description for X0/X1)\nOptional fabric characteristic parameter:\nGE.0.0:\toptional
+      fabric characteristic parameter\nLT.0.0 : | FAC | is the load curve ID of the curve defining FAC
+      as a function of absolute pressure."
   - name: ELA
     type: F
     width: 10
+    position: 30
     default: none
-    desc: 'Effective leakage area for blocked fabric, ELA. LT.0.0: |ELA| is the load curve ID of the curve defining ELA versus
-      time. The default value of zero assumes that no leakage occurs. A value of .10 would assume that 10% of the blocked
+    desc: 'Effective leakage area for blocked fabric, ELA.
+
+      LT.0.0: | ELA | is the load curve ID of the curve defining ELA as a function of time.The default
+      value of zero assumes that no leakage occurs.A value of .10 would assume that 10 % of the blocked
       fabric is leaking gas.'
   - name: FVOPT
     type: F
     width: 10
+    position: 40
     default: none
-    desc: 'Fabric venting option. EQ.7: Leakage is based on gas volume outflow as a function of pressure load curve [Lian,
-      2000]. Blockage is not considered. Absolute pressure is used in the porous-velocityversus-pressure load curve, given
-      as FAC. EQ.8: Leakage is based on gas volume outflow as a function of pressure load curve [Lian 2000]. Blockage of venting
-      or porous area due to contact is considered. Absolute pressure is used in the porous-velocity-versus-pressure load curve,
-      given as FAC. X0, X1 Coefficients of Anagonye and Wang [1999] porosity equation for the leakage area: Aleak = A0(X0
-      + X1rs+ X2rp+ X3rsrp)'
+    desc: "Fabric venting option.\nEQ.1:\tWang - Nefske formulas for venting through an orifice are used.Blockage
+      is not considered.\nEQ.2 : Wang - Nefske formulas for venting through an orifice are used.Blockage
+      of venting area due to contact is considered.\nEQ.3 : Leakage formulas of Graefe, Krummheuer,and
+      Siejak[1990] are used.Blockage is not considered.\nEQ.4 : Leakage formulas of Graefe, Krummheuer,and
+      Siejak[1990] are used.Blockage of venting area due to contact is considered.\nEQ.5 : Leakage formulas
+      based on flow through a porous media are used.Blockage is not considered.\nEQ.6 : Leakage formulas
+      based on flow through a porous media are used.Blockage of venting area due to contact is considered.\nEQ.7
+      : Leakage is based on gas volume outflow as a function of pressure load curve[Lian, 2000].Blockage
+      is not considered.Absolute pressure is used in the porous - velocity - versus - pressure load curve,
+      given as FAC.\nEQ.8 : Leakage is based on gas volume outflow as a function of pressure load curve[Lian
+      2000].Blockage of venting or porous area due to contact is considered.Absolute pressure is used
+      in the porous - velocity - versus - pressure load curve, given as FAC."
   - name: X0
     type: F
     width: 10
+    position: 50
     default: none
+    desc: 'Coefficients of Anagonye and Wang [1999] porosity equation for the leakage area:'
   - name: X1
     type: F
     width: 10
+    position: 60
     default: none
-- card: 1b
-  fields:
-  - name: MID
-    type: A
+    desc: 'Coefficients of Anagonye and Wang [1999] porosity equation for the leakage area:'
+  - name: '-'
+    type: I
     width: 10
+    position: 70
     default: none
-    desc: Material ID for which the porosity leakage property applies
-  - name: FLC
-    type: F
-    width: 10
-    default: opt
-    desc: 'Optional fabric characteristic parameter: GE.0.0: optional fabric characteristic parameter LT.0.0: |FAC| is the
-      the load curve ID defining FLC as a function of the stretching ratio defined as rs= A/A0.'
-  - name: FAC
-    type: F
-    width: 10
-    default: '1.0'
-    desc: 'Optional fabric characteristic parameter: GE.0.0: optional fabric characteristic parameter LT.0.0: FAC defines
-      leakage volume flux rate as a function of absolute pressure. The volume flux (per area) rate (per time) has the unit
-      of velocity and it is equivalent to relative porous gas speed. [d(Volflux) dt ] = [volume] [area] [time] = [length]
-      [time] = [velocity]'
-  - name: ELA
-    type: F
-    width: 10
-    default: none
-    desc: 'Effective leakage area for blocked fabric, ELA. LT.0.0: |ELA| is the load curve ID of the curve defining ELA versus
-      time. The default value of zero assumes that no leakage occurs. A value of .10 would assume that 10% of the blocked
-      fabric is leaking gas.'
-  - name: FVOPT
-    type: F
-    width: 10
-    default: none
-    desc: 'Fabric venting option. EQ.7: Leakage is based on gas volume outflow as a function of pressure load curve [Lian,
-      2000]. Blockage is not considered. Absolute pressure is used in the porous-velocityversus-pressure load curve, given
-      as FAC. EQ.8: Leakage is based on gas volume outflow as a function of pressure load curve [Lian 2000]. Blockage of venting
-      or porous area due to contact is considered. Absolute pressure is used in the porous-velocity-versus-pressure load curve,
-      given as FAC. X0, X1 Coefficients of Anagonye and Wang [1999] porosity equation for the leakage area: Aleak = A0(X0
-      + X1rs+ X2rp+ X3rsrp)'
-  - name: X0
-    type: F
-    width: 10
-    default: none
-  - name: X1
-    type: F
-    width: 10
-    default: none
-- card: 1c
-  fields:
-  - name: MID
-    type: A
-    width: 10
-    default: none
-    desc: Material ID for which the porosity leakage property applies
-  - name: FLC
-    type: F
-    width: 10
-    default: opt
-    desc: 'Optional fabric characteristic parameter: GE.0.0: optional fabric characteristic parameter LT.0.0: |FAC| is the
-      the load curve ID defining FLC as a function of the stretching ratio defined as rs= A/A0.'
-  - name: FAC
-    type: F
-    width: 10
-    default: '1.0'
-    desc: 'Optional fabric characteristic parameter: GE.0.0: optional fabric characteristic parameter LT.0.0: FAC defines
-      leakage volume flux rate as a function of absolute pressure. The volume flux (per area) rate (per time) has the unit
-      of velocity and it is equivalent to relative porous gas speed. [d(Volflux) dt ] = [volume] [area] [time] = [length]
-      [time] = [velocity]'
-  - name: ELA
-    type: F
-    width: 10
-    default: none
-    desc: 'Effective leakage area for blocked fabric, ELA. LT.0.0: |ELA| is the load curve ID of the curve defining ELA versus
-      time. The default value of zero assumes that no leakage occurs. A value of .10 would assume that 10% of the blocked
-      fabric is leaking gas.'
-  - name: FVOPT
-    type: F
-    width: 10
-    default: none
-    desc: 'Fabric venting option. EQ.7: Leakage is based on gas volume outflow as a function of pressure load curve [Lian,
-      2000]. Blockage is not considered. Absolute pressure is used in the porous-velocityversus-pressure load curve, given
-      as FAC. EQ.8: Leakage is based on gas volume outflow as a function of pressure load curve [Lian 2000]. Blockage of venting
-      or porous area due to contact is considered. Absolute pressure is used in the porous-velocity-versus-pressure load curve,
-      given as FAC. X0, X1 Coefficients of Anagonye and Wang [1999] porosity equation for the leakage area: Aleak = A0(X0
-      + X1rs+ X2rp+ X3rsrp)'
-  - name: X0
-    type: F
-    width: 10
-    default: none
-  - name: X1
-    type: F
-    width: 10
-    default: none
-- card: 1d
-  fields:
-  - name: MID
-    type: A
-    width: 10
-    default: none
-    desc: Material ID for which the porosity leakage property applies
-  - name: FLC
-    type: F
-    width: 10
-    default: opt
-    desc: 'Optional fabric characteristic parameter: GE.0.0: optional fabric characteristic parameter LT.0.0: |FAC| is the
-      the load curve ID defining FLC as a function of the stretching ratio defined as rs= A/A0.'
-  - name: FAC
-    type: F
-    width: 10
-    default: '1.0'
-    desc: 'Optional fabric characteristic parameter: GE.0.0: optional fabric characteristic parameter LT.0.0: FAC defines
-      leakage volume flux rate as a function of absolute pressure. The volume flux (per area) rate (per time) has the unit
-      of velocity and it is equivalent to relative porous gas speed. [d(Volflux) dt ] = [volume] [area] [time] = [length]
-      [time] = [velocity]'
-  - name: ELA
-    type: F
-    width: 10
-    default: none
-    desc: 'Effective leakage area for blocked fabric, ELA. LT.0.0: |ELA| is the load curve ID of the curve defining ELA versus
-      time. The default value of zero assumes that no leakage occurs. A value of .10 would assume that 10% of the blocked
-      fabric is leaking gas.'
-  - name: FVOPT
-    type: F
-    width: 10
-    default: none
-    desc: 'Fabric venting option. EQ.7: Leakage is based on gas volume outflow as a function of pressure load curve [Lian,
-      2000]. Blockage is not considered. Absolute pressure is used in the porous-velocityversus-pressure load curve, given
-      as FAC. EQ.8: Leakage is based on gas volume outflow as a function of pressure load curve [Lian 2000]. Blockage of venting
-      or porous area due to contact is considered. Absolute pressure is used in the porous-velocity-versus-pressure load curve,
-      given as FAC. X0, X1 Coefficients of Anagonye and Wang [1999] porosity equation for the leakage area: Aleak = A0(X0
-      + X1rs+ X2rp+ X3rsrp)'
-  - name: X0
-    type: F
-    width: 10
-    default: none
-  - name: X1
-    type: F
-    width: 10
-    default: none
-- card: 1e
-  fields:
-  - name: MID
-    type: A
-    width: 10
-    default: none
-    desc: Material ID for which the porosity leakage property applies
-  - name: FLC
-    type: F
-    width: 10
-    default: opt
-    desc: 'Optional fabric characteristic parameter: GE.0.0: optional fabric characteristic parameter LT.0.0: |FAC| is the
-      the load curve ID defining FLC as a function of the stretching ratio defined as rs= A/A0.'
-  - name: FAC
-    type: F
-    width: 10
-    default: '1.0'
-    desc: 'Optional fabric characteristic parameter: GE.0.0: optional fabric characteristic parameter LT.0.0: FAC defines
-      leakage volume flux rate as a function of absolute pressure. The volume flux (per area) rate (per time) has the unit
-      of velocity and it is equivalent to relative porous gas speed. [d(Volflux) dt ] = [volume] [area] [time] = [length]
-      [time] = [velocity]'
-  - name: ELA
-    type: F
-    width: 10
-    default: none
-    desc: 'Effective leakage area for blocked fabric, ELA. LT.0.0: |ELA| is the load curve ID of the curve defining ELA versus
-      time. The default value of zero assumes that no leakage occurs. A value of .10 would assume that 10% of the blocked
-      fabric is leaking gas.'
-  - name: FVOPT
-    type: F
-    width: 10
-    default: none
-    desc: 'Fabric venting option. EQ.7: Leakage is based on gas volume outflow as a function of pressure load curve [Lian,
-      2000]. Blockage is not considered. Absolute pressure is used in the porous-velocityversus-pressure load curve, given
-      as FAC. EQ.8: Leakage is based on gas volume outflow as a function of pressure load curve [Lian 2000]. Blockage of venting
-      or porous area due to contact is considered. Absolute pressure is used in the porous-velocity-versus-pressure load curve,
-      given as FAC. X0, X1 Coefficients of Anagonye and Wang [1999] porosity equation for the leakage area: Aleak = A0(X0
-      + X1rs+ X2rp+ X3rsrp)'
-  - name: X0
-    type: F
-    width: 10
-    default: none
-  - name: X1
-    type: F
-    width: 10
-    default: none
+remarks: ''
 related:
 - '*AIRBAG_HYBRID'
 - '*AIRBAG_WANG_NEFSKE'
+- '*MAT'
 - '*MAT_FABRIC'
-notes: ''

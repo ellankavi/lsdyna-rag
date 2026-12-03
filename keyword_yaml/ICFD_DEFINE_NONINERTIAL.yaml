@@ -1,54 +1,71 @@
 keyword: '*ICFD_DEFINE_NONINERTIAL'
 category: ICFD
-pages:
-- 432
-- 433
-purpose: This keyword defines a non-inertial reference frame in order to avoid heavy mesh distortions and attendant remeshing
-  associated with large-scale rotations. This is used to model, for example, spinning cylinders, wind turbines, and turbo
-  machinery.
+source: pydyna+manual
+purpose: This keyword defines a non-inertial reference frame in order to avoid heavy mesh distortions
+  and attendant remeshing associated with large-scale rotations. This is used to model, for example, spinning
+  cylinders, wind turbines, and turbo machinery.
 cards:
 - card: '1'
   fields:
   - name: W1
     type: F
     width: 10
+    position: 0
     default: none
+    desc: Rotational Velocity along the X,Y,Z axes
   - name: W2
     type: F
     width: 10
+    position: 10
     default: none
+    desc: Rotational Velocity along the X,Y,Z axes
   - name: W3
     type: F
     width: 10
+    position: 20
     default: none
+    desc: Rotational Velocity along the X,Y,Z axes
   - name: R
     type: F
     width: 10
+    position: 30
     default: none
+    desc: Radius of the rotating reference frame
   - name: PTID
     type: I
     width: 10
+    position: 40
     default: none
-    desc: Starting point ID for the reference frame (See *ICFD_DEFINE_- POINT) L Length of the rotating reference frame
+    desc: Starting point ID for the reference frame (See *ICFD_DEFINE_POINT)
   - name: L
     type: F
     width: 10
+    position: 50
     default: none
+    desc: Length of the rotating reference frame.
   - name: LCID
     type: I
     width: 10
+    position: 60
     default: none
-    desc: 'Load curve for scaling factor of w. If a negative value is entered, then the absolute value will refer to a *DEFINE_FUNCTION
-      ID. If a DEFINE_FUNCTION is used, the following parameters are allowed: f(x, y, z, vx, vy, vz, temp, pres, time).'
+    desc: Load curve for scaling factor of w.
+    link: '*DEFINE_CURVE'
   - name: RELV
     type: I
     width: 10
+    position: 70
     default: '0'
-    desc: 'Velocities computed and displayed: EQ.0: Relative velocity, only the non-rotating components of the velocity are
-      used and displayed. EQ.1: Absolute velocity . All the components of the velocity are used. Useful in cases where several
-      or at least one non-inertial reference frame is combined with an inertial "classical" reference frame. → ω L R +'
+    options:
+    - '0'
+    - '1'
+    desc: "Velocities computed and displayed: \n EQ.0: Relative velocity, only the non-rotating components
+      of the velocity are used and displayed. \n EQ.1: Absolute velocity . All the components of the velocity
+      are used. Useful in cases where several or at least one noninertial reference frame is combined
+      with an inertial \"classic\" reference frame."
+remarks: ''
 related:
+- '*DEFINE_CURVE'
 - '*DEFINE_FUNC'
 - '*DEFINE_FUNCTION'
 - '*ICFD_DEFINE'
-notes: ''
+- '*ICFD_DEFINE_POINT'

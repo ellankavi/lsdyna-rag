@@ -1,80 +1,172 @@
 keyword: '*LOAD_SURFACE_STRESS'
 category: LOAD
-pages:
-- 2908
-- 2909
-purpose: This keyword modifies the behavior of shell elements causing them to pass pressure-type loads to material models
-  37 and 125 (see Remarks 1 and 2); shells usually omit such effects. With this keyword, LS-DYNA calculates segment pressures
-  from contact and applied pressure loads on both the upper and lower surfaces of the shell and applies them as negative local
-  z-stresses during the simulation. It is found in some cases this capability can improve the accuracy of metal forming simulations.
+source: pydyna+manual
+purpose: This keyword modifies the behavior of shell elements causing them to pass pressure-type loads
+  to material models 37 and 125 (see Remarks 1 and 2); shells usually omit such effects. With this keyword,
+  LS-DYNA calculates segment pressures from contact and applied pressure loads on both the upper and lower
+  surfaces of the shell and applies them as negative local z-stresses during the simulation. It is found
+  in some cases this capability can improve the accuracy of metal forming simulations.
 cards:
 - card: '1'
   fields:
-  - name: PID/PSID
+  - name: PID
     type: I
     width: 10
+    position: 0
+    default: none
+    desc: part id
+    link: '*PART'
 - card: '2'
   fields:
   - name: LSCID1
     type: I
     width: 10
+    position: 0
+    default: none
+    desc: 'Lower surface contact ID''s.  Up to eight ID''s can be defined.  These contacts contribute
+      to the pressure acting on the lower surface of the shell.  If the pressure on the lower surface
+      is due to applied pressure loads, specify a -1 instead of a contact ID.  '
   - name: LSCID2
     type: I
     width: 10
+    position: 10
+    default: none
+    desc: 'Lower surface contact ID''s.  Up to eight ID''s can be defined.  These contacts contribute
+      to the pressure acting on the lower surface of the shell.  If the pressure on the lower surface
+      is due to applied pressure loads, specify a -1 instead of a contact ID.  '
   - name: LSCID3
     type: I
     width: 10
+    position: 20
+    default: none
+    desc: 'Lower surface contact ID''s.  Up to eight ID''s can be defined.  These contacts contribute
+      to the pressure acting on the lower surface of the shell.  If the pressure on the lower surface
+      is due to applied pressure loads, specify a -1 instead of a contact ID.  '
   - name: LSCID4
     type: I
     width: 10
+    position: 30
+    default: none
+    desc: Lower surface contact ID's.  Up to eight ID's can be defined.  These contacts contribute to
+      the pressure acting on the lower surface of the shell.  If the pressure on the lower surface is
+      due to applied pressure loads, specify a -1 instead of a contact ID.  .
   - name: LSCID5
     type: I
     width: 10
+    position: 40
+    default: none
+    desc: 'Lower surface contact ID''s.  Up to eight ID''s can be defined.  These contacts contribute
+      to the pressure acting on the lower surface of the shell.  If the pressure on the lower surface
+      is due to applied pressure loads, specify a -1 instead of a contact ID.  '
   - name: LSCID6
     type: I
     width: 10
+    position: 50
+    default: none
+    desc: Lower surface contact ID's.  Up to eight ID's can be defined.  These contacts contribute to
+      the pressure acting on the lower surface of the shell.  If the pressure on the lower surface is
+      due to applied pressure loads, specify a -1 instead of a contact ID.  .
   - name: LSCID7
     type: I
     width: 10
+    position: 60
+    default: none
+    desc: Lower surface contact ID's.  Up to eight ID's can be defined.  These contacts contribute to
+      the pressure acting on the lower surface of the shell.  If the pressure on the lower surface is
+      due to applied pressure loads, specify a -1 instead of a contact ID.  .
   - name: LSCID8
     type: I
     width: 10
+    position: 70
+    default: none
+    desc: Lower surface contact ID's.  Up to eight ID's can be defined.  These contacts contribute to
+      the pressure acting on the lower surface of the shell.  If the pressure on the lower surface is
+      due to applied pressure loads, specify a -1 instead of a contact ID.  .
 - card: '3'
   fields:
   - name: USCID1
     type: I
     width: 10
+    position: 0
+    default: none
+    desc: Upper surface contact ID's.  Up to eight ID's can be defined.  These contacts contribute to
+      the pressure acting on the upper surface of the shell. .  If the pressure on the upper surface is
+      due to applied pressure loads, specify a -1 instead of a contact ID.  Only one, -1, may exist in
+      the set of 8.
   - name: USCID2
     type: I
     width: 10
+    position: 10
+    default: none
+    desc: Upper surface contact ID's.  Up to eight ID's can be defined.  These contacts contribute to
+      the pressure acting on the upper surface of the shell. .  If the pressure on the upper surface is
+      due to applied pressure loads, specify a -1 instead of a contact ID.  Only one, -1, may exist in
+      the set of 8.
   - name: USCID3
     type: I
     width: 10
+    position: 20
+    default: none
+    desc: Upper surface contact ID's.  Up to eight ID's can be defined.  These contacts contribute to
+      the pressure acting on the upper surface of the shell. .  If the pressure on the upper surface is
+      due to applied pressure loads, specify a -1 instead of a contact ID.  Only one, -1, may exist in
+      the set of 8.
   - name: USCID4
     type: I
     width: 10
+    position: 30
+    default: none
+    desc: Upper surface contact ID's.  Up to eight ID's can be defined.  These contacts contribute to
+      the pressure acting on the upper surface of the shell. .  If the pressure on the upper surface is
+      due to applied pressure loads, specify a -1 instead of a contact ID.  Only one, -1, may exist in
+      the set of 8..
   - name: USCID5
     type: I
     width: 10
+    position: 40
+    default: none
+    desc: Upper surface contact ID's.  Up to eight ID's can be defined.  These contacts contribute to
+      the pressure acting on the upper surface of the shell. .  If the pressure on the upper surface is
+      due to applied pressure loads, specify a -1 instead of a contact ID.  Only one, -1, may exist in
+      the set of 8.
   - name: USCID6
     type: I
     width: 10
+    position: 50
+    default: none
+    desc: Upper surface contact ID's.  Up to eight ID's can be defined.  These contacts contribute to
+      the pressure acting on the upper surface of the shell. .  If the pressure on the upper surface is
+      due to applied pressure loads, specify a -1 instead of a contact ID.  Only one, -1, may exist in
+      the set of 8..
   - name: USCID7
     type: I
     width: 10
+    position: 60
+    default: none
+    desc: Upper surface contact ID's.  Up to eight ID's can be defined.  These contacts contribute to
+      the pressure acting on the upper surface of the shell. .  If the pressure on the upper surface is
+      due to applied pressure loads, specify a -1 instead of a contact ID.  Only one, -1, may exist in
+      the set of 8..
   - name: USCID8
     type: I
     width: 10
-remarks: 1. MAT_TRANSVERSLY_ANISOTROPIC_ELASTIC_PLASTIC (37). This keyword can be used with *MAT_037 when ETAN is set to a
-  negative value (see *MAT_037 manual pages), which triggers normal stresses (local z-stresses) resulting either from sliding
-  contact or applied pressure to be considered in the shell formulation. The normal stresses can be significant in male die
-  radius and corners in forming of Advanced High Strength Steels (AHSS). The negative local z-stresses are written to the
-  d3plot files after Revision 97158 and can be plotted in LS-PrePost by selecting z-stress under FCOMP → Stress and select
-  local under FCOMP. 2. MAT_KINEMATIC_HARDENING_TRANSVERSLY_ANISOTROPIC (125). This keyword can also be used in a simulation
-  with *MAT_125 to account for the normal stresses (see *MAT_125 manual pages). For this material inserting this keyword anywhere
-  in the input deck will invoke the shell normal stress calculation.
+    position: 70
+    default: none
+    desc: Upper surface contact ID's.  Up to eight ID's can be defined.  These contacts contribute to
+      the pressure acting on the upper surface of the shell. .  If the pressure on the upper surface is
+      due to applied pressure loads, specify a -1 instead of a contact ID.  Only one, -1, may exist in
+      the set of 8..
+remarks: 1. MAT_TRANSVERSLY_ANISOTROPIC_ELASTIC_PLASTIC (37). This keyword can be used with *MAT_037 when
+  ETAN is set to a negative value (see *MAT_037 manual pages), which triggers normal stresses (local z-stresses)
+  resulting either from sliding contact or applied pressure to be considered in the shell formulation.
+  The normal stresses can be significant in male die radius and corners in forming of Advanced High Strength
+  Steels (AHSS). The negative local z-stresses are written to the d3plot files after Revision 97158 and
+  can be plotted in LS-PrePost by selecting z-stress under FCOMP → Stress and select local under FCOMP.
+  2. MAT_KINEMATIC_HARDENING_TRANSVERSLY_ANISOTROPIC (125). This keyword can also be used in a simulation
+  with *MAT_125 to account for the normal stresses (see *MAT_125 manual pages). For this material inserting
+  this keyword anywhere in the input deck will invoke the shell normal stress calculation.
 related:
 - '*LOAD'
 - '*MAT_037'
 - '*MAT_125'
-notes: ''
+- '*PART'

@@ -1,42 +1,52 @@
 keyword: '*DEFINE_ELEMENT_EROSION_TSHELL'
 category: DEFINE
-pages:
-- 2039
-- 2040
-purpose: Defines the number of failed integration points per layer that fails a layer and the number of failed layers that
-  triggers element deletion (erosion) during the simulation. This keyword is only for deformable shells and deformable thick
-  shells. This keyword must be used in conjunction with a material model that has a failure option, or else with *MAT_ADD_EROSION.
-  The criteria specified on this card will override other criteria related to the number of failed integration points for
-  element deletion, such as NUMFIP on *MAT_ADD_EROSION or NUMINT on other *MAT cards. Either the SHELL option or the TSHELL
-  option is required, except for in the case of isogeometric analysis. Isogeometric analysis requires the IGA option and currently
-  only supports isogeometric shell elements for STYP = 3 or 4.
+source: pydyna+manual
+purpose: Defines the number of failed integration points per layer that fails a layer and the number of
+  failed layers that triggers element deletion (erosion) during the simulation. This keyword is only for
+  deformable shells and deformable thick shells. This keyword must be used in conjunction with a material
+  model that has a failure option, or else with *MAT_ADD_EROSION. The criteria specified on this card
+  will override other criteria related to the number of failed integration points for element deletion,
+  such as NUMFIP on *MAT_ADD_EROSION or NUMINT on other *MAT cards. Either the SHELL option or the TSHELL
+  option is required, except for in the case of isogeometric analysis. Isogeometric analysis requires
+  the IGA option and currently only supports isogeometric shell elements for STYP = 3 or 4.
 cards:
 - card: '1'
   fields:
   - name: SID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Element ID, element set ID, part ID, or part set ID; see *PART, *SET_PART or *SET_T/SHELL.
+    desc: Element ID, element set ID, part ID, or part set ID, see *PART, *SET_PART or *SET_TSHELL_OPTION.
   - name: STYP
     type: I
     width: 10
-    default: none
-    desc: 'ID type of SID: EQ.1: Shell or tshell element ID EQ.2: Shell or tshell element set ID EQ.3: Part ID EQ.4: Part
-      set ID'
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    desc: "ID type of SID:\n\tEQ.1:\ttshell element ID\n\tEQ.2:\ttshell element set ID\n\tEQ.3:\tpart
+      ID\n\tEQ.4:\tpart set ID."
   - name: NUMFIP
     type: F
     width: 10
+    position: 20
     default: '-100.'
-    desc: 'Number of layers which must fail prior to element deletion. LT.0.0: |NUMFIP| is the percentage of layers which
-      must fail prior to element deletion.'
-  - name: NIPF
+    desc: "Number of layers which must fail prior to element deletion.\n\tLT.0.0:\t is the percentage
+      of layers which must fail prior to element deletion."
+  - name: NIFP
     type: I
     width: 10
+    position: 30
     default: '1'
+    desc: Number of integration points within one layer that need to fail, to indicate a failed layer.
+remarks: ''
 related:
 - '*MAT_ADD_EROSION'
 - '*PART'
 - '*SET_PART'
 - '*SET_T'
-notes: ''
+- '*SET_TSHELL_OPTION'

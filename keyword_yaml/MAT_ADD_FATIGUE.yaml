@@ -1,161 +1,131 @@
 keyword: '*MAT_ADD_FATIGUE'
 category: MAT
-pages:
-- 142
-- 147
+source: pydyna+manual
 purpose: ''
 cards:
-- card: 1a
-  fields:
-  - name: MID
-    type: A
-    width: 10
-    default: none
-    desc: Material identification for which the fatigue property applies
-  - name: LCID
-    type: I
-    width: 10
-    default: '-1'
-    desc: 'S-N fatigue curve ID: EQ.-1: S-N fatigue curve uses equation NSb= a EQ.-2: S-N fatigue curve uses equation log(S)
-      = a−blog(N) EQ.-3: S-N fatigue curve uses equation S= a Nb EQ.-4: S-N fatigue curve uses equation S= a−blog(N)'
-  - name: LTYPE
-    type: I
-    width: 10
-    default: '0'
-    desc: 'Type of S-N curve: EQ.0: Semi-log interpolation (default) EQ.1: Log-log interpolation EQ.2: Linear-linear interpolation
-      A Material parameter a in S-N fatigue equation B Material parameter b in S-N fatigue equation'
-  - name: SNLIMT
-    type: I
-    width: 10
-    default: '0'
-    desc: 'SNLIMIT determines the algorithm used when stress is lower than STHRES. EQ.0: Use the life at STHRES EQ.1: Ignored
-      EQ.2: Infinity'
-  - name: SNTYPE
-    type: I
-    width: 10
-    default: '0'
-    desc: 'Stress type of S-N curve. EQ.0: Stress range (default) EQ.1: Stress amplitude'
-- card: 1b
+- card: '1'
   fields:
   - name: MID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Material identification for which the fatigue property applies
+    desc: Material identification for which the fatigue property applies.
+    link: '*MAT'
   - name: LCID
     type: I
     width: 10
+    position: 10
     default: '-1'
-    desc: 'S-N fatigue curve ID: EQ.-1: S-N fatigue curve uses equation NSb= a EQ.-2: S-N fatigue curve uses equation log(S)
-      = a−blog(N) EQ.-3: S-N fatigue curve uses equation S= a Nb EQ.-4: S-N fatigue curve uses equation S= a−blog(N)'
+    desc: "S-N fatigue curve ID.\n  GT.0: S-N fatigue curve ID.\n  EQ.-1: S-N fatigue curve uses equation
+      N*S**b=a.\n  EQ.-2: S-N fatigue curve uses equation log(S)=a-b*log(N).\n  EQ.-3: S-N fatigue curve
+      uses equation S=a*N**b"
+    link: '*DEFINE_CURVE'
   - name: LTYPE
     type: I
     width: 10
+    position: 20
     default: '0'
-    desc: 'Type of S-N curve: EQ.0: Semi-log interpolation (default) EQ.1: Log-log interpolation EQ.2: Linear-linear interpolation
-      A Material parameter a in S-N fatigue equation B Material parameter b in S-N fatigue equation'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Type of S-N curve.\n  EQ.0: Semi-log interpolation (default).\n  EQ.1: Log-Log interpolation.\n
+      \ EQ.2: Linear-Linear interpolation."
   - name: A
     type: F
     width: 10
-    default: '0.0'
+    position: 30
+    default: none
+    desc: Material parameter a in S-N fatigue equation.
   - name: B
     type: F
     width: 10
-    default: '0.0'
+    position: 40
+    default: none
+    desc: Material parameter a in S-N fatigue equation.
   - name: STHRES
     type: F
     width: 10
+    position: 50
     default: none
-    desc: Fatigue threshold stress
+    desc: Fatigue threshold if the S-N curve is defined by equation (LCID<0).
   - name: SNLIMT
     type: I
     width: 10
+    position: 60
     default: '0'
-    desc: 'SNLIMIT determines the algorithm used when stress is lower than STHRES. EQ.0: Use the life at STHRES EQ.1: Ignored
-      EQ.2: Infinity'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "If LCID > 0\nFlag setting algorithm used when stress is lower than the lowest stress on S-N
+      curve.\n  EQ.0: use the life at the last point on S-N curve.\n  EQ.1: extrapolation from the last
+      two points on S-N curve.\n  EQ.2: infinity.\nIf LCID < 0\nFlag setting algorithm used when stress
+      is lower than STHRES.\n  EQ.0: use the life at STHRES.\n  EQ.1: Ignored. only applicable for LCID
+      > 0.\n  EQ.2: infinity."
   - name: SNTYPE
     type: I
     width: 10
+    position: 70
     default: '0'
-    desc: 'Stress type of S-N curve. EQ.0: Stress range (default) EQ.1: Stress amplitude'
-- card: 1c
+    options:
+    - '0'
+    - '1'
+    desc: "Stress type of S-N curve.\n  EQ.0: stress range (default)\n  EQ.1: stress amplitude."
+- card: '2'
   fields:
-  - name: MID
+  - name: UNUSED
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Material identification for which the fatigue property applies
-  - name: KP
-    type: F
+  - name: UNUSED
+    type: I
     width: 10
+    position: 10
     default: none
-    desc: K′, the cyclic strain hardening coefficient
-  - name: NP
-    type: F
+  - name: UNUSED
+    type: I
     width: 10
+    position: 20
     default: none
-    desc: N′, the cyclic strain hardening exponent
-  - name: SIGMAF
-    type: F
-    width: 10
-    default: none
-  - name: EPSP
-    type: F
-    width: 10
-    default: none
-    desc: εf ′, the fatigue ductility coefficient
-  - name: BP
-    type: F
-    width: 10
-    default: none
-    desc: b′, the fatigue strength exponent (Basquin's exponent)
-  - name: CP
-    type: F
-    width: 10
-    default: none
-    desc: c′, the fatigue ductility exponent (Coffin-Manson exponent)
-- card: 2a
-  fields:
   - name: Ai
     type: F
     width: 10
-    default: '0.0'
+    position: 30
+    default: none
+    desc: Material parameter a in S-N fatigue equation for the i-th segment.
   - name: Bi
     type: F
     width: 10
-    default: '0.0'
+    position: 40
+    default: none
+    desc: Material parameter b in S-N fatigue equation for the i-th segment.
   - name: STHRESi
     type: F
     width: 10
+    position: 50
     default: none
-- card: 2b
-  fields:
-  - name: E
-    type: I
-    width: 10
-    default: none
-  - name: PR
-    type: F
-    width: 10
-    default: none
-    desc: Poisson's ratio
-remarks: '1. S-N Curves. For fatigue analysis based on stress (OPTION = <BLANK>), S-N curves can be defined by *DEFINE_CURVE
-  or by a predefined equation. There are 4 different predefined equations: a) LCID = -1: NSb= a b) LCID = -2: log(S) = a−blog(N)
-  c) LCID = -3: S= a Nb d) LCID = -4: S= a−blog(N) Here N is the number of cycles for fatigue failure and S is the stress
-  amplitude. Note that the two equations can be converted to each other, with some minor algebraic manipulation on the constants
-  a and b. To define an S-N curve with multiple slopes, the S-N curve can be split into multiple segments with each segment
-  defined by a set of parameters Ai, Bi and STHRESi. Up to 8 sets of the parameters (Ai, Bi and STHRESi) can be defined. The
-  lower limit of the ith segment is represented by the threshold stress STHRESi, as shown in Figure 2-2. This only applies
-  to the case where LCID < 0. 2. Related Keywords. This model is applicable to frequency domain fatigue analysis, defined
-  by the keywords: *FREQUENCY_DOMAIN_RANDOM_VI- BRATION_FATIGUE and *FREQUENCY_DOMAIN_SSD_FATIGUE. It also applies to time
-  domain fatigue analysis, defined by the keyword *FATIGUE (see these keywords for further details). 3. Strain-Based Fatigue.
-  For fatigue analysis based on strain (OPTION = EN), the cyclic stress-strain curve is defined by ε = σ E+ ( σ K′) 1 n′ .
-  The relationship between true local strain amplitude and endurance is Δε 2 = σf ′ E(2N)b′ + εf ′(2N)c′ . STHRES2 STHRES1
-  S N NSb2 = a2 NSb1 = a1 Figure 2-2. S-N Curve having multiple slopes'
+    desc: Fatigue threshold stress for the i-th segment.
+remarks: '1. S-N Curves. For fatigue analysis based on stress (OPTION = <BLANK>), S-N curves can be defined
+  by *DEFINE_CURVE or by a predefined equation. There are 4 different predefined equations: a) LCID =
+  -1: NSb= a b) LCID = -2: log(S) = a−blog(N) c) LCID = -3: S= a Nb d) LCID = -4: S= a−blog(N) Here N
+  is the number of cycles for fatigue failure and S is the stress amplitude. Note that the two equations
+  can be converted to each other, with some minor algebraic manipulation on the constants a and b. To
+  define an S-N curve with multiple slopes, the S-N curve can be split into multiple segments with each
+  segment defined by a set of parameters Ai, Bi and STHRESi. Up to 8 sets of the parameters (Ai, Bi and
+  STHRESi) can be defined. The lower limit of the ith segment is represented by the threshold stress STHRESi,
+  as shown in Figure 2-2. This only applies to the case where LCID < 0. 2. Related Keywords. This model
+  is applicable to frequency domain fatigue analysis, defined by the keywords: *FREQUENCY_DOMAIN_RANDOM_VI-
+  BRATION_FATIGUE and *FREQUENCY_DOMAIN_SSD_FATIGUE. It also applies to time domain fatigue analysis,
+  defined by the keyword *FATIGUE (see these keywords for further details). 3. Strain-Based Fatigue. For
+  fatigue analysis based on strain (OPTION = EN), the cyclic stress-strain curve is defined by ε = σ E+
+  ( σ K′) 1 n′ . The relationship between true local strain amplitude and endurance is Δε 2 = σf ′ E(2N)b′
+  + εf ′(2N)c′ . STHRES2 STHRES1 S N NSb2 = a2 NSb1 = a1 Figure 2-2. S-N Curve having multiple slopes'
 related:
 - '*DEFINE_CURVE'
 - '*FATIGUE'
 - '*FREQUENCY_DOMAIN_RANDOM_VI'
 - '*FREQUENCY_DOMAIN_SSD_FATIGUE'
 - '*MAT'
-notes: ''

@@ -1,46 +1,58 @@
 keyword: '*BOUNDARY_NON_REFLECTING'
 category: BOUNDARY
-pages:
-- 671
-- 672
-purpose: Define a non-reflecting boundary. This option applies to continuum domains modeled with solid elements. For geomechanical
-  problems this option is important for limiting the spatial extent of the finite element mesh and thus the number of solid
-  elements.
+source: pydyna+manual
+purpose: Define a non-reflecting boundary. This option applies to continuum domains modeled with solid
+  elements. For geomechanical problems this option is important for limiting the spatial extent of the
+  finite element mesh and thus the number of solid elements.
 cards:
 - card: '1'
   fields:
   - name: SSID
     type: I
     width: 10
+    position: 0
     default: none
     desc: Segment set ID, see *SET_SEGMENT.
+    link: '*SET_SEGMENT'
   - name: AD
     type: F
     width: 10
+    position: 10
     default: '0.0'
-    desc: 'Default activation flag for dilatational waves. EQ.0.0: on NE.0.0: off'
+    desc: 'Default activation flag for dilatational waves.
+
+      EQ.0.0: on (default),
+
+      NE.0.0: off.'
   - name: AS
     type: F
     width: 10
+    position: 20
     default: '0.0'
-    desc: 'Default activation flag for shear waves. EQ.0.0: on NE.0.0: off'
-remarks: 1. Restrictions. Non-reflecting boundaries defined with this keyword are only used with three-dimensional solid elements.
-  Boundaries are defined as a collection of segments, and segments are equivalent to element faces on the boundary. Segments
-  are defined by listing the corner nodes in either a clockwise or counterclockwise order. 2. Model Description. Non-reflecting
-  boundaries are used on the exterior boundaries of an analysis model of an infinite domain, such as a half-space to prevent
-  artificial stress wave reflections generated at the model boundaries from reentering the model and contaminating the results.
-  Internally, LS-DYNA computes an impedance matching function for all non-reflecting boundary segments based on an assumption
-  of linear material behavior. Thus, the finite element mesh should be constructed so that all significant nonlinear behavior
-  is contained within the discrete analysis model. 3. Reflecting Waves. With the two optional flags, the influence of reflecting
-  waves can be studied. 4. Dynamic Relaxation. During the dynamic relaxation phase (optional), nodes on non-reflecting segments
-  are constrained in the normal direction. Nodal forces associated with these constraints are then applied as external loads
-  and held constant in the transient phase while the constraints are replaced with the impedance matching functions. In this
-  manner, soil can be quasi-statically prestressed during the dynamic relaxation phase and dynamic loads (with nonreflecting
-  boundaries) subsequently applied in the transient phase. 5. Time Step Size. In explicit analyses, TSSFAC in *CONTROL_TIMESTEP
-  is set to 0.667 by default if not specified, in order to obtain a stable solution. This is typically necessary if three
-  non-reflecting boundary planes meet at a corner. A larger value may be specified to obtain a shorter simulation time if
-  it does not affect stability.
+    desc: 'Default activation flag for shear waves.
+
+      EQ.0.0: on (default),
+
+      NE.0.0: off.'
+remarks: 1. Restrictions. Non-reflecting boundaries defined with this keyword are only used with three-dimensional
+  solid elements. Boundaries are defined as a collection of segments, and segments are equivalent to element
+  faces on the boundary. Segments are defined by listing the corner nodes in either a clockwise or counterclockwise
+  order. 2. Model Description. Non-reflecting boundaries are used on the exterior boundaries of an analysis
+  model of an infinite domain, such as a half-space to prevent artificial stress wave reflections generated
+  at the model boundaries from reentering the model and contaminating the results. Internally, LS-DYNA
+  computes an impedance matching function for all non-reflecting boundary segments based on an assumption
+  of linear material behavior. Thus, the finite element mesh should be constructed so that all significant
+  nonlinear behavior is contained within the discrete analysis model. 3. Reflecting Waves. With the two
+  optional flags, the influence of reflecting waves can be studied. 4. Dynamic Relaxation. During the
+  dynamic relaxation phase (optional), nodes on non-reflecting segments are constrained in the normal
+  direction. Nodal forces associated with these constraints are then applied as external loads and held
+  constant in the transient phase while the constraints are replaced with the impedance matching functions.
+  In this manner, soil can be quasi-statically prestressed during the dynamic relaxation phase and dynamic
+  loads (with nonreflecting boundaries) subsequently applied in the transient phase. 5. Time Step Size.
+  In explicit analyses, TSSFAC in *CONTROL_TIMESTEP is set to 0.667 by default if not specified, in order
+  to obtain a stable solution. This is typically necessary if three non-reflecting boundary planes meet
+  at a corner. A larger value may be specified to obtain a shorter simulation time if it does not affect
+  stability.
 related:
 - '*CONTROL_TIMESTEP'
 - '*SET_SEGMENT'
-notes: ''

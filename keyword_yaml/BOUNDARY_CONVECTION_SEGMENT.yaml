@@ -1,95 +1,104 @@
 keyword: '*BOUNDARY_CONVECTION_SEGMENT'
 category: BOUNDARY
-pages:
-- 648
-- 650
-purpose: Apply a convection boundary condition on a SEGMENT or SEGMENT_SET for a thermal analysis. Two cards are defined for
-  each option.
+source: pydyna+manual
+purpose: Apply a convection boundary condition on a SEGMENT or SEGMENT_SET for a thermal analysis. Two
+  cards are defined for each option.
 cards:
-- card: 1a
-  fields:
-  - name: SSID
-    type: I
-    width: 10
-    default: none
-    desc: Segment set ID, see *SET_SEGMENT.
-  - name: PSEROD
-    type: I
-    width: 10
-    default: none
-    desc: Part set ID for updating boundary segments exposed to the environment as solid elements erode; see Remark 4. N1,
-      N2, .... Node ID's defining segment.
-- card: 1b
+- card: '1'
   fields:
   - name: N1
     type: I
     width: 10
+    position: 0
     default: none
+    desc: First node ID defining the segment.
+    link: '*NODE'
   - name: N2
     type: I
     width: 10
+    position: 10
     default: none
+    desc: Second node ID defining the segment.
+    link: '*NODE'
   - name: N3
     type: I
     width: 10
+    position: 20
     default: none
+    desc: Third Node ID's defining segment.
+    link: '*NODE'
   - name: N4
     type: I
     width: 10
+    position: 30
     default: none
+    desc: Fourth node ID defining the segment.
+    link: '*NODE'
 - card: '2'
   fields:
   - name: HLCID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: 'Convection heat transfer coefficient, h. This parameter can reference a load curve ID (see *DEFINE_CURVE) or a
-      function ID (see *DEFINE_FUNCTION and Remark 2). When the reference is to a curve, HLCID has the following interpretation:
-      GT.0: h is given as a function of time, t. The curve consists of (t, h(t)) data pairs. EQ.0: h is a constant defined
-      by the value HMULT. LT.0: h is given as a function of temperature, Tfilm. The curve consists of (Tfilm, h) data pairs.
-      |HLCID| references the *DEFINE_CURVE load curve ID. See Remark 1.'
+    desc: 'Load curve ID for heat transfer coefficient, h:
+
+      GT.0: function versus time,
+
+      EQ.0: use constant multiplier value, HMULT,
+
+      LT.0: function versus temperature.'
   - name: HMULT
     type: F
     width: 10
-    default: '0.'
-    desc: Convection heat transfer coefficient, h, curve multiplier.
+    position: 10
+    default: '1.0'
+    desc: Curve multiplier for h.
   - name: TLCID
     type: I
     width: 10
+    position: 20
     default: none
-    desc: 'Environment temperature, T∞. This parameter can reference a load curve ID (see *DEFINE_CURVE) or a function ID
-      (see *DEFINE_FUNCTION and Remark 3). When the reference is to a curve, TLCID has the following interpretation: GT.0:
-      T∞ is defined by a curve indexed by time consisting of (t, T∞(t)) data pairs. EQ.0: T∞ is a constant defined by the
-      value TMULT.'
+    desc: 'Load curve ID for T-infinity versus time, see *DEFINE_CURVE:
+
+      EQ.0: use constant multiplier value, TMULT.'
   - name: TMULT
     type: F
     width: 10
-    default: '0.'
-    desc: Environment temperature, T∞, curve multiplier.
+    position: 30
+    default: '1.0'
+    desc: Curve multiplier for T-infinity.
   - name: LOC
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: 'For a thick thermal shell, the convection will be applied to the surface identified by LOC. See parameter, THSHEL,
-      on the *CONTROL_SHELL keyword. EQ.-1: lower surface of thermal shell element EQ.0: middle surface of thermal shell element
-      EQ.1: upper surface of thermal shell element'
-remarks: 1. Film Temperature. A convection boundary condition is calculated using q̇′′ = h(Tsurface −T∞) where h is the heat
-  transfer coefficient, and Tsurface −T∞ is a temperature potential. If h is a function of temperature, h is evaluated at
-  the average or "film" temperature defined by Tfilm= (Tsurface + T∞) 2 . 2. Function Arguments for HLCID. If HLCID references
-  a *DEFINE_FUNC- TION, the convective heat transfer coefficient can be a function of the segment centroid coordinates, the
-  segment centroid velocity components, the segment centroid temperature, the environment temperature (T∞), and the solution
-  time, that is, "f(x, y, z, vx, vy, vz, temp, tinf, time)." 3. Function Arguments for Environment Temperature. If TLCID references
-  a DEFINE_FUNCTION, the environment temperature can be a function of the segment centroid coordinates, the segment centroid
-  velocity components, and the solution time, that is, "f(x, y, z, vx, vy, vz, time)." 4. Erosion. When convection is applied
-  to a segment set associated with solid elements that erode, the convection condition on a deleted segment will not by default
-  be transferred to newly exposed segments. It will instead cease to exist. By specifying a part set through the parameter
-  PSEROD, any such new segment, that is attached to an element in this part set, will inherit this boundary condition, using
-  the same data as prescribed for all original segments.
+    options:
+    - '0'
+    - '-1'
+    - '1'
+    desc: "LOC Application of surface for thermal shell elements, see paramter, TSHELL, in the *CONTROL_SHELL
+      input:: \nEQ.-1: lower surface of thermal shell element,\nEQ. 1: upper surface of thermal shell
+      element."
+remarks: 1. Film Temperature. A convection boundary condition is calculated using q̇′′ = h(Tsurface −T∞)
+  where h is the heat transfer coefficient, and Tsurface −T∞ is a temperature potential. If h is a function
+  of temperature, h is evaluated at the average or "film" temperature defined by Tfilm= (Tsurface + T∞)
+  2 . 2. Function Arguments for HLCID. If HLCID references a *DEFINE_FUNC- TION, the convective heat transfer
+  coefficient can be a function of the segment centroid coordinates, the segment centroid velocity components,
+  the segment centroid temperature, the environment temperature (T∞), and the solution time, that is,
+  "f(x, y, z, vx, vy, vz, temp, tinf, time)." 3. Function Arguments for Environment Temperature. If TLCID
+  references a DEFINE_FUNCTION, the environment temperature can be a function of the segment centroid
+  coordinates, the segment centroid velocity components, and the solution time, that is, "f(x, y, z, vx,
+  vy, vz, time)." 4. Erosion. When convection is applied to a segment set associated with solid elements
+  that erode, the convection condition on a deleted segment will not by default be transferred to newly
+  exposed segments. It will instead cease to exist. By specifying a part set through the parameter PSEROD,
+  any such new segment, that is attached to an element in this part set, will inherit this boundary condition,
+  using the same data as prescribed for all original segments.
 related:
 - '*BOUNDARY'
 - '*CONTROL_SHELL'
 - '*DEFINE_CURVE'
 - '*DEFINE_FUNC'
 - '*DEFINE_FUNCTION'
+- '*NODE'
 - '*SET_SEGMENT'
-notes: ''

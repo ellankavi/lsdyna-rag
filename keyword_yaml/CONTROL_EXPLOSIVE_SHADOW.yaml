@@ -1,33 +1,28 @@
 keyword: '*CONTROL_EXPLOSIVE_SHADOW'
 category: CONTROL
-pages:
-- 1268
-- 1270
-purpose: 'Compute detonation times for explosive elements for which there is no direct line of sight. If this command is not
-  included in the input, the lighting time for an explosive element is computed using the distance from the center of the
-  element to the nearest detonation point, Ld; the detonation velocity, D; and the lighting time for the detonator, td: tL=
-  td+ Ld D The detonation velocity for this option is taken from the element whose lighting time is computed and does not
-  account for the possibilities that the detonation wave may travel through other explosives with different detonation velocities
-  or that the line of sight may pass outside of the explosive material. If this command is present, the lighting time of each
-  explosive element is based on the shortest path through the explosive material from the associated detonation point(s) to
-  the explosive element. If inert obstacles exist within the explosive material, the lighting time will account for the extra
-  time required for the detonation wave to travel around the obstacles. The lighting times also automatically accounts for
-  variations in the detonation velocity if different explosives are used. The SET option requires input of a set ID of two-dimensional
-  shell elements or threedimensional solid elements for which explosive shadowing is active. If the SET option is not used,
-  Card 1 should be omitted and shadowing is active for all explosive elements. See also *INITIAL_DETONATION and *MAT_HIGH_EXPLOSIVE.'
+source: pydyna+manual
+purpose: 'Compute detonation times for explosive elements for which there is no direct line of sight.
+  If this command is not included in the input, the lighting time for an explosive element is computed
+  using the distance from the center of the element to the nearest detonation point, Ld; the detonation
+  velocity, D; and the lighting time for the detonator, td: tL= td+ Ld D The detonation velocity for this
+  option is taken from the element whose lighting time is computed and does not account for the possibilities
+  that the detonation wave may travel through other explosives with different detonation velocities or
+  that the line of sight may pass outside of the explosive material. If this command is present, the lighting
+  time of each explosive element is based on the shortest path through the explosive material from the
+  associated detonation point(s) to the explosive element. If inert obstacles exist within the explosive
+  material, the lighting time will account for the extra time required for the detonation wave to travel
+  around the obstacles. The lighting times also automatically accounts for variations in the detonation
+  velocity if different explosives are used. The SET option requires input of a set ID of two-dimensional
+  shell elements or threedimensional solid elements for which explosive shadowing is active. If the SET
+  option is not used, Card 1 should be omitted and shadowing is active for all explosive elements. See
+  also *INITIAL_DETONATION and *MAT_HIGH_EXPLOSIVE.'
 cards:
 - card: '1'
-  fields:
-  - name: SETID
-    type: I
-    width: 10
-    default: none
-    desc: Set ID of a *SET_SHELL or *SET_SOLID. If the SET option is active, the lighting times are computed for a set of
-      shells (*SET_- SHELL in two dimensions) or solids (*SET_SOLID in three dimensions).
+  fields: []
+remarks: ''
 related:
 - '*CONTROL'
 - '*INITIAL_DETONATION'
 - '*MAT_HIGH_EXPLOSIVE'
 - '*SET_SHELL'
 - '*SET_SOLID'
-notes: ''

@@ -1,8 +1,6 @@
 keyword: '*CESE_CONTROL_SOLVER'
 category: CESE
-pages:
-- 68
-- 69
+source: pydyna+manual
 purpose: Set general purpose control variables for the CESE compressible flow solver.
 cards:
 - card: '1'
@@ -10,51 +8,54 @@ cards:
   - name: ICESE
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: 'Sets the framework of the CESE solver. EQ.0: Fixed Eulerian EQ.100: Moving Mesh FSI EQ.200: Immersed boundary FSI'
+    options:
+    - '0'
+    - '100'
+    - '200'
+    desc: "Sets the framework of the CESE solver:   EQ.0: Fixed Eulerian\nEQ. 100: Moving Mesh FSI\n\tEQ.
+      200: Immersed boundary FSI."
   - name: IFLOW
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'Sets the compressible flow types: EQ.0: Viscous flows (laminar) EQ.1: Invisid flows'
+    options:
+    - '0'
+    - '1'
+    desc: "Sets the compressible flow types:\nEQ.0: Viscous flows (laminar) \nEQ.1: Inviscid flows\n."
   - name: IGEOM
     type: I
     width: 10
-    default: none
-    desc: 'Sets the geometric dimension: EQ.2: Two-dimensional (2D) problem EQ.3: Three-dimensional (3D) problem EQ.101: 2D
-      axisymmetric'
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '2'
+    - '3'
+    - '101'
+    desc: "Set the geometric dimension:\n    EQ.0:   2D or 3D, it will be decided by the mesh & and the
+      given boundary conditions.\n    EQ.2:   two dimension (2D) problem\n    EQ.3:   three dimension
+      (3D) problem\nEQ.101  2D axis-symmetric\n."
   - name: IFRAME
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: 'Choose the frame of reference: EQ.0: Usual non-moving reference frame (default). EQ.1000: Non-inertial rotating
-      reference frame.'
-  - name: MIXID
-    type: I
-    width: 10
-    default: none
-    desc: Chemistry model ID that defines the chemical species to include in the mixing model (see *CHEMISTRY_MODEL). The
-      species information is given through the model's card specifying the Chemkin-compatible input.
-  - name: IDC
-    type: F
-    width: 10
-    default: '0.25'
-    desc: Contact interaction detection coefficient (for FSI and conjugate heat transfer problems).
-  - name: ISNAN
-    type: I
-    width: 10
-    default: '0'
-    desc: 'Flag to check for a NaN in the CESE solver solution arrays at the completion of each time step. This option can
-      be useful for debugging purposes. There is a cost overhead when this option is active. EQ.0: No checking, EQ.1: Checking
-      is active.'
-remarks: 1. If the user wants to use the 2D (IGEOM = 2) or 2D axisymmetric (IGEOM = 101) solver, the mesh should only be distributed
-  in the x-y plane with the boundary conditions given only at the x-y domain boundaries. Otherwise, a warning message will
-  be given and the 3D solver will be triggered instead. 2. The 2D axisymmetric case will work only if the 2D mesh and corresponding
-  boundary conditions are properly defined, with the x and y coordinates corresponding to the radial and axial directions
-  respectively. 3. IDC is the same type of variable that is input on the *ICFD_CONTROL_FSI card. For an explanation, see Remark
-  1 for the *ICFD_CONTROL_FSI card.
+    options:
+    - '0'
+    - '1000'
+    desc: "Choose the frame of reference: \n EQ.0: Usual non-moving reference frame (default) \n EQ.1000:
+      Non-inertial rotating reference frame."
+remarks: 1. If the user wants to use the 2D (IGEOM = 2) or 2D axisymmetric (IGEOM = 101) solver, the mesh
+  should only be distributed in the x-y plane with the boundary conditions given only at the x-y domain
+  boundaries. Otherwise, a warning message will be given and the 3D solver will be triggered instead.
+  2. The 2D axisymmetric case will work only if the 2D mesh and corresponding boundary conditions are
+  properly defined, with the x and y coordinates corresponding to the radial and axial directions respectively.
+  3. IDC is the same type of variable that is input on the *ICFD_CONTROL_FSI card. For an explanation,
+  see Remark 1 for the *ICFD_CONTROL_FSI card.
 related:
 - '*CESE'
 - '*CHEMISTRY_MODEL'
 - '*ICFD_CONTROL_FSI'
-notes: ''

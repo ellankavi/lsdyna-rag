@@ -1,27 +1,32 @@
 keyword: '*CONTROL_MPP_CONTACT_GROUPABLE'
 category: CONTROL
-pages:
-- 1529
-- 1529
-purpose: Allow for global specification that the GROUPABLE algorithm should be enabled/disabled for contacts when running
-  MPP.
+source: pydyna+manual
+purpose: Allow for global specification that the GROUPABLE algorithm should be enabled/disabled for contacts
+  when running MPP.
 cards:
 - card: '1'
   fields:
   - name: GRP
     type: I
     width: 10
-    default: none
-    desc: 'The sum of these available options (in any combination that makes sense): 1: Turn on GROUPABLE for all non-tied
-      contacts 2: Turn on GROUPABLE for all tied contacts 4: Turn off GROUPABLE for all non-tied contacts 8: Turn off GROUPABLE
-      for all tied contacts'
-remarks: The GROUPABLE algorithm is an alternate MPP communication algorithm for various single surface (including AUTOMATIC_GENERAL),
-  nodes_to_surface, surface_to_surface, ERODING, and option SOFT = 2 contacts. This groupable algorithm does not support all
-  contact options, including MORTA R, and is still under development. It can be significantly faster and scale better than
-  the normal algorithm when there are more than two or three applicable contact types defined in the model. Its intent is
-  to speed up the contact processing but not to change the behavior of the contact. This keyword will override any setting
-  of the GRPABLE parameter on the *CONTACT_..._MPP card, and is intended as a way to quickly experiment with this feature.
-  The equivalent pfile option is "contact { groupable GRP }" where GRP is an integer as described above.
+    position: 0
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '4'
+    - '8'
+    desc: "The sum of these available options (in any combination that makes sense):\n\t1: Turn on GROUPABLE
+      for all non-tied contacts\n\t2: Turn on GROUPABLE for all tied contacts\n\t4: Turn off GROUPABLE
+      for all non-tied contacts\n\t8: Turn off GROUPABLE for all tied contacts."
+remarks: The GROUPABLE algorithm is an alternate MPP communication algorithm for various single surface
+  (including AUTOMATIC_GENERAL), nodes_to_surface, surface_to_surface, ERODING, and option SOFT = 2 contacts.
+  This groupable algorithm does not support all contact options, including MORTA R, and is still under
+  development. It can be significantly faster and scale better than the normal algorithm when there are
+  more than two or three applicable contact types defined in the model. Its intent is to speed up the
+  contact processing but not to change the behavior of the contact. This keyword will override any setting
+  of the GRPABLE parameter on the *CONTACT_..._MPP card, and is intended as a way to quickly experiment
+  with this feature. The equivalent pfile option is "contact { groupable GRP }" where GRP is an integer
+  as described above.
 related:
 - '*CONTACT'
-notes: ''

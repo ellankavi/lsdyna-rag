@@ -1,47 +1,59 @@
 keyword: '*INTERFACE_COMPENSATION_3D_ACCELERATOR'
 category: INTERFACE
-pages:
-- 2718
-- 2744
-purpose: 'The springback compensation module is implemented to automatically modify the rigid tools to compensate for the
-  springback deviations. Since springback compensation is not a linear problem, an iterative approach is proposed that usually
-  requires two to three iterations to bring the deviation below the tolerance. To use this module, the user needs to provide
-  the following information: a) the target, which is the deformed part with the original unmodified tool; b) the current tool
-  file at its home or final position; c) the part shape formed with the current tool; d) the part shape after springback with
-  the current tool; and e) a bridging file from the previous compensation, (for the first compensation the target file is
-  used, then a file named disp.tmp is generated and will be used for the next iteration). To make the inclusion order-independent,
-  five keywords are used to include the files mentioned above: a) *INCLUDE_COMPENSATION_DESIRED_BLANK_SHAPE b) *INCLUDE_COMPENSATION_CURRENT_TOOLS
-  c) *INCLUDE_COMPENSATION_BLANK_BEFORE_SPRINGBACK d) *INCLUDE_COMPENSATION_AFTER_SPRINGBACK e) *INCLUDE_COMPENSATION_COMPENSATED_SHAPE
-  Depending on the die set-up, different kinds of compensation are required. For example, sometimes the binder is not allowed
-  to be modified. To meet this need, various compensation methods are available. The most commonly used methods are 6, 7,
-  and 8. Linear and non-linear methods are also available to modify the tool surface outside the blank outline. The applications
-  for this card include: (1) calculating the deviation of the stamped part from its intended design and automatically compensating
-  the tool to minimize the deviation; (2) mapping the existing trim curve to the modified tool; and (3) automatically detecting
-  undercut. This keyword requires the double precision version of LS-DYNA. Note that the current methods sometimes fail to
-  eliminate undercut.'
+source: pydyna+manual
+purpose: 'The springback compensation module is implemented to automatically modify the rigid tools to
+  compensate for the springback deviations. Since springback compensation is not a linear problem, an
+  iterative approach is proposed that usually requires two to three iterations to bring the deviation
+  below the tolerance. To use this module, the user needs to provide the following information: a) the
+  target, which is the deformed part with the original unmodified tool; b) the current tool file at its
+  home or final position; c) the part shape formed with the current tool; d) the part shape after springback
+  with the current tool; and e) a bridging file from the previous compensation, (for the first compensation
+  the target file is used, then a file named disp.tmp is generated and will be used for the next iteration).
+  To make the inclusion order-independent, five keywords are used to include the files mentioned above:
+  a) *INCLUDE_COMPENSATION_DESIRED_BLANK_SHAPE b) *INCLUDE_COMPENSATION_CURRENT_TOOLS c) *INCLUDE_COMPENSATION_BLANK_BEFORE_SPRINGBACK
+  d) *INCLUDE_COMPENSATION_AFTER_SPRINGBACK e) *INCLUDE_COMPENSATION_COMPENSATED_SHAPE Depending on the
+  die set-up, different kinds of compensation are required. For example, sometimes the binder is not allowed
+  to be modified. To meet this need, various compensation methods are available. The most commonly used
+  methods are 6, 7, and 8. Linear and non-linear methods are also available to modify the tool surface
+  outside the blank outline. The applications for this card include: (1) calculating the deviation of
+  the stamped part from its intended design and automatically compensating the tool to minimize the deviation;
+  (2) mapping the existing trim curve to the modified tool; and (3) automatically detecting undercut.
+  This keyword requires the double precision version of LS-DYNA. Note that the current methods sometimes
+  fail to eliminate undercut.'
 cards:
-- card: 1b
+- card: '1'
   fields:
   - name: ISTEPS
     type: I
     width: 10
+    position: 0
     default: '0'
+    desc: Steps in accelerated compensation procedure, see Remarks.
   - name: TOLX
     type: F
     width: 10
+    position: 10
     default: '0.5'
+    desc: Part deviation tolerance between current blank and target blank shape in global x-direction.
   - name: TOLY
     type: F
     width: 10
+    position: 20
     default: '0.5'
+    desc: "Part deviation tolerance between current blank and target blank\tshape in global y-direction."
   - name: TOLZ
     type: F
     width: 10
+    position: 30
     default: '0.5'
+    desc: "Part deviation tolerance between current blank and target blank\tshape in global z-direction."
   - name: OPTION
     type: I
     width: 10
+    position: 40
     default: '1'
+    desc: Compensation acceleration method. Currently available only for method 1..
+remarks: ''
 related:
 - '*CONTROL_IMPLICIT_FORMING'
 - '*DEFINE_CURVE_TRIM_3D'
@@ -79,4 +91,3 @@ related:
 - '*PART_MOVE'
 - '*SET_NODE_LIST_SMOOTH'
 - '*SET_PART_LIST'
-notes: ''

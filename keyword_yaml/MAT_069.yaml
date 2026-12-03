@@ -1,97 +1,166 @@
 keyword: '*MAT_069'
 category: MAT
-pages:
-- 534
-- 538
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
-    desc: Mass density; see also volume on *SECTION_BEAM definition.
+    position: 10
+    default: none
+    desc: Mass density, see also volume on *SECTION_BEAM definition.
   - name: ST
     type: F
     width: 10
-    desc: St, piston stroke. St must equal or exceed the length of the beam element; see Figure M69-1 below. D d, piston diameter
-      R R, default orifice radius H h, orifice controller position
+    position: 20
+    default: none
+    desc: Piston stroke. St must equal or exceed the length of the beam element.
   - name: D
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Piston diameter.
   - name: R
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Default orifice radius.
   - name: H
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Orifice controller position.
   - name: K
     type: F
     width: 10
+    position: 60
+    default: none
+    desc: 'Damping constant.
+
+      LT.0.0: |K| is the load curve number ID, see *DEFINE_CURVE, defining the damping coefficient as
+      a function of the absolute value of the relative velocity.'
   - name: C
     type: F
     width: 10
+    position: 70
+    default: none
+    desc: Discharge coefficient.
 - card: '2'
   fields:
   - name: C3
     type: F
     width: 10
-    desc: Coefficient for fluid inertia term
+    position: 0
+    default: none
+    desc: Coefficient for fluid inertia term.
   - name: STF
     type: F
     width: 10
-    desc: k, stiffness coefficient if piston bottoms out
+    position: 10
+    default: none
+    desc: k, stiffness coefficient if piston bottoms out.
   - name: RHOF
     type: F
     width: 10
-    desc: ρfluid, fluid density
+    position: 20
+    default: none
+    desc: Fluid density.
   - name: C1
     type: F
     width: 10
-    desc: C1, coefficient for linear velocity term
+    position: 30
+    default: none
+    desc: C1, coefficient for linear velocity term.
   - name: C2
     type: F
     width: 10
-    desc: C2, coefficient for quadratic velocity term
+    position: 40
+    default: none
+    desc: C2, coefficient for quadratic velocity term.
   - name: LCIDF
-    type: F
+    type: F/I
     width: 10
-    desc: Load curve number ID defining force as a function of piston displacement, s, that is, term f(s+ s0). Compressive
-      behavior is defined in the positive quadrant of the force displacement curve. Displacements falling outside of the defined
-      force displacement curve are extrapolated. Care must be taken to ensure that extrapolated values are reasonable.
+    position: 50
+    default: '0'
+    desc: Load curve number ID defining force versus piston displacement. Compressive behavior is defined
+      in the positive quadrant of the force displacement curve. Displacements falling outside of the defined
+      force displacement curve are extrapolated. Care must be taken to ensure that extrapolated values
+      are reasonable.
+    link: '*DEFINE_CURVE'
   - name: LCIDD
-    type: F
+    type: F/I
     width: 10
-    desc: Load curve number ID defining damping coefficient as a function of piston displacement, s, that is, g(s+ s0). Displacements
-      falling outside the defined curve are extrapolated. Care must be taken to ensure that extrapolated values are reasonable.
+    position: 60
+    default: '0'
+    desc: Load curve number ID defining damping coefficient versus piston displacement. Displacements
+      falling outside the defined curve are extrapolated. Care must be taken to ensure that extrapolated
+      values are reasonable.
+    link: '*DEFINE_CURVE'
   - name: S0
     type: F
     width: 10
-    desc: Initial displacement, s0; typically set to zero. A positive displacement corresponds to compressive behavior. Orifice
-      Cards. Include one card per orifice. Read in up to 15 orifice locations. The next keyword ("*") card terminates this
-      input. On the first card below the optional input parameters SF and DF may be specified. Cards
-remarks: As the damper moves, the fluid flows through the open orifices to provide the necessary damping resistance. While
-  moving as shown in Figure M69-1, the piston gradually blocks off and effectively closes the orifices. The number of orifices
-  and the size of their opening control the damper resistance and performance. The damping force is computed from, F= SF ×
-  ⎩{⎨ {⎧ KApVp ⎩{⎨ {⎧C1 A0 t+ C2∣Vp∣ρfluid ⎣ ⎢⎡( Ap CA0 t) 2 −1 ⎦ ⎥⎤ ⎭}⎬ }⎫ −f(s+ s0) + Vpg(s+ s0) ⎭}⎬ }⎫ , where K is a user
-  defined constant or a tabulated function of the absolute value of the relative velocity, Vp is the piston velocity, C is
-  the discharge coefficient, Ap is the piston area, A0 t is the total open areas of orifices at time t, ρfluid is the fluid
-  density, C1 is the coefficient for the linear term, and C2 is the coefficient for the quadratic term. In the implementation,
-  the orifices are assumed to be circular with partial covering by the orifice controller. As the piston closes, the closure
-  of the orifice is gradual. This gradual closure is properly taken into account to insure a smooth response. If the piston
-  stroke is exceeded, the stiffness value, k, limits further movement, meaning if the damper bottoms out in tension or compression
-  the damper forces are calculated by replacing the damper by a bottoming out spring and damper, k and c, respectively. The
-  piston stroke must exceed the initial length of the beam element. The time step calculation is based in part on the stiffness
-  value of the bottoming out spring. A typical DISPLACEMENT F O R C E Force increases as orifice is gradually covered. Last
-  orifice closes. Figure M69-2. Force as a function of displacement as orifices are covered at a constant relative velocity.
-  Only the linear velocity term is active. force as a function of displacement curve at constant relative velocity is shown
-  in Figure M69-2. The factor, SF, which scales the force defaults to 1.0 and is analogous to the adjusting ring on the damper.
+    position: 70
+    default: none
+    desc: Initial displacement s0 , typically set to zero. A positive displacement corresponds to compressive
+      behavior.
+- card: '3'
+  fields:
+  - name: ORFLOC
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Orifice location of i'th orifice relative to the fixed end.
+  - name: ORFRAD
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Orifice radius of i'th orifice, if zero the default radius is used.
+  - name: SF
+    type: F
+    width: 10
+    position: 20
+    default: '1.0'
+    desc: Scale factor on calculated force. (default = 1.0).
+  - name: DC
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Linear viscous damping coefficient used after damper bottoms out either in tension or compression.
+remarks: As the damper moves, the fluid flows through the open orifices to provide the necessary damping
+  resistance. While moving as shown in Figure M69-1, the piston gradually blocks off and effectively closes
+  the orifices. The number of orifices and the size of their opening control the damper resistance and
+  performance. The damping force is computed from, F= SF × ⎩{⎨ {⎧ KApVp ⎩{⎨ {⎧C1 A0 t+ C2∣Vp∣ρfluid ⎣
+  ⎢⎡( Ap CA0 t) 2 −1 ⎦ ⎥⎤ ⎭}⎬ }⎫ −f(s+ s0) + Vpg(s+ s0) ⎭}⎬ }⎫ , where K is a user defined constant or
+  a tabulated function of the absolute value of the relative velocity, Vp is the piston velocity, C is
+  the discharge coefficient, Ap is the piston area, A0 t is the total open areas of orifices at time t,
+  ρfluid is the fluid density, C1 is the coefficient for the linear term, and C2 is the coefficient for
+  the quadratic term. In the implementation, the orifices are assumed to be circular with partial covering
+  by the orifice controller. As the piston closes, the closure of the orifice is gradual. This gradual
+  closure is properly taken into account to insure a smooth response. If the piston stroke is exceeded,
+  the stiffness value, k, limits further movement, meaning if the damper bottoms out in tension or compression
+  the damper forces are calculated by replacing the damper by a bottoming out spring and damper, k and
+  c, respectively. The piston stroke must exceed the initial length of the beam element. The time step
+  calculation is based in part on the stiffness value of the bottoming out spring. A typical DISPLACEMENT
+  F O R C E Force increases as orifice is gradually covered. Last orifice closes. Figure M69-2. Force
+  as a function of displacement as orifices are covered at a constant relative velocity. Only the linear
+  velocity term is active. force as a function of displacement curve at constant relative velocity is
+  shown in Figure M69-2. The factor, SF, which scales the force defaults to 1.0 and is analogous to the
+  adjusting ring on the damper.
 related:
 - '*DEFINE_CURVE'
 - '*PART'
 - '*SECTION_BEAM'
-notes: ''

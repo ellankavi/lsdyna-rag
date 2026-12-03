@@ -1,85 +1,87 @@
 keyword: '*ELEMENT_INERTIA'
 category: ELEMENT
-pages:
-- 2269
-- 2270
-purpose: Define a lumped inertia and, optionally, a lumped mass. This inertia/mass may be located at a nodal point or may
-  be offset from a nodal point. The nodal point can belong to either a deformable body or a rigid body.
+source: pydyna+manual
+purpose: Define a lumped inertia and, optionally, a lumped mass. This inertia/mass may be located at a
+  nodal point or may be offset from a nodal point. The nodal point can belong to either a deformable body
+  or a rigid body.
 cards:
 - card: '1'
   fields:
   - name: EID
     type: I
     width: 8
+    position: 0
     default: none
     desc: Element ID. A unique number must be used.
   - name: NID
     type: I
     width: 8
-    default: none global
-    desc: Node ID. Node to which the mass and inertia is assigned.
+    position: 8
+    default: none
+    desc: Node ID. Node to which the mass is assigned.
+    link: '*NODE'
   - name: CSID
     type: I
-    width: 16
-    desc: 'Coordinate system ID EQ.0: Components of the inertia tensor are input with orientation in the global coordinate
-      system. GE.1: Principal moments of inertias are input with orientation of the principal axes defined by coordinate system
-      CSID. See *DEFINE_COORDINATE_OPTION. See Remarks.'
+    width: 8
+    position: 16
+    default: none
+    desc: 'Coordinate set ID.
+
+      EQ.0: global inertia tensor,
+
+      EQ.1: principal moments of inertias with orientation vectors defined by coordinate set, CSID.  See
+      *DEFINE_COORDINATE_SYSTEM and *DEFINE_COORDINATE_VECTOR.'
+    link: '*DEFINE_COORDINATE_SYSTEM'
 - card: '2'
   fields:
   - name: IXX
     type: F
-    width: 8
+    width: 10
+    position: 0
     default: '0.0'
-    desc: xx component of inertia tensor.
+    desc: XX component of inertia tensor.
   - name: IXY
     type: F
-    width: 8
+    width: 10
+    position: 10
     default: '0.0'
-    desc: xy component of inertia tensor.
+    desc: XY component of inertia tensor.
   - name: IXZ
     type: F
-    width: 16
+    width: 10
+    position: 20
     default: '0.0'
-    desc: xz component of inertia tensor.
+    desc: XZ component of inertia tensor.
   - name: IYY
     type: F
-    width: 16
+    width: 10
+    position: 30
     default: '0.0'
-    desc: yy component of inertia tensor.
+    desc: YY component of inertia tensor.
   - name: IYZ
     type: F
-    width: 16
+    width: 10
+    position: 40
     default: '0.0'
-    desc: yz component of inertia tensor.
+    desc: YZ component of inertia tensor.
   - name: IZZ
     type: F
-    width: 8
+    width: 10
+    position: 50
     default: '0.0'
-    desc: zz component of inertia tensor.
+    desc: ZZ component of inertia tensor.
   - name: MASS
     type: F
-    width: 8
+    width: 10
+    position: 60
     default: '0.0'
-    desc: Lumped mass (optional). X-OFF x-offset from nodal point. Y-OFF y-offset from nodal point. Z-OFF z-offset from nodal
-      point.
-- card: '3'
-  fields:
-  - name: X-OFF
-    type: F
-    width: 8
-    default: '0.'
-  - name: Y-OFF
-    type: F
-    width: 8
-    default: '0.'
-  - name: Z-OFF
-    type: F
-    width: 16
-    default: '0.'
-remarks: If CSID is defined, then IXY, IXZ and IYZ are set to zero. The nodal inertia tensor must be positive definite, that
-  is, its determinant must be greater than zero, since its inverse is required. This check is done after the nodal inertia
-  is added to the defined inertia tensor.
+    desc: Lumped mass.
+remarks: If CSID is defined, then IXY, IXZ and IYZ are set to zero. The nodal inertia tensor must be positive
+  definite, that is, its determinant must be greater than zero, since its inverse is required. This check
+  is done after the nodal inertia is added to the defined inertia tensor.
 related:
 - '*DEFINE_COORDINATE_OPTION'
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_COORDINATE_VECTOR'
 - '*ELEMENT'
-notes: ''
+- '*NODE'

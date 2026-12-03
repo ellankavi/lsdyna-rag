@@ -1,66 +1,98 @@
 keyword: '*ELEMENT_SEATBELT_ACCELEROMETER'
 category: ELEMENT
-pages:
-- 2298
-- 2299
-purpose: This keyword command defines an accelerometer. Contrary to the keyword name, an accelerometer need not be associated
-  with a seat belt. The accelerometer is fixed to a rigid body containing the three nodes defined below. An accelerometer
-  will exhibit considerably less numerical noise than a deformable node, thereby reporting more meaningful data to the user.
-  Whenever computed accelerations are compared to experimental data, or whenever computed accelerations are compared between
-  different runs, this feature is essential.
+source: pydyna+manual
+purpose: This keyword command defines an accelerometer. Contrary to the keyword name, an accelerometer
+  need not be associated with a seat belt. The accelerometer is fixed to a rigid body containing the three
+  nodes defined below. An accelerometer will exhibit considerably less numerical noise than a deformable
+  node, thereby reporting more meaningful data to the user. Whenever computed accelerations are compared
+  to experimental data, or whenever computed accelerations are compared between different runs, this feature
+  is essential.
 cards:
 - card: '1'
   fields:
   - name: SBACID
     type: I
-    width: 8
-    default: none
-    desc: Accelerometer ID. A unique number must be used.
+    width: 10
+    position: 0
+    default: '0'
+    desc: Accelerometer ID. A unique number has to be used.
   - name: NID1
     type: I
-    width: 8
-    default: none
+    width: 10
+    position: 10
+    default: '0'
     desc: Node 1 ID
+    link: '*NODE'
   - name: NID2
     type: I
-    width: 8
-    default: none
+    width: 10
+    position: 20
+    default: '0'
     desc: Node 2 ID
+    link: '*NODE'
   - name: NID3
     type: I
-    width: 8
-    default: none
+    width: 10
+    position: 30
+    default: '0'
     desc: Node 3 ID
+    link: '*NODE'
   - name: IGRAV
     type: I
-    width: 8
+    width: 10
+    position: 40
     default: '0'
-    desc: 'Gravitational accelerations due to body force loads: EQ.-6: z and x components removed from acceleration output
-      EQ.-5: y and z components removed from acceleration output EQ.-4: x and y components removed from acceleration output
-      EQ.-3: z component removed from acceleration output EQ.-2: y component removed from acceleration output EQ.-1: x component
-      removed from acceleration output EQ.0: all components included in acceleration output EQ.1: all components removed from
-      acceleration output GT.1: IGRAV is a curve ID defining the gravitation-flag versus time. The ordinate values, representing
-      the gravitationflag, can be -6, -5, -4, -3, -2, -1, 0 or 1, as described above.'
+    options:
+    - '0'
+    - '-6'
+    - '-5'
+    - '-5'
+    - '-3'
+    - '-1'
+    - '1'
+    desc: 'Gravitational accelerations due to body force loads.
+
+      EQ.-6:  Z and X components removed from acceleration output
+
+      EQ.-5   Y and Z components removed from acceleration output
+
+      EQ.-4:  X and Y components removed from acceleration output
+
+      EQ.-3:  Z component removed from acceleration output
+
+      EQ.-2:  Y component removed from acceleration output
+
+      EQ.-1:  X component removed from acceleration output
+
+      EQ. 0:  all components included in acceleration output
+
+      EQ. 1:  all components removed from acceleration output.'
   - name: INTOPT
     type: I
-    width: 8
+    width: 10
+    position: 50
     default: '0'
-    desc: 'Integration option. If the accelerometer undergoes rigid body translation without rotation, this option has no
-      effect; however, if rotation occurs, INTOPT affects how translational velocities (and displacements) are calculated.
-      Note that the acceleration values written to the nodout file are unaffected by INTOPT. EQ.0: velocities are integrated
-      from the global accelerations and transformed into the local system of the accelerometer. EQ.1: velocities are integrated
-      directly from the local accelerations of the accelerometer.'
+    options:
+    - '0'
+    - '1'
+    desc: "Integration option. If the accelerometer undergoes rigid body translation without rotation
+      this option has no effect; however, if rotation occurs, option 1 may provide better agreement with
+      the output of the accelerometer. \nEQ.0: velocities are integrated from the global accelerations
+      and transfromed into the local system of the accelerometer \nEQ.1: velocities are integrated directly
+      from the local accelerations of the accelerometer."
   - name: MASS
     type: F
-    width: 8
-    default: '0.'
-    desc: Optional added mass for accelerometer. This mass is equally distributed to nodal points NID1, NID2, and NID3. This
-      option avoids the need to use the *ELEMENT_MASS keyword input if additional mass is required.
-remarks: 'The presence of the accelerometer means that the accelerations and velocities of node 1 will be output to all output
-  files in local instead of global coordinates. The local coordinate system is defined by the three nodes as follows: 1. local
-  x from node 1 to node 2, 2. local z perpendicular to the plane containing nodes 1, 2, and 3 (z= x× a), where a is from node
-  1 to node 3, 3. local y= z× x. The three nodes should all be part of the same rigid body. The local axis then rotates with
-  the body.'
+    width: 10
+    position: 60
+    default: none
+    desc: Optional added mass for accelerometer. This mass is equally distributed to nodal points NID1,
+      NID2, and NID3.  This option avoids the need to use the *ELEMENT_MASS keyword input if additional
+      mass is required.
+remarks: 'The presence of the accelerometer means that the accelerations and velocities of node 1 will
+  be output to all output files in local instead of global coordinates. The local coordinate system is
+  defined by the three nodes as follows: 1. local x from node 1 to node 2, 2. local z perpendicular to
+  the plane containing nodes 1, 2, and 3 (z= x× a), where a is from node 1 to node 3, 3. local y= z× x.
+  The three nodes should all be part of the same rigid body. The local axis then rotates with the body.'
 related:
 - '*ELEMENT_MASS'
-notes: ''
+- '*NODE'

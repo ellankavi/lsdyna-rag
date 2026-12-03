@@ -1,161 +1,215 @@
 keyword: '*DEFINE_BOX_ADAPTIVE_LOCAL'
 category: DEFINE
-pages:
-- 1864
-- 1870
-purpose: Define a box-shaped volume enclosing (1) the shells where the h-adaptive level is to be specified, or (2) the solids
-  where the tetrahedral r-adaptive mesh size is to be specified. If the midpoint of the element falls within the box, the
-  h-adaptive level is reset. The box can translate. It is also possible to define a fission box followed by a fusion box,
-  in which case the mesh can refine when deformed and coarsen when flattened. Shells falling outside of this volume use the
-  value, MAXLVL, on the *CONTROL_ADAPTIVE control cards. A related keyword is *DEFINE_CURVE_BOX_- ADAPTIVITY. An alternative
-  command in the case of shell h-adaptivity is *DEFINE_- BOX_NODES_ADAPTIVE.
+source: pydyna+manual
+purpose: Define a box-shaped volume enclosing (1) the shells where the h-adaptive level is to be specified,
+  or (2) the solids where the tetrahedral r-adaptive mesh size is to be specified. If the midpoint of
+  the element falls within the box, the h-adaptive level is reset. The box can translate. It is also possible
+  to define a fission box followed by a fusion box, in which case the mesh can refine when deformed and
+  coarsen when flattened. Shells falling outside of this volume use the value, MAXLVL, on the *CONTROL_ADAPTIVE
+  control cards. A related keyword is *DEFINE_CURVE_BOX_- ADAPTIVITY. An alternative command in the case
+  of shell h-adaptivity is *DEFINE_- BOX_NODES_ADAPTIVE.
 cards:
 - card: '1'
   fields:
   - name: BOXID
     type: I
     width: 10
+    position: 0
     default: none
     desc: Box ID. Define unique numbers.
   - name: XMN
     type: F
     width: 10
+    position: 10
     default: '0.0'
-    desc: Minimum x-coordinate. Define in the local coordinate system if the option LOCAL is active.
+    desc: Minimum x-coordinate.
   - name: XMX
     type: F
     width: 10
+    position: 20
     default: '0.0'
-    desc: Maximum x-coordinate. Define in the local coordinate system if the option LOCAL is active.
+    desc: Maximum x-coordinate.
   - name: YMN
     type: F
     width: 10
+    position: 30
     default: '0.0'
-    desc: Minimum y-coordinate. Define in the local coordinate system if the option LOCAL is active.
+    desc: Minimum y-coordinate.
   - name: YMX
     type: F
     width: 10
+    position: 40
     default: '0.0'
-    desc: Maximum y-coordinate. Define in the local coordinate system if the option LOCAL is active.
+    desc: Maximum y-coordinate.
   - name: ZMN
     type: F
     width: 10
+    position: 50
     default: '0.0'
-    desc: Minimum z-coordinate. Define in the local coordinate system if the option LOCAL is active.
+    desc: Minimum z-coordinate.
   - name: ZMX
     type: F
     width: 10
+    position: 60
     default: '0.0'
-    desc: Maximum z-coordinate. Define in the local coordinate system if the option LOCAL is active.
+    desc: Maximum z-coordinate.
 - card: '2'
   fields:
   - name: PID
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: 'Deformable part ID. EQ.0: all active elements within box are considered.'
+    desc: Part ID. If zero, all active elements within box are considered.
+    link: '*PART'
   - name: LEVEL
     type: I
     width: 10
+    position: 10
     default: '1'
-    desc: 'Maximum number of refinement levels for elements that are contained in the box. Values of 1, 2, 3, 4, ... allow
-      for a maximum of 1, 4, 16, 64, ... elements, respectively, to be created for each original element. LIDX/NDID Load curve
-      ID / Node ID (see Remark 1). GT.0: load curve ID. Define adaptive box movement (displacement as a function of time)
-      in global X-axis. LT.0: absolute value is a node ID, whose translation will be followed by the moving adaptive box.
-      The node ID can be on a moving rigid body. EQ.0: no movement'
+    desc: Maximum number of refinement levels for elements that are contained in the box. Values of 1,
+      2, 3, 4,... allow a maximum of 1, 4, 16, 64, ...  elements, respectively, to be created for each
+      original element.
   - name: LIDX/NDID
     type: I
     width: 10
+    position: 20
     default: '0'
+    desc: 'Load curve ID/Node ID.
+
+      GT.0: load curve ID. Define adaptive box movement (displacement
+
+      vs. time) in global X axis.
+
+      LT.0: absolute value is a node ID, whose movement will be
+
+      followed by the moving adaptive box. The node ID can be
+
+      on a moving rigid body.
+
+      EQ.0: no movement.'
+    link: '*DEFINE_CURVE'
   - name: LIDY
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: 'Load curve ID (see Remark 1). GT.0: load curve ID. Define adaptive box movement (displacement as a function of
-      time) in global Y-axis. EQ.0: no movement'
+    desc: 'Load curve ID.
+
+      GT.0: load curve ID. Define adaptive box movement (displacement
+
+      vs. time) in global Y axis.
+
+      EQ.0: no movement.'
+    link: '*DEFINE_CURVE'
   - name: LIDZ
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: 'Load curve ID (see Remark 1). GT.0: load curve ID. Define adaptive box movement (displacement as a function of
-      time) in global Z-axis. EQ.0: no movement'
+    desc: 'Load curve ID.
+
+      GT.0: load curve ID. Define adaptive box movement (displacement
+
+      vs. time) in global Y axis.
+
+      EQ.0: no movement.'
+    link: '*DEFINE_CURVE'
   - name: BRMIN
     type: F
     width: 10
+    position: 50
     default: '0.0'
-    desc: Minimum mesh size in 3D tetrahedron adaptivity
+    desc: Minimum mesh size in 3D tetrahedron adaptivity.
   - name: BRMAX
     type: F
     width: 10
+    position: 60
     default: '0.0'
-    desc: Maximum mesh size in 3D tetrahedron adaptivity
+    desc: Maximum mesh size in 3D tetrahedron adaptivity.
 - card: '3'
   fields:
   - name: XX
     type: F
     width: 10
-    default: '0.0'
-    desc: X-coordinate on local x-axis. Origin lies at (0,0,0). Define if the LOCAL option is active.
+    position: 0
+    default: '0'
+    desc: X-coordinate on local x-axis.  Origin lies at (0,0,0).  Define if the LOCAL option is active
   - name: YX
     type: F
     width: 10
+    position: 10
     default: '0.0'
-    desc: Y-coordinate on local x-axis. Define if the LOCAL option is active.
+    desc: Y-coordinate on local x-axis.  Define if the LOCAL option is active..
   - name: ZX
     type: F
     width: 10
+    position: 20
     default: '0.0'
-    desc: Z-coordinate on local x-axis. Define if the LOCAL option is active.
+    desc: Z-coordinate on local x-axis.  Define if the LOCAL option is active.
   - name: XV
     type: F
     width: 10
+    position: 30
     default: '0.0'
-    desc: X-coordinate of local xy-plane vector. Define if the LOCAL option is active.
+    desc: X-coordinate of local x-y vector.  Define if the LOCAL option is active
   - name: YV
     type: F
     width: 10
+    position: 40
     default: '0.0'
-    desc: Y-coordinate of local xy-plane vector. Define if the LOCAL option is active.
+    desc: Y-coordinate of local x-y vector.  Define if the LOCAL option is active.
   - name: ZV
     type: F
     width: 10
+    position: 50
     default: '0.0'
-    desc: Z-coordinate of local xy -plane vector. Define if the LOCAL option is active.
+    desc: Z-coordinate of local x-y vector.  Define if the LOCAL option is active..
 - card: '4'
   fields:
   - name: CX
     type: F
     width: 10
+    position: 0
     default: '0.0'
-    desc: X-global coordinate of offset vector to origin of local system. Define if the LOCAL option is active.
+    desc: X-global coordinate of offset vector to origin of local system.  Define if the LOCAL option
+      is active.
   - name: CY
     type: F
     width: 10
+    position: 10
     default: '0.0'
-    desc: Y-global coordinate of offset vector to origin of local system. Define if the LOCAL option is active.
+    desc: Y-global coordinate of offset vector to origin of local system.  Define if the LOCAL option
+      is active.
   - name: CZ
     type: F
     width: 10
+    position: 20
     default: '0.0'
-    desc: Z-global coordinate of offset vector to origin of local system. Define if the LOCAL option is active.
-remarks: '1. Moving Box. The moving adaptive box is very useful and efficient in situations where deformations happens locally,
-  such as roller hemming and incremental forming simulations. With the moving box feature, elements entering one box can be
-  refined and fused together when they enter another box. Mesh fission outside of the moving box envelope is controlled by
-  MAXLVL and other parameters under *CONTROL_ADAPTIVE. The fusion controls (NCFREQ, IADPCL) can be defined using *CONTROL_ADAPTIVE.
-  Currently, only IADPCL = 1 is supported. Only when one of the LCIDX/NDID, LICDY, or LCIDZ is defined, the adaptive box will
-  be moving; otherwise it will be stationary. 2. 3D r-Adaptivity. For 3D tetrahedron r-adaptivity, the current implementation
-  does not support the LOCAL option. In Card 2, PID, BRMIN and BRMAX are the only parameters currently supported in 3D r-adaptivity.
-  Example: Referring to a partial input deck below, and Figure 16-3, a strip of sheet metal is being roller hemmed. The process
-  consists of pre- and final hemming. Each pre- and final roller is defined with a moving adaptive box with IDs 2 and 3, respectively.
-  Figure 16-3 shows the box shapes. The first box, a fission box, has a LEVEL = 3 refinement, while the second box, a fusion
-  box, was set at LEVEL = 1 refinement. Elements outside of the volume envelope made by the moving boxes undergo no fission
-  and fusion (MAXLVL = 1). These settings cause mesh fission when the elements enter moving box 2 (LEVEL = 3) and mesh fusion
-  only when the elements enter moving box 3 (LEVEL = 1). No fission/fusion (MAXLVL = 1) occurs outside of the volume envelope
-  created by the moving boxes. In the example, the boxes 2 and 3 move in the global X- direction for a distance of 398 mm
-  as defined by load curve 11 and 450 mm as defined by load curve 12, respectively.'
+    desc: Z-global coordinate of offset vector to origin of local system.  Define if the LOCAL option
+      is active.
+remarks: '1. Moving Box. The moving adaptive box is very useful and efficient in situations where deformations
+  happens locally, such as roller hemming and incremental forming simulations. With the moving box feature,
+  elements entering one box can be refined and fused together when they enter another box. Mesh fission
+  outside of the moving box envelope is controlled by MAXLVL and other parameters under *CONTROL_ADAPTIVE.
+  The fusion controls (NCFREQ, IADPCL) can be defined using *CONTROL_ADAPTIVE. Currently, only IADPCL
+  = 1 is supported. Only when one of the LCIDX/NDID, LICDY, or LCIDZ is defined, the adaptive box will
+  be moving; otherwise it will be stationary. 2. 3D r-Adaptivity. For 3D tetrahedron r-adaptivity, the
+  current implementation does not support the LOCAL option. In Card 2, PID, BRMIN and BRMAX are the only
+  parameters currently supported in 3D r-adaptivity. Example: Referring to a partial input deck below,
+  and Figure 16-3, a strip of sheet metal is being roller hemmed. The process consists of pre- and final
+  hemming. Each pre- and final roller is defined with a moving adaptive box with IDs 2 and 3, respectively.
+  Figure 16-3 shows the box shapes. The first box, a fission box, has a LEVEL = 3 refinement, while the
+  second box, a fusion box, was set at LEVEL = 1 refinement. Elements outside of the volume envelope made
+  by the moving boxes undergo no fission and fusion (MAXLVL = 1). These settings cause mesh fission when
+  the elements enter moving box 2 (LEVEL = 3) and mesh fusion only when the elements enter moving box
+  3 (LEVEL = 1). No fission/fusion (MAXLVL = 1) occurs outside of the volume envelope created by the moving
+  boxes. In the example, the boxes 2 and 3 move in the global X- direction for a distance of 398 mm as
+  defined by load curve 11 and 450 mm as defined by load curve 12, respectively.'
 related:
 - '*CONTROL_ADAPTIVE'
 - '*CONTROL_TERMINATION'
 - '*DEFINE_BOX'
+- '*DEFINE_CURVE'
 - '*DEFINE_CURVE_BOX'
-notes: ''
+- '*PART'

@@ -1,23 +1,26 @@
 keyword: '*NODE_MERGE_SET'
 category: NODE
-pages:
-- 2948
-- 2948
-purpose: The MERGE_SET option is applied to a set of boundary nodes on disjoint part. With this option, nodes with identical
-  coordinates that are members of any node set ID defined by this keyword are replaced during the input phase by one node
-  within the set or sets. Of the nodes sharing the same coordinates, the node chosen is the one with the smallest ID. During
-  the merging process a tolerance is used to determine whether a node should be merged. This tolerance can be defined using
-  the keyword *NODE_MERGE_TOLERANCE keyword, which is recommended over the default value. See the *NODE_MERGE_TOLERANCE input
-  description in the next section. Only nodes contained within the specified sets will be merged. Nodes contained within the
-  set are defined by the *NODE keyword. With this option, the keyword *NODE_- MERGE is not needed.
+source: pydyna+manual
+purpose: The MERGE_SET option is applied to a set of boundary nodes on disjoint part. With this option,
+  nodes with identical coordinates that are members of any node set ID defined by this keyword are replaced
+  during the input phase by one node within the set or sets. Of the nodes sharing the same coordinates,
+  the node chosen is the one with the smallest ID. During the merging process a tolerance is used to determine
+  whether a node should be merged. This tolerance can be defined using the keyword *NODE_MERGE_TOLERANCE
+  keyword, which is recommended over the default value. See the *NODE_MERGE_TOLERANCE input description
+  in the next section. Only nodes contained within the specified sets will be merged. Nodes contained
+  within the set are defined by the *NODE keyword. With this option, the keyword *NODE_- MERGE is not
+  needed.
 cards:
 - card: '1'
   fields:
   - name: NSID
     type: I
-    width: 8
+    width: 10
+    position: 0
     default: none
     desc: Node set ID containing list of nodes to be considered for merging.
+    link: '*SET_NODE'
+remarks: ''
 related:
 - '*NODE_MERGE_TOLERANCE'
-notes: ''
+- '*SET_NODE'

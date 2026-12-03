@@ -2,17 +2,17 @@
 """build_kb_from_pydyna.py
 
 Rebuild the LS-DYNA keyword KB from Ansys pydyna's vendored ``kwd.json``
-(``third_party/pydyna/``) into per-keyword YAML under ``keyword_yaml2/``.
+(``third_party/pydyna/``) into per-keyword YAML under ``keyword_yaml/``.
 
 pydyna's kwd.json is the authoritative source (maintained by the LS-DYNA
 developer). This converter is a *clean mirror*: it faithfully carries the
 generated card/field structure and derives nothing we can pull from upstream.
-Human-authored metadata (purpose/remarks/related) is merged ON TOP in a
-separate step (merge_our_metadata.py); user notes live in an overlay folder.
+pydyna is the only source: there is no merge step. User notes live in an
+overlay folder (``keyword_notes/``, see notes_overlay.py).
 
 Decisions (user, 2026-07-02):
   * base KB = clean mirror of pydyna; refresh = drop in newer kwd.json + re-run
-  * NO ``category``  (pydyna has none; do not derive)
+  * ``category`` = first token of the keyword name (pydyna has no category)
   * NO ``pages``     (PDF parser retired)
   * ``notes:`` lives only in the user overlay, never in the base file
 
@@ -21,7 +21,7 @@ Target field schema (drops derivable noise, keeps position for exact columns):
   options (only when enumerated), desc (from pydyna ``help``),
   link (only when the link-id resolves to a known keyword).
 
-Usage:  python build_kb_from_pydyna.py            # rebuild keyword_yaml2/
+Usage:  python build_kb_from_pydyna.py            # rebuild keyword_yaml/
         python build_kb_from_pydyna.py --check    # dry-run stats, no write
 """
 from __future__ import annotations
@@ -36,7 +36,7 @@ import yaml
 
 REPO = Path(__file__).resolve().parent
 KWD_JSON = REPO / "third_party" / "pydyna" / "kwd.json"
-OUT_DIR = REPO / "keyword_yaml2"
+OUT_DIR = REPO / "keyword_yaml"
 
 # pydyna type -> our type code. real-integer -> 'F/I' (our KB already uses this).
 TYPE_MAP = {
@@ -142,9 +142,9 @@ def convert_keyword(name: str, cards: list) -> dict:
         "keyword": kw,
         "category": derive_category(name),   # derived from first token
         "source": "pydyna",
-        "purpose": "",            # ADDITION slot, filled by merge step
+        "purpose": "",            # pydyna has no keyword-level text
         "cards": out_cards,
-        "remarks": "",            # ADDITION slot, filled by merge step
+        "remarks": "",            # pydyna has no keyword-level text
         "related": sorted(related),
         # notes: intentionally absent -> lives in the user overlay
     }

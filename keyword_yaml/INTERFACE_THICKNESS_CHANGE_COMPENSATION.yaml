@@ -1,38 +1,40 @@
 keyword: '*INTERFACE_THICKNESS_CHANGE_COMPENSATION'
 category: INTERFACE
-pages:
-- 2777
-- 2778
-purpose: Change the original tool gap between the upper and lower tools to variable gaps based on the formed blank thickness
-  from a forming simulation. This keyword must be used with *INCLUDE_COMPENSATION_CURRENT_TOOLS and *INCLUDE_COM- PENSATION_BEFORE_SPRINGBACK.
-  This feature is useful for hot stamping simulations, where physical contacts are required between the upper/lower tools
-  and the sheet blank to ensure a proper cooling rate. The rigid tools with the variable gaps will be output to the file rigid.new.
+source: pydyna+manual
+purpose: Change the original tool gap between the upper and lower tools to variable gaps based on the
+  formed blank thickness from a forming simulation. This keyword must be used with *INCLUDE_COMPENSATION_CURRENT_TOOLS
+  and *INCLUDE_COM- PENSATION_BEFORE_SPRINGBACK. This feature is useful for hot stamping simulations,
+  where physical contacts are required between the upper/lower tools and the sheet blank to ensure a proper
+  cooling rate. The rigid tools with the variable gaps will be output to the file rigid.new.
 cards:
 - card: '1'
   fields:
   - name: IFLG
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Activation flag; set to "1" to invoke the option.
+    desc: Activation flag; set to �1� to invoke the option.
   - name: THK0
     type: F
     width: 10
+    position: 10
     default: none
     desc: Initial thickness of the sheet blank
-remarks: '1. Overview. This keyword causes LS-DYNA to modify the gap between tools due to the results of a forming simulation.
-  *INCLUDE_COMPENSATION_- CURRENT_TOOLS and *INCLUDE_COMPENSATION_BEFORE_SPRING- BACK are used to include the rigid tools
-  and formed sheet blank files, respectively. The first file contains a set of upper and lower tools with the original gap.
-  This gap is then modified to the formed blank thickness from a forming simulation provided in the second file, a dynain
-  format file. The forming results from the dynain file must include the thicknesses of the formed sheet blank. 2. Orientation
-  of Surfaces. For each tool, the surface normals must be consistent and must point towards the blank. 3. Position. The rigid
-  tools and formed blank must be all in their punch home positions. 4. Wrinkles. To capture detailed tool gap change in case
-  of wrinkles, the rigid body mesh size must be of the same order as the wrinkle wavelength. Example: A keyword example is
-  provided below. The initial blank thickness is 1.2mm, the original tool is provided as rigid.inc, and the file drawn.dynain
-  contains the formed blank with thickness information. $ IFLG THK0 1 1.2'
+remarks: '1. Overview. This keyword causes LS-DYNA to modify the gap between tools due to the results
+  of a forming simulation. *INCLUDE_COMPENSATION_- CURRENT_TOOLS and *INCLUDE_COMPENSATION_BEFORE_SPRING-
+  BACK are used to include the rigid tools and formed sheet blank files, respectively. The first file
+  contains a set of upper and lower tools with the original gap. This gap is then modified to the formed
+  blank thickness from a forming simulation provided in the second file, a dynain format file. The forming
+  results from the dynain file must include the thicknesses of the formed sheet blank. 2. Orientation
+  of Surfaces. For each tool, the surface normals must be consistent and must point towards the blank.
+  3. Position. The rigid tools and formed blank must be all in their punch home positions. 4. Wrinkles.
+  To capture detailed tool gap change in case of wrinkles, the rigid body mesh size must be of the same
+  order as the wrinkle wavelength. Example: A keyword example is provided below. The initial blank thickness
+  is 1.2mm, the original tool is provided as rigid.inc, and the file drawn.dynain contains the formed
+  blank with thickness information. $ IFLG THK0 1 1.2'
 related:
 - '*INCLUDE_COM'
 - '*INCLUDE_COMPENSATION_BEFORE_SPRING'
 - '*INCLUDE_COMPENSATION_BEFORE_SPRINGBACK'
 - '*INCLUDE_COMPENSATION_CURRENT_TOOLS'
-notes: ''

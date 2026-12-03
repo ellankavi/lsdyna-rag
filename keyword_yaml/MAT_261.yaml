@@ -1,265 +1,393 @@
 keyword: '*MAT_261'
 category: MAT
-pages:
-- 1630
-- 1642
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification.
   - name: RO
     type: F
     width: 10
-    desc: Mass density
+    position: 10
+    default: none
+    desc: Mass density.
   - name: EA
     type: F
     width: 10
-    desc: Ea, Young's modulus in a-direction (longitudinal)
+    position: 20
+    default: none
+    desc: ' Ea, Young''s modulus in a-direction (longitudinal).'
   - name: EB
     type: F
     width: 10
-    desc: Eb, Young's modulus in b-direction (transverse)
+    position: 30
+    default: none
+    desc: ' Eb, Young''s modulus in b-direction (transverse).'
   - name: EC
     type: F
     width: 10
-    desc: Ec, Young's modulus in c-direction
+    position: 40
+    default: none
+    desc: ' Ec, Young''s modulus in c-direction.'
   - name: PRBA
     type: F
     width: 10
-    desc: νba, Poisson's ratio ba
+    position: 50
+    default: none
+    desc: ' Vba, Poisson''s ratio ba.'
   - name: PRCA
     type: F
     width: 10
-    desc: νca, Poisson's ratio ca
+    position: 60
+    default: none
+    desc: ' Vca, Poisson''s ratio ca.'
   - name: PRCB
     type: F
     width: 10
-    desc: νcb, Poisson's ratio cb
+    position: 70
+    default: none
+    desc: ' Vcb, Poisson''s ratio cb.'
 - card: '2'
   fields:
   - name: GAB
     type: F
     width: 10
-    desc: Gab, shear modulus ab
+    position: 0
+    default: none
+    desc: Gab, shear modulus ab.
   - name: GBC
     type: F
     width: 10
-    desc: Gbc, shear modulus bc
+    position: 10
+    default: none
+    desc: Gbc, shear modulus bc.
   - name: GCA
     type: F
     width: 10
-    desc: Gca, shear modulus ca
+    position: 20
+    default: none
+    desc: ' Gca, shear modulus ca.'
   - name: AOPT
     type: F
     width: 10
-    desc: 'Material axes option (see *MAT_OPTIONTROPIC_ELASTIC for a more complete description): EQ.0.0: Locally orthotropic
-      with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES. For shells only, the
-      material axes are then rotated about the shell element normal by an angle MANGLE. EQ.1.0: Locally orthotropic with material
-      axes determined by a point in space and the global location of the element center; this is the a-direction. This option
-      is for solid elements only. EQ.2.0: Globally orthotropic with material axes determined by vectors defined below, as
-      with *DEFINE_COORDI-'
+    position: 30
+    default: none
+    desc: "Material axes option (see MAT_OPTIONTROPIC_ELASTIC, particularly the Material Directions section,
+      for details):\nEQ.0.0:\tLocally orthotropic with material axes determined by element nodes 1, 2,and
+      4, as with* DEFINE_COORDINATE_NODES.For shells only, the material axes are then rotated about the
+      normal vector to the surface of the shell by an angle(see MANGLE on Card 4).\nEQ.1.0 : Locally orthotropic
+      with material axes determined by a point, P, in spaceand the global location of the element center;
+      this is the a - direction.This option is for solid elements only.\nEQ.2.0:\tGlobally orthotropic
+      with material axes determined by vectors defined below, as with* DEFINE_COORDINATE_VECTOR\nEQ.3.0
+      : Locally orthotropic material axes determined by a vector v and the normal vector to the plane
+      of the element.The plane of a solid element is the midsurface between the inner surface and outer
+      surface defined by the first four nodes and the last four nodes of the connectivity of the element,
+      respectively.Thus, for solid elements, AOPT = 3 is only available for hexahedrons.a is determined
+      by taking the cross product of v with the normal vector, b is determined by taking the cross product
+      of the normal vector with a,and c is the normal vector.Then aand b are rotated about c by an angle.This
+      angle may be set in the keyword input for the element or in the input for this keyword(see MANGLE
+      on Card 4).\nEQ.4.0 : Locally orthotropic in a cylindrical coordinate system with the material axes
+      determined by a vector v,and an originating point, P, which define the centerline axis.This option
+      is for solid elements only.\nLT.0.0 : The absolute value of AOPT is a coordinate system ID number(CID
+      on * DEFINE_COORDINATE_OPTION)."
   - name: DAF
     type: F
     width: 10
-    desc: 'Flag to control failure of an integration point based on longitudinal (fiber) tensile failure: EQ.0.0: Integration
-      point fails if any damage variable reaches 1.0. EQ.1.0: No failure of integration point due to fiber tensile failure.
-      This condition corresponds to history variable "da(i)" reaching 1.0.'
+    position: 40
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: " Flag to control failure of an integration point based on longitudinal (fiber) tensile failure:\n\tEQ.0.0:
+      IP fails if any damage variable reaches 1.0.\n\t\tEQ.1.0: no failure of IP due to fiber tensile
+      failure (da(i)=1.0)."
   - name: DKF
     type: F
     width: 10
-    desc: 'Flag to control failure of an integration point based on longitudinal (fiber) compressive failure:'
+    position: 50
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: " Flag to control failure of an integration point based on longitudinal (fiber) compressive
+      failure:\n\tEQ.0.0: IP fails if any damage variable reaches 1.0.\n\t\tEQ.1.0: no failure of IP due
+      to fiber compressive failure\t(dkink(i)=1.0)."
   - name: DMF
     type: F
     width: 10
-    desc: 'Flag to control failure of an integration point based on transverse (matrix) failure: EQ.0.0: Integration point
-      fails if any damage variable reaches 1.0. EQ.1.0: No failure of integration point due to matrix failure. This condition
-      corresponds to history variable "dmat(i)" reaching 1.0.'
+    position: 60
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: " Flag to control failure of an integration point based on transverse (matrix) failure:\n\tEQ.0.0:
+      IP fails if any damage variable reaches 1.0.\n\t\tEQ.1.0: no failure of IP due to matrix failure
+      (dmat(i)=1.0)."
   - name: EFS
     type: F
     width: 10
-    desc: 'Maximum effective strain for element layer failure. A value of unity would equal 100% strain. GT.0.0: Fails when
-      effective strain calculated assuming material is volume preserving exceeds EFS LT.0.0: Fails when effective strain calculated
-      from the full strain tensor exceeds |EFS|'
+    position: 70
+    default: none
+    desc: " Maximum effective strain for element layer failure. A value of unity\n\twould equal 100% strain.\n\tGT.0.0:
+      fails when effective strain calculated assuming material is volume preserving exceeds EFS.\n\tLT.0.0:
+      fails when effective strain calculated from the full strain tensor exceeds |EFS|."
 - card: '3'
   fields:
   - name: XP
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Coordinates of point p for AOPT = 1 and 4.
   - name: YP
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Coordinates of point p for AOPT = 1 and 4.
   - name: ZP
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: ' Coordinates of point p for AOPT = 1 and 4.'
   - name: A1
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: ' Define components of vector a for AOPT = 2.'
   - name: A2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: ' Define components of vector a for AOPT = 2.'
   - name: A3
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: ' Define components of vector a for AOPT = 2.'
 - card: '4'
   fields:
   - name: V1
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Define components of vector v for AOPT = 3.
   - name: V2
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Define components of vector v for AOPT = 3.
   - name: V3
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: ' Define components of vector v for AOPT = 3.'
   - name: D1
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: ' Define components of vector d for AOPT = 2.'
   - name: D2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: ' Define components of vector d for AOPT = 2.'
   - name: D3
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: ' Define components of vector d for AOPT = 2.'
   - name: MANGLE
     type: F
     width: 10
-    desc: Material angle in degrees for AOPT = 0 (shells only) and AOPT = 3. MANGLE may be overridden on the element card;
-      see *ELEMENT_SHELL_BETA and *ELEMENT_SOLID_ORTHO.
+    position: 60
+    default: none
+    desc: " Material angle in degrees for AOPT = 0 (shells only) and 3.\n\tMANGLE may be overridden on
+      the element card, see\n\t*ELEMENT_SHELL_BETA and *ELEMENT_SOLID_ORTHO."
 - card: '5'
   fields:
   - name: ENKINK
     type: F
     width: 10
-    desc: 'Fracture toughness for longitudinal (fiber) compressive failure mode. GT.0.0: The given value will be regularized
-      with the characteristic element length. LT.0.0: Load curve ID = (-ENKINK) which defines the fracture toughness for fiber
-      compressive failure mode as a function of characteristic element length. No further regularization.'
+    position: 0
+    default: none
+    desc: "Fracture toughness for longitudinal (fiber) compressive failure mode.\n\tGT.0.0: The given
+      value will be regularized with the characteristic element length.\n\tLT.0.0: Load curve ID=(-ENKINK)
+      which defines the fracture\n\ttoughness for fiber compressive failure mode as a\n\tfunction of characteristic
+      element length. No further regularization."
   - name: ENA
     type: F
     width: 10
-    desc: 'Fracture toughness for longitudinal (fiber) tensile failure mode. GT.0.0: The given value will be regularized with
-      the'
+    position: 10
+    default: none
+    desc: "Fracture toughness for longitudinal (fiber) tensile failure mode.\n\tGT.0.0: The given value
+      will be regularized with the characteristic element length.\n\tLT.0.0: Load curve ID=(-ENA) which
+      defines the fracture\n\ttoughness for fiber tensile failure mode as a function of\n\tcharacteristic
+      element length. No further regularization."
   - name: ENB
     type: F
     width: 10
-    desc: 'Fracture toughness for intralaminar matrix tensile failure. GT.0.0: The given value will be regularized with the
-      characteristic element length. LT.0.0: Load curve ID = (-ENB) which defines the fracture toughness for intralaminar
-      matrix tensile failure as a function of characteristic element length. No further regularization.'
+    position: 20
+    default: none
+    desc: " Fracture toughness for intralaminar matrix tensile failure.\n\tGT.0.0: The given value will
+      be regularized with the characteristic element length. \n\tLT.0.0: Load curve ID=(-ENB) which defines
+      the fracture\n\ttoughness for intralaminar matrix tensile failure as a\n\tfunction of characteristic
+      element length. No further regularization."
   - name: ENT
     type: F
     width: 10
-    desc: 'Fracture toughness for intralaminar matrix transverse shear failure. GT.0.0: The given value will be regularized
-      with the characteristic element length. LT.0.0: Load curve ID = (-ENT) which defines the fracture toughness for intralaminar
-      matrix transverse shear failure as a function of characteristic element length. No further regularization.'
+    position: 30
+    default: none
+    desc: " Fracture toughness for intralaminar matrix transverse shear failure.\n\tGT.0.0: The given
+      value will be regularized with the characteristic element length.\n\tLT.0.0: Load curve ID=(-ENT)
+      which defines the fracture\n\ttoughness for intralaminar matrix transverse shear failure\n\tas a
+      function of characteristic element length. No further\tregularization."
   - name: ENL
     type: F
     width: 10
-    desc: 'Fracture toughness for intralaminar matrix longitudinal shear failure. GT.0.0: The given value will be regularized
-      with the characteristic element length. LT.0.0: Load curve ID = (-ENL) which defines the fracture toughness for intralaminar
-      matrix longitudinal shear failure as a function of characteristic element length. No further regularization.'
+    position: 40
+    default: none
+    desc: " Fracture toughness for intralaminar matrix longitudinal shear failure.\n\tGT.0.0: The given
+      value will be regularized with the characteristic element length. \n\tLT.0.0: Load curve ID=(-ENL)
+      which defines the fracture\n\ttoughness for intralaminar matrix longitudinal shear\n\tfailure as
+      a function of characteristic element length. No further regularization."
 - card: '6'
   fields:
   - name: XC
     type: F
     width: 10
-    desc: 'Longitudinal compressive strength, a-axis (positive value). GT.0.0: Constant value LT.0.0: Load curve ID = (-XC)
-      which defines the longitudinal compressive strength as a function of longitudinal strain rate (ε̇aa)'
+    position: 0
+    default: none
+    desc: Longitudinal compressive strength, a-axis (positive value).
   - name: XT
     type: F
     width: 10
-    desc: 'Longitudinal tensile strength, a-axis. GT.0.0: Constant value LT.0.0: Load curve ID = (-XT) which defines the longitudinal
-      tensile strength as a function of longitudinal strain rate (ε̇aa)'
+    position: 10
+    default: none
+    desc: Longitudinal tensile strength, a-axis.
   - name: YC
     type: F
     width: 10
-    desc: 'Transverse compressive strength, b-axis (positive value). GT.0.0: Constant value LT.0.0: Load curve ID = (-YC)
-      which defines the transverse'
+    position: 20
+    default: none
+    desc: ' Transverse compressive strength, b-axis (positive value).'
   - name: YT
     type: F
     width: 10
-    desc: 'Transverse tensile strength, b-axis. GT.0.0: Constant value LT.0.0: Load curve ID = (-YT) which defines the transverse
-      tensile strength as a function of transverse strain rate (ε̇bb)'
+    position: 30
+    default: none
+    desc: ' Transverse tensile strength, b-axis.'
   - name: SL
     type: F
     width: 10
-    desc: 'Longitudinal shear strength. GT.0.0: Constant value LT.0.0: Load curve ID = (-SL) which defines the longitudinal
-      shear strength as a function of in-plane shear strain rate (ε̇ab)'
+    position: 40
+    default: none
+    desc: ' Longitudinal shear strength.'
 - card: '7'
   fields:
   - name: FIO
     type: F
     width: 10
-    desc: Fracture angle in pure transverse compression (default = 53.0°)
+    position: 0
+    default: '53.0'
+    desc: Fracture angle in pure transverse compression (in degrees, default = 53.0).
   - name: SIGY
     type: F
     width: 10
-    desc: In-plane shear yield stress (only used when BETA < 1.0)
+    position: 10
+    default: none
+    desc: In-plane shear yield stress(only used when BETA < 1.0)..
   - name: LCSS
-    type: F
+    type: I
     width: 10
-    desc: Load curve ID or Table ID. Load Curve. When LCSS is a load curve ID, it defines the nonlinear in-plane shear-stress
-      as a function of in-plane shear-strain (γab). Tabular Data. The table maps in-plane strain rate values (γ̇ab) to a load
-      curve giving the in-plane shear-stress as a function of inplane shear-strain. For strain rates below the minimum value,
-      the curve for the lowest defined value of strain rate is used. Likewise, when the strain rate exceeds the maximum value,
-      the curve for the highest defined value of strain rate is used. Logarithmically Defined Table. An alternative way to
-      invoke logarithmic interpolation between discrete strain rates is
+    position: 20
+    default: none
+    desc: ' Load curve ID which defines the non-linear in-plane shear-stress as a function of in-plane
+      shear-strain.'
+    link: '*DEFINE_CURVE'
   - name: BETA
     type: F
     width: 10
-    desc: 'Hardening parameter for in-plane shear plasticity (0.0 ≤ BETA ≤ 1.0). EQ.0.0: Pure kinematic hardening EQ.1.0:
-      Pure isotropic hardening 0.0 < BETA < 1.0: Mixed hardening'
+    position: 30
+    default: none
+    desc: " Hardening parameter for in-plane shear plasticity (0.0 <= BETA <=\t1.0).\n\tEQ.0.0: Pure kinematic
+      hardening\n\tEQ.1.0: Pure isotropic hardening\t0.0<BETA<1.0: mixed hardening."
   - name: PFL
     type: F
     width: 10
-    desc: 'Percentage of shell or tshell layers which must fail until crashfront is initiated. For example, if |PFL| = 80.0,
-      then 80% of layers must fail until strengths are reduced in neighboring elements. Default: all layers must fail. A single
-      layer fails if 1 inplane integration point fails (PFL > 0) or if 4 in-plane integration points fail (PFL < 0).'
+    position: 40
+    default: none
+    desc: " Percentage of layers which must fail until crashfront is initiated. E.g.\n\t|PFL|=80.0, then
+      80 % of layers must fail until strengths are reduced\n\tin neighboring elements. Default: all layers
+      must fail. A single layer\n\tfails if 1 in-plane IP fails (PFL>0) or if 4 in-plane IPs fail (PFL<0)."
   - name: PUCK
     type: F
     width: 10
-    desc: 'Flag for evaluation and post-processing of Puck''s inter-fiberfailure criterion (IFF); see Puck, Kopp and Knops
-      [2002]. EQ.0.0: No evaluation of Puck''s IFF-criterion. EQ.1.0: Puck''s IFF-criterion will be evaluated.'
+    position: 50
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: " Flag for evaluation and post-processing of Puck's inter-fiber-failure\n\tcriterion (IFF, see
+      Puck, Kopp and Knops [2002]).\n\tEQ.0.0: no evaluation of Puck's IFF-criterion.\n\tEQ.1.0: Puck's
+      IFF-criterion will be evaluated."
   - name: SOFT
     type: F
     width: 10
-    desc: Softening reduction factor for material strength in crashfront elements (default = 1.0)
-  - name: DT
-    type: F
-    width: 10
-    desc: 'Strain rate averaging option: EQ.0.0: Strain rate is evaluated using a running average. LT.0.0: Strain rate is
-      evaluated using an average of the last 11 time steps. GT.0.0: Strain rate is averaged over the last DT time units.'
-remarks: '1. Failure Surfaces. The failure surface to limit the elastic domain is assembled by four sub-surfaces, representing
-  different failure mechanisms. See Figure M261-1 for a definition of angles. They are defined as follows: a) longitudinal
-  (fiber) tension, fa= σa XT = 1 b) longitudinal (fiber) compression (3D-kinking model) – (transformation to fracture plane),
-  fkink= ⎩{{{⎨ {{{⎧( τT ST−μTσn ) 2 + ( τL SL−μLσn ) 2 = 1 if σbm≤0 (σn YT ) 2 + (τT ST ) 2 + (τL SL ) 2 = 1 if σbm> 0 with
-  ST= YC 2 tan(φ0) μT= − 1 tan(2φ0) μL= SL μT ST σn= σbm+ σcψ 2 + σbm−σcψ 2 cos(2φ) + τbmcψsin(2φ) τT= −σbm−σcψ 2 sin(2φ)
-  + τbmcψcos(2φ) τL= τambmcos(φ) + τcψamsin(φ) c) transverse (matrix) failure: transverse tension, fmat= (σn YT ) 2 + (τT
-  ST ) 2 + (τL SL ) 2 = 1 if σn≥0 with σn= σb+ σc 2 + σb−σc 2 cos(2φ) + τbcsin(2φ) τT= −σb−σc 2 sin(2φ) + τbccos(2φ) τL= τabcos
-  φ+ τcasin φ d) transverse (matrix) failure: transverse compression/shear, fmat= ( τT ST−μTσn ) 2 + ( τL SL−μLσn ) 2 = 1
-  if σn< 0 2. Damage Evolution. As long as the stress state is located within the failure surface, the model behaves in an
-  orthotropic elastic manner. When reaching the failure criteria, the effective (undamaged) stresses will be reduced by a
-  factor of (1 −d), where the damage variable d represents one of the damage variables defined for the different failure mechanisms
-  (dda, dkink, dmat). The growth of these damage variables is driven by a linear damage evolution law based on fracture toughnesses
-  (Γ → ENKINK, ENA, ENB, ENT, ENL) and a characteristic internal element length, L, to account for objectivity. See Figure
-  M261-2. −σb bc τ bc τ −σb −σc −σc cb τ cb τ bψ cψ −σbψ −σbψ −σcψ −σcψ bψ m a m b θ a m b cψ c ψ ψ b c b φ Matrix fracture
-  plane cψ bψ bm am a b c θ ψ a b c Figure M261-1. Definition of angles and stresses in fracture plane Figure M261-2. Damage
-  evolution law 3. Nonlinear In-Plane Shear. To account for the characteristic nonlinear inplane shear behavior of laminated
-  fiber-reinforced composites, a 1D elastoplastic formulation is coupled to a linear damage behavior once the maximum allowable
-  stress state for shear failure is reached. The non-linearity of the shear behavior can be introduced using the definition
-  of an explicit shear stress as a function of engineering shear strain curve (LCSS) with *DEFINE_CURVE. See Figure M261-3
-  (in which εab designates engineering shear strain rather than tensorial shear strain). 4. Element Deletion. When failure
-  has occurred in all the composite layers (through-thickness integration points), the element is deleted. Elements that share
-  nodes with the deleted element become "crashfront" elements and can have their strengths reduced by using the SOFT parameter.
-  An earlier initiation of crashfront elements is possible by using the parameter PFL. 5. History Variables. The number of
-  additional integration point variables written to the LS-DYNA database is input by the *DATABASE_EXTENT_BI- NARY definition
-  with the variable NEIPS (shells) and NEIPH (solids). These additional variables are tabulated below (i = integration point).
-  When intending to initialize the stress state using *INTIAL_STRESS_OPTION, the stress values SIGXX, SIGYY, etc. in *INITIAL_STRESS_OPTION
-  are not used, rather stresses are determined from the total strain history variables 31 to 36. History Variable Description
-  Value History Variable # fa(i) fiber tensile mode 0 → 1: elastic 1: failure criterion reached 1 fkink(i) fiber compressive
-  mode 2 fmat(i) matrix mode 3 non-linearity defined via'
+    position: 60
+    default: '1.0'
+    desc: " Softening reduction factor for material strength in crashfront\telements (default = 1.0)."
+remarks: '1. Failure Surfaces. The failure surface to limit the elastic domain is assembled by four sub-surfaces,
+  representing different failure mechanisms. See Figure M261-1 for a definition of angles. They are defined
+  as follows: a) longitudinal (fiber) tension, fa= σa XT = 1 b) longitudinal (fiber) compression (3D-kinking
+  model) – (transformation to fracture plane), fkink= ⎩{{{⎨ {{{⎧( τT ST−μTσn ) 2 + ( τL SL−μLσn ) 2 =
+  1 if σbm≤0 (σn YT ) 2 + (τT ST ) 2 + (τL SL ) 2 = 1 if σbm> 0 with ST= YC 2 tan(φ0) μT= − 1 tan(2φ0)
+  μL= SL μT ST σn= σbm+ σcψ 2 + σbm−σcψ 2 cos(2φ) + τbmcψsin(2φ) τT= −σbm−σcψ 2 sin(2φ) + τbmcψcos(2φ)
+  τL= τambmcos(φ) + τcψamsin(φ) c) transverse (matrix) failure: transverse tension, fmat= (σn YT ) 2 +
+  (τT ST ) 2 + (τL SL ) 2 = 1 if σn≥0 with σn= σb+ σc 2 + σb−σc 2 cos(2φ) + τbcsin(2φ) τT= −σb−σc 2 sin(2φ)
+  + τbccos(2φ) τL= τabcos φ+ τcasin φ d) transverse (matrix) failure: transverse compression/shear, fmat=
+  ( τT ST−μTσn ) 2 + ( τL SL−μLσn ) 2 = 1 if σn< 0 2. Damage Evolution. As long as the stress state is
+  located within the failure surface, the model behaves in an orthotropic elastic manner. When reaching
+  the failure criteria, the effective (undamaged) stresses will be reduced by a factor of (1 −d), where
+  the damage variable d represents one of the damage variables defined for the different failure mechanisms
+  (dda, dkink, dmat). The growth of these damage variables is driven by a linear damage evolution law
+  based on fracture toughnesses (Γ → ENKINK, ENA, ENB, ENT, ENL) and a characteristic internal element
+  length, L, to account for objectivity. See Figure M261-2. −σb bc τ bc τ −σb −σc −σc cb τ cb τ bψ cψ
+  −σbψ −σbψ −σcψ −σcψ bψ m a m b θ a m b cψ c ψ ψ b c b φ Matrix fracture plane cψ bψ bm am a b c θ ψ
+  a b c Figure M261-1. Definition of angles and stresses in fracture plane Figure M261-2. Damage evolution
+  law 3. Nonlinear In-Plane Shear. To account for the characteristic nonlinear inplane shear behavior
+  of laminated fiber-reinforced composites, a 1D elastoplastic formulation is coupled to a linear damage
+  behavior once the maximum allowable stress state for shear failure is reached. The non-linearity of
+  the shear behavior can be introduced using the definition of an explicit shear stress as a function
+  of engineering shear strain curve (LCSS) with *DEFINE_CURVE. See Figure M261-3 (in which εab designates
+  engineering shear strain rather than tensorial shear strain). 4. Element Deletion. When failure has
+  occurred in all the composite layers (through-thickness integration points), the element is deleted.
+  Elements that share nodes with the deleted element become "crashfront" elements and can have their strengths
+  reduced by using the SOFT parameter. An earlier initiation of crashfront elements is possible by using
+  the parameter PFL. 5. History Variables. The number of additional integration point variables written
+  to the LS-DYNA database is input by the *DATABASE_EXTENT_BI- NARY definition with the variable NEIPS
+  (shells) and NEIPH (solids). These additional variables are tabulated below (i = integration point).
+  When intending to initialize the stress state using *INTIAL_STRESS_OPTION, the stress values SIGXX,
+  SIGYY, etc. in *INITIAL_STRESS_OPTION are not used, rather stresses are determined from the total strain
+  history variables 31 to 36. History Variable Description Value History Variable # fa(i) fiber tensile
+  mode 0 → 1: elastic 1: failure criterion reached 1 fkink(i) fiber compressive mode 2 fmat(i) matrix
+  mode 3 non-linearity defined via'
 related:
 - '*CONTROL'
 - '*DATABASE_EXTENT_BI'
@@ -274,4 +402,3 @@ related:
 - '*INTIAL_STRESS_OPTION'
 - '*MAT_OPTIONTROPIC_ELASTIC'
 - '*PART'
-notes: ''

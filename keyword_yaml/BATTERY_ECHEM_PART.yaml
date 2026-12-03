@@ -1,8 +1,6 @@
 keyword: '*BATTERY_ECHEM_PART'
 category: BATTERY
-pages:
-- 26
-- 26
+source: pydyna+manual
 purpose: Set the material and EOS identifiers for the BATTERY solver.
 cards:
 - card: '1'
@@ -10,20 +8,25 @@ cards:
   - name: PID
     type: I
     width: 10
+    position: 0
     default: none
     desc: Part identifier (must be different from any PID on a *PART card)
   - name: MID
     type: I
     width: 10
+    position: 10
     default: none
     desc: Material identifier defined by *ECHEM_BATTERY_MAT_... card
   - name: EOSID
     type: I
     width: 10
+    position: 20
     default: none
-    desc: Equation of state identifier defined using a *ECHEM_BATTERY_- EOS_... card
+    desc: 'Equation of state identifier defined using a *ECHEM_BATTERY_EOS_... card '
+remarks: ''
 related:
 - '*BATTERY'
+- '*ECHEM_BATTERY_EOS_'
 - '*ECHEM_BATTERY_MAT'
+- '*ECHEM_BATTERY_MAT_'
 - '*PART'
-notes: ''

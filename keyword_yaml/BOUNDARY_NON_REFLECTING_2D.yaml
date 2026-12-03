@@ -1,38 +1,50 @@
 keyword: '*BOUNDARY_NON_REFLECTING_2D'
 category: BOUNDARY
-pages:
-- 673
-- 674
-purpose: Define a non-reflecting boundary. This option applies to continuum domains modeled with two-dimensional solid elements
-  in the xy plane. For geomechanical problems, this option is important for limiting the size of the models.
+source: pydyna+manual
+purpose: Define a non-reflecting boundary. This option applies to continuum domains modeled with two-dimensional
+  solid elements in the xy plane. For geomechanical problems, this option is important for limiting the
+  size of the models.
 cards:
 - card: '1'
   fields:
   - name: NSID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Node set ID; see *SET_NODE. See Figure 5-2.
+    desc: "Node set ID, see *SET_NODE.\n LT.0.0:|NSID| is the id of *SET_SEGMENT"
+    link: '*SET_NODE'
   - name: AD
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'Default activation flag for dilatational waves: EQ.0.0: on NE.0.0: off'
+    desc: 'Default activation flag for dilatational waves.
+
+      EQ.0: on (default),
+
+      NE.0: off.'
   - name: AS
     type: I
     width: 10
+    position: 20
     default: '0'
-    desc: 'Default activation flag for shear waves: EQ.0.0: on NE.0.0: off'
-remarks: 1. Boundary Definition. Non-reflecting boundaries defined with this keyword are only used with two-dimensional solid
-  elements in either plane strain or axisymmetric geometries. Boundaries are defined as a sequential string of nodes moving
-  counterclockwise around the boundary. 2. Model Assumptions. Non-reflecting boundaries are used on the exterior boundaries
-  of an analysis model of an infinite domain, such as a half-space to prevent artificial stress wave reflections generated
-  at the model boundaries from re-entering the model and contaminating the results. Internally, LS-DYNA computes an impedance
-  matching function for all non-reflecting boundary segments based on an assumption of linear material behavior. Thus, the
-  finite element mesh should be constructed so that all significant nonlinear behavior in contained within the discrete analysis
-  model. k k+1 k+2 Define the nodes k, k+1, k+2, ..., k+n while moving counterclockwise around the boundary. x y k+n Figure
-  5-2. When defining a transmitting boundary in 2D define the node numbers in the node set in consecutive order while moving
-  counterclockwise around the boundary.
+    desc: 'Default activation flag for shear waves.
+
+      EQ.0: on (default),
+
+      NE.0: off.'
+remarks: 1. Boundary Definition. Non-reflecting boundaries defined with this keyword are only used with
+  two-dimensional solid elements in either plane strain or axisymmetric geometries. Boundaries are defined
+  as a sequential string of nodes moving counterclockwise around the boundary. 2. Model Assumptions. Non-reflecting
+  boundaries are used on the exterior boundaries of an analysis model of an infinite domain, such as a
+  half-space to prevent artificial stress wave reflections generated at the model boundaries from re-entering
+  the model and contaminating the results. Internally, LS-DYNA computes an impedance matching function
+  for all non-reflecting boundary segments based on an assumption of linear material behavior. Thus, the
+  finite element mesh should be constructed so that all significant nonlinear behavior in contained within
+  the discrete analysis model. k k+1 k+2 Define the nodes k, k+1, k+2, ..., k+n while moving counterclockwise
+  around the boundary. x y k+n Figure 5-2. When defining a transmitting boundary in 2D define the node
+  numbers in the node set in consecutive order while moving counterclockwise around the boundary.
 related:
 - '*SET_NODE'
-notes: ''
+- '*SET_SEGMENT'

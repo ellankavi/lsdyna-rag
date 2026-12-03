@@ -1,57 +1,83 @@
 keyword: '*DEFINE_BOX_DRAWBEAD'
 category: DEFINE
-pages:
-- 1874
-- 1875
-purpose: Define a specific box or tube shaped volume around a draw bead. This option is useful for the draw bead contact.
-  If box shaped, the volume will contain the draw bead nodes and elements between the bead and the outer edge of the blank.
-  If tubular, the tube is centered around the draw bead. All elements within the tubular volume are included in the contact
-  definition.
+source: pydyna+manual
+purpose: Define a specific box or tube shaped volume around a draw bead. This option is useful for the
+  draw bead contact. If box shaped, the volume will contain the draw bead nodes and elements between the
+  bead and the outer edge of the blank. If tubular, the tube is centered around the draw bead. All elements
+  within the tubular volume are included in the contact definition.
 cards:
 - card: '1'
   fields:
   - name: BOXID
     type: I
     width: 10
+    position: 0
     default: '0'
     desc: Box ID. Define unique numbers.
   - name: PID
-    type: F
+    type: I
     width: 10
-    default: '0.0'
+    position: 10
+    default: '0'
     desc: Part ID of blank.
+    link: '*PART'
   - name: SID
-    type: F
+    type: I
     width: 10
-    default: '0.0'
-    desc: Set ID that defines the nodal points that lie along the draw bead. If a node set is defined, the nodes in the set
-      must be consecutive along the draw bead. If a part or part set is defined, the set must consist of beam or truss elements.
-      Within the part set, no ordering of the elements is assumed, but the number of nodes must equal the number of beam elements
-      plus 1.
+    position: 20
+    default: '0'
+    desc: set ID defining along the drawbead.
   - name: IDIR
-    type: F
+    type: I
     width: 10
-    default: '0.0'
-    desc: 'Direction of tooling movement. The movement is in the global coordinate direction unless the tubular box option
-      is active and CID is nonzero. In this latter case, the movement is in the local coordinate direction. EQ.1: tooling
-      moves in x-direction, EQ.2: tooling moves in y-direction, EQ.3: tooling moves in z-direction.'
+    position: 30
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: 'Direction of tooling movement:
+
+      EQ.1: tooling moves in x-direction (default),
+
+      EQ.2: tooling moves in y-direction,
+
+      EQ.3: tooling moves in z-direction.'
   - name: STYPE
     type: I
     width: 10
+    position: 40
     default: '4'
-    desc: 'Set type: EQ.2: part set ID, EQ.3: part ID,'
+    options:
+    - '4'
+    - '2'
+    - '3'
+    - '0'
+    desc: 'Set type:
+
+      EQ.2:  part set ID,
+
+      EQ.3:  part ID,
+
+      EQ.4:  node set ID.'
   - name: RADIUS
     type: F
     width: 10
+    position: 50
     default: '0.0'
-    desc: The radius of the tube, which is centered around the draw bead. Elements of part ID, PID, that lie within the tube
-      will be included in the contact. If the radius is not defined, a rectangular box is used instead. This option is recommended
-      for curved draw beads and for draw beads that are not aligned with the global axes.
+    desc: 'The radius of the tube, which is centered around the draw bead.  Elements of part ID, PID,
+      that lie within the tube will be included in the contact.    If the radius is not defined, a rectangular
+      box is used instead.  This option is recommended for curved draw beads and for draw beads that are
+      not aligned with the global axes. '
   - name: CID
     type: I
     width: 10
+    position: 60
     default: '0'
-    desc: Optional coordinate system ID. This option is only available for the tubular drawbead.
+    desc: Optional coordinate system ID. This optional is only available for the tubular drawbead
+    link: '*DEFINE_COORDINATE_SYSTEM'
+remarks: ''
 related:
 - '*DEFINE'
-notes: ''
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*PART'

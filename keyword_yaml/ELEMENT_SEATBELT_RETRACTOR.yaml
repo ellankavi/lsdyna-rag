@@ -1,144 +1,165 @@
 keyword: '*ELEMENT_SEATBELT_RETRACTOR'
 category: ELEMENT
-pages:
-- 2306
-- 2311
+source: pydyna+manual
 purpose: Define seat belt retractor. See Remark 4 below for seatbelt shell elements.
 cards:
 - card: '1'
   fields:
   - name: SBRID
     type: I
-    width: 8
+    width: 10
+    position: 0
     default: none
     desc: Retractor ID. A unique number has to be used.
   - name: SBRNID
     type: I
-    width: 8
+    width: 10
+    position: 10
     default: none
     desc: Retractor node ID
+    link: '*NODE'
   - name: SBID
     type: I
-    width: 8
+    width: 10
+    position: 20
     default: none
     desc: Seat belt element ID
   - name: SID1
     type: I
-    width: 8
+    width: 10
+    position: 30
     default: '0'
     desc: Sensor ID 1
   - name: SID2
     type: I
-    width: 8
+    width: 10
+    position: 40
     default: '0'
     desc: Sensor ID 2
   - name: SID3
     type: I
-    width: 8
+    width: 10
+    position: 50
     default: '0'
     desc: Sensor ID 3
   - name: SID4
     type: I
-    width: 8
+    width: 10
+    position: 60
     default: '0'
     desc: Sensor ID 4
-  - name: DSID
-    type: I
-    width: 8
-    default: '0'
-    desc: Retractor deactivation sensor
 - card: '2'
   fields:
   - name: TDEL
     type: F
-    width: 8
+    width: 10
+    position: 0
     default: '0.0'
     desc: Time delay after sensor triggers.
   - name: PULL
     type: F
-    width: 8
+    width: 10
+    position: 10
     default: '0.0'
     desc: Amount of pull-out between time delay ending and retractor locking, a length value.
   - name: LLCID
     type: I
-    width: 8
+    width: 10
+    position: 20
     default: '0'
-    desc: Load curve for loading (Pull-out, Force); see Figure 18-19.
+    desc: Load curve for loading (Pull-out, Force).
+    link: '*DEFINE_CURVE'
   - name: ULCID
     type: I
-    width: 8
+    width: 10
+    position: 30
     default: '0'
-    desc: Load curve for unloading (Pull-out, Force); see Figure 18-19.
+    desc: Load curve for unloading (Pull-out, Force).
+    link: '*DEFINE_CURVE'
   - name: LFED
     type: F
-    width: 8
+    width: 10
+    position: 40
     default: '0.0'
-    desc: Fed length
-remarks: '1. Defining a Retractor. To define a retractor, the user enters the retractor node and the ''mouth'' element (into
-  which belt material will be fed), which is shown as e1 in Figure 18-19. Up to 4 sensors which can trigger unlocking, a time
-  delay, a payout delay (optional), load and unload curve numbers, and the fed length are also defined. An optional deactivation
-  sensor, DSID, can be used to deactivate the retractor. Once deactivated, no further payin or payout will be allowed. The
-  retractor node is typically part of the vehicle structure; belt ele- Element 3 Element 4 Element 2 Element 1 Before Element
-  4 Element 4 Element 4 Element 3 Element 2 Element 1 After All nodes within this area are coincident Figure 18-19. Elements
-  in a retractor. ments should not be connected to this node directly, but any other feature can be attached including rigid
-  bodies. The mouth element should have a node coincident with the retractor but should not be inside the retractor. The unstretched
-  length of the mouth element during initialization must be at least 1.6 × LMIN where LMIN is a field defined in *MAT_SEATBELT.
-  Also, any other element that might become a mouth element must have an unstretched length of at least 1.1 × LMIN. The unstretched
-  length, l, of a seatbelt element is l= √(x1 −x2)2 + (y1 −y2)2 + (z1 −z2)2 + SLEN , where (x1, y1, z1) and (x2, y2, z2) are
-  the locations of the two nodes defining the seatbelt element and SLEN is the slack length (see *ELEMENT_SEATBELT). The fed
-  length, LFED, would typically be set either to a typical element initial length, for the distance between painted marks
-  on a real belt for comparisons with high speed film. The fed length should be at least three times the minimum length, LMIN.
-  If there are elements initially inside the retractor (e2, e3 and e4 in Figure 18-19), they should not be referred to on
-  the retractor input, but the retractor should be identified on the element input for these elements. Their nodes should
-  all be coincident with the retractor node and should not be restrained or constrained. Initial slack will automatically
-  be set to 1.1 × minimum length for these elements; this overrides any user-defined value. Weblockers can be included within
-  the retractor representation simply by entering a ''locking up'' characteristic in the force pullout curve, see Figure 18-20.
-  The final section can be very steep (but must have a finite slope). with weblockers without weblockers Pullout Force Figure
-  18-20. Retractor force pull characteristics. 2. Multiple Belt Elements. If desired, belt elements may be defined which are
-  initially inside the retractor. These will emerge as belt material is paid out and may return into the retractor if sufficient
-  material is reeled in during unloading. For example, elements e2, e3 and e4 in Figure 18-19 are initially inside the retractor,
-  which is paying out material into element e1. When the retractor has fed Lcrit into e1, where Lcrit = LFED − 1.1 × LMIN
-  in which LMIN is the minimum length defined on the belt material input (see *MAT_SEATBELT) and LFED is the fed length, element
-  e2 emerges with an unstretched length of 1.1 × minimum length; the unstretched length of element e1 is reduced by the same
-  amount. The force and strain in e1 are unchanged; in e2, they are set equal to those in e1. The retractor now pays out material
-  into e2. If no elements are inside the retractor, e2 can continue to extend as more material is fed into it. As the retractor
-  pulls in the belt (for example, during initial tightening), if the unstretched length of the mouth element becomes less
-  than the minimum length, the element is taken into the retractor. 3. Retractor Node and Belt Elements. The retractor node
-  should not be on any belt elements. The element defined should have one node coincident with the retractor node but should
-  not be inside the retractor. 4. Shell-Type Seatbelt. When SBRNID < 0, this retractor is for shell-type seatbelt, -SBRNID
-  is the *SET_NODE containing RN1, RN2, ...RN5. SBID is then a *SET_SHELL_LIST. Note that the numbering of –SBRNID and SBID
-  must be consistent in the direction of numbering. For example, if *SET_NODE for SBRNID has nodes of (RN1, RN2, RN3, RN4,
-  RN5), then *SET_SHELL_- LIST for SBID should have elem. of (RE1, RE2, RE3, RE4). See Figure 18-16. 5. Sensor Definitions.
-  At least one sensor should be defined. 6. Loading Curve. The first point of the load curve should be (0, Tmin). Tmin is
-  the minimum tension. All subsequent tension values should be greater than Tmin. 7. Unloading Curve. The unloading curve
-  should start at zero tension and increase monotonically (i.e., no segments of negative or zero slope). 8. Retractor Characteristics
-  and Loading. Retractors allow belt material to be paid out into a belt element. Retractors operate in one of two regimes:
-  unlocked when the belt material is paid out, or reeled in under constant tension and locked when a user defined force-pullout
-  relationship applies. The retractor is initially unlocked, and the following sequence of events must occur for it to become
-  locked: a) Any one of up to four sensors must be triggered. (The sensors are described below.) b) Then a user-defined time
-  delay occurs. c) Then a user-defined length of belt must be paid out (optional). d) Then the retractor locks and once locked,
-  it remains locked. In the unlocked regime, the retractor attempts to apply a constant tension to the belt. This feature
-  allows an initial tightening of the belt and takes up any slack whenever it occurs. The tension value is taken from the
-  first point on the force-pullout load curve. The maximum rate of pull out or pull in is given by 0.01 × fed length per time
-  step. Because of this, the constant tension value is not always achieved. In the locked regime, a user-defined curve describes
-  the relationship between the force in the attached element and the amount of belt material paid out. If the tension in the
-  belt subsequently relaxes, a different user-defined curve applies for unloading. The unloading curve is followed until the
-  minimum tension is reached. The curves are defined in terms of initial length of belt. For example, if a belt is marked
-  at 10 mm intervals and then wound onto a retractor, and the force required to make each mark emerge from the (locked) retractor
-  is recorded, the curves used for input would be as follows: 0 mm Minimum tension (should be > zero) 10 mm Force to emergence
-  of first mark 20 mm Force to emergence of second mark ⋮ Pyrotechnic pretensions may be defined which cause the retractor
-  to pull in the belt at a predetermined rate. This overrides the retractor force-pullout relationship from the moment when
-  the pretensioner activates. 9. Locking and Pretensioners. In an event when only retractors are used in the model, be aware
-  that the pull-out is measured from the point when the retractor is locked. If the belt has been pulled IN since the retractor
-  was locked, then minimum force will be seen in the retractor until the system pays out enough belt to get back to the point
-  when locked. If the behavior described in the above note undesirable, then the type 6 pretensioner model is recommended
-  for the seat belt system. A constant force as a function of time load curve with a force equal to minimum tension will be
-  defined, with a small PULL value on the retractor. With this set up, the pretensioner will be active until the belt pulls
-  all the way in, but as soon as the belt starts to move back out, the pretensioner will get disabled and the retractor will
-  take over.'
+    desc: Fed length.
+remarks: '1. Defining a Retractor. To define a retractor, the user enters the retractor node and the ''mouth''
+  element (into which belt material will be fed), which is shown as e1 in Figure 18-19. Up to 4 sensors
+  which can trigger unlocking, a time delay, a payout delay (optional), load and unload curve numbers,
+  and the fed length are also defined. An optional deactivation sensor, DSID, can be used to deactivate
+  the retractor. Once deactivated, no further payin or payout will be allowed. The retractor node is typically
+  part of the vehicle structure; belt ele- Element 3 Element 4 Element 2 Element 1 Before Element 4 Element
+  4 Element 4 Element 3 Element 2 Element 1 After All nodes within this area are coincident Figure 18-19.
+  Elements in a retractor. ments should not be connected to this node directly, but any other feature
+  can be attached including rigid bodies. The mouth element should have a node coincident with the retractor
+  but should not be inside the retractor. The unstretched length of the mouth element during initialization
+  must be at least 1.6 × LMIN where LMIN is a field defined in *MAT_SEATBELT. Also, any other element
+  that might become a mouth element must have an unstretched length of at least 1.1 × LMIN. The unstretched
+  length, l, of a seatbelt element is l= √(x1 −x2)2 + (y1 −y2)2 + (z1 −z2)2 + SLEN , where (x1, y1, z1)
+  and (x2, y2, z2) are the locations of the two nodes defining the seatbelt element and SLEN is the slack
+  length (see *ELEMENT_SEATBELT). The fed length, LFED, would typically be set either to a typical element
+  initial length, for the distance between painted marks on a real belt for comparisons with high speed
+  film. The fed length should be at least three times the minimum length, LMIN. If there are elements
+  initially inside the retractor (e2, e3 and e4 in Figure 18-19), they should not be referred to on the
+  retractor input, but the retractor should be identified on the element input for these elements. Their
+  nodes should all be coincident with the retractor node and should not be restrained or constrained.
+  Initial slack will automatically be set to 1.1 × minimum length for these elements; this overrides any
+  user-defined value. Weblockers can be included within the retractor representation simply by entering
+  a ''locking up'' characteristic in the force pullout curve, see Figure 18-20. The final section can
+  be very steep (but must have a finite slope). with weblockers without weblockers Pullout Force Figure
+  18-20. Retractor force pull characteristics. 2. Multiple Belt Elements. If desired, belt elements may
+  be defined which are initially inside the retractor. These will emerge as belt material is paid out
+  and may return into the retractor if sufficient material is reeled in during unloading. For example,
+  elements e2, e3 and e4 in Figure 18-19 are initially inside the retractor, which is paying out material
+  into element e1. When the retractor has fed Lcrit into e1, where Lcrit = LFED − 1.1 × LMIN in which
+  LMIN is the minimum length defined on the belt material input (see *MAT_SEATBELT) and LFED is the fed
+  length, element e2 emerges with an unstretched length of 1.1 × minimum length; the unstretched length
+  of element e1 is reduced by the same amount. The force and strain in e1 are unchanged; in e2, they are
+  set equal to those in e1. The retractor now pays out material into e2. If no elements are inside the
+  retractor, e2 can continue to extend as more material is fed into it. As the retractor pulls in the
+  belt (for example, during initial tightening), if the unstretched length of the mouth element becomes
+  less than the minimum length, the element is taken into the retractor. 3. Retractor Node and Belt Elements.
+  The retractor node should not be on any belt elements. The element defined should have one node coincident
+  with the retractor node but should not be inside the retractor. 4. Shell-Type Seatbelt. When SBRNID
+  < 0, this retractor is for shell-type seatbelt, -SBRNID is the *SET_NODE containing RN1, RN2, ...RN5.
+  SBID is then a *SET_SHELL_LIST. Note that the numbering of –SBRNID and SBID must be consistent in the
+  direction of numbering. For example, if *SET_NODE for SBRNID has nodes of (RN1, RN2, RN3, RN4, RN5),
+  then *SET_SHELL_- LIST for SBID should have elem. of (RE1, RE2, RE3, RE4). See Figure 18-16. 5. Sensor
+  Definitions. At least one sensor should be defined. 6. Loading Curve. The first point of the load curve
+  should be (0, Tmin). Tmin is the minimum tension. All subsequent tension values should be greater than
+  Tmin. 7. Unloading Curve. The unloading curve should start at zero tension and increase monotonically
+  (i.e., no segments of negative or zero slope). 8. Retractor Characteristics and Loading. Retractors
+  allow belt material to be paid out into a belt element. Retractors operate in one of two regimes: unlocked
+  when the belt material is paid out, or reeled in under constant tension and locked when a user defined
+  force-pullout relationship applies. The retractor is initially unlocked, and the following sequence
+  of events must occur for it to become locked: a) Any one of up to four sensors must be triggered. (The
+  sensors are described below.) b) Then a user-defined time delay occurs. c) Then a user-defined length
+  of belt must be paid out (optional). d) Then the retractor locks and once locked, it remains locked.
+  In the unlocked regime, the retractor attempts to apply a constant tension to the belt. This feature
+  allows an initial tightening of the belt and takes up any slack whenever it occurs. The tension value
+  is taken from the first point on the force-pullout load curve. The maximum rate of pull out or pull
+  in is given by 0.01 × fed length per time step. Because of this, the constant tension value is not always
+  achieved. In the locked regime, a user-defined curve describes the relationship between the force in
+  the attached element and the amount of belt material paid out. If the tension in the belt subsequently
+  relaxes, a different user-defined curve applies for unloading. The unloading curve is followed until
+  the minimum tension is reached. The curves are defined in terms of initial length of belt. For example,
+  if a belt is marked at 10 mm intervals and then wound onto a retractor, and the force required to make
+  each mark emerge from the (locked) retractor is recorded, the curves used for input would be as follows:
+  0 mm Minimum tension (should be > zero) 10 mm Force to emergence of first mark 20 mm Force to emergence
+  of second mark ⋮ Pyrotechnic pretensions may be defined which cause the retractor to pull in the belt
+  at a predetermined rate. This overrides the retractor force-pullout relationship from the moment when
+  the pretensioner activates. 9. Locking and Pretensioners. In an event when only retractors are used
+  in the model, be aware that the pull-out is measured from the point when the retractor is locked. If
+  the belt has been pulled IN since the retractor was locked, then minimum force will be seen in the retractor
+  until the system pays out enough belt to get back to the point when locked. If the behavior described
+  in the above note undesirable, then the type 6 pretensioner model is recommended for the seat belt system.
+  A constant force as a function of time load curve with a force equal to minimum tension will be defined,
+  with a small PULL value on the retractor. With this set up, the pretensioner will be active until the
+  belt pulls all the way in, but as soon as the belt starts to move back out, the pretensioner will get
+  disabled and the retractor will take over.'
 related:
+- '*DEFINE_CURVE'
 - '*ELEMENT_SEATBELT'
 - '*MAT_SEATBELT'
+- '*NODE'
 - '*SET_NODE'
 - '*SET_SHELL_LIST'
-notes: ''

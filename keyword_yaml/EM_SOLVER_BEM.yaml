@@ -1,49 +1,77 @@
 keyword: '*EM_SOLVER_BEM'
 category: EM
-pages:
-- 333
-- 334
+source: pydyna+manual
 purpose: Define the type of linear solver and pre-conditioner as well as tolerance for the EM_BEM solve.
 cards:
 - card: '1'
   fields:
   - name: RELTOL
-    type: I
+    type: F
     width: 10
-    default: 10-6
-    desc: Relative tolerance for the iterative solvers (PCG or GMRES). If the results are not accurate enough, the user should
-      try to decrease this tolerance. More iterations will then be needed.
+    position: 0
+    default: '1.e-6'
+    desc: Relative tolerance for the iterative solvers (PCG or GMRES). The user should try to decrease
+      this tolerance if the results are not accurate enough. More iterations will then be needed.
   - name: MAXITE
     type: I
     width: 10
+    position: 10
     default: '1000'
+    desc: Maximal number of iterations.
   - name: STYPE
     type: I
     width: 10
+    position: 20
     default: '2'
-    desc: 'Solver type: EQ.1: direct solve – the matrices will then be considered as dense. EQ.2: pre-conditioned gradient
-      method (PCG) - this method allows for block matrices with low rank blocks, and thus reduces memory used. EQ.3: GMRES
-      method - this method allows for block matrices with low rank blocks and thus reduces memory used. The GMRES option only
-      works in serial for now.'
+    options:
+    - '2'
+    - '1'
+    - '3'
+    desc: "Solver type:\n    EQ 1: Direct solve - the matrices will then be dense.\n    EQ 2: Pre-Conditioned
+      Gradient method (PCG) - this allows to have block matrices with low rank blocks and thus to reduce
+      the memory.\n    EQ 3 : GMRES method - this allows to have block matrices with low rank blocks and
+      thus to reduce the memory. The GMRES option only works in Serial for now.\nNote: the GMRES capability
+      is not fully implemented yet, so we advise to use either the PCG method or the direct solve for
+      now\n"
   - name: PRECON
     type: I
     width: 10
+    position: 30
     default: '2'
-    desc: 'Preconditioner type for PCG or GMRES iterative solves: EQ.0: no preconditioner EQ.1: diagonal line EQ.2: diagonal
-      block EQ.3: broad diagonal including all neighbor faces EQ.4: LLT factorization. 3.136 (EM) LS-DYNA Version 980'
-  - name: USELAST NCYLBEM
+    options:
+    - '2'
+    - '0'
+    - '1'
+    - '3'
+    - '4'
+    desc: "Preconditioner type for PCG or GMRES iterative solves:\n    EQ 0: no preconditioner\n    EQ
+      1: Diagonal line\n    EQ 2: diagonal block\n    EQ.3: broad diagonal including all neighbor faces\n
+      \   EQ.4: LLT factorization. The LLT factorization option only works in Serial for now\n"
+  - name: USELAST
     type: I
     width: 10
+    position: 40
     default: '1'
-  - name: null
+    options:
+    - '1'
+    - '-1'
+    desc: "This is used only for iterative solvers (PCG or GMRES).\n    EQ.-1 : starts from 0 as initial
+      solution of the linear system.\n    EQ.1: starts from previous solution normalized by the rhs change.
+      Note: using USELAST=1 can save many iterations in the further solves if the vector solution of the
+      present solve is assumed to be nearly parallel to the vector solution of the previous solve, like
+      it usually happens in time domain eddy-current problems\n"
+  - name: NCYCLBEM
     type: I
     width: 10
+    position: 50
     default: '5000'
-remarks: 1. USELAST. Using USELAST = 1 can save many iterations in the subsequent solves if the vector solution of the present
-  solve is assumed to be nearly parallel to the vector solution of the previous solve, as usually happens in timedomain eddy-current
-  problems. 2. Moving Conductors. Since the BEM matrices depend on (and only on) the surface node coordinates of the conductors,
-  it is important to recalculate them when the conductors are moving. The frequency with which they are updated is controlled
-  by NCYLBEM. Note that very small values, for example NCYLBEM = 1, should, generally, be avoided since this calculation involves
-  a high computational cost. However, when two conductors are moving and in contact with each other it is recommended to recalculate
-  the matrices at every time step.
-notes: ''
+    desc: Number of electromagnetism cycles between the recalculation of BEM matrices.
+remarks: 1. USELAST. Using USELAST = 1 can save many iterations in the subsequent solves if the vector
+  solution of the present solve is assumed to be nearly parallel to the vector solution of the previous
+  solve, as usually happens in timedomain eddy-current problems. 2. Moving Conductors. Since the BEM matrices
+  depend on (and only on) the surface node coordinates of the conductors, it is important to recalculate
+  them when the conductors are moving. The frequency with which they are updated is controlled by NCYLBEM.
+  Note that very small values, for example NCYLBEM = 1, should, generally, be avoided since this calculation
+  involves a high computational cost. However, when two conductors are moving and in contact with each
+  other it is recommended to recalculate the matrices at every time step.
+related: []

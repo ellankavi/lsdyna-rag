@@ -1,255 +1,153 @@
 keyword: '*INITIAL_STRESS_SHELL_SET'
 category: INITIAL
-pages:
-- 2612
-- 2616
-purpose: Initialize stresses, history variables, and the effective plastic strain for shell elements. Materials that do not
-  use an incremental formulation for the stress update may not be initializable with this card. Card Sets per Element. Define
-  as many shell elements or shell element sets in this section as desired. The input is assumed to terminate when a new keyword
-  ("*") card is detected.
+source: pydyna+manual
+purpose: Initialize stresses, history variables, and the effective plastic strain for shell elements.
+  Materials that do not use an incremental formulation for the stress update may not be initializable
+  with this card. Card Sets per Element. Define as many shell elements or shell element sets in this section
+  as desired. The input is assumed to terminate when a new keyword ("*") card is detected.
 cards:
 - card: '1'
   fields:
-  - name: EID/SID
+  - name: SID
     type: I
     width: 10
+    position: 0
     default: none
+    desc: set Shell ID.
   - name: NPLANE
     type: I
     width: 10
-    default: none
+    position: 10
+    default: '0'
     desc: Number of in plane integration points being output.
   - name: NTHICK
     type: I
     width: 10
-    default: none
-    desc: Number of integration points through the thickness.
+    position: 20
+    default: '0'
+    desc: Number of through thickness integration points.
   - name: NHISV
     type: I
     width: 10
+    position: 30
     default: '0'
     desc: Number of additional history variables.
   - name: NTENSR
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: Number of components of tensor data taken from the element history variables stored.
+    desc: Number of components of tensor data taken from the element history variables.
   - name: LARGE
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: 'Format size. See cards above. EQ.0: off EQ.1: on T Parametric coordinate of through thickness integration point
-      between -1 and 1 inclusive. SIGij Define the ij stress component. The stresses are defined in the GLOBAL cartesian system.'
-  - name: NTHINT
-    type: I
-    width: 10
-    default: '0'
-    desc: Number of thermal integration points.
-  - name: NTHHSV
-    type: I
-    width: 10
-    default: '0'
-    desc: Number of thermal history variables per thermal integration point. THHSVn nth history variable at the thermal integration
-      point.
+    options:
+    - '0'
+    - '1'
+    desc: Format size (0:off or 1:on).
 - card: '2'
-  repeat: true
   fields:
   - name: T
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Parametric coordinate of through thickness integration point. Between -1 and 1 inclusive.
   - name: SIGXX
     type: F
     width: 10
+    position: 10
+    default: '0.0'
+    desc: Define the xx stress component (global cartesian system).
   - name: SIGYY
     type: F
     width: 10
+    position: 20
+    default: '0.0'
+    desc: Define the yy stress component (global cartesian system).
   - name: SIGZZ
     type: F
     width: 10
+    position: 30
+    default: '0.0'
+    desc: Define the zz stress component (global cartesian system).
   - name: SIGXY
     type: F
     width: 10
+    position: 40
+    default: '0.0'
+    desc: Define the xy stress component (global cartesian system).
   - name: SIGYZ
     type: F
     width: 10
+    position: 50
+    default: '0.0'
+    desc: Define the yz stress component (global cartesian system).
   - name: SIGZX
     type: F
     width: 10
+    position: 60
+    default: '0.0'
+    desc: Define the zx stress component (global cartesian system).
   - name: EPS
     type: F
     width: 10
-    desc: Effective plastic strain. HISVn Define the nth history variable. TENij Define the ijth component of the tensor taken
-      from the history variables. The tensor is defined in the GLOBAL Cartesian system. Define enough lines to provide a total
-      of NTENSOR components, stored six components per line. This applies to material 190 only.
+    position: 70
+    default: '0.0'
+    desc: Effective plastic strain.
 - card: '3'
-  repeat: true
   fields:
   - name: HISV1
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Define the nth history variable. The stresses are defined in the GLOBAL cartesian system
   - name: HISV2
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Define the nth history variable. The stresses are defined in the GLOBAL cartesian system
   - name: HISV3
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Define the nth history variable. The stresses are defined in the GLOBAL cartesian system
   - name: HISV4
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Define the nth history variable. The stresses are defined in the GLOBAL cartesian system
   - name: HISV5
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Define the nth history variable. The stresses are defined in the GLOBAL cartesian system
   - name: HISV6
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Define the nth history variable. The stresses are defined in the GLOBAL cartesian system
   - name: HISV7
     type: F
     width: 10
+    position: 60
+    default: none
+    desc: Define the nth history variable. The stresses are defined in the GLOBAL cartesian system
   - name: HISV8
     type: F
     width: 10
-- card: '4'
-  fields:
-  - name: TENXX
-    type: F
-    width: 10
-  - name: TENYY
-    type: F
-    width: 10
-  - name: TENZZ
-    type: F
-    width: 10
-  - name: TENXY
-    type: F
-    width: 10
-  - name: TENYZ
-    type: F
-    width: 10
-  - name: TENZX
-    type: F
-    width: 10
-- card: '2'
-  fields:
-  - name: T
-    type: F
-    width: 10
-  - name: SIGXX
-    type: F
-    width: 10
-  - name: SIGYY
-    type: F
-    width: 10
-  - name: SIGZZ
-    type: F
-    width: 10
-  - name: SIGXY
-    type: F
-    width: 10
-  - name: null
-    type: Stress Card 2.  Additional Card for LARGE = 1.
-    width: 10
-- card: '3'
-  repeat: true
-  fields:
-  - name: SIGYZ
-    type: F
-    width: 10
-  - name: SIGZX
-    type: F
-    width: 10
-  - name: EPS
-    type: F
-    width: 10
-    desc: Effective plastic strain. HISVn Define the nth history variable. TENij Define the ijth component of the tensor taken
-      from the history variables. The tensor is defined in the GLOBAL Cartesian system. Define enough lines to provide a total
-      of NTENSOR components, stored six components per line. This applies to material 190 only.
-  - name: null
-    type: History Variable Cards.  Additional Cards for LARGE = 1.  Include as many cards as
-    width: 10
-  - name: null
-    type: necessary to collect NHISV (see Card 1) history variables.
-    width: 10
-- card: '4'
-  fields:
-  - name: HISV1
-    type: F
-    width: 10
-  - name: HISV2
-    type: F
-    width: 10
-  - name: HISV3
-    type: F
-    width: 10
-  - name: HISV4
-    type: F
-    width: 10
-  - name: HISV5
-    type: F
-    width: 10
-  - name: null
-    type: Tensor Cards.  Include as many pairs of Cards 5 and 6 as necessary to collect NTENSR
-    width: 10
-  - name: null
-    type: entries.  Note that Cards 5 and 6 must appear as pairs, and that Card 6 may include at
-    width: 10
-  - name: null
-    type: most one value, as indicated below.
-    width: 10
-- card: '5'
-  fields:
-  - name: TENXX
-    type: F
-    width: 10
-  - name: TENYY
-    type: F
-    width: 10
-  - name: TENZZ
-    type: F
-    width: 10
-  - name: TENXY
-    type: F
-    width: 10
-  - name: TENYZ
-    type: F
-    width: 10
-- card: '6'
-  fields:
-  - name: TENZX
-    type: F
-    width: 10
-  - name: null
-    type: Thermal Data Cards for LARGE = 1.
-    width: 10
-  - name: null
-    type: For each element, thermal data cards come after the entire set of mechanical data cards.
-    width: 10
-  - name: null
-    type: For each of the NTHINT thermal integration points, include the following set of cards.
-    width: 10
-  - name: null
-    type: Thermal Time History Cards.  Additional cards for LARGE = 1.  Include as many
-    width: 10
-  - name: null
-    type: cards as needed to collect all the of NTHHSV time history variables per thermal
-    width: 10
-- card: '7'
-  fields:
-  - name: THHSV1
-    type: F
-    width: 10
-  - name: THHSV2
-    type: F
-    width: 10
-  - name: THHSV3
-    type: F
-    width: 10
-  - name: THHSV4
-    type: F
-    width: 10
-  - name: THHSV5
-    type: F
-    width: 10
+    position: 70
+    default: none
+    desc: Define the nth history variable. The stresses are defined in the GLOBAL cartesian system
+remarks: ''
 related:
 - '*INITIAL'
 - '*SET_SHELL'
-notes: ''

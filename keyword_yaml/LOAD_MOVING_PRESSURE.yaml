@@ -1,17 +1,15 @@
 keyword: '*LOAD_MOVING_PRESSURE'
 category: LOAD
-pages:
-- 2840
-- 2844
-purpose: Apply moving pressure loads to a surface. The pressure loads approximate a jet of high velocity fluid impinging on
-  the surface. Multiple surfaces may be defined each acted on by a set of nozzles.
+source: pydyna+manual
+purpose: Apply moving pressure loads to a surface. The pressure loads approximate a jet of high velocity
+  fluid impinging on the surface. Multiple surfaces may be defined each acted on by a set of nozzles.
 cards:
 - card: '1'
-  repeat: true
   fields:
   - name: LOADID
     type: I
     width: 10
+    position: 0
     default: none
     desc: Loading ID
 - card: '2'
@@ -19,90 +17,121 @@ cards:
   - name: NODE1
     type: I
     width: 10
+    position: 0
     default: none
     desc: Node located at the origin of the nozzle
+    link: '*NODE'
   - name: NODE2
     type: I
     width: 10
+    position: 10
     default: none
     desc: Node located at the head of the nozzle
+    link: '*NODE'
   - name: LCID
     type: I
     width: 10
+    position: 20
     default: none
-    desc: Load curve or function ID (see *DEFINE_FUNCTION) defining pressure as a function of radial distance from the center
-      of the jet
+    desc: Load curve or function (see *DEFINE_FUNCTION) ID defining pressure versus radial distance from
+      the center of the jet
   - name: CUTOFF
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Outer radius of jet. The pressure acting outside this radius is set to zero.
+    desc: Outer radius of jet.  The pressure acting outside this radius is set to zero
   - name: LCIDT
     type: I
     width: 10
-    default: '0'
-    desc: Load curve or function ID (see *DEFINE_FUNCTION), which scales the pressure as a function of time. If a load curve
-      isn't specified, the scale factor defaults to 1.0.
+    position: 40
+    default: none
+    desc: "Load curve or function (see *DEFINE_FUNCTION) ID, which scales the pressure as a function of
+      time.\n If a load curve isn't specified, the scale factor defaults to 1.0."
   - name: LCIDD
     type: I
     width: 10
-    default: '0'
-    desc: Load curve or function ID (see *DEFINE_FUNCTION), which scales the pressure as a function of distance from the nozzle.
-      If a load curve isn't specified, the scale factor defaults to 1.0.
+    position: 50
+    default: none
+    desc: "Load curve or function (see *DEFINE_FUNCTION) ID, which scales the pressure as a function of
+      distance from the nozzle.\n If a load curve isn't specified, the scale factor defaults to 1.0."
   - name: IDIR
     type: I
     width: 10
+    position: 60
     default: '0'
-    desc: 'Direction of the pressure applied to the segments (see Remark 1): EQ.0: The normal direction of the segments EQ.1:
-      The direction from the nozzle (NODE1) to the segments EQ.2: The direction from NODE1 to NODE2 EQ.3: Pressure is in the
-      direction from NODE1 to NODE2 but only the normal component is applied on the segments.'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Value that determines the direction of the pressure applied on the segments (see Remark 1)\nEQ.0:\tthe
+      normal direction of the segments\nEQ.1 : the direction from the nozzle(NODE1) to the segments\nEQ.2
+      : the direction from NODE1 to NODE2\nEQ.3 : pressure is in the direction from NODE1 to NODE2 but
+      only the normal component is applied on the segments."
   - name: LSFLG
     type: I
     width: 10
+    position: 70
     default: '0'
-    desc: 'Line-of-sight flag: EQ.0: See Remark 2. EQ.1: Pressure is applied on the first-hit segments from the nozzle.'
+    options:
+    - '0'
+    - '1'
+    desc: "Line-of-sight flag\nEQ.0:\tsee Remark 2\nEQ.1 : pressure is applied on the first - hit segments
+      from the nozzle"
 - card: '3'
   fields:
   - name: ID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Segment set ID, shell element set ID, shell part set ID, or shell part ID. See IDTYPE below.
+    desc: Segment set ID, shell element set ID, part set ID, or part ID.  See IDT below
   - name: IDTYPE
     type: I
     width: 10
-    default: none
-    desc: 'Value that determines the meaning of variable ID. If segments to be loaded are located on solid elements or on
-      thick shell elements, IDTYPE must be set to 0. EQ.0: ID is a segment set ID. EQ.1: ID is a shell set ID. EQ.2: ID is
-      a shell part set ID. EQ.3: ID is a shell part ID.'
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Value that determines the meaning of variable ID:\nEQ.0:\tID is a segment set ID,\nEQ.1:\tID
+      is a shell set ID,\nEQ.2:\tID is a part set ID,\nEQ.3:\tID is a part ID,"
   - name: NIP
     type: I
     width: 10
-    default: 3x3
-    desc: Number of integration points in segment used to compute pressure loads
-remarks: 1. Pressure Direction. Pressure directions for different cases of IDIR are illustrated in Figure 29-5. The magnitude
-  of the pressure, p, is determined by the curves given in LCID, LCIDT and LCIDD. 2. Line of Sight. When LSFLG = 0, this feature
-  is turned off and the originally implemented algorithm of *LOAD_MOVING_PRESSURE is performed. With this algorithm, pressure
-  is applied differently depending on if MPP or SMP is used. In SMP, it works well for non-disjoint and single-layer surfaces.
-  Examples of applying pressure in SMP are demonstrated in Figure 29-6. For continuous surfaces, the pressure is applied to
-  all segments inside the cylinder defined by the CUTOFF radius. However, with disjoint surfaces, the pressure is only applied
-  to the surface which is cut by the line through NODE1 and NODE2. For the cases with multiple layers, the algorithm does
-  not work consistently and may apply the pressure to the bottom layer as illustrated in Figure 29-6. In MPP, pressure will
-  be applied to all segments inside the cylinder (see Figure 29-7). Note that, in the multiple-layer case, the pressure is
-  applied on all layers. When LSFLG = 1, the line-of-sight feature is turned on and the pressure is applied to the first-hit
-  segments (from the nozzle). LS-DYNA will check all the potential segments inside the cylinder to find these segments. Note
-  that this cylinder is defined by the CUTOFF radius, so specifying this radius by a value larger than the effective radius
-  defined by the curve in LCID will unnecessarily increase the computational time. For example, if the curve in LCID is in
-  the range of 0 to 100 with non-zero values only from 0 to 5, the CUTOFF radius should be 5. With this feature, the pressure
-  is applied in the same way in both SMP and MPP (see Figure 29-8). IDIR = 0 NODE1 NODE2 Direction defined by NODE1 and NODE2
-  Cylinder defined by CUTOFF radius Pressure p Segments from card Pressure p in the direction from NODE1 to the segments NODE1
-  IDIR = 1 IDIR = 2 IDIR = 3 NODE1 NODE2 Pressure p in the direction from NODE1 to NODE2 NODE1 NODE2 Only the normal component
-  (in red) of the pressure p (oriented from NODE1 to NODE2) is applied on the segments. Figure 29-5. Pressure directions for
-  different values of IDIR. Direction from NODE1 to NODE2 Pressure p Continuous surface Disjoint surfaces Two-layer case Figure
-  29-6. Applying pressure in SMP when LSFLG = 0 Continuous surface Two-layer case Disjoint surfaces Figure 29-7. Applying
-  pressure in MPP when LSFLG = 0 Continuous surface Two-layer case Disjoint surfaces Figure 29-8. Applying pressure in SMP/MPP
-  when LSFLG = 1
+    position: 20
+    default: none
+    desc: Number of integration in segment used to compute pressure loads.
+remarks: 1. Pressure Direction. Pressure directions for different cases of IDIR are illustrated in Figure
+  29-5. The magnitude of the pressure, p, is determined by the curves given in LCID, LCIDT and LCIDD.
+  2. Line of Sight. When LSFLG = 0, this feature is turned off and the originally implemented algorithm
+  of *LOAD_MOVING_PRESSURE is performed. With this algorithm, pressure is applied differently depending
+  on if MPP or SMP is used. In SMP, it works well for non-disjoint and single-layer surfaces. Examples
+  of applying pressure in SMP are demonstrated in Figure 29-6. For continuous surfaces, the pressure is
+  applied to all segments inside the cylinder defined by the CUTOFF radius. However, with disjoint surfaces,
+  the pressure is only applied to the surface which is cut by the line through NODE1 and NODE2. For the
+  cases with multiple layers, the algorithm does not work consistently and may apply the pressure to the
+  bottom layer as illustrated in Figure 29-6. In MPP, pressure will be applied to all segments inside
+  the cylinder (see Figure 29-7). Note that, in the multiple-layer case, the pressure is applied on all
+  layers. When LSFLG = 1, the line-of-sight feature is turned on and the pressure is applied to the first-hit
+  segments (from the nozzle). LS-DYNA will check all the potential segments inside the cylinder to find
+  these segments. Note that this cylinder is defined by the CUTOFF radius, so specifying this radius by
+  a value larger than the effective radius defined by the curve in LCID will unnecessarily increase the
+  computational time. For example, if the curve in LCID is in the range of 0 to 100 with non-zero values
+  only from 0 to 5, the CUTOFF radius should be 5. With this feature, the pressure is applied in the same
+  way in both SMP and MPP (see Figure 29-8). IDIR = 0 NODE1 NODE2 Direction defined by NODE1 and NODE2
+  Cylinder defined by CUTOFF radius Pressure p Segments from card Pressure p in the direction from NODE1
+  to the segments NODE1 IDIR = 1 IDIR = 2 IDIR = 3 NODE1 NODE2 Pressure p in the direction from NODE1
+  to NODE2 NODE1 NODE2 Only the normal component (in red) of the pressure p (oriented from NODE1 to NODE2)
+  is applied on the segments. Figure 29-5. Pressure directions for different values of IDIR. Direction
+  from NODE1 to NODE2 Pressure p Continuous surface Disjoint surfaces Two-layer case Figure 29-6. Applying
+  pressure in SMP when LSFLG = 0 Continuous surface Two-layer case Disjoint surfaces Figure 29-7. Applying
+  pressure in MPP when LSFLG = 0 Continuous surface Two-layer case Disjoint surfaces Figure 29-8. Applying
+  pressure in SMP/MPP when LSFLG = 1
 related:
 - '*DEFINE_FUNCTION'
 - '*LOAD'
-notes: ''
+- '*NODE'

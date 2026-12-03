@@ -1,96 +1,129 @@
 keyword: '*MAT_156'
 category: MAT
-pages:
-- 1043
-- 1046
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
-    desc: Material density in the initial undeformed configuration
+    position: 10
+    default: none
+    desc: Material density in the initial undeformed configuration.  .
   - name: SNO
     type: F
     width: 10
-    desc: Initial stretch ratio, l0 lorig ⁄ , meaning the length as defined by the nodal points at t= 0 divided by the original
-      initial length. The density for the nodal mass calculation is RO/SNO, or ρlorig l0 ⁄ .
+    position: 20
+    default: none
+    desc: Initial stretch ratio,  , i.e., the current length as defined by the nodal points at t=0 divided
+      by the initial length.  The density for the nodal mass calculation is RO/SNO, or  .
   - name: SRM
     type: F
     width: 10
-    desc: Maximum strain rate
+    position: 30
+    default: none
+    desc: Maximum strain rate..
   - name: PIS
     type: F
     width: 10
-    desc: Peak isometric stress corresponding to the dimensionless value of unity in the dimensionless stress as a function
-      of strain; see SSP below.
+    position: 40
+    default: none
+    desc: Peak isometric stress corresponding to the dimensionless value of unity in the dimensionless
+      stress versus strain function, see SSP below
   - name: SSM
     type: F
     width: 10
-    desc: Strain when the dimensionless stress as a function of strain, SSP below, reaches its maximum stress value
+    position: 50
+    default: none
+    desc: Strain when the dimensionless stress versus strain function, SSP below, reaches its maximum
+      stress value.
   - name: CER
     type: F
     width: 10
-    desc: Constant, governing the exponential rise of SSP. Required if SSP = 0.0.
+    position: 60
+    default: none
+    desc: Constant, governing the exponential rise of SSP.  Required if SSP=0.
   - name: DMP
     type: F
     width: 10
-    desc: Damping constant (stress × time units)
+    position: 70
+    default: none
+    desc: Damping constant
 - card: '2'
   fields:
   - name: ALM
     type: F
     width: 10
-    default: '0.0'
-    desc: 'Activation level as a function of time: LT.0.0: Absolute value gives load curve ID. GE.0.0: Constant value of ALM
-      is used.'
+    position: 0
+    default: none
+    desc: 'Activation level vs. time.
+
+      LT.0: absolute value gives load curve ID
+
+      GE.0: constant value of ALM is used'
   - name: SFR
     type: F
     width: 10
-    default: '1.0'
-    desc: 'Scale factor for strain rate maximum as a function of activation level, a(t): LT.0.0: Absolute value gives load
-      curve ID. GE.0.0: Constant value of 1.0 is used.'
+    position: 10
+    default: none
+    desc: 'Scale factor for strain rate maximum vs. the stretch ratio,  .
+
+      LT.0: absolute value gives load curve ID
+
+      GE.0: constant value of 1.0 is used'
   - name: SVS
     type: F
     width: 10
-    default: '1.0'
-    desc: 'Active dimensionless tensile stress as a function of the stretch ratio, llorig ⁄ : LT.0.0: Absolute value gives
-      load curve ID. GE.0.0: Constant value of 1.0 is used.'
+    position: 20
+    default: none
+    desc: 'Active dimensionless tensile stress vs. the stretch ratio,  .
+
+      LT.0: absolute value gives load curve ID
+
+      GE.0: constant value of 1.0 is used'
   - name: SVR
     type: F
     width: 10
-    default: '1.0'
-    desc: 'Active dimensionless tensile stress as a function of the normalized strain rate, ε̅̇: LT.0.0: Absolute value gives
-      load curve ID. GE.0.0: Constant value of 1.0 is used.'
+    position: 30
+    default: none
+    desc: 'Active dimensionless tensile stress vs. the normalized strain rate,  .
+
+      LT.0: absolute value gives load curve ID
+
+      GE.0: constant value of 1.0 is used.'
   - name: SSP
     type: F
     width: 10
-    default: '0.0'
-    desc: 'Isometric dimensionless stress as a function of the stretch ratio, llorig ⁄ , for the parallel elastic element:
-      LT.0.0: Absolute value gives load curve ID or table ID (see Remarks). EQ.0.0: Exponential function is used (see Remarks).
-      GT.0.0: Constant value of 0.0 is used.'
-remarks: 'The material behavior of the muscle model is adapted from *MAT_S15 (the spring muscle model) and treated here as
-  a standard material. The initial length of muscle is calculated automatically. The force, relative length and shortening
-  velocity are replaced by stress, strain and strain rate. A new parallel damping element is added. The strain ε and normalized
-  strain rate ε̅̇ are defined respectively as ε= l lorig −1 = SNO × l l0 −1 and, ε̅̇ = l lorig ε̇ ε̇max = SNO × l l0 × ε̇
-  SFR × SRM where ε̇ = ∆ε/∆t (current strain increment divided by current time step), l is the current muscle length, and
-  lorig is the original muscle length. From the relation above, it is known: lorig = l0 1 + ε0 where ε0 = SNO −1 and l0 is
-  the muscle length at t= 0. Stress of Contractile Element is: σ1 = σmaxa(t)f( l lorig ) g(ε̅̇) , where σmax = PIS, a(t) =
-  ALM, f(l/lorig) = SVS, and g(ε̅̇) = SVR. Stress of Passive Element is: σ2 = ⎩{{{⎨ {{{⎧σmaxh( l lorig ) for curve σmaxh(ε̅̇,
-  l lorig ) for table where h = SSP. For SSP < 0, the absolute value gives a load curve ID or table ID. The load curve defines
-  isometric dimensionless stress h as a function of stretch ratio l/lorig. The table defines for each normalized strain rate
-  ε̅̇ a load curve giving the isometric dimensionless stress h as a function of stretch ratio l/lorig for that rate. For the
-  exponential relationship (SSP = 0): h(l lorig ⁄ ) = ⎩{{{{⎨ {{{{⎧0 l lorig ⁄ < 1 1 exp(CER) −1 [ exp (CER SSM ε) −1] l lorig
-  ⁄ ≥1 CER ≠0 ε SSM l lorig ⁄ ≥1 CER = 0 Stress of Damping Element is: σ3 = DMP × l lorig ε̇ . Total Stress is: σ= σ1 + σ2
-  + σ3 .'
+    position: 40
+    default: none
+    desc: "Isometric dimensionless stress vs. the stretch ratio,   for the parallel elastic element. \nLT.0:
+      absolute value gives load curve ID\nEQ.0: exponential function is used (see below)\nGT.0: constant
+      value of 0.0 is used"
+remarks: 'The material behavior of the muscle model is adapted from *MAT_S15 (the spring muscle model)
+  and treated here as a standard material. The initial length of muscle is calculated automatically. The
+  force, relative length and shortening velocity are replaced by stress, strain and strain rate. A new
+  parallel damping element is added. The strain ε and normalized strain rate ε̅̇ are defined respectively
+  as ε= l lorig −1 = SNO × l l0 −1 and, ε̅̇ = l lorig ε̇ ε̇max = SNO × l l0 × ε̇ SFR × SRM where ε̇ =
+  ∆ε/∆t (current strain increment divided by current time step), l is the current muscle length, and lorig
+  is the original muscle length. From the relation above, it is known: lorig = l0 1 + ε0 where ε0 = SNO
+  −1 and l0 is the muscle length at t= 0. Stress of Contractile Element is: σ1 = σmaxa(t)f( l lorig )
+  g(ε̅̇) , where σmax = PIS, a(t) = ALM, f(l/lorig) = SVS, and g(ε̅̇) = SVR. Stress of Passive Element
+  is: σ2 = ⎩{{{⎨ {{{⎧σmaxh( l lorig ) for curve σmaxh(ε̅̇, l lorig ) for table where h = SSP. For SSP
+  < 0, the absolute value gives a load curve ID or table ID. The load curve defines isometric dimensionless
+  stress h as a function of stretch ratio l/lorig. The table defines for each normalized strain rate ε̅̇
+  a load curve giving the isometric dimensionless stress h as a function of stretch ratio l/lorig for
+  that rate. For the exponential relationship (SSP = 0): h(l lorig ⁄ ) = ⎩{{{{⎨ {{{{⎧0 l lorig ⁄ < 1 1
+  exp(CER) −1 [ exp (CER SSM ε) −1] l lorig ⁄ ≥1 CER ≠0 ε SSM l lorig ⁄ ≥1 CER = 0 Stress of Damping Element
+  is: σ3 = DMP × l lorig ε̇ . Total Stress is: σ= σ1 + σ2 + σ3 .'
 related:
 - '*MAT_MUSCLE'
 - '*MAT_S15'
 - '*MAT_SPRING_MUSCLE'
 - '*PART'
-notes: ''

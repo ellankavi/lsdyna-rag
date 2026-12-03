@@ -1,89 +1,100 @@
 keyword: '*MAT_T10'
-category: MAT_THERMAL
-pages:
-- 1879
-- 1881
+category: MAT
+source: pydyna+manual
 purpose: ''
 cards:
-- card: 1a
+- card: '1'
   fields:
   - name: TMID
-    type: A8
+    type: I
     width: 10
-    desc: Thermal material identification. A unique number or label not exceeding 8 characters must be specified.
+    position: 0
+    default: none
+    desc: Thermal conductivity at T1al material identification, a unique number has to be used.
   - name: TRO
     type: F
     width: 10
-    desc: 'Thermal density: EQ.0.0: default to structural density'
+    position: 10
+    default: none
+    desc: 'Thermal density:
+
+      EQ 0.0 structural density(default).'
   - name: TGRLC
-    type: F
+    type: I
     width: 10
-    desc: 'Thermal generation rate curve number (see *DEFINE_CURVE): NE.0: function of mechanical history variable TGHSV EQ.0:
-      use mechanical history variable TGHSV times constant multiplier value TGMULT.'
+    position: 20
+    default: none
+    desc: "Thermal generation rate (see *DEFINE_CURVE).\nGT.0:\tLoad curve ID defining thermal generation
+      rate as a function of time\nEQ.0 : Thermal generation rate is the constant multiplier, TGMULT.\nLT.0
+      : | TGRLC | is a load curve ID defining thermal generation rate as a function of temperature."
+    link: '*DEFINE_CURVE'
   - name: TGMULT
     type: F
     width: 10
-    desc: 'Thermal generation rate multiplier: EQ.0.0: no heat generation'
+    position: 30
+    default: none
+    desc: 'Thermal generation rate multiplier.Defines a volumetric heat rate (W/m^3 in SI units system).:
+
+      EQ.0.0: no heat generation.'
   - name: TLAT
     type: F
     width: 10
-    desc: Phase change temperature
+    position: 40
+    default: none
+    desc: Phase change temperature.
   - name: HLAT
     type: F
     width: 10
-    desc: Latent heat
-- card: 1b
-  fields:
-  - name: TMID
-    type: A8
-    width: 10
-    desc: Thermal material identification. A unique number or label not exceeding 8 characters must be specified.
-  - name: TRO
-    type: F
-    width: 10
-    desc: 'Thermal density: EQ.0.0: default to structural density'
-  - name: TGRLC
-    type: F
-    width: 10
-    desc: 'Thermal generation rate curve number (see *DEFINE_CURVE): NE.0: function of mechanical history variable TGHSV EQ.0:
-      use mechanical history variable TGHSV times constant multiplier value TGMULT.'
-  - name: TGMULT
-    type: F
-    width: 10
-    desc: 'Thermal generation rate multiplier: EQ.0.0: no heat generation'
-  - name: TLAT
-    type: F
-    width: 10
-    desc: Phase change temperature
-  - name: HLAT
-    type: F
-    width: 10
-    desc: Latent heat
+    position: 50
+    default: none
+    desc: Latent heat.
 - card: '2'
   fields:
   - name: HCLC
-    type: F
+    type: I
     width: 10
-    desc: Load curve ID specifying specific heat as a function of temperature, or, if HCHSV > 0, as a function of a mechanical
-      material history variable HCHSV
+    position: 0
+    default: none
+    desc: "Load curve ID specifying specific heat as a function of temperature, or, if |HCHSV| > 0:\nGT.0:\tLoad
+      curve specifying the specific heat as a function of the mechanical history variable specified by
+      HCHSV.\nLT.0 : Table of load curves for different temperatures.Each curve specifies the specific
+      heat as a function of the mechanical history variable specified by HCHSV"
+    link: '*DEFINE_CURVE'
   - name: TCLC
-    type: F
+    type: I
     width: 10
-    desc: Load curve ID specifying thermal conductivity as a function of temperature, or if TCHSV > 0, as a function of a
-      mechanical material history variable TCHSV
+    position: 10
+    default: none
+    desc: "Load curve ID specifying thermal conductivity as a function of temperature, or if |TCHSV| >
+      0:\nGT.0:\tLoad curve giving thermal conductivity as a function of the mechanical history variable
+      specified by TCHSV.\nLT.0 : Table of load curves for different temperatures.Each curve is a function
+      of the mechanical history variable specified by TCHSV"
+    link: '*DEFINE_CURVE'
   - name: HCHSV
     type: F
     width: 10
-    desc: 'Optional: mechanical history variable # used by HCLC'
+    position: 20
+    default: none
+    desc: "Optional:\nGT.0.0:\tmechanical history variable # used by HCL\nLT.0.0:\tas above but | HCHSV
+      |= 1 - 6 points to the six stress components, | HCHSV |= 7 to plastic strain,and | HCHSV |= 7 +
+      k points to history variable k"
   - name: TCHSV
     type: F
     width: 10
-    desc: 'Optional: mechanical history variable # used by TCLC'
+    position: 30
+    default: none
+    desc: "Optional:\nGT.0.0:\tmechanical history variable # used by TCLC\nLT.0.0:\tas above but | TCHSV
+      |= 1 - 6 points to the six stress components, | TCHSV |= 7 to plastic strain,and | TCHSV |= 7 +
+      k points to history variable k"
   - name: TGHSV
     type: F
     width: 10
-    desc: 'Optional: mechanical history variable # used by TGRLC'
+    position: 40
+    default: none
+    desc: "Optional:\nGT.0.0:\tmechanical history variable # used by TGRLC\nLT.0.0:\tas above but | TGHSV
+      |= 1 - 6 points to the six stress components, | TGHSV |= 7 to plastic strain,and | TGHSV |= 7 +
+      k points to history variable k"
+remarks: ''
 related:
 - '*DEFINE_CURVE'
 - '*MAT_THERMAL_ISOTROPIC_TD_LC'
-notes: ''

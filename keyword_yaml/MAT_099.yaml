@@ -1,99 +1,132 @@
 keyword: '*MAT_099'
 category: MAT
-pages:
-- 674
-- 675
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
+    position: 0
     default: none
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Mass density E Young's modulus
+    desc: Mass density.
   - name: E
     type: F
     width: 10
+    position: 20
     default: none
+    desc: Young's modulus.
   - name: PR
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Poisson's ratio
+    desc: Poisson's ratio.
   - name: VP
     type: F
     width: 10
-    default: '0.0'
-    desc: 'Formulation for rate effects: EQ.0.0: Scale yield stress (default) EQ.1.0: Viscoplastic formulation This option
-      applies only to the 4-node shell and 8-node thick shell'
+    position: 40
+    default: none
+    desc: "Formulation for rate effects \nEQ.0.0: Scale yield stress (Default), \nEQ.1.0:Viscoplastic
+      formulation. \nThis option only applies to the 4-node shell and 8-node thick shell, if and only
+      if through thickness integration points is used."
   - name: EPPFR
     type: F
     width: 10
-    default: '1016'
-    desc: Plastic strain at which material ruptures (logarithmic)
+    position: 50
+    default: '1.E+16'
+    desc: Plastic strain at which material ruptures(logrithmic).
   - name: LCDM
     type: I
     width: 10
-    default: optional
-    desc: Load curve ID defining nonlinear damage curve. See Figure M81-2.
+    position: 60
+    default: none
+    desc: Load curve ID defining nonlinear damage curve.
+    link: '*DEFINE_CURVE'
   - name: NUMINT
     type: I
     width: 10
-    default: '{all}'
-    desc: Number of through thickness integration points which must fail before the element is deleted. If zero, all points
-      must fail. The default of all integration points is not recommended since elements undergoing large strain are often
-      not deleted due to nodal fiber rotations which limit 0 strains at active integration points after most points have failed.
-      Better results are obtained if NUMINT is set to 1 or a number less than one half of the number of through thickness
-      points. For example, if four through thickness points are used, NUMINT should not exceed 2, even for fully integrated
-      shells which have 16 integration points. A See Remark 1 in *MAT_098. B See Remark 1 in *MAT_098. N See Remark 1 in *MAT_098.
-      C See Remark 1 in *MAT_098.
+    position: 70
+    default: none
+    desc: Number of through thickness integration points which must fail before the element is deleted.
+      (If zero, all points must fail.) The default of all integration points is not recommended since
+      elements undergoing large strain are often not deleted due to nodal fiber rotations which limit
+      strains at active integration points after most points have failed. Better results are obtained
+      if NUMINT is set to 1 or a number less than one half of the number of through thickness points.
+      For example, if four through thickness points are used, NUMINT should not exceed 2, even for fully
+      integrated shells which have 16 integration points.
 - card: '2'
   fields:
   - name: A
     type: F
     width: 10
+    position: 0
     default: none
+    desc: 'Input constants.
+
+      See Keyword Manual page 280 (volume two) for further information.'
   - name: B
     type: F
     width: 10
-    default: '0.0'
+    position: 10
+    default: none
+    desc: 'Input constants.
+
+      See Keyword Manual page 280 (volume two) for further information.'
   - name: N
     type: F
     width: 10
-    default: '0.0'
+    position: 20
+    default: none
+    desc: 'Input constants
+
+      See Keyword Manual page 280 (volume two) for further information.'
   - name: C
     type: F
     width: 10
-    default: '0.0'
+    position: 30
+    default: none
+    desc: 'Input constants
+
+      See Keyword Manual page 280 (volume two) for further information.'
   - name: PSFAIL
     type: F
     width: 10
-    default: '1017'
-    desc: Principal plastic strain at failure. If zero, failure is not considered.
+    position: 40
+    default: '1.0E+17'
+    desc: 'Effective plastic strain at failure.
+
+      EQ.0: Failure is not considered (default).'
   - name: SIGMAX
     type: F
     width: 10
-    default: SIGSAT
-    desc: Maximum stress obtainable from work hardening before rate effects are added (optional). This option is ignored if
-      VP = 1.0.
+    position: 50
+    default: '1.0E+28'
+    desc: Maximum stress obtainable from work hardening, before rate effects are added(optional). This
+      option is ignored if VP=1.0.
   - name: SIGSAT
     type: F
     width: 10
-    default: '1028'
-    desc: Saturation stress which limits the maximum value of effective stress which can develop after rate effects are added
-      (optional).
+    position: 60
+    default: '1.0E+28'
+    desc: Saturation stress which limits the maximum value of effective stress which can develop after
+      rate effects are added.(optional)
   - name: EPSO
     type: F
     width: 10
+    position: 70
     default: '1.0'
+    desc: Effective plastic strain rate. This value depends on the time units. Typically input 1 for units
+      of seconds, 0.001 for units of milliseconds, 0.000001 for microseconds, etc.
 remarks: See the description for the SIMPLIFIED_JOHNSON_COOK model above.
 related:
+- '*DEFINE_CURVE'
 - '*MAT_098'
 - '*PART'
-notes: ''

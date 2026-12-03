@@ -1,8 +1,6 @@
 keyword: '*CESE_CONTROL_TIMESTEP'
 category: CESE
-pages:
-- 70
-- 70
+source: pydyna+manual
 purpose: Sets the time-step control parameters for the CESE compressible flow solver.
 cards:
 - card: '1'
@@ -10,19 +8,27 @@ cards:
   - name: IDDT
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: 'Sets the time step option: EQ.0: fixed time step size (DTINT, meaning the given initial time step size) NE.0: the
-      time step size will be calculated based on the given CFL-number and the flow solution at the previous time step.'
+    desc: "Set the time step option:\n EQ.0: Fixed time step size ( DTINT, i.e., given initial time step
+      size) \n NE.0: the time step size will be calculated based on the given CFL-number and the flow
+      solution at the previous time step."
   - name: CFL
     type: F
     width: 10
+    position: 10
     default: '0.9'
-    desc: CFL number (Courant–Friedrichs–Lewy condition) (0.0 < CFL ≤ 1.0)
+    desc: 'CFL number (Courant�CFriedrichs�CLewy condition)
+
+      ( 0.0 < CFL <= 1.0 )
+
+      .'
   - name: DTINT
     type: F
     width: 10
-    default: 10-3
-    desc: Initial time step size
+    position: 20
+    default: '1.0e-3'
+    desc: Initial time step size.
+remarks: ''
 related:
 - '*CESE'
-notes: ''

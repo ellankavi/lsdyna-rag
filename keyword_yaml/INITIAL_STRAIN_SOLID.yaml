@@ -1,43 +1,63 @@
 keyword: '*INITIAL_STRAIN_SOLID'
 category: INITIAL
-pages:
-- 2596
-- 2597
-purpose: 'Initialize strain tensor at element center. This keyword can be used for multistage metal forming operations where
-  the accumulated strain is of interest. These strain tensors are defined at the element center and are used for post-processing
-  only. The strains are defined in the global Cartesian coordinate system. The *DATABASE_EXTENT_BINARY flag STRFLG must be
-  set to unity for this keyword to work. This capability is not available for the cohesive element since it is based on displacements,
-  not strains. Card Sets. Define as many solid elements in this section as desired: one pair of cards per element. The input
-  is assumed to terminate when a new keyword ("*") card is detected.'
+source: pydyna+manual
+purpose: 'Initialize strain tensor at element center. This keyword can be used for multistage metal forming
+  operations where the accumulated strain is of interest. These strain tensors are defined at the element
+  center and are used for post-processing only. The strains are defined in the global Cartesian coordinate
+  system. The *DATABASE_EXTENT_BINARY flag STRFLG must be set to unity for this keyword to work. This
+  capability is not available for the cohesive element since it is based on displacements, not strains.
+  Card Sets. Define as many solid elements in this section as desired: one pair of cards per element.
+  The input is assumed to terminate when a new keyword ("*") card is detected.'
 cards:
 - card: '1'
   fields:
   - name: EID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Element ID or solid element set ID when the SET keyword option is used.
+    desc: ' element ID.'
+    link: '*ELEMENT_SOLID'
 - card: '2'
   fields:
-  - name: EPSxx
+  - name: EPSXX
     type: F
     width: 10
-  - name: EPSyy
+    position: 0
+    default: '0.0'
+    desc: Define the ij strain component.  The strains are defined in the GLOBAL cartesian system.
+  - name: EPSYY
     type: F
     width: 10
-  - name: EPSzz
+    position: 10
+    default: '0.0'
+    desc: Define the ij strain component.  The strains are defined in the GLOBAL cartesian system
+  - name: EPSZZ
     type: F
     width: 10
-  - name: EPSxy
+    position: 20
+    default: '0.0'
+    desc: Define the ij strain component.  The strains are defined in the GLOBAL cartesian system
+  - name: EPSXY
     type: F
     width: 10
-  - name: EPSyz
+    position: 30
+    default: '0.0'
+    desc: Define the ij strain component.  The strains are defined in the GLOBAL cartesian system
+  - name: EPSYZ
     type: F
     width: 10
-  - name: EPSzx
+    position: 40
+    default: '0.0'
+    desc: Define the ij strain component.  The strains are defined in the GLOBAL cartesian system
+  - name: EPSZX
     type: F
     width: 10
+    position: 50
+    default: '0.0'
+    desc: Define the ij strain component.  The strains are defined in the GLOBAL cartesian system
+remarks: ''
 related:
 - '*DATABASE_EXTENT_BINARY'
+- '*ELEMENT_SOLID'
 - '*INITIAL'
-notes: ''

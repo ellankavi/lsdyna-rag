@@ -1,22 +1,20 @@
 keyword: '*INCLUDE_COMPENSATION_CURRENT_TOOLS'
 category: INCLUDE
-pages:
-- 2500
-- 2500
-purpose: Include the tool mesh information in keyword format. This file is the tool mesh used for the current forming simulation.
-  This keyword is used with *INTER- FACE_COMPENSATION_3D to compensate stamping tool shapes for springback with an iterative
-  method.
+source: pydyna+manual
+purpose: Include the tool mesh information in keyword format. This file is the tool mesh used for the
+  current forming simulation. This keyword is used with *INTER- FACE_COMPENSATION_3D to compensate stamping
+  tool shapes for springback with an iterative method.
 cards:
 - card: '1'
   fields:
   - name: FILENAME
-    type: A80
-    width: 10
-    default: rigid.tmp
-    desc: File that includes the nodes and element information for the last state of the springback simulation. If the file
-      is named as rigid0.tmp, the elements of the tools get refined along the outline of the part. Draw bead nodes must be
-      included in this file so that they will be modified together with the rigid tools.
+    type: A
+    width: 256
+    position: 0
+    default: none
+    desc: Name of the keyword files containing nodes and elements information, with adaptive constraints
+      if exist. Currently all blanks must have the same numbers of nodes and elements.
+remarks: ''
 related:
 - '*INCLUDE'
 - '*INTER'
-notes: ''

@@ -1,21 +1,21 @@
 keyword: '*CHEMISTRY_COMPOSITION'
 category: CHEMISTRY
-pages:
-- 111
-- 111
-purpose: Provides a general way to specify a chemical composition via a list of species mole numbers in the context of a Chemkin
-  database model.
+source: pydyna+manual
+purpose: Provides a general way to specify a chemical composition via a list of species mole numbers in
+  the context of a Chemkin database model.
 cards:
 - card: '1'
   fields:
   - name: ID
     type: I
     width: 10
+    position: 0
     default: none
     desc: A unique identifier among all chemistry compositions.
   - name: MODELID
     type: I
     width: 10
+    position: 10
     default: none
     desc: Identifier of a Chemkin-compatible chemistry model.
 - card: '2'
@@ -23,17 +23,17 @@ cards:
   - name: MOLFR
     type: F
     width: 10
+    position: 0
     default: none
-    desc: The number of moles corresponding to the species named in the SPECIES field. But if used with a *STOCHASTIC_TBX_PARTI-
-      CLES card, it is the molar concentration of the species (in units of moles/[length]3, where "[length]" is the user's
-      length unit).
+    desc: The mole number corresponding to the species named in the SPECIES field.
   - name: SPECIES
     type: A
-    width: 10
+    width: 70
+    position: 10
     default: none
-    desc: The Chemkin-compatible name of a chemical species that is defined in the chemistry model identified by MODELID (see
-      *CHEMISTRY_MODEL).
+    desc: The Chemkin-compatible name of a chemical species that is defined in the chemistry model identified
+      by MODELID (see *CHEMISTRY_MODEL).
+remarks: ''
 related:
 - '*CHEMISTRY_MODEL'
 - '*STOCHASTIC_TBX_PARTI'
-notes: ''

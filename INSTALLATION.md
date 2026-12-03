@@ -22,7 +22,7 @@ On Windows, set `PYTHONUTF8=1` so YAML/deck files are read as UTF-8.
 python build_vectordb.py
 ```
 
-This embeds every YAML in `keyword_yaml2/` into `vectordb/` (wiped and rebuilt
+This embeds every YAML in `keyword_yaml/` into `vectordb/` (wiped and rebuilt
 each run). The first run downloads the `all-MiniLM-L6-v2` ONNX model (~80 MB)
 into `~/.cache/chroma/onnx_models/`. Re-run it whenever the KB changes.
 
@@ -41,10 +41,10 @@ The same settings are available as `--provider` / `--model` flags.
 ## 4. Rebuilding the KB (maintainers only)
 
 ```bash
-python build_kb_from_pydyna.py     # third_party/pydyna/kwd.json -> keyword_yaml2/
-python merge_our_metadata.py       # add purpose/remarks/related from keyword_yaml/
-python lint_kb.py                  # sanity check
+python build_kb_from_pydyna.py     # third_party/pydyna/kwd.json -> keyword_yaml/ (+ lint)
 python build_vectordb.py           # re-embed
 ```
 
 `third_party/pydyna/NOTICE.md` explains how to refresh the vendored `kwd.json`.
+pydyna has no keyword-level descriptions, so a rebuild leaves `purpose` and
+`remarks` empty.

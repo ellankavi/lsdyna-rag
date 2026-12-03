@@ -1,8 +1,6 @@
 keyword: '*SET_SOLID_ADD'
 category: SET
-pages:
-- 3239
-- 3239
+source: pydyna+manual
 purpose: Define a solid set by combining solid sets.
 cards:
 - card: '1'
@@ -10,39 +8,79 @@ cards:
   - name: SID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Set ID of new solid set. All solid sets should have a unique set ID.
+    desc: Solid element set ID. All shell sets should have a unique set ID.
   - name: SOLVER
     type: A
     width: 10
+    position: 10
     default: MECH
-    desc: Name of solver using this set (MECH, CESE, etc.) SSID[N] The Nth solid set ID.
+    options:
+    - MECH
+    - CESE
+    - ICFD
+    desc: "EQ.MECH: mechanics.\n EQ.CESE: CE/SE compressible fluid flow solver.\nEQ.ICFD: Incompressible
+      fluid flow solver."
 - card: '2'
   fields:
-  - name: SSID1
+  - name: DSID1
     type: I
     width: 10
-  - name: SSID2
+    position: 0
+    default: none
+    desc: First solid set ID.
+    link: '*SET_SOLID'
+  - name: DSID2
     type: I
     width: 10
-  - name: SSID3
+    position: 10
+    default: none
+    desc: Second solid set ID.
+    link: '*SET_SOLID'
+  - name: DSID3
     type: I
     width: 10
-  - name: SSID4
+    position: 20
+    default: none
+    desc: Third solid set ID.
+    link: '*SET_SOLID'
+  - name: DSID4
     type: I
     width: 10
-  - name: SSID5
+    position: 30
+    default: none
+    desc: Fourth solid set ID.
+    link: '*SET_SOLID'
+  - name: DSID5
     type: I
     width: 10
-  - name: SSID6
+    position: 40
+    default: none
+    desc: Fifth solid set ID.
+    link: '*SET_SOLID'
+  - name: DSID6
     type: I
     width: 10
-  - name: SSID7
+    position: 50
+    default: none
+    desc: Sixth solid set ID.
+    link: '*SET_SOLID'
+  - name: DSID7
     type: I
     width: 10
-  - name: SSID8
+    position: 60
+    default: none
+    desc: Seventh solid set ID.
+    link: '*SET_SOLID'
+  - name: DSID8
     type: I
     width: 10
-remarks: 1. Solver. This field is used by a non-mechanics solver to create a set defined on that solver's mesh. By default,
-  the set refers to the mechanics mesh.
-notes: ''
+    position: 70
+    default: none
+    desc: Eighth solid set ID.
+    link: '*SET_SOLID'
+remarks: 1. Solver. This field is used by a non-mechanics solver to create a set defined on that solver's
+  mesh. By default, the set refers to the mechanics mesh.
+related:
+- '*SET_SOLID'

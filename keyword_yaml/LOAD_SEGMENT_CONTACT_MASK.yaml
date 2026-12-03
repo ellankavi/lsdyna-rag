@@ -1,90 +1,195 @@
 keyword: '*LOAD_SEGMENT_CONTACT_MASK'
 category: LOAD
-pages:
-- 2867
-- 2868
-purpose: Mask the pressure from a *LOAD_SEGMENT_SET when the pressure segments are in contact with another material. For non-Mortar
-  contact, this keyword is currently only supported in the MPP version, while Mortar contact is supported in all versions.
-  Note that the Heading Card is required.
+source: pydyna+manual
+purpose: Mask the pressure from a *LOAD_SEGMENT_SET when the pressure segments are in contact with another
+  material. For non-Mortar contact, this keyword is currently only supported in the MPP version, while
+  Mortar contact is supported in all versions. Note that the Heading Card is required.
 cards:
 - card: '1'
   fields:
   - name: ID
     type: I
     width: 10
-  - name: HEADING
-    type: A70
-    width: 10
-  - name: null
-    type: Load Set Card.
-    width: 10
+    position: 0
+    default: none
+    desc: loading ID
+  - name: Heading
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: A description of the loading.
 - card: '2'
-  repeat: true
   fields:
   - name: LSID
     type: I
     width: 10
-    desc: Load set ID to mask, which must match a *LOAD_SEGMENT_- SET. See Remark 2.
+    position: 0
+    default: none
+    desc: "Load set ID to mask, which must match a *LOAD_SEGMENT_SET.\tSee Remark 2."
   - name: P1
     type: F
     width: 10
-    desc: Lower pressure limit. When the surface pressure due to contact is below P1, no masking is done and the full load
-      defined in *LOAD_SEGMENT_SET is applied. For pressures between P1 and P2 see Remark 1.
+    position: 10
+    default: none
+    desc: "Lower pressure limit. When the surface pressure due to contact is\n\tbelow P1, no masking is
+      done and the full load defined in *LOAD_SEGMENT_SET is applied.\n For pressures between P1 and P2
+      see Remark 1."
   - name: P2
     type: F
     width: 10
-    desc: Upper pressure limit. When the surface pressure due to contact is above P2, no load is applied due to the *LOAD_SEGMENT_SET.
-      For pressures between P1 and P2 see Remark 1. CIDn The IDs of contacts that can mask the pressure loads. The specified
-      contact definitions must all be of the same type. Furthermore, only non-automatic SURFACE_TO_SURFACE (two way) and AUTOMATIC_SURFACE_TO_SURFACE_TIEBREAK
-      contacts are supported. For TIEBREAK contacts, pressure is masked until the tie fails. Once the tie fails, the full
-      pressure will be applied for the remainder of the simulation. The values P1 and P2 are ignored. For other contact types,
-      the contact forces, along with the nodal contact surface areas, are used to compute the contact pressure at each node
-      to determine any masking effect.
+    position: 20
+    default: none
+    desc: "Upper pressure limit. When the surface pressure due to contact is\n\tabove P2, no load is applied
+      due to the *LOAD_SEGMENT_SET. For pressures between P1 and P2 see Remark 1."
   - name: CID1
     type: I
     width: 10
+    position: 30
+    default: none
+    desc: "The IDs of contacts that can mask the pressure loads. The specified contact definitions must
+      all be of the same type. Furthermore, only\n\tSURFACE_TO_SURFACE (two way) or AUTOMATIC_SURFACE_TO_SURFACE_TIEBREAK
+      are supported.\n\tFor TIEBREAK contacts, pressure is masked until the tie fails. Once\tthe tie fails,
+      the full pressure will be applied for the remainder of the\n\tsimulation. The values P1 and P2 are
+      ignored. For other contact types, the contact forces, along with the nodal\n\tcontact surface areas,
+      are used to compute the contact pressure at\teach node to determine any masking effect."
   - name: CID2
     type: I
     width: 10
+    position: 40
+    default: none
+    desc: "The IDs of contacts that can mask the pressure loads. The specified contact definitions must
+      all be of the same type. Furthermore, only\n\tSURFACE_TO_SURFACE (two way) or AUTOMATIC_SURFACE_TO_SURFACE_TIEBREAK
+      are supported.\n\tFor TIEBREAK contacts, pressure is masked until the tie fails. Once\tthe tie fails,
+      the full pressure will be applied for the remainder of the\n\tsimulation. The values P1 and P2 are
+      ignored. For other contact types, the contact forces, along with the nodal\n\tcontact surface areas,
+      are used to compute the contact pressure at\teach node to determine any masking effect."
   - name: CID3
     type: I
     width: 10
+    position: 50
+    default: none
+    desc: "The IDs of contacts that can mask the pressure loads. The specified contact definitions must
+      all be of the same type. Furthermore, only\n\tSURFACE_TO_SURFACE (two way) or AUTOMATIC_SURFACE_TO_SURFACE_TIEBREAK
+      are supported.\n\tFor TIEBREAK contacts, pressure is masked until the tie fails. Once\tthe tie fails,
+      the full pressure will be applied for the remainder of the\n\tsimulation. The values P1 and P2 are
+      ignored. For other contact types, the contact forces, along with the nodal\n\tcontact surface areas,
+      are used to compute the contact pressure at\teach node to determine any masking effect."
   - name: CID4
     type: I
     width: 10
+    position: 60
+    default: none
+    desc: "The IDs of contacts that can mask the pressure loads. The specified contact definitions must
+      all be of the same type. Furthermore, only\n\tSURFACE_TO_SURFACE (two way) or AUTOMATIC_SURFACE_TO_SURFACE_TIEBREAK
+      are supported.\n\tFor TIEBREAK contacts, pressure is masked until the tie fails. Once\tthe tie fails,
+      the full pressure will be applied for the remainder of the\n\tsimulation. The values P1 and P2 are
+      ignored. For other contact types, the contact forces, along with the nodal\n\tcontact surface areas,
+      are used to compute the contact pressure at\teach node to determine any masking effect."
   - name: CID5
     type: I
     width: 10
+    position: 70
+    default: none
+    desc: "The IDs of contacts that can mask the pressure loads. The specified contact definitions must
+      all be of the same type. Furthermore, only\n\tSURFACE_TO_SURFACE (two way) or AUTOMATIC_SURFACE_TO_SURFACE_TIEBREAK
+      are supported.\n\tFor TIEBREAK contacts, pressure is masked until the tie fails. Once\tthe tie fails,
+      the full pressure will be applied for the remainder of the\n\tsimulation. The values P1 and P2 are
+      ignored. For other contact types, the contact forces, along with the nodal\n\tcontact surface areas,
+      are used to compute the contact pressure at\teach node to determine any masking effect."
 - card: '3'
   fields:
+  - name: CID1
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "The IDs of contacts that can mask the pressure loads. The specified contact definitions must
+      all be of the same type. Furthermore, only\n\tSURFACE_TO_SURFACE (two way) or AUTOMATIC_SURFACE_TO_SURFACE_TIEBREAK
+      are supported.\n\tFor TIEBREAK contacts, pressure is masked until the tie fails. Once\tthe tie fails,
+      the full pressure will be applied for the remainder of the\n\tsimulation. The values P1 and P2 are
+      ignored. For other contact types, the contact forces, along with the nodal\n\tcontact surface areas,
+      are used to compute the contact pressure at\teach node to determine any masking effect.."
+  - name: CID2
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: "The IDs of contacts that can mask the pressure loads. The specified contact definitions must
+      all be of the same type. Furthermore, only\n\tSURFACE_TO_SURFACE (two way) or AUTOMATIC_SURFACE_TO_SURFACE_TIEBREAK
+      are supported.\n\tFor TIEBREAK contacts, pressure is masked until the tie fails. Once\tthe tie fails,
+      the full pressure will be applied for the remainder of the\n\tsimulation. The values P1 and P2 are
+      ignored. For other contact types, the contact forces, along with the nodal\n\tcontact surface areas,
+      are used to compute the contact pressure at\teach node to determine any masking effect."
+  - name: CID3
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: "The IDs of contacts that can mask the pressure loads. The specified contact definitions must
+      all be of the same type. Furthermore, only\n\tSURFACE_TO_SURFACE (two way) or AUTOMATIC_SURFACE_TO_SURFACE_TIEBREAK
+      are supported.\n\tFor TIEBREAK contacts, pressure is masked until the tie fails. Once\tthe tie fails,
+      the full pressure will be applied for the remainder of the\n\tsimulation. The values P1 and P2 are
+      ignored. For other contact types, the contact forces, along with the nodal\n\tcontact surface areas,
+      are used to compute the contact pressure at\teach node to determine any masking effect."
+  - name: CID4
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: "The IDs of contacts that can mask the pressure loads. The specified contact definitions must
+      all be of the same type. Furthermore, only\n\tSURFACE_TO_SURFACE (two way) or AUTOMATIC_SURFACE_TO_SURFACE_TIEBREAK
+      are supported.\n\tFor TIEBREAK contacts, pressure is masked until the tie fails. Once\tthe tie fails,
+      the full pressure will be applied for the remainder of the\n\tsimulation. The values P1 and P2 are
+      ignored. For other contact types, the contact forces, along with the nodal\n\tcontact surface areas,
+      are used to compute the contact pressure at\teach node to determine any masking effect."
+  - name: CID5
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: "The IDs of contacts that can mask the pressure loads. The specified contact definitions must
+      all be of the same type. Furthermore, only\n\tSURFACE_TO_SURFACE (two way) or AUTOMATIC_SURFACE_TO_SURFACE_TIEBREAK
+      are supported.\n\tFor TIEBREAK contacts, pressure is masked until the tie fails. Once\tthe tie fails,
+      the full pressure will be applied for the remainder of the\n\tsimulation. The values P1 and P2 are
+      ignored. For other contact types, the contact forces, along with the nodal\n\tcontact surface areas,
+      are used to compute the contact pressure at\teach node to determine any masking effect."
   - name: CID6
     type: I
     width: 10
+    position: 50
+    default: none
+    desc: "The IDs of contacts that can mask the pressure loads. The specified contact definitions must
+      all be of the same type. Furthermore, only\n\tSURFACE_TO_SURFACE (two way) or AUTOMATIC_SURFACE_TO_SURFACE_TIEBREAK
+      are supported.\n\tFor TIEBREAK contacts, pressure is masked until the tie fails. Once\tthe tie fails,
+      the full pressure will be applied for the remainder of the\n\tsimulation. The values P1 and P2 are
+      ignored. For other contact types, the contact forces, along with the nodal\n\tcontact surface areas,
+      are used to compute the contact pressure at\teach node to determine any masking effect."
   - name: CID7
     type: I
     width: 10
+    position: 60
+    default: none
+    desc: "The IDs of contacts that can mask the pressure loads. The specified contact definitions must
+      all be of the same type. Furthermore, only\n\tSURFACE_TO_SURFACE (two way) or AUTOMATIC_SURFACE_TO_SURFACE_TIEBREAK
+      are supported.\n\tFor TIEBREAK contacts, pressure is masked until the tie fails. Once\tthe tie fails,
+      the full pressure will be applied for the remainder of the\n\tsimulation. The values P1 and P2 are
+      ignored. For other contact types, the contact forces, along with the nodal\n\tcontact surface areas,
+      are used to compute the contact pressure at\teach node to determine any masking effect."
   - name: CID8
     type: I
     width: 10
-  - name: CID9
-    type: I
-    width: 10
-  - name: CID10
-    type: I
-    width: 10
-  - name: CID11N
-    type: I
-    width: 10
-  - name: CID12
-    type: I
-    width: 10
-  - name: CID13
-    type: I
-    width: 10
-remarks: 1. Intermediate Pressures. If the contact pressure, pcontact is between P1 and P2, the pressure load is scaled by
-  a factor of f= P2 −pcontact P2 −P1 . P1 may be set equal to P2 if desired. 2. LSID. The LSID values must be unique. Having
-  two instances of this referencing the same*LOAD_SEGMENT_SET is not supported. However, a contact ID may appear in two different
-  instances of this keyword.
+    position: 70
+    default: none
+    desc: "The IDs of contacts that can mask the pressure loads. The specified contact definitions must
+      all be of the same type. Furthermore, only\n\tSURFACE_TO_SURFACE (two way) or AUTOMATIC_SURFACE_TO_SURFACE_TIEBREAK
+      are supported.\n\tFor TIEBREAK contacts, pressure is masked until the tie fails. Once\tthe tie fails,
+      the full pressure will be applied for the remainder of the\n\tsimulation. The values P1 and P2 are
+      ignored. For other contact types, the contact forces, along with the nodal\n\tcontact surface areas,
+      are used to compute the contact pressure at\teach node to determine any masking effect."
+remarks: 1. Intermediate Pressures. If the contact pressure, pcontact is between P1 and P2, the pressure
+  load is scaled by a factor of f= P2 −pcontact P2 −P1 . P1 may be set equal to P2 if desired. 2. LSID.
+  The LSID values must be unique. Having two instances of this referencing the same*LOAD_SEGMENT_SET is
+  not supported. However, a contact ID may appear in two different instances of this keyword.
 related:
 - '*LOAD_SEGMENT_SET'
-notes: ''

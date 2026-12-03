@@ -1,88 +1,111 @@
 keyword: '*DEFINE_DE_BY_PART'
 category: DEFINE
-pages:
-- 2005
-- 2006
-purpose: To define control parameters for discrete element sphere by part ID. This card overrides the values set in *CONTROL_DISCRETE_ELEMENT.
+source: pydyna+manual
+purpose: To define control parameters for discrete element sphere by part ID. This card overrides the
+  values set in *CONTROL_DISCRETE_ELEMENT.
 cards:
 - card: '1'
   fields:
   - name: PID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Part ID of DES nodes
+    desc: Part ID of DES nodes.
+    link: '*PART'
   - name: NDAMP
     type: F
     width: 10
-    default: '0.'
-    desc: Normal damping coefficient
+    position: 10
+    default: '0'
+    desc: Normal damping coefficient.
   - name: TDAMP
     type: F
     width: 10
-    default: '0.'
-    desc: Tangential damping coefficient
-  - name: FRICS
+    position: 20
+    default: '0'
+    desc: Tangential damping coefficient.
+  - name: FRIC
     type: F
     width: 10
-    default: '0.'
-    desc: 'Static coefficient of friction (see Remarks): EQ.0.0: 3 DOF NE.0.0: 6 DOF (consider rotational DOF)'
+    position: 30
+    default: '0'
+    desc: "Friction coefficient\n\tEQ.0: 3 DOF\nNE.0: 6 DOF (consider rotational DOF)."
   - name: FRICR
     type: F
     width: 10
-    default: '0.'
-    desc: Rolling friction coefficient
+    position: 40
+    default: '0'
+    desc: Rolling friction coefficient.
   - name: NORMK
     type: F
     width: 10
+    position: 50
     default: '0.01'
-    desc: Optional scale factor of normal spring constant (Default = 0.01)
+    desc: 'Optional: scale factor of normal spring constant (Default = 0.01).'
   - name: SHEARK
     type: F
     width: 10
-    default: 2/7
-    desc: Optional ratio between SHEARK/NORMK (Default = 2/7)
+    position: 60
+    default: '0.2857'
+    desc: 'Optional: ratio between ShearK/NormK (Default = 2/7).'
 - card: '2'
   fields:
   - name: GAMMA
     type: F
     width: 10
-    default: '0.'
-    desc: Liquid surface tension
+    position: 0
+    default: '0'
+    desc: Liquid surface tension.
   - name: VOL
     type: F
     width: 10
-    default: '0.'
-    desc: Volume fraction
+    position: 10
+    default: '0'
+    desc: Volume fraction.
   - name: ANG
     type: F
     width: 10
-    default: '0.'
-    desc: Contact angle
+    position: 20
+    default: '0'
+    desc: Contact angle.
 - card: '3'
   fields:
   - name: LNORM
     type: I
     width: 10
-    default: '0.'
+    position: 0
+    default: '0'
     desc: Load curve ID of a curve that defines normal stiffness as a function of norm penetration ratio
+    link: '*DEFINE_CURVE'
   - name: LSHEAR
     type: I
     width: 10
-    default: '0.'
+    position: 10
+    default: '0'
     desc: Load curve ID of a curve that defines shear stiffness as a function of norm penetration ratio
+    link: '*DEFINE_CURVE'
+  - name: '-'
+    type: I
+    width: 10
+    position: 20
+    default: none
+    desc: unused
   - name: FRICD
     type: F
     width: 10
-    default: FRICS
-    desc: Dynamic coefficient of friction. By default, FRICD = FRICS. See Remarks.
+    position: 30
+    default: '0'
+    desc: 'Dynamic coefficient of friction. By default, FRICD = FRICS. '
   - name: DC
     type: F
     width: 10
-    default: '0.'
-    desc: Exponential decay coefficient. See Remarks.
-remarks: The frictional coefficient is assumed to be dependent on the relative velocity vrelof the two DEM in contact μc=
-  FRICD + (FRICS −FRICD)e−DC×∣vrel∣.
+    position: 40
+    default: '0'
+    desc: Exponential decay coefficient.  See Remarks
+remarks: The frictional coefficient is assumed to be dependent on the relative velocity vrelof the two
+  DEM in contact μc= FRICD + (FRICS −FRICD)e−DC×∣vrel∣.
 related:
 - '*CONTROL_DISCRETE_ELEMENT'
-notes: ''
+- '*DEFINE_CURVE'
+- '*PART'

@@ -1,231 +1,364 @@
 keyword: '*MAT_026'
 category: MAT
-pages:
-- 311
-- 317
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
+    position: 0
     default: none
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Mass density. E Young's modulus for compacted honeycomb material.
+    desc: Mass density.
   - name: E
     type: F
     width: 10
+    position: 20
     default: none
+    desc: Young's modulus for compacted honeycomb material.
   - name: PR
     type: F
     width: 10
+    position: 30
     default: none
     desc: Poisson's ratio for compacted honeycomb material.
   - name: SIGY
     type: F
     width: 10
+    position: 40
     default: none
     desc: Yield stress for fully compacted honeycomb.
   - name: VF
     type: F
     width: 10
+    position: 50
     default: none
     desc: Relative volume at which the honeycomb is fully compacted.
   - name: MU
     type: F
     width: 10
-    default: '.05'
-    desc: μ, material viscosity coefficient. The default, 0.05, is recommended.
+    position: 60
+    default: '5.0E-02'
+    desc: Material viscosity coefficient (default=.05) Recommended.
   - name: BULK
     type: F
     width: 10
+    position: 70
     default: '0.0'
-    desc: 'Bulk viscosity flag: EQ.0.0: bulk viscosity is not used. This is recommended. EQ.1.0: bulk viscosity is active
-      and μ= 0. This will give results identical to previous versions of LS-DYNA.'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: 'Bulk viscosity flag:
+
+      EQ.0.0: bulk viscosity is not used. This is recommended.
+
+      EQ.1.0: bulk viscosity is active and MU=0. This will give results identical to previous versions
+      of LS-DYNA.'
 - card: '2'
   fields:
   - name: LCA
-    type: F
+    type: I
     width: 10
+    position: 0
     default: none
-    desc: Load curve ID (see *DEFINE_CURVE) for σaa as a function of either relative volume or volumetric strain. See Remarks
-      1 and 3.
+    desc: Load curve ID, see *DEFINE_CURVE, for sigma-aa versus either relative volume or volumetric strain.
+    link: '*DEFINE_CURVE'
   - name: LCB
-    type: F
+    type: I
     width: 10
-    default: LCA
-    desc: Load curve ID (see *DEFINE_CURVE) for σbb as a function of either relative volume or volumetric strain. By default,
-      LCB = LCA. See Remarks 1 and 3.
+    position: 10
+    default: '0'
+    desc: ' Load curve ID, see *DEFINE_CURVE, for sigma-bb versus either relative volume or volumetric
+      strain (default LCB=LCA).'
+    link: '*DEFINE_CURVE'
   - name: LCC
-    type: F
+    type: I
     width: 10
-    default: LCA
-    desc: Load curve ID (see *DEFINE_CURVE) for σcc as a function of either relative volume or volumetric strain. By default,
-      LCC = LCA. See Remarks 1 and 3.
+    position: 20
+    default: '0'
+    desc: Load curve ID, see *DEFINE_CURVE, for sigma-bb versus either relative volume or volumetric strain
+      (default LCC=LCA).
+    link: '*DEFINE_CURVE'
   - name: LCS
-    type: F
+    type: I
     width: 10
-    default: LCA
-    desc: Load curve ID (see *DEFINE_CURVE) for shear stress as a function of either relative volume or volumetric strain.
-      By default, LCS = LCA. Each component of shear stress may have its own load curve. See Remarks 1 and 3.
+    position: 30
+    default: '0'
+    desc: Load curve ID, see *DEFINE_CURVE, for shear stress versus either relative volume or volumetric
+      strain (default LCS=LCA).
+    link: '*DEFINE_CURVE'
   - name: LCAB
-    type: F
+    type: I
     width: 10
-    default: LCS
-    desc: Load curve ID (see *DEFINE_CURVE) for σab as a function of either relative volume or volumetric strain. By default,
-      LCAB = LCS. See Remarks 1 and 3.
+    position: 40
+    default: '0'
+    desc: Load curve ID, see *DEFINE_CURVE, for sigma-ab versus either relative volume or volumetric strain
+      (default LCAB=LCS).
+    link: '*DEFINE_CURVE'
   - name: LCBC
-    type: F
+    type: I
     width: 10
-    default: LCS
-    desc: Load curve ID (see *DEFINE_CURVE) for σbc as a function of either relative volume or volumetric strain. By default,
-      LCBC = LCS. See Remarks 1 and 3.
+    position: 50
+    default: '0'
+    desc: Load curve ID, see *DEFINE_CURVE, for sigma-bc versus either relative volume or volumetric strain
+      (default LCBC=LCS).
+    link: '*DEFINE_CURVE'
   - name: LCCA
-    type: F
+    type: I
     width: 10
-    default: LCS
-    desc: Load curve ID (see *DEFINE_CURVE) for σca as a function of either relative volume or volumetric strain. Default
-      LCCA = LCS. See Remarks 1 and 3.
+    position: 60
+    default: '0'
+    desc: Load curve ID, see *DEFINE_CURVE, or sigma-ca versus either relative volume or volumetric strain
+      (default LCCA=LCS).
+    link: '*DEFINE_CURVE'
   - name: LCSR
-    type: F
+    type: I
     width: 10
-    default: optional
-    desc: Load curve ID (see *DEFINE_CURVE) for strain-rate effects defining the scale factor as a function of strain rate.
-      This is optional. The curves defined above are scaled using this curve. See Remark 3.
+    position: 70
+    default: '0'
+    desc: Load curve ID, see *DEFINE_CURVE, for strain-rate effects defining the scale factor versus strain
+      rate (optional).
+    link: '*DEFINE_CURVE'
 - card: '3'
   fields:
   - name: EAAU
     type: F
     width: 10
+    position: 0
+    default: none
     desc: Elastic modulus Eaau in uncompressed configuration.
   - name: EBBU
     type: F
     width: 10
+    position: 10
+    default: none
     desc: Elastic modulus Ebbu in uncompressed configuration.
   - name: ECCU
     type: F
     width: 10
+    position: 20
+    default: none
     desc: Elastic modulus Eccu in uncompressed configuration.
   - name: GABU
     type: F
     width: 10
+    position: 30
+    default: none
     desc: Shear modulus Gabu in uncompressed configuration.
   - name: GBCU
     type: F
     width: 10
+    position: 40
+    default: none
     desc: Shear modulus Gbcu in uncompressed configuration.
   - name: GCAU
     type: F
     width: 10
+    position: 50
+    default: none
     desc: Shear modulus Gcau in uncompressed configuration.
   - name: AOPT
-    type: null
+    type: F
     width: 10
-    desc: 'Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description): EQ.0.0: locally orthotropic
-      with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES. EQ.1.0: locally orthotropic
-      with material axes determined by a point in space and the global location of the element center; this is the a-direction.
-      EQ.2.0: globally orthotropic with material axes determined by vectors defined below, as with *DEFINE_COORDI-'
+    position: 60
+    default: none
+    desc: "Material axes option (see MAT_OPTIONTROPIC_ELASTIC, particularly the Material Directions section,
+      for details):\nEQ.0.0:\tLocally orthotropic with material axes determined by element nodes 1, 2,and
+      4, as with* DEFINE_COORDINATE_NODES.For shells only, the material axes are then rotated about the
+      normal vector to the surface of the shell by the angle BETA.\nEQ.1.0 : Locally orthotropic with
+      material axes determined by a point, P, in spaceand the global location of the element center; this
+      is the a - direction.This option is for solid elements only.\nEQ.2.0:\tGlobally orthotropic with
+      material axes determined by vectors defined below, as with* DEFINE_COORDINATE_VECTOR\nEQ.3.0 : Locally
+      orthotropic material axes determined by a vector v and the normal vector to the plane of the element.The
+      plane of a solid element is the midsurface between the inner surface and outer surface defined by
+      the first four nodes and the last four nodes of the connectivity of the element, respectively.Thus,
+      for solid elements, AOPT = 3 is only available for hexahedrons.a is determined by taking the cross
+      product of v with the normal vector, b is determined by taking the cross product of the normal vector
+      with a,and c is the normal vector.Then aand b are rotated about c by an angle BETA.BETA may be set
+      in the keyword input for the element or in the input for this keyword.Note that for solids, the
+      material axes may be switched depending on the choice of MACF.The switch may occur before or after
+      applying BETA depending on the value of MACF.\nEQ.4.0 : Locally orthotropic in a cylindrical coordinate
+      system with the material axes determined by a vector v,and an originating point, P, which define
+      the centerline axis.This option is for solid elements only.\nLT.0.0 : The absolute value of AOPT
+      is a coordinate system ID number(CID on * DEFINE_COORDINATE_OPTION)."
   - name: MACF
     type: I
     width: 10
-    desc: 'Material axes change flag: EQ.1: no change (default) EQ.2: switch material axes a and b EQ.3: switch material axes
-      a and c EQ.4: switch material axes b and c XP YP ZP Coordinates of point p for AOPT = 1 and 4. A1 A2 A3 Components of
-      vector a for AOPT = 2. D1 D2 D3 Components of vector d for AOPT = 2. V1 V2 V3 Define components of vector v for AOPT
-      = 3 and 4.'
+    position: 70
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '-4'
+    - '-3'
+    - '-2'
+    desc: 'Material axes change flag for solid elements:
+
+      EQ.1 : No change, default
+
+      EQ.2 : Switch material axes a and b after BETA rotation
+
+      EQ.3 : Switch material axes a and c after BETA rotation
+
+      EQ.4 : Switch material axes b and c after BETA rotation
+
+      EQ. - 4 : Switch material axes b and c before BETA rotation
+
+      EQ. - 3 : Switch material axes a and c before BETA rotation
+
+      EQ. - 2 : Switch material axes a and b before BETA rotation
+
+      Figure Error!Reference source not found.indicates when LS - DYNA applies MACF during the process
+      to obtain the final material axes.If BETA on * ELEMENT_SOLID_{OPTION} is defined, then that BETA
+      is used for the rotation for all AOPT options.Otherwise, if AOPT = 3, the BETA input on Card 3 rotates
+      the axes.For all other values of AOPT, the material axes will be switched as specified by MACF,
+      but no BETA rotation will be performed.'
 - card: '4'
   fields:
   - name: XP
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: x-coordinates of point p for AOPT = 1.
   - name: YP
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: y-coordinates of point p for AOPT = 1.
   - name: ZP
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: z-coordinates of point p for AOPT = 1.
   - name: A1
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Component of vector a for AOPT = 2.
   - name: A2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Component of vector a for AOPT = 2.
   - name: A3
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Component of vector a for AOPT = 2.
 - card: '5'
   fields:
   - name: D1
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Component of vector d for AOPT = 2.
   - name: D2
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Component of vector d for AOPT = 2.
   - name: D3
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Component of vector d for AOPT = 2.
   - name: TSEF
     type: F
     width: 10
+    position: 30
+    default: none
     desc: Tensile strain at element failure (element will erode).
   - name: SSEF
     type: F
     width: 10
+    position: 40
+    default: none
     desc: Shear strain at element failure (element will erode).
   - name: V1
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Define components of vector v for AOPT = 3 and 4
   - name: V2
     type: F
     width: 10
+    position: 60
+    default: none
+    desc: Define components of vector v for AOPT = 3 and 4
   - name: V3
     type: F
     width: 10
-remarks: '1. Stress Load Curves. For efficiency it is strongly recommended that the load curves with IDs LCA, LCB, LCC, LCS,
-  LCAB, LCBC, and LCCA contain exactly the same number of points with corresponding strain values on the abscissa. If this
-  recommendation is followed the cost of the table lookup is insignificant. Conversely, the cost increases significantly if
-  the abscissa strain values are not consistent between load curves. The load curves define the magnitude of the average stress
-  as the material changes density (relative volume); see Figure M26-1. There are two ways to define these curves, (1) as a
-  function of relative volume, V, or (2) as a function of volumetric strain defined as: εV= 1 −V . In the former case, the
-  first value in the curve should correspond to a value of relative volume slightly less than the fully compacted value. In
-  the latter, the first value in the curve should be less than or equal to zero, corresponding to tension, and increase to
-  full compaction. Care should be taken when defining the curves so that extrapolated values do not lead to negative yield
-  stresses. 2. Elastic/Shear Moduli during Compaction. The behavior before compaction is orthotropic where the components
-  of the stress tensor are uncoupled, meaning an a component of strain will generate resistance in the local a-direction with
-  no coupling to the local b and c directions. The elastic moduli vary, from their initial values to the fully compacted values
-  at Vf, linearly with the relative volume V: 0 Curve extends into negative volumetric strain quadrant since LS-DYNA will
-  extrapolate using the two end points. It is important that the extropolation does not extend into the negative unloading
-  and reloading path Unloading is based on the interpolated Young''s moduli which must provide an unloading tangent that exceeds
-  the loading tangent. σij Strain: -εij Figure M26-1. Stress quantity versus volumetric strain. Note that the "yield stress"
-  at a volumetric strain of zero is non-zero. In the load curve definition, see *DEFINE_CURVE, the "time" value is the volumetric
-  strain and the "function" value is the yield stress. Eaa= Eaau+ β(E−Eaau) Ebb= Ebbu+ β(E−Ebbu) Ecc= Eccu+ β(E−Eccu) Gab=
-  Eabu+ β(G−Gabu) Gbc= Ebcu+ β(G−Gbcu) Gca= Ecau+ β(G−Gcau) where β= max [min ( 1 −V 1 −Vf , 1) , 0] and G is the elastic
-  shear modulus for the fully compacted honeycomb material G= E 2(1 + v). The relative volume, V, is defined as the ratio
-  of the current volume to the initial volume. Typically, V= 1 at the beginning of a calculation. The viscosity coefficient
-  μ (MU) should be set to a small number (usually .02 - .10 is okay). Alternatively, the two bulk viscosity coefficients on
-  the control cards should be set to very small numbers to prevent the development of spurious pressures that may lead to
-  undesirable and confusing results. The latter is not recommended since spurious numerical noise may develop. 3. Stress Updates.
-  At the beginning of the stress update each element''s stresses and strain rates are transformed into the local element coordinate
-  system. For the uncompacted material, the trial stress components are updated using the elastic interpolated moduli (see
-  Remark 2) according to: σaa n+1trial = σaa n+ EaaΔεaa σbb n+1trial = σbb n+ EbbΔεbb σcc n+1trial = σcc n+ EccΔεcc σab n+1trial
-  = σab n+ 2GabΔεab σbc n+1trial = σbc n+ 2GbcΔεbc σca n+1trial = σca n+ 2GcaΔεca Each component of the updated stresses is
-  then independently checked to ensure that they do not exceed the permissible values determined from the load curves; for
-  example, if ∣σij n+1trial∣> λσij(V) , then σij n+1 = σij(V) λσij n+1trial ∣λσij n+1trial∣ . The stress components are found
-  using the curves defined on Card 2. The parameter λ is either unity or a value taken from the load curve number, LCSR, that
-  defines λ as a function of strain-rate. Strain-rate is defined here as the Euclidean norm of the deviatoric strain-rate
-  tensor. For fully compacted material it is assumed that the material behavior is elasticperfectly plastic and the stress
-  components updated according to: sij trial = sij n+ 2GΔεij devn+1 2 ⁄ , where the deviatoric strain increment is defined
-  as Δεij dev = Δεij−1 3 Δεkkδij . Now a check is made to see if the yield stress for the fully compacted material is exceeded
-  by comparing the effective trial stress, seff trial = (3 2 sij trialsij trial) 1 2 ⁄ , to the defined yield stress, SIGY.
-  If the effective trial stress exceeds the yield stress the stress components are simply scaled back to the yield surface
-  sij n+1 = σy seff trial sij trial. Now the pressure is updated using the elastic bulk modulus, K, pn+1 = pn−KΔεkk n+1 2
-  ⁄ where K= E 3(1 −2v) to obtain the final value for the Cauchy stress σij n+1 = sij n+1 −pn+1δij . After completing the
-  stress the stresses are transformed back to the global configuration. 4. Failure. For *CONSTRAINED_TIED_NODES_WITH_FAILURE,
-  the failure is based on the volume strain instead to the plastic strain.'
+    position: 70
+    default: none
+    desc: Define components of vector v for AOPT = 3 and 4
+remarks: '1. Stress Load Curves. For efficiency it is strongly recommended that the load curves with IDs
+  LCA, LCB, LCC, LCS, LCAB, LCBC, and LCCA contain exactly the same number of points with corresponding
+  strain values on the abscissa. If this recommendation is followed the cost of the table lookup is insignificant.
+  Conversely, the cost increases significantly if the abscissa strain values are not consistent between
+  load curves. The load curves define the magnitude of the average stress as the material changes density
+  (relative volume); see Figure M26-1. There are two ways to define these curves, (1) as a function of
+  relative volume, V, or (2) as a function of volumetric strain defined as: εV= 1 −V . In the former case,
+  the first value in the curve should correspond to a value of relative volume slightly less than the
+  fully compacted value. In the latter, the first value in the curve should be less than or equal to zero,
+  corresponding to tension, and increase to full compaction. Care should be taken when defining the curves
+  so that extrapolated values do not lead to negative yield stresses. 2. Elastic/Shear Moduli during Compaction.
+  The behavior before compaction is orthotropic where the components of the stress tensor are uncoupled,
+  meaning an a component of strain will generate resistance in the local a-direction with no coupling
+  to the local b and c directions. The elastic moduli vary, from their initial values to the fully compacted
+  values at Vf, linearly with the relative volume V: 0 Curve extends into negative volumetric strain quadrant
+  since LS-DYNA will extrapolate using the two end points. It is important that the extropolation does
+  not extend into the negative unloading and reloading path Unloading is based on the interpolated Young''s
+  moduli which must provide an unloading tangent that exceeds the loading tangent. σij Strain: -εij Figure
+  M26-1. Stress quantity versus volumetric strain. Note that the "yield stress" at a volumetric strain
+  of zero is non-zero. In the load curve definition, see *DEFINE_CURVE, the "time" value is the volumetric
+  strain and the "function" value is the yield stress. Eaa= Eaau+ β(E−Eaau) Ebb= Ebbu+ β(E−Ebbu) Ecc=
+  Eccu+ β(E−Eccu) Gab= Eabu+ β(G−Gabu) Gbc= Ebcu+ β(G−Gbcu) Gca= Ecau+ β(G−Gcau) where β= max [min ( 1
+  −V 1 −Vf , 1) , 0] and G is the elastic shear modulus for the fully compacted honeycomb material G=
+  E 2(1 + v). The relative volume, V, is defined as the ratio of the current volume to the initial volume.
+  Typically, V= 1 at the beginning of a calculation. The viscosity coefficient μ (MU) should be set to
+  a small number (usually .02 - .10 is okay). Alternatively, the two bulk viscosity coefficients on the
+  control cards should be set to very small numbers to prevent the development of spurious pressures that
+  may lead to undesirable and confusing results. The latter is not recommended since spurious numerical
+  noise may develop. 3. Stress Updates. At the beginning of the stress update each element''s stresses
+  and strain rates are transformed into the local element coordinate system. For the uncompacted material,
+  the trial stress components are updated using the elastic interpolated moduli (see Remark 2) according
+  to: σaa n+1trial = σaa n+ EaaΔεaa σbb n+1trial = σbb n+ EbbΔεbb σcc n+1trial = σcc n+ EccΔεcc σab n+1trial
+  = σab n+ 2GabΔεab σbc n+1trial = σbc n+ 2GbcΔεbc σca n+1trial = σca n+ 2GcaΔεca Each component of the
+  updated stresses is then independently checked to ensure that they do not exceed the permissible values
+  determined from the load curves; for example, if ∣σij n+1trial∣> λσij(V) , then σij n+1 = σij(V) λσij
+  n+1trial ∣λσij n+1trial∣ . The stress components are found using the curves defined on Card 2. The parameter
+  λ is either unity or a value taken from the load curve number, LCSR, that defines λ as a function of
+  strain-rate. Strain-rate is defined here as the Euclidean norm of the deviatoric strain-rate tensor.
+  For fully compacted material it is assumed that the material behavior is elasticperfectly plastic and
+  the stress components updated according to: sij trial = sij n+ 2GΔεij devn+1 2 ⁄ , where the deviatoric
+  strain increment is defined as Δεij dev = Δεij−1 3 Δεkkδij . Now a check is made to see if the yield
+  stress for the fully compacted material is exceeded by comparing the effective trial stress, seff trial
+  = (3 2 sij trialsij trial) 1 2 ⁄ , to the defined yield stress, SIGY. If the effective trial stress
+  exceeds the yield stress the stress components are simply scaled back to the yield surface sij n+1 =
+  σy seff trial sij trial. Now the pressure is updated using the elastic bulk modulus, K, pn+1 = pn−KΔεkk
+  n+1 2 ⁄ where K= E 3(1 −2v) to obtain the final value for the Cauchy stress σij n+1 = sij n+1 −pn+1δij
+  . After completing the stress the stresses are transformed back to the global configuration. 4. Failure.
+  For *CONSTRAINED_TIED_NODES_WITH_FAILURE, the failure is based on the volume strain instead to the plastic
+  strain.'
 related:
 - '*CONSTRAINED_TIED_NODES_WITH_FAILURE'
 - '*DEFINE_CO'
@@ -235,4 +368,3 @@ related:
 - '*DEFINE_CURVE'
 - '*MAT_HONEYCOMB'
 - '*PART'
-notes: ''

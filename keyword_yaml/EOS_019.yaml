@@ -1,31 +1,38 @@
 keyword: '*EOS_019'
 category: EOS
-pages:
-- 65
-- 65
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: EOSID
-    type: A
+    type: I
     width: 10
-    desc: Equation of state ID. A unique number or label must be specified (see *PART). GAMMA, K0 Constants in the equation
-      of state
+    position: 0
+    default: none
+    desc: Equation of state ID, a unique number or label must be specified.
   - name: GAMMA
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Constants in the equation of state.
   - name: K0
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Constants in the equation of state
   - name: V0
     type: F
     width: 10
+    position: 30
+    default: none
     desc: Initial relative volume.
-remarks: The Murnaghan equation of state defines pressure as p= k0 [( ρ ρ0 ) γ −1] . To model fluid flows accurately, γ is
-  often set to 7, and k0 is chosen such that c0 = √γk0 ρ0 ≥10vmax , where vmax is the maximum expected fluid flow velocity.
-  This will ensure low compressibility while allowing for a relatively large time step size.
+remarks: The Murnaghan equation of state defines pressure as p= k0 [( ρ ρ0 ) γ −1] . To model fluid flows
+  accurately, γ is often set to 7, and k0 is chosen such that c0 = √γk0 ρ0 ≥10vmax , where vmax is the
+  maximum expected fluid flow velocity. This will ensure low compressibility while allowing for a relatively
+  large time step size.
 related:
 - '*EOS_MURNAGHAN'
 - '*PART'
-notes: ''

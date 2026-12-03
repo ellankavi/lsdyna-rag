@@ -1,155 +1,191 @@
 keyword: '*CONTROL_IMPLICIT_AUTO'
 category: CONTROL
-pages:
-- 1425
-- 1432
+source: pydyna+manual
 purpose: Define parameters for automatic time step control during implicit analysis (see also *CONTROL_IMPLICIT_GENERAL).
-  The DYN option allows setting controls specifically for the dynamic relaxation phase. The SPR option allows setting controls
-  specifically for the springback phase.
+  The DYN option allows setting controls specifically for the dynamic relaxation phase. The SPR option
+  allows setting controls specifically for the springback phase.
 cards:
 - card: '1'
   fields:
   - name: IAUTO
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: 'Automatic time step control flag EQ.0: constant time step size EQ.1: automatically adjust time step size EQ.2:
-      automatically adjust time step size and synchronize with thermal mechanical time step. EQ.3: same as 1, but accounting
-      for mid step residual values with respect to parameters on card 2 and according to the Remark for IAUTO. LT.0: Curve
-      ID = (-IAUTO) gives time step size as a function of time. If specified, DTMIN and DTMAX will still be applied.'
+    desc: "Automatic time step control flag\nEQ.0:\tconstant time step size\nEQ.1 : automatically adjust
+      time step size\nEQ.2 : automatically adjust time step size and synchronize with thermal mechanical
+      time step.\nEQ.3 : same as 1, but accounting for mid step residual values with respect to parameters
+      on card 2 and according to the Remark for IAUTO.\nLT.0 : Curve ID = (-IAUTO) gives time step size
+      as a function of time.If specified, DTMIN and DTMAX will still be applied"
   - name: ITEOPT
     type: I
     width: 10
+    position: 10
     default: '11'
-    desc: Number of Iterations Solution Time
+    desc: Optimum equilibrium iteration count per time step
   - name: ITEWIN
     type: I
     width: 10
+    position: 20
     default: '5'
-    desc: Allowable iteration window. If iteration count is within ITEWIN iterations of ITEOPT, step size will not be adjusted
-      for the next step.
+    desc: Allowable iteration window. If iteration count is within ITEWIN iterations of ITEOPT, step size
+      will not be adjusted.
   - name: DTMIN
     type: F
     width: 10
-    default: DT/1000.
-    desc: 'Minimum allowable time step size. Simulation stops with error termination if time step falls below DTMIN. LT.0:
-      enable automatic key point generation. Minimum allowable time step is |DTMIN|.'
+    position: 30
+    default: none
+    desc: "Minimum allowable time step size.  Simulation stops with error termination if time step falls
+      below DTMIN.\nLT.0:\tenable automatic key point generation.Minimum allowable time step is |DTMIN|."
   - name: DTMAX
-    type: F
+    type: F/I
     width: 10
-    default: DT×10.
-    desc: 'Maximum allowable time step size. LT.0: curve ID = (-DTMAX) gives max step size as a function of time. Also, the
-      step size is adjusted automatically so that the time value of each point in the curve is reached exactly (see Figures
-      12-66 and 0-3).'
+    position: 40
+    default: none
+    desc: Maximum allowable time step size (default = DT*10).
   - name: DTEXP
     type: F
     width: 10
+    position: 50
     default: none
-    desc: 'Time interval to run in explicit mode before returning to implicit mode. Applies only when automatic implicit-explicit
-      switching is active (IMFLAG = 4 or 5 on *CONTROL_IMPLICIT_GENERAL). Also, see KCYCLE. EQ.0: defaults to the current
-      implicit time step size. LT.0: curve ID = (-DTEXP) gives the time interval as a function of time.'
+    desc: "Time interval to run in explicit mode before returning to implicit mode.  \nApplies only when
+      automatic implicit-explicit switching is active (IMFLAG= 4 or 5 on *CONTROL_IMPLICIT_GENERAL).  Also,
+      see KCYCLE.\nEQ.0:\tdefaults to the current implicit time step size.\nLT.0 : curve ID = (-DTEXP)
+      gives the time interval as a function of time."
   - name: KFAIL
-    type: null
+    type: I
     width: 10
-    desc: Number of failed attempts to converge implicitly for the current time step before automatically switching to explicit
-      time integration. Applies only when automatic implicit-explicit switching is active. The default is one attempt. If
-      IAUTO = 0, any input value is reset to unity.
+    position: 60
+    default: none
+    desc: 'Number of failed attempts to converge implicitly for the current time
+
+      step before automatically switching to explicit time integration.
+
+      Applies only when automatic implicit-explicit switching is active. The
+
+      default is one attempt. If IAUTO = 0, any input value is reset to unity'
   - name: KCYCLE
-    type: null
+    type: I
     width: 10
-    desc: Number of explicit cycles to run in explicit mode before returning to the implicit mode. The actual time interval
-      that is used will be the maximum between DTEXP and KCYCLE*(latest estimate of the explicit time step size). HCMIN,
+    position: 70
+    default: none
+    desc: 'Number of explicit cycles to run in explicit mode before returning to
+
+      the implicit mode. The actual time interval that is used will be the
+
+      maximum between DTEXP and KCYCLE*(latest estimate of the explicit time step size).'
 - card: '2'
   fields:
   - name: HCMIN
     type: F
     width: 10
-    default: 2× RCTOL
+    position: 0
+    default: none
+    desc: "Mid-point relative Euclidian residual norm min and max tolerance, to be seen as a confidence
+      interval, see Remark for IAUTO = 3.\n Only active if RCTOL on *CONTROL_‌IMPLICIT_‌SOLUTION is set."
   - name: HCMAX
     type: F
     width: 10
-    default: 10× RCTOL
-    desc: Mid-point relative Euclidian residual norm min and max tolerance, to be seen as a confidence interval, see Remark
-      for IAUTO = 3. Only active if RCTOL on *CONTROL_IMPLICIT_SOLU- TION is set. HMMIN,
+    position: 10
+    default: none
+    desc: "Mid-point relative Euclidian residual norm min and max tolerance, to be seen as a confidence
+      interval, see Remark for IAUTO = 3.\n Only active if RCTOL on *CONTROL_‌IMPLICIT_‌SOLUTION is set."
   - name: HMMIN
     type: F
     width: 10
-    default: 2× RMTOL
+    position: 20
+    default: none
+    desc: "Mid-point relative maximum residual norm min and max tolerance, to be seen as a confidence
+      interval, see Remark for IAUTO = 3.\n Only active if RMTOL on *CONTROL_‌IMPLICIT_‌SOLUTION is set."
   - name: HMMAX
     type: F
     width: 10
-    default: 10× RMTOL
-    desc: Mid-point relative maximum residual norm min and max tolerance, to be seen as a confidence interval, see Remark
-      for IAUTO = 3. Only active if RMTOL on *CONTROL_IMPLICIT_SOLU- TION is set.
+    position: 30
+    default: none
+    desc: "Mid-point relative maximum residual norm min and max tolerance, to be seen as a confidence
+      interval, see Remark for IAUTO = 3.\n Only active if RMTOL on *CONTROL_‌IMPLICIT_‌SOLUTION is set."
   - name: HNTMAX
     type: F
     width: 10
-    default: Infinity
-    desc: Mid-point absolute Nodal Translational norm tolerance, see Remark for IAUTO = 3. Only active if NTTOL on *CONTROL_-
-      IMPLICIT_SOLUTION is set.
+    position: 40
+    default: none
+    desc: "Mid-point absolute Nodal Translational norm tolerance, see Remark for IAUTO = 3.\n Only active
+      if NTTOL on *CONTROL_‌IMPLICIT_‌SOLUTION is set."
   - name: HNRMAX
     type: F
     width: 10
-    default: Infinity
-    desc: Mid-point absolute Nodal Rotational norm tolerance, see Remark for IAUTO = 3. Only active if NRTOL on *CONTROL_IMPLIC-
-      IT_SOLUTION is set.
+    position: 50
+    default: none
+    desc: "Mid-point absolute Nodal Rotational norm tolerance, see Remark for IAUTO = 3.\n Only active
+      if NRTOL on *CONTROL_‌IMPLICIT_‌SOLUTION is set."
   - name: HRTMAX
     type: F
     width: 10
-    default: Infinity
-    desc: Mid-point absolute Rigid body Translational norm tolerance, see Remark for IAUTO = 3. Only active if RTTOL on *CONTROL_IM-
-      PLICIT_SOLUTION is set.
+    position: 60
+    default: none
+    desc: "Mid-point absolute Rigid body Translational norm tolerance, see Remark for IAUTO = 3.\n Only
+      active if RTTOL on *CONTROL_‌IMPLICIT_‌SOLUTION is set."
   - name: HRRMAX
     type: F
     width: 10
-    default: Infinity
-    desc: Mid-point absolute Rigid body Rotational norm tolerance, see Remark for IAUTO = 3. Only active if RRTOL on *CONTROL_-
-      IMPLICIT_SOLUTION is set.
-remarks: 'VARIABLE REMARK IAUTO The default for IAUTO depends on the analysis type. For "springback" analysis, automatic time
-  step control and artificial stabilization are activated by default. time step value DTMIN DTMIN Time Implicit Timestep DTMAX
-  > 0 DTMAX > 0 DT0 Figure 12-66. The implicit time step size changes continuously as a function of convergence within the
-  bounds set by DTMIN and DTMAX VARIABLE REMARK IAUTO = 3 accounts for the residual norm at the mid-point geometry between
-  converged steps. We have included below a numbered set of conditions. These conditions are used to adjust the time step
-  according to the following algorithm: 1. The time step is increased if either of the following criteria is met simultaneously:
-  • 1b, 2b, 3, 4a, or • 1a, 2a, 3, 4b. 2. If the time step is not increased by these conditions, then it is decreased if any
-  of the following above criteria is violated • 1b or • 2b or • 3 or • 4b. The Criteria Mentioned Above 1. The relative Euclidian
-  residual norm at the mid-point is less than a) HCMIN b) HCMAX. 2. The relative maximum residual norm at the mid-point is
-  less than a) HMMIN b) HMMAX. 3. At least one of the following conditions is satisfied at the midpoint a) The max norm of
-  nodal translation < HNTMAX b) The max norm of nodal rotation < HNRMAX c) The max norm of rigid body translation < HRTMAX
-  d) The max norm of rigid body rotation < HRRMAX 4. The number of iterations for convergence is a) less than ITEOPT −ITEWIN
-  b) or equal to ITEOPT + ITEWIN. VARIABLE REMARK Note IAUTO = 1 is obtained as a special case for HCMIN = HMMIN = 0 and HCMAX
-  = HMMAX = HNTMAX = HNRMAX = HRTMAX = HRRMAX = ∞ The remaining parameters below works the same way as for IAUTO = 1. ITEOPT
-  With IAUTO = 1 or 2, the time step size is adjusted if convergence is reached in a number of iterations that falls outside
-  the specified "iteration window", increasing after "easy" steps, and decreasing after "difficult" but successful steps.
-  ITEOPT defines the midpoint of the iteration window. A value of ITEOPT = 30 or more can be more efficient for highly nonlinear
-  simulations by allowing more iterations in each step, hence fewer total steps. DTMIN Often specific simulation times that
-  are of special interest, such as when a peak load value occurs, require the simulation to be solved at exactly that time.
-  The automatic key point generation feature attempts to automatically find such times by analyzing the load curves for stationary
-  points in time. The keywords whose load curves are analyzed along with what type of curve value are shown below. •*INITIAL_AXIAL_FORCE_BEAM
-  - global max •*INITIAL_STRESS_SECTION - global max •*LOAD_NODE_POINT - local min/max •*LOAD_NODE_SET - local min/max •*LOAD_SEGMENT
-  - local min/max •*LOAD_SEGMENT_SET - local min/max •*LOAD_SHELL - local min/max •*LOAD_SHELL_SET - local min/max •*BOUNDARY_PRESCRIBED_MOTION_NODE
-  - local min/max •*BOUNDARY_PRESCRIBED_MOTION_SET - local min/max For *CONTROL_IMPLICIT_DYNAMICS, the birth, death, and burial
-  time are key points. For *CONTACT_AUTOMATIC_SURFACE_TO_SURFACE_- MORTAR MPAR1 is a key point when IGNORE = 3. VARIABLE REMARK
-  The start time and end time of the simulation are also key points. To enable automatic key point generation, enter DTMIN
-  negated. DTMAX To strike a particular simulation time exactly, create a key point curve (Figure 0-3) and enter DTMAX = -(curve
-  ID). This is useful to guarantee that important simulation times, such as when peak load values occur, are reached exactly.
-  A user defined key point curve can be used together with automatic key point generation. In that case all key points are
-  merged into a compound list of key points. DTEXP When the automatic implicit-explicit switching option is activated (IMFLAG
-  = 4 or 5 on *CONTROL_IMPLICIT_GENERAL), the solution method will begin as implicit, and if convergence of the equilibrium
-  iterations fails, automatically switch to explicit for a time interval of DTEXP. A small value of DTEXP should be chosen
-  so that significant dynamic effects do not develop during the explicit phase, since these can make recovery of nonlinear
-  equilibrium difficult during the next implicit time step. A reasonable starting value of DTEXP may equal several hundred
-  explicit time steps. = LS-DYNA generated key point = Load curve points (DTMAX < 0), also key points negative value ⇒ d3plot
-  output suppressed DTMAX active from previous key point to current key point A key point is automatically generated at the
-  termination time Problem Time tend Max Time Step Size 0.0 -1.0 1.0 2.0 Figure 0-3. DTMAX < 0. The maximum time step is set
-  by a load curve of LCID = −DTMAX interpolated using piecewise constants. The abscissa values of the load curve determine
-  the set of key points. The absolute value of the ordinate values set the maximum time step size. Key points are special
-  time values for which the integrator will adjust the time step so as to reach exactly. For each key point with a positive
-  function value, LS-DYNA will write the state to the binary database.'
+    position: 70
+    default: none
+    desc: "Mid-point absolute Rigid body Rotational norm tolerance, see Remark for IAUTO=3.\n Only active
+      if RRTOL on *CONTROL_‌IMPLICIT_‌SOLUTION is set."
+remarks: 'VARIABLE REMARK IAUTO The default for IAUTO depends on the analysis type. For "springback" analysis,
+  automatic time step control and artificial stabilization are activated by default. time step value DTMIN
+  DTMIN Time Implicit Timestep DTMAX > 0 DTMAX > 0 DT0 Figure 12-66. The implicit time step size changes
+  continuously as a function of convergence within the bounds set by DTMIN and DTMAX VARIABLE REMARK IAUTO
+  = 3 accounts for the residual norm at the mid-point geometry between converged steps. We have included
+  below a numbered set of conditions. These conditions are used to adjust the time step according to the
+  following algorithm: 1. The time step is increased if either of the following criteria is met simultaneously:
+  • 1b, 2b, 3, 4a, or • 1a, 2a, 3, 4b. 2. If the time step is not increased by these conditions, then
+  it is decreased if any of the following above criteria is violated • 1b or • 2b or • 3 or • 4b. The
+  Criteria Mentioned Above 1. The relative Euclidian residual norm at the mid-point is less than a) HCMIN
+  b) HCMAX. 2. The relative maximum residual norm at the mid-point is less than a) HMMIN b) HMMAX. 3.
+  At least one of the following conditions is satisfied at the midpoint a) The max norm of nodal translation
+  < HNTMAX b) The max norm of nodal rotation < HNRMAX c) The max norm of rigid body translation < HRTMAX
+  d) The max norm of rigid body rotation < HRRMAX 4. The number of iterations for convergence is a) less
+  than ITEOPT −ITEWIN b) or equal to ITEOPT + ITEWIN. VARIABLE REMARK Note IAUTO = 1 is obtained as a
+  special case for HCMIN = HMMIN = 0 and HCMAX = HMMAX = HNTMAX = HNRMAX = HRTMAX = HRRMAX = ∞ The remaining
+  parameters below works the same way as for IAUTO = 1. ITEOPT With IAUTO = 1 or 2, the time step size
+  is adjusted if convergence is reached in a number of iterations that falls outside the specified "iteration
+  window", increasing after "easy" steps, and decreasing after "difficult" but successful steps. ITEOPT
+  defines the midpoint of the iteration window. A value of ITEOPT = 30 or more can be more efficient for
+  highly nonlinear simulations by allowing more iterations in each step, hence fewer total steps. DTMIN
+  Often specific simulation times that are of special interest, such as when a peak load value occurs,
+  require the simulation to be solved at exactly that time. The automatic key point generation feature
+  attempts to automatically find such times by analyzing the load curves for stationary points in time.
+  The keywords whose load curves are analyzed along with what type of curve value are shown below. •*INITIAL_AXIAL_FORCE_BEAM
+  - global max •*INITIAL_STRESS_SECTION - global max •*LOAD_NODE_POINT - local min/max •*LOAD_NODE_SET
+  - local min/max •*LOAD_SEGMENT - local min/max •*LOAD_SEGMENT_SET - local min/max •*LOAD_SHELL - local
+  min/max •*LOAD_SHELL_SET - local min/max •*BOUNDARY_PRESCRIBED_MOTION_NODE - local min/max •*BOUNDARY_PRESCRIBED_MOTION_SET
+  - local min/max For *CONTROL_IMPLICIT_DYNAMICS, the birth, death, and burial time are key points. For
+  *CONTACT_AUTOMATIC_SURFACE_TO_SURFACE_- MORTAR MPAR1 is a key point when IGNORE = 3. VARIABLE REMARK
+  The start time and end time of the simulation are also key points. To enable automatic key point generation,
+  enter DTMIN negated. DTMAX To strike a particular simulation time exactly, create a key point curve
+  (Figure 0-3) and enter DTMAX = -(curve ID). This is useful to guarantee that important simulation times,
+  such as when peak load values occur, are reached exactly. A user defined key point curve can be used
+  together with automatic key point generation. In that case all key points are merged into a compound
+  list of key points. DTEXP When the automatic implicit-explicit switching option is activated (IMFLAG
+  = 4 or 5 on *CONTROL_IMPLICIT_GENERAL), the solution method will begin as implicit, and if convergence
+  of the equilibrium iterations fails, automatically switch to explicit for a time interval of DTEXP.
+  A small value of DTEXP should be chosen so that significant dynamic effects do not develop during the
+  explicit phase, since these can make recovery of nonlinear equilibrium difficult during the next implicit
+  time step. A reasonable starting value of DTEXP may equal several hundred explicit time steps. = LS-DYNA
+  generated key point = Load curve points (DTMAX < 0), also key points negative value ⇒ d3plot output
+  suppressed DTMAX active from previous key point to current key point A key point is automatically generated
+  at the termination time Problem Time tend Max Time Step Size 0.0 -1.0 1.0 2.0 Figure 0-3. DTMAX < 0.
+  The maximum time step is set by a load curve of LCID = −DTMAX interpolated using piecewise constants.
+  The abscissa values of the load curve determine the set of key points. The absolute value of the ordinate
+  values set the maximum time step size. Key points are special time values for which the integrator will
+  adjust the time step so as to reach exactly. For each key point with a positive function value, LS-DYNA
+  will write the state to the binary database.'
 related:
 - '*BOUNDARY_PRESCRIBED_MOTION_NODE'
 - '*BOUNDARY_PRESCRIBED_MOTION_SET'
 - '*CONTACT_AUTOMATIC_SURFACE_TO_SURFACE'
+- '*CONTROL_'
 - '*CONTROL_IM'
 - '*CONTROL_IMPLIC'
 - '*CONTROL_IMPLICIT_DYNAMICS'
@@ -161,4 +197,3 @@ related:
 - '*LOAD_NODE_SET'
 - '*LOAD_SEGMENT_SET'
 - '*LOAD_SHELL_SET'
-notes: ''

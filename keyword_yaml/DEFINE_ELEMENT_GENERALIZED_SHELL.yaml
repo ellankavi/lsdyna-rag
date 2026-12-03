@@ -1,43 +1,133 @@
 keyword: '*DEFINE_ELEMENT_GENERALIZED_SHELL'
 category: DEFINE
-pages:
-- 2041
-- 2045
-purpose: Define a general 3D shell formulation to be used in combination with *ELEMENT_GENERALIZED_SHELL. The objective of
-  this feature is to allow the rapid prototyping of new shell element formulations by adding them through the keyword input
-  file. All necessary information, like the values of the shape functions and their derivatives at various locations (at the
-  integration points and at the nodal points), must be defined using this keyword. An example for a 9-noded generalized shell
-  element with 4 integration points in the plane is given in Figure 16-36 to illustrate the procedure. The element formulation
-  ID (called ELFORM) used in this keyword needs to be greater or equal than 1000 and will be referenced through *SECTION_SHELL
-  (see Figure 18-3 in *ELEMENT_GENERALIZED_SHELL).
+source: pydyna+manual
+purpose: Define a general 3D shell formulation to be used in combination with *ELEMENT_GENERALIZED_SHELL.
+  The objective of this feature is to allow the rapid prototyping of new shell element formulations by
+  adding them through the keyword input file. All necessary information, like the values of the shape
+  functions and their derivatives at various locations (at the integration points and at the nodal points),
+  must be defined using this keyword. An example for a 9-noded generalized shell element with 4 integration
+  points in the plane is given in Figure 16-36 to illustrate the procedure. The element formulation ID
+  (called ELFORM) used in this keyword needs to be greater or equal than 1000 and will be referenced through
+  *SECTION_SHELL (see Figure 18-3 in *ELEMENT_GENERALIZED_SHELL).
 cards:
 - card: '1'
   fields:
   - name: ELFORM
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Element Formulation ID which is referenced by *SECTION_SHELL to connect
-  - name: NIPP
+    desc: "Element Formulation ID referenced via *SECTION_SHELL to connect\n *ELEMENT_GENERALIZED_SHELL
+      with the appropriate shell\n formulation. The chosen number needs to be greater or equal than 1000."
+  - name: NIP
     type: I
     width: 10
+    position: 10
     default: none
+    desc: Number of in-plane integration points.
   - name: NMNP
     type: I
     width: 10
+    position: 20
     default: none
+    desc: Number of nodes for this element formulation.
   - name: IMASS
     type: I
     width: 10
-    default: none
+    position: 30
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Option for lumping of mass matrix:\n\tEQ.0: row sum\n\tEQ.1: diagonal weighting."
   - name: FORM
     type: I
     width: 10
+    position: 40
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Shell formulation to be used\n\tEQ.0: shear deformable shell theory with rotational DOFs (shell
+      normal evaluated at the nodes)\n\tEQ.1: shear deformable shell theory without rotational DOFs (shell\tnormal
+      evaluated at the nodes)\n\tEQ.2: thin shell theory without rotational DOFs (shell normal evaluated
+      at the integration points)\n\tEQ.3: thin shell theory with rotational DOFs (shell normal evaluated
+      at the integration points)."
+- card: '2'
+  fields:
+  - name: WI
+    type: F
+    width: 20
+    position: 0
     default: none
+    desc: Integration weight at integration point i.
+- card: '3'
+  fields:
+  - name: NKI
+    type: F
+    width: 20
+    position: 0
+    default: none
+    desc: Value of the shape function N k evaluated at integration point i.
+  - name: DNKIDR
+    type: F
+    width: 20
+    position: 20
+    default: none
+    desc: Value of the derivative of the shape function Nk with respect to the local coordinate r at the
+      integration point i.
+  - name: DNKIDS
+    type: F
+    width: 20
+    position: 40
+    default: none
+    desc: Value of the derivative of the shape function Nk with respect to the local coordinate s at the
+      integration point i.
+- card: '4'
+  fields:
+  - name: DNKLDR
+    type: F
+    width: 20
+    position: 0
+    default: none
+    desc: Value of the derivative of the shape function Nk with respect to the local coordinate r at the
+      integration point l.
+  - name: DNKLDs
+    type: F
+    width: 20
+    position: 20
+    default: none
+    desc: Value of the derivative of the shape function Nk with respect to the local coordinate s at the
+      integration point l.
+- card: '5'
+  fields:
+  - name: D2NKIDR2
+    type: F
+    width: 20
+    position: 0
+    default: none
+    desc: Value of the second derivative of the shape function Nk with respect to the local coordinate
+      r at the integration point i.
+  - name: D2NKIDRDS
+    type: F
+    width: 20
+    position: 20
+    default: none
+    desc: Value of the second derivative of the shape function Nk with respect to the local coordinates
+      r and s at the integration point i.
+  - name: D2NKIDS2
+    type: F
+    width: 20
+    position: 40
+    default: none
+    desc: Value of the second derivative of the shape function Nk with respect to the local coordinate
+      s at the integration point  i.
+remarks: ''
 related:
 - '*CONSTRAINED_NODE_INTERPO'
 - '*DEFINE_ELE'
 - '*ELEMENT_GENERALIZED_SHELL'
 - '*ELEMENT_INTERPOLATION_SHELL'
 - '*SECTION_SHELL'
-notes: ''

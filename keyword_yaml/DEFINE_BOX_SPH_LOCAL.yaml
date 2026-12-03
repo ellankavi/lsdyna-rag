@@ -1,135 +1,200 @@
 keyword: '*DEFINE_BOX_SPH_LOCAL'
 category: DEFINE
-pages:
-- 1881
-- 1884
-purpose: Define a box-shaped volume. Two diagonally opposite corner points of a box are specified in global coordinates. Particle
-  approximations of SPH elements are computed when particles are located inside the box. SPH particles are deactivated as
-  they leave the box. The motion of the maximum and minimum coordinates of the box can be defined with a load curve or by
-  tracking a node.
+source: pydyna+manual
+purpose: Define a box-shaped volume. Two diagonally opposite corner points of a box are specified in global
+  coordinates. Particle approximations of SPH elements are computed when particles are located inside
+  the box. SPH particles are deactivated as they leave the box. The motion of the maximum and minimum
+  coordinates of the box can be defined with a load curve or by tracking a node.
 cards:
 - card: '1'
   fields:
   - name: BOXID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Box ID. Define unique numbers.
+    desc: Box ID. A unique number must be defined.
   - name: XMN
     type: F
     width: 10
+    position: 10
     default: '0.0'
-    desc: Minimum x-coordinate. Define in the local coordinate system if the option LOCAL is active.
+    desc: Minimum x-coordinate.
   - name: XMX
     type: F
     width: 10
+    position: 20
     default: '0.0'
-    desc: Maximum x-coordinate. Define in the local coordinate system if the option LOCAL is active.
+    desc: Maximum x-coordinate.
   - name: YMN
     type: F
     width: 10
+    position: 30
     default: '0.0'
-    desc: Minimum y-coordinate. Define in the local coordinate system if the option LOCAL is active.
+    desc: Minimum y-coordinate.
   - name: YMX
     type: F
     width: 10
+    position: 40
     default: '0.0'
-    desc: Maximum y-coordinate. Define in the local coordinate system if the option LOCAL is active.
+    desc: Maximum y-coordinate.
   - name: ZMN
     type: F
     width: 10
+    position: 50
     default: '0.0'
-    desc: Minimum z-coordinate. Define in the local coordinate system if the option LOCAL is active.
+    desc: Minimum z-coordinate.
   - name: ZMX
     type: F
     width: 10
+    position: 60
     default: '0.0'
-    desc: Maximum z-coordinate. Define in the local coordinate system if the option LOCAL is active.
+    desc: Maximum z-coordinate.
   - name: VID
     type: I
     width: 10
+    position: 70
     default: '0'
-    desc: Vector ID to describe direction of box motion when VD = 0 or 1; see *DEFINE_VECTOR.
+    desc: Vector ID of DOF, see *DEFINE_VECTOR.
+    link: '*DEFINE_VECTOR'
 - card: '2'
   fields:
   - name: LCID
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: Load curve ID to describe value of box motion as a function of time; see *DEFINE_CURVE
+    desc: Load curve ID to describe motion value versus time, see *DEFINE_CURVE
   - name: VD
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'Velocity/Displacement flag: EQ.0: velocity, EQ.1: displacement, EQ.2: referential node'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Velocity/Displacement flag:
+
+      EQ.0: velocity,
+
+      EQ.1: displacement
+
+      EQ.2:  referential node'
   - name: NID
     type: I
     width: 10
+    position: 20
     default: '0'
-    desc: Referential nodal ID for VD = 2 (SPH box will move with this node).
+    desc: Referential nodal ID for VD=2 (SPH box will move with this node)
+    link: '*NODE'
   - name: IREACT
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: 'Reactivation flag: EQ.0: particles outside of the box are permanently deactivated. EQ.1: deactivated particles
-      get reactivated when they enter the box.'
+    options:
+    - '0'
+    - '1'
+    desc: "Reactivation flag: \nEQ.0:\tparticles outside of the box are permanently deactivated,\nEQ.1
+      : deactivated particles get reactivated when they enter the box"
   - name: IBUFF
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: 'Buffer zone flag: EQ.0: particles on the edge of the box do not get any special treatment. EQ.1: particles on the
-      edge of the box are frozen in space and act as neighbors for active particles inside the box. This option is mainly
-      used for fluid simulations to prevent the fluid from spilling out of the activation box.'
+    options:
+    - '0'
+    - '1'
+    desc: 'Buffer zone flag:
+
+      EQ.0: particles on the edge of the box don’t get any special treatment.
+
+      EQ.1 : particles on the edge of the box are frozen in space and act as neighbors for active particles
+      inside the box.
+
+      This option is mainly used for fluid simulations to prevent the fluid from spilling out of the activation
+      box.'
+  - name: ISHOW
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Create dummy part to visualize position of activation box in post-processing. \nEQ.0: no part
+      is created.\nEQ.1 : a dummy part is added for visualization"
+  - name: PID
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    desc: "Part ID used for visualization if ISHOW=1.\nEQ.0:\ta unique Part ID is automatically created.\nGT.0
+      : the part created by ISHOW = 1 is numbered PID.This should be a unique part ID."
 - card: '3'
   fields:
   - name: XX
     type: F
     width: 10
-    default: '0.0'
-    desc: X-coordinate on local x-axis. Origin lies at (0,0,0). Define if the LOCAL option is active.
+    position: 0
+    default: '0'
+    desc: X-coordinate on local x-axis.  Origin lies at (0,0,0).  Define if the LOCAL option is active
   - name: YX
     type: F
     width: 10
+    position: 10
     default: '0.0'
-    desc: Y-coordinate on local x-axis. Define if the LOCAL option is active.
+    desc: Y-coordinate on local x-axis.  Define if the LOCAL option is active..
   - name: ZX
     type: F
     width: 10
+    position: 20
     default: '0.0'
-    desc: Z-coordinate on local x-axis. Define if the LOCAL option is active.
+    desc: Z-coordinate on local x-axis.  Define if the LOCAL option is active.
   - name: XV
     type: F
     width: 10
+    position: 30
     default: '0.0'
-    desc: X-coordinate of local xy-vector. Define if the LOCAL option is active.
+    desc: X-coordinate of local x-y vector.  Define if the LOCAL option is active
   - name: YV
     type: F
     width: 10
+    position: 40
     default: '0.0'
-    desc: Y-coordinate of local xy-vector. Define if the LOCAL option is active.
+    desc: Y-coordinate of local x-y vector.  Define if the LOCAL option is active.
   - name: ZV
     type: F
     width: 10
+    position: 50
     default: '0.0'
-    desc: Z-coordinate of local xy-vector. Define if the LOCAL option is active.
+    desc: Z-coordinate of local x-y vector.  Define if the LOCAL option is active..
 - card: '4'
   fields:
   - name: CX
     type: F
     width: 10
+    position: 0
     default: '0.0'
-    desc: X-global coordinate of offset vector to origin of local system. Define if the LOCAL option is active.
+    desc: X-global coordinate of offset vector to origin of local system.  Define if the LOCAL option
+      is active.
   - name: CY
     type: F
     width: 10
+    position: 10
     default: '0.0'
-    desc: Y-global coordinate of offset vector to origin of local system. Define if the LOCAL option is active.
+    desc: Y-global coordinate of offset vector to origin of local system.  Define if the LOCAL option
+      is active.
   - name: CZ
     type: F
     width: 10
+    position: 20
     default: '0.0'
-    desc: Z-global coordinate of offset vector to origin of local system. Define if the LOCAL option is active.
+    desc: Z-global coordinate of offset vector to origin of local system.  Define if the LOCAL option
+      is active.
+remarks: ''
 related:
 - '*DEFINE_CURVE'
 - '*DEFINE_VECTOR'
-notes: ''
+- '*NODE'

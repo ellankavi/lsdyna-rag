@@ -1,42 +1,50 @@
 keyword: '*SECTION_ALE2D'
 category: SECTION
-pages:
-- 3062
-- 3063
-purpose: Define section properties for 2D ALE elements. This supersedes the old way of defining section properties for 2D
-  ALE elements using *SECTION_SHELL.
+source: pydyna+manual
+purpose: Define section properties for 2D ALE elements. This supersedes the old way of defining section
+  properties for 2D ALE elements using *SECTION_SHELL.
 cards:
 - card: '1'
   fields:
   - name: SECID
-    type: I/A
+    type: I
     width: 10
+    position: 0
     default: none
-    desc: Section ID. SECID is referenced on the *PART card. A unique number or label must be specified.
+    desc: Section ID. SECID is referenced on the *PART card and must be unique.
   - name: ALEFORM
     type: I
     width: 10
-    default: none
-    desc: 'ALE formulation: EQ.11: Multi-Material ALE formulation.'
+    position: 10
+    default: '6'
+    options:
+    - '6'
+    - '7'
+    - '11'
+    desc: "ALE formulation:\n    EQ.6  : Single material Eulerian formulation\n    EQ.7  : Single material
+      Ambient Eulerian formulation\n    EQ.11: Multi-Material ALE formulation\n"
   - name: AET
     type: I
     width: 10
-    default: '0'
-    desc: 'Part type flag: EQ.0: This is a regular or non-ambient part (default) EQ.4: Reservoir or ambient type part EQ.5:
-      Reservoir or ambient type part, but only used together with *LOAD_BLAST_ENHANCED (LBE). It defines this part as an "ambient
-      receptor part" for the transient blast load supplied by a corresponding LBE KW (see *LOAD_BLAST_ENHANCED, available
-      only for ALEFORM = 11).'
+    position: 20
+    default: none
+    desc: "Ambient Element Type: can be defined for ALEFORM 7 and 11.\n    EQ.4: pressure inflow\n."
   - name: ELFORM
     type: I
     width: 10
-    default: none
-    desc: 'Element formulation: EQ.13: Plane strain (xy-plane) EQ.14: Axisymmetric solid (xy-plane, y-axis of symmetry) –
-      area weighted (see Remark 2)'
-remarks: 1. Lagrangian-ALE Coupling. For coupling between 2D Lagrangian elements and 2D ALE elements, use *CONSTRAINED_LAGRANGE_IN_SOLID
-  rather than *CONTACT_2D_AUTOMATIC_SURFACE_IN_CONTINUUM. 2. Axisymmetric Analysis. For an axisymmetric analysis, ELFORM for
-  *SECTION_ALE2D can only be set to 14 (area-weighted). In the same analysis, axisymmetric Lagrangian elements are not restricted
-  to an area-weighted formulation. In other words, shell formulation 14 or 15 are permitted for Lagrangian shells and beam
-  formulation 8 is permitted for Lagrangian beams. Coupling forces between the axisymmetric ALE elements and axisymmetric
+    position: 30
+    default: '13'
+    options:
+    - '13'
+    - '14'
+    desc: "Element formulation: \n    EQ.13: plane strain (x-y plane)\n    EQ.14: axisymmetric solid (y-axis
+      of symmetry) - area weighted\n"
+remarks: 1. Lagrangian-ALE Coupling. For coupling between 2D Lagrangian elements and 2D ALE elements,
+  use *CONSTRAINED_LAGRANGE_IN_SOLID rather than *CONTACT_2D_AUTOMATIC_SURFACE_IN_CONTINUUM. 2. Axisymmetric
+  Analysis. For an axisymmetric analysis, ELFORM for *SECTION_ALE2D can only be set to 14 (area-weighted).
+  In the same analysis, axisymmetric Lagrangian elements are not restricted to an area-weighted formulation.
+  In other words, shell formulation 14 or 15 are permitted for Lagrangian shells and beam formulation
+  8 is permitted for Lagrangian beams. Coupling forces between the axisymmetric ALE elements and axisymmetric
   Lagrangian elements are automatically adjusted as needed.
 related:
 - '*CONSTRAINED_LAGRANGE_IN_SOLID'
@@ -44,4 +52,3 @@ related:
 - '*LOAD_BLAST_ENHANCED'
 - '*PART'
 - '*SECTION_SHELL'
-notes: ''

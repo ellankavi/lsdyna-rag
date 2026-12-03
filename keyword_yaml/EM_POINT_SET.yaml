@@ -1,64 +1,78 @@
 keyword: '*EM_POINT_SET'
 category: EM
-pages:
-- 293
-- 294
+source: pydyna+manual
 purpose: This keyword creates a set of points which can be used by the *EM_DATA- BASE_POINTOUT keyword.
 cards:
 - card: '1'
-  repeat: true
   fields:
   - name: PSID
     type: I
     width: 10
+    position: 0
     default: '0'
     desc: Point Set ID.
   - name: PSTYPE
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'Point Set type : EQ.0: Fixed points. EQ.1: Tracer points using prescribed velocity. VX, VY, VZ Constant velocities
-      to be used when PSTYPE = 1'
+    desc: "Point Set type: \n EQ.0: Fixed points. \n EQ.1: Tracer points using prescribed velocity."
   - name: VX
     type: F
     width: 10
-    default: '0.'
+    position: 20
+    default: '0.0'
+    desc: Constant velocities to be used when PSTYPE = 1
   - name: VY
     type: F
     width: 10
-    default: '0.'
+    position: 30
+    default: '0.0'
+    desc: Constant velocities to be used when PSTYPE = 1
   - name: VZ
     type: F
     width: 10
-    default: '0.'
+    position: 40
+    default: '0.0'
+    desc: Constant velocities to be used when PSTYPE = 1
 - card: '2'
   fields:
   - name: PID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Point ID X, Y, Z Point initial coordinates 3.96 (EM) LS-DYNA Version 980
+    desc: Point ID.
   - name: X
     type: F
     width: 10
+    position: 10
     default: none
+    desc: Point initial coordinates
   - name: Y
     type: F
     width: 10
+    position: 20
     default: none
+    desc: Point initial coordinates
   - name: Z
     type: F
     width: 10
+    position: 30
     default: none
+    desc: Point initial coordinates
   - name: POS
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: 'Position flag (for 2D see Remark 1) : EQ.0 (default) : The solver determines if the point is inside or outside
-      of the conductors. EQ.1: Point outside of the conductors during the entire simulation. The solver does not check; hence
-      a gain in computation time.'
+    options:
+    - '0'
+    - '1'
+    desc: "Position flag:\n EQ.0:The solver determines if the point is inside or outside of the conductors.\n
+      EQ.1: Point outside of the conductors during the entire simulation.The solver does not check; hence
+      a gain in computation time."
 remarks: 1. If using *EM_2DAXI notice that the conductors represents the corresponding 3D conductors.
 related:
 - '*EM_2DAXI'
 - '*EM_DATA'
-notes: ''

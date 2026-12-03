@@ -1,224 +1,313 @@
 keyword: '*MAT_022'
 category: MAT
-pages:
-- 286
-- 291
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
+    position: 0
     default: none
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Mass density
+    desc: Mass density.
   - name: EA
     type: F
     width: 10
+    position: 20
     default: none
-    desc: Ea, Young's modulus in a-direction
+    desc: Ea, Young's modulus in a-direction.
   - name: EB
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Eb, Young's modulus in b-direction
+    desc: Eb, Young's modulus in b-direction.
   - name: EC
     type: F
     width: 10
+    position: 40
     default: none
-    desc: Ec, Young's modulus in c-direction
+    desc: Ec, Young's modulus in c-direction.
   - name: PRBA
     type: F
     width: 10
+    position: 50
     default: none
-    desc: νba, Poisson ratio, ba
+    desc: Poisson's ratio, ba.
   - name: PRCA
     type: F
     width: 10
+    position: 60
     default: none
-    desc: νca, Poisson ratio, ca
+    desc: Poisson's ratio, ca.
   - name: PRCB
     type: F
     width: 10
+    position: 70
     default: none
-    desc: νcb, Poisson ratio, cb
+    desc: Poisson's ratio, cb.
 - card: '2'
   fields:
   - name: GAB
     type: F
     width: 10
+    position: 0
     default: none
-    desc: Gab, Shear modulus, ab
+    desc: Shear modulus, ab.
   - name: GBC
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Gbc, Shear modulus, bc
+    desc: Shear modulus, bc.
   - name: GCA
     type: F
     width: 10
+    position: 20
     default: none
-    desc: Gca, Shear modulus, ca
+    desc: Shear modulus, ca.
   - name: KFAIL
     type: F
     width: 10
-    default: '0.0'
+    position: 30
+    default: none
     desc: Bulk modulus of failed material. Necessary for compressive failure.
   - name: AOPT
     type: F
     width: 10
-    default: '0.0'
-    desc: 'Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description): EQ.0.0: locally orthotropic
-      with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES, and then, for shells
-      only, rotated about the shell element normal by an angle BETA. EQ.1.0: locally orthotropic with material axes determined
-      by a point in space and the global location of the element center; this is the a-direction. This option is for solid
-      elements only. EQ.2.0: globally orthotropic with material axes determined by vectors defined below, as with *DEFINE_COORDI-
-      NATE_VECTOR. EQ.3.0: locally orthotropic material axes determined by rotating the material axes about the element normal
-      by an angle, BETA, from a line in the plane of the element defined by the cross product of the vector, v, with the element
-      normal. EQ.4.0: locally orthotropic in cylindrical coordinate system with the material axes determined by a vector,
-      v, and an originating point, p, which define the centerline axis. This option is for solid elements only. LT.0.0: the
-      absolute value of AOPT is a coordinate system ID number (CID on *DEFINE_COORDINATE_NODES, *DEFINE_COORDINATE_SYSTEM
-      or *DEFINE_CO- ORDINATE_VECTOR).'
+    position: 40
+    default: none
+    desc: "Material axes option (see MAT_OPTIONTROPIC_ELASTIC, particularly the Material Directions section,
+      for details):\nEQ.0.0:\tLocally orthotropic with material axes determined by element nodes 1, 2,and
+      4, as with* DEFINE_COORDINATE_NODES.For shells only, the material axes are then rotated about the
+      normal vector to the surface of the shell by the angle BETA.\nEQ.1.0 : Locally orthotropic with
+      material axes determined by a point, P, in spaceand the global location of the element center; this
+      is the a - direction.This option is for solid elements only.\nEQ.2.0:\tGlobally orthotropic with
+      material axes determined by vectors defined below, as with* DEFINE_COORDINATE_VECTOR\nEQ.3.0 : Locally
+      orthotropic material axes determined by a vector v and the normal vector to the plane of the element.The
+      plane of a solid element is the midsurface between the inner surface and outer surface defined by
+      the first four nodes and the last four nodes of the connectivity of the element, respectively.Thus,
+      for solid elements, AOPT = 3 is only available for hexahedrons.a is determined by taking the cross
+      product of v with the normal vector, b is determined by taking the cross product of the normal vector
+      with a,and c is the normal vector.Then aand b are rotated about c by an angle BETA.BETA may be set
+      in the keyword input for the element or in the input for this keyword.Note that for solids, the
+      material axes may be switched depending on the choice of MACF.The switch may occur before or after
+      applying BETA depending on the value of MACF.\nEQ.4.0 : Locally orthotropic in a cylindrical coordinate
+      system with the material axes determined by a vector v,and an originating point, P, which define
+      the centerline axis.This option is for solid elements only.\nLT.0.0 : The absolute value of AOPT
+      is a coordinate system ID number(CID on * DEFINE_COORDINATE_OPTION)."
   - name: MACF
     type: I
     width: 10
-    default: '0'
-    desc: 'Material axes change flag for brick elements: EQ.1: no change, default EQ.2: switch material axes a and b. EQ.3:
-      switch material axes a and c. EQ.4: switch material axes b and c.'
+    position: 50
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '-4'
+    - '-3'
+    - '-2'
+    desc: 'Material axes change flag for solid elements:
+
+      EQ.1 : No change, default
+
+      EQ.2 : Switch material axes a and b after BETA rotation
+
+      EQ.3 : Switch material axes a and c after BETA rotation
+
+      EQ.4 : Switch material axes b and c after BETA rotation
+
+      EQ. - 4 : Switch material axes b and c before BETA rotation
+
+      EQ. - 3 : Switch material axes a and c before BETA rotation
+
+      EQ. - 2 : Switch material axes a and b before BETA rotation
+
+      Figure Error!Reference source not found.indicates when LS - DYNA applies MACF during the process
+      to obtain the final material axes.If BETA on * ELEMENT_SOLID_{OPTION} is defined, then that BETA
+      is used for the rotation for all AOPT options.Otherwise, if AOPT = 3, the BETA input on Card 3 rotates
+      the axes.For all other values of AOPT, the material axes will be switched as specified by MACF,
+      but no BETA rotation will be performed.'
   - name: ATRACK
     type: I
     width: 10
+    position: 60
     default: '0'
-    desc: 'Material a-axis tracking flag (shell elements only): EQ.0: a-axis rotates with element (default). EQ.1: a-axis
-      also tracks deformation (see Remark 2). XP, YP, ZP Coordinates of point p for AOPT = 1 and 4 A1, A2, A3 Components of
-      vector a for AOPT = 2 V1, V2, V3 Components of vector v for AOPT = 3 and 4 D1, D2, D3 Components of vector d for AOPT
-      = 2'
+    options:
+    - '0'
+    - '1'
+    desc: 'Material a-axis tracking flag (shell elements only)
+
+      EQ.0: a-axis rotates with element (default)
+
+      EQ.1: a-axis also tracks deformation.'
 - card: '3'
   fields:
   - name: XP
     type: F
     width: 10
-    default: '0.0'
+    position: 0
+    default: none
+    desc: x-coordinates of point p for AOPT = 1.
   - name: YP
     type: F
     width: 10
-    default: '0.0'
+    position: 10
+    default: none
+    desc: y-coordinates of point p for AOPT = 1.
   - name: ZP
     type: F
     width: 10
-    default: '0.0'
+    position: 20
+    default: none
+    desc: z-coordinates of point p for AOPT = 1.
   - name: A1
     type: F
     width: 10
-    default: '0.0'
+    position: 30
+    default: none
+    desc: Component of vector a for AOPT = 2.
   - name: A2
     type: F
     width: 10
-    default: '0.0'
+    position: 40
+    default: none
+    desc: Component of vector a for AOPT = 2.
   - name: A3
     type: F
     width: 10
-    default: '0.0'
+    position: 50
+    default: none
+    desc: Component of vector a for AOPT = 2.
 - card: '4'
   fields:
   - name: V1
     type: F
     width: 10
-    default: '0.0'
+    position: 0
+    default: none
+    desc: Component of vector v for AOPT = 3.
   - name: V2
     type: F
     width: 10
-    default: '0.0'
+    position: 10
+    default: none
+    desc: Component of vector v for AOPT = 3.
   - name: V3
     type: F
     width: 10
-    default: '0.0'
+    position: 20
+    default: none
+    desc: Component of vector v for AOPT = 3.
   - name: D1
     type: F
     width: 10
-    default: '0.0'
+    position: 30
+    default: none
+    desc: Component of vector d for AOPT = 2.
   - name: D2
     type: F
     width: 10
-    default: '0.0'
+    position: 40
+    default: none
+    desc: Component of vector d for AOPT = 2.
   - name: D3
     type: F
     width: 10
-    default: '0.0'
+    position: 50
+    default: none
+    desc: Component of vector d for AOPT = 2.
   - name: BETA
     type: F
     width: 10
-    default: '0.0'
-    desc: Material angle in degrees for AOPT = 0 (shells only) and AOPT = 3. It may be overridden on the element card; see
-      *ELEMENT_SHELL_BETA or *ELEMENT_SOLID_ORTHO.
+    position: 60
+    default: none
+    desc: Material angle in degrees for AOPT = 3, may be overridden on the element card, see *ELEMENT_SHELL_BETA,
+      *ELEMENT_TSHELL_BETA, and  *ELEMENT_SOLID_ORTHO.
 - card: '5'
   fields:
   - name: SC
     type: F
     width: 10
+    position: 0
     default: none
-    desc: Shear strength, ab-plane; see the LS-DYNA Theory Manual.
+    desc: Shear strength, ab plane, see Theoretical Manual.
   - name: XT
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Longitudinal tensile strength, a-axis; see the LS-DYNA Theory Manual.
+    desc: Longitudinal tensile strength, a-axis, see Theoretical Manual.
   - name: YT
     type: F
     width: 10
+    position: 20
     default: none
-    desc: Transverse tensile strength, b-axis
+    desc: Transverse tensile strength, b-axis, see Theoretical Manual.
   - name: YC
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Transverse compressive strength, b-axis (positive value)
+    desc: Transverse compressive strength, b-axis, see Theoretical Manual.
   - name: ALPH
     type: F
     width: 10
+    position: 40
     default: none
-    desc: Shear stress parameter for the nonlinear term; see the LS-DYNA Theory Manual. Suggested range 0 – 0.5.
+    desc: Shear stress parameter for the nonlinear term in units of stress -3, see Theoretical Manual.
   - name: SN
     type: F
     width: 10
+    position: 50
     default: none
-    desc: Normal tensile strength (solid elements only)
+    desc: Normal tensile strength (solid elements only).
   - name: SYZ
     type: F
     width: 10
+    position: 60
     default: none
-    desc: Transverse shear strength (solid elements only)
+    desc: Transverse shear strength (solid elements only).
   - name: SZX
     type: F
     width: 10
+    position: 70
     default: none
-    desc: Transverse shear strength (solid elements only)
-remarks: '1. History Data. The number of additional integration point variables for shells written to the d3plot database
-  is specified using the *DATABASE_EXTENT_BI- NARY keyword on the NEIPS field. These additional history variables are enumerated
-  below: History Variable3 Description Value LS-PrePost history variable ef(i) tensile fiber mode 1 - elastic 0 - failed See
-  table below cm(i) tensile matrix mode 1 ed(i) compressive matrix mode 2 The following components are stored as element component
-  7 instead of the effective plastic strain. Note that ef(i) for i= 1,2,3 is not retrievable. Description Integration point
-  1 nip ∑ef(i) nip i=1 1 1 nip ∑cm(i) nip i=1 2 1 nip ∑ed(i) nip i=1 3 ef(i) for i> 3 i 2. The ATRACK Field. The initial material
-  directions are set using AOPT and the related data. By default, the material directions in shell elements are updated each
-  cycle based on the rotation of the 1-2 edge, or else the rotation of all edges if the invariant node numbering option is
-  set on *CONTROL_ACCURACY. When ATRACK = 1, an optional scheme is used in which the a-direction of the material tracks element
-  deformation as well as rotation. At the start of the calculation, a line is passed through each element center in the direction
-  of the material a-axis. This line will intersect the edges of the element at two points. The referential coordinates of
-  these two points are stored and then used throughout the calculation to locate these points in the deformed geometry. The
-  material a-axis is assumed to be in the direction of the line that passes through both points. If ATRACK = 0, the layers
-  of a layered composite will always rotate together. However, if ATRACK = 1, the layers 3 i ranges over the shell integration
-  points. can rotate independently which may be more accurate, particularly for shear deformation. This option is available
-  only for shell elements. 3. Poisson''s Ratio. If EA > EB, PRBA is the minor Poisson''s ratio if EA > EB, and the major Poisson''s
-  ratio will be equal to PRBA × (EA EB ⁄ ). If EB > EA, then PRBA is the major Poisson''s ratio. PRCA and PRCB are similarly
-  defined. They are the minor Poisson''s ratio if EA>EC or EB>EC, and the major Poisson''s ratio if the EC > EA or EC > EB.
-  Care should be taken when using material parameters from third party products regarding the directional indices a, b and
-  c, as they may differ from the definition used in LS-DYNA. For the direction indices used in LS-DYNA, see the remarks section
-  of *MAT_002 / *MAT_OPTIONTROPIC_ELASTIC.'
+    desc: Transverse shear strength (solid elements only).
+remarks: '1. History Data. The number of additional integration point variables for shells written to
+  the d3plot database is specified using the *DATABASE_EXTENT_BI- NARY keyword on the NEIPS field. These
+  additional history variables are enumerated below: History Variable3 Description Value LS-PrePost history
+  variable ef(i) tensile fiber mode 1 - elastic 0 - failed See table below cm(i) tensile matrix mode 1
+  ed(i) compressive matrix mode 2 The following components are stored as element component 7 instead of
+  the effective plastic strain. Note that ef(i) for i= 1,2,3 is not retrievable. Description Integration
+  point 1 nip ∑ef(i) nip i=1 1 1 nip ∑cm(i) nip i=1 2 1 nip ∑ed(i) nip i=1 3 ef(i) for i> 3 i 2. The ATRACK
+  Field. The initial material directions are set using AOPT and the related data. By default, the material
+  directions in shell elements are updated each cycle based on the rotation of the 1-2 edge, or else the
+  rotation of all edges if the invariant node numbering option is set on *CONTROL_ACCURACY. When ATRACK
+  = 1, an optional scheme is used in which the a-direction of the material tracks element deformation
+  as well as rotation. At the start of the calculation, a line is passed through each element center in
+  the direction of the material a-axis. This line will intersect the edges of the element at two points.
+  The referential coordinates of these two points are stored and then used throughout the calculation
+  to locate these points in the deformed geometry. The material a-axis is assumed to be in the direction
+  of the line that passes through both points. If ATRACK = 0, the layers of a layered composite will always
+  rotate together. However, if ATRACK = 1, the layers 3 i ranges over the shell integration points. can
+  rotate independently which may be more accurate, particularly for shear deformation. This option is
+  available only for shell elements. 3. Poisson''s Ratio. If EA > EB, PRBA is the minor Poisson''s ratio
+  if EA > EB, and the major Poisson''s ratio will be equal to PRBA × (EA EB ⁄ ). If EB > EA, then PRBA
+  is the major Poisson''s ratio. PRCA and PRCB are similarly defined. They are the minor Poisson''s ratio
+  if EA>EC or EB>EC, and the major Poisson''s ratio if the EC > EA or EC > EB. Care should be taken when
+  using material parameters from third party products regarding the directional indices a, b and c, as
+  they may differ from the definition used in LS-DYNA. For the direction indices used in LS-DYNA, see
+  the remarks section of *MAT_002 / *MAT_OPTIONTROPIC_ELASTIC.'
 related:
 - '*CONTROL_ACCURACY'
 - '*CONTROL_SHELL'
@@ -229,8 +318,8 @@ related:
 - '*DEFINE_COORDINATE_SYSTEM'
 - '*ELEMENT_SHELL_BETA'
 - '*ELEMENT_SOLID_ORTHO'
+- '*ELEMENT_TSHELL_BETA'
 - '*INTEGRATION_SHELL'
 - '*MAT_002'
 - '*MAT_OPTIONTROPIC_ELASTIC'
 - '*PART'
-notes: ''

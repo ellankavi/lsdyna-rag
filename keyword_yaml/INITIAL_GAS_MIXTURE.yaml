@@ -1,84 +1,109 @@
 keyword: '*INITIAL_GAS_MIXTURE'
 category: INITIAL
-pages:
-- 2568
-- 2569
-purpose: This command is used to specify (a) which ALE multi-material groups may be present inside an ALE mesh set at time
-  zero, and (b) the corresponding reference gas temperature and density which define the initial thermodynamic state of the
-  gases. The order of the species in the gas mixture corresponds to the order of different gas species defined in the associated
-  *MAT_GAS_MIXTURE card. This card must be used together with a *MAT_GAS_MIXTURE card or, equivalently, a *MAT_ALE_GAS_MIXTURE
-  card.
+source: pydyna+manual
+purpose: This command is used to specify (a) which ALE multi-material groups may be present inside an
+  ALE mesh set at time zero, and (b) the corresponding reference gas temperature and density which define
+  the initial thermodynamic state of the gases. The order of the species in the gas mixture corresponds
+  to the order of different gas species defined in the associated *MAT_GAS_MIXTURE card. This card must
+  be used together with a *MAT_GAS_MIXTURE card or, equivalently, a *MAT_ALE_GAS_MIXTURE card.
 cards:
 - card: '1'
   fields:
   - name: SID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Set ID for initialization. This SID defines the ALE mesh within which certain ALE multi-material group(s) may be
-      present at t= 0.
+    desc: Set ID for initialization.
   - name: STYPE
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'Set type for the SID above: EQ.0: SID is a part set ID EQ.1: SID is a part ID'
+    options:
+    - '0'
+    - '1'
+    desc: 'Set Type:
+
+      EQ.0: Set Part
+
+      EQ.1: Part.'
   - name: MMGID
     type: I
     width: 10
+    position: 20
     default: none
-    desc: ALE Multi-material group ID of the material that may be present at t = 0 in the ALE mesh set defined by SID.
+    desc: 'ALE Multi-material group ID of the material that may be present at t = 0 in the ALE mesh set
+      defined by SID.  For general ALE, it must be AMMGID.
+
+      For S - ALE, either AMMGID or AMMG name(AMMGNM) could be used here.Please refer to * ALE_STRUCTURED_MULTI
+      - MATERIALS_GROUP for more details..'
   - name: TEMP
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Initial static temperature of the gas species occupying the ALE mesh. Note that all species in the mixture are assumed
-      to be in thermal equilibrium (having the same T). RO1-RO8 Initial densities of the ALE material(s) which may be occupying
-      some region (or all) of the aforementioned ALE mesh, for up to eight different gas species. The order of the density
-      input corresponds to the order of the materials defined in associated *MAT_GAS_MIXTURE card.
+    desc: Initial temperature value
 - card: '2'
   fields:
   - name: RO1
     type: F
     width: 10
+    position: 0
     default: '0.0'
+    desc: Initial densities for up to eight different gas species.
   - name: RO2
     type: F
     width: 10
+    position: 10
     default: '0.0'
+    desc: Initial densities for up to eight different gas species.
   - name: RO3
     type: F
     width: 10
+    position: 20
     default: '0.0'
+    desc: Initial densities for up to eight different gas species.
   - name: RO4
     type: F
     width: 10
+    position: 30
     default: '0.0'
+    desc: Initial densities for up to eight different gas species.
   - name: RO5
     type: F
     width: 10
+    position: 40
     default: '0.0'
+    desc: Initial densities for up to eight different gas species.
   - name: RO6
     type: F
     width: 10
+    position: 50
     default: '0.0'
+    desc: Initial densities for up to eight different gas species.
   - name: RO7
     type: F
     width: 10
+    position: 60
     default: '0.0'
+    desc: Initial densities for up to eight different gas species.
   - name: RO8
     type: F
     width: 10
+    position: 70
     default: '0.0'
-remarks: 1. Example. Please see the example under the *MAT_GAS_MIXTURE card definition for an application of the *INITIAL_GAS_MIXTURE
-  card. 2. Initial Pressure. The temperature is assumed to be the initial temperature which together with the gas density,
-  will define the initial pressure of the gas species using the perfect gas law, P|t=0 = ρ∣t=0(CP−CV)T|t=0 . The user should
-  manually check the initial pressure for consistency. 3. ALE Multi-Material Groups. Given an ALE mesh, this mesh may initially
-  be occupied by one or more ALE multi-material groups (AMMG). For example, a background ALE mesh (H1) containing AMMG 1 may
-  be partially filled with AMMG 2 using the volume filling command *INITIAL_VOLUME_FRAC- TION_GEOMETRY. Then there are 2 AMMGs
-  to be initialized for this mesh H1. The commands look like the following. $---------------------------------------------------------------------------
+    desc: Initial densities for up to eight different gas species.
+remarks: 1. Example. Please see the example under the *MAT_GAS_MIXTURE card definition for an application
+  of the *INITIAL_GAS_MIXTURE card. 2. Initial Pressure. The temperature is assumed to be the initial
+  temperature which together with the gas density, will define the initial pressure of the gas species
+  using the perfect gas law, P|t=0 = ρ∣t=0(CP−CV)T|t=0 . The user should manually check the initial pressure
+  for consistency. 3. ALE Multi-Material Groups. Given an ALE mesh, this mesh may initially be occupied
+  by one or more ALE multi-material groups (AMMG). For example, a background ALE mesh (H1) containing
+  AMMG 1 may be partially filled with AMMG 2 using the volume filling command *INITIAL_VOLUME_FRAC- TION_GEOMETRY.
+  Then there are 2 AMMGs to be initialized for this mesh H1. The commands look like the following. $---------------------------------------------------------------------------
   $ One card is defined for each AMMG that will occupy some elements of a mesh set
 related:
 - '*INITIAL_VOLUME_FRAC'
 - '*MAT_ALE_GAS_MIXTURE'
 - '*MAT_GAS_MIXTURE'
-notes: ''

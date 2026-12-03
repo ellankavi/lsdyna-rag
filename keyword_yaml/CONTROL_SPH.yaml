@@ -1,8 +1,6 @@
 keyword: '*CONTROL_SPH'
 category: CONTROL
-pages:
-- 1646
-- 1653
+source: pydyna+manual
 purpose: Provide controls relating to SPH (Smooth Particle Hydrodynamics).
 cards:
 - card: '1'
@@ -10,196 +8,323 @@ cards:
   - name: NCBS
     type: I
     width: 10
+    position: 0
     default: '1'
     desc: Number of time steps between particle sorting.
   - name: BOXID
     type: I
     width: 10
-    default: '0'
-    desc: SPH approximations are computed inside a specified BOX. When a particle has gone outside the BOX, it is deactivated.
-      This will save computational time by eliminating particles that no longer interact with the structure.
+    position: 10
+    default: none
+    desc: SPH approximations are computed inside a specified box(see DEFINE_BOX). When a particle has
+      gone outside the BOX, it is deactivated. This will save computational time by eliminating particles
+      that no longer interact with the structure.
+    link: '*DEFINE_BOX'
   - name: DT
     type: F
     width: 10
-    default: '1020'
+    position: 20
+    default: '1.E+20'
     desc: Death time. Determines when the SPH calculations are stopped.
   - name: IDIM
     type: I
     width: 10
+    position: 30
     default: none
-    desc: 'Space dimension for SPH particles: EQ.3: for 3D problems EQ.2: for 2D plane strain problems EQ.-2: for 2D axisymmetric
-      problems (see Remark 2)'
+    desc: 'Space dimension for SPH particles:
+
+      EQ. 3: for 3D problems
+
+      EQ. 2: for 2D plane strain problems
+
+      EQ.-2: for 2D axisymmetric problems'
   - name: NMNEIGH
     type: I
     width: 10
+    position: 40
     default: '150'
-    desc: Defines the initial number of neighbors per particle (see Remark 1 below).
+    desc: Defines the initial number of neighbors per particle. This variable is just for memory allocation
+      of arrays during the initialization phase. During the calculation, some particles can request more
+      neighbors and LS-DYNA will automatically adapt the size of that variable. Default value should apply
+      for most applications.
   - name: FORM
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: 'Particle approximation theory (Remark 2): EQ.0: default formulation EQ.1: renormalization approximation EQ.2: symmetric
-      formulation EQ.3: symmetric renormalized approximation EQ.4: tensor formulation EQ.5: fluid particle approximation EQ.6:
-      fluid particle with renormalization approximation EQ.7: total Lagrangian formulation EQ.8: total Lagrangian formulation
-      with renormalization EQ.9: adaptive SPH formulation (ASPH) with anisotropic smoothing tensor (Remark 2g) EQ.10: renormalization
-      approximation for adaptive SPH formulation (ASPH) with anisotropic smoothing tensor EQ.12: moving least-squares based
-      formulation (MPP only, see Remark 2e) EQ.13: implicit incompressible formulation (MPP only, see Remark 2h) EQ.15: enhanced
-      fluid formulation EQ.16: enhanced fluid formulation with renormalization'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    - '8'
+    - '9'
+    - '10'
+    - '12'
+    - '13'
+    - '15'
+    - '16'
+    desc: "Particle approximation theory (Remark 2):\nEQ.0:\tdefault formulation\nEQ.1 : renormalization
+      approximation\nEQ.2 : symmetric formulation\nEQ.3 : symmetric renormalized approximation\nEQ.4 :
+      tensor formulation\nEQ.5 : fluid particle approximation\nEQ.6 : fluid particle with renormalization
+      approximation\nEQ.7 : total Lagrangian formulation\nEQ.8 : total Lagrangian formulation with renormalization\nEQ.9
+      : adaptive SPH formulation(ASPH) with anisotropic smoothing tensor(Remark 2g)\nEQ.10 : renormalization
+      approximation for adaptive SPH formulation(ASPH) with anisotropic smoothing tensor\nEQ.12 : moving
+      least - squares based formulation(MPP only, see Remark 2e)\nEQ.13 : implicit incompressible formulation.
+      (MPP only).\nEQ.15 : enhanced fluid formulation\nEQ.16 : enhanced fluid formulation with renormalization"
   - name: START
     type: F
     width: 10
+    position: 60
     default: '0.0'
-    desc: Start time for particle approximation. Particle approximations will be computed when time of the analysis has reached
-      the value defined in START.
+    desc: Start time for particle approximation. Particle approximations will be computed when time of
+      the analysis has reached the value defined in START.
   - name: MAXV
     type: F
     width: 10
-    default: '1015'
-    desc: Maximum value for velocity for the SPH particles. Particles with a velocity greater than MAXV are deactivated. A
-      negative MAXV will turn off the velocity checking.
+    position: 70
+    default: '1.0E+15'
+    desc: Maximum value for velocity for the SPH particles. Particles with a velocity greater than MAXV
+      are deactivated.
 - card: '2'
   fields:
   - name: CONT
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: 'Flag for inter-part particle interaction by "particle approximation": EQ.0: particle approximation is used for
-      computing inter-part particle interaction for all SPH parts (default). EQ.1: particle approximation is not used for
-      inter-part particle interaction, except as specified by the INTERACTION option of *SECTION_SPH. As an alternative to
-      particle approximation, inter-part particle interaction can be accomplished using *DEFINE_SPH_TO_SPH_COUPLING.'
+    options:
+    - '0'
+    - '1'
+    desc: "Defines the computation of the particle approximation between two different SPH parts: \nEQ.
+      0: Particle approximation is defined (default), \nEQ. 1: Particle approximation is not computed.
+      Two different SPH materials will not interact with each others and penetration is allowed."
   - name: DERIV
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'Time integration type for the smoothing length: EQ.0: d dt[h(t)] = 1 dh(t)∇⋅v, (default) EQ.1: d dt[h(t)] = 1 dh(t)(∇⋅v)1/3'
+    options:
+    - '0'
+    - '1'
+    desc: Time integration type for the smoothing length. Please refer to 7.99 (CONTROL) on v970 LS-DYNA
+      manual for EQ.0 and EQ.1.
   - name: INI
     type: I
     width: 10
+    position: 20
     default: '0'
-    desc: 'Computation of the smoothing length during the initialization: EQ.0: bucket sort based algorithm (default, very
-      fast) EQ.1: global computation on all the particles of the model EQ.2: based on the mass of the SPH particle'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Computation of the smoothing length during the initialization:
+
+      EQ.0: Bucket sort based algorithm (default, very fast).
+
+      EQ.1: Global computation on all the particles of the model.
+
+      EQ.2: Based on the mass of the SPH particle..'
   - name: ISHOW
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: 'Display option for deactivated SPH particles: EQ.0: no distinction in active SPH particles and deactivated SPH
-      particles when viewing in LS-PrePost EQ.1: Deactivated SPH particles are displayed only as points and active SPH particles
-      are displayed as spheres when Setting → SPH → Style is set to "smooth" in LS-PrePost.'
+    options:
+    - '0'
+    - '1'
+    desc: 'Display options for SPH particles:
+
+      EQ.0: Show all SPH particles in LS-PrePost.
+
+      EQ.1: Exclude deactivated SPH particles in LS-PrePost'
   - name: IEROD
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: 'Deactivation control for SPH particles: EQ.0: particles remain active. See Remark 3. EQ.1: SPH particles are partially
-      deactivated and stress states are set to 0 when erosion criteria are satisfied. See Remark 3. EQ.2: SPH particles are
-      totally deactivated and stress states are set to 0 when erosion criteria are satisfied. See Remark 3.'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Deactivation control for SPH particles:\nEQ.0: Particles remain active.\nEQ.1: SPH particles
+      are deactivated and stress states are set to 0 when erosion criteria are satisfied.\nEQ.2:  SPH
+      particles are totally deactivated and stress states are set to 0 when erosion criteria are satisfied.
+      \ See Remark 3. \nEQ.3:  SPH particles are totally deactivated and stress states are set to 0 when
+      erosion criteria are satisfied If an EOS is defined, the volumetric response is unaffected.  See
+      Remark 3"
   - name: ICONT
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: 'Controls contact behavior for deactivated SPH particles: EQ.0: any contact defined for SPH remains active for deactivated
-      particles. EQ.1: contact is inactive for deactivated particles.'
+    options:
+    - '0'
+    - '1'
+    desc: 'Controls contact behavior for deactivated SPH particles:
+
+      EQ.0: Any contact defined for SPH remains active for deactivated particles.
+
+      EQ.1: Contact is inactive for deactivated particles'
   - name: IAVIS
     type: I
     width: 10
+    position: 60
     default: '0'
-    desc: 'Defines artificial viscosity formulation for SPH elements (Remark 4): EQ.0: Monaghan type artificial viscosity
-      formulation is used. EQ.1: standard type artificial viscosity formulation from solid element is used (this option is
+    options:
+    - '0'
+    - '1'
+    desc: 'Defines artificial viscosity formulation for SPH elements (Remark 3):
+
+      EQ.0: Monaghan type artificial viscosity formulation is used.
+
+      EQ.1: Standard type artificial viscosity formulation from solid element is used (this option is
       not supported in SPH 2D and 2D axisymmetric elements).'
   - name: ISYMP
     type: I
     width: 10
+    position: 70
     default: '100'
-    desc: Defines the percentage of original SPH particles used for memory allocation of SPH symmetric planes ghost nodes
-      generation process (default is 100%). Recommended for large SPH particles models (value range 10~20) to control the
-      memory allocation for SPH ghost particles with *BOUNDARY_SPH_SYMMETRY_- PLANE keyword.
+    desc: Defines the percentage of original SPH particles used for memoryallocation of SPH symmetric
+      planes ghost nodes generation process (default is 100%). Recommended for large SPH particles models
+      (value range 10~20) to control the memory allocation for SPH ghost particles with *BOUNDARY_SPH_SYMMETRY_PLANE
+      keyword.
 - card: '3'
   fields:
   - name: ITHK
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: 'Contact thickness option: EQ.0: the contact thickness is set to zero (default). EQ.1: the contact thickness is
-      automatically calculated based on the volume of each SPH particle. This contact thickness calculation is ignored if
-      a non-zero contact thickness for slave surface (SST) is provided by the contact card.'
+    options:
+    - '0'
+    - '1'
+    desc: "Contact thickness option:\nEQ.0:\tthe contact thickness is set to zero(default).\nEQ.1 : the
+      contact thickness is automatically calculated based on the volume of each SPH particle.\nThis contact
+      thickness calculation is ignored if a non - zero contact thickness for slave surface(SST) is provided
+      by the contact card."
   - name: ISTAB
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'Stabilization type, only used when IFORM = 12: EQ.0: incremental stabilization (default). Adequate for most materials.
-      EQ.1: total stabilization. Only recommended for hyperelastic materials.'
+    options:
+    - '0'
+    - '1'
+    desc: "Stabilization type, only used when IFORM = 12: \nEQ.0:\tincremental stabilization(default).Adequate
+      for most materials.\nEQ.1 : total stabilization.Only recommended for hyperelastic materials."
   - name: QL
     type: F
     width: 10
+    position: 20
     default: '0.01'
-    desc: Quasi-Linear coefficient, only used when IFORM = 12. See Remark 5.
+    desc: Quasi-Linear coefficient, only used when IFORM = 12. See Remark 5.
+  - name: '-'
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: .
   - name: SPHSORT
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: 'For the implicit solver, sort and move SPH nodes from *NODE list to the end of the list. EQ.0: no sorting (default)
-      EQ.1: perform sorting.'
-remarks: '1. NMNEIGH. NMNEIGH is used to determine the initial memory allocation for the SPH arrays. Its value can be positive
-  or negative. If NMNEIGH is positive, memory allocation is dynamic such that the number of neighboring particles is initially
-  equal to NMNEIGH but that number is subsequently allowed to exceed NMNEIGH as the solution progresses. If NMNEIGH is negative,
-  memory allocation is static and |NMNEIGH| is the maximum allowed number of neighboring particles for each particle throughout
-  the entire solution. Using this static memory option can avoid memory allocation problems. 2. FORM. The user must be careful
-  to pick the right FORM which depends upon the application. Below are some guidelines for selecting the FORM value: a) For
-  most solid structure applications, FORM = 1 is recommended for more accurate results around the boundary area. b) For fluid
-  or fluid-like material applications, FORM = 15 or 16 is recommended. FORM = 16 usually has better accuracy but requires
-  more CPU time. Also note that formulations 15 and 16 include a smoothing of the pressure field and are, therefore, not recommended
-  for materials with failure or problems with important strain localization. c) All SPH formulations with Eulerian kernel,
-  that is, FORM with values 0 to 6, 15 and 16, can be used for large or extremely large deformation applications but will
-  have tensile instability issues. FORM = 2 or 3 is not recommended for any case. d) All SPH formulations with Lagrangian
-  kernel (FORM = 7 or 8) can be used to avoid tensile instability issue but they cannot endure very large deformations. e)
-  For improved accuracy and tensile stability, a formulation based on moving least-squares (FORM = 12) is available. This
-  formulation can be used for extremely large deformation applications but entails a significant computational cost. FORM
-  = 12 is available for MPP simulations only. It is strongly recommended to keep a constant smoothing length for this formulation
-  by setting HMIN = 1.0 and HMAX = 1.0 in *SECTION_SPH. f) Only formulations 0, 1, 15 and 16 are implemented for 2D axisymmetric
-  problems (IDIM = -2). g) Formulations 9 and 10 are adaptive smoothed particle hydrodynamics formulations with an anisotropic
-  kernel (Eulerian kernel) whose axes evolve automatically to follow the mean particles spacing as it varies in time, space
-  and direction based on the strain rate tensors. These forms must be used with the *SECTION_SPH_ELLIPSE keyword. They have
-  better accuracy and stability than the standard SPH. These forms can be used for extremely large deformation problems and
-  are available for 3D and SMP case only. h) Formulation 13 is an incompressible fluid formulation used mainly for water wading
-  simulations. The fluid should be assigned to a *MAT_- SPH_IMPLICIT_FLUID material, and any structure interacting with the
-  fluid needs to be sampled with SPH particles (see the *DEFINE_SPH_- MESH_SURFACE keyword) assigned to a *MAT_SPH_IMPLICIT_-
-  STRUCTURE material. The density of the structure particles should be the same as the rest density of the interacting fluid.
-  The time-step is calculated based on a CFL condition on the particles velocity and usually needs to be limited using the
-  LCTM option in *CONTROL_TIMESTEP. The smoothing length of fluid and structure particles should be set to the initial inter-particle
-  distance of the fluid, using SPHINI in *SECTION_SPH. The fluid-structure interaction is calculated entirely based on the
-  SPH interaction of fluid and structure particles, and no *CONTACT keyword is necessary. 3. Erosion. The erosion criteria,
-  which triggers particle deactivation when IEROD = 1, 2 or 3, may come from the material model, from *MAT_ADD_- EROSION,
-  or from the ERODE field in *CONTROL_TIMESTEP. a) For IEROD = 0, SPH particles remain active. This option is generally not
-  recommended when materials with erosion are used, as many material models will still reset the stress field to zero periodically.
-  If an unaltered stress field is desired, simply remove the erosion criteria in the material model parameters. b) For IEROD
-  = 1, SPH particles are partially deactivated; that is, the stress states of the deactivated SPH particles will be set to
-  zero, but these particles still remain in the domain integration for more stable results. c) For IEROD = 2, SPH particles
-  are totally deactivated, so the stress states will be set to 0 and the deactivated particles do not remain in the domain
-  integration. d) For IEROD = 3, SPH particles remain active. The deviatoric stress is set to zero. If an equation of state
-  is used, the volumetric response remains unaltered; otherwise the volumetric stress is set to zero as well. e) Deactivated
-  particles can be distinguished from active particles by setting ISHOW = 1. f) To disable contact for deactivated particles,
-  set ICONT = 1. 4. Artificial Viscosity. The artificial viscosity for standard solid elements, which is active when AVIS
-  = 1, is given by: q= ρl(Q1lε̇kk 2 −Q2aε̇kk) ε̇kk< 0 q= 0 ε̇kk≥0 where Q1 and Q2 are dimensionless input constants, which
-  default to 1.5 and .06, respectively (see *CONTROL_BULK_VISCOSITY); l is a characteristic length given as the square root
-  of the area in two dimensions and as the cube root of the volume in three; and a is the local sound speed. This formulation,
-  which is consistent with solid artificial viscosity, has better energy balance for SPH elements. For general applications,
-  Monaghan type artificial viscosity is recommended since this type of artificial viscosity is specifically designed for SPH
-  particles. The Monaghan type artificial viscosity, which is active when AVIS = 0, is defined as follows: q= ⎩{{⎨ {{⎧−Q2cijφij+
-  Q1φij 2 ρij vijxij< 0 0 vijxij≥0 where φij= hijvijxij ∣xij∣ 2 + φ2 c̅ij= 0.5(ci+ cj) ρ̅ij= 0.5(ρi+ ρj) hij= 0.5(hi+ hj)
-  φ= 0.1hij and Q1 and Q2 are input constants. When using Monaghan type artificial viscosity, it is recommended that the user
-  set both Q1 and Q2 to 1.0 on either the *CONTROL_BULK_VISCOSITY or *HOURGLASS keywords; see for example G. R. Liu. 5. Quasi-Linear
-  Coefficient. The moving least-squares based formulation contains a quasi-linear approximation term to combine accuracy with
-  stability in extremely large deformations simulations. The default value QL = 0.01 gives a good compromise between accuracy
-  and stability in most cases. For greater accuracy, its value can be reduced to QL = 0.001 in simulations with small deformations,
+    options:
+    - '0'
+    - '1'
+    desc: "For the implicit solver, sort and move SPH nodes from *NODE list to the end of the list. \nEQ.0:\tno
+      sorting(default)\nEQ.1 : perform sorting."
+  - name: ISHIFT
+    type: I
+    width: 10
+    position: 50
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag for applying the shifting algorithm to SPH particles (available from R13.0). With the
+      shifting algorithm, particles are advanced and then shifted slightly across streamlines. This process
+      reduces particle clustering in the maximum compression and stretching directions.\nEQ.0:\tDo not
+      apply shifting algorithm applied(default).\nEQ.1:\tApply shifting algorithm applied."
+remarks: '1. NMNEIGH. NMNEIGH is used to determine the initial memory allocation for the SPH arrays. Its
+  value can be positive or negative. If NMNEIGH is positive, memory allocation is dynamic such that the
+  number of neighboring particles is initially equal to NMNEIGH but that number is subsequently allowed
+  to exceed NMNEIGH as the solution progresses. If NMNEIGH is negative, memory allocation is static and
+  |NMNEIGH| is the maximum allowed number of neighboring particles for each particle throughout the entire
+  solution. Using this static memory option can avoid memory allocation problems. 2. FORM. The user must
+  be careful to pick the right FORM which depends upon the application. Below are some guidelines for
+  selecting the FORM value: a) For most solid structure applications, FORM = 1 is recommended for more
+  accurate results around the boundary area. b) For fluid or fluid-like material applications, FORM =
+  15 or 16 is recommended. FORM = 16 usually has better accuracy but requires more CPU time. Also note
+  that formulations 15 and 16 include a smoothing of the pressure field and are, therefore, not recommended
+  for materials with failure or problems with important strain localization. c) All SPH formulations with
+  Eulerian kernel, that is, FORM with values 0 to 6, 15 and 16, can be used for large or extremely large
+  deformation applications but will have tensile instability issues. FORM = 2 or 3 is not recommended
+  for any case. d) All SPH formulations with Lagrangian kernel (FORM = 7 or 8) can be used to avoid tensile
+  instability issue but they cannot endure very large deformations. e) For improved accuracy and tensile
+  stability, a formulation based on moving least-squares (FORM = 12) is available. This formulation can
+  be used for extremely large deformation applications but entails a significant computational cost. FORM
+  = 12 is available for MPP simulations only. It is strongly recommended to keep a constant smoothing
+  length for this formulation by setting HMIN = 1.0 and HMAX = 1.0 in *SECTION_SPH. f) Only formulations
+  0, 1, 15 and 16 are implemented for 2D axisymmetric problems (IDIM = -2). g) Formulations 9 and 10 are
+  adaptive smoothed particle hydrodynamics formulations with an anisotropic kernel (Eulerian kernel) whose
+  axes evolve automatically to follow the mean particles spacing as it varies in time, space and direction
+  based on the strain rate tensors. These forms must be used with the *SECTION_SPH_ELLIPSE keyword. They
+  have better accuracy and stability than the standard SPH. These forms can be used for extremely large
+  deformation problems and are available for 3D and SMP case only. h) Formulation 13 is an incompressible
+  fluid formulation used mainly for water wading simulations. The fluid should be assigned to a *MAT_-
+  SPH_IMPLICIT_FLUID material, and any structure interacting with the fluid needs to be sampled with SPH
+  particles (see the *DEFINE_SPH_- MESH_SURFACE keyword) assigned to a *MAT_SPH_IMPLICIT_- STRUCTURE material.
+  The density of the structure particles should be the same as the rest density of the interacting fluid.
+  The time-step is calculated based on a CFL condition on the particles velocity and usually needs to
+  be limited using the LCTM option in *CONTROL_TIMESTEP. The smoothing length of fluid and structure particles
+  should be set to the initial inter-particle distance of the fluid, using SPHINI in *SECTION_SPH. The
+  fluid-structure interaction is calculated entirely based on the SPH interaction of fluid and structure
+  particles, and no *CONTACT keyword is necessary. 3. Erosion. The erosion criteria, which triggers particle
+  deactivation when IEROD = 1, 2 or 3, may come from the material model, from *MAT_ADD_- EROSION, or from
+  the ERODE field in *CONTROL_TIMESTEP. a) For IEROD = 0, SPH particles remain active. This option is
+  generally not recommended when materials with erosion are used, as many material models will still reset
+  the stress field to zero periodically. If an unaltered stress field is desired, simply remove the erosion
+  criteria in the material model parameters. b) For IEROD = 1, SPH particles are partially deactivated;
+  that is, the stress states of the deactivated SPH particles will be set to zero, but these particles
+  still remain in the domain integration for more stable results. c) For IEROD = 2, SPH particles are
+  totally deactivated, so the stress states will be set to 0 and the deactivated particles do not remain
+  in the domain integration. d) For IEROD = 3, SPH particles remain active. The deviatoric stress is set
+  to zero. If an equation of state is used, the volumetric response remains unaltered; otherwise the volumetric
+  stress is set to zero as well. e) Deactivated particles can be distinguished from active particles by
+  setting ISHOW = 1. f) To disable contact for deactivated particles, set ICONT = 1. 4. Artificial Viscosity.
+  The artificial viscosity for standard solid elements, which is active when AVIS = 1, is given by: q=
+  ρl(Q1lε̇kk 2 −Q2aε̇kk) ε̇kk< 0 q= 0 ε̇kk≥0 where Q1 and Q2 are dimensionless input constants, which
+  default to 1.5 and .06, respectively (see *CONTROL_BULK_VISCOSITY); l is a characteristic length given
+  as the square root of the area in two dimensions and as the cube root of the volume in three; and a
+  is the local sound speed. This formulation, which is consistent with solid artificial viscosity, has
+  better energy balance for SPH elements. For general applications, Monaghan type artificial viscosity
+  is recommended since this type of artificial viscosity is specifically designed for SPH particles. The
+  Monaghan type artificial viscosity, which is active when AVIS = 0, is defined as follows: q= ⎩{{⎨ {{⎧−Q2cijφij+
+  Q1φij 2 ρij vijxij< 0 0 vijxij≥0 where φij= hijvijxij ∣xij∣ 2 + φ2 c̅ij= 0.5(ci+ cj) ρ̅ij= 0.5(ρi+ ρj)
+  hij= 0.5(hi+ hj) φ= 0.1hij and Q1 and Q2 are input constants. When using Monaghan type artificial viscosity,
+  it is recommended that the user set both Q1 and Q2 to 1.0 on either the *CONTROL_BULK_VISCOSITY or *HOURGLASS
+  keywords; see for example G. R. Liu. 5. Quasi-Linear Coefficient. The moving least-squares based formulation
+  contains a quasi-linear approximation term to combine accuracy with stability in extremely large deformations
+  simulations. The default value QL = 0.01 gives a good compromise between accuracy and stability in most
+  cases. For greater accuracy, its value can be reduced to QL = 0.001 in simulations with small deformations,
   or increased to QL = 0.1 for extreme deformations, if instabilities are present.'
 related:
 - '*BOUNDARY_SPH_SYMMETRY'
+- '*BOUNDARY_SPH_SYMMETRY_PLANE'
 - '*CONTACT'
 - '*CONTROL_BULK_VISCOSITY'
 - '*CONTROL_TIMESTEP'
+- '*DEFINE_BOX'
 - '*DEFINE_SPH_TO_SPH_COUPLING'
 - '*HOURGLASS'
 - '*MAT_ADD'
 - '*MAT_SPH_IMPLICIT'
 - '*NODE'
 - '*SECTION_SPH_ELLIPSE'
-notes: ''

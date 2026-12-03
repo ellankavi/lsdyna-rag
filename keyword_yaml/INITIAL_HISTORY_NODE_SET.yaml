@@ -1,22 +1,24 @@
 keyword: '*INITIAL_HISTORY_NODE_SET'
 category: INITIAL
-pages:
-- 2570
-- 2572
-purpose: Initialize certain history variable values on a nodal basis for shells, thick shells, and solids. The value of the
-  history variable at an integration point is then determined by interpolating the nodal values as described in more detail
-  in Remark 1. Card Sets per NODE. Define as many nodes or node sets in this section as desired. The input is assumed to terminate
-  when a new keyword ("*") card is detected.
+source: pydyna+manual
+purpose: Initialize certain history variable values on a nodal basis for shells, thick shells, and solids.
+  The value of the history variable at an integration point is then determined by interpolating the nodal
+  values as described in more detail in Remark 1. Card Sets per NODE. Define as many nodes or node sets
+  in this section as desired. The input is assumed to terminate when a new keyword ("*") card is detected.
 cards:
 - card: '1'
   fields:
-  - name: NID/NSID
+  - name: NID
     type: I
     width: 10
+    position: 0
     default: none
+    desc: Node id.
+    link: '*NODE'
   - name: NHISV
     type: I
     width: 10
+    position: 10
     default: none
     desc: Number of history variables to be initialized
 - card: '2'
@@ -24,34 +26,39 @@ cards:
   - name: HINDEX
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Define the index in the history variable vector
+    desc: 'Define the index in the history variable vector  '
   - name: VAL
     type: F
     width: 10
+    position: 10
     default: '0.0'
-    desc: Define the value of the history variable
-remarks: '1. Interpolation Methods. For shell elements, the values of the history variables assigned to its nodes are interpolated
-  to the location of the in-plane integration points using the finite element shape functions associated to the individual
-  element formulation. All the through thickness integration points will receive the same value as the one in the shell reference
-  plane. For thick shell and solid elements, the values of the history variables assigned to its nodes are interpolated to
-  the location of all the integration points using the finite element shape functions associated to the individual element
-  formulation. 2. Number of Nodes Required for Initialization. Only integration points of an element where at least one of
-  its associated nodes has a history value set with this keyword will be initialized. The values of the history variables
-  of the uninitialized nodes are assumed to be 0.0. 3. Keyword Limitations. Note that initialization with nodes that are shared
-  between two parts should be performed with caution since this keyword does not discriminate based on the part ID and more
-  than one material may be involved. In the case of more than one material for a given node, LS-DYNA will issue an error saying
-  that the history variable cannot be initialized. Also, this keyword should not be used for composite shells because of the
-  material change through the thickness (see Remark 1). 4. Comparison to *INITIAL_STRESS_SOLID/SHELL. When defining initial
-  values of history variables, this keyword serves a similar purpose to *INITIAL_STRESS_SOLID/SHELL. There are two big differences.
-  The first is how the history variables are initialized. With this keyword you input the nodal values for the history variables
-  which are then interpolated for the integration points. For *INITIAL_STRESS_SOLID/SHELL, you input the initial values at
-  each integration point for an element. Another difference is that for this keyword only the desired history variables are
-  initialized. For instance, if you want to initialize history variable 14, with INITIAL_STRESS_SHELL/SOLID you would have
-  to initialize history variables 1 through 14, whereas with this keyword you would only initialize history variable 14:'
+    desc: 'Define the value of the history variable '
+remarks: '1. Interpolation Methods. For shell elements, the values of the history variables assigned to
+  its nodes are interpolated to the location of the in-plane integration points using the finite element
+  shape functions associated to the individual element formulation. All the through thickness integration
+  points will receive the same value as the one in the shell reference plane. For thick shell and solid
+  elements, the values of the history variables assigned to its nodes are interpolated to the location
+  of all the integration points using the finite element shape functions associated to the individual
+  element formulation. 2. Number of Nodes Required for Initialization. Only integration points of an element
+  where at least one of its associated nodes has a history value set with this keyword will be initialized.
+  The values of the history variables of the uninitialized nodes are assumed to be 0.0. 3. Keyword Limitations.
+  Note that initialization with nodes that are shared between two parts should be performed with caution
+  since this keyword does not discriminate based on the part ID and more than one material may be involved.
+  In the case of more than one material for a given node, LS-DYNA will issue an error saying that the
+  history variable cannot be initialized. Also, this keyword should not be used for composite shells because
+  of the material change through the thickness (see Remark 1). 4. Comparison to *INITIAL_STRESS_SOLID/SHELL.
+  When defining initial values of history variables, this keyword serves a similar purpose to *INITIAL_STRESS_SOLID/SHELL.
+  There are two big differences. The first is how the history variables are initialized. With this keyword
+  you input the nodal values for the history variables which are then interpolated for the integration
+  points. For *INITIAL_STRESS_SOLID/SHELL, you input the initial values at each integration point for
+  an element. Another difference is that for this keyword only the desired history variables are initialized.
+  For instance, if you want to initialize history variable 14, with INITIAL_STRESS_SHELL/SOLID you would
+  have to initialize history variables 1 through 14, whereas with this keyword you would only initialize
+  history variable 14:'
 related:
-- '*INITIAL_HISTORY_NODE_SET'
 - '*INITIAL_HISTORY_STRESS_SHELL_SET'
 - '*INITIAL_STRESS_SOLID'
+- '*NODE'
 - '*SET_NODE'
-notes: ''

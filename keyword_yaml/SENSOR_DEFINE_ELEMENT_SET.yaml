@@ -1,68 +1,116 @@
 keyword: '*SENSOR_DEFINE_ELEMENT_SET'
 category: SENSOR
-pages:
-- 3162
-- 3164
-purpose: Define a strain gage type element sensor that checks the stress, strain, or resultant force of an element or element
-  set.
+source: pydyna+manual
+purpose: Define a strain gage type element sensor that checks the stress, strain, or resultant force of
+  an element or element set.
 cards:
 - card: '1'
   fields:
   - name: SENSID
     type: I
     width: 10
-    desc: Sensor ID
+    position: 0
+    default: none
+    desc: Sensor ID.
   - name: ETYPE
     type: A
     width: 10
-    desc: 'Element type. Available options include: EQ.BEAM: Beam element EQ.SHELL: Shell element EQ.SOLID: Solid element
-      EQ.DISC-ELE: Discrete element EQ.SEATBELT: Seatbelt element EQ.TSHELL: Thick shell element'
+    position: 10
+    default: BEAM
+    options:
+    - BEAM
+    - SHELL
+    - SOLID
+    - DISC-ELE
+    desc: "Element type:\nEQ.BEAM\t: \tbeam element set.\nEQ.SHELL:\tshell element set\nEQ.SOLID:\tsolid
+      element set\nEQ.DISC-ELE:\tdiscrete element set."
   - name: ELEMID
     type: I
     width: 10
-    desc: Element ID or element set ID when the SET keyword option is active. In the case of the SET keyword option, a positive
-      ELEMID requires all elements in set ELEMID to meet the switch condition to switch the status of related *SENSOR_SWITCH.
-      If ELEMID is negative, the status of related *SENSOR_SWITCH will be changed if at least one of elements in set "-ELEMID"
-      meets the switch condition.
+    position: 20
+    default: none
+    desc: "Element ID or element set ID when the SET keyword option is active. \nIn the case of the SET
+      keyword option with SETOPT not defined, determining the status of a related* SENSOR_SWITCH depends
+      on the sign of ELEMID"
   - name: COMP
     type: A
     width: 10
-    desc: 'Component type. The definition of component, and its related coordinate system, is consistent with that of elout.
-      Leave blank for discrete elements. Available options for elements other than discrete element include: EQ.XX: x-normal
-      component for shells and solids EQ.YY: y-normal component for shells and solids EQ.ZZ: z-normal component for shells
-      and solids EQ.XY: xy-shear component for shells and solids EQ.YZ: yz-shear component for shells and solids EQ.ZX: zx-shear
-      component for shells and solids EQ.AXIAL: Axial EQ.SHEARS: Local s-direction EQ.SHEART: Local t-direction'
+    position: 30
+    default: XX
+    options:
+    - XX
+    - YY
+    - ZZ
+    - XY
+    - YZ
+    - ZX
+    - AXIAL
+    - '  '
+    - SHEARS
+    - SHEART
+    desc: "Element type:\nEQ.XX: \t\tx-normal component for shells and solids\nEQ.YY:\t\ty-normal component
+      for shells and solids\nEQ.ZZ:\t\tz-normal component for shells and solids\nEQ.XY:\t\txy-shear component
+      for shells and solids\nEQ.YZ:\t\tyz-shear component for shells and solids\nEQ.ZX:\t\tzx-shear component
+      for shells and solids\nEQ:AXIAL:\taxial\nEQ:SHEARS:\tlocal s-direction\nEQ:SHEART:\tlocal t-direction\nEQ:
+      \              : \tleave blank for discrete elements"
   - name: CTYPE
     type: A
     width: 10
-    desc: 'Sensor type: EQ.STRAIN: Strain component for shells and solids EQ.STRESS: Stress component for shells and solids
-      EQ.FORCE: Force resultants for beams, seatbelt, or translational discrete element; moment resultant for rotational discrete
-      element EQ.MOMENT: Moment resultants for beams EQ.DLEN: Change in length for discrete or seatbelt element EQ.FAIL: Failure
-      of element, sensor value = 1 when element fails, = 0 otherwise.'
+    position: 40
+    default: STRAIN
+    options:
+    - STRAIN
+    - STRESS
+    - FORCE
+    - MOMENT
+    - DLEN
+    - FAIL
+    desc: "Component type:\nEQ.STRAIN: \tstrain component for shells and solids\nEQ.STRESS:\tstress component
+      for shells and solids\nEQ.FORCE:\tforce resultants for beams\nEQ.MOMENT:\tmoment resultants for
+      beams\nEQ.FORCE:\tdiscrete element force\nEQ.DLEN:\tchange in length for discrete element\nEQ.FAIL:\tfailure
+      of element, sensor value = 1 when element fails, = 0 otherwise."
   - name: LAYER
-    type: A/I
+    type: A
     width: 10
-    desc: 'Layer of integration point in shell or thick shell element. Options include: EQ.BOT: Component at lower surface
-      meaning the integration point with the smallest through-the-thickness local coordinate EQ.TOP: Component at upper surface
-      meaning the integration point with the largest through-the-thickness local coordinate When CTYPE = STRESS, LAYER could
-      be an integer i to monitor the stress of the ith integration point. SF, PWR Optional parameters, scale factor and power,
-      for users to adjust the resultant sensor value. The resultant sensor value is [SF × (Original Value)]PWR'
+    position: 50
+    default: BOT
+    options:
+    - BOT
+    - TOP
+    desc: 'Layer of integration point in shell element
+
+      EQ.BOT: component at lower surface
+
+      EQ.TOP: component at upper surface'
   - name: SF
-    type: R
+    type: F
     width: 10
+    position: 60
+    default: none
+    desc: Optional parameters, scale factor and power, for users to adjust the resultant sensor value
   - name: PWR
-    type: R
+    type: F
     width: 10
+    position: 70
+    default: none
+    desc: Optional parameters, scale factor and power, for users to adjust the resultant sensor value
 - card: '2'
   fields:
   - name: SETOPT
     type: A
     width: 10
-    desc: 'Option to process set of data when SET option is specified. More details can be found in *SENSOR_DEFINE_NODE_SET.
-      When SETOPT is defined, a single value will be reported and only positive ELEMID is allowed. The single reported value
-      could be: EQ.AVG: The average value of the dataset EQ.MAX: The maximum value of the dataset EQ.MIN: The minimum value
-      of the dataset EQ.SUM: The sum of the dataset'
+    position: 0
+    default: AVG
+    options:
+    - AVG
+    - MAX
+    - MIN
+    - SUM
+    desc: "Option to process set of data when SET option is specified.If you set SETOPT, then ELEMID must
+      be greater than 0. When SETOPT is defined, a single value will be reported.  The single reported
+      value could be:\n\tEQ.AVG: the average value of the dataset\n\tEQ.MAX: the maximum value of the
+      dataset\n\tEQ.MIN: the minimum value of the dataset\n\tEQ.SUM: the sum of the dataset."
+remarks: ''
 related:
 - '*SENSOR_DEFINE_NODE_SET'
 - '*SENSOR_SWITCH'
-notes: ''

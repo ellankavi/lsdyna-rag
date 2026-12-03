@@ -1,58 +1,103 @@
 keyword: '*CONSTRAINED_LOCAL'
 category: CONSTRAINED
-pages:
-- 926
-- 927
+source: pydyna+manual
 purpose: Define a local boundary constraint plane.
 cards:
 - card: '1'
   fields:
-  - name: TC
-    type: '1'
+  - name: ID
+    type: I
     width: 10
-    default: '0'
-    desc: 'Translational constraint in local system: EQ.0: no translational constraints EQ.1: constrained x translation EQ.2:
-      constrained y translation EQ.3: constrained z translation EQ.4: constrained x and y translations EQ.5: constrained y
-      and z translations EQ.6: constrained x and z translations EQ.7: constrained x, y, and z translations'
-  - name: RC
-    type: '1'
-    width: 10
-    default: '0'
-    desc: 'Rotational constraint in local system: EQ.0: no rotational constraints EQ.1: constrained x-rotation EQ.2: constrained
-      y-rotation EQ.3: constrained z-rotation EQ.4: constrained x and y rotations EQ.5: constrained y and z rotations EQ.6:
-      constrained z and x rotations EQ.7: constrained x, y, and z rotations'
-  - name: DIR
-    type: '1'
-    width: 10
+    position: 0
     default: none
-    desc: 'Direction of normal for local constraint plane: EQ.1: local x, EQ.2: local y, EQ.3: local z. X Local x-coordinate
-      of a point on the local constraint plane Y Local y-coordinate of a point on the local constraint plane Z Local z-coordinate
-      of a point on the local constraint plane'
+    desc: "Optional ID which can be referred to by *SENSOR_CONTROL. \nThis ID must be unique and cannot
+      be shared with * BOUNDARY_SPC."
+  - name: HEADING
+    type: I
+    width: 70
+    position: 10
+    default: none
+    desc: An optional descriptor that will be written into the d3hsp file and the spcforc file.
+- card: '2'
+  fields:
+  - name: TC
+    type: I
+    width: 10
+    position: 0
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    desc: "Translational Constraint: \nEQ.1: constrained x translation, \nEQ.2: constrained y translation
+      \nEQ.3: constrained z translation, \nEQ.4: constrained x and y translation,\nEQ.5: constrained y
+      and z translation,\nEQ.6: constrained z and x translation,\nEQ.7: constrained x,y and z translation."
+  - name: RC
+    type: I
+    width: 10
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    desc: "Rotaional Constraint: \nEQ.1: constrained x rotation, \nEQ.2: constrained y rotaion \nEQ.3:
+      constrained z rotation, \nEQ.4: constrained x and y rotations,\nEQ.5: constrained y and z rotations,\nEQ.6:
+      constrained z and x rotations,\nEQ.7: constrained x,y and z rotations."
+  - name: DIR
+    type: I
+    width: 10
+    position: 20
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: "Direction of normal \nEQ.1:local x,\nEQ.2: local y,\nEQ.3:local z"
   - name: X
     type: F
     width: 10
-    default: '0.0'
+    position: 30
+    default: none
+    desc: Local x-coordinate of a point on the local constraint plane
   - name: Y
     type: F
     width: 10
-    default: '0.0'
+    position: 40
+    default: none
+    desc: Local y-coordinate of a point on the local constraint plane
   - name: Z
     type: F
     width: 10
-    default: '0.0'
+    position: 50
+    default: none
+    desc: Local z-coordinate of a point on the local constraint plane
   - name: CID
-    type: '1'
+    type: I
     width: 10
+    position: 60
     default: none
     desc: Coordinate system ID for orientation of the local coordinate system
+    link: '*DEFINE_COORDINATE_SYSTEM'
   - name: TOL
     type: F
     width: 10
+    position: 70
     default: '0.0'
-    desc: User-defined tolerance in length units. If non-zero, the internal mesh-size dependent tolerance gets replaced by
-      this value.
-remarks: Nodes within a mesh-size-dependent tolerance are constrained on a local plane. This option is recommended for use
-  with r-method adaptive remeshing where nodal constraints are lost during the remeshing phase.
+    desc: User-defined tolerance in length units. If non-zero, the internal mesh-size dependent tolerance
+      gets replaced by this value.
+remarks: Nodes within a mesh-size-dependent tolerance are constrained on a local plane. This option is
+  recommended for use with r-method adaptive remeshing where nodal constraints are lost during the remeshing
+  phase.
 related:
 - '*CONSTRAINED'
-notes: ''
+- '*DEFINE_COORDINATE_SYSTEM'
+- '*SENSOR_CONTROL'

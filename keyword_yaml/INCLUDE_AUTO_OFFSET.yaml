@@ -1,38 +1,28 @@
 keyword: '*INCLUDE_AUTO_OFFSET'
 category: INCLUDE
-pages:
-- 2489
-- 2491
-purpose: 'This particular *INCLUDE keyword offsets node and element IDs to avoid duplication during stamping simulations.
-  In single process stamping simulations the rigid tools often undergo several iterations of modifications, so the node or
-  element IDs comprising the new tools sometimes conflict with other parts of the model. In a multiple process simulation,
-  the IDs of rigid tools from later processes may overlap the IDs of the tools or the formed sheet blank from the previous
-  processes, which makes it difficult to automate the process simulation. This keyword automatically checks for and offsets
-  the duplicate IDs. It works on shell, solid, beam and discrete (*ELEMENT_- DISCRETE) elements. The *CONTROL_FORMING_MAXID
-  keyword is related. Available option includes: <BLANK> USER The USER option allows for specifying offset IDs of the nodes
-  and elements (shells, solids and beams) for the included file. Note this keyword does not work on the dynain file with stress
-  and strain information. Thus, in a multiple included files case, the dynain file for the blank should always be included
-  first using simply *INCLUDE; see example below.'
+source: pydyna+manual
+purpose: 'This particular *INCLUDE keyword offsets node and element IDs to avoid duplication during stamping
+  simulations. In single process stamping simulations the rigid tools often undergo several iterations
+  of modifications, so the node or element IDs comprising the new tools sometimes conflict with other
+  parts of the model. In a multiple process simulation, the IDs of rigid tools from later processes may
+  overlap the IDs of the tools or the formed sheet blank from the previous processes, which makes it difficult
+  to automate the process simulation. This keyword automatically checks for and offsets the duplicate
+  IDs. It works on shell, solid, beam and discrete (*ELEMENT_- DISCRETE) elements. The *CONTROL_FORMING_MAXID
+  keyword is related. Available option includes: <BLANK> USER The USER option allows for specifying offset
+  IDs of the nodes and elements (shells, solids and beams) for the included file. Note this keyword does
+  not work on the dynain file with stress and strain information. Thus, in a multiple included files case,
+  the dynain file for the blank should always be included first using simply *INCLUDE; see example below.'
 cards:
 - card: '1'
   fields:
   - name: FILENAME
-    type: C
-    width: 10
-    desc: Name of file to be included
-  - name: null
-    type: User Set Offset Card.  This card is included if and only if the USER option is used.
-    width: 10
-- card: '2'
-  fields:
-  - name: NOFFSET NEOFFSET
-    type: I
-    width: 10
-  - name: null
-    type: I
-    width: 10
+    type: A
+    width: 80
+    position: 0
+    default: none
+    desc: File name to be included.
+remarks: ''
 related:
 - '*CONTROL_FORMING_MAXID'
 - '*ELEMENT_DISCRETE'
 - '*INCLUDE_AUTO_OFFSET_USER'
-notes: ''

@@ -1,38 +1,44 @@
 keyword: '*LOAD_REMOVE_PART_SET'
 category: LOAD
-pages:
-- 2857
-- 2858
-purpose: Delete the elements of a part in a staged construction simulation. Shock effects are prevented by gradually reducing
-  the stresses prior to deletion. This feature is available for solid, shell, thick shell and beam elements.
+source: pydyna+manual
+purpose: Delete the elements of a part in a staged construction simulation. Shock effects are prevented
+  by gradually reducing the stresses prior to deletion. This feature is available for solid, shell, thick
+  shell and beam elements.
 cards:
 - card: '1'
   fields:
-  - name: PID/PSID
+  - name: PSID
     type: I
     width: 10
+    position: 0
     default: none
+    desc: Part set ID for deletion.
+    link: '*SET_PART'
   - name: TIME0
     type: F
     width: 10
-    default: '0.'
+    position: 10
+    default: none
     desc: Time at which stress reduction starts
   - name: TIME1
     type: F
     width: 10
-    default: '0.'
+    position: 20
+    default: none
     desc: Time at which stresses become zero and elements are deleted
   - name: STGR
     type: I
     width: 10
-    default: '0'
+    position: 30
+    default: none
     desc: Construction stage at which part is removed (optional)
-remarks: 'There are 3 methods to define the part removal time: 1. TIME0 and TIME1 override all the other methods if non-zero.
-  2. STGR refers to the stage at which the part is removed; the stages are defined in *DEFINE_CONSTRUCTION_STAGES. This method
-  is equivalent to setting TIME0 and TIME1 equal to the start and end of the ramp time at the beginning of stage STGR. 3.
-  *DEFINE_STAGED_CONSTRUCTION_PART can be used instead of *LOAD_- REMOVE_PART to achieve the same effect.'
+remarks: 'There are 3 methods to define the part removal time: 1. TIME0 and TIME1 override all the other
+  methods if non-zero. 2. STGR refers to the stage at which the part is removed; the stages are defined
+  in *DEFINE_CONSTRUCTION_STAGES. This method is equivalent to setting TIME0 and TIME1 equal to the start
+  and end of the ramp time at the beginning of stage STGR. 3. *DEFINE_STAGED_CONSTRUCTION_PART can be
+  used instead of *LOAD_- REMOVE_PART to achieve the same effect.'
 related:
 - '*DEFINE_CONSTRUCTION_STAGES'
 - '*DEFINE_STAGED_CONSTRUCTION_PART'
 - '*LOAD'
-notes: ''
+- '*SET_PART'

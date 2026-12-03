@@ -1,148 +1,148 @@
 keyword: '*DEFINE_SPOTWELD_FAILURE'
 category: DEFINE
-pages:
-- 2164
-- 2169
-purpose: Define spot weld failure data for the failure criterion developed by Lee and Balur (2011). This card provides the
-  failure data for OPT = 10 on *MAT_SPOTWELD. It is available for spot welds consisting of beam elements, solid elements,
-  or solid assemblies.
+source: pydyna+manual
+purpose: Define spot weld failure data for the failure criterion developed by Lee and Balur (2011). This
+  card provides the failure data for OPT = 10 on *MAT_SPOTWELD. It is available for spot welds consisting
+  of beam elements, solid elements, or solid assemblies.
 cards:
 - card: '1'
   fields:
   - name: ID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Identification number of data set, input as FVAL on *MAT_-
+    desc: Identification number of data set, input as FVAL on *MAT_SPOTWELD.
   - name: TFLAG
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'Thickness flag for nominal stress calculation EQ.0: Use minimum sheet thickness EQ.1: Use average sheet thickness
-      EQ.2: Use maximum sheet thickness EQ.3: Use sum of sheet thicknesses'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    desc: "Thickness flag for nominal stress calculation\n\tEQ.0:\tUse minimum sheet thickness\n\tEQ.1:\tUse
+      average sheet thickness\n\tEQ.2\tUse maximum sheet thickness\t\n\t\tEQ.3:\tUse sum of sheet thicknesses."
   - name: DC1
     type: F
     width: 10
+    position: 20
     default: '1.183'
-    desc: Dynamic coefficient, c1
+    desc: Dynamic coefficient C1.
   - name: DC2
     type: F
     width: 10
+    position: 30
     default: '0.002963'
-    desc: Dynamic coefficient, c2
+    desc: Dynamic coefficient C2.
   - name: DC3
     type: F
     width: 10
+    position: 40
     default: '0.0458'
-    desc: Dynamic coefficient, c3
+    desc: Dynamic coefficient C3.
   - name: DC4
     type: F
     width: 10
+    position: 50
     default: '0.1'
-    desc: Dynamic coefficient, c4
+    desc: Dynamic coefficient C4.
   - name: EXN
     type: F
     width: 10
+    position: 60
     default: '2.0'
-    desc: Exponent on the normal term, nn
+    desc: Exponent on the normal term.
   - name: EXS
     type: F
     width: 10
+    position: 70
     default: '2.0'
-    desc: Exponent on the shear term, ns
+    desc: Exponent on the shear term.
 - card: '2'
   fields:
   - name: NAVG
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: Number of points in the time average of the load rates. See Remark 4.
+    desc: Number of points in the time average of the load rates.
   - name: D_SN
     type: F
     width: 10
+    position: 10
     default: '0.0'
-    desc: Reference value of the static normal strength, Sn,stat. See Remark 2.
+    desc: Reference value of the static normal strength.
   - name: D_SS
     type: F
     width: 10
+    position: 20
     default: '0.0'
-    desc: Reference value of the static shear strength, Ss,stat. See Remark 2.
+    desc: Reference value of the static shear strength.
   - name: R_SULT
     type: F
     width: 10
-    default: Rem 2
-    desc: Reference ultimate strength. See Remark 2.
+    position: 30
+    default: '0.0'
+    desc: Reference ultimate strength .
   - name: TSCALE
     type: F
     width: 10
+    position: 40
     default: '1.0'
-    desc: Scale factor for thickness used in nominal stress calculations Material-Specific Strength Data Cards with PID option.
-      Include one card for each pair of weld parts associated with the data set. The next keyword ("*") card terminates the
-      keyword.
-- card: 3a
-  fields:
-  - name: PID1
-    type: I
-    width: 10
-    default: none
-    desc: Part ID of welded shell part
-  - name: PID2
-    type: I
-    width: 10
-    default: none
-    desc: Part ID of part welded to PID1
-  - name: SN
-    type: F
-    width: 10
-    default: Rem 2
-    desc: Static normal strength of material MID. Sn,stat. See Remark 2.
-  - name: SS
-    type: F
-    width: 10
-    default: Rem 2
-    desc: Static shear strength of material MID, Ss,stat. See Remark 2.
-- card: 3b
+    desc: Scale factor for thickness used in nominal stress calculations.
+- card: '3'
   fields:
   - name: MID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Material ID number of welded shell material
+    desc: Material ID number of welded shell material.
+    link: '*MAT'
   - name: SN
     type: F
     width: 10
-    default: Rem 2
-    desc: Static normal strength of material MID. Sn,stat. See Remark 2.
+    position: 10
+    default: none
+    desc: Static normal strength of material MID.
   - name: SS
     type: F
     width: 10
-    default: Rem 2
-    desc: Static shear strength of material MID, Ss,stat. See Remark 2.
-remarks: '1. Failure Model. This stress based failure model, which was developed by Yung-Li Lee and Santosh Balur (2011) of
-  FCA, compares nominal stress to dynamical strengths for the weld. The weld fails when the stresses are outside of the failure
-  surface defined as ( sn Sn,dyn ) nn + ( ss Ss,dyn ) ns = 1 , where sn and ss are nominal stresses in the normal and tangential
-  directions, Sn,dyn and Ss,dyn are dynamical strengths in the normal and tangential directions, and nn and ns are the exponential
-  factors EXN and EXS, respectively. The nominal stresses are defined as sn= Pn Dct, ss= Ps Dct , where Pn and Ps are the
-  loads carried by the weld in the normal and tangential directions, D is the weld diameter, c is scale factor TSCALE, and
-  t is the thickness of the welded sheets calculated according to the value of TFLAG. The dynamical strength terms in the
-  denominator are load-rate dependent and are derived from static strength: Sn,dyn = Sn,stat [c1 + c2 (Ṗn c4 ) + c3 log (Ṗn
-  c4 )] Ss,dyn = Ss,stat [c1 + c2 (Ṗs c4 ) + c3log (Ṗs c4 )] where the constants c1 to c4 are the input in the fields DC1
-  to DC4, Ṗn and Ṗs are the load rates, and Sn,stat and Ss,stat are the static strengths of the welded sheet materials (see
-  Remark 2). 2. Static Strengths. When two different materials are welded, the material having the smaller normal strength
-  (SN) determines the static strengths used for the weld. Materials that do not have SN and SS values default to D_SN and
-  D_SS from Card 2. If R_SULT is defined on Card 2 and the PID keyword option is not used, then D_SN and D_SS are interpreted
-  to be reference values of the normal and shear static strength, and the SN field on Card 3 is interpreted as a material
-  specific ultimate strength. These values are then used to calculate material specific strength values by Sn,stat = Sn,ref
-  ( Su Su,ref ) , Ss,stat = Ss,ref ( Su Su,ref ) where Sn,ref, Ss,ref, and Su,ref, are D_SN, D_SS, and R_SULT on Card 2, and
-  Su is SN on Card 3. The SS values are ignored. If the PID keyword option is used, then R_SULT is ignored, and SN and SS
-  are static strength values. 3. Default Values. The default values for DC1 to DC4, and EXN and EXS are based on the work
-  Chao, Wang, Miller and Zhu (2010). and Wang, Chao, Zhu, and Miller (2010). These parameters are unitless except for DC4
-  which has units of force per unit time. The default value of 0.1 has units of MN/sec. 4. Load Rate. The load rate, Ṗ, can
-  be time averaged to reduce the effect of high frequency oscillations on the dynamic weld strength. NAVG is the number of
+    position: 20
+    default: none
+    desc: Static shear strength of material MID.
+remarks: '1. Failure Model. This stress based failure model, which was developed by Yung-Li Lee and Santosh
+  Balur (2011) of FCA, compares nominal stress to dynamical strengths for the weld. The weld fails when
+  the stresses are outside of the failure surface defined as ( sn Sn,dyn ) nn + ( ss Ss,dyn ) ns = 1 ,
+  where sn and ss are nominal stresses in the normal and tangential directions, Sn,dyn and Ss,dyn are
+  dynamical strengths in the normal and tangential directions, and nn and ns are the exponential factors
+  EXN and EXS, respectively. The nominal stresses are defined as sn= Pn Dct, ss= Ps Dct , where Pn and
+  Ps are the loads carried by the weld in the normal and tangential directions, D is the weld diameter,
+  c is scale factor TSCALE, and t is the thickness of the welded sheets calculated according to the value
+  of TFLAG. The dynamical strength terms in the denominator are load-rate dependent and are derived from
+  static strength: Sn,dyn = Sn,stat [c1 + c2 (Ṗn c4 ) + c3 log (Ṗn c4 )] Ss,dyn = Ss,stat [c1 + c2 (Ṗs
+  c4 ) + c3log (Ṗs c4 )] where the constants c1 to c4 are the input in the fields DC1 to DC4, Ṗn and Ṗs
+  are the load rates, and Sn,stat and Ss,stat are the static strengths of the welded sheet materials (see
+  Remark 2). 2. Static Strengths. When two different materials are welded, the material having the smaller
+  normal strength (SN) determines the static strengths used for the weld. Materials that do not have SN
+  and SS values default to D_SN and D_SS from Card 2. If R_SULT is defined on Card 2 and the PID keyword
+  option is not used, then D_SN and D_SS are interpreted to be reference values of the normal and shear
+  static strength, and the SN field on Card 3 is interpreted as a material specific ultimate strength.
+  These values are then used to calculate material specific strength values by Sn,stat = Sn,ref ( Su Su,ref
+  ) , Ss,stat = Ss,ref ( Su Su,ref ) where Sn,ref, Ss,ref, and Su,ref, are D_SN, D_SS, and R_SULT on Card
+  2, and Su is SN on Card 3. The SS values are ignored. If the PID keyword option is used, then R_SULT
+  is ignored, and SN and SS are static strength values. 3. Default Values. The default values for DC1
+  to DC4, and EXN and EXS are based on the work Chao, Wang, Miller and Zhu (2010). and Wang, Chao, Zhu,
+  and Miller (2010). These parameters are unitless except for DC4 which has units of force per unit time.
+  The default value of 0.1 has units of MN/sec. 4. Load Rate. The load rate, Ṗ, can be time averaged to
+  reduce the effect of high frequency oscillations on the dynamic weld strength. NAVG is the number of
   terms in the time average.'
 related:
 - '*CONTACT_SPOTWELD'
 - '*CONTACT_TIED_SHELL_EDGE_TO_SURFACE'
 - '*DEFINE'
+- '*MAT'
 - '*MAT_SPOTWELD'
-notes: ''

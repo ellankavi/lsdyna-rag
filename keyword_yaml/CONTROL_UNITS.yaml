@@ -1,55 +1,67 @@
 keyword: '*CONTROL_UNITS'
 category: CONTROL
-pages:
-- 1700
-- 1702
-purpose: Specify the user units for the current keyword input deck. This does not provide any mechanism for automatic conversion
-  of units of any entry in the keyword input deck. It is intended to be used for several purposes, but currently only for
-  the situation where an external database in another set of units will be loaded and used in the simulation. In this case,
-  *CONTROL_UNITS provides the information necessary to convert the external data into internal units (see *CHEMISTRY_CONTROL
-  for such external databases).
+source: pydyna+manual
+purpose: Specify the user units for the current keyword input deck. This does not provide any mechanism
+  for automatic conversion of units of any entry in the keyword input deck. It is intended to be used
+  for several purposes, but currently only for the situation where an external database in another set
+  of units will be loaded and used in the simulation. In this case, *CONTROL_UNITS provides the information
+  necessary to convert the external data into internal units (see *CHEMISTRY_CONTROL for such external
+  databases).
 cards:
 - card: '1'
   fields:
   - name: LENGTH
     type: A
     width: 10
+    position: 0
     default: m
-    desc: 'Length units: EQ.m: meter (default) EQ.mm: millimeter EQ.cm: centimeter EQ.in: inch EQ.ft: foot'
+    options:
+    - m
+    - mm
+    - cm
+    - mil
+    - in
+    - ft
+    - yd
+    desc: "Length unit.\n m: meter\n mm: millimeter\n cm: centimeter\n mil: mile\n in: inch\n ft: foot\n
+      yd: yard"
   - name: TIME
     type: A
     width: 10
+    position: 10
     default: sec
-    desc: 'Time units: EQ.sec: second (default) EQ.ms: millisecond EQ.micro_s: microsecond'
+    options:
+    - sec
+    - min
+    - hr
+    - ms
+    - micro_s
+    desc: "Time unit.\n sec: second\n min: minute\n hr: hour\n ms: msec, millisec\n micro_s: microsec."
   - name: MASS
     type: A
     width: 10
+    position: 20
     default: kg
-    desc: 'Mass units: EQ.kg: kilogram (default) EQ.g: gram EQ.mg: milligram EQ.lb: pound EQ.slug: pound × second2 / foot
-      EQ.slinch: pound × second2 / inch EQ.mtrc_ton: metric ton'
+    options:
+    - kg
+    - g
+    - oz
+    - lb
+    - ton
+    - mtrc_ton
+    desc: "Mass unit.\n kg: kilogram\n g: gram\n oz: ounce\n lb: pound\n ton: ton\n ntrc_ton"
   - name: TEMP
     type: A
     width: 10
-    default: K
-    desc: 'Temperature units: EQ.K: Kelvin (default) EQ.C: Celsius EQ.F: Fahrenheit EQ.R: Rankine'
-- card: '2'
-  fields:
-  - name: LENGTH_SCALE
-    type: F
-    width: 10
-    default: '1.0'
-    desc: Number of meters in the length unit for the input deck
-  - name: TIME_SCALE
-    type: F
-    width: 10
-    default: '1.0'
-    desc: Number of seconds in the time unit for the input deck
-  - name: MASS_SCALE
-    type: F
-    width: 10
-    default: '1.0'
-    desc: Number of kilograms in the mass unit for the input deck
+    position: 30
+    default: k
+    options:
+    - k
+    - c
+    - f
+    - r
+    desc: "Temperature unit.\n k: kelvin\n c: celsius\n f: fahrenheit\n r: rankine"
+remarks: ''
 related:
 - '*CHEMISTRY_CONTROL'
 - '*CONTROL'
-notes: ''

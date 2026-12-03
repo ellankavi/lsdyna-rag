@@ -1,46 +1,53 @@
 keyword: '*CONTROL_MPP_DECOMPOSITION_CONTACT_DISTRIBUTE'
 category: CONTROL
-pages:
-- 1536
-- 1536
-purpose: Ensures that the indicated contact interfaces are distributed across all processors, which can lead to better load
-  balance for large contact interfaces. If this appears in an included file and the LOCAL option is used, the decomposition
-  will be done in the coordinate system of the included file, which may be different from the global system if the file is
-  included through *INCLUDE_TRANSFORM.
+source: pydyna+manual
+purpose: Ensures that the indicated contact interfaces are distributed across all processors, which can
+  lead to better load balance for large contact interfaces. If this appears in an included file and the
+  LOCAL option is used, the decomposition will be done in the coordinate system of the included file,
+  which may be different from the global system if the file is included through *INCLUDE_TRANSFORM.
 cards:
 - card: '1'
   fields:
   - name: ID1
     type: I
     width: 10
+    position: 0
     default: none
-    desc: First contact interface ID to distribute. If no contact ID's are specified, the number given here corresponds to
-      the order of the interfaces as they appear in the input, with the first being 1. ID2, ID3, ID4, ID5 Remaining interfaces
-      ID's to distribute.
+    desc: First contact interface ID to distribute. If no contact ID's are specified, the number given
+      here corresponds to the order of the interfaces as they appear in the input, with the first being
+      1.
   - name: ID2
     type: I
     width: 10
+    position: 10
     default: none
+    desc: Remaining interaces ID's to distribute.
   - name: ID3
     type: I
     width: 10
+    position: 20
     default: none
+    desc: Remaining interaces ID's to distribute.
   - name: ID4
     type: I
     width: 10
+    position: 30
     default: none
+    desc: Remaining interaces ID's to distribute.
   - name: ID5
     type: I
     width: 10
+    position: 40
     default: none
-remarks: 'Up to 5 contact interface ID''s can be specified. The decomposition is modified as follows: First, all the elements
-  involved in the first contact interface are decomposed across all the processors. Then all the elements involved in the
-  second contact interface (excluding any already assigned to processors) are distributed, and so on. After all the contact
-  interfaces given are processed, the rest of the input is decomposed in the normal manner. This will result in each processor
-  having possibly several disjoint portions of the input assigned to it, which will increase communications somewhat. However,
-  this can be offset by improved load balance for the contact. It is generally recommended that at most one or two interfaces
-  be specified, and then only if they are of substantial size relative to the whole problem.'
+    desc: Remaining interaces ID's to distribute.
+remarks: 'Up to 5 contact interface ID''s can be specified. The decomposition is modified as follows:
+  First, all the elements involved in the first contact interface are decomposed across all the processors.
+  Then all the elements involved in the second contact interface (excluding any already assigned to processors)
+  are distributed, and so on. After all the contact interfaces given are processed, the rest of the input
+  is decomposed in the normal manner. This will result in each processor having possibly several disjoint
+  portions of the input assigned to it, which will increase communications somewhat. However, this can
+  be offset by improved load balance for the contact. It is generally recommended that at most one or
+  two interfaces be specified, and then only if they are of substantial size relative to the whole problem.'
 related:
 - '*CONTROL'
 - '*INCLUDE_TRANSFORM'
-notes: ''

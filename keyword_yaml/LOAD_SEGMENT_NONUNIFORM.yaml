@@ -1,141 +1,190 @@
 keyword: '*LOAD_SEGMENT_NONUNIFORM'
 category: LOAD
-pages:
-- 2874
-- 2876
-purpose: Apply a distributed load over one triangular or quadrilateral segment defined by three, four, six, or eight nodes.
-  The loading and node numbering convention follows Figure 29-9.
+source: pydyna+manual
+purpose: Apply a distributed load over one triangular or quadrilateral segment defined by three, four,
+  six, or eight nodes. The loading and node numbering convention follows Figure 29-9.
 cards:
 - card: '1'
+  fields:
+  - name: ID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: loading ID
+  - name: Heading
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: A description of the loading.
+- card: '2'
   fields:
   - name: LCID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: 'Load curve ID (see *DEFINE_CURVE) or function ID (see *DEFINE_FUNCTION). For a load curve ID the load curve must
-      provide pressure as a function of time. For a function ID, the function is expected to have seven arguments: current
-      time minus the birth time, the current x, y, and z coordinates, and the initial x, y, and z coordinates. LT.0: Applies
-      to 3, 4, 6 and 8-noded segments. With this option the load becomes a follower load, meaning that the direction of the
-      load is constant with respect to the local segment coordinate system.'
+    desc: Load curve ID, see *DEFINE_CURVE.
   - name: SF
     type: F
     width: 10
-    default: '1.'
-    desc: Load curve scale factor
+    position: 10
+    default: '1.0'
+    desc: Load curve scale factor.
   - name: AT
     type: F
     width: 10
-    default: '0.'
-    desc: Arrival / birth time for the traction load.
+    position: 20
+    default: '0.0'
+    desc: Arrival/birth time for the traction load.
   - name: DT
     type: F
     width: 10
-    default: '1.E+16'
-    desc: Death time for the traction load
+    position: 30
+    default: 1E+16
+    desc: death time for the traction load.
   - name: CID
     type: I
     width: 10
-    default: '0'
-    desc: Coordinate system ID V1, V2, V3 Vector direction cosines relative to coordinate system CID defining the direction
-      of the traction loading. Note that for LCID < 0 this vector rotates with the geometry of the segment.
+    position: 40
+    default: none
+    desc: Coordinate system id.
+    link: '*DEFINE_COORDINATE_SYSTEM'
   - name: V1
     type: F
     width: 10
+    position: 50
     default: none
+    desc: Vector direction cosines  referenced to coordinate system CID to define the direction of the
+      traction loading
   - name: V2
     type: F
     width: 10
+    position: 60
     default: none
+    desc: Vector direction cosines  referenced to coordinate system CID to define the direction of the
+      traction loading
   - name: V3
     type: F
     width: 10
+    position: 70
     default: none
-- card: '2'
+    desc: Vector direction cosines  referenced to coordinate system CID to define the direction of the
+      traction loading
+- card: '3'
   fields:
   - name: N1
     type: I
     width: 10
+    position: 0
     default: none
     desc: Node ID
+    link: '*NODE'
   - name: N2
     type: I
     width: 10
+    position: 10
     default: none
     desc: Node ID
+    link: '*NODE'
   - name: N3
     type: I
     width: 10
+    position: 20
     default: none
-    desc: Node ID. Repeat N2 for two-dimensional geometries.
+    desc: Node ID.  Repeat N2 for two-dimensional geometries
+    link: '*NODE'
   - name: N4
     type: I
     width: 10
+    position: 30
     default: none
-    desc: Node ID. Repeat N2 for two-dimensional geometries or repeat N3 for 3-node triangular segments.
+    desc: Node ID.  Repeat N2 for two-dimensional geometries or repeat N3 for triangular segments
+    link: '*NODE'
   - name: N5
     type: I
     width: 10
+    position: 40
     default: none
-    desc: Optional mid-side node ID (see Figure 29-11).
+    desc: 'Optional mid-side node ID located between nodes 1 and 2.  '
+    link: '*NODE'
   - name: N6
     type: I
     width: 10
+    position: 50
     default: none
-    desc: Optional mid-side node ID (see Figure 29-11).
+    desc: Optional mid-side node ID located between nodes 2 and 3
+    link: '*NODE'
   - name: N7
     type: I
     width: 10
+    position: 60
     default: none
-    desc: Optional mid-side node ID (see Figure 29-11).
+    desc: 'Optional mid-side node ID located between nodes 3 and 4. '
+    link: '*NODE'
   - name: N8
     type: I
     width: 10
+    position: 70
     default: none
-    desc: Optional mid-side node ID (see Figure 29-11).
-- card: '3'
+    desc: Optional mid-side node ID located between nodes 4 and 1.   Do not define for six node quadratic
+      surface segments.
+    link: '*NODE'
+- card: '4'
   fields:
   - name: P1
     type: F
     width: 10
+    position: 0
     default: none
-    desc: Scale factor at node ID, N1.
+    desc: Scale factor at node ID, N1
   - name: P2
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Scale factor at node ID, N2.
+    desc: Scale factor at node ID, N2
   - name: P3
     type: F
     width: 10
+    position: 20
     default: none
-    desc: Scale factor at node ID, N3.
+    desc: Scale factor at node ID, N3
   - name: P4
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Scale factor at node ID, N4.
+    desc: Scale factor at node ID, N4
   - name: P5
     type: F
     width: 10
+    position: 40
     default: none
-    desc: Scale factor at node ID, N5.
+    desc: Scale factor at node ID, N5
   - name: P6
     type: F
     width: 10
+    position: 50
     default: none
-    desc: Scale factor at node ID, N6.
+    desc: Scale factor at node ID, N6
   - name: P7
     type: F
     width: 10
+    position: 60
     default: none
-    desc: Scale factor at node ID, N7.
+    desc: Scale factor at node ID, N7
   - name: P8
     type: F
     width: 10
+    position: 70
     default: none
-    desc: Scale factor at node ID, N8.
+    desc: Scale factor at node ID, N8
+remarks: ''
 related:
+- '*DEFINE_COORDINATE_SYSTEM'
 - '*DEFINE_CURVE'
 - '*DEFINE_FUNCTION'
 - '*LOAD'
-notes: ''
+- '*NODE'

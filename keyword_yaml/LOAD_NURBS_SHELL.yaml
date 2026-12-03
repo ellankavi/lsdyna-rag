@@ -1,169 +1,286 @@
 keyword: '*LOAD_NURBS_SHELL'
 category: LOAD
-pages:
-- 2848
-- 2855
+source: pydyna+manual
 purpose: Apply a load over a NURBS shell patch.
 cards:
 - card: '1'
   fields:
-  - name: PTID
+  - name: ID
     type: I
     width: 10
+    position: 0
     default: none
+    desc: loading ID
+  - name: Heading
+    type: A
+    width: 70
+    position: 10
+    default: none
+    desc: A description of the loading.
+- card: '2'
+  fields:
+  - name: SSID
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: NURBS shell patch ID.
   - name: LCID
     type: I
     width: 10
+    position: 10
     default: none
-    desc: Load curve ID
+    desc: Load curve ID.
+    link: '*DEFINE_CURVE'
   - name: SF
     type: F
     width: 10
-    default: '1.'
-    desc: Load curve scale factor
+    position: 20
+    default: '1.0'
+    desc: Load curve scale factor.
   - name: AT
     type: F
     width: 10
-    default: '0.'
+    position: 30
+    default: '0.0'
     desc: Arrival/birth time for load.
   - name: DT
     type: F
     width: 10
-    default: '1016'
+    position: 40
+    default: '1.0e+16'
     desc: Death time for load.
   - name: LTYPE
-    type: A10
+    type: A
     width: 10
+    position: 50
     default: PRESS
-    desc: 'Load type. Default = "PRESS". EQ.CRV: Loading is applied on a curve on a NURBS patch, along (V1,V2,V3) of CID coordinate
-      system. The loading dimension is force per unit length along the curve. EQ.CRVS: Loading, force per unit length, is
-      applied on a curve on the surface of a NURBS patch, along the local shear direction, CS direction, in Figure 29-10.
-      EQ.CRVT: Loading, force per unit length, is applied on a curve on the surface of a NURBS patch, along the local transverse
-      direction, CT direction, in Figure 29-10. EQ.CRVN: Loading, force per unit length, is applied on a curve on the surface
-      of a NURBS patch, along the local normal direction, CN direction, in Figure 29-10. EQ.PRESS: Surface traction is applied
-      on a region on a NURBS patch, along the opposite direction to the NURBS patch surface normal. The loading unit is force
-      per unit area of the region. EQ.TRACT: Surface traction, force per unit area, is applied on a region on a NURBS patch,
-      along (V1,V2,V3) of the coordinate system CID.'
+    options:
+    - PRESS
+    - CRV
+    - CRVS
+    - CRVT
+    - CRVN
+    - TRACT
+    desc: 'Load type.
+
+      EQ.PRESS:Surface traction is applied on a region on a NURBS patch, along the opposite direction
+      to the NURBS patch surface normal.
+
+      EQ.CRV:Loading is applied on a curve on a NURBS patch,along (V1,V2,V3) of CID coordinate system.The
+      loading dimension is force per unit length along the curve.
+
+      EQ.CRVS:Loading, force per unit length, is applied on a curve on the surface of a NURBS patch,along
+      the local shear direction, CS direction
+
+      EQ.CRVT:Loading, force per unit length, is applied on a curve on the surface of a NURBS patch, along
+      the local transverse direction, CT direction.EQ.CRVN:Loading, force per unit length, is applied
+      on a curve on the surface of a NURBS patch, along the local normal direction, CN direction.
+
+      EQ.TRACT:Surface traction, force per unit area, is applied on a region on a NURBS patch, along (V1,V2,V3)
+      of the coordinate system CID.'
   - name: REGDEF
-    type: A10
+    type: A
     width: 10
+    position: 60
     default: RS
-    desc: 'The method of defining the region of a NURBS shell patch on which the loading is applied. Default = "RS". When
-      LTYPE = "PRESS" or "TRACT": EQ.RS: The extreme values of the univariate knot vector in local r and s-directions are
-      used to define the traction application region; see RKi and SKi of *ELEMENT_SHELL_NURBS_PATCH.'
-- card: 2a
+    options:
+    - RS
+    - NBEW
+    - NBEP
+    desc: The method of defining the region of a NURBS shell patch on which the loading is applied.
+- card: '3'
+  fields:
+  - name: CID
+    type: I
+    width: 10
+    position: 0
+    default: '0'
+    desc: Coordinate system ID.
+  - name: V1
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Vector direction cosines defining the direction of the traction loading.
+  - name: V2
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: Vector direction cosines defining the direction of the traction loading.
+  - name: V3
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: Vector direction cosines defining the direction of the traction loading.
+- card: '4'
   fields:
   - name: RMIN
     type: F
     width: 10
+    position: 0
     default: none
+    desc: The minimum and maximum values of the univariate knot vector in local r and s-directions of
+      the area on which the pressure loading is applied.
   - name: SMIN
     type: F
     width: 10
+    position: 10
     default: none
+    desc: The minimum and maximum values of the univariate knot vector in local r and s-directions of
+      the area on which the pressure loading is applied.
   - name: RMAX
     type: F
     width: 10
+    position: 20
     default: none
+    desc: The minimum and maximum values of the univariate knot vector in local r and s-directions of
+      the area on which the pressure loading is applied.
   - name: SMAX
     type: F
     width: 10
+    position: 30
     default: none
-- card: 2b
+    desc: The minimum and maximum values of the univariate knot vector in local r and s-directions of
+      the area on which the pressure loading is applied.
+- card: '5'
   fields:
   - name: NE1
     type: I
     width: 10
+    position: 0
     default: none
+    desc: An interior node on the surface of the NURBS element on which the traction loading is applied.
   - name: NE2
     type: I
     width: 10
+    position: 10
     default: none
+    desc: An interior node on the surface of the NURBS element on which the traction loading is applied.
   - name: NE3
     type: I
     width: 10
+    position: 20
     default: none
+    desc: An interior node on the surface of the NURBS element on which the traction loading is applied.
   - name: NE4
     type: I
     width: 10
+    position: 30
     default: none
+    desc: An interior node on the surface of the NURBS element on which the traction loading is applied.
   - name: NE5
     type: I
     width: 10
+    position: 40
     default: none
+    desc: An interior node on the surface of the NURBS element on which the traction loading is applied.
   - name: NE6
     type: I
     width: 10
+    position: 50
     default: none
+    desc: An interior node on the surface of the NURBS element on which the traction loading is applied.
   - name: NE7
     type: I
     width: 10
+    position: 60
     default: none
+    desc: An interior node on the surface of the NURBS element on which the traction loading is applied.
   - name: NE8
     type: I
     width: 10
+    position: 70
     default: none
-- card: 2c
+    desc: An interior node on the surface of the NURBS element on which the traction loading is applied.
+- card: '6'
   fields:
   - name: NT1
     type: I
     width: 10
+    position: 0
     default: none
+    desc: Nodes defining an area on the surface of a NURBS element where loading is applied.
   - name: NT2
     type: I
     width: 10
+    position: 10
     default: none
+    desc: Nodes defining an area on the surface of a NURBS element where loading is applied.
   - name: NT3
     type: I
     width: 10
+    position: 20
     default: none
+    desc: Nodes defining an area on the surface of a NURBS element where loading is applied.
   - name: NT4
     type: I
     width: 10
+    position: 30
     default: none
+    desc: Nodes defining an area on the surface of a NURBS element where loading is applied.
   - name: NTE
     type: I
     width: 10
-    default: see below
-    desc: Optional node used to identify the NURBS element on which the load application area defined by the NTi's is located.
-      NTE is only needed when all NTi's are shared with other NURBS elements. If not defined, node NT1 has to be owned exclusively
-      by the NURBS element containing the load application region.
-- card: 2d
+    position: 40
+    default: none
+    desc: Optional node used to identify the NURBS element on which the load application area defined
+      by the NTi's is located.
+- card: '7'
   fields:
   - name: R1
     type: F
     width: 10
+    position: 0
     default: none
+    desc: The univariate knot vector in local r and s-directions of the starting and ending points of
+      the curve on which the curve loading is applied.
   - name: S1
     type: F
     width: 10
+    position: 10
     default: none
+    desc: The univariate knot vector in local r and s-directions of the starting and ending points of
+      the curve on which the curve loading is applied.
   - name: R2
     type: F
     width: 10
+    position: 20
     default: none
+    desc: The univariate knot vector in local r and s-directions of the starting and ending points of
+      the curve on which the curve loading is applied.
   - name: S2
     type: F
     width: 10
+    position: 30
     default: none
-- card: 2e
+    desc: The univariate knot vector in local r and s-directions of the starting and ending points of
+      the curve on which the curve loading is applied.
+- card: '8'
   fields:
   - name: NC1
     type: I
     width: 10
+    position: 0
     default: none
+    desc: Nodes defining a curve on the surface of a NURBS element where loading is applied.
   - name: NC2
     type: I
     width: 10
+    position: 10
     default: none
+    desc: Nodes defining a curve on the surface of a NURBS element where loading is applied.
   - name: NCE
     type: I
     width: 10
-    default: see below
-    desc: Optional node used to identify the NURBS element on which the load application curve defined by the NTi's is located.
-      NCE is only needed when both NCi's are shared with other NURBS elements. If not defined, node NC1 has to be owned exclusively
-      by the NURBS element containing the load application curve. NURBS element NURBS element NURBS element NURBS element
+    position: 20
+    default: none
+    desc: Optional node used to identify the NURBS element on which the load application curve defined
+      by the NTi's is located.
+remarks: ''
 related:
+- '*DEFINE_CURVE'
 - '*ELEMENT_SHELL_NURBS_PATCH'
 - '*LOAD'
-notes: ''

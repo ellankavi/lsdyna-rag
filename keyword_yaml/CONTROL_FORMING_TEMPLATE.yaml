@@ -1,190 +1,257 @@
 keyword: '*CONTROL_FORMING_TEMPLATE'
 category: CONTROL
-pages:
-- 1378
-- 1384
-purpose: 'This keyword is used to simplify the required input for sheet metal stamping simulations. With this keyword, five
-  templates are given: three-piece air draw, threepiece toggle draw, four-piece stretch draw, trimming, and springback.'
+source: pydyna+manual
+purpose: 'This keyword is used to simplify the required input for sheet metal stamping simulations. With
+  this keyword, five templates are given: three-piece air draw, threepiece toggle draw, four-piece stretch
+  draw, trimming, and springback.'
 cards:
 - card: '1'
   fields:
   - name: IDTEMP
     type: I
     width: 10
-    default: none
-    desc: 'Type of forming process (see About IDTEMP below): EQ.1: 3-piece air-draw (Figure 12-57) EQ.2: 3-piece Toggle-draw
-      (Figure 12-58) EQ.3: 4-piece stretch draw (Figure 12-60) EQ.4: springback EQ.5: trimming'
+    position: 0
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    desc: "Type of forming process (Detailed descriptions can be found in the Remark section)\n\tEQ. 1:
+      3-piece air-draw\nEQ. 2: 3-piece Toggle-draw\nEQ. 3: 4-piece draw\nEQ. 4: Springback\nEQ. 5: Trimming"
   - name: BLKID
     type: I
     width: 10
-    default: none
-    desc: Part or part set ID (see TYPE) that defines the blank.
+    position: 10
+    default: '0'
+    desc: Part/Part Set  Id for the blank. If Type equals to 0, this ID is part ID, otherwise, it is part
+      set id.
   - name: DIEID
     type: I
     width: 10
+    position: 20
     default: none
-    desc: Part or part set ID that defines the die. See Figures 12-57, 12-58 and 12-60 for more information
+    desc: Rigid Body 1 ID, See Figures 8.2a, 8.2b and 8.2c for more information
   - name: PNCH
     type: I
     width: 10
+    position: 30
     default: none
+    desc: Rigid Body 2 ID, See Figures 8.2a, 8.2b and 8.2c for more information
   - name: BNDU
     type: I
     width: 10
+    position: 40
     default: none
+    desc: Rigid Body 2 ID, See Figures 8.2a, 8.2b and 8.2c for more information
   - name: BNDL
     type: I
     width: 10
+    position: 50
     default: none
+    desc: Rigid Body 3 ID, See Figures 8.2a, 8.2b and 8.2c for more information
   - name: TYPE
     type: I
     width: 10
+    position: 60
     default: '0'
-    desc: 'Flag for part or part set ID used in the definition of BLKID, DIEID, PNCHID, BNDUID, and BNDLID: EQ.0: Part ID
-      EQ.1: Part set ID'
+    options:
+    - '0'
+    - '1'
+    desc: '0:  REST1|REST4 are part IDs
+
+      1:   REST1|REST4 are PART SET IDs'
   - name: PREBD
     type: F
     width: 10
-    default: '0.0'
-    desc: '"Pull-over" distance, for 4 piece stretch draw only. This is the travel distance of both upper and lower binder
-      together after they are fully closed. Typically, this distance is below 50 mm. See Figure 12-60 for more information.'
+    position: 70
+    default: none
+    desc: “Pull-over” distance, for 4 piece stretch draw only.  This is the travel distance of both upper
+      and lower binder together after they are fully closed.  Typically, this distance is below 50 mm.  See
+      Figure 0-3 for more information.
 - card: '2'
   fields:
   - name: LCSS
     type: I
     width: 10
+    position: 0
     default: none
-    desc: 'If the material (*MAT_XXX) for the blank is not defined, this curve ID will define the stress-strain relationship;
-      otherwise, this curve is ignored. AL/FE This parameter is used to define the Young''s Modulus and density of the blank.
-      If this parameter is defined, E and DENSITY will be defined in the units given by Table 12-59. EQ.A: the blank is aluminum
-      EQ.F: the blank is steel (default) R00, R45,'
+    desc: If the material for the blank has not been defined, this curve will be used to define the stress-strain
+      relation. Otherwise, this curve is ignored
+    link: '*DEFINE_CURVE'
   - name: AL/FE
-    type: C
+    type: A
     width: 10
+    position: 10
     default: F
+    options:
+    - F
+    - A
+    desc: "This parameter is used to define blank Young's Modulus and density. If this parameter is defined,
+      E and Density will be found by using the proper unit, which is specified below.\nEQ. A:  the blank
+      is aluminum \nEQ. F:   the blank is steel (default)"
   - name: R00
     type: F
     width: 10
+    position: 20
     default: '1.0'
+    desc: anisotropic parameters
   - name: R45
     type: F
     width: 10
-    default: R00
+    position: 30
+    default: '1.0'
+    desc: anisotropic parameters
   - name: R90
     type: F
     width: 10
-    default: R00
-    desc: Material anisotropic parameters. For transversely anisotropy the R value is set to the average value of R00, R45,
-      and R90.
+    position: 40
+    default: '1.0'
+    desc: anisotropic parameters
   - name: E
     type: F
     width: 10
+    position: 50
     default: none
+    desc: Material Young's Modulus. If AL/FE is defined, E is not necessary
   - name: DENSITY
     type: F
     width: 10
+    position: 60
     default: none
-    desc: Material density of blank. If AL/FE is user defined, this parameter is unnecessary.
-  - name: PR
-    type: F
-    width: 10
-    default: none
-    desc: Poisson's ratio. K Strength coefficient for exponential hardening (σ̅̅̅̅ = kε̅ n). If LCSS is defined, or if a blank
-      material is user defined by *MAT_XXX, this parameter is ignored. N Exponent for exponential hardening (σ̅̅̅̅ = kε̅ n).
-      If LCSS is defined, or if a blank material user defined, this parameter is ignored.
+    desc: Blank density. If AL/FE is defined, this parameter is not necessary
 - card: '3'
   fields:
   - name: K
     type: F
     width: 10
+    position: 0
     default: none
+    desc: strength coefficient for exponential hardening. If LCSS is defined, or blank materials has already
+      been defined, this parameter is ignored
   - name: N
     type: F
     width: 10
+    position: 10
     default: none
-  - name: MTYP
+    desc: Exponent for exponential hardening. If LCSS is defined, or blank materials has already been
+      defined, this parameter is ignored
+  - name: MTYPE
     type: I
     width: 10
+    position: 20
     default: '37'
-    desc: Only material models *MAT_036 and *MAT_037 are supported.
+    desc: Material model (Only M37 is supported)
   - name: UNIT
     type: I
     width: 10
+    position: 30
     default: '1'
-    desc: Mass Ton Gm Gm Gm Gm Kg Kg Kg Kg Kg Length Mm Mm Mm Cm Cm Mm Cm Cm Cm m Time S Ms S Us S Ms Us Ms S S Force N N
-      μN 1e7N Dyne
+    desc: Unit adopted in this simulation. This unit is used to obtain proper punch velocity, acceleration,
+      time step, and material properties
   - name: THICK
     type: F
     width: 10
+    position: 40
     default: none
-    desc: Blank thickness. If the blank thickness is already defined with *SECTION_SHELL, this parameter is ignored.
+    desc: Blank thickness. If the blank thickness is already defined, this parameter is ignored
   - name: GAP
     type: F
     width: 10
-    default: 1.1t
-    desc: The gap between rigid tools at their home position. If *BOUND- ARY_PRESCRIBED_RIGID_BODY is user defined, this parameter
-      is ignored. The default is 1.1 x blank thickness.
+    position: 50
+    default: '1.1'
+    desc: The home gap between rigid tools (see notes below). If *BOUNDARY_PRESCRIBED_RIGID_BODY is defined,
+      this parameter is ignored
   - name: FS
     type: F
     width: 10
+    position: 60
     default: '0.1'
-    desc: Friction coefficient (default is 0.10). If the contact (*CONTACT) is user defined, this parameter is ignored.
+    desc: Friction coefficient. If contact is defined, this parameter is ignored
 - card: '4'
   fields:
   - name: PATERN
     type: I
     width: 10
+    position: 0
     default: '1'
-    desc: 'Velocity profile of moving tool. If the velocity is user defined by *BOUNDARY_PRESCRIBED_RIGID_BODY, PATERN is
-      ignored. EQ.1: Ramped velocity profile EQ.2: Smooth velocity curve VX, VY, VZ Vector components defining the direction
-      of the punch movement. The default direction is defined by VID.'
+    options:
+    - '1'
+    - '2'
+    desc: "Velocity profile. If rigid body is already defined, this parameter is ignored. \n1.  Ramped
+      velocity profile\n2.  Smooth velocity curve"
   - name: VMAX
     type: F
     width: 10
+    position: 10
     default: '1000'
+    desc: vector components of the described punch moving direction. The default direction is defined
+      by VID
   - name: VX
     type: F
     width: 10
+    position: 20
     default: '0'
+    desc: vector components of the described punch moving direction. The default direction is defined
+      by VID
   - name: VY
     type: F
     width: 10
+    position: 30
     default: '0'
+    desc: vector components of the described punch moving direction. The default direction is defined
+      by VID
   - name: VZ
     type: F
     width: 10
+    position: 40
     default: '-1'
+    desc: vector components of the described punch moving direction. The default direction is defined
+      by VID
   - name: VID
     type: I
     width: 10
-    default: −z
-    desc: Vector ID defining the direction of the punch movement. This variable overrides the vector components (VX,VY,VZ).
-      If VID and (VX,VY,VZ) are undefined, the punch is assumed to move in the negative z-direction.
+    position: 50
+    default: none
+    desc: VID is the vector ID describing the punch moving direction.  The vector defined in VID overrides
+      the vector defined in (VX,VY,VZ). If neither VID nor (VX,VY,VZ) is not defined, the punch is assumed
+      to move in the negative z direction
+    link: '*DEFINE_VECTOR'
   - name: AMAX
     type: F
     width: 10
-    default: '106'
+    position: 60
+    default: 1.0E6
     desc: The maximum allowable acceleration.
 - card: '5'
   fields:
   - name: LVLADA
     type: I
     width: 10
-    default: '1'
-    desc: Maximum adaptive level.
-  - name: SIZEADA TIMSADA
+    position: 0
+    default: none
+    desc: Maximum levels of adaptivity for the blank
+  - name: SIZEADA
     type: F
     width: 10
+    position: 10
     default: none
+    desc: Minimum element size for adaptivity
+  - name: TIMSADA
+    type: I
+    width: 10
+    position: 20
+    default: '20'
+    desc: Total number of adaptivities in this forming simulation
   - name: D3PLT
     type: I
     width: 10
-    default: '20'
-    desc: 'The total number of output states in the D3PLOT database. Applicable units:'
-  - name: null
-    type: I
-    width: 10
+    position: 30
     default: '10'
+    desc: The total number of d3plot output
+remarks: ''
 related:
 - '*BOUND'
 - '*BOUNDARY_PRESCRIBED_RIGID_BODY'
@@ -192,10 +259,11 @@ related:
 - '*BOUNDARY_SPC'
 - '*CONTACT'
 - '*CONTROL_FORMING_AUTOPOSITION_PARAME'
+- '*DEFINE_CURVE'
 - '*DEFINE_CURVE_TRIM'
+- '*DEFINE_VECTOR'
 - '*MAT_036'
 - '*MAT_037'
 - '*MAT_XXX'
 - '*PART'
 - '*SECTION_SHELL'
-notes: ''

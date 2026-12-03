@@ -1,54 +1,65 @@
 keyword: '*BOUNDARY_TEMPERATURE_NODE'
 category: BOUNDARY
-pages:
-- 737
-- 738
-purpose: Define temperature boundary conditions for a thermal or coupled thermal/structural analysis. In a structural-only
-  analysis, use *LOAD_THERMAL_OP- TION to define temperatures (see also SOLN in *CONTROL_SOLUTION).
+source: pydyna+manual
+purpose: Define temperature boundary conditions for a thermal or coupled thermal/structural analysis.
+  In a structural-only analysis, use *LOAD_THERMAL_OP- TION to define temperatures (see also SOLN in *CONTROL_SOLUTION).
 cards:
 - card: '1'
   fields:
   - name: NID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Node ID or node set ID
-  - name: TLCID
+    desc: Node ID.
+    link: '*NODE'
+  - name: LCID
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'Temperature, T, specification. This parameter can reference a load curve ID (see *DEFINE_CURVE) or a function ID
-      (see *DEFINE_FUNCTION and Remark 2). When the reference is to a curve, TLCID has the following interpretation: GT.0:
-      T is defined by a curve consisting of (t, T) data pairs. EQ.0: T is a constant defined by the value TMULT.'
-  - name: TMULT
+    desc: 'Load curve ID for temperature versus time:
+
+      EQ.0: use the constant multiplier value given below by CMULT (default).'
+  - name: CMULT
     type: F
     width: 10
-    default: '0.'
-    desc: Temperature, T, curve multiplier.
+    position: 20
+    default: '1.0'
+    desc: Curve multiplier for temperature.
   - name: LOC
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: 'Application of surface for thermal shell elements, see parameter, THSHEL, in the *CONTROL_SHELL input: EQ.-1: Lower
-      surface of thermal shell element EQ.0: Middle surface of thermal shell element EQ.1: Upper surface of thermal shell
-      element'
+    options:
+    - '0'
+    - '-1'
+    - '1'
+    desc: "Application of surface for thermal shell elements, see paramter, TSHELL, in the *CONTROL_SHELL
+      input: \nEQ.-1: lower surface of thermal shell element, \nEQ. 1: upper surface of thermal shell
+      element"
   - name: TDEATH
     type: F
     width: 10
-    default: '1020'
-    desc: Deactivation time for temperature boundary condition. At this point in time the temperature constraint is removed.
+    position: 40
+    default: 1.e20
+    desc: Deactivation time for temperature boundary condition. At this point in time the temperature
+      constraint is removed.
   - name: TBIRTH
     type: F
     width: 10
+    position: 50
     default: '0.'
-    desc: Activation time for temperature boundary condition. Before this point in time the temperature constraint is ignored.
-remarks: 1. SPH Particles. This keyword can be used to apply temperature boundary conditions to SPH particles. 2. Temperature
-  Function. If TLCID references a *DEFINE_FUNCTION, temperature may be a function of the nodal point coordinates, the nodal
-  point velocity components, and the solution time, that is, "f(x,y,z,vx,vy,vz,time)."
+    desc: Activation time for temperature boundary condition. Before this point in time the temperature
+      constraint is ignored
+remarks: 1. SPH Particles. This keyword can be used to apply temperature boundary conditions to SPH particles.
+  2. Temperature Function. If TLCID references a *DEFINE_FUNCTION, temperature may be a function of the
+  nodal point coordinates, the nodal point velocity components, and the solution time, that is, "f(x,y,z,vx,vy,vz,time)."
 related:
 - '*CONTROL_SHELL'
 - '*CONTROL_SOLUTION'
 - '*DEFINE_CURVE'
 - '*DEFINE_FUNCTION'
 - '*LOAD_THERMAL_OP'
-notes: ''
+- '*NODE'

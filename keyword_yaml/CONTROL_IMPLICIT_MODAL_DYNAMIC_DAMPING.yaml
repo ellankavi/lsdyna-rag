@@ -1,33 +1,26 @@
 keyword: '*CONTROL_IMPLICIT_MODAL_DYNAMIC_DAMPING'
 category: CONTROL
-pages:
-- 1476
-- 1478
+source: pydyna+manual
 purpose: Define vibration modes to be used in implicit modal dynamic.
 cards:
-- card: 1a
+- card: '1'
   fields:
   - name: ZETA1
     type: F
     width: 10
-  - name: null
-    type: I
-    width: 10
-  - name: null
-    type: Specific Damping Cards.  Card for the SPECIFIC option.  This input ends at the next
-    width: 10
-  - name: null
-    type: keyword ("*") card.
-    width: 10
-remarks: 1. No Keyword Option. If no option is specified, the value of ZETA1 becomes the damping coefficient for all modes
-  involved in implicit modal dynamic analysis. This value overrides the value on *CONTROL_IMPLICIT_MODAL_- DYNAMIC. 2. SPECIFIC
-  Keyword Option. If option SPECIFIC is specified, the integers MIDn indicate which modes involved in *CONTROL_IMPLICIT_MODAL_-
-  DYNAMIC will have modal damping applied to them. The associated value ZETAn will be the modal damping coefficient for that
-  mode. 3. FREQUENCY_RANGE Keyword Option. If option FREQUENCY_RANGE is specified, all modes involve will have modal damping
-  applied. The damping coefficient will be computed by linear interpolation of the pairs (FREQi,ZETAi). If the modal frequency
-  is less than FREQ1, then the modal damping coefficient will be ZETA1. If the modal frequency is greater than FREQn, then
-  the modal damping coefficient will be ZETAn. The values of FREQi must be specified in ascending order. f1 f2 f3 f4 f5 ζ1
-  ζ2 ζ3 ζ4 ζ5 frequency damping ζ5 ζ1 Figure 12-84. Schematic illustration of frequency range damping.
+    position: 0
+    default: none
+    desc: Modal Dynamic damping coefficient.
+remarks: 1. No Keyword Option. If no option is specified, the value of ZETA1 becomes the damping coefficient
+  for all modes involved in implicit modal dynamic analysis. This value overrides the value on *CONTROL_IMPLICIT_MODAL_-
+  DYNAMIC. 2. SPECIFIC Keyword Option. If option SPECIFIC is specified, the integers MIDn indicate which
+  modes involved in *CONTROL_IMPLICIT_MODAL_- DYNAMIC will have modal damping applied to them. The associated
+  value ZETAn will be the modal damping coefficient for that mode. 3. FREQUENCY_RANGE Keyword Option.
+  If option FREQUENCY_RANGE is specified, all modes involve will have modal damping applied. The damping
+  coefficient will be computed by linear interpolation of the pairs (FREQi,ZETAi). If the modal frequency
+  is less than FREQ1, then the modal damping coefficient will be ZETA1. If the modal frequency is greater
+  than FREQn, then the modal damping coefficient will be ZETAn. The values of FREQi must be specified
+  in ascending order. f1 f2 f3 f4 f5 ζ1 ζ2 ζ3 ζ4 ζ5 frequency damping ζ5 ζ1 Figure 12-84. Schematic illustration
+  of frequency range damping.
 related:
 - '*CONTROL_IMPLICIT_MODAL'
-notes: ''

@@ -1,71 +1,86 @@
 keyword: '*DEFORMABLE_TO_RIGID_INERTIA'
-category: DEFORMABLE_TO_RIGID
-pages:
-- 2229
-- 2230
-purpose: Inertial properties can be defined for the new rigid bodies that are created when the deformable parts are switched.
-  These can only be defined in the initial input if they are needed in a later restart. Unless these properties are defined,
-  LS-DYNA will recompute the new rigid body properties from the finite element mesh. The latter requires an accurate mesh
-  description. When rigid bodies are merged to a master rigid body, the inertial properties defined for the master rigid body
-  apply to all members of the merged set.
+category: DEFORMABLE
+source: pydyna+manual
+purpose: Inertial properties can be defined for the new rigid bodies that are created when the deformable
+  parts are switched. These can only be defined in the initial input if they are needed in a later restart.
+  Unless these properties are defined, LS-DYNA will recompute the new rigid body properties from the finite
+  element mesh. The latter requires an accurate mesh description. When rigid bodies are merged to a master
+  rigid body, the inertial properties defined for the master rigid body apply to all members of the merged
+  set.
 cards:
 - card: '1'
   fields:
   - name: PID
     type: I
     width: 10
+    position: 0
     default: none
     desc: Part ID, see *PART.
+    link: '*PART'
 - card: '2'
   fields:
   - name: XC
     type: F
     width: 10
+    position: 0
+    default: none
     desc: x-coordinate of center of mass
   - name: YC
     type: F
     width: 10
+    position: 10
+    default: none
     desc: y-coordinate of center of mass
   - name: ZC
     type: F
     width: 10
+    position: 20
+    default: none
     desc: z-coordinate of center of mass
   - name: TM
     type: F
     width: 10
+    position: 30
+    default: none
     desc: Translational mass
 - card: '3'
   fields:
   - name: IXX
     type: F
     width: 10
+    position: 0
     default: none
-    desc: Ixx (the xx component of inertia tensor)
+    desc: Ixx , xx component of inertia tensor.
   - name: IXY
     type: F
     width: 10
+    position: 10
     default: '0.0'
-    desc: Iyy
+    desc: Ixy, xy component of inertia tensor.
   - name: IXZ
     type: F
     width: 10
+    position: 20
     default: '0.0'
-    desc: Ixz
+    desc: Ixz, xz component of inertia tensor.
   - name: IYY
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Iyy
+    desc: Iyy, yy component of inertia tensor.
   - name: IYZ
     type: F
     width: 10
+    position: 40
     default: '0.0'
-    desc: Iyz
+    desc: Iyz, yz component of inertia tensor.
   - name: IZZ
     type: F
     width: 10
+    position: 50
     default: none
-    desc: Izz
+    desc: Izz, zz component of inertia tensor.
+remarks: ''
 related:
 - '*PART'
-notes: ''

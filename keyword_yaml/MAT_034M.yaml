@@ -1,351 +1,325 @@
 keyword: '*MAT_034M'
 category: MAT
-pages:
-- 377
-- 390
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number or label must be specified.
   - name: RO
     type: F
     width: 10
-    desc: Mass density
+    position: 10
+    default: none
+    desc: Mass density.
   - name: PXX
-    type: F
+    type: F/I
     width: 10
-    desc: Table giving engineering local XX-stress as function of engineering local XX-strain and YY-strain
+    position: 20
+    default: none
+    desc: Table giving engineering local XX-stress as function of engineering local XX-strain and YY-strain.
   - name: PYY
-    type: F
+    type: F/I
     width: 10
-    desc: Table giving engineering local YY-stress as function of engineering local YY-strain and XX-strain
+    position: 30
+    default: none
+    desc: Table giving engineering local YY-stress as function of engineering local YY-strain and XX-strain.
   - name: SXY
-    type: F
+    type: F/I
     width: 10
+    position: 40
+    default: none
     desc: Curve giving local 2nd Piola-Kirchhoff XY-stress as function of local Green XY-strain.
+    link: '*DEFINE_CURVE'
   - name: DAMP
     type: F
     width: 10
-    desc: Damping coefficient for numerical stability
+    position: 50
+    default: none
+    desc: Damping coefficient for numerical stability.
   - name: TH
-    type: F
+    type: F/I
     width: 10
-    desc: 'Table giving hysteresis factor 0 ≤H< 1 as function of engineering local XX-strain and YY-strain: GT.0.0: TH is
-      table ID. LE.0.0: -TH is used as constant value for hysteresis factor.'
-- card: 2a
+    position: 60
+    default: none
+    desc: 'Table giving hysteresis factor 0 <= H < 1 as function of engineering local XX-strain and YY-strain.
+
+      GT.0.0: TH is table ID
+
+      LE.0.0: -TH is used as constant value for hysteresis factor'
+    link: '*DEFINE_CURVE'
+- card: '2'
   fields:
   - name: FVOPT
     type: F
     width: 10
-    desc: 'Fabric venting option (see *MAT_FABRIC): EQ.7: Leakage is based on gas volume outflow versus pressure load curve
-      [Lian, 2000]. Blockage is not considered. Absolute pressure is used in the porous-velocity-versuspressure load curve,
-      given as FAC. EQ.8: Leakage is based on gas volume outflow versus pressure load curve [Lian 2000]. Blockage of venting
-      or porous area due to contact is considered. Absolute pressure is used in the porous-velocity-versus-pressure load curve,
-      given as FAC. Note: See Remark 17 of *MAT_FABRIC for FVOPT option for CPM (*AIRBAG_PARTICLE) bags. X0, X1 Coefficients
-      of Anagonye and Wang [1999] porosity equation for'
+    position: 0
+    default: none
+    desc: Fabric venting option, see *MAT_FABRIC.
   - name: X0
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Fabric venting option parameters, see *MAT_FABRIC.
   - name: X1
     type: F
     width: 10
-  - name: X2
+    position: 20
+    default: none
+    desc: Fabric venting option parameters, see *MAT_FABRIC.
+  - name: FLC/X2
     type: F
     width: 10
-    desc: Coefficient of the porosity from the equation in Anagonye and Wang [1999]
-  - name: X3
+    position: 30
+    default: none
+    desc: Fabric venting option parameters, see *MAT_FABRIC.
+  - name: FAC/X3
     type: F
     width: 10
-    desc: Coefficient of the porosity equation of Anagonye and Wang [1999]
-  - name: ELA
-    type: F
-    width: 10
-    desc: 'Effective leakage area for blocked fabric, ELA (see Remark 3 of *MAT_FABRIC): LT.0.0: |ELA| is the load curve ID
-      of the curve defining ELA as a function of time. The default value of zero assumes that no leakage occurs. A value of
-      .10 would assume that 10% of the blocked fabric is leaking gas.'
-- card: 2b
-  fields:
-  - name: FVOPT
-    type: F
-    width: 10
-    desc: 'Fabric venting option (see *MAT_FABRIC): EQ.7: Leakage is based on gas volume outflow versus pressure load curve
-      [Lian, 2000]. Blockage is not considered. Absolute pressure is used in the porous-velocity-versuspressure load curve,
-      given as FAC. EQ.8: Leakage is based on gas volume outflow versus pressure load curve [Lian 2000]. Blockage of venting
-      or porous area due to contact is considered. Absolute pressure is used in the porous-velocity-versus-pressure load curve,
-      given as FAC. Note: See Remark 17 of *MAT_FABRIC for FVOPT option for CPM (*AIRBAG_PARTICLE) bags. X0, X1 Coefficients
-      of Anagonye and Wang [1999] porosity equation for'
-  - name: X0
-    type: F
-    width: 10
-  - name: X1
-    type: F
-    width: 10
-  - name: FLC
-    type: F
-    width: 10
-    desc: 'Optional porous leakage flow coefficient. (See theory manual.) GE.0: Porous leakage flow coefficient. LT.0: |FLC|
-      is interpreted as a load curve ID defining FLC as a function of the stretching ratio defined as rs= A/A0.'
-  - name: FAC
-    type: F
-    width: 10
-    desc: 'Optional characteristic fabric parameter. (See theory manual.) GE.0: Characteristic fabric parameter LT.0: |FAC|
-      is interpreted as a load curve defining leakage volume flux rate versus the pressure ratio defined as rp= Pair/Pbag.
-      The volume flux (per area) rate (per time) has the unit of d(volflux) dt ⁄ ≈[length]3 ([length]2[time]) ⁄'
-  - name: ELA
-    type: F
-    width: 10
-    desc: 'Effective leakage area for blocked fabric, ELA (see Remark 3 of *MAT_FABRIC): LT.0.0: |ELA| is the load curve ID
-      of the curve defining ELA as a function of time. The default value of zero assumes that no leakage occurs. A value of
-      .10 would assume that 10% of the blocked fabric is leaking gas.'
-- card: 2c
-  fields:
-  - name: FVOPT
-    type: F
-    width: 10
-    desc: 'Fabric venting option (see *MAT_FABRIC): EQ.7: Leakage is based on gas volume outflow versus pressure load curve
-      [Lian, 2000]. Blockage is not considered. Absolute pressure is used in the porous-velocity-versuspressure load curve,
-      given as FAC. EQ.8: Leakage is based on gas volume outflow versus pressure load curve [Lian 2000]. Blockage of venting
-      or porous area due to contact is considered. Absolute pressure is used in the porous-velocity-versus-pressure load curve,
-      given as FAC. Note: See Remark 17 of *MAT_FABRIC for FVOPT option for CPM (*AIRBAG_PARTICLE) bags. X0, X1 Coefficients
-      of Anagonye and Wang [1999] porosity equation for'
-  - name: X0
-    type: F
-    width: 10
-  - name: X1
-    type: F
-    width: 10
-  - name: FLC
-    type: F
-    width: 10
-    desc: 'Optional porous leakage flow coefficient. (See theory manual.) GE.0: Porous leakage flow coefficient. LT.0: |FLC|
-      is interpreted as a load curve ID defining FLC as a function of the stretching ratio defined as rs= A/A0.'
-  - name: FAC
-    type: F
-    width: 10
-    desc: 'Optional characteristic fabric parameter. (See theory manual.) GE.0: Characteristic fabric parameter LT.0: |FAC|
-      is interpreted as a load curve defining leakage volume flux rate versus the pressure ratio defined as rp= Pair/Pbag.
-      The volume flux (per area) rate (per time) has the unit of d(volflux) dt ⁄ ≈[length]3 ([length]2[time]) ⁄'
-  - name: ELA
-    type: F
-    width: 10
-    desc: 'Effective leakage area for blocked fabric, ELA (see Remark 3 of *MAT_FABRIC): LT.0.0: |ELA| is the load curve ID
-      of the curve defining ELA as a function of time. The default value of zero assumes that no leakage occurs. A value of
-      .10 would assume that 10% of the blocked fabric is leaking gas.'
-- card: 2d
-  fields:
-  - name: FVOPT
-    type: F
-    width: 10
-    desc: 'Fabric venting option (see *MAT_FABRIC): EQ.7: Leakage is based on gas volume outflow versus pressure load curve
-      [Lian, 2000]. Blockage is not considered. Absolute pressure is used in the porous-velocity-versuspressure load curve,
-      given as FAC. EQ.8: Leakage is based on gas volume outflow versus pressure load curve [Lian 2000]. Blockage of venting
-      or porous area due to contact is considered. Absolute pressure is used in the porous-velocity-versus-pressure load curve,
-      given as FAC. Note: See Remark 17 of *MAT_FABRIC for FVOPT option for CPM (*AIRBAG_PARTICLE) bags. X0, X1 Coefficients
-      of Anagonye and Wang [1999] porosity equation for'
-  - name: X0
-    type: F
-    width: 10
-  - name: X1
-    type: F
-    width: 10
-  - name: FLC
-    type: F
-    width: 10
-    desc: 'Optional porous leakage flow coefficient. (See theory manual.) GE.0: Porous leakage flow coefficient. LT.0: |FLC|
-      is interpreted as a load curve ID defining FLC as a function of the stretching ratio defined as rs= A/A0.'
-  - name: FAC
-    type: F
-    width: 10
-    desc: 'Optional characteristic fabric parameter. (See theory manual.) GE.0: Characteristic fabric parameter LT.0: |FAC|
-      is interpreted as a load curve defining leakage volume flux rate versus the pressure ratio defined as rp= Pair/Pbag.
-      The volume flux (per area) rate (per time) has the unit of d(volflux) dt ⁄ ≈[length]3 ([length]2[time]) ⁄'
-  - name: ELA
-    type: F
-    width: 10
-    desc: 'Effective leakage area for blocked fabric, ELA (see Remark 3 of *MAT_FABRIC): LT.0.0: |ELA| is the load curve ID
-      of the curve defining ELA as a function of time. The default value of zero assumes that no leakage occurs. A value of
-      .10 would assume that 10% of the blocked fabric is leaking gas.'
-- card: 2e
-  fields:
-  - name: FVOPT
-    type: F
-    width: 10
-    desc: 'Fabric venting option (see *MAT_FABRIC): EQ.7: Leakage is based on gas volume outflow versus pressure load curve
-      [Lian, 2000]. Blockage is not considered. Absolute pressure is used in the porous-velocity-versuspressure load curve,
-      given as FAC. EQ.8: Leakage is based on gas volume outflow versus pressure load curve [Lian 2000]. Blockage of venting
-      or porous area due to contact is considered. Absolute pressure is used in the porous-velocity-versus-pressure load curve,
-      given as FAC. Note: See Remark 17 of *MAT_FABRIC for FVOPT option for CPM (*AIRBAG_PARTICLE) bags. X0, X1 Coefficients
-      of Anagonye and Wang [1999] porosity equation for'
-  - name: X0
-    type: F
-    width: 10
-  - name: X1
-    type: F
-    width: 10
-  - name: FLC
-    type: F
-    width: 10
-    desc: 'Optional porous leakage flow coefficient. (See theory manual.) GE.0: Porous leakage flow coefficient. LT.0: |FLC|
-      is interpreted as a load curve ID defining FLC as a function of the stretching ratio defined as rs= A/A0.'
-  - name: FAC
-    type: F
-    width: 10
-    desc: 'Optional characteristic fabric parameter. (See theory manual.) GE.0: Characteristic fabric parameter LT.0: |FAC|
-      is interpreted as a load curve defining leakage volume flux rate versus the pressure ratio defined as rp= Pair/Pbag.
-      The volume flux (per area) rate (per time) has the unit of d(volflux) dt ⁄ ≈[length]3 ([length]2[time]) ⁄'
-  - name: ELA
-    type: F
-    width: 10
-    desc: 'Effective leakage area for blocked fabric, ELA (see Remark 3 of *MAT_FABRIC): LT.0.0: |ELA| is the load curve ID
-      of the curve defining ELA as a function of time. The default value of zero assumes that no leakage occurs. A value of
-      .10 would assume that 10% of the blocked fabric is leaking gas.'
+    position: 40
+    default: none
+    desc: Fabric venting option parameters, see *MAT_FABRIC.
 - card: '3'
   fields:
   - name: ISREFG
     type: F
     width: 10
-    desc: 'Initial stress by reference geometry: EQ.0.0: Not active EQ.1.0: Active'
+    position: 0
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: 'Initial stress by reference geometry.
+
+      EQ.0.0: Not active.
+
+      EQ.1.0: Active'
   - name: CSE
     type: F
     width: 10
-    desc: 'Compressive stress elimination option: EQ.0.0: Do not eliminate compressive stresses. EQ.1.0: Eliminate compressive
-      stresses.'
+    position: 10
+    default: '0.0'
+    options:
+    - '0.0'
+    - '1.0'
+    desc: 'Compressive stress elimination option.
+
+      EQ.0.0: Don''t eliminate compressive stresses,
+
+      EQ.1.0: Eliminate compressive stresses.'
   - name: SRFAC
-    type: F
+    type: I
     width: 10
-    desc: Load curve ID for smooth stress initialization when using a reference geometry
+    position: 20
+    default: none
+    desc: Load curve ID for smooth stress initialization when using a reference geometry.
+    link: '*DEFINE_CURVE'
   - name: BULKC
     type: F
     width: 10
-    desc: Bulk modulus for fabric compaction
+    position: 30
+    default: none
+    desc: Bulk modulus for fabric compaction.
   - name: JACC
     type: F
     width: 10
-    desc: Jacobian for the onset of fabric compaction
+    position: 40
+    default: none
+    desc: Jacobian for the onset of fabric compaction.
   - name: FXX
-    type: F
+    type: I
     width: 10
-    desc: Load curve giving scale factor of uniaxial stress in first material direction as function of engineering strain
-      rate
+    position: 50
+    default: none
+    desc: Load curve giving scale factor of uniaxial stress in first material direction as function of
+      engineering strain rate.
+    link: '*DEFINE_CURVE'
   - name: FYY
-    type: F
+    type: I
     width: 10
-    desc: Load curve giving scale factor of uniaxial stress in second material direction as function of engineering strain
-      rate
+    position: 60
+    default: none
+    desc: Load curve giving scale factor of uniaxial stress in second material direction as function of
+      engineering strain rate.
+    link: '*DEFINE_CURVE'
   - name: DT
     type: F
     width: 10
-    desc: Time window for smoothing strain rates used for FXX and FYY
+    position: 70
+    default: none
+    desc: Time window for smoothing strain rates used for FXX and FYY.
 - card: '4'
   fields:
   - name: AOPT
     type: F
     width: 10
-    desc: 'Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description). Also, please refer to Remark
-      5 of *MAT_FABRIC for additional information specific to fiber directions for fabrics: EQ.0.0: Locally orthotropic with
-      material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES, and then rotated about the
-      element normal by an angle BETA EQ.2.0: Globally orthotropic with material axes determined by vectors defined below,
-      as with *DEFINE_COORDI-'
+    position: 0
+    default: none
+    desc: Material axes option, see *MAT_FABRIC.
   - name: ECOAT
     type: F
     width: 10
-    desc: Young's modulus of coat material to include bending properties. This together with the following two parameters
-      (SCOAT and TCOAT) encompass the same coating/bending feature as in *MAT_FABRIC. Please refer to these manual pages and
-      associated remarks.
+    position: 10
+    default: none
+    desc: Young's modulus of coat material to include bending properties. This together with the following
+      two parameters (SCOAT and TCOAT) encompass the same coating/bending feature as in *MAT_FABRIC. Please
+      refer to these manual pages and associated remarks..
   - name: SCOAT
     type: F
     width: 10
+    position: 20
+    default: none
     desc: Yield stress of coat material, see *MAT_FABRIC.
   - name: TCOAT
     type: F
     width: 10
+    position: 30
+    default: none
     desc: Thickness of coat material, may be positive or negative, see *MAT_FABRIC.
 - card: '5'
   fields:
+  - name: XP
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: x-coordinates of point p for AOPT = 1.
+  - name: YP
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: y-coordinates of point p for AOPT = 1.
+  - name: ZP
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: z-coordinates of point p for AOPT = 1.
   - name: A1
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Component of vector a for AOPT = 2.
   - name: A2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Component of vector a for AOPT = 2.
   - name: A3
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Component of vector a for AOPT = 2.
 - card: '6'
   fields:
   - name: V1
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Component of vector v for AOPT = 3.
   - name: V2
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Component of vector v for AOPT = 3.
   - name: V3
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Component of vector v for AOPT = 3.
   - name: D1
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Component of vector d for AOPT = 2.
   - name: D2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Component of vector d for AOPT = 2.
   - name: D3
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Component of vector d for AOPT = 2.
   - name: BETA
     type: F
     width: 10
-    desc: Material angle in degrees for AOPT = 0 and 3. It may be overridden on the element card; see *ELEMENT_SHELL_BETA.
-remarks: 1. Material Model. This material model invokes a special membrane element formulation regardless of the element choice.
-  It is an anisotropic hyperelastic model where the 2nd Piola-Kirchhoff stress S is a function of the Green- Lagrange strain
-  E and possibly its history. Due to anisotropy, this strain is transformed to obtain the strains in each of the fiber directions,
-  EXX and EYY, together with the shear strain, EXY. The associated stress components in the local system are given as functions
-  of the strain components SXX= γSXX(EXX, EYY)θ SYY= γSYY(EYY, EXX)θ SXY= γSXY(EXY)θ The factor γ is used for dissipative
-  effects and is described in more detail in Remark 4. For TH = 0, γ= 1. The function θ represents a strain rate scale factor
-  (see Remark 6); for FXX = FYY = 0 this factor is 1. While the shear relation is given directly in the input through the
-  curve SXY, the tabular input of the fiber stress components PXX and PYY is for the sake of convenience. PXX and PYY give
-  the engineering stress as function of engineering strain, that is, PXX= PXX(eXX, eYY) PYY= PYY(eYY, eXX) Because of this,
-  the following conversion formulae are used between stresses and strains e= √1 + 2E−1 S= P 1 + e which are applied in each
-  of the two fiber directions. 2. Compressive Stress Elimination. Compressive stress elimination is optional through the CSE
-  parameter, and when activated the principal components of the 2nd Piola-Kirchhoff stress is restricted to positive values.
-  3. Reference Geometry and Smooth Stress Initialization. If a reference geometry is used, then SRFAC is the curve ID for
-  a function α(t) that should increase from zero to unity during a short time span. During this time span, the Green-Lagrange
-  strain used in the formulae in Remark 1 above is substituted with Ẽ = E−[1 −α(t)]E0, where E0 is the strain at time zero.
-  This is done in order to smoothly initialize the stress resulting from using a reference geometry different from the geometry
-  at time zero. 4. Dissipative Effects. The factor γ is a function of the strain history and is initially set to unity. It
-  depends, more specifically, on the internal work ε given by the stress power ε̇ = S∶Ė. The evolution of γ is related to
-  the stress power since it will increase on loading and decrease on unloading, and as a result it introduces dissipation.
-  The exact mathematical formula is too complicated to reveal, but basically the function looks like γ= { 1 −H(e̅XX, eYY)
-  + H(e̅XX, eYY)exp[β(ε−ε)] ε̇ < 0 1 −H(e̅XX, eYY)exp[−β(ε−ε)] ε̇ ≥0 Here ε is the maximum attained internal work up to this
-  point in time, e̅XX and e̅YY are the engineering strain values associated with value. H(e̅XX, eYY) is the hysteresis factor
-  defined by the user through the input parameter TH; it may or may not depend on the strains. β is a decay constant that
-  depends on e̅XX and e̅YY, and ε is the minimum attained internal work at any point in time after ε was attained. In other
-  words, on unloading γ will exponentially decay to 1 − H, and on loading it will exponentially grow to 1 and always be restricted
-  by the lower and upper bounds, 1 −H< γ≤1. The only thing the user needs to care about is to input a proper hysteresis factor
-  H, and with reference to a general loading/unloading cycle illustrated in Figure M34M-1 the relation 1 −H= εu/εl should
-  hold. 5. Packing of Yarn in Compression. To account for the packing of yarns in compression, a compaction effect is modeled
-  by adding a term to the strain energy function of the form Figure M34M-1. Cyclic loading model for hysteresis model H Wc=
-  KcJ{ln (J Jc ) −1} , for J≤Jc . Here Kc (BULKC) is a physical bulk modulus, J= det(F) is the jacobian of the deformation
-  and Jc (JACC) is the critical jacobian for when the effect commences. F is the deformation gradient. This contributes to
-  the pressure with a term p= Kcln (Jc J) , for J≤Jc and thus prevents membrane elements from collapsing or inverting when
-  subjected to compressive loads. The bulk modulus Kc should be selected with the slopes in the stress map tables in mind,
-  presumably some order of magnitude(s) smaller. 6. Strain Rate Scale Factor. As an option, the local membrane stress can
-  be scaled based on the engineering strain rates via the function θ= θ(ė, S). We set ė= max ( ε̇ ‖FS‖ , 0) to be the equivalent
-  engineering strain rate in the direction of loading and define θ(ė, S) = FXX(ė)|SXX| + FYY(ė)|SYY| + 2|SXY| |SXX| + |SYY|
-  + 2|SXY| , meaning that the strain rate scale factor defaults to the user input data FXX and FYY for uniaxial loading in
-  the two material directions, respectively. Note that we only consider strain rate scaling in loading and not in unloading,
-  and furthermore that the strain rates used in evaluating the curves are pre-filtered using the time window DT to avoid excessive
-  numerical noise. It is, therefore, recommended to set DT to a time corresponding to at least hundred time steps or so.
+    position: 60
+    default: none
+    desc: Material angle in degrees for AOPT = 0 and 3, may be overridden on the element card, see *ELEMENT_SHELL_BETA.
+remarks: 1. Material Model. This material model invokes a special membrane element formulation regardless
+  of the element choice. It is an anisotropic hyperelastic model where the 2nd Piola-Kirchhoff stress
+  S is a function of the Green- Lagrange strain E and possibly its history. Due to anisotropy, this strain
+  is transformed to obtain the strains in each of the fiber directions, EXX and EYY, together with the
+  shear strain, EXY. The associated stress components in the local system are given as functions of the
+  strain components SXX= γSXX(EXX, EYY)θ SYY= γSYY(EYY, EXX)θ SXY= γSXY(EXY)θ The factor γ is used for
+  dissipative effects and is described in more detail in Remark 4. For TH = 0, γ= 1. The function θ represents
+  a strain rate scale factor (see Remark 6); for FXX = FYY = 0 this factor is 1. While the shear relation
+  is given directly in the input through the curve SXY, the tabular input of the fiber stress components
+  PXX and PYY is for the sake of convenience. PXX and PYY give the engineering stress as function of engineering
+  strain, that is, PXX= PXX(eXX, eYY) PYY= PYY(eYY, eXX) Because of this, the following conversion formulae
+  are used between stresses and strains e= √1 + 2E−1 S= P 1 + e which are applied in each of the two fiber
+  directions. 2. Compressive Stress Elimination. Compressive stress elimination is optional through the
+  CSE parameter, and when activated the principal components of the 2nd Piola-Kirchhoff stress is restricted
+  to positive values. 3. Reference Geometry and Smooth Stress Initialization. If a reference geometry
+  is used, then SRFAC is the curve ID for a function α(t) that should increase from zero to unity during
+  a short time span. During this time span, the Green-Lagrange strain used in the formulae in Remark 1
+  above is substituted with Ẽ = E−[1 −α(t)]E0, where E0 is the strain at time zero. This is done in order
+  to smoothly initialize the stress resulting from using a reference geometry different from the geometry
+  at time zero. 4. Dissipative Effects. The factor γ is a function of the strain history and is initially
+  set to unity. It depends, more specifically, on the internal work ε given by the stress power ε̇ = S∶Ė.
+  The evolution of γ is related to the stress power since it will increase on loading and decrease on
+  unloading, and as a result it introduces dissipation. The exact mathematical formula is too complicated
+  to reveal, but basically the function looks like γ= { 1 −H(e̅XX, eYY) + H(e̅XX, eYY)exp[β(ε−ε)] ε̇ <
+  0 1 −H(e̅XX, eYY)exp[−β(ε−ε)] ε̇ ≥0 Here ε is the maximum attained internal work up to this point in
+  time, e̅XX and e̅YY are the engineering strain values associated with value. H(e̅XX, eYY) is the hysteresis
+  factor defined by the user through the input parameter TH; it may or may not depend on the strains.
+  β is a decay constant that depends on e̅XX and e̅YY, and ε is the minimum attained internal work at
+  any point in time after ε was attained. In other words, on unloading γ will exponentially decay to 1
+  − H, and on loading it will exponentially grow to 1 and always be restricted by the lower and upper
+  bounds, 1 −H< γ≤1. The only thing the user needs to care about is to input a proper hysteresis factor
+  H, and with reference to a general loading/unloading cycle illustrated in Figure M34M-1 the relation
+  1 −H= εu/εl should hold. 5. Packing of Yarn in Compression. To account for the packing of yarns in compression,
+  a compaction effect is modeled by adding a term to the strain energy function of the form Figure M34M-1.
+  Cyclic loading model for hysteresis model H Wc= KcJ{ln (J Jc ) −1} , for J≤Jc . Here Kc (BULKC) is a
+  physical bulk modulus, J= det(F) is the jacobian of the deformation and Jc (JACC) is the critical jacobian
+  for when the effect commences. F is the deformation gradient. This contributes to the pressure with
+  a term p= Kcln (Jc J) , for J≤Jc and thus prevents membrane elements from collapsing or inverting when
+  subjected to compressive loads. The bulk modulus Kc should be selected with the slopes in the stress
+  map tables in mind, presumably some order of magnitude(s) smaller. 6. Strain Rate Scale Factor. As an
+  option, the local membrane stress can be scaled based on the engineering strain rates via the function
+  θ= θ(ė, S). We set ė= max ( ε̇ ‖FS‖ , 0) to be the equivalent engineering strain rate in the direction
+  of loading and define θ(ė, S) = FXX(ė)|SXX| + FYY(ė)|SYY| + 2|SXY| |SXX| + |SYY| + 2|SXY| , meaning
+  that the strain rate scale factor defaults to the user input data FXX and FYY for uniaxial loading in
+  the two material directions, respectively. Note that we only consider strain rate scaling in loading
+  and not in unloading, and furthermore that the strain rates used in evaluating the curves are pre-filtered
+  using the time window DT to avoid excessive numerical noise. It is, therefore, recommended to set DT
+  to a time corresponding to at least hundred time steps or so.
 related:
 - '*AIRBAG_PARTICLE'
 - '*DEFINE_CO'
 - '*DEFINE_COORDI'
 - '*DEFINE_COORDINATE_NODES'
 - '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_CURVE'
 - '*ELEMENT_SHELL_BETA'
+- '*MAT_FABRIC'
 - '*MAT_FABRIC_MAP'
 - '*PART'
-notes: ''

@@ -1,66 +1,238 @@
 keyword: '*CONTROL_THERMAL_FORMING'
 category: CONTROL
-pages:
-- 1671
-- 1680
-purpose: Simplify keyword input deck by defining key control parameters for hot stamping simulations. A hot stamping simulation
-  is in general a thermo-mechanicalcoupled analysis, which requires adding a set of thermal control keywords to fully define
-  the simulation job. However, for certain situations this keyword can simplify input by reducing the number of keywords required.
+source: pydyna+manual
+purpose: Simplify keyword input deck by defining key control parameters for hot stamping simulations.
+  A hot stamping simulation is in general a thermo-mechanicalcoupled analysis, which requires adding a
+  set of thermal control keywords to fully define the simulation job. However, for certain situations
+  this keyword can simplify input by reducing the number of keywords required.
 cards:
 - card: '1'
   fields:
   - name: ITS
     type: F
     width: 10
+    position: 0
     default: none
-    desc: Initial thermal time step size
+    desc: Initial thermal time step size.
   - name: PTYPE
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: 'Thermal problem type (see Remark 1 for determining the type of problem): EQ.0: Linear problem EQ.1: Nonlinear problem
-      with material properties evaluated at the temperature of the gauss point EQ.2: Nonlinear problem with material properties
-      evaluated at the average temperature of the element'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: "Thermal problem type (see Remark 1 for determining the type of problem):\n\tEQ.0: linear problem\n\t\tEQ.1:
+      nonlinear problem with material properties evaluated at\n\t\tthe temperature of the gauss point\n\t\tEQ.2:
+      nonlinear problem with material properties evaluated at\n\t\tthe average temperature of the element."
   - name: TSF
     type: F
     width: 10
-    default: '1.'
-    desc: Thermal Speedup Factor. This factor multiplies all thermal parameters with units of time in the denominator (such
-      as thermal conductivity and convection heat transfer coefficients). It is used to artificially scale the problem in
-      time. For example, if the velocity of the stamping punch is artificially increased by 1000, then set TSF = 1000 to scale
-      the thermal parameters.
+    position: 20
+    default: '1.0'
+    desc: "Thermal Speedup Factor. This factor multiplies all thermal\n\tparameters with units of time
+      in the denominator (such as\n\tthermal conductivity and convection heat transfer coefficients).
+      It\n\tis used to artificially scale the problem in time. For example, if\n\tthe velocity of the
+      stamping punch is artificially increased by\n\t1000, then set TSF = 1000 to scale the thermal parameters."
   - name: THSHEL
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: 'Thermal shell option: EQ.0: No temperature gradient is considered through the shell thickness. EQ.1: A temperature
-      gradient is calculated through the shell thickness.'
+    options:
+    - '0'
+    - '1'
+    desc: "Thermal shell option:\n\tEQ.0: no temperature gradient is considered through the shell\n\tthickness.\n\tEQ.1:
+      a temperature gradient is calculated through the shell\tthickness."
   - name: ITHOFF
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: 'Flag for offsetting thermal contact surfaces for thick thermal shells: EQ.0: No offset; if thickness is not included
-      in the contact, the heat will be transferred between the mid-surfaces of the corresponding contact segments (shells).
-      EQ.1: Offsets are applied so that contact heat transfer is always between the outer surfaces of the contact segments
-      (shells).'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag for offsetting thermal contact surfaces for thick thermal shells:\n\tEQ.0: no offset;
+      if thickness is not included in the contact, the\n\t\theat will be transferred between the mid-surfaces
+      of the\n\t\tcorresponding contact segments (shells).\n\t\tEQ.1: offsets are applied so that contact
+      heat transfer is always\n\t\tbetween the outer surfaces of the contact segments (shells)."
   - name: SOLVER
     type: I
     width: 10
+    position: 50
     default: '3'
-    desc: 'Thermal analysis solver type (see *CONTROL_THERMAL_- SOLVER). For SMP only: EQ.1: Using solver 11 (enter -1 to
-      use the old ACTCOL solver) EQ.2: Nonsymmetric direct solver EQ.3: Diagonal scaled conjugate gradient iterative (default)
-      EQ.4: Incomplete choleski conjugate gradient iterative'
+    options:
+    - '3'
+    - '1'
+    - '2'
+    - '4'
+    - '5'
+    - '11'
+    - '12'
+    - '13'
+    - '14'
+    - '15'
+    - '16'
+    - '17'
+    desc: "Thermal analysis solver type (see *CONTROL_THERMAL_SOLVER).\n\tFor SMP only:\n\tEQ.1: using
+      solver 11 (enter -1 to use the old ACTCOL solver)\n\t\tEQ.2: nonsymmetric direct solver\n\t\tEQ.3:
+      diagonal scaled conjugate gradient iterative (default)\n\t\tEQ.4: incomplete choleski conjugate
+      gradient iterativeEQ.5: nonsymmetric diagonal scaled bi-conjugate gradient\n\t\tFor SMP or MPP:\n\tEQ.11:
+      direct solver\n\t\tEQ.12: diagonal scaling (default for MPP) conjugate gradient iterative\n\t\tEQ.13:
+      symmetric Gauss-Siedel conjugate gradient iterative\n\t\tEQ.14: SSOR conjugate gradient iterative\n\t\tEQ.15:
+      ILDLT0 (incomplete factorization) conjugate gradient iterative\n\t\tEQ.16: modified ILDLT0 (incomplete
+      factorization) conjugate gradient iterative\n\t\tFor Conjugate Heat transfer problems in SMP or
+      MPP:\n\tEQ.17: GMRES solver."
   - name: FWORK
     type: F
     width: 10
+    position: 60
     default: '1.0'
-    desc: 'Fraction of mechanical work converted into heat EQ.0.0: Use default value 1.0.'
-remarks: '1. Problem Type. The thermal problem becomes nonlinear when any of the following applies: (1) the material properties
-  are temperature-dependent, (2) the thermal loads are temperature-dependent (for example, the convection coefficient is a
-  function of temperature), (3) radiation exists. 2. Heat Transfer at the Contact Interface between the Die and Blank. The
-  heat transfer coefficient h at the contact interface between the die and blank can be summarized as follows: h= ⎩{{⎨ {{⎧h0
-  hcond + hrad 0 0 ≤lgap ≤lmin lmin < lgap ≤lmax lgap > lmax Examples: The following input defines the thermal control parameters
-  for a hot stamping simulation using *CONTROL_THERMAL_FORMING:'
+    desc: Fraction of mechanical work converted into heat
+- card: '2'
+  fields:
+  - name: K
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: Thermal conductivity of fluid between the contact surfaces.
+  - name: FRAD
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: Radiation factor between the contact surfaces.
+  - name: H0
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: "Heat transfer conductance for closed gaps. Use this heat transfer\n\tconductance for gaps in
+      the range."
+  - name: LMIN
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: "Minimum gap, \U0001D459min; use the heat transfer conductance defined\n\t(H0) for gap thicknesses
+      less than this value.\n\tLT.0.0: -LMIN is a load curve ID defining \U0001D459min as a function of
+      time."
+  - name: LMAX
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: No thermal contact if gap is greater than this value (..max).
+  - name: FTOSLV
+    type: F
+    width: 10
+    position: 50
+    default: '0.5'
+    desc: "Fraction, .. , of sliding friction energy partitioned to the slave\n\tsurface. Energy partitioned
+      to the master surface is (1 . .. ).EQ.0: Default set to 0.5: The sliding friction energy is\n\tpartitioned
+      50% - 50% to the slave and master surfaces in contact."
+  - name: BC_FLG
+    type: I
+    width: 10
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Thermal boundary condition flag:\n\tEQ.0: thermal boundary conditions are on when parts are
+      in contact.t\n\tEQ.1: thermal boundary conditions are off when parts are in contact."
+  - name: ALGO
+    type: I
+    width: 10
+    position: 70
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Contact algorithm type.\n\tEQ.0: two way contact; both surfaces change temperature due to contact.\n\tEQ.1:
+      one way contact; master surface does not change\n\ttemperature due to contact. Slave surface does
+      change temperature"
+- card: '3'
+  fields:
+  - name: LCFST
+    type: I
+    width: 10
+    position: 0
+    default: none
+    desc: "Load curve number for static coefficient of friction as a function of\n\ttemperature. The load
+      curve value multiplies the coefficient value FS"
+    link: '*DEFINE_CURVE'
+  - name: LCFDT
+    type: I
+    width: 10
+    position: 10
+    default: none
+    desc: "Load curve number for dynamic coefficient of friction as a\n\tfunction of temperature. The
+      load curve value multiplies the coefficient value FD."
+    link: '*DEFINE_CURVE'
+  - name: FORMULA
+    type: I
+    width: 10
+    position: 20
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    desc: "Formula that defines the contact heat conductance as a function of\n\ttemperature and pressure.
+      See the manual\nThis is equivalent to defining the keyword *USER_INTERFACE_CONDUCTIVITY. The user
+      subroutine usrhcon will be called for this contact interface to define the contact heat transfer
+      coefficient"
+  - name: A
+    type: I
+    width: 10
+    position: 30
+    default: none
+    desc: Load curve ID for the a coefficient used in the formula.
+    link: '*DEFINE_CURVE'
+  - name: B
+    type: I
+    width: 10
+    position: 40
+    default: none
+    desc: Load curve ID for the b coefficient used in the formula
+    link: '*DEFINE_CURVE'
+  - name: C
+    type: I
+    width: 10
+    position: 50
+    default: none
+    desc: Load curve ID for the c coefficient used in the formula
+    link: '*DEFINE_CURVE'
+  - name: D
+    type: I
+    width: 10
+    position: 60
+    default: none
+    desc: Load curve ID for the d coefficient used in the formula.
+    link: '*DEFINE_CURVE'
+  - name: LCH
+    type: I
+    width: 10
+    position: 70
+    default: none
+    desc: "Load curve ID for h. This parameter can refer to a curve ID (see\n\t*DEFINE_CURVE) or a function
+      ID (see *DEFINE_FUNCTION).\n\tWhen LCH is a curve ID (and a function ID) it is interpreted as follows:\n\tGT.0:
+      the heat transfer coefficient is defined as a function of\n\t\ttime, \U0001D461, by a curve consisting
+      of (\U0001D461, ℎ(\U0001D461)) data pairs.\n\t\tLT.0: the heat transfer coefficient is defined as
+      a function of\n temperature, \U0001D447, by a curve consisting of (\U0001D447, ℎ(\U0001D447)) data
+      pairs"
+remarks: '1. Problem Type. The thermal problem becomes nonlinear when any of the following applies: (1)
+  the material properties are temperature-dependent, (2) the thermal loads are temperature-dependent (for
+  example, the convection coefficient is a function of temperature), (3) radiation exists. 2. Heat Transfer
+  at the Contact Interface between the Die and Blank. The heat transfer coefficient h at the contact interface
+  between the die and blank can be summarized as follows: h= ⎩{{⎨ {{⎧h0 hcond + hrad 0 0 ≤lgap ≤lmin lmin
+  < lgap ≤lmax lgap > lmax Examples: The following input defines the thermal control parameters for a
+  hot stamping simulation using *CONTROL_THERMAL_FORMING:'
 related:
 - '*CONTACT_FORMING_ONE_WAY_SURFACE_TO_SURFACE_ID'
 - '*CONTACT_FORMING_ONE_WAY_SURFACE_TO_SURFACE_THERMAL_FRICTION_ID'
@@ -74,4 +246,4 @@ related:
 - '*CONTROL_THERMAL_TIMESTEP'
 - '*DEFINE_CURVE'
 - '*DEFINE_FUNCTION'
-notes: ''
+- '*USER_INTERFACE_CONDUCTIVITY'

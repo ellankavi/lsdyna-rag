@@ -1,277 +1,404 @@
 keyword: '*MAT_TABULATED_JOHNSON_COOK_ORTHO_PLASTICITY'
 category: MAT
-pages:
-- 1658
-- 1666
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
+    position: 0
     default: none
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
+    position: 10
     default: none
-    desc: 'Mass density E Young''s modulus: GT.0.0: constant value is used. LT.0.0: temperature dependent Young''s modulus
-      given by load curve ID = -E'
+    desc: Mass density.
   - name: E
     type: F
     width: 10
+    position: 20
     default: none
+    desc: Young's modulus.
   - name: PR
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Poisson's ratio
+    desc: Poisson's ratio.
   - name: CP
     type: F
     width: 10
+    position: 40
     default: none
-    desc: Specific heat
+    desc: Specific heat.
   - name: TR
     type: F
     width: 10
-    default: '0.0'
-    desc: Room temperature
+    position: 50
+    default: none
+    desc: Room temperature.
   - name: BETA
     type: F
     width: 10
+    position: 60
     default: '1.0'
-    desc: Fraction of plastic work converted into heat
+    desc: Amount of plastic work converted into heat
   - name: NUMINT
     type: F
     width: 10
+    position: 70
     default: '1.0'
-    desc: 'Number of integration points which must fail before the element is deleted. EQ.-200: turns off erosion for solids.
-      Not recommended unless used in conjunction with *CONSTRAINED_TIED_- NODES_FAILURE.'
+    desc: 'Number of integration points which must fail before the element is deleted. Available for shells
+      and solids.
+
+      LT.0.0: |NUMINT| is percentage of integration points/layers which must fail before element fails.
+      For fully integrated shells, a methodology is used where a layer fails if one integrationpoint fails
+      and then the given percentage of layers must fail before the element fails.'
 - card: '2'
   fields:
   - name: LCT00R
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: Table ID defining for each plastic strain rate value a load curve ID giving the (isothermal) tensile yield stress
-      as a function of plastic strain for that rate in the 00 degree direction
+    desc: Load curve ID or Table ID. The load curve ID defines effective stress as a function of effective
+      plastic strain. The table ID defines for each plastic strain rate value a load curve ID giving the
+      (isothermal) effective stress versus effective plastic strain for that rate.
+    link: '*DEFINE_CURVE'
   - name: LCT00T
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: Table ID defining for each temperature value a load curve ID giving the (quasi-static) tensile yield stress as a
-      function of plastic strain for that temperature in the 00 degree direction
+    desc: Table ID defining for each temperature value a load curve ID giving the (quasi-static) effective
+      stress versus effective plastic strain for that temperature.
+    link: '*DEFINE_CURVE'
   - name: LCF
     type: I
     width: 10
+    position: 20
     default: '0'
-    desc: Load curve ID or table ID. The load curve ID defines plastic failure strain as a function of triaxiality. The table
-      ID defines for each Lode parameter a load curve ID giving the plastic failure strain as a function of triaxiality for
-      that Lode parameter. (Table option only for solids and not yet generally supported.)
+    desc: Load curve ID or Table ID. The load curve ID defines plastic failure strain as a function of
+      triaxiality. The table ID defines for each Lode angle a load curve ID giving the plastic failure
+      strain versus triaxiality for that Lode angle. (Table option only for solids and not yet generally
+      supported).
+    link: '*DEFINE_CURVE'
   - name: LCG
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: Load curve ID defining plastic failure strain as a function of plastic strain rate
+    desc: Load curve ID defining plastic failure strain as a function of strain rate.
+    link: '*DEFINE_CURVE'
   - name: LCH
     type: I
     width: 10
+    position: 40
     default: '0'
     desc: Load curve ID defining plastic failure strain as a function of temperature
+    link: '*DEFINE_CURVE'
   - name: LCI
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: Load curve ID or table ID. The load curve ID defines plastic failure strain as a function of element size. The table
-      ID defines for each triaxiality a load curve ID giving the plastic failure strain as a function of element size for
-      that triaxiality.
+    desc: Load curve ID defining plastic failure strain as a function of element size..
+    link: '*DEFINE_CURVE'
 - card: '3'
   fields:
   - name: LCC00R
-    type: I
+    type: F/I
     width: 10
-    default: '0'
-    desc: Table ID. The curves in this table define compressive yield stress as a function of plastic strain. The table ID
-      defines for each plastic strain rate value a load curve ID giving the (isothermal) compressive yield stress as a function
-      of plastic strain for that rate in the 00 degree direction.
+    position: 0
+    default: none
+    desc: Table ID. The curves in this table define compressive yield stress as a function of plastic
+      strain or effective plastic strain (see IFLAG). The table ID defines for each plastic strain rate
+      value or effective plastic strain rate value a load curve ID giving the (isothermal) compressive
+      yield stress versus plastic strain or effective plastic strain for that rate.
   - name: LCC00T
-    type: I
+    type: F/I
     width: 10
-    default: '0'
-    desc: Table ID defining for each temperature value a load curve ID giving the (quasi-static) compressive yield stress
-      as a function of strain for that temperature. The curves in this table define compressive yield stress as a function
-      of plastic strain in the 00 degree direction.
+    position: 10
+    default: none
+    desc: Table ID defining for each temperature value a load curve ID giving the (quasi-static) compressive
+      yield stress versus strain for that temperature. The curves in this table define compressive yield
+      stress as a function of plastic strain or effective plastic strain (see IFLAG).
   - name: LCS45R
-    type: I
+    type: F/I
     width: 10
-    default: '0'
-    desc: Table ID. The load curves define shear yield stress in function of plastic strain. The table ID defines for each
-      plastic strain rate value a load curve ID giving the (isothermal) shear yield stress as a function of plastic strain
-      for that rate in the 45 degree direction.
+    position: 20
+    default: none
+    desc: Table ID. The load curves define shear yield stress in function of plastic strain or effective
+      plastic strain (see IFLAG).The table ID defines for each plastic strain rate value or effective
+      plastic strain rate value a load curve ID giving the (isothermal) shear yield stress versus plastic
+      strain or effective plastic strain for that rate.
   - name: LCS45T
-    type: I
+    type: F/I
     width: 10
-    default: '0'
-    desc: Table ID defining for each temperature value a load curve ID giving the (quasi-static) shear yield stress versus
-      strain for that temperature. The load curves define shear yield stress as a function of plastic strain or effective
-      plastic strain (see IFLAG) in the 45 degree direction.
+    position: 30
+    default: none
+    desc: Table ID defining for each temperature value a load curve ID giving the (quasi-static) shear
+      yield stress versus strain for that temperature. The load curves define shear yield stress as a
+      function of plastic strain or effective plastic strain (see IFLAG).
   - name: IFLAG
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: 'Flag to specify abscissa for LCT00R, LCC00R, LCS45R, LCT90R, LCT45R, LCTTHR, LCC90R, LCC45R, LCCTHR: EQ.0: compressive
-      and shear yields are given as functions of plastic strain as defined in the remarks (default). EQ.1: compressive and
-      shear yields are given as functions of effective plastic strain.'
+    desc: "Flag to specify abscissa for LCCR, LCCT, LCSR, LCST:\nEQ.0.0:\tCompressive and shear yields
+      are given in a function of plastic strain (default).\nEQ.1.0:\tCompressive and shear strain are
+      given in function of effective plastic strain."
   - name: SFIEPM
     type: I
     width: 10
+    position: 50
     default: '1'
-    desc: Scale factor on the initial estimate of the plastic multiplier
+    desc: Scale factor on the initial estimate of the plastic multiplier.
   - name: NITER
     type: I
     width: 10
+    position: 60
     default: '100'
-    desc: Maximum number of iterations for the plasticity algorithm
+    desc: Maximum number of iterations for the plasticity algorithm.
   - name: AOPT
     type: F
     width: 10
-    default: None
-    desc: 'Material axes option (see MAT_OPTION TROPIC_ELASTIC for a more complete description): EQ.0.0: locally orthotropic
-      with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI-'
+    position: 70
+    default: none
+    desc: "Material axes option (see MAT_OPTIONTROPIC_ELASTIC, particularly the Material Directions section,
+      for details):\nEQ.0.0:\tLocally orthotropic with material axes determined by element nodes 1, 2,and
+      4, as with* DEFINE_COORDINATE_NODES.\nEQ.1.0 : Locally orthotropic with material axes determined
+      by a point, P, in spaceand the global location of the element center; this is the a - direction.\nEQ.2.0:\tGlobally
+      orthotropic with material axes determined by vectors defined below, as with* DEFINE_COORDINATE_VECTOR\nEQ.3.0
+      : Locally orthotropic material axes determined by a vector v and the normal vector to the plane
+      of the element.The plane of a solid element is the midsurface between the inner surface and outer
+      surface defined by the first four nodes and the last four nodes of the connectivity of the element,
+      respectively.Thus, AOPT = 3 is only available for hexahedrons.a is determined by taking the cross
+      product of v with the normal vector, b is determined by taking the cross product of the normal vector
+      with a,and c is the normal vector.Then aand b are rotated about c by an angle.The angle may be set
+      in the keyword input for the element or in the input for this keyword(see MANGLE).Note that the
+      material axes may be switched depending on the choice of MACF.The switch may occur before or after
+      applying the angle depending on the value of MACF.\nEQ.4.0 : Locally orthotropic in a cylindrical
+      coordinate system with the material axes determined by a vector v,and an originating point, P, which
+      define the centerline axis.\nLT.0.0 : The absolute value of AOPT is a coordinate system ID number(CID
+      on * DEFINE_COORDINATE_OPTION)."
 - card: '4'
   fields:
   - name: LCT90R
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: Table ID defining for each plastic strain rate value a load curve ID giving the (isothermal) tensile yield stress
-      as a function of plastic strain for that rate in the 90 degree direction
+    desc: Table ID defining for each plastic strain rate value a load curve ID giving the (isothermal)
+      tensile yield  stress versus  plastic strain for that rate in the 90 degree direction.
+    link: '*DEFINE_CURVE'
   - name: LCT45R
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: Table ID defining for each plastic strain rate value a load curve ID giving the (isothermal) tensile yield stress
-      as a function of plastic strain for that rate in the 45 degree direction
+    desc: Table ID defining for each plastic strain rate value a load curve ID giving the (isothermal)
+      tensile yield  stress versus plastic strain for that rate in the 45 degree direction.
+    link: '*DEFINE_CURVE'
   - name: LCTTHR
     type: I
     width: 10
+    position: 20
     default: '0'
-    desc: Table ID defining for each plastic strain rate value a load curve ID giving the (isothermal) tensile yield stress
-      as a function of plastic strain for that rate in the thickness degree direction
+    desc: Table ID defining for each plastic strain rate value a load curve ID giving the (isothermal)
+      tensile yield stress versus plastic strain for that rate in the thickness degree direction.
+    link: '*DEFINE_CURVE'
   - name: LCC90R
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: Table ID defining for each plastic strain rate value a load curve ID giving the (isothermal) compressive yield stress
-      as a function of plastic strain for that rate in the 90 degree direction
+    desc: Table ID defining for each plastic strain rate value a load curve ID giving the (isothermal)
+      compressive yield  stress versus  plastic strain for that rate in the 90 degree direction.
+    link: '*DEFINE_CURVE'
   - name: LCC45R
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: Table ID defining for each plastic strain rate value a load curve ID giving the (isothermal) compressive yield stress
-      as a function of plastic strain for that rate in the 45 degree direction
-  - name: LCCTHR
+    desc: Table ID defining for each plastic strain rate value a load curve ID giving the (isothermal)
+      compressive yield  stress versus plastic strain for that rate in the 45 degree direction.
+    link: '*DEFINE_CURVE'
+  - name: LCCTH
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: Table ID defining for each plastic strain rate value a load curve ID giving the (isothermal) compressive yield stress
-      as a function of plastic strain for that rate in the thickness degree direction
+    desc: Table ID defining for each plastic strain rate value a load curve ID giving the (isothermal)
+      compressive yield stress versus plastic strain for that rate in the thickness degree direction.
+    link: '*DEFINE_CURVE'
 - card: '5'
   fields:
   - name: LCT90T
     type: I
     width: 10
+    position: 0
     default: '0'
-    desc: Table ID defining for each temperature value a load curve ID giving the (quasistatic) tensile yield stress as a
-      function of plastic strain for that rate in the 90 degree direction
+    desc: Table ID defining for each temperature value a load curve ID giving the (quasistatic) tensile
+      yield  stress versus  plastic strain for that rate in the 90 degree direction.
+    link: '*DEFINE_CURVE'
   - name: LCT45T
     type: I
     width: 10
+    position: 10
     default: '0'
-    desc: Table ID defining for each temperature value a load curve ID giving the (quasistatic) tensile yield stress as a
-      function of plastic strain for that rate in the 45 degree direction
+    desc: Table ID defining for each temperature value a load curve ID giving the (quasistatic) tensile
+      yield  stress versus plastic strain for that rate in the 45 degree direction.
+    link: '*DEFINE_CURVE'
   - name: LCTTHT
     type: I
     width: 10
+    position: 20
     default: '0'
-    desc: Table ID defining for each temperature value a load curve ID giving the (quasistatic) tensile yield stress as a
-      function of plastic strain for that rate in the thickness degree direction
+    desc: Table ID defining for each temperature value a load curve ID giving the (quasistatic) tensile
+      yield stress versus plastic strain for that rate in the thickness degree direction.
+    link: '*DEFINE_CURVE'
   - name: LCC90T
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: Table ID defining for each temperature value a load curve ID giving the (quasistatic) compressive yield stress as
-      a function of plastic strain for that rate in the 90 degree direction
+    desc: Table ID defining for each temperature value a load curve ID giving the (quasistatic) compressive
+      yield  stress versus  plastic strain for that rate in the 90 degree direction.
+    link: '*DEFINE_CURVE'
   - name: LCC45T
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: Table ID defining for each temperature value a load curve ID giving the (quasistatic) compressive yield stress as
-      a function of plastic strain for that rate in the 45 degree direction
+    desc: Table ID defining for each temperature value a load curve ID giving the (quasistatic) compressive
+      yield  stress versus plastic strain for that rate in the 45 degree direction.
+    link: '*DEFINE_CURVE'
   - name: LCCTHT
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: Table ID defining for each temperature value a load curve ID giving the (quasistatic) compressive yield stress as
-      a function of plastic strain for that rate in the thickness degree direction
+    desc: Table ID defining for each temperature value a load curve ID giving the (quasistatic) compressive
+      yield stress versus plastic strain for that rate in the thickness degree direction.
+    link: '*DEFINE_CURVE'
 - card: '6'
   fields:
   - name: XP
     type: F
     width: 10
+    position: 0
+    default: none
   - name: YP
     type: F
     width: 10
+    position: 10
+    default: none
   - name: ZP
     type: F
     width: 10
+    position: 20
+    default: none
   - name: A1
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Components of vector a for AOPT = 2.
   - name: A2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Components of vector a for AOPT = 2.
   - name: A3
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Components of vector a for AOPT = 2.
   - name: MACF
     type: F
     width: 10
-    desc: 'Material axes change flag for brick elements: EQ.1: no change, default EQ.2: switch material axes a and b EQ.3:
-      switch material axes a and c EQ.4: switch material axes b and c'
+    position: 60
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '-4'
+    - '-3'
+    - '-2'
+    - '-1'
+    desc: "Material axes change flag for solid elements:\nEQ. - 4:\tSwitch material axes b and c before
+      BETA or MANGLE rotation\nEQ. - 3 : Switch material axes a and c before BETA or MANGLE rotation\nEQ.
+      - 2 : Switch material axes a and b before BETA or MANGLE rotation\nEQ.1 : No change, default\nEQ.2
+      : Switch material axes a and b after BETA or MANGLE rotation\nEQ.3 : Switch material axes a and
+      c after BETA or MANGLE rotation\nEQ.4 : Switch material axes b and c after BETA or MANGLE rotation\nFigure
+      Error!Reference source not found.indicates when LS - DYNA applies MACF during the process to obtain
+      the final material axes.If BETA on * ELEMENT_SOLID_{OPTION} is defined, then BETA is used for the
+      rotation for all AOPT options.Otherwise, for AOPT = 3, MANGLE input on Card 3 rotates the axes.For
+      all other values of AOPT, the material axes will be switched as specified by MACF, but no rotation
+      will be performed."
 - card: '7'
   fields:
   - name: V1
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Components of vector v for AOPT = 3.
   - name: V2
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Components of vector v for AOPT = 3.
   - name: V3
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Components of vector v for AOPT = 3.
   - name: D1
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Components of vector dfor AOPT = 2.
   - name: D2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Components of vector dfor AOPT = 2.
   - name: D3
     type: F
     width: 10
-  - name: MANGLE
+    position: 50
+    default: none
+    desc: Components of vector dfor AOPT = 2.
+  - name: BETA
     type: F
     width: 10
-    desc: Material angle in degrees for AOPT = 3. It may be overridden on the element card; see *ELEMENT_SOLID_ORTHO.
-remarks: 'If IFLAG = 0 the compressive and shear curves are defined as follows: σcomp(εp, comp, ε̇p, comp), εp,comp = εcomp
-  − σcomp E , ε̇p, comp = ∂εp,comp ∂t where comp is one of the tension (0°,45°,90°), compression (0°,45°,90°), tension and
-  compression thickness or shear components. If IFLAG = 1, the compressive and shear curves are defined as follows: σcomp(λ̇,
-  λ) Wṗ = σeffλ̇ History variables may be post-processed through additional variables. The number of additional variables
-  for solids written to the d3plot and d3thdt databases is input by the optional *DATABASE_EXTENT_BINARY card as variable
-  NEIPH. The relevant additional variables of this material model are tabulated below: LS-PrePost History Variable # Description
-  5 Strain Rate 6 Plastic failure strain 7 Triaxiality 8 Lode parameter LS-PrePost History Variable # Description 9 Plastic
-  work 10 Damage 11 Element size 12 Temperature 13 Compressive plastic strain 14 Shear plastic strain'
+    position: 60
+    default: none
+    desc: Material angle in degrees for AOPT=0 and 3, may be overridden on the element card, see *ELEMENT_SHELL_BETA.
+remarks: 'If IFLAG = 0 the compressive and shear curves are defined as follows: σcomp(εp, comp, ε̇p, comp),
+  εp,comp = εcomp − σcomp E , ε̇p, comp = ∂εp,comp ∂t where comp is one of the tension (0°,45°,90°), compression
+  (0°,45°,90°), tension and compression thickness or shear components. If IFLAG = 1, the compressive and
+  shear curves are defined as follows: σcomp(λ̇, λ) Wṗ = σeffλ̇ History variables may be post-processed
+  through additional variables. The number of additional variables for solids written to the d3plot and
+  d3thdt databases is input by the optional *DATABASE_EXTENT_BINARY card as variable NEIPH. The relevant
+  additional variables of this material model are tabulated below: LS-PrePost History Variable # Description
+  5 Strain Rate 6 Plastic failure strain 7 Triaxiality 8 Lode parameter LS-PrePost History Variable #
+  Description 9 Plastic work 10 Damage 11 Element size 12 Temperature 13 Compressive plastic strain 14
+  Shear plastic strain'
 related:
 - '*CONSTRAINED_TIED'
 - '*DATABASE_EXTENT_BINARY'
@@ -279,6 +406,7 @@ related:
 - '*DEFINE_COORDI'
 - '*DEFINE_COORDINATE_NODES'
 - '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_CURVE'
+- '*ELEMENT_SHELL_BETA'
 - '*ELEMENT_SOLID_ORTHO'
 - '*PART'
-notes: ''

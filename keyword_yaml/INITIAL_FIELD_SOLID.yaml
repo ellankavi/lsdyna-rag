@@ -1,61 +1,95 @@
 keyword: '*INITIAL_FIELD_SOLID'
 category: INITIAL
-pages:
-- 2564
-- 2565
-purpose: 'This keyword is a simplified version of *INITIAL_STRESS_SOLID which can be used with hyperelastic materials. The
-  keyword is used for history variable input. Data is usually in the form of the eigenvalues of diffusion tensor data. These
-  are expressed in the global coordinate system. NOTE: As of LS-DYNA R5 in all contexts, other than *MAT_TISSUE_DISPERSED,
-  this keyword is deprecated (and disabled). For all other materials this keyword has been superceded by *INITIAL_- STRESS_SOLID.'
+source: pydyna+manual
+purpose: 'This keyword is a simplified version of *INITIAL_STRESS_SOLID which can be used with hyperelastic
+  materials. The keyword is used for history variable input. Data is usually in the form of the eigenvalues
+  of diffusion tensor data. These are expressed in the global coordinate system. NOTE: As of LS-DYNA R5
+  in all contexts, other than *MAT_TISSUE_DISPERSED, this keyword is deprecated (and disabled). For all
+  other materials this keyword has been superceded by *INITIAL_- STRESS_SOLID.'
 cards:
 - card: '1'
   fields:
   - name: EID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Element ID
+    desc: Element ID.
   - name: NINT
     type: I
     width: 10
+    position: 10
     default: none
     desc: Number of integration points (should correspond to the solid element formulation).
   - name: NHISV
     type: I
     width: 10
-    default: '0'
-    desc: Number of field variables. If NHISV exceeds the number of integration point field variables required by the constitutive
-      model, only the number required is output; therefore, if in doubt, set NHISV to a large number.
+    position: 20
+    default: none
+    desc: "Number of field variables. If NHISV exceeds the number of\n\tintegration point field variables
+      required by the constitutive model,\n\tonly the number required is output; therefore, if in doubt,
+      set NHISV to a large number."
 - card: '2'
   fields:
   - name: FLD1
-    type: F
+    type: I
     width: 10
+    position: 0
+    default: none
+    desc: Data for the nth field (history) variable. NOTE that *MAT_TISSUE_DISPERSED only use FLD1 to
+      FLD3 since NHISV = 3.
   - name: FLD2
-    type: F
+    type: I
     width: 10
+    position: 10
+    default: none
+    desc: Data for the nth field (history) variable. NOTE that *MAT_TISSUE_DISPERSED only use FLD1 to
+      FLD3 since NHISV = 3.
   - name: FLD3
-    type: F
+    type: I
     width: 10
+    position: 20
+    default: none
+    desc: Data for the nth field (history) variable. NOTE that *MAT_TISSUE_DISPERSED only use FLD1 to
+      FLD3 since NHISV = 3.
   - name: FLD4
-    type: F
+    type: I
     width: 10
+    position: 30
+    default: none
+    desc: Data for the nth field (history) variable. NOTE that *MAT_TISSUE_DISPERSED only use FLD1 to
+      FLD3 since NHISV = 3.
   - name: FLD5
-    type: F
+    type: I
     width: 10
+    position: 40
+    default: none
+    desc: Data for the nth field (history) variable. NOTE that *MAT_TISSUE_DISPERSED only use FLD1 to
+      FLD3 since NHISV = 3.
   - name: FLD6
-    type: F
+    type: I
     width: 10
+    position: 50
+    default: none
+    desc: Data for the nth field (history) variable. NOTE that *MAT_TISSUE_DISPERSED only use FLD1 to
+      FLD3 since NHISV = 3.
   - name: FLD7
-    type: F
+    type: I
     width: 10
+    position: 60
+    default: none
+    desc: Data for the nth field (history) variable. NOTE that *MAT_TISSUE_DISPERSED only use FLD1 to
+      FLD3 since NHISV = 3.
   - name: FLD8
-    type: F
+    type: I
     width: 10
-remarks: 'Add as many cards as necessary. The keyword input ends at the next keyword ("*") card. For example for two elements
-  it can look as:'
+    position: 70
+    default: none
+    desc: Data for the nth field (history) variable. NOTE that *MAT_TISSUE_DISPERSED only use FLD1 to
+      FLD3 since NHISV = 3.
+remarks: 'Add as many cards as necessary. The keyword input ends at the next keyword ("*") card. For example
+  for two elements it can look as:'
 related:
 - '*INITIAL_STRESS_SOLID'
 - '*MAT_TIS'
 - '*MAT_TISSUE_DISPERSED'
-notes: ''

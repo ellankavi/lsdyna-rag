@@ -1,8 +1,6 @@
 keyword: '*AIRBAG_INTERACTION'
 category: AIRBAG
-pages:
-- 472
-- 473
+source: pydyna+manual
 purpose: To define two connected airbags which vent into each other.
 cards:
 - card: '1'
@@ -10,49 +8,65 @@ cards:
   - name: AB1
     type: I
     width: 10
+    position: 0
     default: none
     desc: First airbag ID, as defined on *AIRBAG card.
   - name: AB2
     type: I
     width: 10
+    position: 10
     default: none
     desc: Second airbag ID, as defined on *AIRBAG card.
   - name: AREA
     type: F
     width: 10
+    position: 20
     default: none
-    desc: 'Orifice area between connected bags. LT.0.0: |AREA| is the load curve ID defining the orifice area as a function
-      of absolute pressure. EQ.0.0: AREA is taken as the surface area of the part ID defined below.'
+    desc: 'Orifice area between connected bags.
+
+      LT.0.0: |AREA| is the load curve ID defining the orifice area as a function of absolute pressure,
+
+      EQ.0.0: AREA is taken as the surface area of the part ID defined below.'
   - name: SF
     type: F
     width: 10
+    position: 30
     default: none
-    desc: 'Shape factor. LT.0.0: |SF| is the load curve ID defining vent orifice coefficient as a function of relative time.'
+    desc: 'Shape factor.
+
+      LT.0.0: |SF| is the load curve ID defining vent orifice coefficient as a function of relative time.'
   - name: PID
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: Optional part ID of the partition between the interacting control volumes. AREA is based on this part ID. If PID
-      is negative, the blockage of the orifice part due to contact is considered,
+    desc: Optional part ID of the partition between the interacting control volumes. AREA is based on
+      this part ID.
+    link: '*PART'
   - name: LCID
     type: I
     width: 10
+    position: 50
     default: '0'
-    desc: Load curve ID defining mass flow rate as a function of pressure difference, see *DEFINE_CURVE. If LCID is defined,
-      AREA, SF and PID are ignored.
+    desc: Load curve ID defining mass flow rate versus pressure difference, see *DEFINE_CURVE. If LCID
+      is defined AREA, SF and PID are ignored.
+    link: '*DEFINE_CURVE'
   - name: IFLOW
     type: I
     width: 10
+    position: 60
     default: '0'
-    desc: 'Flow direction LT.0: One way flow from AB1 to AB2 only. EQ.0: Two way flow between AB1 and AB2. GT.0: One way flow
-      from AB2 to AB1 only.'
-  - name: EXCP
-    type: I
-    width: 10
-    default: '0'
-    desc: Excluding partition part, PID, from bag pressure application. This option applies to
+    desc: 'Flow direction.
+
+      LT.0: One-way flow from AB1 to AB2 only,
+
+      EQ.0: Two-way flow between AB1 and AB2,
+
+      GT.0: One-way flow from AB2 to AB1 only.'
+remarks: ''
 related:
+- '*AIRBAG'
 - '*AIRBAG_HYBRID_JETTING'
 - '*AIRBAG_WANG_NEFSKE_JETTING'
 - '*DEFINE_CURVE'
-notes: ''
+- '*PART'

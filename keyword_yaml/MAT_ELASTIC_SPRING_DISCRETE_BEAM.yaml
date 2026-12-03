@@ -1,77 +1,113 @@
 keyword: '*MAT_ELASTIC_SPRING_DISCRETE_BEAM'
 category: MAT
-pages:
-- 564
-- 565
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
   - name: RO
     type: F
     width: 10
-    desc: Mass density; see also volume in *SECTION_BEAM definition. K Stiffness coefficient.
+    position: 10
+    default: none
+    desc: Mass density, see also volume in *SECTION_BEAM definition.
   - name: K
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Stiffness coefficient.
   - name: F0
     type: F
     width: 10
-    desc: Optional initial force. This option is inactive if this material is referenced in a part referenced by material
-      type *MAT_ELAS- TIC_6DOF_SPRING. D Viscous damping coefficient.
+    position: 30
+    default: none
+    desc: Optional initial force. This option is inactive if this material is referenced in a part referenced
+      by material type *MAT_ELASTIC_6DOF_SPRING.
   - name: D
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Viscous damping coefficient.
   - name: CDF
     type: F
     width: 10
-    desc: 'Compressive displacement at failure. Input as a positive number. After failure, no forces are carried. This option
-      does not apply to zero length springs. EQ.0.0: inactive.'
+    position: 50
+    default: none
+    desc: 'Compressive displacement at failure. Input as a positive number. After failure, no forces are
+      carried. This option does not apply to zero length springs.
+
+      EQ.0.0: inactive.'
   - name: TDF
     type: F
     width: 10
+    position: 60
+    default: none
     desc: Tensile displacement at failure. After failure, no forces are carried.
 - card: '2'
   fields:
   - name: FLCID
-    type: F
+    type: I
     width: 10
-    desc: Load curve ID (see *DEFINE_CURVE) defining force as a function of deflection for nonlinear behavior.
+    position: 0
+    default: none
+    desc: Load curve ID, see *DEFINE_CURVE, defining force versus deflection for nonlinear behavior.
+    link: '*DEFINE_CURVE'
   - name: HLCID
-    type: F
+    type: I
     width: 10
-    desc: Load curve ID (see *DEFINE_CURVE) defining force as a function of relative velocity for nonlinear behavior (optional).
-      If the origin of the curve is at (0,0), the force magnitude is identical for a given magnitude of the relative velocity,
-      that is, only the sign changes.
+    position: 10
+    default: none
+    desc: 'Load curve ID, see *DEFINE_CURVE, defining force versus relative velocity for nonlinear behavior
+      (optional).
+
+      If the origin of the curve is at (0,0) the force magnitude is identical for a given magnitude of
+      the relative velocity, i.e., only the sign changes.'
+    link: '*DEFINE_CURVE'
   - name: C1
     type: F
     width: 10
-    desc: Damping coefficient for nonlinear behavior (optional).
+    position: 20
+    default: none
+    desc: First damping coefficient for nonlinear behavior (optional).
   - name: C2
     type: F
     width: 10
-    desc: Damping coefficient for nonlinear behavior (optional).
+    position: 30
+    default: none
+    desc: Second damping coefficient for nonlinear behavior (optional).
   - name: DLE
     type: F
     width: 10
-    desc: Factor to scale time units. The default is unity.
+    position: 40
+    default: '1.0'
+    desc: 'Factor to scale time units.
+
+      Default is set to unity (1.0).'
   - name: GLCID
     type: I
     width: 10
-    desc: Optional load curve ID (see *DEFINE_CURVE) defining a scale factor as a function of deflection for load curve ID,
-      HLCID. If zero, a scale factor of unity is assumed.
-remarks: 'If the linear spring stiffness is used, the force, F, is given by: F= F0 + KΔL+ DΔL̇ . But if the load curve ID
-  is specified, the force is then given by: F= F0 + Kf(ΔL) {1 + C1 × ΔL̇ + C2 × sgn(ΔL̇)ln [max (1. , ΔL̇ DLE)]} + DΔL̇ +
-  g(ΔL)h(ΔL̇) . In these equations, ΔL is the change in length, that is, ΔL= current length −initial length . The cross-sectional
-  area is defined on the section card for the discrete beam elements; see *SECTION_BEAM. The square root of this area is used
-  as the contact thickness offset if these elements are included in the contact treatment.'
+    position: 50
+    default: none
+    desc: Optional load curve ID, see *DEFINE_CURVE, defining a scale factor versus deflection for load
+      curve ID, HLCID. If zero, a scale factor of unity is assumed.
+    link: '*DEFINE_CURVE'
+remarks: 'If the linear spring stiffness is used, the force, F, is given by: F= F0 + KΔL+ DΔL̇ . But if
+  the load curve ID is specified, the force is then given by: F= F0 + Kf(ΔL) {1 + C1 × ΔL̇ + C2 × sgn(ΔL̇)ln
+  [max (1. , ΔL̇ DLE)]} + DΔL̇ + g(ΔL)h(ΔL̇) . In these equations, ΔL is the change in length, that is,
+  ΔL= current length −initial length . The cross-sectional area is defined on the section card for the
+  discrete beam elements; see *SECTION_BEAM. The square root of this area is used as the contact thickness
+  offset if these elements are included in the contact treatment.'
 related:
 - '*DEFINE_CURVE'
 - '*MAT_ELAS'
+- '*MAT_ELASTIC_6DOF_SPRING'
 - '*PART'
 - '*SECTION_BEAM'
-notes: ''

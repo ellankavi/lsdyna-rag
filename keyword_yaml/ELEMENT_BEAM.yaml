@@ -1,305 +1,313 @@
 keyword: '*ELEMENT_BEAM'
 category: ELEMENT
-pages:
-- 2233
-- 2247
-purpose: Define two node elements including 3D beams, trusses, 2D axisymmetric shells, and 2D plane strain beam elements.
-  The type of the element and its formulation is specified through the part ID (see *PART) and the section ID (see *SECTION_BEAM).
-  Two alternative methods are available for defining the cross sectional property data. The THICKNESS and SECTION options
-  are provided for the user to override the *SECTION_BEAM data which is taken as the default if the THICKNESS or SECTION option
-  is not used. The SECTION option applies only to resultant beams (ELFORM = 2 on *SECTION_BEAM). End release conditions are
-  imposed using constraint equations, and caution must be used with this option as discussed in Remark 2. The SCALAR and SCALR
-  options apply only to material model type 146, *MAT_1D- OF_GENERALIZED_SPRING. The PID option is used by the type 9 spot
-  weld element only and is ignored for all other beam types. When the PID option is active, an additional card is read that
-  gives two part IDs that are tied by the spot weld element. If the PID option is inactive for the type 9 element, the nodal
-  points of the spot weld are located to the two nearest master segments. In either case, *CONTACT_SPOTWELD must be defined
-  with the spot weld beam part as slave and the shell parts (including parts PID1 and PID2) as master. The surface of each
-  segment should project to the other and in the most typical case the node defining the weld, assuming only one node is used,
-  should lie in the middle; however, this is not a requirement. Note that with the spot weld elements only one node is needed
-  to define the weld, and two nodes are optional. The OFFSET option is not available for discrete beam elements. Neither the
-  OFFSET option nor the ORIENTATION option is available for truss elements, spotweld beam elements, or the 2D beam element
-  forms 7 or 8. The ELBOW option is a 3-node beam element with quadratic interpolation that is tailored for the piping industry.
-  It includes 12 degrees of freedom, including 6 ovalization degrees of freedom for describing the ovalization, per node.
-  That is a total of 36 DOFs for each element. An internal pressure can also be given that tries to stiffen the pipe. The
-  pressure, if activated accordingly, can also contribute to the elongation of the pipe. The control node must be given, but
-  it is only used for initially straight elbow elements. For curved elements the curvature center is used as the control node.
-  See *SECTION_BEAM for more information about the physical properties such as pressure and output options.
+source: pydyna+manual
+purpose: Define two node elements including 3D beams, trusses, 2D axisymmetric shells, and 2D plane strain
+  beam elements. The type of the element and its formulation is specified through the part ID (see *PART)
+  and the section ID (see *SECTION_BEAM). Two alternative methods are available for defining the cross
+  sectional property data. The THICKNESS and SECTION options are provided for the user to override the
+  *SECTION_BEAM data which is taken as the default if the THICKNESS or SECTION option is not used. The
+  SECTION option applies only to resultant beams (ELFORM = 2 on *SECTION_BEAM). End release conditions
+  are imposed using constraint equations, and caution must be used with this option as discussed in Remark
+  2. The SCALAR and SCALR options apply only to material model type 146, *MAT_1D- OF_GENERALIZED_SPRING.
+  The PID option is used by the type 9 spot weld element only and is ignored for all other beam types.
+  When the PID option is active, an additional card is read that gives two part IDs that are tied by the
+  spot weld element. If the PID option is inactive for the type 9 element, the nodal points of the spot
+  weld are located to the two nearest master segments. In either case, *CONTACT_SPOTWELD must be defined
+  with the spot weld beam part as slave and the shell parts (including parts PID1 and PID2) as master.
+  The surface of each segment should project to the other and in the most typical case the node defining
+  the weld, assuming only one node is used, should lie in the middle; however, this is not a requirement.
+  Note that with the spot weld elements only one node is needed to define the weld, and two nodes are
+  optional. The OFFSET option is not available for discrete beam elements. Neither the OFFSET option nor
+  the ORIENTATION option is available for truss elements, spotweld beam elements, or the 2D beam element
+  forms 7 or 8. The ELBOW option is a 3-node beam element with quadratic interpolation that is tailored
+  for the piping industry. It includes 12 degrees of freedom, including 6 ovalization degrees of freedom
+  for describing the ovalization, per node. That is a total of 36 DOFs for each element. An internal pressure
+  can also be given that tries to stiffen the pipe. The pressure, if activated accordingly, can also contribute
+  to the elongation of the pipe. The control node must be given, but it is only used for initially straight
+  elbow elements. For curved elements the curvature center is used as the control node. See *SECTION_BEAM
+  for more information about the physical properties such as pressure and output options.
 cards:
 - card: '1'
   fields:
   - name: EID
     type: I
     width: 8
+    position: 0
     default: none
-    desc: Element ID. A unique ID is generally required, that is, EID must be different from the element IDs also defined
-      under *ELEMENT_DISCRETE and *ELEMENT_SEATBELT. If the field BEAM is set to 1 on the keyword input for *DATABASE_BINA-
-      RY_D3PLOT, the null beams used for visualization are not created for the latter two types, and the IDs used for the
-      discrete elements and the seatbelt elements can be identical to those defined here.
+    desc: Element ID. A unique number must be used.
   - name: PID
     type: I
     width: 8
+    position: 8
     default: none
-    desc: Part ID; see *PART.
+    desc: Part ID.
+    link: '*PART'
   - name: N1
     type: I
     width: 8
+    position: 16
     default: none
-    desc: Nodal point (end) 1
+    desc: Nodal point 1.
+    link: '*NODE'
   - name: N2
     type: I
     width: 8
+    position: 24
     default: none
-    desc: Nodal point (end) 2. This node is optional for the spot weld, beam type 9, since if it not defined it will be created
-      automatically and given a non-conflicting nodal point ID. Nodes N1 and N2 are automatically positioned for the spot
-      weld beam element. For the zero length discrete beam elements where one end is attached to ground, set N2 = -N1. For
-      this case, a fully constrained nodal point will be created with a unique ID for node N2.
+    desc: Nodal point 2. This node is optional for the spot weld, beam type 9, since if it not defined
+      it will be created automatically and given a nonconfliciting nodal point ID. Nodes N1 and N2 are
+      automatically positioned for the spot weld beam element.
+    link: '*NODE'
   - name: N3
     type: I
     width: 8
+    position: 32
     default: none
-    desc: Nodal point 3 for orientation. The third node, N3, is optional for beam types 3, 6, 7, and 8; if the cross-section
-      is circular, it is optional for beam types 1 and 9. The third node is used for the
+    desc: Nodal point 3, the third node, N3, is optional for beam type 3,6,7,8,and 9, if the latter, type
+      9, has a non-circular cross section. The third node is used for the discrete beam, type 6, if and
+      only if SCOOR is set to 2.0 in the *SECTION_BEAM input, but even in this case it is optional.
+    link: '*NODE'
   - name: RT1
     type: I
     width: 8
+    position: 40
     default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    desc: 'Release conditions for translations at node N1.
+
+      EQ.0: no translational degrees-of-freedom are released,
+
+      EQ.1: x-translational degree-of-freedom,
+
+      EQ.2: y-translational degree-of-freedom,
+
+      EQ.3: z-translational degree-of-freedom,
+
+      EQ.4: x and y-translational degrees-of-freedom,
+
+      EQ.5: y and z-translational degrees-of-freedom,
+
+      EQ.6: z and x-translational degrees-of-freedom,
+
+      EQ.7: x, y, and z-translational degrees-of-freedom.
+
+      This option does not apply to the spot weld, beam type 9.'
   - name: RR1
     type: I
     width: 8
+    position: 48
     default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    desc: 'Release conditions for rotations at node N1.
+
+      EQ.0: no rotational degrees-of-freedom are released,
+
+      EQ.1: x-rotational degree-of-freedom,
+
+      EQ.2: y-rotational degree-of-freedom,
+
+      EQ.3: z-rotational degree-of-freedom,
+
+      EQ.4: x and y-rotational degrees-of-freedom,
+
+      EQ.5: y and z-rotational degrees-of-freedom,
+
+      EQ.6: z and x-rotational degrees-of-freedom,
+
+      EQ.7: x, y, and z-rotational degrees-of-freedom.
+
+      This option does not apply to the spot weld, beam type 9.'
   - name: RT2
     type: I
     width: 8
+    position: 56
     default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    desc: 'Release conditions for translations at node N2.
+
+      EQ.0: no translational degrees-of-freedom are released,
+
+      EQ.1: x-translational degree-of-freedom,
+
+      EQ.2: y-translational degree-of-freedom,
+
+      EQ.3: z-translational degree-of-freedom,
+
+      EQ.4: x and y-translational degrees-of-freedom,
+
+      EQ.5: y and z-translational degrees-of-freedom,
+
+      EQ.6: z and x-translational degrees-of-freedom,
+
+      EQ.7: x, y, and z-translational degrees-of-freedom.
+
+      This option does not apply to the spot weld, beam type 9.'
   - name: RR2
     type: I
     width: 8
+    position: 64
     default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    - '6'
+    - '7'
+    desc: 'Release conditions for rotations at node N2.
+
+      EQ.0: no rotational degrees-of-freedom are released,
+
+      EQ.1: x-rotational degree-of-freedom,
+
+      EQ.2: y-rotational degree-of-freedom,
+
+      EQ.3: z-rotational degree-of-freedom,
+
+      EQ.4: x and y-rotational degrees-of-freedom,
+
+      EQ.5: y and z-rotational degrees-of-freedom,
+
+      EQ.6: z and x-rotational degrees-of-freedom,
+
+      EQ.7: x, y, and z-rotational degrees-of-freedom.
+
+      This option does not apply to the spot weld, beam type 9.'
   - name: LOCAL
     type: I
     width: 8
+    position: 72
     default: '2'
-    desc: 'Coordinate system option for release conditions: EQ.1: Global coordinate system EQ.2: Local coordinate system (default)
-      Thickness Card. Additional card required for THICKNESS keyword option.'
-- card: '2'
-  fields:
-  - name: PARM1
-    type: F
-    width: 8
-  - name: PARM2
-    type: F
-    width: 8
-  - name: PARM3
-    type: F
-    width: 8
-  - name: PARM4
-    type: F
-    width: 8
-  - name: PARM5
-    type: F
-    width: 8
-- card: '3'
-  fields:
-  - name: STYPE
-    type: A
-    width: 8
-  - name: D1
-    type: F
-    width: 8
-  - name: D2
-    type: F
-    width: 8
-  - name: D3
-    type: F
-    width: 8
-  - name: D4
-    type: F
-    width: 8
-  - name: D5
-    type: F
-    width: 8
-  - name: D6
-    type: F
-    width: 8
-- card: '4'
-  fields:
-  - name: VOL
-    type: F
-    width: 8
-  - name: INER
-    type: F
-    width: 8
-  - name: CID
-    type: F
-    width: 8
-  - name: DOFN1
-    type: F
-    width: 8
-  - name: DOFN2
-    type: F
-    width: 8
-- card: '5'
-  fields:
-  - name: VOL
-    type: F
-    width: 8
-  - name: INER
-    type: F
-    width: 8
-  - name: CID1
-    type: F
-    width: 8
-  - name: CID2
-    type: F
-    width: 8
-  - name: DOFNS
-    type: F
-    width: 8
-- card: '6'
-  fields:
-  - name: PID1
-    type: I
-    width: 8
-  - name: PID2
-    type: I
-    width: 8
-- card: '7'
-  fields:
-  - name: WX1
-    type: F
-    width: 8
-    default: '0.0'
-  - name: WY1
-    type: F
-    width: 8
-    default: '0.0'
-  - name: WZ1
-    type: F
-    width: 8
-    default: '0.0'
-  - name: WX2
-    type: F
-    width: 8
-    default: '0.0'
-  - name: WY2
-    type: F
-    width: 8
-    default: '0.0'
-  - name: WZ2
-    type: F
-    width: 8
-    default: '0.0'
-- card: '8'
-  fields:
-  - name: VX
-    type: F
-    width: 8
-    default: '0.0'
-  - name: VY
-    type: F
-    width: 8
-    default: '0.0'
-  - name: VZ
-    type: F
-    width: 8
-    default: '0.0'
-- card: '9'
-  fields:
-  - name: SN1
-    type: I
-    width: 8
-    default: none
-  - name: SN2
-    type: I
-    width: 8
-    default: none
-- card: '10'
-  fields:
-  - name: MN
-    type: I
-    width: 8
-    default: none
-remarks: '4 4 4 4 4, 5 VARIABLE DESCRIPTION PARM1 Based on beam type: Type.EQ.1: Beam thickness, s-direction at node 1 Type.EQ.2:
-  Area Type.EQ.3: Area Type.EQ.4: Beam thickness, s-direction at node 1 Type.EQ.5: Beam thickness, s-direction at node 1 Type.EQ.6:
-  Volume, see description for VOL below. Type.EQ.7: Beam thickness, s-direction at node 1 Type.EQ.8: Beam thickness, s-direction
-  at node 1 Type.EQ.9: Beam thickness, s-direction at node 1 PARM2 Based on beam type: Type.EQ.1: Beam thickness, s-direction
-  at node 2 Type.EQ.2: Iss Type.EQ.3: Ramp-up time for dynamic relaxation Type.EQ.4: Beam thickness, s-direction at node 2
-  Type.EQ.5: Beam thickness, s-direction at node 2 Type.EQ.6: Inertia, see description for INER below. Type.EQ.7: Beam thickness,
-  s-direction at node 2 Type.EQ.8: Beam thickness, s-direction at node 2 Type.EQ.9: Beam thickness, s-direction at node 2
-  VARIABLE DESCRIPTION PARM3 Based on beam type: Type.EQ.1: Beam thickness, t-direction at node 1 Type.EQ.2: Itt Type.EQ.3:
-  Initial stress for dynamic relaxation Type.EQ.4: Beam thickness, t-direction at node 1 Type.EQ.5: Beam thickness, t-direction
-  at node 1 Type.EQ.6: Local coordinate ID Type.EQ.7: Not used Type.EQ.8: Not used Type.EQ.9: Beam thickness, t-direction
-  at node 1 PARM4 Based on beam type: Type.EQ.1: Beam thickness, t-direction at node 2 Type.EQ.2: Irr Type.EQ.3: Not used
-  Type.EQ.4: Beam thickness, t-direction at node 2 Type.EQ.5: Beam thickness, t-direction at node 2 Type.EQ.6: Area Type.EQ.7:
-  Not used Type.EQ.8: Not used Type.EQ.9: Beam thickness, t-direction at node 2 PARM5 Based on beam type: Type.EQ.1: Not used
-  Type.EQ.2: Shear area Type.EQ.3: Not used Type.EQ.4: Not used Type.EQ.5: Not used Type.EQ.6: Offset Type.EQ.7: Not used
-  Type.EQ.8: Not used Type.EQ.9: Print flag to SWFORC file. The default is taken VARIABLE DESCRIPTION from the SECTION_BEAM
-  input. To override set PARM5 to 1.0 to suppress printing, and to 2.0 to print. Section Card. Additional card required for
-  SECTION keyword option. Card 3 1 2 3 4 5 6 7 8 Variable STYPE D1 D2 D3 D4 D5 D6 Type A F F F F F F VARIABLE DESCRIPTION
-  STYPE Section type (A format) of resultant beam, see Figure 37-1: EQ.SECTION_01: I-Shape EQ.SECTION_02: Channel EQ.SECTION_03:
-  L-Shape EQ.SECTION_04: T-Shape EQ.SECTION_05: Tubular box EQ.SECTION_06: Z-Shape EQ.SECTION_07: Trapezoidal EQ.SECTION_08:
-  Circular EQ.SECTION_09: Tubular EQ.SECTION_10: I-Shape 2 EQ.SECTION_11: Solid box EQ.SECTION_12: Cross EQ.SECTION_13: H-Shape
-  EQ.SECTION_14: T-Shape 2 EQ.SECTION_15: I-Shape 3 EQ.SECTION_16: Channel 2 EQ.SECTION_17: Channel 3 EQ.SECTION_18: T-Shape
-  3 EQ.SECTION_19: Box-Shape 2 EQ.SECTION_20: Hexagon EQ.SECTION_21: Hat-Shape EQ.SECTION_22: Hat-Shape 2 D1-D6 Input parameters
-  for section option using STYPE above. Scalar card. Additional card for SCALAR keyword option. Card 4 1 2 3 4 5 6 7 8 9 10
-  Variable VOL INER CID DOFN1 DOFN2 Type F F F F F VARIABLE DESCRIPTION VOL Volume of discrete beam and scalar (MAT_146) beam.
-  If the mass density of the material model for the discrete beam is set to unity, the magnitude of the lumped mass can be
-  defined here instead. This lumped mass is partitioned to the two nodes of the beam element. The translational time step
-  size for the type 6 beam is dependent on the volume, mass density, and the translational stiffness values, so it is important
-  to define this parameter. Defining the volume is also essential for mass scaling if the type 6 beam controls the time step
-  size. INER Mass moment of inertia for the six degree of freedom discrete beam and scalar (MAT_146) beam. This lumped inertia
-  is partitioned to the two nodes of the beam element. The rotational time step size for the type 6 beam is dependent on the
-  lumped inertia and the rotational stiffness values, so it is important to define this parameter if the rotational springs
-  are active. Defining the rotational inertia is also essential for mass scaling if the type 6 beam rotational stiffness controls
-  the time step size. CID Coordinate system ID for orientation, material type 146; see *DEFINE_COORDINATE_SYSTEM. If CID =
-  0, a default coordinate system is defined in the global system. DOFN1 Active degree-of-freedom at node 1, a number between
-  1 to 6 where 1, 2, and 3 are the x, y, and z-translations and 4, 5, and 6 are the x, y, and z-rotations. This degree-of-freedom
-  acts in the local system given by CID above. This input applies to material model type 146. DOFN2 Active degree-of-freedom
-  at node 2, a number between 1 to 6 as described in DOF1 above. This degree-of-freedom acts in the local system given by
-  CID above. This input applies to material model type 146. Scalar Card (alternative). Additional card for SCALR keyword option.
-  Card 5 1 2 3 4 5 6 7 8 9 10 Variable VOL INER CID1 CID2 DOFNS Type F F F F F VARIABLE DESCRIPTION VOL Volume of discrete
-  beam and scalar (MAT_146) beam. If the mass density of the material model for the discrete beam is set to unity, the magnitude
-  of the lumped mass can be defined here instead. This lumped mass is partitioned to the two nodes of the beam element. The
-  translational time step size for the type 6 beam is dependent on the volume, mass density, and the translational stiffness
-  values, so it is important to define this parameter. Defining the volume is also essential for mass scaling if the type
-  6 beam controls the time step size. INER Mass moment of inertia for the six degree of freedom discrete beam and scalar (MAT_146)
-  beam. This lumped inertia is partitioned to the two nodes of the beam element. The rotational time step size for the type
-  6 beam is dependent on the lumped inertia and the rotational stiffness values, so it is important to define this parameter
-  if the rotational springs are active. Defining the rotational inertia is also essential for mass scaling if the type 6 beam
-  rotational stiffness controls the time step size. CID1 Coordinate system ID at node 1 for orientation for material type
-  146; see *DEFINE_COORDINATE_SYSTEM. If CID1 = 0, a default coordinate system is defined in the global system. CID2 Coordinate
-  system ID at node 2 for orientation for material type 146; see *DEFINE_COORDINATE_SYSTEM. If CID2 = 0, a default coordinate
-  system is defined in the global system. DOFNS Active degrees-of-freedom at node 1 and node 2. A two-digit number, the first
-  for node 1 and the second for node 2, between 11 and 66 is expected where 1, 2, and 3 are the x, y, and ztranslations and
-  4, 5, and 6 are the x, y, and z-rotations. These degrees-of-freedom acts in the local system given by CID1 and CID2 above.
-  This input applies to material model type 146. For example, if DOFNS = 12, node 1 has an x-translation and node 2 has a
-  y-translation. Spot Weld Part Card. Additional card for PID keyword option. Card 6 1 2 3 4 5 6 7 8 9 10 Variable PID1 PID2
-  Type I I VARIABLE DESCRIPTION PID1 Optional part ID for spot weld element type 9 PID2 Optional part ID for spot weld element
-  type 9 Offset Card. Additional card for OFFSET keyword option. Card 7 1 2 3 4 5 6 7 8 Variable WX1 WY1 WZ1 WX2 WY2 WZ2 Type
-  F F F F F F Default 0.0 0.0 0.0 0.0 0.0 0.0 VARIABLE DESCRIPTION WX1 - WZ1 Offset vector at nodal point N1. See Remark 7.
-  WX2 - WZ2 Offset vector at nodal point N2. See Remark 7. Orientation Card. Additional card for ORIENTATION keyword option.
-  Card 8 1 2 3 4 5 6 7 8 Variable VX VY VZ Type F F F Default 0.0 0.0 0.0 VARIABLE DESCRIPTION VX, VY, VZ Coordinates of an
-  orientation vector relative to node N1. In this case, the orientation vector points to a virtual third node, so the field
-  N3 should be left undefined. Warpage Card. Additional card for WARPAGE keyword option. Card 9 1 2 3 4 5 6 7 8 Variable SN1
-  SN2 Type I I Default none none n1 n2 n3 The third node, i.e. the reference node, must be unique to each beam element if
-  the coordinate update option is used, see *CONTROL_OUTPUT. t s r Figure 18-1. LS-DYNA beam elements. Node n3 determines
-  the initial orientation of the cross section. VARIABLE DESCRIPTION SN1 Scalar nodal point (end) 1. This node is required.
-  SN2 Scalar nodal point (end) 2. This node is required. Elbow Card. Additional card for ELBOW keyword option. Card 10 1 2
-  3 4 5 6 7 8 Variable MN Type I Default none VARIABLE DESCRIPTION MN Middle node for the ELBOW element. See Remark 8. Remarks:
-  1. Beam Orientation. A plane through N1, N2, and N3 defines the orientation of the principal r-s plane of the beam; see
-  Figure 18-1. 2. Release Conditions. The option to specify release conditions applies to all three-dimensional beam elements.
-  The released degrees-of-freedom can be either global, or local relative to the local beam coordinate system as shown in
-  Figure 18-1. A local coordinate system is stored for each node of the beam element and the orientation of the local coordinate
-  systems rotates with the node. To properly track the response, the nodal points with a released resultant are automatically
-  replaced with new nodes to accommodate the added degrees-of-freedom. Then constraint equations are used to join the nodal
-  points together with the proper release conditions imposed. Nodal points which belong to beam elements that have release
-  conditions applied cannot be subjected to other constraints, such as applied displacement/velocity/acceleration boundary
-  conditions, nodal rigid bodies, nodal constraint sets, or any of the constraint type contact definitions. Force type loading
-  conditions and penalty based contact algorithms may be used with this option. Please note that specification of translational
-  release conditions may lead to nonphysical constraints, but this should not be a problem if the displacements are infinitesimal.
-  3. Beam Properties. If the THICKNESS option is not used, or if THICKNESS is used but essential PARMx values are not provided,
-  beam properties are taken from *SECTION_BEAM. 4. Discrete Beam Elements. In the case of the THICKNESS option for type 6,
-  discrete beam elements, PARM1 through PARM5 replace the first five fields on'
+    options:
+    - '2'
+    - '1'
+    desc: 'Coordinate system
+
+      EQ.1-global system
+
+      EQ.2-Local system (default).'
+remarks: '4 4 4 4 4, 5 VARIABLE DESCRIPTION PARM1 Based on beam type: Type.EQ.1: Beam thickness, s-direction
+  at node 1 Type.EQ.2: Area Type.EQ.3: Area Type.EQ.4: Beam thickness, s-direction at node 1 Type.EQ.5:
+  Beam thickness, s-direction at node 1 Type.EQ.6: Volume, see description for VOL below. Type.EQ.7: Beam
+  thickness, s-direction at node 1 Type.EQ.8: Beam thickness, s-direction at node 1 Type.EQ.9: Beam thickness,
+  s-direction at node 1 PARM2 Based on beam type: Type.EQ.1: Beam thickness, s-direction at node 2 Type.EQ.2:
+  Iss Type.EQ.3: Ramp-up time for dynamic relaxation Type.EQ.4: Beam thickness, s-direction at node 2
+  Type.EQ.5: Beam thickness, s-direction at node 2 Type.EQ.6: Inertia, see description for INER below.
+  Type.EQ.7: Beam thickness, s-direction at node 2 Type.EQ.8: Beam thickness, s-direction at node 2 Type.EQ.9:
+  Beam thickness, s-direction at node 2 VARIABLE DESCRIPTION PARM3 Based on beam type: Type.EQ.1: Beam
+  thickness, t-direction at node 1 Type.EQ.2: Itt Type.EQ.3: Initial stress for dynamic relaxation Type.EQ.4:
+  Beam thickness, t-direction at node 1 Type.EQ.5: Beam thickness, t-direction at node 1 Type.EQ.6: Local
+  coordinate ID Type.EQ.7: Not used Type.EQ.8: Not used Type.EQ.9: Beam thickness, t-direction at node
+  1 PARM4 Based on beam type: Type.EQ.1: Beam thickness, t-direction at node 2 Type.EQ.2: Irr Type.EQ.3:
+  Not used Type.EQ.4: Beam thickness, t-direction at node 2 Type.EQ.5: Beam thickness, t-direction at
+  node 2 Type.EQ.6: Area Type.EQ.7: Not used Type.EQ.8: Not used Type.EQ.9: Beam thickness, t-direction
+  at node 2 PARM5 Based on beam type: Type.EQ.1: Not used Type.EQ.2: Shear area Type.EQ.3: Not used Type.EQ.4:
+  Not used Type.EQ.5: Not used Type.EQ.6: Offset Type.EQ.7: Not used Type.EQ.8: Not used Type.EQ.9: Print
+  flag to SWFORC file. The default is taken VARIABLE DESCRIPTION from the SECTION_BEAM input. To override
+  set PARM5 to 1.0 to suppress printing, and to 2.0 to print. Section Card. Additional card required for
+  SECTION keyword option. Card 3 1 2 3 4 5 6 7 8 Variable STYPE D1 D2 D3 D4 D5 D6 Type A F F F F F F VARIABLE
+  DESCRIPTION STYPE Section type (A format) of resultant beam, see Figure 37-1: EQ.SECTION_01: I-Shape
+  EQ.SECTION_02: Channel EQ.SECTION_03: L-Shape EQ.SECTION_04: T-Shape EQ.SECTION_05: Tubular box EQ.SECTION_06:
+  Z-Shape EQ.SECTION_07: Trapezoidal EQ.SECTION_08: Circular EQ.SECTION_09: Tubular EQ.SECTION_10: I-Shape
+  2 EQ.SECTION_11: Solid box EQ.SECTION_12: Cross EQ.SECTION_13: H-Shape EQ.SECTION_14: T-Shape 2 EQ.SECTION_15:
+  I-Shape 3 EQ.SECTION_16: Channel 2 EQ.SECTION_17: Channel 3 EQ.SECTION_18: T-Shape 3 EQ.SECTION_19:
+  Box-Shape 2 EQ.SECTION_20: Hexagon EQ.SECTION_21: Hat-Shape EQ.SECTION_22: Hat-Shape 2 D1-D6 Input parameters
+  for section option using STYPE above. Scalar card. Additional card for SCALAR keyword option. Card 4
+  1 2 3 4 5 6 7 8 9 10 Variable VOL INER CID DOFN1 DOFN2 Type F F F F F VARIABLE DESCRIPTION VOL Volume
+  of discrete beam and scalar (MAT_146) beam. If the mass density of the material model for the discrete
+  beam is set to unity, the magnitude of the lumped mass can be defined here instead. This lumped mass
+  is partitioned to the two nodes of the beam element. The translational time step size for the type 6
+  beam is dependent on the volume, mass density, and the translational stiffness values, so it is important
+  to define this parameter. Defining the volume is also essential for mass scaling if the type 6 beam
+  controls the time step size. INER Mass moment of inertia for the six degree of freedom discrete beam
+  and scalar (MAT_146) beam. This lumped inertia is partitioned to the two nodes of the beam element.
+  The rotational time step size for the type 6 beam is dependent on the lumped inertia and the rotational
+  stiffness values, so it is important to define this parameter if the rotational springs are active.
+  Defining the rotational inertia is also essential for mass scaling if the type 6 beam rotational stiffness
+  controls the time step size. CID Coordinate system ID for orientation, material type 146; see *DEFINE_COORDINATE_SYSTEM.
+  If CID = 0, a default coordinate system is defined in the global system. DOFN1 Active degree-of-freedom
+  at node 1, a number between 1 to 6 where 1, 2, and 3 are the x, y, and z-translations and 4, 5, and
+  6 are the x, y, and z-rotations. This degree-of-freedom acts in the local system given by CID above.
+  This input applies to material model type 146. DOFN2 Active degree-of-freedom at node 2, a number between
+  1 to 6 as described in DOF1 above. This degree-of-freedom acts in the local system given by CID above.
+  This input applies to material model type 146. Scalar Card (alternative). Additional card for SCALR
+  keyword option. Card 5 1 2 3 4 5 6 7 8 9 10 Variable VOL INER CID1 CID2 DOFNS Type F F F F F VARIABLE
+  DESCRIPTION VOL Volume of discrete beam and scalar (MAT_146) beam. If the mass density of the material
+  model for the discrete beam is set to unity, the magnitude of the lumped mass can be defined here instead.
+  This lumped mass is partitioned to the two nodes of the beam element. The translational time step size
+  for the type 6 beam is dependent on the volume, mass density, and the translational stiffness values,
+  so it is important to define this parameter. Defining the volume is also essential for mass scaling
+  if the type 6 beam controls the time step size. INER Mass moment of inertia for the six degree of freedom
+  discrete beam and scalar (MAT_146) beam. This lumped inertia is partitioned to the two nodes of the
+  beam element. The rotational time step size for the type 6 beam is dependent on the lumped inertia and
+  the rotational stiffness values, so it is important to define this parameter if the rotational springs
+  are active. Defining the rotational inertia is also essential for mass scaling if the type 6 beam rotational
+  stiffness controls the time step size. CID1 Coordinate system ID at node 1 for orientation for material
+  type 146; see *DEFINE_COORDINATE_SYSTEM. If CID1 = 0, a default coordinate system is defined in the
+  global system. CID2 Coordinate system ID at node 2 for orientation for material type 146; see *DEFINE_COORDINATE_SYSTEM.
+  If CID2 = 0, a default coordinate system is defined in the global system. DOFNS Active degrees-of-freedom
+  at node 1 and node 2. A two-digit number, the first for node 1 and the second for node 2, between 11
+  and 66 is expected where 1, 2, and 3 are the x, y, and ztranslations and 4, 5, and 6 are the x, y, and
+  z-rotations. These degrees-of-freedom acts in the local system given by CID1 and CID2 above. This input
+  applies to material model type 146. For example, if DOFNS = 12, node 1 has an x-translation and node
+  2 has a y-translation. Spot Weld Part Card. Additional card for PID keyword option. Card 6 1 2 3 4 5
+  6 7 8 9 10 Variable PID1 PID2 Type I I VARIABLE DESCRIPTION PID1 Optional part ID for spot weld element
+  type 9 PID2 Optional part ID for spot weld element type 9 Offset Card. Additional card for OFFSET keyword
+  option. Card 7 1 2 3 4 5 6 7 8 Variable WX1 WY1 WZ1 WX2 WY2 WZ2 Type F F F F F F Default 0.0 0.0 0.0
+  0.0 0.0 0.0 VARIABLE DESCRIPTION WX1 - WZ1 Offset vector at nodal point N1. See Remark 7. WX2 - WZ2
+  Offset vector at nodal point N2. See Remark 7. Orientation Card. Additional card for ORIENTATION keyword
+  option. Card 8 1 2 3 4 5 6 7 8 Variable VX VY VZ Type F F F Default 0.0 0.0 0.0 VARIABLE DESCRIPTION
+  VX, VY, VZ Coordinates of an orientation vector relative to node N1. In this case, the orientation vector
+  points to a virtual third node, so the field N3 should be left undefined. Warpage Card. Additional card
+  for WARPAGE keyword option. Card 9 1 2 3 4 5 6 7 8 Variable SN1 SN2 Type I I Default none none n1 n2
+  n3 The third node, i.e. the reference node, must be unique to each beam element if the coordinate update
+  option is used, see *CONTROL_OUTPUT. t s r Figure 18-1. LS-DYNA beam elements. Node n3 determines the
+  initial orientation of the cross section. VARIABLE DESCRIPTION SN1 Scalar nodal point (end) 1. This
+  node is required. SN2 Scalar nodal point (end) 2. This node is required. Elbow Card. Additional card
+  for ELBOW keyword option. Card 10 1 2 3 4 5 6 7 8 Variable MN Type I Default none VARIABLE DESCRIPTION
+  MN Middle node for the ELBOW element. See Remark 8. Remarks: 1. Beam Orientation. A plane through N1,
+  N2, and N3 defines the orientation of the principal r-s plane of the beam; see Figure 18-1. 2. Release
+  Conditions. The option to specify release conditions applies to all three-dimensional beam elements.
+  The released degrees-of-freedom can be either global, or local relative to the local beam coordinate
+  system as shown in Figure 18-1. A local coordinate system is stored for each node of the beam element
+  and the orientation of the local coordinate systems rotates with the node. To properly track the response,
+  the nodal points with a released resultant are automatically replaced with new nodes to accommodate
+  the added degrees-of-freedom. Then constraint equations are used to join the nodal points together with
+  the proper release conditions imposed. Nodal points which belong to beam elements that have release
+  conditions applied cannot be subjected to other constraints, such as applied displacement/velocity/acceleration
+  boundary conditions, nodal rigid bodies, nodal constraint sets, or any of the constraint type contact
+  definitions. Force type loading conditions and penalty based contact algorithms may be used with this
+  option. Please note that specification of translational release conditions may lead to nonphysical constraints,
+  but this should not be a problem if the displacements are infinitesimal. 3. Beam Properties. If the
+  THICKNESS option is not used, or if THICKNESS is used but essential PARMx values are not provided, beam
+  properties are taken from *SECTION_BEAM. 4. Discrete Beam Elements. In the case of the THICKNESS option
+  for type 6, discrete beam elements, PARM1 through PARM5 replace the first five fields on'
 related:
 - '*CONTACT_SPOTWELD'
 - '*CONTROL_OUTPUT'
@@ -315,6 +323,6 @@ related:
 - '*MAT_PIECEWISE_LINEAR_PLASTICITY'
 - '*MAT_PLASTIC_KINEMATIC'
 - '*MAT_VISCOELASTIC'
+- '*NODE'
 - '*PART'
 - '*SECTION_BEAM'
-notes: ''

@@ -1,82 +1,106 @@
 keyword: '*SECTION_POINT_SOURCE'
 category: SECTION
-pages:
-- 3092
-- 3094
-purpose: This command provides the inlet boundary condition for single gas in flow (inflation potential) using a set of point
-  source(s). It also provides the inflator orifice geometry information. It requires 3 curves defining the inlet condition
-  for the inflator gas coming into the tank or an airbag as input (T̅̅̅gas corrected(t), vr(t), and vel(t)). Please see also
-  the *ALE_TANK_TEST card for additional information.
+source: pydyna+manual
+purpose: This command provides the inlet boundary condition for single gas in flow (inflation potential)
+  using a set of point source(s). It also provides the inflator orifice geometry information. It requires
+  3 curves defining the inlet condition for the inflator gas coming into the tank or an airbag as input
+  (T̅̅̅gas corrected(t), vr(t), and vel(t)). Please see also the *ALE_TANK_TEST card for additional information.
 cards:
 - card: '1'
   fields:
   - name: SECID
-    type: I/A
+    type: I
     width: 10
-    default: '0'
-    desc: Section ID. A unique number or label must be specified.
+    position: 0
+    default: none
+    desc: Section ID. SECID is referenced on the *PART card and must be unique.
   - name: LCIDT
     type: I
     width: 10
-    default: '0'
-    desc: Temperature load curve ID
-  - name: LCIDVR
+    position: 10
+    default: none
+    desc: Temperature load curve ID.
+    link: '*DEFINE_CURVE'
+  - name: LCIDVOLR
     type: I
     width: 10
-    default: '0'
-    desc: Relative volume load curve ID
+    position: 20
+    default: none
+    desc: Relative volume load curve ID.
+    link: '*DEFINE_CURVE'
   - name: LCIDVEL
     type: I
     width: 10
-    default: '0'
-    desc: Inlet flow velocity load curve ID
-  - name: NIDLC1
+    position: 30
+    default: none
+    desc: Inlet flow velocity load curve ID.
+    link: '*DEFINE_CURVE'
+  - name: NLC001
     type: I
     width: 10
-    default: '0'
-    desc: The 1st node ID defining a local coordinate (See Remark 2).
-  - name: NIDLC2
+    position: 40
+    default: none
+    desc: Node ID defining a local coordinate system. If defined, the vectors defining the inlet flow
+      direction follow the rotation of this system.
+    link: '*NODE'
+  - name: NLC002
     type: I
     width: 10
-    default: '0'
-    desc: The 2nd node ID defining a local coordinate (See Remark 2).
-  - name: NIDLC3
+    position: 50
+    default: none
+    desc: Node ID defining a local coordinate system. If defined, the vectors defining the inlet flow
+      direction follow the rotation of this system.
+    link: '*NODE'
+  - name: NLC003
     type: I
     width: 10
-    default: '0'
-    desc: The 3rd node ID defining a local coordinate (See Remark 2).
+    position: 60
+    default: none
+    desc: Node ID defining a local coordinate system. If defined, the vectors defining the inlet flow
+      direction follow the rotation of this system.
+    link: '*NODE'
 - card: '2'
   fields:
   - name: NODEID
     type: I
     width: 10
-    default: '0'
-    desc: The node ID(s) defining the point source(s).
+    position: 0
+    default: none
+    desc: Node ID defining the location of the point source.
+    link: '*NODE'
   - name: VECID
     type: I
     width: 10
-    default: '0'
-    desc: The vector ID defining the direction of flow at each point source.
-  - name: ORIFA
+    position: 10
+    default: none
+    desc: Vector ID defining the inlet flow direction in a local coordinate system defined by NID1-NID3.  If
+      NID1-NID3 are not defined, the vector is assumed to be defined in the global coordinate system.
+    link: '*DEFINE_VECTOR'
+  - name: ORIFAREA
     type: F
     width: 10
-    default: '0.0'
-    desc: The orifice area at each point source.
-remarks: '1. Airbag Inflator Tank Test. In an airbag inflator tank test, the tank pressure data is measured. This pressure
-  is used to derive ṁ(t) and the estimated T̅̅̅gas(t), usually using a lumped-parameter method, a system of conservation equations
-  and EOS. Subsequently ṁ(t) and T̅̅̅gas(t) (stagnation temperature) are used as input to obtain T̅̅̅gas_corrected(t) (static
-  temperature), vr(t), and vel(t). These 3 curves are then used to describe inflator gas inlet condition (see *ALE_- TANK_TEST
-  for more information). 2. Local Coordinate System. In a car crash model, the inflator housing may get displaced during the
-  impact. The 3 node IDs defines the local reference coordinate system to which the point sources are attached. These 3 reference
-  nodes may be located on a rigid body which can translate and rotate as the inflator moves during the impact. This allows
-  for the point sources to move in time. These reference nodes may be used as the point sources themselves. 3. ALE Tank Test
-  Keyword. If the *ALE_TANK_TEST card is present, please see the Remarks under that card. Example: Consider a tank test model
-  which consists of the inflator gas (PID 1) and the air inside the tank (PID 2). The 3 load curves define the thermodynamic
-  and kinetic condition of the incoming gas. The nodes define the center of the orifice, and the vector the direction of flow
-  at each orifice. $...|....1....|....2....|....3....|....4....|....5....|....6....|....7....|...8'
+    position: 20
+    default: none
+    desc: Point source orifice area
+remarks: '1. Airbag Inflator Tank Test. In an airbag inflator tank test, the tank pressure data is measured.
+  This pressure is used to derive ṁ(t) and the estimated T̅̅̅gas(t), usually using a lumped-parameter
+  method, a system of conservation equations and EOS. Subsequently ṁ(t) and T̅̅̅gas(t) (stagnation temperature)
+  are used as input to obtain T̅̅̅gas_corrected(t) (static temperature), vr(t), and vel(t). These 3 curves
+  are then used to describe inflator gas inlet condition (see *ALE_- TANK_TEST for more information).
+  2. Local Coordinate System. In a car crash model, the inflator housing may get displaced during the
+  impact. The 3 node IDs defines the local reference coordinate system to which the point sources are
+  attached. These 3 reference nodes may be located on a rigid body which can translate and rotate as the
+  inflator moves during the impact. This allows for the point sources to move in time. These reference
+  nodes may be used as the point sources themselves. 3. ALE Tank Test Keyword. If the *ALE_TANK_TEST card
+  is present, please see the Remarks under that card. Example: Consider a tank test model which consists
+  of the inflator gas (PID 1) and the air inside the tank (PID 2). The 3 load curves define the thermodynamic
+  and kinetic condition of the incoming gas. The nodes define the center of the orifice, and the vector
+  the direction of flow at each orifice. $...|....1....|....2....|....3....|....4....|....5....|....6....|....7....|...8'
 related:
 - '*ALE_MULTI'
 - '*ALE_TANK_TEST'
+- '*DEFINE_CURVE'
+- '*DEFINE_VECTOR'
+- '*NODE'
 - '*PART'
 - '*SECTION_SOLID'
-notes: ''

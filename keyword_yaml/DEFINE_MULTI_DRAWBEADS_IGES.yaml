@@ -1,58 +1,69 @@
 keyword: '*DEFINE_MULTI_DRAWBEADS_IGES'
 category: DEFINE
-pages:
-- 2105
-- 2106
-purpose: Simplify the definition and creation of draw beads, which previously required the use of many keywords.
+source: pydyna+manual
+purpose: Simplify the definition and creation of draw beads, which previously required the use of many
+  keywords.
 cards:
 - card: '1'
   fields:
   - name: FILENAME
-    type: A80
-    width: 10
+    type: A
+    width: 80
+    position: 0
     default: none
     desc: IGES file that has the draw bead curve segment definitions
 - card: '2'
-  repeat: true
   fields:
   - name: DBID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: Draw bead set ID, which may consist of many draw bead segments.
+    desc: Draw bead set ID, which may consists many draw bead segments.
   - name: VID
     type: I
     width: 10
+    position: 10
     default: none
-    desc: Vector ID, as defined by *DEFINE_VECTOR. This vector is used to project the supplied curves to the rigid tool, defined
-      by PID.
+    desc: "Vector ID, as defined by *DEFINE_VECTOR. This vector is used to\n\tproject the supplied curves
+      to the rigid tool, defined by variable PID."
+    link: '*DEFINE_VECTOR'
   - name: PID
     type: I
     width: 10
-    default: '1'
-    desc: Part ID of a rigid tool to which the curves are projected and attached.
+    position: 20
+    default: none
+    desc: Part ID of the rigid tool to which the curves are projected and attached.
+    link: '*PART'
   - name: BLKID
     type: I
     width: 10
-    default: '1'
-    desc: Part ID of the sheet blank with which created draw beads will contact.
+    position: 30
+    default: none
+    desc: Part set ID of the blank.
+    link: '*SET_PART'
   - name: NCUR
     type: I
     width: 10
+    position: 40
     default: none
-    desc: Number of draw bead curve segments (in the IGES file defined by FILENAME) to be defined.
+    desc: Number of draw bead curve segments (in the IGES file) to be defined.
 - card: '3'
   fields:
   - name: CRVID
     type: I
     width: 10
+    position: 0
     default: none
+    desc: IGES curve ID for each segment.
   - name: BFORCE
     type: F
     width: 10
+    position: 10
     default: '0.0'
-    desc: 'Draw bead force for each segment. Revision information: This feature is available in LS-DYNA R5 Revision 62840
-      and later releases.'
+    desc: Draw bead force for each segment.
+remarks: ''
 related:
 - '*DEFINE_VECTOR'
-notes: ''
+- '*PART'
+- '*SET_PART'

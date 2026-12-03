@@ -1,284 +1,163 @@
 keyword: '*CHANGE_VELOCITY_GENERATION'
-category: Restart Input Data
-pages:
-- 3292
-- 3303
+category: CHANGE
+source: pydyna+manual
 purpose: Change solution options.
 cards:
 - card: '1'
   fields:
-  - name: NID
+  - name: NSID/PID
     type: I
     width: 10
-    desc: Nodal point ID, see also *NODE.
-  - name: BCC
+    position: 0
+    default: none
+    desc: 'Node set ID or part set ID.
+
+      EQ.0: STYP is ignored and all velocities are set.'
+  - name: STYP
     type: I
     width: 10
-    desc: 'New translational boundary condition code: EQ.1: Constrained x displacement, EQ.2: Constrained y displacement,
-      EQ.3: Constrained z displacement, EQ.4: Constrained x and y displacements, EQ.5: Constrained y and z displacements,
-      EQ.6: Constrained z and x displacements, EQ.7: Constrained x, y, and z displacements.'
-- card: '1'
-  fields:
-  - name: ID1
-    type: I
-    width: 10
-  - name: ID2
-    type: I
-    width: 10
-  - name: ID3
-    type: I
-    width: 10
-  - name: ID4
-    type: I
-    width: 10
-  - name: ID5
-    type: I
-    width: 10
-  - name: ID6
-    type: I
-    width: 10
-  - name: ID7
-    type: I
-    width: 10
-  - name: ID8
-    type: I
-    width: 10
-- card: '1'
-  fields:
-  - name: LCID
-    type: I
-    width: 10
-- card: '1'
-  fields:
-  - name: IASCII
-    type: I
-    width: 10
-- card: '1'
-  fields:
-  - name: PID
-    type: I
-    width: 10
-  - name: TC
-    type: I
-    width: 10
-  - name: RC
-    type: I
-    width: 10
-- card: '1'
-  fields:
-  - name: ID
-    type: I
-    width: 10
-  - name: PID
-    type: I
-    width: 10
-  - name: TM
+    position: 10
+    default: '1'
+    options:
+    - '1'
+    - '2'
+    - '3'
+    desc: 'Set type:
+
+      EQ.1: part set ID, see *SET_PART,
+
+      EQ.2: part ID, see *PART,
+
+      EQ.3: nodal set ID, see *SET_NODE.'
+  - name: OMEGA
     type: F
     width: 10
-- card: '2'
-  fields:
-  - name: IXX
-    type: F
-    width: 10
-  - name: IXY
-    type: F
-    width: 10
-  - name: IXZ
-    type: F
-    width: 10
-  - name: IYY
-    type: F
-    width: 10
-  - name: IYZ
-    type: F
-    width: 10
-  - name: IZZ
-    type: F
-    width: 10
-- card: '1'
-  fields:
-  - name: PID
-    type: I
-    width: 10
-    default: required
-  - name: LCMAX
-    type: I
-    width: 10
-    default: '0'
-  - name: LCMIN
-    type: I
-    width: 10
-    default: '0'
-  - name: PSIDMX
-    type: I
-    width: 10
-    default: '0'
-  - name: PSIDMN
-    type: I
-    width: 10
-    default: '0'
-  - name: LCVMNX
-    type: I
-    width: 10
-    default: '0'
-  - name: DIR
-    type: I
-    width: 10
-    default: required
-  - name: VID
-    type: I
-    width: 10
-    default: '0'
-- card: '2'
-  fields:
-  - name: BIRTH
-    type: F
-    width: 10
+    position: 20
     default: '0.0'
-  - name: DEATH
+    desc: Angular velocity about rotational axis.
+  - name: VX
     type: F
     width: 10
-    default: '1028'
-- card: '1'
-  fields:
-  - name: IKEDIT
+    position: 30
+    default: '0.0'
+    desc: Initial translational velocity in global x-direction.
+  - name: VY
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: Initial translational velocity in global y-direction.
+  - name: VZ
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: Initial translational velocity in global z-direction.
+  - name: IVATN
     type: I
     width: 10
-- card: '1'
-  fields:
-  - name: TS
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'EQ.0:  slaved parts are ignored.
+
+      EQ.1:  slaved parts and slaved nodes of the master parts will be assigned initial velocities like
+      the master part.'
+  - name: ICID
     type: I
     width: 10
-  - name: DT
-    type: F
-    width: 10
-  - name: TMIN
-    type: F
-    width: 10
-  - name: TMAX
-    type: F
-    width: 10
-  - name: DTEMP
-    type: F
-    width: 10
-  - name: TSCP
-    type: F
-    width: 10
+    position: 70
+    default: none
+    desc: 'Local coordinate system ID. The specified translational velocities (VX, VY, VZ) and the direction
+      cosines of the rotation axis (NX, NY, NZ) are in the global system if ICID=0 and are in the local
+      system if ICID is defined. Therefore, if ICID is defined, *INCLUDE_TRANSFORM does not transform
+      (VX, VY, VZ) and (NX, NY, NZ). '
+    link: '*DEFINE_COORDINATE_SYSTEM'
 - card: '2'
   fields:
-  - name: REFMAX
+  - name: XC
+    type: F
+    width: 10
+    position: 0
+    default: '0.0'
+    desc: x-coordinate on rotational axis.
+  - name: YC
+    type: F
+    width: 10
+    position: 10
+    default: '0.0'
+    desc: y-coordinate on rotational axis.
+  - name: ZC
+    type: F
+    width: 10
+    position: 20
+    default: '0.0'
+    desc: z-coordinate on rotational axis.
+  - name: NX
+    type: F
+    width: 10
+    position: 30
+    default: '0.0'
+    desc: x-direction cosine.  If set to -999, NY and NZ are interpreted as the 1st and 2nd nodes defining
+      the rotational axis, in which case the coordinates of node NY are used as XC, YC, ZC.  If ICID is
+      defined, the direction cosine, (NX, NY, NZ), is projected along coordinate system ICID to yield
+      the direction cosines of the rotation axis only if NX .NE. -999..
+  - name: NY
+    type: F
+    width: 10
+    position: 40
+    default: '0.0'
+    desc: y-direction cosine or the 1st node of the rotational axis when NX = -999.
+  - name: NZ
+    type: F
+    width: 10
+    position: 50
+    default: '0.0'
+    desc: z-direction cosine or the 2nd node of the rotational axis when NX = -999..
+  - name: PHASE
     type: I
     width: 10
-  - name: TOL
-    type: F
-    width: 10
-- card: '1'
-  fields:
-  - name: NSID
+    position: 60
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: 'Flag specifying phase of the analysis the velocities apply to:
+
+      EQ.0. Velocities applied immediately,
+
+      EQ.1. Velocities applied after dynamic relaxation.'
+  - name: IRIGID
     type: I
     width: 10
-    default: none
-- card: '2'
-  fields:
-  - name: VX
-    type: F
-    width: 10
-    default: '0.'
-  - name: VY
-    type: F
-    width: 10
-    default: '0.'
-  - name: VZ
-    type: F
-    width: 10
-    default: '0.'
-  - name: VXR
-    type: F
-    width: 10
-    default: '0.'
-  - name: VYR
-    type: F
-    width: 10
-    default: '0.'
-  - name: VZR
-    type: F
-    width: 10
-    default: '0.'
-- card: '1'
-  fields:
-  - name: NID
-    type: I
-    width: 10
-    default: none
-    desc: Nodal point ID, see also *NODE.
-  - name: VX
-    type: F
-    width: 10
-    default: '0.'
-  - name: VY
-    type: F
-    width: 10
-    default: '0.'
-  - name: VZ
-    type: F
-    width: 10
-    default: '0.'
-  - name: VXR
-    type: F
-    width: 10
-    default: '0.'
-  - name: VYR
-    type: F
-    width: 10
-    default: '0.'
-  - name: VZR
-    type: F
-    width: 10
-    default: '0.'
-- card: '1'
-  fields:
-  - name: PID
-    type: I
-    width: 10
-    default: none
-  - name: VX
-    type: F
-    width: 10
-    default: '0.'
-  - name: VY
-    type: F
-    width: 10
-    default: '0.'
-  - name: VZ
-    type: F
-    width: 10
-    default: '0.'
-  - name: VXR
-    type: F
-    width: 10
-    default: '0.'
-  - name: VYR
-    type: F
-    width: 10
-    default: '0.'
-  - name: VZR
-    type: F
-    width: 10
-    default: '0.'
+    position: 70
+    default: '0'
+    desc: 'Option to overwrite or automatically set rigid body velocities defined on the *PART_INERTIA
+      and *CONSTRAINED_NODAL_RIGID_BODY _INERTIA cards.
+
+      EQ.1:  Reset the rigid body velocites for *PART ID or all parts in *SET_PART ID.    This option
+      does not apply for STYP=3.'
+remarks: ''
 related:
 - '*CHANGE_VE'
 - '*CHANGE_VELOCITY_NODE'
 - '*CONSTRAINED'
+- '*CONSTRAINED_NODAL_RIGID_BODY'
 - '*CONTACT'
 - '*CONTROL_THERMAL'
 - '*DATABASE_OPTION'
+- '*DEFINE_COORDINATE_SYSTEM'
 - '*DEFINE_CURVE'
 - '*DEFINE_VECTOR'
+- '*INCLUDE_TRANSFORM'
 - '*INITIAL_VELOCITY_GENERATION'
 - '*MAT_RIGID'
 - '*NODE'
 - '*PART'
+- '*PART_INERTIA'
 - '*RIGIDWALL_GEO'
 - '*RIGIDWALL_PLANAR'
+- '*SET_NODE'
 - '*SET_PART'
-notes: ''

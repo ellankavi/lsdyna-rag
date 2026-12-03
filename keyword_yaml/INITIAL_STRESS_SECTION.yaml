@@ -1,55 +1,93 @@
 keyword: '*INITIAL_STRESS_SECTION'
 category: INITIAL
-pages:
-- 2609
-- 2611
-purpose: Initialize (pre-load) the stress normal to a plane intersecting the model using a curve (*DEFINE_CURVE). The initialization
-  is applied to a set of solid elements that are specified using the *DATABASE_CROSS_SECTION card. This option is compatible
-  only with those material models that are incrementally updated (such as elastic, viscoelastic, and elastoplastic). Except
-  as noted in Remark 3, rubbers, foams, and materials that are combined with equations-of-state cannot be initialized with
-  this card.
+source: pydyna+manual
+purpose: Initialize (pre-load) the stress normal to a plane intersecting the model using a curve (*DEFINE_CURVE).
+  The initialization is applied to a set of solid elements that are specified using the *DATABASE_CROSS_SECTION
+  card. This option is compatible only with those material models that are incrementally updated (such
+  as elastic, viscoelastic, and elastoplastic). Except as noted in Remark 3, rubbers, foams, and materials
+  that are combined with equations-of-state cannot be initialized with this card.
 cards:
 - card: '1'
   fields:
   - name: ISSID
     type: I
     width: 10
+    position: 0
     default: none
-    desc: ID for this card.
+    desc: Section stress initialization ID.
   - name: CSID
     type: I
     width: 10
+    position: 10
     default: none
-    desc: Cross-section ID. See *DATABASE_CROSS_SECTION.
+    desc: Cross Section ID.
   - name: LCID
     type: I
     width: 10
+    position: 20
     default: none
-    desc: Load curve ID defining preload stress as a function of time. When the load curve ends or goes to zero, the initialization
-      is assumed to be completed. See Remark 2.
+    desc: 'Load curve ID defining preload stress versus time. When the loas curve ends or goes to zero,
+      the initialization is assumed to be completed. '
+    link: '*DEFINE_CURVE'
   - name: PSID
     type: I
     width: 10
+    position: 30
     default: none
-    desc: Part set ID. Stress is initialized on only those parts included in both PSID from this card and the PSID field from
-      the associated *DATABASE_CROSS_SECTION card.
+    desc: Part set ID.
+    link: '*SET_PART'
   - name: VID
     type: I
     width: 10
+    position: 40
     default: none
-    desc: Vector ID (see *DEFINE_VECTOR) specifies the direction normal to the cross section (CSID). VID must be set when
-      the "SET" variant of
+    desc: Vector ID defining the direction normal to the cross section.  This vector must be defined if
+      *DATABASE_CROSS_SECTION_SET is used to define the cross section.  If the cross section is defined
+      using the PLANE option, the normal used in the definition of the plane is used if VID is left undefined.
+    link: '*DEFINE_VECTOR'
   - name: IZSHEAR
     type: I
     width: 10
+    position: 50
     default: '0'
+    options:
+    - '0'
+    - '1'
+    - '2'
+    desc: 'Shear stress flag:
+
+      EQ.0: Shear stresses are prescribed as zero during the time the
+
+      curve is acting to prescribe normal stress.
+
+      EQ.1: Shear stresses are allowed to develop during the time the
+
+      curve is acting to prescribe normal stress.
+
+      For implicit the section can also take bending and is identical to 2;
+
+      EQ 2: Shear and bending stresses are allowed to develop
+
+      during the time the curve is acting to prescribe normal stress'
   - name: ISTIFF
     type: I
     width: 10
+    position: 60
     default: '0'
+    desc: "Artificial stiffness. Simulates additional linearly elastic \"ghost\" elements in the cross
+      section.\n These elements prevent mesh distortion by stiffening up the structure. \nGT.0:\tload
+      curve ID defining stiffness fraction as a function of time.\nThe stiffness of the ghost elements
+      is the load curve value times the stiffness of the material in the part.\nSince the ghost element
+      stress counteracts the preload stress the fraction should be low(1% or less).\nThe total section
+      stress is the preload stress minus the ghost element stress.\nLT.0 : |ISTIFF| is the load curve
+      ID for the stiffness fraction as a function of time.\nThe preload stress is here automatically adjusted(-/+10
+      % of original prestress values) such that the total section stress corresponds to the curve in LCID."
+    link: '*DEFINE_CURVE'
+remarks: ''
 related:
 - '*DAMPING_PART_STIFFNESS'
 - '*DATABASE_CROSS_SECTION'
+- '*DATABASE_CROSS_SECTION_SET'
 - '*DEFINE_CURVE'
 - '*DEFINE_VECTOR'
-notes: ''
+- '*SET_PART'

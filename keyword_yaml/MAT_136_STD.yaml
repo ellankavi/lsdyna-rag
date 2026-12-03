@@ -1,192 +1,300 @@
 keyword: '*MAT_136_STD'
 category: MAT
-pages:
-- 942
-- 948
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A
+    type: I
     width: 10
-    desc: Material identification. A unique number or label must be specified (see *PART).
+    position: 0
+    default: none
+    desc: Material identification.  A unique number or label must be specified
   - name: RO
     type: F
     width: 10
-    desc: Material density E Elastic Young's modulus
+    position: 10
+    default: none
+    desc: Material density
   - name: E
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Elastic Young's modulus
   - name: PR
     type: F
     width: 10
-    desc: Poisson's ratio N Order of the Fourier series (meaning number of test groups minus one). The minimum number for
-      N is 2, and the maximum is 12.
+    position: 30
+    default: none
+    desc: Poisson's ratio
   - name: N
-    type: F
+    type: I
     width: 10
+    position: 40
+    default: none
+    desc: Order of Fourier series (i.e., number of test groups minus one).  The minimum number for N is
+      2, and the maximum is 12
   - name: FBI
     type: F
     width: 10
-    desc: Normalized yield stress σbi for equi-biaxial test
+    position: 50
+    default: none
+    desc: Normalized yield stress for equibiaxial test
   - name: RBI0
     type: F
     width: 10
-    desc: Strain ratio σbi(0°) = ε̇2(0°)/ε̇1(0°) for equi-biaxial test in the rolling direction
+    position: 60
+    default: none
+    desc: Initial strain ratio for equibiaxial test
   - name: LCID
     type: F
     width: 10
-    desc: Load curve ID or table ID. If defined, SYS, SIP, SHS, SHL, ESH, E0, DYS, RATEN, SRN0, and EXSR are ignored. Load
-      Curve. When LCSS is a load curve ID, it is taken as defining effective stress as a function of effective plastic strain.
-      Tabular Data. The table ID defines for each strain rate value a load curve ID giving the stress as a function effective
-      plastic strain for that strain rate. Linear interpolation between the discrete strain rates is used by default. Logarithmically
-      Defined Tables. A way to invoke logarithmic interpolation between discrete strain rates is described as follows. If
-      the first value in the table is negative, LS-DYNA assumes that all the table values represent the natural logarithm
-      of a strain rate. There is some additional computational cost associated with invoking logarithmic interpolation.
+    position: 70
+    default: none
+    desc: Stress-strain curve ID.  If defined, SYS, SIP, SHS, and SHL are ignored
+    link: '*DEFINE_CURVE'
 - card: '2'
   fields:
   - name: SYS
     type: F
     width: 10
-    desc: Static yield stress, σ0
+    position: 0
+    default: none
+    desc: Static yield stress
   - name: SIP
     type: F
     width: 10
-    desc: Stress increment parameter, Δσm
+    position: 10
+    default: none
+    desc: Stress increment parameter
   - name: SHS
     type: F
     width: 10
-    desc: Strain hardening parameter for small strain, β
+    position: 20
+    default: none
+    desc: Strain hardening parameter for small strain
   - name: SHL
     type: F
     width: 10
-    desc: Strain hardening parameter for larger strain, Ω
+    position: 30
+    default: none
+    desc: Strain hardening parameter for larger strain
   - name: ESH
     type: F
     width: 10
-    desc: Exponent for strain hardening, n
+    position: 40
+    default: none
+    desc: Exponent for strain hardening
   - name: E0
     type: F
     width: 10
-    desc: Initial plastic strain, ε0
+    position: 50
+    default: none
+    desc: Initial plastic strain
   - name: ALPHA
     type: F
     width: 10
-    desc: Distribution of hardening used in the curve-fitting, α. α= 0 is pure kinematic hardening while α= 1 provides pure
-      isotropic hardening.
+    position: 60
+    default: none
+    desc: distribution of hardening used in the curve-fitting.    pure kinematic hardening and   provides
+      pure isotropic hardening
   - name: LCID2
     type: F
     width: 10
-    desc: Curve ID. The curve defines Young's modulus scaling factor with respect to the plastic strain. By default, the Young's
-      modulus is assumed to remain constant. Effective value is between 0 and 1.
+    position: 70
+    default: none
+    desc: Curve ID.  The curve defines Young's modulus change with respect to the plastic strain.  By
+      default it is assumed that Young's modulus remains constant.  Effective value is between 0-1
+    link: '*DEFINE_CURVE'
 - card: '3'
   fields:
   - name: AOPT
     type: F
     width: 10
-    desc: 'Material axes option (see MAT_OPTIONTROPIC_ELASTIC for a more complete description): EQ.0.0: Locally orthotropic
-      with material axes determined by element nodes 1, 2, and 4, as with *DEFINE_COORDI- NATE_NODES and then rotated about
-      the shell element normal by the angle BETA'
+    position: 0
+    default: none
+    desc: "Material axes option:\nEQ.0.0: locally orthotropic with material axes determined by\n\telement
+      nodes 1, 2, and 4, as with *DEFINE_COORDINATE_NODES, and then rotated about the shell element normal
+      by the angle BETA.\n\tEQ.2.0: globally orthotropic with material axes determined by vectors defined
+      below, as with *DEFINE_COORDI_NATE_VECTOR.\n\tEQ.3.0: locally orthotropic material axes determined
+      by rotating the material axes about the element normal by an angle,\n\tBETA, from a line in the
+      plane of the element defined by\tthe cross product of the vector v with the element normal.\n\tLT.0.0:
+      the absolute value of AOPT is a coordinate system ID number (CID on *DEFINE_COORDINATE_NODES,\n\t*DEFINE_COORDINATE_SYSTEM
+      or *DEFINE_COOR_DINATE_VECTOR). Available with the R3 release of Version 971 and later."
+  - name: UNUSED
+    type: I
+    width: 10
+    position: 10
+    default: none
   - name: DYS
     type: F
     width: 10
-    desc: Limit dynamic flow stress σ0 ∗
+    position: 20
+    default: none
+    desc: 'Limit dynamic flow stress '
   - name: RATEN
     type: F
     width: 10
-    desc: 'Ratio renth of Boltzman constant k (8.617E-5 eV/K) and maximum activation enthalpy ΔG0 (in eV): renth = k ΔG0'
+    position: 30
+    default: none
+    desc: 'Ratio r_enth of Boltzman constant k (8.617E-5 eV/K) and maximum activation enthalpy ΔG_0 (in
+      eV): r_enth=(k/(ΔG_0 ))'
   - name: SRN0
     type: F
     width: 10
-    desc: Limit strain rate ε0̇
+    position: 40
+    default: none
+    desc: Limit strain rate (ε_0 ) ̇
   - name: EXSR
     type: F
     width: 10
+    position: 50
+    default: none
     desc: Exponent m for strain rate behavior
 - card: '4'
   fields:
   - name: XP
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Coordinates of point p for AOPT = 1
   - name: YP
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Coordinates of point p for AOPT = 1
   - name: ZP
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Coordinates of point p for AOPT = 1
   - name: A1
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Components of vector a for AOPT = 2
   - name: A2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Components of vector a for AOPT = 2
   - name: A3
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Components of vector a for AOPT = 2
 - card: '5'
   fields:
   - name: V1
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Components of vector v for AOPT = 3
   - name: V2
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Components of vector v for AOPT = 3
   - name: V3
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Components of vector v for AOPT = 3
   - name: D1
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Components of vector d for AOPT = 4
   - name: D2
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Components of vector d for AOPT = 4
   - name: D3
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Components of vector d for AOPT = 4
   - name: BETA
     type: F
     width: 10
-    desc: Material angle in degrees for AOPT = 0 and 3. BETA may be overwritten on the element card; see *ELEMENT_SHELL_BETA.
+    position: 60
+    default: none
+    desc: Material angle in degrees for AOPT=3, may be overwritten on the element card
 - card: '6'
   fields:
-  - name: FUN-i
+  - name: FUN-I
     type: F
     width: 10
-  - name: RUN-i
+    position: 0
+    default: none
+    desc: Normalized yield stress for uniaxial test for the ith direction
+  - name: RUN-I
     type: F
     width: 10
-  - name: FPS1-i
+    position: 10
+    default: none
+    desc: Strain ratio for uniaxial test for the ith direction
+  - name: FPS1-I
     type: F
     width: 10
-  - name: ALPS-i
+    position: 20
+    default: none
+    desc: First normalized yield stress for plain strain test for the ith direction
+  - name: ALPS-I
     type: F
     width: 10
-  - name: FSH-i
+    position: 30
+    default: none
+    desc: Normalized distance of second component of plain stress point between the hinge points on both
+      sides for the ith direction.  See Remarks for details
+  - name: FSH-I
     type: F
     width: 10
-remarks: '1. Yield Locus. The yield locus description of this material is the same as for *MAT_VEGTER. The materials share
-  the same Bézier interpolation for the section-wise definition of the yield locus and also use the same four characteristic
-  stress states as reference points. They only differ in the plane-strain point definition in the input. This material MAT_VEGTER_STANDARD
-  does not expect the direct input of the two components (σps1, σps2), but only of the first component σps1. The second component
-  is assumed to be at a fixed distance between the hinge points on both sides. This distance is defined by factor αps = α1
-  α2 ⁄ , as shown in Figure M136-1. This approach is favored in most publications and has for example been discussed in the
-  PhD-thesis of Pijlman, H. H. (2001). To determine the yield stress or reference points of the Vegter yield locus, four mechanical
-  tests must be performed for different directions. A good description about the material characterization procedure can be
-  found in Vegter et al. (2003). 2. Strain Hardening. The Vegter yield function with isotropic hardening (ALPHA = 1) is given
-  as: φ= σeq(σ1, σ2, θ) −σy(ε̅p, ε̅̇p, ε̇) with the equivalent stress σeq obtained from the appropriate Bézier function related
-  to the current stress state. The uniaxial yield stress σy can be defined as a yield stress curve, σy(ε̅p), or a yield stress
-  surface, σy(ε̅p, ε̇), with LCID. In contrast to *MAT_VEGTER, this material also provides the Bergström-Van Liempt equation
-  as a third alternative: σ1 σ2 σbi σps σun α1 α2 αps = α1 α2 Figure M136-1. Vegter yield surface σy(ε̅p, ε̅̇p) = σ0 + Δσm[β(ε̅p+
-  ε0) + (1 −e−Ω(ε̅p+ε0)) n] +σ0 ∗[1 + renth ln (ε̅̇p ε0̇ ) ] m In the case of kinematic hardening (ALPHA < 1), the standard
-  stress tensor is replaced by a relative stress tensor, defined as the difference between the stress tensor and a back stress
-  tensor.'
+    position: 40
+    default: none
+    desc: First normalized yield stress for pure shear test for the ith direction
+remarks: '1. Yield Locus. The yield locus description of this material is the same as for *MAT_VEGTER.
+  The materials share the same Bézier interpolation for the section-wise definition of the yield locus
+  and also use the same four characteristic stress states as reference points. They only differ in the
+  plane-strain point definition in the input. This material MAT_VEGTER_STANDARD does not expect the direct
+  input of the two components (σps1, σps2), but only of the first component σps1. The second component
+  is assumed to be at a fixed distance between the hinge points on both sides. This distance is defined
+  by factor αps = α1 α2 ⁄ , as shown in Figure M136-1. This approach is favored in most publications and
+  has for example been discussed in the PhD-thesis of Pijlman, H. H. (2001). To determine the yield stress
+  or reference points of the Vegter yield locus, four mechanical tests must be performed for different
+  directions. A good description about the material characterization procedure can be found in Vegter
+  et al. (2003). 2. Strain Hardening. The Vegter yield function with isotropic hardening (ALPHA = 1) is
+  given as: φ= σeq(σ1, σ2, θ) −σy(ε̅p, ε̅̇p, ε̇) with the equivalent stress σeq obtained from the appropriate
+  Bézier function related to the current stress state. The uniaxial yield stress σy can be defined as
+  a yield stress curve, σy(ε̅p), or a yield stress surface, σy(ε̅p, ε̇), with LCID. In contrast to *MAT_VEGTER,
+  this material also provides the Bergström-Van Liempt equation as a third alternative: σ1 σ2 σbi σps
+  σun α1 α2 αps = α1 α2 Figure M136-1. Vegter yield surface σy(ε̅p, ε̅̇p) = σ0 + Δσm[β(ε̅p+ ε0) + (1 −e−Ω(ε̅p+ε0))
+  n] +σ0 ∗[1 + renth ln (ε̅̇p ε0̇ ) ] m In the case of kinematic hardening (ALPHA < 1), the standard stress
+  tensor is replaced by a relative stress tensor, defined as the difference between the stress tensor
+  and a back stress tensor.'
 related:
 - '*DEFINE_CO'
 - '*DEFINE_COORDI'
 - '*DEFINE_COORDINATE_NODES'
 - '*DEFINE_COORDINATE_SYSTEM'
+- '*DEFINE_COORDI_NATE_VECTOR'
+- '*DEFINE_COOR_DINATE_VECTOR'
+- '*DEFINE_CURVE'
 - '*ELEMENT_SHELL_BETA'
 - '*MAT_VEGTER'
 - '*PART'
-notes: ''

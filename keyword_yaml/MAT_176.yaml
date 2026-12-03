@@ -1,216 +1,355 @@
 keyword: '*MAT_176'
 category: MAT
-pages:
-- 1178
-- 1182
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A8
+    type: I
     width: 10
+    position: 0
     default: none
-    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+    desc: Material identification. A unique number has to be chosen.
   - name: RO
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Mass density K Bulk modulus
+    desc: Mass density.
   - name: K
     type: F
     width: 10
+    position: 20
     default: none
+    desc: Bulk modulus.
   - name: LC1
     type: I
     width: 10
+    position: 30
     default: '0'
-    desc: Load curve ID that defines the relaxation function in shear. This curve is used to fit the coefficients Gi and BETAi.
-      If zero, define the coefficients directly. The latter is recommended.
+    desc: Load curve ID that defines the relaxation function in shear. This curve is used to fit the coefficients
+      Gi and BETAi. If zero, define the coefficients directly. The latter is recommended.
   - name: LC2
     type: I
     width: 10
+    position: 40
     default: '0'
-    desc: Load curve ID that defines the instantaneous elastic response in compression and tension. If zero, define the coefficients
-      directly. Symmetry is not assumed if only the tension side is defined; therefore, defining the response in tension only,
-      may lead to nonphysical behavior in compression. Also, this curve should give a softening response for increasing strain
-      without any negative or zero slopes. A stiffening curve or one with negative slopes is generally unstable. N Number
-      of terms used in the Prony series which must be less than or equal to 6. This number should be equal to the number of
-      decades of time covered by the experimental data. Define this number if LC1 is nonzero. Carefully check the fit in the
-      d3hsp file to ensure that it is valid, since the least square fit is not always reliable.
+    desc: Load curve ID that defines the instantaneous elastic response in shear. This curve is used to
+      fit the coefficients Ci. If zero, define the coefficients directly. The latter is recommended.
   - name: N
     type: F
     width: 10
+    position: 50
     default: '6'
+    desc: Number of terms used in the Prony series, a number less than or equal to 12. This number should
+      be equal to the number of decades of time covered by the experimental data. Define this number is
+      LC1 is nonzero. Carefully check the fit in the D3HSP file to ensure that it is valid, since the
+      least square fit is not always reliable.
   - name: GSTART
     type: F
     width: 10
-    default: 1 TMAX
-    desc: Starting value for least square fit. If zero, a default value is set equal to the inverse of the largest time in
-      the experiment. Define this number if LC1 is nonzero. M Number of terms used to determine the instantaneous elastic
-      response. This variable is ignored with the new formulation but is kept for compatibility with the previous input.
+    position: 60
+    default: none
+    desc: Starting value for the least square fit. If zero, a default value is set equal to the inverse
+      of the largest time in the experiment. Define this number if LC1 is nonzero.
   - name: M
     type: F
     width: 10
-    default: ⁄
+    position: 70
+    default: '6'
+    desc: Number of terms used to determine the instantaneous elastic response. Define this number if
+      LC2 is nonzero. Carefully check the fit in the D3HSP file to ensure that it is valid, since the
+      least square fit is not always reliable.
 - card: '2'
   fields:
   - name: SO
     type: F
     width: 10
+    position: 0
     default: '0.0'
-    desc: 'Strain (logarithmic) output option to control what is written as component 7 to the d3plot database. (LS-PrePost
-      always blindly labels this component as effective plastic strain.) The maximum values are updated for each element each
-      time step: EQ.0.0: maximum principal strain that occurs during the calculation EQ.1.0: maximum magnitude of the principal
-      strain values that occurs during the calculation EQ.2.0: maximum effective strain that occurs during the calculation'
+    options:
+    - '0.0'
+    - '1.0'
+    - '2.0'
+    desc: 'Strain (logarithmic) output option to be plotted as component 7 in LS-TAURUS (D3PLOT file)
+      which is the effective plastic strain component. The maximum values are updated for each element
+      each time step:
+
+      EQ.0.0: maximum principal strain that occurs during the calculation,
+
+      EQ.1.0: maximum magnitude of the principal strain values that occurs during the calculation,
+
+      EQ.2.0: maximum effective strain that occurs during the calculation.'
   - name: E_MIN
     type: F
     width: 10
+    position: 10
     default: '-0.9'
-    desc: Minimum strain used to generate the load curve from Ci. The default range is -0.9 to 5.1. The computed solution
-      will be more accurate if the user specifies the range used to fit the Ci. Linear extrapolation is used outside the specified
-      range.
+    desc: Minimum strain used to generate the load curve from Ci. The default range is -0.9 to 5.1. The
+      computed solution will be more accurate if the user specifies the range used to fit the Ci. Linear
+      extrapolation is used outside the specified range
   - name: E_MAX
     type: F
     width: 10
+    position: 20
     default: '5.1'
     desc: Maximum strain used to generate the load curve from Ci.
   - name: GAMA1
     type: F
     width: 10
-    default: '0.0'
-    desc: Material failure parameter (see *MAT_SIMPLIFIED_RUBBER and Figure M181-1)
+    position: 30
+    default: none
+    desc: Material failure parameter, see *MAT_SIMPLIFIED_RUBBER and Figure 23.181.1.
   - name: GAMA2
     type: F
     width: 10
-    default: '0.0'
-    desc: 'Material failure parameter (see *MAT_SIMPLIFIED_RUBBER) K Material failure parameter that controls the volume enclosed
-      by the failure surface (see *MAT_SIMPLIFIED_RUBBER): LE.0.0: ignore failure criterion GT.0.0: use actual K value for
-      failure criterions'
+    position: 40
+    default: none
+    desc: Material failure parameter, see *MAT_SIMPLIFIED_RUBBER
   - name: K
     type: F
     width: 10
-    default: '0.0'
+    position: 50
+    default: none
+    desc: 'Material failure parameter that controls the volume enclosed by the failure surface, see *MAT_SIMPLIFIED_RUBBER.
+
+      LE.0.0: ignore failure criterion;
+
+      GT.0.0: use actual K value for failure criterions.'
   - name: EH
     type: F
     width: 10
-    default: '0.0'
-    desc: Damage parameter (see *MAT_SIMPLIFIED_RUBBER)
+    position: 60
+    default: none
+    desc: Damage parameter, see *MAT_SIMPLIFIED_RUBBER
   - name: FORM
     type: I
     width: 10
+    position: 70
     default: '0'
-    desc: 'Formulation of model. EQ.0: original model developed by Fung, which always relaxes to a zero stress state as time
-      approaches infinity EQ.1: alternative model, which relaxes to the quasi-static elastic response EQ.-1: improvement on
-      FORM = 0 where the instantaneous elastic response is used in the viscoelastic stress update, not just in the relaxation,
-      as in FORM = 0. Consequently, the constants for the elastic response do not need to be scaled.'
+    desc: Formulation of model. FORM=0 gives the original model developed by Fung, which always relaxes
+      to a zero stress state as time approaches infinity, and FORM=1 gives the alternative model, which
+      relaxes to the quasi-static elastic response. In general, the two formulations won't give the same
+      responses.  Formulation, FORM=-1, is an improvement on FORM=0 where the instantaneous elastic response
+      is used in the viscoelastic stress update, not just in the relaxation, as in FORM=0.  Consequently,
+      the constants for the elastic response do not need to be scaled
 - card: '3'
   fields:
   - name: G1
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Coefficients of the relaxation function. Define these coefficients if LC1 is set to zero. At
+      least 2 coefficients must be nonzero.
   - name: BETA1
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Decay constants of the relaxation function. Define these coefficients if LC1 is set to zero.
   - name: G2
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Coefficients of the relaxation function. Define these coefficients if LC1 is set to zero. At
+      least 2 coefficients must be nonzero.
   - name: BETA2
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Decay constants of the relaxation function. Define these coefficients if LC1 is set to zero.
   - name: G3
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Coefficients of the relaxation function. Define these coefficients if LC1 is set to zero. At
+      least 2 coefficients must be nonzero.
   - name: BETA3
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Decay constants of the relaxation function. Define these coefficients if LC1 is set to zero.
   - name: G4
     type: F
     width: 10
+    position: 60
+    default: none
+    desc: Coefficients of the relaxation function. Define these coefficients if LC1 is set to zero. At
+      least 2 coefficients must be nonzero.
   - name: BETA4
     type: F
     width: 10
+    position: 70
+    default: none
+    desc: Decay constants of the relaxation function. Define these coefficients if LC1 is set to zero.
 - card: '4'
   fields:
   - name: G5
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Coefficients of the relaxation function. Define these coefficients if LC1 is set to zero. At
+      least 2 coefficients must be nonzero.
   - name: BETA5
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Decay constants of the relaxation function. Define these coefficients if LC1 is set to zero.
   - name: G6
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Coefficients of the relaxation function. Define these coefficients if LC1 is set to zero. At
+      least 2 coefficients must be nonzero.
   - name: BETA6
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Decay constants of the relaxation function. Define these coefficients if LC1 is set to zero.
   - name: G7
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Coefficients of the relaxation function. Define these coefficients if LC1 is set to zero. At
+      least 2 coefficients must be nonzero.
   - name: BETA7
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Decay constants of the relaxation function. Define these coefficients if LC1 is set to zero.
   - name: G8
     type: F
     width: 10
+    position: 60
+    default: none
+    desc: Coefficients of the relaxation function. Define these coefficients if LC1 is set to zero. At
+      least 2 coefficients must be nonzero.
   - name: BETA8
     type: F
     width: 10
+    position: 70
+    default: none
+    desc: Decay constants of the relaxation function. Define these coefficients if LC1 is set to zero.
 - card: '5'
   fields:
   - name: G9
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Coefficients of the relaxation function. Define these coefficients if LC1 is set to zero. At
+      least 2 coefficients must be nonzero.
   - name: BETA9
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Decay constants of the relaxation function. Define these coefficients if LC1 is set to zero.
   - name: G10
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Coefficients of the relaxation function. Define these coefficients if LC1 is set to zero. At
+      least 2 coefficients must be nonzero.
   - name: BETA10
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Decay constants of the relaxation function. Define these coefficients if LC1 is set to zero.
   - name: G11
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Coefficients of the relaxation function. Define these coefficients if LC1 is set to zero. At
+      least 2 coefficients must be nonzero.
   - name: BETA11
     type: F
     width: 10
+    position: 50
+    default: none
+    desc: Decay constants of the relaxation function. Define these coefficients if LC1 is set to zero.
   - name: G12
     type: F
     width: 10
+    position: 60
+    default: none
+    desc: Coefficients of the relaxation function. Define these coefficients if LC1 is set to zero. At
+      least 2 coefficients must be nonzero.
   - name: BETA12
     type: F
     width: 10
+    position: 70
+    default: none
+    desc: Decay constants of the relaxation function. Define these coefficients if LC1 is set to zero.
 - card: '6'
   fields:
   - name: C1
     type: F
     width: 10
+    position: 0
+    default: none
+    desc: Coefficients of the instantaneous elastic response. Define these coefficients only if LC2 is
+      set to zero.
   - name: C2
     type: F
     width: 10
+    position: 10
+    default: none
+    desc: Coefficients of the instantaneous elastic response. Define these coefficients only if LC2 is
+      set to zero.
   - name: C3
     type: F
     width: 10
+    position: 20
+    default: none
+    desc: Coefficients of the instantaneous elastic response. Define these coefficients only if LC2 is
+      set to zero.
   - name: C4
     type: F
     width: 10
+    position: 30
+    default: none
+    desc: Coefficients of the instantaneous elastic response. Define these coefficients only if LC2 is
+      set to zero.
   - name: C5
     type: F
     width: 10
+    position: 40
+    default: none
+    desc: Coefficients of the instantaneous elastic response. Define these coefficients only if LC2 is
+      set to zero.
   - name: C6
     type: F
     width: 10
-remarks: 'The equations for the original model (FORM = 0) are given as: σV(t) = ∫G(t−τ) t 0 ∂σε[ε(τ)] ∂ε ∂ε ∂τdτ G(t) = ∑Gi
-  n i=1 e−βt σε(ε) = ∑Ci k i=1 εi where G is the shear modulus. Effective strain (which can be written to the d3plot database)
-  is calculated as follows: εeff = √2 3 εijεij The polynomial for instantaneous elastic response should contain only odd terms
-  if symmetric tension-compression response is desired. The new model (FORM = 1) is based on the hyperelastic model used in
-  *MAT_SIMPLI- FIED_RUBBER assuming incompressibility. The one-dimensional expression for σε generates the uniaxial stress-strain
-  curve and an additional visco-elastic term is added on, σ(ε, t) = σSR(ε) + σV(t) σV(t) = ∫G(t−τ) ∂ε ∂τdτ t 0 where the first
-  term to the right of the equals sign is the hyperelastic stress and the second is the viscoelastic stress. Unlike the previous
-  formulation, where the stress always relaxed to zero, the current formulation relaxes to the hyperelastic stress.'
+    position: 50
+    default: none
+    desc: Coefficients of the instantaneous elastic response. Define these coefficients only if LC2 is
+      set to zero.
+remarks: 'The equations for the original model (FORM = 0) are given as: σV(t) = ∫G(t−τ) t 0 ∂σε[ε(τ)]
+  ∂ε ∂ε ∂τdτ G(t) = ∑Gi n i=1 e−βt σε(ε) = ∑Ci k i=1 εi where G is the shear modulus. Effective strain
+  (which can be written to the d3plot database) is calculated as follows: εeff = √2 3 εijεij The polynomial
+  for instantaneous elastic response should contain only odd terms if symmetric tension-compression response
+  is desired. The new model (FORM = 1) is based on the hyperelastic model used in *MAT_SIMPLI- FIED_RUBBER
+  assuming incompressibility. The one-dimensional expression for σε generates the uniaxial stress-strain
+  curve and an additional visco-elastic term is added on, σ(ε, t) = σSR(ε) + σV(t) σV(t) = ∫G(t−τ) ∂ε
+  ∂τdτ t 0 where the first term to the right of the equals sign is the hyperelastic stress and the second
+  is the viscoelastic stress. Unlike the previous formulation, where the stress always relaxed to zero,
+  the current formulation relaxes to the hyperelastic stress.'
 related:
 - '*MAT_SIMPLI'
 - '*MAT_SIMPLIFIED_RUBBER'
-notes: ''

@@ -1,98 +1,122 @@
 keyword: '*MAT_COHESIVE_PAPER'
 category: MAT
-pages:
-- 1758
-- 1762
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
   fields:
   - name: MID
-    type: A8
+    type: I
     width: 10
+    position: 0
     default: none
-    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
+    desc: Material identification. A unique number or label must be specified.
   - name: RO
     type: F
     width: 10
+    position: 10
     default: none
-    desc: Mass density
+    desc: Mass density.
   - name: ROFLG
-    type: F
+    type: I
     width: 10
-    default: none
-    desc: 'Flag for whether density is specified per unit area or volume. ROFLG.EQ.0: specified density per unit volume (default)
-      ROFLG.EQ.1: specifies the density is per unit area for controlling the mass of cohesive elements with an initial volume
-      of zero.'
+    position: 20
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "Flag for whether density is specified per unit area or volume:\nEQ.0:\tSpecified density is
+      per unit volume(default).\nEQ.1 : Specified density is per unit area for controlling the mass of
+      cohesive elements with an initial volume of zero."
   - name: INTFAIL
     type: F
     width: 10
+    position: 30
     default: none
-    desc: The number of integration points required for the cohesive element to be deleted. If it is zero, the element will
-      not be deleted even if it satisfies the failure criterion. The value of INTFAIL may range from 1 to 4, with 1 the recommended
-      value.
+    desc: "The number of integration points required for the cohesive element to be deleted. The value
+      of INTFAIL may range from 1 to 4 with 1 the recommended value.\nLT.0.0:\tEmploys a Newton - Cotes
+      integration scheme. The element will be deleted when |INTFAIL| integration points have failed.\nEQ.0.0
+      : Employs a Newton - Cotes integration scheme. The element will not be deleted even if it satisfies
+      the failure criterion.\nGT.0.0 : Employs a Gauss integration scheme. The element will be deleted
+      when INTFAIL integration points have failed."
   - name: EN0
     type: F
     width: 10
+    position: 40
     default: none
-    desc: The initial tensile stiffness (units of stress / length) normal to the plane of the cohesive element.
+    desc: "The initial tensile stiffness (units of stress / length) normal to the\n\tplane of the cohesive
+      element."
   - name: ET0
     type: F
     width: 10
+    position: 50
     default: none
-    desc: The initial stiffness (units of stress / length) tangential to the plane of the cohesive element.
+    desc: "The initial stiffness (units of stress / length) tangential to the plane\n\tof the cohesive
+      element."
   - name: EN1
     type: F
     width: 10
+    position: 60
     default: none
-    desc: The final tensile stiffness (units of stress / length) normal to the plane of the cohesive element.
+    desc: "The final tensile stiffness (units of stress / length) normal to the\n\tplane of the cohesive
+      element."
   - name: ET1
     type: F
     width: 10
+    position: 70
     default: none
-    desc: The final stiffness (units of stress / length) tangential to the plane of the cohesive element.
+    desc: "The final stiffness (units of stress / length) tangential to the plane of\n\tthe cohesive element."
 - card: '2'
   fields:
   - name: T0N
     type: F
     width: 10
+    position: 0
     default: none
     desc: Peak tensile traction in normal direction.
   - name: DN
     type: F
     width: 10
+    position: 10
     default: none
     desc: Scale factor (unit of length).
   - name: T1N
     type: F
     width: 10
+    position: 20
     default: none
     desc: Final tensile traction in normal direction.
   - name: T0T
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Peak tensile traction in tangential direction. If negative, the absolute value indicates a curve with respect to
-      the normal traction.
+    desc: "Peak tensile traction in tangential direction. If negative, the absolute\n\tvalue indicates
+      a curve with respect to the normal traction."
   - name: DT
     type: F
     width: 10
+    position: 40
     default: none
-    desc: Scale factor (unit of length). If negative, the absolute value indicates a curve with respect to the normal stress.
+    desc: "Scale factor (unit of length). If negative, the absolute value indicates\n\ta curve with respect
+      to the normal stress."
   - name: T1T
     type: F
     width: 10
+    position: 50
     default: none
-    desc: Final traction in tangential direction. If negative, the absolute value indicates a curve with respect to the normal
-      traction.
+    desc: "Final traction in tangential direction. If negative, the absolute value\n\tindicates a curve
+      with respect to the normal traction."
   - name: E3C
     type: F
     width: 10
+    position: 60
     default: none
     desc: Elastic parameter in normal compression.
   - name: CC
     type: F
     width: 10
+    position: 70
     default: none
     desc: Elastic parameter in normal compression.
 - card: '3'
@@ -100,47 +124,57 @@ cards:
   - name: ASIG
     type: F
     width: 10
+    position: 0
     default: none
     desc: Plasticity hardening parameter in normal compression.
   - name: BSIG
     type: F
     width: 10
+    position: 10
     default: none
     desc: Plasticity hardening parameter in normal compression.
   - name: CSIG
     type: F
     width: 10
+    position: 20
     default: none
     desc: Plasticity hardening parameter in normal compression.
   - name: FAILN
     type: F
     width: 10
+    position: 30
     default: none
-    desc: Maximum effective separation distance in normal direction. Beyond this distance failure occurs.
+    desc: "Maximum effective separation distance in normal direction. Beyond\n\tthis distance failure
+      occurs."
   - name: FAILT
     type: F
     width: 10
+    position: 40
     default: none
-    desc: Maximum effective separation distance in tangential direction. Beyond this distance failure occurs.
-remarks: 'In this elastoplastic cohesive material the normal and tangential directions are treated separately, but can be
-  connected by expressing the in-plane traction parameters as functions of the normal traction. In the normal direction the
-  material uses different models in tension and compression. Normal tension: Assume the total separation is an additive split
-  of the elastic and plastic separation δ= δe+ δp . In normal tension (δe> 0) the elastic traction is given by T= Eδe= E(δ−δp)
-  ≥0, where the tensile normal stiffness E= (EN 0 −EN 1 ) exp ⎝ ⎜⎛−δ̅p δN⎠ ⎟⎞+ EN 1 , depends on the effective plastic separation
-  in the normal direction E(δ̅p) T0 E0 δ T T1 Figure M279-1. Traction-separation law δ̅p= ∫∣dδp∣ . Yield traction for tensile
-  loads in normal direction is given by Tyield = (TN 0 −TN 1 ) exp ⎝ ⎜⎛−δ̅p δN⎠ ⎟⎞+ TN 1 ≥0, and yielding occurs when T> Tyield
-  ≥0. The above elastoplastic model gives the traction-separation law depicted in Figure M279-1. Normal compression: In normal
-  compression the elastic traction is T= E3 c[1 −exp(−Ccδe)] ≤0, and the yield traction is Tyield = −[Aσ+ Bσexp(−Cσδ̅p)] ≤0,
-  with yielding if T< Tyield ≤0. Tangential traction: Assume the total separation is an additive split of the elastic and
-  plastic separation in each in-plane direction δi= δe i+ δp i, i= 1,2. The elastic traction is given by Ti= Eδe i= E(δi−δp
-  i), where the tensile normal stiffness E= (ET 0 −ET 1 ) exp ⎝ ⎜⎛−δ̅p δT⎠ ⎟⎞+ ET 1 , depends on the effective plastic separation
-  δ̅p= ∫dδp, dδp= √(dδp1) 2 + (dδp2) 2. Yield traction is given by Tyield = (TT 0 −TT 1) exp ⎝ ⎜⎛−δ̅p δT⎠ ⎟⎞+ TT 1, and yielding
-  occurs when T1 2 + T2 2 −Tyield 2 ≥0. The plastic flow increment follows the flow rule dδp i= Ti √T1 2 + T2 2 dδp. The above
-  elastoplastic model gives the traction-separation law depicted in Figure M279-1. History variables This material uses five
-  history variables. Effective separation in the tangential direction is saved as Effective Plastic Strain. History variable
-  1 and 2 indicates the plastic separation in each tangential direction. Effective plastic separation and plastic separation
-  in the normal direction are saved as history variable 3 and 4, respectively.'
+    desc: "Maximum effective separation distance in tangential direction.\n\tBeyond this distance failure
+      occurs."
+remarks: 'In this elastoplastic cohesive material the normal and tangential directions are treated separately,
+  but can be connected by expressing the in-plane traction parameters as functions of the normal traction.
+  In the normal direction the material uses different models in tension and compression. Normal tension:
+  Assume the total separation is an additive split of the elastic and plastic separation δ= δe+ δp . In
+  normal tension (δe> 0) the elastic traction is given by T= Eδe= E(δ−δp) ≥0, where the tensile normal
+  stiffness E= (EN 0 −EN 1 ) exp ⎝ ⎜⎛−δ̅p δN⎠ ⎟⎞+ EN 1 , depends on the effective plastic separation in
+  the normal direction E(δ̅p) T0 E0 δ T T1 Figure M279-1. Traction-separation law δ̅p= ∫∣dδp∣ . Yield
+  traction for tensile loads in normal direction is given by Tyield = (TN 0 −TN 1 ) exp ⎝ ⎜⎛−δ̅p δN⎠ ⎟⎞+
+  TN 1 ≥0, and yielding occurs when T> Tyield ≥0. The above elastoplastic model gives the traction-separation
+  law depicted in Figure M279-1. Normal compression: In normal compression the elastic traction is T=
+  E3 c[1 −exp(−Ccδe)] ≤0, and the yield traction is Tyield = −[Aσ+ Bσexp(−Cσδ̅p)] ≤0, with yielding if
+  T< Tyield ≤0. Tangential traction: Assume the total separation is an additive split of the elastic and
+  plastic separation in each in-plane direction δi= δe i+ δp i, i= 1,2. The elastic traction is given
+  by Ti= Eδe i= E(δi−δp i), where the tensile normal stiffness E= (ET 0 −ET 1 ) exp ⎝ ⎜⎛−δ̅p δT⎠ ⎟⎞+ ET
+  1 , depends on the effective plastic separation δ̅p= ∫dδp, dδp= √(dδp1) 2 + (dδp2) 2. Yield traction
+  is given by Tyield = (TT 0 −TT 1) exp ⎝ ⎜⎛−δ̅p δT⎠ ⎟⎞+ TT 1, and yielding occurs when T1 2 + T2 2 −Tyield
+  2 ≥0. The plastic flow increment follows the flow rule dδp i= Ti √T1 2 + T2 2 dδp. The above elastoplastic
+  model gives the traction-separation law depicted in Figure M279-1. History variables This material uses
+  five history variables. Effective separation in the tangential direction is saved as Effective Plastic
+  Strain. History variable 1 and 2 indicates the plastic separation in each tangential direction. Effective
+  plastic separation and plastic separation in the normal direction are saved as history variable 3 and
+  4, respectively.'
 related:
 - '*SECTION_SHELL'
 - '*SECTION_SOL'
-notes: ''

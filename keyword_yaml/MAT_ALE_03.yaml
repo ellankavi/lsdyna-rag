@@ -1,8 +1,6 @@
 keyword: '*MAT_ALE_03'
 category: MAT
-pages:
-- 1808
-- 1810
+source: pydyna+manual
 purpose: ''
 cards:
 - card: '1'
@@ -10,60 +8,417 @@ cards:
   - name: MID
     type: I
     width: 10
-    desc: Material identification. A unique number or label not exceeding 8 characters must be specified.
-  - name: RO
+    position: 0
+    default: none
+    desc: Material identification. A unique number has to be used.
+  - name: IADIAB
+    type: I
+    width: 10
+    position: 10
+    default: '0'
+    options:
+    - '0'
+    - '1'
+    desc: "This flag (default=0) is used to turn ON/OFF adiabatic compression logics for an ideal gas
+      (remark 5).\n\tEQ.0:  OFF (default)\n\tEQ.1:  ON\n."
+  - name: RUNIV
     type: F
     width: 10
-    desc: Mass density
-  - name: PC
+    position: 20
+    default: none
+    desc: Universal gas constant in per-mole unit (8.31447 J/(mole*K)).
+- card: '2'
+  fields:
+  - name: CVmass1
     type: F
     width: 10
-    desc: Pressure cutoff (≤ 0.0). See Remark 4.
-  - name: MULO
+    position: 0
+    default: none
+    desc: 'If RUNIV is BLANK or zero (method A): Heat capacity at constant volume for up to eight different
+      gases in per-mass unit.'
+  - name: CVmass2
     type: F
     width: 10
-    desc: 'Dynamic viscosity (see Remark 1): EQ.0.0: inviscid fluid is assumed. GT.0.0: if MUHI = 0.0 or is not defined, then
-      this is the traditional constant dynamic viscosity coefficient, μ. Otherwise if MUHI > 0.0, then MULO and MUHI are the
-      lower and upper dynamic viscosity limit values for a power-law-like variable viscosity model. LT.0.0: -MULO is a load
-      curve ID defining dynamic viscosity as a function of equivalent strain rate.'
-  - name: MUHI
+    position: 10
+    default: none
+    desc: 'If RUNIV is BLANK or zero (method A): Heat capacity at constant volume for up to eight different
+      gases in per-mass unit.'
+  - name: CVmass3
     type: F
     width: 10
-    desc: 'Dynamic viscosity: EQ.0.0: only MULO is used to define the dynamic viscosity, default LT.0.0: the viscosity can
-      be defined by the user in the file dyn21.F with a routine called f3dm9ale_userdef1. The'
-  - name: RK
+    position: 20
+    default: none
+    desc: 'If RUNIV is BLANK or zero (method A): Heat capacity at constant volume for up to eight different
+      gases in per-mass unit.'
+  - name: CVmass4
     type: F
     width: 10
-    desc: Variable dynamic viscosity multiplier. See Remark 6.
-  - name: RN
+    position: 30
+    default: none
+    desc: 'If RUNIV is BLANK or zero (method A): Heat capacity at constant volume for up to eight different
+      gases in per-mass unit.'
+  - name: CVmass5
     type: F
     width: 10
-    desc: Variable dynamic viscosity exponent. See Remark 6.
-remarks: '1. Deviatoric Viscous Stress. The null material must be used with an equationof-state. Pressure cutoff is negative
-  in tension. A (deviatoric) viscous stress of the form σij ′ = 2με̇ij ′ [ N m2] ~ [ N m2 s] [1 s] is computed for nonzero
-  μ where ε̇ij ′ is the deviatoric strain rate. μ is the dynamic viscosity. For example, in SI unit system, μ has a unit of
-  [Pa × s]. 2. Hourglass Control Issues. The null material has no shear stiffness and hourglass control must be used with
-  care. In some applications, the default hourglass coefficient might lead to significant energy losses. In general for fluid(s),
-  the hourglass coefficient QM should be small (in the range 10-4 to 10-6 for the standard default IHQ choice). 3. Null Material
-  Properties. Null material has no yield strength and behaves in a fluid-like manner. 4. Numerical Cavitation. The pressure
-  cut-off, PC, must be defined to allow for a material to "numerically" cavitate. In other words, when a material undergoes
-  dilatation above certain magnitude, it should no longer be able to resist this dilatation. Since dilatation stress or pressure
-  is negative, setting PC limit to a very small negative number would allow for the material to cavitate once the pressure
-  in the material goes below this negative value. 5. Issues with Small Values of Viscosity Exponent. If the viscosity exponent
-  is less than 1.0 (RN < 1.0), then RN −1.0 < 0.0. In this case, at very low equivalent strain rate, the viscosity can be
-  artificially very high. MULO is then used as the viscosity value. 6. Empirical Dynamic Viscosity. The empirical variable
-  dynamic viscosity is typically modeled as a function of equivalent shear rate based on experimental data. μ(γ̅̅̅̅̇′) = RK
-  × γ̅̅̅̅̇′(RN−1) For an incompressible fluid, this may be written equivalently as μ(ε̅̇′) = RK × ε̅̇′(RN−1) The "overbar"
-  denotes a scalar equivalence. The "dot" denotes a time derivative or rate effect. And the "prime" symbol denotes deviatoric
-  or volume preserving components. The equivalent shear rate components may be related to the basic definition of (small-strain)
-  strain rate components as follows: ε̇ij= 1 2 (∂ui ∂xj + ∂uj ∂xi ) ⇒ε̇ij ′ = ε̇ij−δij(ε̇kk 3 ) γ̇ij= 2ε̇ij Typically, the
-  2nd invariant of the deviatoric strain rate tensor is defined as: I2ε̅̇′ = 1 2 [ε̇ij ′ ε̇ij ′ ] The equivalent (small-strain)
-  deviatoric strain rate is defined as: ε̅′̇ ≡2√I2ε′̇ = √2[ε̇ij ′ ε̇ij ′ ] = √4[ε̇12 ′ 2 + ε̇23 ′ 2 + ε̇31 ′ 2] + 2[ε̇11 ′
-  2 + ε̇22 ′ 2 + ε̇33 ′ 2] In non-Newtonian literatures, the equivalent shear rate is sometimes defined as γ̅̅̅̅̇ ≡√γ̇ijγ̇ij
-  2 = √2ε̇ijε̇ij= √4[ε̇12 2 + ε̇23 2 + ε̇31 2 ] + 2[ε̇11 2 + ε̇22 2 + ε̇33 2 ] It turns out that, (a) for incompressible materials
-  (ε̇kk= 0), and (b) the shear terms are equivalent when i≠j→ ε̇ij= ε̇ij ′ , the equivalent shear rate is algebraically equivalent
-  to the equivalent (small-strain) deviatoric strain rate. ε̅̇′ = γ̅̅̅̅̇′'
+    position: 40
+    default: none
+    desc: 'If RUNIV is BLANK or zero (method A): Heat capacity at constant volume for up to eight different
+      gases in per-mass unit.'
+  - name: CVmass6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: 'If RUNIV is BLANK or zero (method A): Heat capacity at constant volume for up to eight different
+      gases in per-mass unit.'
+  - name: CVmass7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: 'If RUNIV is BLANK or zero (method A): Heat capacity at constant volume for up to eight different
+      gases in per-mass unit.'
+  - name: CVmass8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: 'If RUNIV is BLANK or zero (method A): Heat capacity at constant volume for up to eight different
+      gases in per-mass unit.'
+- card: '3'
+  fields:
+  - name: CPmass1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: 'If RUNIV is BLANK or zero (method A): Heat capacity at constant pressure for up to eight different
+      gases in per-mass unit.'
+  - name: CPmass2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: 'If RUNIV is BLANK or zero (method A): Heat capacity at constant pressure for up to eight different
+      gases in per-mass unit.'
+  - name: CPmass3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: 'If RUNIV is BLANK or zero (method A): Heat capacity at constant pressure for up to eight different
+      gases in per-mass unit.'
+  - name: CPmass4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: 'If RUNIV is BLANK or zero (method A): Heat capacity at constant pressure for up to eight different
+      gases in per-mass unit.'
+  - name: CPmass5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: 'If RUNIV is BLANK or zero (method A): Heat capacity at constant pressure for up to eight different
+      gases in per-mass unit.'
+  - name: CPmass6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: 'If RUNIV is BLANK or zero (method A): Heat capacity at constant pressure for up to eight different
+      gases in per-mass unit.'
+  - name: CPmass7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: 'If RUNIV is BLANK or zero (method A): Heat capacity at constant pressure for up to eight different
+      gases in per-mass unit.'
+  - name: CPmass8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: 'If RUNIV is BLANK or zero (method A): Heat capacity at constant pressure for up to eight different
+      gases in per-mass unit.'
+- card: '4'
+  fields:
+  - name: MOLWT1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: 'If RUNIV is nonzero (method B):  Molecular weight of each ideal gas in the mixture (mass-unit/mole).'
+  - name: MOLWT2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: 'If RUNIV is nonzero (method B):  Molecular weight of each ideal gas in the mixture (mass-unit/mole).'
+  - name: MOLWT3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: 'If RUNIV is nonzero (method B):  Molecular weight of each ideal gas in the mixture (mass-unit/mole).'
+  - name: MOLWT4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: 'If RUNIV is nonzero (method B):  Molecular weight of each ideal gas in the mixture (mass-unit/mole).'
+  - name: MOLWT5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: 'If RUNIV is nonzero (method B):  Molecular weight of each ideal gas in the mixture (mass-unit/mole).'
+  - name: MOLWT6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: 'If RUNIV is nonzero (method B):  Molecular weight of each ideal gas in the mixture (mass-unit/mole).'
+  - name: MOLWT7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: 'If RUNIV is nonzero (method B):  Molecular weight of each ideal gas in the mixture (mass-unit/mole).'
+  - name: MOLWT8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: 'If RUNIV is nonzero (method B):  Molecular weight of each ideal gas in the mixture (mass-unit/mole).'
+- card: '5'
+  fields:
+  - name: CPmole1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: 'If RUNIV is nonzero (method B): Heat capacity at constant pressure for up to eight different
+      gases in per-mole unit.  These are nominal heat capacity values typically at STP.  These are denoted
+      by the variable "A" in the equation in remark 2.'
+  - name: CPmole2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: 'If RUNIV is nonzero (method B): Heat capacity at constant pressure for up to eight different
+      gases in per-mole unit.  These are nominal heat capacity values typically at STP.  These are denoted
+      by the variable "A" in the equation in remark 2.'
+  - name: CPmole3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: 'If RUNIV is nonzero (method B): Heat capacity at constant pressure for up to eight different
+      gases in per-mole unit.  These are nominal heat capacity values typically at STP.  These are denoted
+      by the variable "A" in the equation in remark 2.'
+  - name: CPmole4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: 'If RUNIV is nonzero (method B): Heat capacity at constant pressure for up to eight different
+      gases in per-mole unit.  These are nominal heat capacity values typically at STP.  These are denoted
+      by the variable "A" in the equation in remark 2.'
+  - name: CPmole5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: 'If RUNIV is nonzero (method B): Heat capacity at constant pressure for up to eight different
+      gases in per-mole unit.  These are nominal heat capacity values typically at STP.  These are denoted
+      by the variable "A" in the equation in remark 2.'
+  - name: CPmole6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: 'If RUNIV is nonzero (method B): Heat capacity at constant pressure for up to eight different
+      gases in per-mole unit.  These are nominal heat capacity values typically at STP.  These are denoted
+      by the variable "A" in the equation in remark 2.'
+  - name: CPmole7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: 'If RUNIV is nonzero (method B): Heat capacity at constant pressure for up to eight different
+      gases in per-mole unit.  These are nominal heat capacity values typically at STP.  These are denoted
+      by the variable "A" in the equation in remark 2.'
+  - name: CPmole8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: 'If RUNIV is nonzero (method B): Heat capacity at constant pressure for up to eight different
+      gases in per-mole unit.  These are nominal heat capacity values typically at STP.  These are denoted
+      by the variable"A" in the equation in remark 2.'
+- card: '6'
+  fields:
+  - name: B1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: 'If RUNIV is nonzero (method B): First order coefficient for a temperature dependent heat capacity
+      at constant pressure for up to eight different gases.  These are denoted by the variable "B" in
+      the equation in remark 2.'
+  - name: B2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: 'If RUNIV is nonzero (method B): First order coefficient for a temperature dependent heat capacity
+      at constant pressure for up to eight different gases.  These are denoted by the variable "B" in
+      the equation in remark 2.'
+  - name: B3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: 'If RUNIV is nonzero (method B): First order coefficient for a temperature dependent heat capacity
+      at constant pressure for up to eight different gases.  These are denoted by the variable "B" in
+      the equation in remark 2.'
+  - name: B4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: 'If RUNIV is nonzero (method B): First order coefficient for a temperature dependent heat capacity
+      at constant pressure for up to eight different gases.  These are denoted by the variable "B" in
+      the equation in remark 2.'
+  - name: B5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: 'If RUNIV is nonzero (method B): First order coefficient for a temperature dependent heat capacity
+      at constant pressure for up to eight different gases.  These are denoted by the variable "B" in
+      the equation in remark 2.'
+  - name: B6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: 'If RUNIV is nonzero (method B): First order coefficient for a temperature dependent heat capacity
+      at constant pressure for up to eight different gases.  These are denoted by the variable "B" in
+      the equation in remark 2.'
+  - name: B7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: 'If RUNIV is nonzero (method B): First order coefficient for a temperature dependent heat capacity
+      at constant pressure for up to eight different gases.  These are denoted by the variable "B" in
+      the equation in remark 2.'
+  - name: B8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: 'If RUNIV is nonzero (method B): First order coefficient for a temperature dependent heat capacity
+      at constant pressure for up to eight different gases.  These are denoted by the variable "B" in
+      the equation in remark 2.'
+- card: '7'
+  fields:
+  - name: C1
+    type: F
+    width: 10
+    position: 0
+    default: none
+    desc: 'If RUNIV is nonzero (method B): Second order coefficient for a temperature dependent heat capacity
+      at constant pressure for up to eight different gases. These are denoted by the variable "C" in the
+      equation in remark 2.'
+  - name: C2
+    type: F
+    width: 10
+    position: 10
+    default: none
+    desc: 'If RUNIV is nonzero (method B): Second order coefficient for a temperature dependent heat capacity
+      at constant pressure for up to eight different gases. These are denoted by the variable "C" in the
+      equation in remark 2.'
+  - name: C3
+    type: F
+    width: 10
+    position: 20
+    default: none
+    desc: 'If RUNIV is nonzero (method B): Second order coefficient for a temperature dependent heat capacity
+      at constant pressure for up to eight different gases. These are denoted by the variable "C" in the
+      equation in remark 2.'
+  - name: C4
+    type: F
+    width: 10
+    position: 30
+    default: none
+    desc: 'If RUNIV is nonzero (method B): Second order coefficient for a temperature dependent heat capacity
+      at constant pressure for up to eight different gases. These are denoted by the variable "C" in the
+      equation in remark 2.'
+  - name: C5
+    type: F
+    width: 10
+    position: 40
+    default: none
+    desc: 'If RUNIV is nonzero (method B): Second order coefficient for a temperature dependent heat capacity
+      at constant pressure for up to eight different gases. These are denoted by the variable "C" in the
+      equation in remark 2.'
+  - name: C6
+    type: F
+    width: 10
+    position: 50
+    default: none
+    desc: 'If RUNIV is nonzero (method B): Second order coefficient for a temperature dependent heat capacity
+      at constant pressure for up to eight different gases. These are denoted by the variable "C" in the
+      equation in remark 2.'
+  - name: C7
+    type: F
+    width: 10
+    position: 60
+    default: none
+    desc: 'If RUNIV is nonzero (method B): Second order coefficient for a temperature dependent heat capacity
+      at constant pressure for up to eight different gases. These are denoted by the variable "C" in the
+      equation in remark 2.'
+  - name: C8
+    type: F
+    width: 10
+    position: 70
+    default: none
+    desc: 'If RUNIV is nonzero (method B): Second order coefficient for a temperature dependent heat capacity
+      at constant pressure for up to eight different gases. These are denoted by the variable "C" in the
+      equation in remark 2.'
+remarks: '1. Deviatoric Viscous Stress. The null material must be used with an equationof-state. Pressure
+  cutoff is negative in tension. A (deviatoric) viscous stress of the form σij ′ = 2με̇ij ′ [ N m2] ~
+  [ N m2 s] [1 s] is computed for nonzero μ where ε̇ij ′ is the deviatoric strain rate. μ is the dynamic
+  viscosity. For example, in SI unit system, μ has a unit of [Pa × s]. 2. Hourglass Control Issues. The
+  null material has no shear stiffness and hourglass control must be used with care. In some applications,
+  the default hourglass coefficient might lead to significant energy losses. In general for fluid(s),
+  the hourglass coefficient QM should be small (in the range 10-4 to 10-6 for the standard default IHQ
+  choice). 3. Null Material Properties. Null material has no yield strength and behaves in a fluid-like
+  manner. 4. Numerical Cavitation. The pressure cut-off, PC, must be defined to allow for a material to
+  "numerically" cavitate. In other words, when a material undergoes dilatation above certain magnitude,
+  it should no longer be able to resist this dilatation. Since dilatation stress or pressure is negative,
+  setting PC limit to a very small negative number would allow for the material to cavitate once the pressure
+  in the material goes below this negative value. 5. Issues with Small Values of Viscosity Exponent. If
+  the viscosity exponent is less than 1.0 (RN < 1.0), then RN −1.0 < 0.0. In this case, at very low equivalent
+  strain rate, the viscosity can be artificially very high. MULO is then used as the viscosity value.
+  6. Empirical Dynamic Viscosity. The empirical variable dynamic viscosity is typically modeled as a function
+  of equivalent shear rate based on experimental data. μ(γ̅̅̅̅̇′) = RK × γ̅̅̅̅̇′(RN−1) For an incompressible
+  fluid, this may be written equivalently as μ(ε̅̇′) = RK × ε̅̇′(RN−1) The "overbar" denotes a scalar
+  equivalence. The "dot" denotes a time derivative or rate effect. And the "prime" symbol denotes deviatoric
+  or volume preserving components. The equivalent shear rate components may be related to the basic definition
+  of (small-strain) strain rate components as follows: ε̇ij= 1 2 (∂ui ∂xj + ∂uj ∂xi ) ⇒ε̇ij ′ = ε̇ij−δij(ε̇kk
+  3 ) γ̇ij= 2ε̇ij Typically, the 2nd invariant of the deviatoric strain rate tensor is defined as: I2ε̅̇′
+  = 1 2 [ε̇ij ′ ε̇ij ′ ] The equivalent (small-strain) deviatoric strain rate is defined as: ε̅′̇ ≡2√I2ε′̇
+  = √2[ε̇ij ′ ε̇ij ′ ] = √4[ε̇12 ′ 2 + ε̇23 ′ 2 + ε̇31 ′ 2] + 2[ε̇11 ′ 2 + ε̇22 ′ 2 + ε̇33 ′ 2] In non-Newtonian
+  literatures, the equivalent shear rate is sometimes defined as γ̅̅̅̅̇ ≡√γ̇ijγ̇ij 2 = √2ε̇ijε̇ij= √4[ε̇12
+  2 + ε̇23 2 + ε̇31 2 ] + 2[ε̇11 2 + ε̇22 2 + ε̇33 2 ] It turns out that, (a) for incompressible materials
+  (ε̇kk= 0), and (b) the shear terms are equivalent when i≠j→ ε̇ij= ε̇ij ′ , the equivalent shear rate
+  is algebraically equivalent to the equivalent (small-strain) deviatoric strain rate. ε̅̇′ = γ̅̅̅̅̇′'
 related:
 - '*MAT_ALE'
 - '*MAT_NULL'
-notes: ''
